@@ -139,6 +139,9 @@ std::wstring SourcePath(IFilterGraph* graph, IPin* upstream)
     return found;
 }
 
+static void ToSideData(const AVDOVIMetadata* metadata, std::vector<BYTE>& out);
+static void ToHdr10PlusSideData(const AVDynamicHDRPlus* in, std::vector<BYTE>& out);
+
 struct DvProcessor::State
 {
     std::mutex lock;
@@ -147,8 +150,8 @@ struct DvProcessor::State
     std::unique_ptr<DvGpu> gpu;
     std::unique_ptr<TitleEnhancementReader> reader;
     // Per-picture metadata for decoders that deliver pictures without it.
-    std::unique_ptr<BaseLayerMetadataReader> rpuReader, hdr10PlusReader;
-    bool rpuFailed = false, hdr10PlusFailed = false;
+    std::unique_ptr<BaseLayerMetadataReader> metadataReader;
+    bool metadataFailed = false;
     StaticHdr container;
     std::wstring filename;
     ComPtr<ID3D11Device> decoderDevice;
@@ -284,54 +287,53 @@ struct DvProcessor::State
         reader.reset();
         gpu.reset();
         // Keep the open file across seeks; only reposition on the next request.
-        if (rpuReader)
-            rpuReader->Invalidate();
-        if (hdr10PlusReader)
-            hdr10PlusReader->Invalidate();
+        if (metadataReader)
+            metadataReader->Invalidate();
     }
 
     void ForgetSource()
     {
-        rpuReader.reset();
-        hdr10PlusReader.reset();
-        rpuFailed = hdr10PlusFailed = false;
+        metadataReader.reset();
+        metadataFailed = false;
         container = {};
     }
 
-    // Reads one picture's metadata of the given kind from the local file.
-    // Failures other than cancellation disable that kind for this source.
-    template <class Convert>
-    HRESULT ReadPicture(BaseLayerMetadataReader::Kind kind,
-                        std::unique_ptr<BaseLayerMetadataReader>& reader,
-                        bool& failed,
-                        LONGLONG absolute,
-                        AVFrameSideDataType type,
-                        Convert convert,
-                        std::vector<BYTE>& out)
+    // Reads one picture's Dolby Vision RPU and HDR10+ from the local file in one
+    // pass; null outputs are not wanted. A failure other than cancellation
+    // leaves this source on its static metadata.
+    HRESULT ReadPicture(LONGLONG absolute, std::vector<BYTE>* dovi, std::vector<BYTE>* hdr10Plus)
     {
-        if (failed || filename.empty() || absolute < 0)
+        if (metadataFailed || filename.empty() || absolute < 0 || (!dovi && !hdr10Plus))
             return S_FALSE;
         try
         {
-            if (!reader)
+            if (!metadataReader)
             {
                 int size = WideCharToMultiByte(CP_UTF8, 0, filename.c_str(), -1, nullptr, 0, nullptr, nullptr);
                 std::string utf8(size, '\0');
                 WideCharToMultiByte(CP_UTF8, 0, filename.c_str(), -1, utf8.data(), size, nullptr, nullptr);
-                reader = std::make_unique<BaseLayerMetadataReader>(utf8.c_str(), kind, &cancelled);
-                LogDv(kind == BaseLayerMetadataReader::Kind::DolbyVision
-                          ? "opened base-layer RPU reader for decoder without Dolby Vision metadata"
-                          : "opened base-layer HDR10+ reader for decoder without dynamic metadata");
+                metadataReader = std::make_unique<BaseLayerMetadataReader>(utf8.c_str(), &cancelled);
+                LogDv("opened base-layer metadata reader for decoder without picture metadata");
             }
-            if (reader->Absent())
+            if (metadataReader->Absent())
                 return S_FALSE;
-            std::unique_ptr<AVFrame, void (*)(AVFrame*)> carrier(reader->ForTime(absolute),
-                                                                 [](AVFrame* f) { av_frame_free(&f); });
-            const auto sd = carrier ? av_frame_get_side_data(carrier.get(), type) : nullptr;
-            if (!sd)
-                return S_FALSE;
-            convert(sd->data, out);
-            return S_OK;
+            const auto found = metadataReader->ForTime(absolute);
+            const auto free = [](AVFrame* f) { av_frame_free(&f); };
+            std::unique_ptr<AVFrame, decltype(free)> doviCarrier(found.dovi, free), plusCarrier(found.hdr10Plus, free);
+            bool any = false;
+            if (dovi && doviCarrier)
+                if (const auto sd = av_frame_get_side_data(doviCarrier.get(), AV_FRAME_DATA_DOVI_METADATA))
+                {
+                    ToSideData(reinterpret_cast<const AVDOVIMetadata*>(sd->data), *dovi);
+                    any = true;
+                }
+            if (hdr10Plus && plusCarrier)
+                if (const auto sd = av_frame_get_side_data(plusCarrier.get(), AV_FRAME_DATA_DYNAMIC_HDR_PLUS))
+                {
+                    ToHdr10PlusSideData(reinterpret_cast<const AVDynamicHDRPlus*>(sd->data), *hdr10Plus);
+                    any = true;
+                }
+            return any ? S_OK : S_FALSE;
         }
         catch (const std::bad_alloc&)
         {
@@ -341,11 +343,11 @@ struct DvProcessor::State
         {
             // A cancelled read (Stop/flush) only drops the reader. Other failures
             // keep this source on its static metadata instead of retrying per frame.
-            reader.reset();
+            metadataReader.reset();
             if (!cancelled)
             {
                 LogDv(error.what(), absolute, E_FAIL);
-                failed = true;
+                metadataFailed = true;
             }
             return S_FALSE;
         }
@@ -635,10 +637,17 @@ void DvProcessor::RefreshSource(IFilterGraph* graph, IPin* peer)
     }
 }
 
-HRESULT DvProcessor::SingleLayerMetadata(
-    IFilterGraph* graph, IPin* peer, REFERENCE_TIME start, REFERENCE_TIME segment, std::vector<BYTE>& out)
+HRESULT DvProcessor::FileMetadata(IFilterGraph* graph,
+                                  IPin* peer,
+                                  REFERENCE_TIME start,
+                                  REFERENCE_TIME segment,
+                                  std::vector<BYTE>* dovi,
+                                  std::vector<BYTE>* hdr10Plus)
 {
-    out.clear();
+    if (dovi)
+        dovi->clear();
+    if (hdr10Plus)
+        hdr10Plus->clear();
     auto& s = *state;
     std::lock_guard guard(s.lock);
     if (s.cancelled)
@@ -646,42 +655,12 @@ HRESULT DvProcessor::SingleLayerMetadata(
     HRESULT hr = s.SelectMode(graph, peer);
     if (FAILED(hr))
         return hr;
-    if (s.layered || !s.source.present || (s.source.profile != 5 && s.source.profile != 8))
+    // Profile 7 reads its enhancement layer elsewhere.
+    if (s.layered)
         return S_FALSE;
-    return s.ReadPicture(
-        BaseLayerMetadataReader::Kind::DolbyVision,
-        s.rpuReader,
-        s.rpuFailed,
-        start + segment,
-        AV_FRAME_DATA_DOVI_METADATA,
-        [](const uint8_t* data, std::vector<BYTE>& bytes)
-        { ToSideData(reinterpret_cast<const AVDOVIMetadata*>(data), bytes); },
-        out);
-}
-
-HRESULT DvProcessor::Hdr10PlusMetadata(
-    IFilterGraph* graph, IPin* peer, REFERENCE_TIME start, REFERENCE_TIME segment, std::vector<BYTE>& out)
-{
-    out.clear();
-    auto& s = *state;
-    std::lock_guard guard(s.lock);
-    if (s.cancelled)
-        return S_FALSE;
-    HRESULT hr = s.SelectMode(graph, peer);
-    if (FAILED(hr))
-        return hr;
-    // Dolby Vision metadata takes precedence where a file carries both.
-    if (s.layered || s.source.present)
-        return S_FALSE;
-    return s.ReadPicture(
-        BaseLayerMetadataReader::Kind::Hdr10Plus,
-        s.hdr10PlusReader,
-        s.hdr10PlusFailed,
-        start + segment,
-        AV_FRAME_DATA_DYNAMIC_HDR_PLUS,
-        [](const uint8_t* data, std::vector<BYTE>& bytes)
-        { ToHdr10PlusSideData(reinterpret_cast<const AVDynamicHDRPlus*>(data), bytes); },
-        out);
+    if (!s.source.present || (s.source.profile != 5 && s.source.profile != 8))
+        dovi = nullptr;
+    return s.ReadPicture(start + segment, dovi, hdr10Plus);
 }
 
 StaticHdr DvProcessor::StaticHdrInfo() const
@@ -689,9 +668,9 @@ StaticHdr DvProcessor::StaticHdrInfo() const
     std::lock_guard guard(state->lock);
     // The header is authoritative; the stream SEI covers files without it.
     auto result = state->container;
-    if (state->hdr10PlusReader)
+    if (state->metadataReader)
     {
-        const auto& stream = state->hdr10PlusReader->StreamStaticHdr();
+        const auto& stream = state->metadataReader->StreamStaticHdr();
         if (!result.mastering && stream.mastering)
         {
             result.mastering = true;

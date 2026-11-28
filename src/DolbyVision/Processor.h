@@ -33,12 +33,15 @@ class DvProcessor
                     REFERENCE_TIME,
                     ID3D11Device*,
                     Microsoft::WRL::ComPtr<IMediaSample>&);
-    // Profile 5/8 RPU for the picture at start, read from the local file when
-    // the decoder attaches none. S_OK fills decoder-style side data.
-    HRESULT SingleLayerMetadata(IFilterGraph*, IPin*, REFERENCE_TIME start, REFERENCE_TIME segment, std::vector<BYTE>&);
-    // HDR10+ for the picture at start from the local file, as decoder-style
-    // V2 side data, when the decoder attaches none.
-    HRESULT Hdr10PlusMetadata(IFilterGraph*, IPin*, REFERENCE_TIME start, REFERENCE_TIME segment, std::vector<BYTE>&);
+    // Profile 5/8 RPU and HDR10+ for the picture at start, read from the local
+    // file in one pass when the decoder attaches none; a null output is not
+    // wanted. S_OK fills decoder-style side data.
+    HRESULT FileMetadata(IFilterGraph*,
+                         IPin*,
+                         REFERENCE_TIME start,
+                         REFERENCE_TIME segment,
+                         std::vector<BYTE>* dovi,
+                         std::vector<BYTE>* hdr10Plus);
     StaticHdr StaticHdrInfo() const;
     HRESULT SetDevice(ID3D11Device*, HANDLE);
     void Cancel();

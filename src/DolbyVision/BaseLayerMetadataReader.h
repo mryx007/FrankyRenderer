@@ -9,25 +9,27 @@ extern "C"
 
 // Reads per-picture HDR metadata from the local base-layer packets, for decoders
 // that pass the pictures without it: the Dolby Vision RPU of single-layer
-// Profile 5/8 files, or HDR10+ (SMPTE ST 2094-40) SEI. Only demuxes; never
-// decodes a picture.
+// Profile 5/8 files and HDR10+ (SMPTE ST 2094-40) SEI, both from the same
+// packets in one pass. Only demuxes; never decodes a picture.
 class BaseLayerMetadataReader
 {
   public:
-    enum class Kind
+    // Metadata carriers of one picture (DOVI and HDR10+ frame side data); either
+    // may be null. The caller frees them.
+    struct Picture
     {
-        DolbyVision,
-        Hdr10Plus
+        AVFrame* dovi = nullptr;
+        AVFrame* hdr10Plus = nullptr;
     };
 
   private:
     struct Entry
     {
         LONGLONG time;
-        AVFrame* metadata;
+        AVFrame* dovi;
+        AVFrame* hdr10Plus;
     };
 
-    const Kind kind;
     const std::atomic<bool>* cancelled = nullptr;
     AVFormatContext* input = nullptr;
     AVPacket* packet = nullptr;
@@ -153,29 +155,60 @@ class BaseLayerMetadataReader
         return nullptr;
     }
 
-    AVFrame* Extract(const uint8_t* bytes, size_t size)
+    // Unsupported metadata leaves only its own kind of this picture on the
+    // static fallback; the other kind is still read.
+    template <class F> static AVFrame* Tolerant(F&& parse)
     {
-        AVFrame* result = nullptr;
-        ForEachNal(bytes,
-                   size,
-                   lengthSize,
-                   [&](const uint8_t* nal, size_t length)
-                   {
-                       if (result)
-                           return;
-                       const int type = (nal[0] >> 1) & 63;
-                       if (kind == Kind::DolbyVision && type == 62)
-                           result = parser.ParseSingleLayer(nal, length);
-                       else if (kind == Kind::Hdr10Plus && type == 39)
-                           result = ParseSei(nal, length);
-                   });
+        try
+        {
+            return parse();
+        }
+        catch (const std::bad_alloc&)
+        {
+            throw;
+        }
+        catch (const std::exception&)
+        {
+            return nullptr;
+        }
+    }
+
+    Picture Extract(const uint8_t* bytes, size_t size)
+    {
+        Picture result;
+        try
+        {
+            ForEachNal(bytes,
+                       size,
+                       lengthSize,
+                       [&](const uint8_t* nal, size_t length)
+                       {
+                           const int type = (nal[0] >> 1) & 63;
+                           if (type == 62 && !result.dovi)
+                               result.dovi = Tolerant([&] { return parser.ParseSingleLayer(nal, length); });
+                           else if (type == 39 && !result.hdr10Plus)
+                               result.hdr10Plus = Tolerant([&] { return ParseSei(nal, length); });
+                       });
+        }
+        catch (...)
+        {
+            av_frame_free(&result.dovi);
+            av_frame_free(&result.hdr10Plus);
+            throw;
+        }
         return result;
+    }
+
+    static void Free(Entry& entry)
+    {
+        av_frame_free(&entry.dovi);
+        av_frame_free(&entry.hdr10Plus);
     }
 
     void Clear()
     {
         for (auto& entry : queue)
-            av_frame_free(&entry.metadata);
+            Free(entry);
         queue.clear();
     }
 
@@ -214,34 +247,23 @@ class BaseLayerMetadataReader
                 const auto time =
                     av_rescale_q(packet->pts, input->streams[video]->time_base, AVRational{1, 10000000}) - origin;
                 newest = (std::max)(newest, time);
-                AVFrame* metadata = nullptr;
-                try
-                {
-                    metadata = Extract(packet->data, size_t(packet->size));
-                }
-                catch (const std::bad_alloc&)
-                {
-                    throw;
-                }
-                catch (const std::exception&)
-                {
-                    // Unsupported metadata leaves only this picture on its static fallback.
-                }
-                seen |= metadata != nullptr;
-                // Most HDR10 files carry no HDR10+; stop reading them after a short scan.
+                const auto found = Extract(packet->data, size_t(packet->size));
+                const bool any = found.dovi || found.hdr10Plus;
+                seen |= any;
+                // Most HDR10 files carry neither; stop reading them after a short scan.
                 if (!seen && ++scanned >= 48)
                     absent = true;
-                if (metadata)
+                if (any)
                 {
                     // Metadata arrives in decode order; keep it sorted by presentation time.
                     auto at = std::upper_bound(queue.begin(),
                                                queue.end(),
                                                time,
                                                [](LONGLONG value, const Entry& entry) { return value < entry.time; });
-                    queue.insert(at, {time, metadata});
+                    queue.insert(at, {time, found.dovi, found.hdr10Plus});
                     while (queue.size() > 256)
                     {
-                        av_frame_free(&queue.front().metadata);
+                        Free(queue.front());
                         queue.pop_front();
                     }
                 }
@@ -253,8 +275,7 @@ class BaseLayerMetadataReader
     }
 
   public:
-    BaseLayerMetadataReader(const char* path, Kind what, const std::atomic<bool>* cancel)
-        : kind(what), cancelled(cancel)
+    BaseLayerMetadataReader(const char* path, const std::atomic<bool>* cancel) : cancelled(cancel)
     {
         try
         {
@@ -274,29 +295,31 @@ class BaseLayerMetadataReader
             avcheck(opened, "open local base-layer file");
             if (strstr(input->iformat->name, "mpegts"))
                 avcheck(avformat_find_stream_info(input, nullptr), "base-layer stream information");
+            // The single-layer Profile 5/8 stream if there is one, else the first HEVC stream.
+            int firstHevc = -1;
             for (unsigned i = 0; i < input->nb_streams; ++i)
             {
                 const auto stream = input->streams[i];
                 const auto parameters = stream->codecpar;
-                bool selected = video < 0 && parameters->codec_id == AV_CODEC_ID_HEVC &&
-                                !(stream->disposition & AV_DISPOSITION_ATTACHED_PIC);
-                if (selected && kind == Kind::DolbyVision)
-                {
-                    const auto config = av_packet_side_data_get(
-                        parameters->coded_side_data, parameters->nb_coded_side_data, AV_PKT_DATA_DOVI_CONF);
-                    const auto record = config && config->size >= sizeof(AVDOVIDecoderConfigurationRecord)
-                                            ? reinterpret_cast<const AVDOVIDecoderConfigurationRecord*>(config->data)
-                                            : nullptr;
-                    selected = record && (record->dv_profile == 5 || record->dv_profile == 8) &&
-                               record->rpu_present_flag && record->bl_present_flag && !record->el_present_flag;
-                }
-                if (selected)
+                if (parameters->codec_id != AV_CODEC_ID_HEVC || (stream->disposition & AV_DISPOSITION_ATTACHED_PIC))
+                    continue;
+                if (firstHevc < 0)
+                    firstHevc = int(i);
+                const auto config = av_packet_side_data_get(
+                    parameters->coded_side_data, parameters->nb_coded_side_data, AV_PKT_DATA_DOVI_CONF);
+                const auto record = config && config->size >= sizeof(AVDOVIDecoderConfigurationRecord)
+                                        ? reinterpret_cast<const AVDOVIDecoderConfigurationRecord*>(config->data)
+                                        : nullptr;
+                if (video < 0 && record && (record->dv_profile == 5 || record->dv_profile == 8) &&
+                    record->rpu_present_flag && record->bl_present_flag && !record->el_present_flag)
                     video = int(i);
-                else
-                    stream->discard = AVDISCARD_ALL;
             }
-            check(video >= 0,
-                  kind == Kind::DolbyVision ? "single-layer Profile 5/8 stream required" : "HEVC stream required");
+            if (video < 0)
+                video = firstHevc;
+            for (unsigned i = 0; i < input->nb_streams; ++i)
+                if (int(i) != video)
+                    input->streams[i]->discard = AVDISCARD_ALL;
+            check(video >= 0, "HEVC stream required");
             const auto stream = input->streams[video];
             const auto parameters = stream->codecpar;
             // HVCC (MKV/MP4) uses length-prefixed NAL units; transport streams use start codes.
@@ -329,25 +352,25 @@ class BaseLayerMetadataReader
         positioned = false;
     }
 
-    // Static HDR10 values found in the stream SEI so far (HDR10+ reader only).
+    // Static HDR10 values found in the stream SEI so far.
     const StaticHdr& StreamStaticHdr() const
     {
         return staticHdr;
     }
 
-    // True once the stream has shown no metadata of this kind at its start.
+    // True once the stream has shown neither kind of metadata at its start.
     bool Absent() const
     {
         return absent;
     }
 
-    // Returns a metadata carrier (DOVI or HDR10+ frame side data) for the picture
-    // presented at target (100 ns stream time), or null if the file has none.
-    AVFrame* ForTime(LONGLONG target)
+    // Returns the metadata carriers for the picture presented at target (100 ns
+    // stream time); both null if the file has none for it.
+    Picture ForTime(LONGLONG target)
     {
         check(target >= 0, "nonnegative video time");
         if (absent)
-            return nullptr;
+            return {};
         if (!positioned || target < lastRequested - 10000 || target - lastRequested > 20000000)
             Seek(target);
         lastRequested = target;
@@ -355,25 +378,42 @@ class BaseLayerMetadataReader
         {
             while (!queue.empty() && queue.front().time < target - 10000)
             {
-                av_frame_free(&queue.front().metadata);
+                Free(queue.front());
                 queue.pop_front();
             }
             if (!queue.empty() && queue.front().time <= target + 10000)
             {
-                AVFrame* result = av_frame_alloc();
-                check(result != nullptr, "metadata carrier");
-                const int copied = av_frame_copy_props(result, queue.front().metadata);
-                if (copied < 0)
+                const auto copy = [](const AVFrame* from) -> AVFrame*
                 {
-                    av_frame_free(&result);
-                    avcheck(copied, "retain picture metadata");
+                    if (!from)
+                        return nullptr;
+                    AVFrame* result = av_frame_alloc();
+                    check(result != nullptr, "metadata carrier");
+                    const int copied = av_frame_copy_props(result, from);
+                    if (copied < 0)
+                    {
+                        av_frame_free(&result);
+                        avcheck(copied, "retain picture metadata");
+                    }
+                    return result;
+                };
+                Picture result;
+                result.dovi = copy(queue.front().dovi);
+                try
+                {
+                    result.hdr10Plus = copy(queue.front().hdr10Plus);
+                }
+                catch (...)
+                {
+                    av_frame_free(&result.dovi);
+                    throw;
                 }
                 return result;
             }
             // Later pictures can precede this one in decode order: read half a
             // second ahead before concluding that this picture has no metadata.
             if (absent || newest > target + 5000000 || ++reads > 512 || !ReadOne())
-                return nullptr;
+                return {};
         }
     }
 };

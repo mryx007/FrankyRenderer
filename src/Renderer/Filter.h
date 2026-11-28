@@ -235,7 +235,7 @@ class Renderer final : public CBaseVideoRenderer,
     // start until DoRenderSample applies it.
     std::mutex fileMetadataLock;
     std::map<REFERENCE_TIME, FileMetadata> fileMetadata;
-    bool LookupFileMetadata(IMediaSample*, bool hdr, FileMetadata&);
+    bool LookupFileMetadata(IMediaSample*, const VideoFrame&, FileMetadata&);
     void ClearFileMetadata();
     void SetPreviewed(IMediaSample*);
     bool TakePreviewed(IMediaSample*);

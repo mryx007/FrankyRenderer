@@ -80,7 +80,9 @@ static void ApplyFileMetadata(const FileMetadata& metadata, VideoFrame& frame, b
     if (dolbyVision && !frame.dovi && !metadata.dovi.empty())
         ApplyDoviSideData(metadata.dovi, frame);
     auto& hdr = frame.color.hdr;
-    if (!frame.dovi && !metadata.hdr10Plus.empty() && !(hdr.scene_avg > 0))
+    // HDR10+ also beside Dolby Vision, as a decoder delivers both; Dolby Vision's
+    // own luminance values take precedence in libplacebo.
+    if (!metadata.hdr10Plus.empty() && !(hdr.scene_avg > 0))
         ApplyHdr10PlusSideData(metadata.hdr10Plus, frame);
     if (!pl_color_transfer_is_hdr(frame.color.transfer))
         return;
@@ -1713,8 +1715,7 @@ HRESULT Renderer::Receive(IMediaSample* sample)
         }
         // Read file metadata now, ahead of the presentation time, not in DoRenderSample.
         FileMetadata fromFile;
-        if (!reconstructed && timed &&
-            LookupFileMetadata(sample, pl_color_transfer_is_hdr(current.frame.color.transfer), fromFile))
+        if (!reconstructed && timed && LookupFileMetadata(sample, current.frame, fromFile))
         {
             std::lock_guard guard(fileMetadataLock);
             fileMetadata[start] = std::move(fromFile);
@@ -1803,7 +1804,7 @@ HRESULT Renderer::Receive(IMediaSample* sample)
             const bool dolbyVision = KeepDolbyVision(input.frame);
             ReadHdrSideData(sample, input.frame, dolbyVision);
             FileMetadata fromFile;
-            if (LookupFileMetadata(sample, pl_color_transfer_is_hdr(input.frame.color.transfer), fromFile))
+            if (LookupFileMetadata(sample, input.frame, fromFile))
                 ApplyFileMetadata(fromFile, input.frame, dolbyVision);
         }
         const auto source = dv.SourceInfo();
@@ -2306,8 +2307,9 @@ void Renderer::SetPreviewed(IMediaSample* sample)
     previewed = sample;
 }
 
-bool Renderer::LookupFileMetadata(IMediaSample* sample, bool hdr, FileMetadata& out)
+bool Renderer::LookupFileMetadata(IMediaSample* sample, const VideoFrame& frame, FileMetadata& out)
 {
+    const bool hdr = pl_color_transfer_is_hdr(frame.color.transfer);
     // Only for decoders that pass pictures without their HDR metadata.
     REFERENCE_TIME start = 0, stop = 0;
     if (FAILED(sample->GetTime(&start, &stop)))
@@ -2324,11 +2326,13 @@ bool Renderer::LookupFileMetadata(IMediaSample* sample, bool hdr, FileMetadata& 
     // 8-bit SDR pictures carry neither Dolby Vision nor HDR: leave the file alone.
     if (!deep && !hdr)
         return false;
-    const bool decoderDovi = HasDoviSideData(sample);
-    if (!decoderDovi)
-        dv.SingleLayerMetadata(m_pGraph, upstream.Get(), start, base, out.dovi);
-    if (hdr && out.dovi.empty() && !decoderDovi && !HasHdr10PlusSideData(sample))
-        dv.Hdr10PlusMetadata(m_pGraph, upstream.Get(), start, base, out.hdr10Plus);
+    // Dolby Vision only where it is used; HDR10+ also beside it, read in the
+    // same pass, so switching Dolby Vision off finds it at once.
+    const bool dovi = !HasDoviSideData(sample) && KeepDolbyVision(frame);
+    const bool hdr10Plus = hdr && !HasHdr10PlusSideData(sample);
+    if (dovi || hdr10Plus)
+        dv.FileMetadata(
+            m_pGraph, upstream.Get(), start, base, dovi ? &out.dovi : nullptr, hdr10Plus ? &out.hdr10Plus : nullptr);
     if (hdr)
         out.container = dv.StaticHdrInfo();
     return !out.dovi.empty() || !out.hdr10Plus.empty() || out.container.mastering || out.container.light;
