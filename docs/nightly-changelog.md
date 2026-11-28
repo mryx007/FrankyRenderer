@@ -1,1 +1,2 @@
 - Added CPU Queue and GPU Queue (General > Output); removed Max Frames in Flight.
+- Fixed a coloured line at the right edge of some videos with D3D11 decoding.

@@ -403,6 +403,85 @@ bool RenderImported(const Source& s, const RenderSettings& settings, Result& out
     return Read(b, out, pq, [&] { return b.Present(); });
 }
 
+// A decoder texture wider than the picture (3840 for a 3832 picture): the
+// extra columns are filled with an extreme colour. Returns the average of the
+// picture's last output columns, which must not take that colour in.
+bool RenderPaddedEdge(const Source& s, const RenderSettings& settings, int pad, double edge[3])
+{
+    PlaceboBackend b;
+    if (FAILED(b.SetSettings(settings)) || FAILED(b.SetWindow(g_window)))
+        return false;
+    ID3D11Device* device = b.EnsureDevice();
+    if (!device)
+        return false;
+    const auto l = Layout(s.format);
+    int stride = 0;
+    const auto data = Picture(s, stride);
+    const int wide = Width + pad, wideStride = wide * l.bytes;
+    std::vector<uint8_t> padded(size_t(wideStride) * Height * 3 / 2);
+    const uint32_t black = 16u << (l.depth - 8), extreme = (1u << l.depth) - 1;
+    for (int y = 0; y < Height * 3 / 2; ++y)
+    {
+        memcpy(padded.data() + size_t(y) * wideStride, data.data() + size_t(y) * stride, size_t(Width) * l.bytes);
+        for (int x = Width; x < wide; ++x)
+            Put(padded,
+                size_t(y) * wideStride + size_t(x) * l.bytes,
+                l.bytes,
+                (y < Height ? black : extreme) << l.shift);
+    }
+    D3D11_TEXTURE2D_DESC desc = {};
+    desc.Width = wide;
+    desc.Height = Height;
+    desc.MipLevels = desc.ArraySize = 1;
+    desc.Format = s.format == PixelFormat::P010 ? DXGI_FORMAT_P010 : DXGI_FORMAT_NV12;
+    desc.SampleDesc.Count = 1;
+    desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+    D3D11_SUBRESOURCE_DATA init = {padded.data(), UINT(wideStride), 0};
+    ComPtr<ID3D11Texture2D> texture;
+    if (FAILED(device->CreateTexture2D(&desc, &init, &texture)) ||
+        FAILED(b.Import(Frame(s, wideStride), texture.Get(), 0)))
+        return false;
+    bool ok = false;
+    b.SetPresentProbeForTest(
+        [&](ID3D11Texture2D* output)
+        {
+            ComPtr<ID3D11Device> dev;
+            output->GetDevice(&dev);
+            ComPtr<ID3D11DeviceContext> context;
+            dev->GetImmediateContext(&context);
+            D3D11_TEXTURE2D_DESC d;
+            output->GetDesc(&d);
+            if (d.Format != DXGI_FORMAT_R10G10B10A2_UNORM)
+                return;
+            d.Usage = D3D11_USAGE_STAGING;
+            d.BindFlags = 0;
+            d.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+            d.MiscFlags = 0;
+            ComPtr<ID3D11Texture2D> staging;
+            D3D11_MAPPED_SUBRESOURCE map = {};
+            if (FAILED(dev->CreateTexture2D(&d, nullptr, &staging)))
+                return;
+            context->CopyResource(staging.Get(), output);
+            if (FAILED(context->Map(staging.Get(), 0, D3D11_MAP_READ, 0, &map)))
+                return;
+            int n = 0;
+            edge[0] = edge[1] = edge[2] = 0;
+            for (UINT row = d.Height / 4; row < d.Height * 3 / 4; ++row)
+            {
+                const auto* line =
+                    reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(map.pData) + map.RowPitch * row);
+                for (UINT x = d.Width - 2; x < d.Width; ++x, ++n)
+                    for (int i = 0; i < 3; ++i)
+                        edge[i] += ((line[x] >> (10 * i)) & 1023) / 1023.0;
+            }
+            for (int i = 0; i < 3; ++i)
+                edge[i] /= n;
+            context->Unmap(staging.Get(), 0);
+            ok = true;
+        });
+    return SUCCEEDED(b.Present()) && ok;
+}
+
 // Smooth Motion: a blend halfway between two identical frames.
 bool RenderMixed(const Source& s, const RenderSettings& settings, Result& out)
 {
@@ -564,6 +643,29 @@ int main()
             continue;
         }
         Compare(name + " vs upload", uploaded, imported);
+    }
+
+    // Decoder padding right of the picture (a 3832 wide picture in a 3840
+    // texture) must not reach the picture's edge through a wide chroma filter.
+    for (auto format : {PixelFormat::NV12, PixelFormat::P010})
+    {
+        Source s;
+        s.format = format;
+        auto wideChroma = settings;
+        wideChroma.chromaUpscaler = "ewa_lanczos";
+        double exact[3] = {}, padded[3] = {};
+        const std::string name = std::string("D3D11 texture padding, ") + Layout(format).name;
+        if (!RenderPaddedEdge(s, wideChroma, 0, exact) || !RenderPaddedEdge(s, wideChroma, 16, padded))
+        {
+            Skip(name, "texture not available");
+            continue;
+        }
+        double worst = 0;
+        for (int i = 0; i < 3; ++i)
+            worst = std::max(worst, std::abs(exact[i] - padded[i]));
+        const bool failed = worst > .004;
+        printf("%s %-46s right edge diff %.4f\n", failed ? "FAIL" : "PASS", name.c_str(), worst);
+        g_failures += failed;
     }
 
     // Smooth Motion and deinterlacing must not change a still picture.

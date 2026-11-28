@@ -3544,13 +3544,22 @@ HRESULT PlaceboBackend::Import(const VideoFrame& frame, ID3D11Texture2D* texture
         return E_INVALIDARG;
     if (!semi && !packed && !y410 && !y416 && !rgb8 && !rgb16)
         return VFW_E_TYPE_NOT_ACCEPTED;
+    // Decoder textures are often wider or taller than the picture (3840 wide
+    // for a 3832 picture); the extra columns hold no picture. Copy only the
+    // picture, so filters reading neighbours (chroma scalers, KrigBilateral)
+    // end at its edge instead of pulling the padding's colour in.
+    const UINT visibleW = std::min<UINT>(desc.Width, UINT(frame.width) + (layout.chromaX ? UINT(frame.width) & 1 : 0));
+    const UINT visibleH =
+        std::min<UINT>(desc.Height, UINT(frame.height) + (layout.chromaY ? UINT(frame.height) & 1 : 0));
     D3D11_TEXTURE2D_DESC own = {};
     if (s.copy)
         s.copy->GetDesc(&own);
-    if (!s.copy || own.Width != desc.Width || own.Height != desc.Height || own.Format != desc.Format)
+    if (!s.copy || own.Width != visibleW || own.Height != visibleH || own.Format != desc.Format)
     {
         s.ClearFrame();
         own = desc;
+        own.Width = visibleW;
+        own.Height = visibleH;
         own.ArraySize = 1;
         own.MipLevels = 1;
         own.Usage = D3D11_USAGE_DEFAULT;
@@ -3571,8 +3580,9 @@ HRESULT PlaceboBackend::Import(const VideoFrame& frame, ID3D11Texture2D* texture
             return HRESULT_FROM_WIN32(ERROR_TIMEOUT);
         held = true;
     }
+    const D3D11_BOX visible = {0, 0, 0, visibleW, visibleH, 1};
     s.context->CopySubresourceRegion(
-        s.copy.Get(), 0, 0, 0, 0, texture, D3D11CalcSubresource(0, slice, desc.MipLevels), nullptr);
+        s.copy.Get(), 0, 0, 0, 0, texture, D3D11CalcSubresource(0, slice, desc.MipLevels), &visible);
     s.context->Flush();
     if (held)
         ReleaseMutex(s.decoderMutex);
@@ -3597,8 +3607,8 @@ HRESULT PlaceboBackend::Import(const VideoFrame& frame, ID3D11Texture2D* texture
                 wrap.tex = s.copy.Get();
                 wrap.fmt = type == DXGI_FORMAT_NV12 ? (i ? DXGI_FORMAT_R8G8_UNORM : DXGI_FORMAT_R8_UNORM)
                                                     : (i ? DXGI_FORMAT_R16G16_UNORM : DXGI_FORMAT_R16_UNORM);
-                wrap.w = desc.Width / (i ? 2 : 1);
-                wrap.h = desc.Height / (i ? 2 : 1);
+                wrap.w = visibleW / (i ? 2 : 1);
+                wrap.h = visibleH / (i ? 2 : 1);
                 s.planes[i] = pl_d3d11_wrap(s.d3d->gpu, &wrap);
                 if (!s.planes[i])
                 {
@@ -3627,8 +3637,8 @@ HRESULT PlaceboBackend::Import(const VideoFrame& frame, ID3D11Texture2D* texture
             if (y410 || y416)
             {
                 wrap.fmt = y410 ? DXGI_FORMAT_R10G10B10A2_UNORM : DXGI_FORMAT_R16G16B16A16_UNORM;
-                wrap.w = desc.Width;
-                wrap.h = desc.Height;
+                wrap.w = visibleW;
+                wrap.h = visibleH;
             }
             s.planes[0] = pl_d3d11_wrap(s.d3d->gpu, &wrap);
             if (!s.planes[0])
