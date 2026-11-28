@@ -1,4 +1,6 @@
 - Added CPU Queue and GPU Queue (General > Output); removed Max Frames in Flight.
 - Fixed a coloured line at the right edge of some videos with D3D11 decoding.
 - Fixed HDR10+ from LAV Video being ignored.
-- Fixed HDR10+ being ignored with Dolby Vision off when the decoder passes no metadata.
+- Fixed HDR10+ being ignored with Dolby Vision off when the decoder passes no metadata (e.g. MPC-BE's own decoder).
+- Dolby Vision and HDR10+ are now read from the file together, in one pass.
+- Ctrl+J shows the Dolby Vision sub-profile (8.1, 8.2, 8.4) and an HDR10+ base layer.
