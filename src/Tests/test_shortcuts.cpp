@@ -69,10 +69,11 @@ int main()
                 {
                     if (!CustomShortcuts::Usable(c) || !c.Enabled())
                         continue;
+                    Custom unused;
                     auto& slot = c.kind == ControlKind::Toggle                               ? toggle
                                  : c.kind == ControlKind::Choice && c.choices.size() > 2     ? choice
                                  : c.kind == ControlKind::SliderFloat && c.maxVal > c.minVal ? number
-                                                                                             : toggle;
+                                                                                             : unused;
                     if (slot.name.empty())
                         slot = {0, CustomMode::Toggle, 0, page.name, card.title, c.name};
                 }
