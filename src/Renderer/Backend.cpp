@@ -1548,8 +1548,12 @@ struct PlaceboBackend::State
                     off << dot << L"Profile " << description.dvSource.profile;
             }
             else
-                AppendDolbyVisionStatus(
-                    dv, description.dvSource, bool(image.repr.dovi), description.dvLayered, output.color);
+                AppendDolbyVisionStatus(dv,
+                                        description.dvSource,
+                                        bool(image.repr.dovi),
+                                        description.dvLayered,
+                                        output.color,
+                                        pl_hdr_metadata_contains(&description.color.hdr, PL_HDR_METADATA_HDR10PLUS));
             std::wistringstream lines(dv.str());
             for (std::wstring line; std::getline(lines, line);)
             {

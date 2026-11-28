@@ -226,6 +226,7 @@ struct DvProcessor::State
                     source.present = record->rpu_present_flag != 0;
                     source.profile = record->dv_profile;
                     source.hdr10Base = record->dv_profile == 7 || record->dv_bl_signal_compatibility_id == 1;
+                    source.compatibility = record->dv_bl_signal_compatibility_id;
                     profile7 |= record->dv_profile == 7 && record->el_present_flag && record->rpu_present_flag;
                 }
                 if (!profile7 && BlurayLayers(context).second >= 0)
