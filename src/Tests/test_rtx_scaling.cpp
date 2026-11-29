@@ -73,7 +73,7 @@ int main()
                 const auto before = scaling.Evaluations();
                 auto processed = scaling.Get(d3d, context.Get(), source, 123, 1920, 1080, pl_render_default_params);
                 if (hdr)
-                    Require(scaling.Status().find(L"prepared") != std::wstring::npos,
+                    Require(scaling.Detail().find(L"prepared") != std::wstring::npos,
                             "prepared HDR picture goes to the driver as P010");
                 if (!processed)
                     wprintf(L"RTX status: %ls\n", scaling.Status().c_str());
@@ -230,7 +230,7 @@ int main()
                     Require(actual.Format == DXGI_FORMAT_R10G10B10A2_UNORM &&
                                 int(actual.Width) == (upscale ? 1920 : w) && int(actual.Height) == (upscale ? 1080 : h),
                             "RTX Video HDR output format and size");
-                    Require(scaling.Status().starts_with(upscale ? L"Super Resolution + HDR" : L"HDR ·"),
+                    Require(scaling.Detail().starts_with(upscale ? L"Super Resolution + HDR" : L"HDR ·"),
                             "RTX Video HDR status");
                     actual.Usage = D3D11_USAGE_STAGING;
                     actual.BindFlags = actual.MiscFlags = 0;
@@ -429,7 +429,7 @@ int main()
             // SDR ones are prepared as 10-bit RGB (the driver's YCbCr
             // conversion is off), and every output has 10 bits.
             Require(scaling.DecoderPicture() == hdrSource &&
-                        scaling.Status().find(hdrSource ? L"decoder picture" : L"prepared") != std::wstring::npos,
+                        scaling.Detail().find(hdrSource ? L"decoder picture" : L"prepared") != std::wstring::npos,
                     "HDR decoder pictures direct, SDR ones prepared");
             D3D11_TEXTURE2D_DESC actual;
             processed->pixels->GetDesc(&actual);
@@ -479,6 +479,11 @@ int main()
                     wprintf(L"RTX status: %ls\n", scaling.Status().c_str());
                 Require(bool(hdr) && scaling.Status().find(L"Super Resolution + HDR") != std::wstring::npos,
                         "RTX Video HDR on the decoder picture");
+                // The statistics show the mode alone; the path stays in Detail.
+                Require(scaling.Status().find(L"decoder picture") == std::wstring::npos &&
+                            scaling.Status().find(L"prepared") == std::wstring::npos &&
+                            scaling.Detail().find(L"decoder picture") != std::wstring::npos,
+                        "short RTX status in the statistics");
                 D3D11_TEXTURE2D_DESC hdrDesc;
                 hdr->pixels->GetDesc(&hdrDesc);
                 hdrDesc.Usage = D3D11_USAGE_STAGING;
@@ -573,7 +578,7 @@ int main()
                 if (!lifted)
                     wprintf(L"RTX status: %ls\n", scaling.Status().c_str());
                 Require(bool(lifted) && !scaling.DecoderPicture() &&
-                            scaling.Status().find(L"shaders first") != std::wstring::npos,
+                            scaling.Detail().find(L"shaders first") != std::wstring::npos,
                         "a LUMA shader takes the conversion pass");
                 const int liftedCode = centre(lifted);
                 const auto evaluations = scaling.Evaluations();
@@ -669,7 +674,7 @@ int main()
                 const size_t warmed = pl_cache_size(cache);
                 Require(warmed > before, "the warm-up adds the compiled conversion pass");
                 auto shaded = get(hook, 61, 7);
-                Require(bool(shaded) && fresh.Status().find(L"shaders first") != std::wstring::npos,
+                Require(bool(shaded) && fresh.Detail().find(L"shaders first") != std::wstring::npos,
                         "RTX with the warmed-up shader");
                 printf("RTX %s conversion pass: warm-up cache %zu -> %zu bytes, first use -> %zu bytes\n",
                        hdrSource ? "P010 HDR10" : "NV12 SDR + HDR",
