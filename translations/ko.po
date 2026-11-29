@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FrankyRenderer\n"
-"PO-Revision-Date: 2026-11-27 03:50+0000\n"
+"PO-Revision-Date: 2026-11-29 12:28+0000\n"
 "Last-Translator: Hack茶ん <hackjjang@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/frankyrenderer/"
 "settings-menu/ko/>\n"
@@ -548,8 +548,8 @@ msgid ""
 "Language of this settings window. Automatic follows Windows; missing "
 "translations show English."
 msgstr ""
-"이 설정 창의 언어입니다. 자동으로 설정하면 Windows 설정을 따르며, 번역이 제공"
-"되지 않은 항목은 영어로 표시됩니다."
+"이 설정 창의 언어입니다. 자동으로 설정하면 윈도 설정을 따르며, 번역이 "
+"제공되지 않은 항목은 영어로 표시됩니다."
 
 #. Choice (General > Menu Appearance > Language)
 #. Menu text; keep %d and %s placeholders
@@ -913,7 +913,7 @@ msgstr "스케일링"
 #. Category description
 msgid ""
 "Built-in scaling filters, RTX Video Super Resolution and custom filters."
-msgstr "내장 스케일링 필터, RTX Video Super Resolution 및 커스텀 필터입니다."
+msgstr "내장 스케일링 필터, 초고해상도 영상 개선 및 커스텀 필터입니다."
 
 #. Tab (Scaling)
 #. Section heading (Scaling)
@@ -1230,7 +1230,7 @@ msgstr ""
 #. Setting name (Scaling > RTX Video Super Resolution)
 #. Setting name (Shortcuts > )
 msgid "RTX Video Super Resolution"
-msgstr "RTX Video Super Resolution"
+msgstr "초고해상도 영상 개선"
 
 #. Section description (Scaling > RTX Video Super Resolution)
 msgid "Enable Super Resolution in the NVIDIA app first. Quality is set there."
@@ -2072,15 +2072,15 @@ msgstr "색역 외 영역 강조 표시"
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "RTX Video HDR"
-msgstr "RTX Video HDR"
+msgstr "초고해상도 영상 HDR"
 
 #. Setting description (HDR > HDR Output > RTX Video HDR)
 msgid ""
 "AI conversion of SDR to HDR by the NVIDIA driver. Needs Windows HDR, an RTX "
 "GPU and RTX Video HDR in the NVIDIA app."
 msgstr ""
-"엔비디아 드라이버를 통한 AI 기반 SDR-HDR 변환입니다. 윈도 HDR, RTX GPU, 그리"
-"고 엔비디아 앱의 RTX Video HDR이 필요합니다."
+"엔비디아 드라이버를 통한 AI 기반 SDR-HDR 변환입니다. 윈도 HDR, RTX GPU, "
+"그리고 엔비디아 앱의 초고해상도 영상 HDR이 필요합니다."
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )

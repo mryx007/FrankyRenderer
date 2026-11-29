@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FrankyRenderer\n"
-"PO-Revision-Date: 2026-11-20 23:53+0000\n"
+"PO-Revision-Date: 2026-11-29 12:28+0000\n"
 "Last-Translator: HMPT <hmpt@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/frankyrenderer/settings-menu/zh_Hans/>\n"
@@ -154,7 +154,7 @@ msgstr "CPU 队列"
 msgid ""
 "Decoded pictures kept ready. More smooths over decoder hiccups but uses more "
 "memory."
-msgstr "预先准备好的已解码画面。越多越能缓冲解码器的卡顿，但占用更多内存。"
+msgstr "预先缓存已解码的图片。可以减少解码器卡顿造成的影响，但会占用更多内存。"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
