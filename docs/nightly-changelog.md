@@ -1,4 +1,8 @@
 - Added CPU Queue and GPU Queue (General > Output); removed Max Frames in Flight.
+- Fixed RGB video sometimes turning upside down after seeking or pausing.
+- Fixed the tone-mapping target and the Ctrl+J signal after Windows HDR was switched on automatically.
+- Ctrl+J shows the scaler that really runs after a scaling shader and marks shaders that are off at the current size.
+- Fixed the search field text changing size and position when clicking out of it.
 - Fixed a coloured line at the right edge of some videos with D3D11 decoding.
 - Fixed HDR10+ from LAV Video being ignored.
 - Fixed HDR10+ being ignored with Dolby Vision off when the decoder passes no metadata (e.g. MPC-BE's own decoder).

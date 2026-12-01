@@ -7,6 +7,7 @@
 #include <map>
 #include <mutex>
 #include <string>
+#include <string_view>
 #include <vector>
 
 inline std::string ReadUserShaderFile(const std::filesystem::path& path)
@@ -59,7 +60,25 @@ struct ShaderFileTraits
 {
     int stage = ShaderStageUnknown;
     bool scales = false;
+    // The //!DESC names of its passes; libplacebo reports a pass by this name.
+    std::vector<std::string> passes;
 };
+
+inline std::vector<std::string> ShaderPassNamesOfSource(std::string_view source)
+{
+    std::vector<std::string> names;
+    for (size_t at = source.find("//!DESC"); at != std::string_view::npos; at = source.find("//!DESC", at + 7))
+    {
+        auto line = source.substr(at + 7, source.find('\n', at) - at - 7);
+        const auto first = line.find_first_not_of(" \t\r");
+        if (first == std::string_view::npos)
+            continue;
+        line = line.substr(first, line.find_last_not_of(" \t\r") - first + 1);
+        if (std::find(names.begin(), names.end(), line) == names.end())
+            names.emplace_back(line);
+    }
+    return names;
+}
 
 // A shader's stage and whether it scales, read from its file once
 // (Settings/ShaderCatalog.h).
@@ -80,7 +99,8 @@ inline ShaderFileTraits ShaderTraits(int id)
             return found->second;
     }
     const auto source = LoadUserShaderSource(id);
-    const ShaderFileTraits traits{ShaderStageOfSource(source), ShaderScalesOfSource(source)};
+    const ShaderFileTraits traits{
+        ShaderStageOfSource(source), ShaderScalesOfSource(source), ShaderPassNamesOfSource(source)};
     std::lock_guard guard(lock);
     known[key] = traits;
     return traits;

@@ -11,6 +11,9 @@
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
+#include <string>
+#include <utility>
 #include <vector>
 using Microsoft::WRL::ComPtr;
 
@@ -136,5 +139,70 @@ int main()
     // A shader compile takes several hundred milliseconds; a refresh or two is fine.
     Check(worst < 100, "nearby and known sizes wait for no shader compile");
     puts("PASS nearby and known window sizes without shader compile stalls");
+
+    // Issue #62: with a 2x shader Ctrl+J names the scaler that really runs on
+    // the shader's output, not the one the source size alone would need.
+    {
+        HWND window = CreateWindowExW(
+            0, wc.lpszClassName, L"Shader scaling", WS_POPUP, 0, 0, 1280, 720, nullptr, nullptr, wc.hInstance, nullptr);
+        Check(window != nullptr, "hidden test window");
+        int fsrcnnx = 0;
+        while (fsrcnnx < ShaderCount && strcmp(ShaderCatalog[fsrcnnx].file, "FSRCNNX_x2_8_0_4_1.glsl"))
+            ++fsrcnnx;
+        Check(fsrcnnx < ShaderCount, "FSRCNNX listed");
+        PlaceboBackend b;
+        RenderSettings s;
+        s.userShaders.shaders[fsrcnnx].enabled = 1;
+        Check(SUCCEEDED(b.SetSettings(s)), "settings");
+        Check(SUCCEEDED(b.SetWindow(window)), "window");
+        Check(b.EnsureDevice() != nullptr, "device");
+        b.ShowStatistics(true);
+        VideoFrame f;
+        f.width = 1920;
+        f.height = 1080;
+        f.stride = 1920;
+        f.format = PixelFormat::NV12;
+        f.color = pl_color_space_bt709;
+        std::vector<uint8_t> data(1920 * 1080 * 3 / 2, 128);
+        for (size_t i = 0; i < 1920 * 1080; i++)
+            data[i] = uint8_t(16 + i * 13 % 219);
+        const auto show = [&](int w, int h)
+        {
+            SetWindowPos(window, nullptr, 0, 0, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
+            std::wstring text;
+            // The shader is prepared on a worker first, then runs.
+            for (int i = 0; i < 300; i++)
+            {
+                Check(SUCCEEDED(b.Upload(f, data.data(), data.size())), "upload");
+                Check(SUCCEEDED(b.Present()), "present");
+                text = b.StatisticsSnapshot();
+                if (i > 30 && text.find(L"(preparing)") == text.npos && text.find(L"FSRCNNX") != text.npos)
+                    break;
+                Sleep(20);
+            }
+            const auto at = text.find(L"Image\t");
+            const auto line = at == text.npos ? std::wstring() : text.substr(at, text.find(L'\n', at) - at);
+            const auto shaders = text.find(L"Shaders\t");
+            const auto list =
+                shaders == text.npos ? std::wstring() : text.substr(shaders, text.find(L'\n', shaders) - shaders);
+            printf("1080p in %dx%d: %ls | %ls\n", w, h, line.c_str(), list.c_str());
+            return std::pair{line, list};
+        };
+        auto [exact, exactShaders] = show(3840, 2160);
+        Check(exact.find(L"Upscaler: skipped (done by shader)") != exact.npos,
+              "shader output at the window size: scaler skipped");
+        Check(exactShaders.find(L"(off at this size)") == exactShaders.npos, "the shader ran");
+        auto [over, overShaders] = show(2560, 1440);
+        Check(over.find(L"Downscaler: ") != over.npos && over.find(L"skipped") == over.npos,
+              "shader output above the window size: downscaler");
+        auto [little, littleShaders] = show(2048, 1152);
+        Check(little.find(L"Upscaler: ") != little.npos && little.find(L"skipped") == little.npos,
+              "small enlargement: upscaler");
+        Check(littleShaders.find(L"FSRCNNX 2x (off at this size)") != littleShaders.npos,
+              "below 1.2x the shader does not run");
+        b.SetWindow(nullptr);
+        DestroyWindow(window);
+    }
+    puts("PASS Ctrl+J names the scaler that runs after a scaling shader");
     return 0;
 }
