@@ -302,6 +302,17 @@ STDMETHODIMP DecoderPin::ReceiveConnection(IPin* connector, const AM_MEDIA_TYPE*
         if (hr == S_OK)
             hr = CBaseInputPin::SetMediaType(&changed);
     }
+    // Ask for top-down rows again with the new type. DirectVobSub refuses a
+    // request with the old size (it extends 1080 to 1440 lines), then
+    // reconnects with a positive height while still writing top row first
+    // (issue 64).
+    if (hr == S_OK)
+    {
+        RequestTopDown(connector);
+        CAutoLock guard(m_pLock);
+        if (wantTopDown && ownAllocator && m_pAllocator == static_cast<IMemAllocator*>(ownAllocator))
+            ownAllocator->SetPendingType(topDown);
+    }
     // The renderer takes the type with the first picture after the queued ones.
     if (hr == S_OK)
     {

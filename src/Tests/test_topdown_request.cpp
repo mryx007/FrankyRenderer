@@ -68,6 +68,10 @@ class Source final : public CBaseFilter
         int height = Size;
         // Answer the top-down request with S_FALSE, as DirectVobSub does.
         bool refuseTopDown = false;
+        // Like DirectVobSub extending to 4:3: refuse top-down only at the
+        // old size, and write the top row first even under a positive height
+        // until a buffer brings the top-down type (issue 64).
+        bool likeVobSub = false;
 
         Output(Source* source, CCritSec* lock, HRESULT* hr)
             : CBaseOutputPin(NAME("Top-down test output"), source, lock, hr, L"Output")
@@ -82,6 +86,8 @@ class Source final : public CBaseFilter
             if (!info || mt->subtype != MEDIASUBTYPE_RGB32 || info->bmiHeader.biWidth != Size ||
                 (std::abs(info->bmiHeader.biHeight) != Size && std::abs(info->bmiHeader.biHeight) != Tall))
                 return VFW_E_TYPE_NOT_ACCEPTED;
+            if (likeVobSub && info->bmiHeader.biHeight == -Size)
+                return S_FALSE;
             return refuseTopDown && info->bmiHeader.biHeight < 0 ? S_FALSE : S_OK;
         }
 
@@ -136,7 +142,7 @@ class Source final : public CBaseFilter
             Check(sample->GetPointer(&data), "video data");
             for (int row = 0; row < height; ++row)
             {
-                const int line = topDown ? row : height - 1 - row;
+                const int line = topDown || likeVobSub ? row : height - 1 - row;
                 const bool top = line < height / 2;
                 for (int x = 0; x < Size; ++x)
                 {
@@ -186,7 +192,8 @@ bool RedOnTop(bool dropTyped, int& typed, int reconnect = 0)
     ComPtr<IBaseFilter> sourceRef;
     Check(source->QueryInterface(IID_PPV_ARGS(&sourceRef)), "source interface");
     source->output.dropTyped = dropTyped;
-    source->output.refuseTopDown = reconnect != 0;
+    source->output.refuseTopDown = reconnect == 1 || reconnect == 2;
+    source->output.likeVobSub = reconnect == 3;
     ComPtr<IGraphBuilder> graph;
     Check(CoCreateInstance(CLSID_FilterGraph, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&graph)), "graph");
     Check(graph->AddFilter(sourceRef.Get(), L"Source"), "add source");
@@ -204,6 +211,7 @@ bool RedOnTop(bool dropTyped, int& typed, int reconnect = 0)
     if (reconnect)
     {
         Check(playback->Pause(), "pause");
+        // 3: DirectVobSub's case, a positive height for rows written top first.
         const CMediaType taller = RgbType(reconnect == 2 ? -Tall : Tall);
         Check(renderer->GetPin(0)->ReceiveConnection(&source->output, &taller), "reconnect while paused");
         Check(source->output.SetMediaType(&taller), "source takes the taller type");
@@ -260,5 +268,8 @@ int main()
     puts("PASS reconnect while paused, bottom-up: picture upright");
     Require(RedOnTop(false, typed, 2), "reconnect while paused to a taller top-down picture: upright");
     puts("PASS reconnect while paused, top-down: picture upright");
+    Require(RedOnTop(false, typed, 3), "DirectVobSub refuses top-down at the old size, reconnects taller: upright");
+    Require(typed >= 1, "the renderer asks for top-down again after the reconnect");
+    puts("PASS top-down asked again after a reconnect (DirectVobSub extending to 4:3): picture upright");
     return 0;
 }

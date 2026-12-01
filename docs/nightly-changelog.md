@@ -1,4 +1,5 @@
 - Added CPU Queue and GPU Queue (General > Output); removed Max Frames in Flight.
+- Fixed RGB video turning upside down with DirectVobSub when it extends or changes the picture size.
 - Fixed RGB video sometimes turning upside down after seeking or pausing.
 - Fixed the tone-mapping target and the Ctrl+J signal after Windows HDR was switched on automatically.
 - Ctrl+J shows the scaler that really runs after a scaling shader and marks shaders that are off at the current size.
