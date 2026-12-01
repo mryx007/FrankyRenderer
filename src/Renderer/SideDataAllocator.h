@@ -59,6 +59,13 @@ class SideDataAllocator final : public CMemAllocator
         hasPending = true;
     }
 
+    // A picture with a type reached the renderer: the upstream filter knows.
+    void ClearPendingType()
+    {
+        CAutoLock guard(this);
+        hasPending = false;
+    }
+
     // Makes every buffer hold at least this many bytes, for a filter that
     // reconnects with a larger picture. Fails while buffers are still in use.
     HRESULT Grow(long bytes)
@@ -86,9 +93,12 @@ class SideDataAllocator final : public CMemAllocator
         HRESULT hr = CMemAllocator::GetBuffer(sample, start, end, flags);
         if (FAILED(hr) || !sample || !*sample)
             return hr;
+        // Every buffer brings the type until a picture with it arrives: the
+        // filter may switch on a buffer that a flush then drops, and the
+        // renderer would never learn the new row order (issue 64).
         CAutoLock guard(this);
-        if (hasPending && SUCCEEDED((*sample)->SetMediaType(&pending)))
-            hasPending = false;
+        if (hasPending)
+            (*sample)->SetMediaType(&pending);
         return hr;
     }
 };

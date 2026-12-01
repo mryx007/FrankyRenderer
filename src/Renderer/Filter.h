@@ -58,6 +58,8 @@ class DecoderPin final : public CRendererInputPin,
     // after loading a new script, and give up playback if that is refused.
     STDMETHODIMP ReceiveConnection(IPin*, const AM_MEDIA_TYPE*) override;
     bool TakeReconnected(CMediaType& type);
+    // A picture brought its type: stop handing the top-down request out.
+    void TypeArrived();
     STDMETHODIMP NotifyAllocator(IMemAllocator*, BOOL) override;
     DECLARE_IUNKNOWN
     STDMETHODIMP NonDelegatingQueryInterface(REFIID, void**) override;

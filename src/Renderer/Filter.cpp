@@ -335,6 +335,12 @@ bool DecoderPin::TakeReconnected(CMediaType& type)
     return true;
 }
 
+void DecoderPin::TypeArrived()
+{
+    if (ownAllocator)
+        ownAllocator->ClearPendingType();
+}
+
 STDMETHODIMP DecoderPin::NotifyAllocator(IMemAllocator* allocator, BOOL readOnly)
 {
     HRESULT hr = CRendererInputPin::NotifyAllocator(allocator, readOnly);
@@ -355,6 +361,7 @@ HRESULT DecoderPin::BreakConnect()
     {
         nativeDecoder = false;
         wantTopDown = false;
+        TypeArrived();
         std::lock_guard lock(reconnectLock);
         hasReconnected = false;
     }
@@ -1607,6 +1614,7 @@ HRESULT Renderer::Receive(IMediaSample* sample)
     const bool hasReconnected = static_cast<DecoderPin*>(m_pInputPin)->TakeReconnected(reconnected);
     if (sample->GetMediaType(&changed) == S_OK && changed)
     {
+        static_cast<DecoderPin*>(m_pInputPin)->TypeArrived();
         CMediaType type(*changed);
         DeleteMediaType(changed);
         HRESULT hr = SetMediaType(&type);
