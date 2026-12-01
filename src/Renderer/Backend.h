@@ -174,6 +174,7 @@ class PlaceboBackend
     void SetGeometry(const RECT& source, const RECT& target);
     // The video window size the player set (IVideoWindow::SetWindowPosition).
     void SetHostWindowSize(int width, int height);
+    void SetProcAmp(float brightness, float contrast, float hue, float saturation);
     HRESULT SetRotation(int degrees);
     int Rotation() const;
     void SetFlip(bool mirror);

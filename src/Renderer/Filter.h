@@ -5,6 +5,8 @@
 #include <windows.h>
 #include "DirectShow/external/BaseClasses/streams.h"
 #include <d3d11.h>
+#include <d3d9.h>
+#include <evr9.h>
 #include "DirectShow/Include/ID3DVideoMemoryConfiguration.h"
 #include "DirectShow/Include/ISubRender11.h"
 #include "Renderer/XySubConsumer.h"
@@ -142,6 +144,8 @@ class Renderer final : public CBaseVideoRenderer,
                        public ISubRenderConsumer2,
                        public IPlaceboSettings,
                        public IPlaceboDiagnostics,
+                       public IMFGetService,
+                       public IMFVideoProcessor,
                        public IKsPropertySet,
                        public CExFilterConfigImpl
 {
@@ -152,6 +156,7 @@ class Renderer final : public CBaseVideoRenderer,
     friend class VideoWindow;
     friend class VideoControl;
     PlaceboBackend backend;
+    DXVA2_ProcAmpValues procAmp = {{0, 0}, {0, 1}, {0, 0}, {0, 1}};
     DvProcessor dv;
     MediaFormat format;
     PlaceboSettings settings;
@@ -389,6 +394,60 @@ class Renderer final : public CBaseVideoRenderer,
     STDMETHODIMP Pause() override;
     HRESULT OnStartStreaming() override;
     STDMETHODIMP GetPages(CAUUID*) override;
+    STDMETHODIMP GetService(REFGUID, REFIID, void**) override;
+    STDMETHODIMP GetProcAmpRange(DWORD, DXVA2_ValueRange*) override;
+    STDMETHODIMP GetProcAmpValues(DWORD, DXVA2_ProcAmpValues*) override;
+    STDMETHODIMP SetProcAmpValues(DWORD, DXVA2_ProcAmpValues*) override;
+
+    STDMETHODIMP GetAvailableVideoProcessorModes(UINT* count, GUID** modes) override
+    {
+        if (count)
+            *count = 0;
+        if (modes)
+            *modes = nullptr;
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP GetVideoProcessorCaps(GUID*, DXVA2_VideoProcessorCaps*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP GetVideoProcessorMode(GUID*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP SetVideoProcessorMode(GUID*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP GetFilteringRange(DWORD, DXVA2_ValueRange*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP GetFilteringValue(DWORD, DXVA2_Fixed32*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP SetFilteringValue(DWORD, DXVA2_Fixed32*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP GetBackgroundColor(COLORREF*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP SetBackgroundColor(COLORREF) override
+    {
+        return E_NOTIMPL;
+    }
+
     // IKsPropertySet: AM_KSPROPSETID_FrameStep and copy protection.
     STDMETHODIMP Set(REFGUID, DWORD, LPVOID, DWORD, LPVOID, DWORD) override;
     STDMETHODIMP Get(REFGUID, DWORD, LPVOID, DWORD, LPVOID, DWORD, DWORD*) override;

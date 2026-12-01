@@ -19,6 +19,9 @@
 #include <wrl/client.h>
 #include <process.h>
 #include <dxgi1_2.h>
+#include <mferror.h>
+#include <numbers>
+#pragma comment(lib, "mfuuid.lib")
 #include <vector>
 #include <cstring>
 #include <algorithm>
@@ -1083,6 +1086,10 @@ STDMETHODIMP Renderer::NonDelegatingQueryInterface(REFIID id, void** out)
         return GetInterface(static_cast<IBasicVideo*>(control.get()), out);
     if (id == IID_IBasicVideo2 && control)
         return GetInterface(static_cast<IBasicVideo2*>(control.get()), out);
+    if (id == __uuidof(IMFGetService))
+        return GetInterface(static_cast<IMFGetService*>(this), out);
+    if (id == __uuidof(IMFVideoProcessor))
+        return GetInterface(static_cast<IMFVideoProcessor*>(this), out);
     if (id == IID_ISpecifyPropertyPages)
         return GetInterface(static_cast<ISpecifyPropertyPages*>(this), out);
     if (id == __uuidof(ISubRender11))
@@ -1107,6 +1114,83 @@ STDMETHODIMP Renderer::NonDelegatingQueryInterface(REFIID id, void** out)
         return pin ? pin->QueryInterface(id, out) : E_OUTOFMEMORY;
     }
     return CBaseVideoRenderer::NonDelegatingQueryInterface(id, out);
+}
+
+STDMETHODIMP Renderer::GetService(REFGUID service, REFIID id, void** out)
+{
+    if (!out)
+        return E_POINTER;
+    *out = nullptr;
+    if (service != MR_VIDEO_MIXER_SERVICE)
+        return MF_E_UNSUPPORTED_SERVICE;
+    return id == __uuidof(IMFVideoProcessor) ? QueryInterface(id, out) : E_NOINTERFACE;
+}
+
+static constexpr struct
+{
+    DWORD flag;
+    DXVA2_Fixed32 DXVA2_ProcAmpValues::* member;
+    float min, max, neutral, step;
+} procAmpControls[] = {
+    {DXVA2_ProcAmp_Brightness, &DXVA2_ProcAmpValues::Brightness, -100, 100, 0, 1},
+    {DXVA2_ProcAmp_Contrast, &DXVA2_ProcAmpValues::Contrast, 0, 2, 1, .01f},
+    {DXVA2_ProcAmp_Hue, &DXVA2_ProcAmpValues::Hue, -180, 180, 0, 1},
+    {DXVA2_ProcAmp_Saturation, &DXVA2_ProcAmpValues::Saturation, 0, 2, 1, .01f},
+};
+
+STDMETHODIMP Renderer::GetProcAmpRange(DWORD property, DXVA2_ValueRange* range)
+{
+    if (!range)
+        return E_POINTER;
+    for (const auto& c : procAmpControls)
+        if (property == c.flag)
+        {
+            *range = {DXVA2FloatToFixed(c.min),
+                      DXVA2FloatToFixed(c.max),
+                      DXVA2FloatToFixed(c.neutral),
+                      DXVA2FloatToFixed(c.step)};
+            return S_OK;
+        }
+    return E_INVALIDARG;
+}
+
+STDMETHODIMP Renderer::GetProcAmpValues(DWORD flags, DXVA2_ProcAmpValues* values)
+{
+    if (!values)
+        return E_POINTER;
+    if (!flags || (flags & ~DXVA2_ProcAmp_Mask))
+        return E_INVALIDARG;
+    CAutoLock guard(&m_InterfaceLock);
+    for (const auto& c : procAmpControls)
+        if (flags & c.flag)
+            values->*c.member = procAmp.*c.member;
+    return S_OK;
+}
+
+STDMETHODIMP Renderer::SetProcAmpValues(DWORD flags, DXVA2_ProcAmpValues* values)
+{
+    if (!values)
+        return E_POINTER;
+    if (!flags || (flags & ~DXVA2_ProcAmp_Mask))
+        return E_INVALIDARG;
+    CAutoLock guard(&m_InterfaceLock);
+    auto next = procAmp;
+    for (const auto& c : procAmpControls)
+        if (flags & c.flag)
+        {
+            const auto value = values->*c.member;
+            if (value.ll < DXVA2FloatToFixed(c.min).ll || value.ll > DXVA2FloatToFixed(c.max).ll)
+                return E_INVALIDARG;
+            next.*c.member = value;
+        }
+    if (!memcmp(&next, &procAmp, sizeof(next)))
+        return S_OK;
+    procAmp = next;
+    backend.SetProcAmp(DXVA2FixedToFloat(next.Brightness) / 100.f,
+                       DXVA2FixedToFloat(next.Contrast),
+                       DXVA2FixedToFloat(next.Hue) * (std::numbers::pi_v<float> / 180.f),
+                       DXVA2FixedToFloat(next.Saturation));
+    return Flt_SetBool("cmd_redraw", true);
 }
 
 HRESULT Renderer::CheckMediaType(const CMediaType* mt)
