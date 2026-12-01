@@ -15,6 +15,9 @@
 #include <atomic>
 #include <thread>
 #include <d3d11.h>
+#include <d3d9.h>
+#include <evr9.h>
+#pragma comment(lib, "mfuuid.lib")
 #include "DirectShow/Include/ID3DVideoMemoryConfiguration.h"
 #include <initguid.h>
 #include "DirectShow/Include/IMediaSideData.h"
@@ -2215,6 +2218,40 @@ int wmain(int argc, wchar_t** argv)
     puts("PASS host statsEnable toggle and statistics GPU composition with subtitle callback");
     std::vector<BYTE> color(64 * 64 * 4), gray(color.size());
     Check(config->ReadPixels(64, 64, color.data(), color.size()), "filter color pixels");
+    {
+        auto profile = settings;
+        profile.colorAdjustment = TRUE;
+        profile.brightness = .125f;
+        Check(config->SetSettings(&profile), "non-default renderer color profile");
+        std::vector<BYTE> baseline(color.size());
+        Check(config->ReadPixels(64, 64, baseline.data(), baseline.size()), "profile pixels before ProcAmp");
+        ComPtr<IMFGetService> service;
+        ComPtr<IMFVideoProcessor> mixer;
+        Check(renderer.As(&service), "mixer service");
+        Check(service->GetService(MR_VIDEO_MIXER_SERVICE, IID_PPV_ARGS(&mixer)), "video processor");
+        for (const auto& [flag, field] : {std::pair{DXVA2_ProcAmp_Brightness, &DXVA2_ProcAmpValues::Brightness},
+                                          std::pair{DXVA2_ProcAmp_Contrast, &DXVA2_ProcAmpValues::Contrast},
+                                          std::pair{DXVA2_ProcAmp_Hue, &DXVA2_ProcAmpValues::Hue},
+                                          std::pair{DXVA2_ProcAmp_Saturation, &DXVA2_ProcAmpValues::Saturation}})
+        {
+            DXVA2_ValueRange range;
+            DXVA2_ProcAmpValues values{}, readback{};
+            Check(mixer->GetProcAmpRange(flag, &range), "ProcAmp range");
+            values.*field =
+                DXVA2FloatToFixed((DXVA2FixedToFloat(range.MinValue) + DXVA2FixedToFloat(range.DefaultValue)) / 2);
+            Check(mixer->SetProcAmpValues(flag, &values), "set ProcAmp");
+            Check(mixer->GetProcAmpValues(flag, &readback), "read ProcAmp");
+            Check((readback.*field).ll == (values.*field).ll ? S_OK : E_FAIL, "ProcAmp readback");
+            Check(config->ReadPixels(64, 64, gray.data(), gray.size()), "adjusted pixels");
+            Check(gray != baseline ? S_OK : E_FAIL, "ProcAmp changes picture");
+            values.*field = range.DefaultValue;
+            Check(mixer->SetProcAmpValues(flag, &values), "reset ProcAmp");
+            Check(config->ReadPixels(64, 64, gray.data(), gray.size()), "reset pixels");
+            Check(gray == baseline ? S_OK : E_FAIL, "ProcAmp reset restores exact pixels");
+        }
+        Check(config->SetSettings(&settings), "restore test profile");
+        puts("PASS each of four ProcAmp controls changes the picture and restores the original profile byte-for-byte");
+    }
     {
         auto shaderSettings = settings;
         shaderSettings.userShaders.shaders[0].enabled = 1;

@@ -694,6 +694,7 @@ struct PlaceboBackend::State
     bool targetPending = false, lastPlayerFrame = false;
     std::string tracedGeometry; // diagnostic log: last traced window geometry
     RenderSettings settings;
+    std::optional<pl_color_adjustment> procAmp;
     VideoFrame description;
     RECT source = {}, targetRect = {};
     std::atomic<bool> resizeHold = false, resizeResumed = false;
@@ -2745,6 +2746,13 @@ struct PlaceboBackend::State
             adjustment.hue = settings.hue;
             adjustment.temperature = settings.temperature;
         }
+        if (procAmp)
+        {
+            adjustment.brightness += procAmp->brightness;
+            adjustment.contrast *= procAmp->contrast;
+            adjustment.hue += procAmp->hue;
+            adjustment.saturation *= procAmp->saturation;
+        }
         // SDR gamma processing: the picture is decoded as gamma 2.2 after
         // this power on its signal, so its light follows the chosen gamma.
         if (sdrGammaCurve)
@@ -2773,7 +2781,7 @@ struct PlaceboBackend::State
                 self->passNames.emplace_back(info->pass->shader->description);
         };
         params.info_priv = this;
-        params.color_adjustment = settings.colorAdjustment || sdrGammaCurve ? &adjustment : nullptr;
+        params.color_adjustment = settings.colorAdjustment || sdrGammaCurve || procAmp ? &adjustment : nullptr;
         // Default preserves the established output-calibration stage. Manual
         // LUT types use libplacebo's actual color-mapping LUT semantics.
         if (!hdrOutput && colors && colors->lut && settings.extras.values[14] >= 0)
@@ -3409,6 +3417,20 @@ HRESULT PlaceboBackend::SelectTemporalMix(const std::vector<TemporalFrame>& fram
     s.mixDuration = duration;
     s.mixing = true;
     return S_OK;
+}
+
+void PlaceboBackend::SetProcAmp(float brightness, float contrast, float hue, float saturation)
+{
+    std::lock_guard guard(state->lock);
+    if (brightness == 0 && contrast == 1 && hue == 0 && saturation == 1)
+        state->procAmp.reset();
+    else
+    {
+        state->procAmp = pl_color_adjustment{
+            .brightness = brightness, .contrast = contrast, .saturation = saturation, .hue = hue, .gamma = 1.f};
+    }
+    if (state->renderer && state->options && state->options->params.preserve_mixing_cache)
+        pl_renderer_flush_cache(state->renderer);
 }
 
 HRESULT PlaceboBackend::SetSettings(const RenderSettings& settings)
