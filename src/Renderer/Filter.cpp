@@ -2535,6 +2535,7 @@ void Renderer::RunShortcut(int index)
         {
             CAutoLock guard(&m_InterfaceLock);
             shadersBypassed = !shadersBypassed;
+            backend.BypassHostShader(shadersBypassed);
             current = settings;
         }
         backend.SetSettings(BackendSettings(Effective(current)));
@@ -4055,6 +4056,13 @@ STDMETHODIMP Renderer::Flt_SetBool(LPCSTR field, bool value)
         return S_OK;
     }
     return E_INVALIDARG;
+}
+
+STDMETHODIMP Renderer::Flt_SetBin(LPCSTR field, LPVOID value, int size)
+{
+    if (!field || strcmp(field, "cmd_setHostGlsl"))
+        return E_NOTIMPL;
+    return backend.SetHostShader(static_cast<const char*>(value), size);
 }
 
 STDMETHODIMP Renderer::Flt_SetInt(LPCSTR field, int value)

@@ -2127,6 +2127,26 @@ int wmain(int argc, wchar_t** argv)
         }
         if (delta < 10)
             exit(211);
+        // Keep the packaged shader active: clearing the host shader must restore its output.
+        char invert[] = "//!HOOK OUTPUT\n//!BIND HOOKED\n//!SAVE INVERTED\n"
+                        "vec4 hook(){vec4 c=HOOKED_tex(HOOKED_pos); return vec4(1.0-c.rgb,c.a);}\n"
+                        "//!HOOK OUTPUT\n//!BIND INVERTED\nvec4 hook(){return INVERTED_tex(INVERTED_pos);}\n";
+        char green[] = "//!HOOK OUTPUT\nvec4 hook(){return vec4(0.0,1.0,0.0,1.0);}\n";
+        std::vector<BYTE> inverted(color.size()), replaced(color.size());
+        Check(hostConfig->Flt_SetBin("cmd_setHostGlsl", invert, sizeof(invert) - 1), "set host GLSL");
+        Check(config->ReadPixels(64, 64, inverted.data(), inverted.size()), "host GLSL pixels");
+        Check(inverted != shaderPixels ? S_OK : E_FAIL, "host GLSL changes picture");
+        Check(hostConfig->Flt_SetBin("cmd_setHostGlsl", green, sizeof(green) - 1), "replace host GLSL");
+        Check(config->ReadPixels(64, 64, replaced.data(), replaced.size()), "replacement pixels");
+        Check(replaced != inverted && replaced != shaderPixels ? S_OK : E_FAIL, "replacement changes picture");
+        Check(hostConfig->Flt_SetBin("cmd_setHostGlsl", green, 4) == E_INVALIDARG ? S_OK : E_FAIL,
+              "reject malformed replacement");
+        Check(config->ReadPixels(64, 64, gray.data(), gray.size()), "pixels after rejected replacement");
+        Check(gray == replaced ? S_OK : E_FAIL, "failed parse preserves host shader");
+        Check(hostConfig->Flt_SetBin("cmd_setHostGlsl", nullptr, 0), "clear host GLSL");
+        Check(config->ReadPixels(64, 64, gray.data(), gray.size()), "cleared host GLSL pixels");
+        Check(gray == shaderPixels ? S_OK : E_FAIL, "clear restores exact picture with packaged shader");
+        puts("PASS host GLSL set, replace, rejected replacement and clear; original pixels restored byte-for-byte");
         Check(config->SetSettings(&settings), "packaged custom shader disable");
         Check(config->ReadPixels(64, 64, shaderPixels.data(), shaderPixels.size()), "packaged all off pixels");
         long long restored = 0;

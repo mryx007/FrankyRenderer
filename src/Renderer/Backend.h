@@ -132,6 +132,8 @@ class PlaceboBackend
     PlaceboBackend();
     ~PlaceboBackend();
     HRESULT SetWindow(HWND window);
+    HRESULT SetHostShader(const char* source, int size);
+    void BypassHostShader(bool bypass);
     HRESULT SetDevice(ID3D11Device* device, HANDLE decoderMutex = nullptr);
     HRESULT SetSettings(const RenderSettings& settings);
     using OverlayPainter = std::function<HRESULT(ID3D11Device*, ID3D11DeviceContext*, int, int, const RECT&)>;
