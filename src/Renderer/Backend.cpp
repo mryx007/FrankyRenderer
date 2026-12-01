@@ -149,6 +149,9 @@ struct PlaceboBackend::State
     pl_deinterlace_params deinterlace = pl_deinterlace_default_params;
     TonalHook tonalHook;
     const pl_hook* userHooks[ShaderCount] = {};
+    std::string hostSource; // Reparse on the decoder's device if it changes.
+    const pl_hook* hostHook = nullptr;
+    bool hostBypassed = false, hostFailed = false;
     ShaderConfig userCached[ShaderCount];
     // Global anti-ringing strength each parsed shader was given (ANTIRING).
     float userAntiring[ShaderCount] = {};
@@ -947,6 +950,8 @@ struct PlaceboBackend::State
         pl_renderer_destroy(&renderer);
         pl_renderer_destroy(&subtitleRenderer);
         pl_mpv_user_shader_destroy(&sharpenHook);
+        pl_mpv_user_shader_destroy(&hostHook);
+        hostFailed = false;
         sharpenCached = -1;
         for (int i = 0; i < ShaderCount; i++)
         {
@@ -1225,6 +1230,8 @@ struct PlaceboBackend::State
         {
             shaderCache.Attach(d3d->gpu);
             renderer = pl_renderer_create(log, d3d->gpu);
+            if (!hostHook && !hostSource.empty())
+                hostHook = pl_mpv_user_shader_parse(d3d->gpu, hostSource.c_str(), hostSource.size());
         }
         if (!options)
             options = pl_options_alloc(log);
@@ -2574,14 +2581,14 @@ struct PlaceboBackend::State
         // NATIVE hooks never run (issue #51). The order holds, since
         // libplacebo runs hooks by stage. A shader that also hooks after
         // scaling stays in the main pass.
-        const pl_hook* rtxHooks[ShaderCount] = {};
+        const pl_hook* rtxHooks[ShaderCount + 1] = {};
         int rtxHookIds[ShaderCount] = {};
         int rtxHookCount = 0;
         uint64_t rtxHookKey = 0;
+        constexpr unsigned beforeScaling = PL_HOOK_SIGMOID - 1;
         for (int n = 0; n < readyCount; ++n)
         {
             const int id = readyIds[n];
-            constexpr unsigned beforeScaling = PL_HOOK_SIGMOID - 1;
             const unsigned stages = userHooks[id]->stages;
             if (!stages || (stages & ~beforeScaling))
                 continue;
@@ -2597,6 +2604,13 @@ struct PlaceboBackend::State
             for (float v : userCached[id].values)
                 mixKey(std::bit_cast<uint32_t>(v));
             mixKey(std::bit_cast<uint32_t>(userAntiring[id]));
+        }
+        const auto* host = hostBypassed || hostFailed ? nullptr : hostHook;
+        const bool earlyHost = host && !(host->stages & ~beforeScaling);
+        if (earlyHost)
+        {
+            rtxHooks[rtxHookCount] = host;
+            rtxHookKey = (rtxHookKey ^ host->signature) * 0x100000001b3ULL;
         }
         bool rtxShaders = false;
         RtxScaling::Conversion rtxConversion;
@@ -2642,7 +2656,7 @@ struct PlaceboBackend::State
                                    targetH,
                                    NativePicture(image),
                                    rtxHooks,
-                                   rtxHookCount,
+                                   rtxHookCount + earlyHost,
                                    rtxHookKey);
             bool ready = bool(current);
             if (current)
@@ -2663,7 +2677,7 @@ struct PlaceboBackend::State
                                      targetH,
                                      NativePicture(mixFrames[i]),
                                      rtxHooks,
-                                     rtxHookCount,
+                                     rtxHookCount + earlyHost,
                                      rtxHookKey);
                 ready = bool(mixed);
                 if (mixed)
@@ -2672,8 +2686,11 @@ struct PlaceboBackend::State
             // A shader that broke the conversion pass is bypassed from now on.
             if (rtx.TakeHooksFailed())
             {
-                for (int n = 0; n < rtxHookCount; n++)
-                    userFailed[rtxHookIds[n]] = true;
+                if (earlyHost)
+                    hostFailed = true;
+                else
+                    for (int n = 0; n < rtxHookCount; n++)
+                        userFailed[rtxHookIds[n]] = true;
                 userShaderMessage = L"custom shaders bypassed after a render error";
                 rtxHookCount = 0;
             }
@@ -2810,7 +2827,7 @@ struct PlaceboBackend::State
                 sharpenState = 2;
         }
 
-        const pl_hook* hooks[ShaderCount + 6] = {};
+        const pl_hook* hooks[ShaderCount + 7] = {};
         int hookIds[ShaderCount] = {};
         int users = 0, count = 0;
         if (params.num_hooks)
@@ -2865,6 +2882,10 @@ struct PlaceboBackend::State
             for (int n = 0; n < users; n++)
                 if (userHooks[hookIds[n]]->signature == renderErrors.disabled_hooks[i])
                     userShaderMessage = std::wstring(L"shader failed: ") + ShaderCatalog[hookIds[n]].label;
+        const int hostIndex = count;
+        bool mainHost = host && !hostFailed && !(earlyHost && processed.active);
+        if (mainHost)
+            hooks[count++] = host;
         collectPasses = users > 0;
         scaleObserver.seen = false;
         if (users)
@@ -2916,6 +2937,17 @@ struct PlaceboBackend::State
         {
             if (timedDraw(draw))
                 return true;
+            if (mainHost)
+            {
+                mainHost = false;
+                hostFailed = true;
+                // Drop it from the list; the observer and analysis hooks move up.
+                std::copy(hooks + hostIndex + 1, hooks + params.num_hooks, hooks + hostIndex);
+                --params.num_hooks;
+                pl_renderer_flush_cache(renderer);
+                if (draw())
+                    return true;
+            }
             if (!users)
                 return false;
             for (int n = 0; n < users; n++)
@@ -3243,6 +3275,60 @@ HRESULT PlaceboBackend::SetDevice(ID3D11Device* device, HANDLE mutex)
         return E_FAIL;
     s.NameRenderGpu();
     return s.Ensure();
+}
+
+HRESULT PlaceboBackend::SetHostShader(const char* source, int size)
+{
+    if (size < 0 || size > 16 * 1024 * 1024)
+        return E_INVALIDARG;
+    if (size && !source)
+        return E_POINTER;
+    if (size && memchr(source, 0, size))
+        return E_INVALIDARG;
+
+    auto& s = *state;
+    std::lock_guard guard(s.lock);
+    if (!size && s.hostSource.empty())
+        return S_OK;
+    std::string next;
+    const pl_hook* hook = nullptr;
+    if (size)
+    {
+        try
+        {
+            next.assign(source, size);
+        }
+        catch (const std::bad_alloc&)
+        {
+            return E_OUTOFMEMORY;
+        }
+        const HRESULT hr = s.EnsureDevice();
+        if (FAILED(hr))
+            return hr;
+        hook = pl_mpv_user_shader_parse(s.d3d->gpu, next.c_str(), next.size());
+        if (!hook || !hook->stages)
+        {
+            pl_mpv_user_shader_destroy(&hook);
+            return E_INVALIDARG;
+        }
+    }
+    pl_mpv_user_shader_destroy(&s.hostHook);
+    s.hostHook = hook;
+    s.hostSource.swap(next);
+    s.hostFailed = false;
+    if (s.renderer && s.options && s.options->params.preserve_mixing_cache)
+        pl_renderer_flush_cache(s.renderer);
+    if (s.window)
+        PostMessageW(s.window, WM_PAINT, 0, 0);
+    return S_OK;
+}
+
+void PlaceboBackend::BypassHostShader(bool bypass)
+{
+    std::lock_guard guard(state->lock);
+    state->hostBypassed = bypass;
+    if (state->hostHook && state->renderer && state->options && state->options->params.preserve_mixing_cache)
+        pl_renderer_flush_cache(state->renderer);
 }
 
 void PlaceboBackend::SetOverlayPainter(OverlayPainter painter, bool inverseAlpha)

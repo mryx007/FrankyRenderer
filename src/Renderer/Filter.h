@@ -535,4 +535,5 @@ class Renderer final : public CBaseVideoRenderer,
     STDMETHODIMP Flt_GetBin(LPCSTR, LPVOID*, unsigned*) override;
     STDMETHODIMP Flt_SetBool(LPCSTR, bool) override;
     STDMETHODIMP Flt_SetInt(LPCSTR, int) override;
+    STDMETHODIMP Flt_SetBin(LPCSTR, LPVOID, int) override;
 };
