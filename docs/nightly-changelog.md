@@ -1,3 +1,4 @@
+- Fixed the RivaTuner (RTSS) on-screen display not showing.
 - Fixed a possible crash when closing or switching videos.
 - Players can set brightness, contrast, hue and saturation through the standard colour controls.
 - Players can pass an mpv GLSL shader directly to the renderer.

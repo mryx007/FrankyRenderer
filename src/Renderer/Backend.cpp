@@ -4,6 +4,7 @@
 #include "Renderer/BlackBarAnalysis.h"
 #include "Renderer/FieldOrderAnalysis.h"
 #include "Renderer/ImagePosition.h"
+#include "Renderer/D3D11PipelineState.h"
 #include "Renderer/GpuPacked422.h"
 #include "Renderer/NativeHdrDisplay.h"
 #include "Renderer/NativeHdrSwapchain.h"
@@ -669,7 +670,7 @@ struct PlaceboBackend::State
     ComPtr<ID3D11Texture2D> overlayTexture;
     ComPtr<ID3D11RenderTargetView> overlayView;
     pl_tex overlay = nullptr;
-    ComPtr<ID3DDeviceContextState> overlayState;
+    D3D11PipelineState overlayState;
     ComPtr<ID3D11VertexShader> overlayVS;
     ComPtr<ID3D11PixelShader> overlayPS;
     ComPtr<ID3D11InputLayout> overlayLayout;
@@ -1151,24 +1152,11 @@ struct PlaceboBackend::State
                 return E_FAIL;
             }
         }
-        ComPtr<ID3D11DeviceContext1> context1;
-        ComPtr<ID3DDeviceContextState> previous;
-        HRESULT hr = context.As(&context1);
-        if (FAILED(hr))
-            return hr;
-        if (!overlayState)
-        {
-            ComPtr<ID3D11Device1> device1;
-            hr = d3d->device->QueryInterface(IID_PPV_ARGS(&device1));
-            if (FAILED(hr))
-                return hr;
-            D3D_FEATURE_LEVEL level = d3d->device->GetFeatureLevel();
-            hr = device1->CreateDeviceContextState(
-                0, &level, 1, D3D11_SDK_VERSION, __uuidof(ID3D11Device), nullptr, &overlayState);
-            if (FAILED(hr))
-                return hr;
-        }
-        context1->SwapDeviceContextState(overlayState.Get(), &previous);
+        // The host keeps its own pipeline state between frames, apart from
+        // libplacebo's. libplacebo sets what it needs per pass and expects
+        // the rest at defaults, so the cleared context is all it gets back.
+        context->ClearState();
+        overlayState.Restore(context.Get());
         const float transparent[4] = {0, 0, 0, inverseOverlayAlpha ? 1.f : 0.f};
         context->ClearRenderTargetView(overlayView.Get(), transparent);
         auto view = overlayView.Get();
@@ -1181,7 +1169,7 @@ struct PlaceboBackend::State
         // Alpha normalization below leaves an alpha-only write mask in this
         // saved context. Restore normal writes before the next host bitmap.
         context->OMSetBlendState(nullptr, nullptr, 0xffffffff);
-        hr = painter(d3d->device, context.Get(), width, height, video);
+        HRESULT hr = painter(d3d->device, context.Get(), width, height, video);
         if (SUCCEEDED(hr) && inverseOverlayAlpha)
         {
             context->OMSetRenderTargets(1, &view, nullptr);
@@ -1198,7 +1186,8 @@ struct PlaceboBackend::State
             context->OMSetBlendState(overlayInvertBlend.Get(), nullptr, 0xffffffff);
             context->Draw(3, 0);
         }
-        context1->SwapDeviceContextState(previous.Get(), nullptr);
+        overlayState.Save(context.Get());
+        context->ClearState();
         return hr;
     }
 
