@@ -1,0 +1,52 @@
+name: Question
+description: Ask how something in FrankyRenderer works.
+title: '[Question] '
+labels: [question]
+body:
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options:
+        - HDR and tone mapping
+        - Scaling and shaders
+        - Smooth Motion and frame timing
+        - Colour and display
+        - Subtitles
+        - Player setup
+        - Settings and profiles
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you already try?
+      description: Optional.
+  - type: input
+    id: player
+    attributes:
+      label: Player and version
+      placeholder: MPC-BE 1.9.2.53 or PotPlayer 260819
+  - type: input
+    id: renderer
+    attributes:
+      label: FrankyRenderer version
+      description: Release version or Nightly build ID.
+  - type: textarea
+    id: statistics
+    attributes:
+      label: Ctrl+J screenshot
+      description: Optional. The statistics show most of your setup.
+  - type: checkboxes
+    id: wiki
+    attributes:
+      label: Wiki
+      options:
+        - label: I checked the [Wiki](https://mryx007.github.io/FrankyRenderer/).
