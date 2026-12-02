@@ -1,3 +1,5 @@
+- Players can set brightness, contrast, hue and saturation through the standard colour controls.
+- Players can pass an mpv GLSL shader directly to the renderer.
 - Added CPU Queue and GPU Queue (General > Output); removed Max Frames in Flight.
 - Fixed RGB video turning upside down with DirectVobSub when it extends or changes the picture size.
 - Fixed RGB video sometimes turning upside down after seeking or pausing.
