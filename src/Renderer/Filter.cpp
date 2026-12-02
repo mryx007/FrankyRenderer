@@ -357,7 +357,9 @@ bool DecoderPin::TakeReconnected(CMediaType& type)
 
 void DecoderPin::TypeArrived()
 {
-    if (ownAllocator)
+    // Only while our allocator is the one in use: an upstream filter may use
+    // its own, and ours from an earlier connection may already be gone.
+    if (ownAllocator && m_pAllocator == static_cast<IMemAllocator*>(ownAllocator))
         ownAllocator->ClearPendingType();
 }
 
@@ -376,12 +378,15 @@ STDMETHODIMP DecoderPin::NotifyAllocator(IMemAllocator* allocator, BOOL readOnly
 HRESULT DecoderPin::BreakConnect()
 {
     Trace("Input disconnect begin; native=%d", nativeDecoder.load());
+    // Before the base class releases the allocator, which may destroy it.
+    TypeArrived();
     HRESULT hr = CRendererInputPin::BreakConnect();
     if (SUCCEEDED(hr))
     {
         nativeDecoder = false;
         wantTopDown = false;
-        TypeArrived();
+        if (!m_pAllocator)
+            ownAllocator = nullptr;
         std::lock_guard lock(reconnectLock);
         hasReconnected = false;
     }
