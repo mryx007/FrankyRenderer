@@ -4,6 +4,7 @@
 // The D3D11 decoder interface follows MPC Source/VideoRendererInputPin.cpp.
 #include "Renderer/Filter.h"
 #include "Renderer/Trace.h"
+#include "Renderer/LogDetails.h"
 #include "Renderer/SideDataAllocator.h"
 #include "Renderer/MotionTiming.h"
 #include "Renderer/StatisticsKey.h"
@@ -259,7 +260,10 @@ void DecoderPin::RequestTopDown(IPin* upstream)
     if (!upstream || !MakeTopDown(type))
         return;
     const HRESULT accepted = upstream->QueryAccept(&type);
-    Trace("Top-down RGB request accepted=%08lX", static_cast<unsigned long>(accepted));
+    if (TraceEnabled())
+        Trace("Top-down RGB request accepted=%08lX for %s",
+              static_cast<unsigned long>(accepted),
+              LogDetails::MediaType(type).c_str());
     if (accepted != S_OK)
         return;
     topDown = type;
@@ -322,10 +326,12 @@ STDMETHODIMP DecoderPin::ReceiveConnection(IPin* connector, const AM_MEDIA_TYPE*
         if (owner->IsStopped() || owner->Enqueue(std::move(item)) != S_OK)
             DeliverReconnect(changed);
     }
-    Trace("Reconnect during connection %dx%d result=%08lX",
-          candidate.frame.width,
-          candidate.frame.height,
-          static_cast<unsigned long>(hr));
+    if (TraceEnabled())
+        Trace("Reconnect during connection %dx%d result=%08lX type %s",
+              candidate.frame.width,
+              candidate.frame.height,
+              static_cast<unsigned long>(hr),
+              LogDetails::MediaType(changed).c_str());
     return hr == S_OK || FAILED(hr) ? hr : VFW_E_TYPE_NOT_ACCEPTED;
 }
 
@@ -1253,6 +1259,8 @@ HRESULT Renderer::SetMediaType(const CMediaType* mt)
           format.frame.matrix,
           format.frame.levels,
           format.interlaced);
+    if (TraceEnabled())
+        Trace("Input type %s", LogDetails::MediaType(*mt).c_str());
     return CBaseVideoRenderer::SetMediaType(mt);
 }
 
@@ -1282,12 +1290,13 @@ HRESULT Renderer::CompleteConnect(IPin* pin)
         info.pFilter->GetClassID(&clsid);
         if (SUCCEEDED(info.pFilter->QueryFilterInfo(&filterInfo)))
         {
-            Trace("Connected upstream filter=%ls pin=%ls CLSID=%08lX-%04X-%04X",
+            Trace("Connected upstream filter=%ls pin=%ls CLSID=%08lX-%04X-%04X module=%ls",
                   filterInfo.achName,
                   info.achName,
                   clsid.Data1,
                   clsid.Data2,
-                  clsid.Data3);
+                  clsid.Data3,
+                  TraceEnabled() ? LogDetails::ObjectModule(info.pFilter).c_str() : L"");
             if (filterInfo.pGraph)
                 filterInfo.pGraph->Release();
         }
@@ -1626,6 +1635,8 @@ HRESULT Renderer::Receive(IMediaSample* sample)
     if (sample->GetMediaType(&changed) == S_OK && changed)
     {
         static_cast<DecoderPin*>(m_pInputPin)->TypeArrived();
+        if (TraceEnabled())
+            Trace("Picture brings type %s", LogDetails::MediaType(*changed).c_str());
         CMediaType type(*changed);
         DeleteMediaType(changed);
         HRESULT hr = SetMediaType(&type);
@@ -3621,6 +3632,9 @@ std::wstring Renderer::GraphFilters()
         if (info.pGraph)
             info.pGraph->Release();
         names += (names.empty() ? L"" : L", ") + std::wstring(info.achName);
+        // Which file it really is: one name can stand for several builds.
+        if (const auto module = LogDetails::ObjectModule(filter.Get()); !module.empty())
+            names += L" [" + module + L"]";
     }
     return names;
 }

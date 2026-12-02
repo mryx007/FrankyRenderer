@@ -1989,16 +1989,53 @@ struct PlaceboBackend::State
     // monitor, else what the swapchain's own output reports.
     bool OutputDesc(DXGI_OUTPUT_DESC1& desc)
     {
-        if (window && CurrentOutputDesc(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), desc))
-            return true;
-        ComPtr<IDXGIOutput> output;
-        ComPtr<IDXGIOutput6> output6;
-        // unwrap returns an owned reference. Retaining it prevents replacement
-        // of the flip-model swapchain on this HWND after an HDR mode change.
-        ComPtr<IDXGISwapChain> native;
-        native = OutputSwapchain();
-        return native && SUCCEEDED(native->GetContainingOutput(&output)) && SUCCEEDED(output.As(&output6)) &&
-               SUCCEEDED(output6->GetDesc1(&desc));
+        bool found = window && CurrentOutputDesc(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), desc);
+        if (!found)
+        {
+            ComPtr<IDXGIOutput> output;
+            ComPtr<IDXGIOutput6> output6;
+            // unwrap returns an owned reference. Retaining it prevents replacement
+            // of the flip-model swapchain on this HWND after an HDR mode change.
+            ComPtr<IDXGISwapChain> native;
+            native = OutputSwapchain();
+            found = native && SUCCEEDED(native->GetContainingOutput(&output)) && SUCCEEDED(output.As(&output6)) &&
+                    SUCCEEDED(output6->GetDesc1(&desc));
+        }
+        if (found)
+            TraceDisplay(desc);
+        return found;
+    }
+
+    // The display as Windows reports it now, when first seen and on every
+    // change (diagnostic log only).
+    std::string tracedDisplay;
+
+    void TraceDisplay(const DXGI_OUTPUT_DESC1& desc)
+    {
+        if (!TraceEnabled())
+            return;
+        const double period = window ? MonitorPeriod(window) : 0;
+        const bool pq = desc.ColorSpace == DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020;
+        char text[512];
+        snprintf(text,
+                 sizeof(text),
+                 "%ls %ldx%ld %.3f Hz, %u bit, %s (DXGI color space %d), peak %.1f nits, full-frame %.1f, black %.4f, "
+                 "SDR white %.1f nits",
+                 desc.DeviceName,
+                 desc.DesktopCoordinates.right - desc.DesktopCoordinates.left,
+                 desc.DesktopCoordinates.bottom - desc.DesktopCoordinates.top,
+                 period > 0 ? 1e7 / period : 0.0,
+                 desc.BitsPerColor,
+                 pq ? "Windows HDR on" : "Windows HDR off",
+                 int(desc.ColorSpace),
+                 desc.MaxLuminance,
+                 desc.MaxFullFrameLuminance,
+                 desc.MinLuminance,
+                 SdrWhiteLevel::Nits(desc.DeviceName));
+        if (tracedDisplay == text)
+            return;
+        tracedDisplay = text;
+        Trace("Display now: %s", text);
     }
 
     void QueryOutput()
@@ -2198,6 +2235,19 @@ struct PlaceboBackend::State
 
     bool Render(pl_frame& target, bool hdrOutput = false, bool nativeOutput = false, bool windowGeometry = true)
     {
+        // With the diagnostic log on, note the display once a second if it
+        // changed (Windows HDR, bit depth, peak); nothing when it is off.
+        if (TraceEnabled())
+        {
+            static thread_local ULONGLONG displayChecked = 0;
+            if (const ULONGLONG now = GetTickCount64(); now - displayChecked >= 1000)
+            {
+                displayChecked = now;
+                DXGI_OUTPUT_DESC1 display = {};
+                OutputDesc(display);
+            }
+        }
+
         // Keep the decoded metadata for toggling during pause and for frames
         // held by Smooth Motion. Only the copies being rendered are filtered.
         struct RestoreHdr10Plus

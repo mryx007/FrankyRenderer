@@ -1,4 +1,5 @@
 #include "Renderer/MediaFormat.h"
+#include "Renderer/LogDetails.h"
 #include "DirectShow/Include/IMediaSideData.h"
 #include <uuids.h>
 #include <cstdio>
@@ -148,4 +149,40 @@ int main()
         Require(!apply(0x26, other), "another country code is rejected");
     }
     puts("PASS HDR10+ side data: country code 0 (FFmpeg/LAV) and 0xB5 accepted, others rejected");
+
+    // Diagnostic log details: the full type with the sign of the height, and
+    // the file behind a filter (issue 64: one name, several DirectVobSub builds).
+    {
+        VIDEOINFOHEADER info = {};
+        info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+        info.bmiHeader.biWidth = 1920;
+        info.bmiHeader.biHeight = 1440;
+        info.bmiHeader.biBitCount = 32;
+        info.bmiHeader.biCompression = BI_RGB;
+        info.rcSource = info.rcTarget = {0, 0, 1920, 1440};
+        AM_MEDIA_TYPE type = {};
+        type.majortype = MEDIATYPE_Video;
+        type.subtype = MEDIASUBTYPE_RGB32;
+        type.formattype = FORMAT_VideoInfo;
+        type.cbFormat = sizeof(info);
+        type.pbFormat = reinterpret_cast<BYTE*>(&info);
+        const auto text = LogDetails::MediaType(type);
+        Require(text.find("RGB32 VIH 1920x1440 (height>0)") == 0 && text.find("BI_RGB") != text.npos,
+                "media type text names subtype, block, signed height and compression");
+        info.bmiHeader.biHeight = -1440;
+        Require(LogDetails::MediaType(type).find("1920x-1440 (top-down)") != std::string::npos,
+                "a negative height is shown as top-down");
+        Require(SUCCEEDED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED)), "COM");
+        IUnknown* graph = nullptr;
+        Require(SUCCEEDED(CoCreateInstance(
+                    CLSID_FilterGraph, nullptr, CLSCTX_INPROC_SERVER, IID_IUnknown, reinterpret_cast<void**>(&graph))),
+                "filter graph");
+        const auto module = LogDetails::ObjectModule(graph);
+        graph->Release();
+        CoUninitialize();
+        printf("filter graph module: %ls\n", module.c_str());
+        Require(_wcsnicmp(module.c_str(), L"quartz.dll ", 11) == 0 && module.find(L'\\') == std::wstring::npos,
+                "the module is the file name with its version, without the folder");
+    }
+    puts("PASS log details: media type with row order, filter file and version");
 }
