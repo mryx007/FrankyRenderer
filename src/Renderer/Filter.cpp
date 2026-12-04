@@ -368,10 +368,17 @@ STDMETHODIMP DecoderPin::NotifyAllocator(IMemAllocator* allocator, BOOL readOnly
     HRESULT hr = CRendererInputPin::NotifyAllocator(allocator, readOnly);
     if (FAILED(hr))
         return hr;
-    CAutoLock guard(m_pLock);
-    // Only our allocator can hand the type over with a buffer.
-    if (wantTopDown && ownAllocator && allocator == static_cast<IMemAllocator*>(ownAllocator))
-        ownAllocator->SetPendingType(topDown);
+    {
+        CAutoLock guard(m_pLock);
+        // Only our allocator can hand the type over with a buffer.
+        if (wantTopDown && ownAllocator && allocator == static_cast<IMemAllocator*>(ownAllocator))
+            ownAllocator->SetPendingType(topDown);
+    }
+    // A hardware decoder has handed over its device by now. For software
+    // decoding, create ours here on the connecting thread: otherwise MPC-BE's
+    // first SetWindowPosition creates it on its UI thread, which then hangs
+    // while its grown window still shows the old picture (issue #68).
+    owner->AttachSubtitleDevice();
     return hr;
 }
 

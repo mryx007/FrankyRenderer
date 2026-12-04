@@ -1,0 +1,1 @@
+- Fixed the old window picture flashing when MPC-BE opens some videos, such as RMVB ([#68](https://github.com/mryx007/FrankyRenderer/issues/68)).
