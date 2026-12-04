@@ -476,6 +476,11 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             L"Scaling & Frame Mixing",
             L"Choose a preset or enable custom settings below. Custom controls inherit the starting filter until edited.");
         auto& c = card(p, L"Filters");
+        c.controls.push_back(D2DBool(
+            s,
+            L"RTX Video Super Resolution",
+            &s.rtxSuperResolution,
+            L"Request AI upscaling through the NVIDIA driver. Requires Super Resolution enabled in the NVIDIA app."));
         for (int role = 0; role < 5; role++)
         {
             auto& f = s.scaling.filters[role];
@@ -539,16 +544,6 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
         c.controls.push_back(std::move(threshold));
         extra(c, 15);
         extra(c, 16);
-        auto& rtx = card(p,
-                         L"RTX Video Super Resolution",
-                         L"Enable Super Resolution in the NVIDIA app first. Quality is set there.");
-        auto rtxSwitch = D2DBool(
-            s,
-            L"RTX Video Super Resolution",
-            &s.rtxSuperResolution,
-            L"Request AI upscaling through the NVIDIA driver. Requires Super Resolution enabled in the NVIDIA app.");
-        rtxSwitch.headerToggle = true;
-        rtx.controls.push_back(std::move(rtxSwitch));
         for (int role = 0; role < 5; role++)
         {
             auto& f = s.scaling.filters[role];
