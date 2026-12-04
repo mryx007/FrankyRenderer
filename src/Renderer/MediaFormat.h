@@ -13,9 +13,10 @@ struct MediaFormat
 };
 
 HRESULT ParseFormat(const AM_MEDIA_TYPE& type, MediaFormat& out);
-// Turns bottom-up RGB (positive height) into the same type top-down. Returns
-// false for every other type, which stays unchanged.
-bool MakeTopDown(AM_MEDIA_TYPE& type);
+// The type with the row layout we read best: bottom-up RGB (positive height)
+// turned top-down, YUV rows widened to a multiple of 64 bytes with the picture
+// in rcSource. Returns false when the type stays unchanged.
+bool MakePreferredLayout(AM_MEDIA_TYPE& type);
 
 struct HdrSideDataStatus
 {

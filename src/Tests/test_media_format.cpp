@@ -64,15 +64,28 @@ int main()
         type.formattype = FORMAT_VideoInfo2;
         type.cbFormat = sizeof(info);
         type.pbFormat = reinterpret_cast<BYTE*>(&info);
-        Require(MakeTopDown(type) && info.bmiHeader.biHeight == -64, "bottom-up RGB becomes top-down");
+        Require(MakePreferredLayout(type) && info.bmiHeader.biHeight == -64, "bottom-up RGB becomes top-down");
         MediaFormat format;
         Require(SUCCEEDED(ParseFormat(type, format)) && !format.frame.bottomUp, "the new type reads top-down");
-        Require(!MakeTopDown(type) && info.bmiHeader.biHeight == -64, "top-down RGB stays as it is");
+        Require(!MakePreferredLayout(type) && info.bmiHeader.biHeight == -64, "top-down RGB stays as it is");
         type.subtype = MEDIASUBTYPE_NV12;
         info.bmiHeader.biCompression = MAKEFOURCC('N', 'V', '1', '2');
         info.bmiHeader.biBitCount = 12;
         info.bmiHeader.biHeight = 64;
-        Require(!MakeTopDown(type) && info.bmiHeader.biHeight == 64, "YUV is never changed");
+        Require(!MakePreferredLayout(type) && info.bmiHeader.biHeight == 64, "YUV with 64-byte rows stays as it is");
+        // P010 1490 pixels wide gets rows of 3008 bytes, the picture in rcSource (issue #70).
+        type.subtype = MEDIASUBTYPE_P010;
+        info.bmiHeader.biCompression = MAKEFOURCC('P', '0', '1', '0');
+        info.bmiHeader.biBitCount = 24;
+        info.bmiHeader.biWidth = 1490;
+        info.bmiHeader.biHeight = 1080;
+        info.rcSource = info.rcTarget = {};
+        Require(MakePreferredLayout(type) && info.bmiHeader.biWidth == 1504 && info.rcSource.right == 1490 &&
+                    info.rcSource.bottom == 1080 && info.bmiHeader.biSizeImage == 3008u * 1080 * 3 / 2,
+                "narrow P010 rows widen to 64 bytes");
+        Require(SUCCEEDED(ParseFormat(type, format)) && format.frame.stride == 3008 && format.source.right == 1490,
+                "the widened type keeps the picture");
+        Require(!MakePreferredLayout(type), "widened rows stay as they are");
     }
     puts("PASS RGB orientation follows the sign of biHeight for BI_RGB and BI_BITFIELDS");
     // The row pitch is biWidth, whatever spare room biSizeImage declares.
