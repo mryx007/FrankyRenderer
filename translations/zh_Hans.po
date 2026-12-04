@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FrankyRenderer\n"
-"PO-Revision-Date: 2026-11-20 23:53+0000\n"
+"PO-Revision-Date: 2026-11-29 12:28+0000\n"
 "Last-Translator: HMPT <hmpt@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/frankyrenderer/settings-menu/zh_Hans/>\n"
@@ -147,12 +147,23 @@ msgstr "16 位"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
-msgid "Max Frames in Flight"
-msgstr "最大在途帧数"
+msgid "CPU Queue"
+msgstr "CPU 队列"
 
-#. Setting description (General > Output > Max Frames in Flight)
-msgid "0 retains the device default. More buffering increases latency."
-msgstr "0 表示保留设备默认值。缓冲越多，延迟越高。"
+#. Setting description (General > Output > CPU Queue)
+msgid ""
+"Decoded pictures kept ready. More smooths over decoder hiccups but uses more "
+"memory."
+msgstr "预先缓存已解码的图片。可以减少解码器卡顿造成的影响，但会占用更多内存。"
+
+#. Setting name (General > Output)
+#. Setting name (Shortcuts > )
+msgid "GPU Queue"
+msgstr "GPU 队列"
+
+#. Setting description (General > Output > GPU Queue)
+msgid "Pictures Smooth Motion uploads ahead. More uses more video memory."
+msgstr "平滑运动预先上传到 GPU 的画面。越多占用的显存越多。"
 
 #. Section heading (General)
 #. Setting name (General > Image Analysis)
@@ -3625,71 +3636,71 @@ msgstr "将数值降低 %s。"
 msgid "Switches on or off; each press changes it."
 msgstr "开启或关闭，每按一次切换一次。"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Ctrl"
 msgstr "Ctrl"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Alt"
 msgstr "Alt"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Shift"
 msgstr "Shift"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Space"
 msgstr "Space"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Enter"
 msgstr "Enter"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Tab"
 msgstr "Tab"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Backspace"
 msgstr "Backspace"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Left"
 msgstr "Left"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Right"
 msgstr "Right"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Up"
 msgstr "Up"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Down"
 msgstr "Down"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Page Up"
 msgstr "Page Up"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Page Down"
 msgstr "Page Down"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Home"
 msgstr "Home"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: End"
 msgstr "End"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Insert"
 msgstr "Insert"
 
-#. Menu text; keep %d and %s placeholders
+#. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Delete"
 msgstr "Delete"
 

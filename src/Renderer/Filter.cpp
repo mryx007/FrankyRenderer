@@ -4,6 +4,7 @@
 // The D3D11 decoder interface follows MPC Source/VideoRendererInputPin.cpp.
 #include "Renderer/Filter.h"
 #include "Renderer/Trace.h"
+#include "Renderer/LogDetails.h"
 #include "Renderer/SideDataAllocator.h"
 #include "Renderer/MotionTiming.h"
 #include "Renderer/StatisticsKey.h"
@@ -19,6 +20,9 @@
 #include <wrl/client.h>
 #include <process.h>
 #include <dxgi1_2.h>
+#include <mferror.h>
+#include <numbers>
+#pragma comment(lib, "mfuuid.lib")
 #include <vector>
 #include <cstring>
 #include <algorithm>
@@ -80,7 +84,9 @@ static void ApplyFileMetadata(const FileMetadata& metadata, VideoFrame& frame, b
     if (dolbyVision && !frame.dovi && !metadata.dovi.empty())
         ApplyDoviSideData(metadata.dovi, frame);
     auto& hdr = frame.color.hdr;
-    if (!frame.dovi && !metadata.hdr10Plus.empty() && !(hdr.scene_avg > 0))
+    // HDR10+ also beside Dolby Vision, as a decoder delivers both; Dolby Vision's
+    // own luminance values take precedence in libplacebo.
+    if (!metadata.hdr10Plus.empty() && !(hdr.scene_avg > 0))
         ApplyHdr10PlusSideData(metadata.hdr10Plus, frame);
     if (!pl_color_transfer_is_hdr(frame.color.transfer))
         return;
@@ -172,6 +178,8 @@ STDMETHODIMP DecoderPin::GetAllocator(IMemAllocator** out)
             return hr;
         }
         ownAllocator = allocator;
+        // The queued pictures, the one presented and the one being decoded.
+        ownAllocator->SetMinimumBuffers(owner->cpuQueueSize.load() + 2);
         Trace("Decoder allocator provides IMediaSideData samples");
     }
     *out = m_pAllocator;
@@ -255,7 +263,10 @@ void DecoderPin::RequestTopDown(IPin* upstream)
     if (!upstream || !MakeTopDown(type))
         return;
     const HRESULT accepted = upstream->QueryAccept(&type);
-    Trace("Top-down RGB request accepted=%08lX", static_cast<unsigned long>(accepted));
+    if (TraceEnabled())
+        Trace("Top-down RGB request accepted=%08lX for %s",
+              static_cast<unsigned long>(accepted),
+              LogDetails::MediaType(type).c_str());
     if (accepted != S_OK)
         return;
     topDown = type;
@@ -266,33 +277,72 @@ STDMETHODIMP DecoderPin::ReceiveConnection(IPin* connector, const AM_MEDIA_TYPE*
 {
     if (!connector || !type)
         return E_POINTER;
-    CAutoLock guard(m_pLock);
-    if (!m_Connected || connector != m_Connected)
-        return CRendererInputPin::ReceiveConnection(connector, type);
+    // A larger picture needs larger buffers, which the queued pictures still
+    // hold: present those first. A paused renderer holds one until Run; then
+    // the buffer check below decides, as before the queue existed.
+    if (m_Connected && connector == m_Connected && !nativeDecoder && ownAllocator &&
+        m_pAllocator == static_cast<IMemAllocator*>(ownAllocator))
+    {
+        CMediaType probe(*type);
+        MediaFormat next;
+        ALLOCATOR_PROPERTIES have = {};
+        if (SUCCEEDED(ParseFormat(probe, next)) && SUCCEEDED(ownAllocator->GetProperties(&have)) &&
+            size_t(have.cbBuffer) < ImageBytes(next.frame.format, next.frame.stride, next.frame.height))
+            owner->inbound.WaitDrained(std::chrono::milliseconds(2000));
+    }
     CMediaType changed(*type);
     MediaFormat candidate;
-    HRESULT hr = ParseFormat(changed, candidate);
-    if (SUCCEEDED(hr))
-        hr = CheckMediaType(&changed);
-    // A decoder's own allocator is its business; ours must fit the new picture.
-    if (hr == S_OK && !nativeDecoder && ownAllocator && m_pAllocator == static_cast<IMemAllocator*>(ownAllocator))
+    HRESULT hr = S_OK;
     {
-        const size_t bytes = ImageBytes(candidate.frame.format, candidate.frame.stride, candidate.frame.height);
-        hr = bytes > size_t(LONG_MAX) ? VFW_E_TYPE_NOT_ACCEPTED : ownAllocator->Grow(static_cast<long>(bytes));
+        CAutoLock guard(m_pLock);
+        if (!m_Connected || connector != m_Connected)
+            return CRendererInputPin::ReceiveConnection(connector, type);
+        hr = ParseFormat(changed, candidate);
+        if (SUCCEEDED(hr))
+            hr = CheckMediaType(&changed);
+        // A decoder's own allocator is its business; ours must fit the new picture.
+        if (hr == S_OK && !nativeDecoder && ownAllocator && m_pAllocator == static_cast<IMemAllocator*>(ownAllocator))
+        {
+            const size_t bytes = ImageBytes(candidate.frame.format, candidate.frame.stride, candidate.frame.height);
+            hr = bytes > size_t(LONG_MAX) ? VFW_E_TYPE_NOT_ACCEPTED : ownAllocator->Grow(static_cast<long>(bytes));
+        }
+        if (hr == S_OK)
+            hr = CBaseInputPin::SetMediaType(&changed);
     }
-    if (hr == S_OK)
-        hr = CBaseInputPin::SetMediaType(&changed);
+    // Ask for top-down rows again with the new type. DirectVobSub refuses a
+    // request with the old size (it extends 1080 to 1440 lines), then
+    // reconnects with a positive height while still writing top row first
+    // (issue 64).
     if (hr == S_OK)
     {
-        std::lock_guard lock(reconnectLock);
-        reconnected = changed;
-        hasReconnected = true;
+        RequestTopDown(connector);
+        CAutoLock guard(m_pLock);
+        if (wantTopDown && ownAllocator && m_pAllocator == static_cast<IMemAllocator*>(ownAllocator))
+            ownAllocator->SetPendingType(topDown);
     }
-    Trace("Reconnect during connection %dx%d result=%08lX",
-          candidate.frame.width,
-          candidate.frame.height,
-          static_cast<unsigned long>(hr));
+    // The renderer takes the type with the first picture after the queued ones.
+    if (hr == S_OK)
+    {
+        Renderer::Inbound item;
+        item.kind = Renderer::Inbound::Kind::Format;
+        item.type = changed;
+        if (owner->IsStopped() || owner->Enqueue(std::move(item)) != S_OK)
+            DeliverReconnect(changed);
+    }
+    if (TraceEnabled())
+        Trace("Reconnect during connection %dx%d result=%08lX type %s",
+              candidate.frame.width,
+              candidate.frame.height,
+              static_cast<unsigned long>(hr),
+              LogDetails::MediaType(changed).c_str());
     return hr == S_OK || FAILED(hr) ? hr : VFW_E_TYPE_NOT_ACCEPTED;
+}
+
+void DecoderPin::DeliverReconnect(const CMediaType& type)
+{
+    std::lock_guard lock(reconnectLock);
+    reconnected = type;
+    hasReconnected = true;
 }
 
 bool DecoderPin::TakeReconnected(CMediaType& type)
@@ -303,6 +353,14 @@ bool DecoderPin::TakeReconnected(CMediaType& type)
     hasReconnected = false;
     type = reconnected;
     return true;
+}
+
+void DecoderPin::TypeArrived()
+{
+    // Only while our allocator is the one in use: an upstream filter may use
+    // its own, and ours from an earlier connection may already be gone.
+    if (ownAllocator && m_pAllocator == static_cast<IMemAllocator*>(ownAllocator))
+        ownAllocator->ClearPendingType();
 }
 
 STDMETHODIMP DecoderPin::NotifyAllocator(IMemAllocator* allocator, BOOL readOnly)
@@ -320,11 +378,15 @@ STDMETHODIMP DecoderPin::NotifyAllocator(IMemAllocator* allocator, BOOL readOnly
 HRESULT DecoderPin::BreakConnect()
 {
     Trace("Input disconnect begin; native=%d", nativeDecoder.load());
+    // Before the base class releases the allocator, which may destroy it.
+    TypeArrived();
     HRESULT hr = CRendererInputPin::BreakConnect();
     if (SUCCEEDED(hr))
     {
         nativeDecoder = false;
         wantTopDown = false;
+        if (!m_pAllocator)
+            ownAllocator = nullptr;
         std::lock_guard lock(reconnectLock);
         hasReconnected = false;
     }
@@ -371,6 +433,8 @@ STDMETHODIMP DecoderPin::BeginFlush()
     HRESULT hr = CRendererInputPin::BeginFlush();
     if (FAILED(hr))
         return hr;
+    // Pictures before the seek are not shown; a decoder waiting for room returns.
+    owner->ClearInbound();
     CAutoLock receive(&owner->receiveLock);
     owner->dv.ResetTimeline();
     CAutoLock render(&owner->m_RendererLock);
@@ -380,20 +444,65 @@ STDMETHODIMP DecoderPin::BeginFlush()
 
 STDMETHODIMP DecoderPin::NewSegment(REFERENCE_TIME start, REFERENCE_TIME stop, double rate)
 {
-    CAutoLock receive(&owner->receiveLock);
     if (owner->dv.Active() && rate != 1.0)
         return E_INVALIDARG;
+    // In stream order: the pictures queued before it keep their segment.
+    if (!owner->IsStopped())
+    {
+        Renderer::Inbound item;
+        item.kind = Renderer::Inbound::Kind::Segment;
+        item.start = start;
+        item.stop = stop;
+        item.rate = rate;
+        if (owner->Enqueue(std::move(item)) == S_OK)
+            return S_OK;
+    }
+    return DeliverSegment(start, stop, rate);
+}
+
+HRESULT DecoderPin::DeliverSegment(REFERENCE_TIME start, REFERENCE_TIME stop, double rate)
+{
+    CAutoLock receive(&owner->receiveLock);
     owner->NewSegment(start, rate);
     return CRendererInputPin::NewSegment(start, stop, rate);
 }
 
 STDMETHODIMP DecoderPin::EndOfStream()
 {
+    if (IsFlushing())
+        return S_FALSE;
+    // After the queued pictures.
+    Renderer::Inbound item;
+    item.kind = Renderer::Inbound::Kind::End;
+    const HRESULT hr = owner->Enqueue(std::move(item));
+    return hr == S_OK ? S_OK : DeliverEndOfStream();
+}
+
+HRESULT DecoderPin::DeliverEndOfStream()
+{
     CAutoLock receive(&owner->receiveLock);
     if (IsFlushing())
         return S_FALSE;
     HRESULT hr = owner->DrainFields();
     return FAILED(hr) ? hr : CRendererInputPin::EndOfStream();
+}
+
+STDMETHODIMP DecoderPin::Receive(IMediaSample* sample)
+{
+    if (!sample)
+        return E_POINTER;
+    // Refused while stopped or flushing, as by the base pin.
+    const HRESULT streaming = CheckStreaming();
+    if (streaming != S_OK)
+        return streaming;
+    Renderer::Inbound item;
+    item.sample = sample;
+    return owner->Enqueue(std::move(item));
+}
+
+HRESULT DecoderPin::DeliverSample(IMediaSample* sample)
+{
+    return CRendererInputPin::Receive(sample);
 }
 
 VideoWindow::VideoWindow(Renderer* renderer, CCritSec* lock, IUnknown* outer, HRESULT* hr)
@@ -1005,6 +1114,9 @@ Renderer::Renderer(IUnknown* outer, HRESULT* hr)
 
 Renderer::~Renderer()
 {
+    inbound.Close();
+    if (presenter.joinable())
+        presenter.join();
     Diagnostics::SetLive(nullptr);
     {
         std::lock_guard guard(LiveRenderers::lock);
@@ -1083,6 +1195,10 @@ STDMETHODIMP Renderer::NonDelegatingQueryInterface(REFIID id, void** out)
         return GetInterface(static_cast<IBasicVideo*>(control.get()), out);
     if (id == IID_IBasicVideo2 && control)
         return GetInterface(static_cast<IBasicVideo2*>(control.get()), out);
+    if (id == __uuidof(IMFGetService))
+        return GetInterface(static_cast<IMFGetService*>(this), out);
+    if (id == __uuidof(IMFVideoProcessor))
+        return GetInterface(static_cast<IMFVideoProcessor*>(this), out);
     if (id == IID_ISpecifyPropertyPages)
         return GetInterface(static_cast<ISpecifyPropertyPages*>(this), out);
     if (id == __uuidof(ISubRender11))
@@ -1107,6 +1223,83 @@ STDMETHODIMP Renderer::NonDelegatingQueryInterface(REFIID id, void** out)
         return pin ? pin->QueryInterface(id, out) : E_OUTOFMEMORY;
     }
     return CBaseVideoRenderer::NonDelegatingQueryInterface(id, out);
+}
+
+STDMETHODIMP Renderer::GetService(REFGUID service, REFIID id, void** out)
+{
+    if (!out)
+        return E_POINTER;
+    *out = nullptr;
+    if (service != MR_VIDEO_MIXER_SERVICE)
+        return MF_E_UNSUPPORTED_SERVICE;
+    return id == __uuidof(IMFVideoProcessor) ? QueryInterface(id, out) : E_NOINTERFACE;
+}
+
+static constexpr struct
+{
+    DWORD flag;
+    DXVA2_Fixed32 DXVA2_ProcAmpValues::* member;
+    float min, max, neutral, step;
+} procAmpControls[] = {
+    {DXVA2_ProcAmp_Brightness, &DXVA2_ProcAmpValues::Brightness, -100, 100, 0, 1},
+    {DXVA2_ProcAmp_Contrast, &DXVA2_ProcAmpValues::Contrast, 0, 2, 1, .01f},
+    {DXVA2_ProcAmp_Hue, &DXVA2_ProcAmpValues::Hue, -180, 180, 0, 1},
+    {DXVA2_ProcAmp_Saturation, &DXVA2_ProcAmpValues::Saturation, 0, 2, 1, .01f},
+};
+
+STDMETHODIMP Renderer::GetProcAmpRange(DWORD property, DXVA2_ValueRange* range)
+{
+    if (!range)
+        return E_POINTER;
+    for (const auto& c : procAmpControls)
+        if (property == c.flag)
+        {
+            *range = {DXVA2FloatToFixed(c.min),
+                      DXVA2FloatToFixed(c.max),
+                      DXVA2FloatToFixed(c.neutral),
+                      DXVA2FloatToFixed(c.step)};
+            return S_OK;
+        }
+    return E_INVALIDARG;
+}
+
+STDMETHODIMP Renderer::GetProcAmpValues(DWORD flags, DXVA2_ProcAmpValues* values)
+{
+    if (!values)
+        return E_POINTER;
+    if (!flags || (flags & ~DXVA2_ProcAmp_Mask))
+        return E_INVALIDARG;
+    CAutoLock guard(&m_InterfaceLock);
+    for (const auto& c : procAmpControls)
+        if (flags & c.flag)
+            values->*c.member = procAmp.*c.member;
+    return S_OK;
+}
+
+STDMETHODIMP Renderer::SetProcAmpValues(DWORD flags, DXVA2_ProcAmpValues* values)
+{
+    if (!values)
+        return E_POINTER;
+    if (!flags || (flags & ~DXVA2_ProcAmp_Mask))
+        return E_INVALIDARG;
+    CAutoLock guard(&m_InterfaceLock);
+    auto next = procAmp;
+    for (const auto& c : procAmpControls)
+        if (flags & c.flag)
+        {
+            const auto value = values->*c.member;
+            if (value.ll < DXVA2FloatToFixed(c.min).ll || value.ll > DXVA2FloatToFixed(c.max).ll)
+                return E_INVALIDARG;
+            next.*c.member = value;
+        }
+    if (!memcmp(&next, &procAmp, sizeof(next)))
+        return S_OK;
+    procAmp = next;
+    backend.SetProcAmp(DXVA2FixedToFloat(next.Brightness) / 100.f,
+                       DXVA2FixedToFloat(next.Contrast),
+                       DXVA2FixedToFloat(next.Hue) * (std::numbers::pi_v<float> / 180.f),
+                       DXVA2FixedToFloat(next.Saturation));
+    return Flt_SetBool("cmd_redraw", true);
 }
 
 HRESULT Renderer::CheckMediaType(const CMediaType* mt)
@@ -1155,6 +1348,8 @@ HRESULT Renderer::SetMediaType(const CMediaType* mt)
           format.frame.matrix,
           format.frame.levels,
           format.interlaced);
+    if (TraceEnabled())
+        Trace("Input type %s", LogDetails::MediaType(*mt).c_str());
     return CBaseVideoRenderer::SetMediaType(mt);
 }
 
@@ -1184,12 +1379,13 @@ HRESULT Renderer::CompleteConnect(IPin* pin)
         info.pFilter->GetClassID(&clsid);
         if (SUCCEEDED(info.pFilter->QueryFilterInfo(&filterInfo)))
         {
-            Trace("Connected upstream filter=%ls pin=%ls CLSID=%08lX-%04X-%04X",
+            Trace("Connected upstream filter=%ls pin=%ls CLSID=%08lX-%04X-%04X module=%ls",
                   filterInfo.achName,
                   info.achName,
                   clsid.Data1,
                   clsid.Data2,
-                  clsid.Data3);
+                  clsid.Data3,
+                  TraceEnabled() ? LogDetails::ObjectModule(info.pFilter).c_str() : L"");
             if (filterInfo.pGraph)
                 filterInfo.pGraph->Release();
         }
@@ -1231,6 +1427,7 @@ void Renderer::ResetFields(bool preserveBlackBars, bool preserveVideo)
 
 HRESULT Renderer::BreakConnect()
 {
+    ClearInbound();
     dv.Cancel();
     dv.Disconnect();
     SetPreviewed(nullptr);
@@ -1408,6 +1605,109 @@ HRESULT Renderer::DrainFields()
     return hr;
 }
 
+HRESULT Renderer::Enqueue(Inbound&& item)
+{
+    try
+    {
+        std::call_once(presenterStarted, [this] { presenter = std::thread([this] { PresentInbound(); }); });
+    }
+    catch (const std::system_error&)
+    {
+        return E_OUTOFMEMORY;
+    }
+    const HRESULT failed = inboundError.load();
+    if (FAILED(failed))
+        return failed;
+    // Stream events never wait behind a full queue of pictures.
+    const int limit = cpuQueueSize.load() + (item.kind == Inbound::Kind::Sample ? 0 : 1);
+    return inbound.Push(std::move(item), limit) ? S_OK : S_FALSE;
+}
+
+bool Renderer::PresentFromGpuQueue()
+{
+    CAutoLock receive(&receiveLock);
+    {
+        CAutoLock render(&m_RendererLock);
+        // Smooth Motion keeps the pictures it mixes with; the rest may be shown.
+        if (!smoothBuffering || m_State != State_Running || m_pInputPin->IsFlushing() ||
+            motionQueue.size() <= static_cast<size_t>(bufferedLookahead))
+            return false;
+    }
+    const HRESULT hr = DeliverQueuedMotion();
+    return SUCCEEDED(hr) && hr != S_FALSE;
+}
+
+void Renderer::ClearInbound()
+{
+    inbound.Clear();
+    inboundError = S_OK;
+}
+
+void Renderer::PresentInbound()
+{
+    const HRESULT com = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    SetThreadDescription(GetCurrentThread(), L"FrankyRenderer presentation");
+    // It waits for refreshes most of the time; when a picture is due, it must
+    // not wait for the decoder's threads.
+    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
+    auto* pin = static_cast<DecoderPin*>(m_pInputPin);
+    Inbound item;
+    uint64_t generation = 0;
+    for (;;)
+    {
+        if (!inbound.TryPop(item, generation))
+        {
+            if (PresentFromGpuQueue())
+                continue;
+            if (!inbound.Pop(item, generation))
+                break;
+        }
+        HRESULT hr = S_OK;
+        if (inbound.Current(generation))
+            switch (item.kind)
+            {
+            case Inbound::Kind::Sample:
+                hr = pin->DeliverSample(item.sample.Get());
+                break;
+            case Inbound::Kind::Segment:
+                hr = pin->DeliverSegment(item.start, item.stop, item.rate);
+                break;
+            case Inbound::Kind::End:
+                hr = pin->DeliverEndOfStream();
+                break;
+            case Inbound::Kind::Format:
+                pin->DeliverReconnect(item.type);
+                break;
+            }
+        // Its buffer goes back to the decoder before the queue counts it as done.
+        item = {};
+        {
+            int gpu = 0, gpuSize = 0;
+            {
+                CAutoLock render(&m_RendererLock);
+                if (smoothBuffering)
+                {
+                    gpuSize = std::max(bufferedLookahead, gpuQueueSize.load());
+                    // The real fill: the backend keeps the history for it.
+                    gpu = int(motionQueue.size());
+                }
+            }
+            backend.SetQueueFill(inbound.Size(), cpuQueueSize.load(), gpu, gpuSize);
+        }
+        // An error ends the stream as on the decoder's thread: the decoder
+        // gets it with its next picture. Stopping and flushing are no errors.
+        if (FAILED(hr) && inbound.Current(generation) && !IsStopped() && !pin->IsFlushing())
+        {
+            HRESULT none = S_OK;
+            if (inboundError.compare_exchange_strong(none, hr))
+                Trace("Presentation of a queued picture failed result=%08lX", static_cast<unsigned long>(hr));
+        }
+        inbound.Done();
+    }
+    if (SUCCEEDED(com))
+        CoUninitialize();
+}
+
 HRESULT Renderer::Receive(IMediaSample* sample)
 {
     if (!sample)
@@ -1423,6 +1723,9 @@ HRESULT Renderer::Receive(IMediaSample* sample)
     const bool hasReconnected = static_cast<DecoderPin*>(m_pInputPin)->TakeReconnected(reconnected);
     if (sample->GetMediaType(&changed) == S_OK && changed)
     {
+        static_cast<DecoderPin*>(m_pInputPin)->TypeArrived();
+        if (TraceEnabled())
+            Trace("Picture brings type %s", LogDetails::MediaType(*changed).c_str());
         CMediaType type(*changed);
         DeleteMediaType(changed);
         HRESULT hr = SetMediaType(&type);
@@ -1531,8 +1834,7 @@ HRESULT Renderer::Receive(IMediaSample* sample)
         }
         // Read file metadata now, ahead of the presentation time, not in DoRenderSample.
         FileMetadata fromFile;
-        if (!reconstructed && timed &&
-            LookupFileMetadata(sample, pl_color_transfer_is_hdr(current.frame.color.transfer), fromFile))
+        if (!reconstructed && timed && LookupFileMetadata(sample, current.frame, fromFile))
         {
             std::lock_guard guard(fileMetadataLock);
             fileMetadata[start] = std::move(fromFile);
@@ -1621,7 +1923,7 @@ HRESULT Renderer::Receive(IMediaSample* sample)
             const bool dolbyVision = KeepDolbyVision(input.frame);
             ReadHdrSideData(sample, input.frame, dolbyVision);
             FileMetadata fromFile;
-            if (LookupFileMetadata(sample, pl_color_transfer_is_hdr(input.frame.color.transfer), fromFile))
+            if (LookupFileMetadata(sample, input.frame, fromFile))
                 ApplyFileMetadata(fromFile, input.frame, dolbyVision);
         }
         const auto source = dv.SourceInfo();
@@ -1697,7 +1999,11 @@ HRESULT Renderer::Receive(IMediaSample* sample)
             {
                 return E_OUTOFMEMORY;
             }
-            if (motionQueue.size() <= static_cast<size_t>(bufferedLookahead))
+            // While running it also fills the GPU Queue; a paused picture
+            // (after a seek) shows as soon as Smooth Motion has its frames.
+            const int fill =
+                m_State == State_Running ? std::max(bufferedLookahead, gpuQueueSize.load()) : bufferedLookahead;
+            if (motionQueue.size() <= static_cast<size_t>(fill))
                 return S_OK;
         }
         else
@@ -1714,7 +2020,24 @@ HRESULT Renderer::Receive(IMediaSample* sample)
         }
     }
     if (smooth)
-        return DeliverQueuedMotion();
+    {
+        HRESULT hr = DeliverQueuedMotion();
+        // A GPU Queue made smaller while playing still holds the pictures of
+        // the larger one: show one queued picture more per new one (each at
+        // its time) until it has the new size.
+        if (hr == S_OK)
+        {
+            bool over = false;
+            {
+                CAutoLock lock(&m_RendererLock);
+                over = m_State == State_Running && !m_pInputPin->IsFlushing() &&
+                       motionQueue.size() > static_cast<size_t>(std::max(bufferedLookahead, gpuQueueSize.load()));
+            }
+            if (over)
+                hr = DeliverQueuedMotion();
+        }
+        return hr;
+    }
     return output.id ? DeliverFields(output, past.id, future) : S_OK;
 }
 
@@ -1933,6 +2256,7 @@ HRESULT Renderer::ScheduleOnRefresh(IMediaSample* sample, REFERENCE_TIME* start,
     if (refreshQpc < qpcNow && ++lateTicks <= 12)
     {
         field->surplus = true;
+        ++leftOutTicks;
         presentLead.Tight(tickNow);
         Trace("Smooth Motion tick left out at stream %lld ms: arrived %.1f ms after its refresh",
               static_cast<long long>(wanted / 10000),
@@ -2102,8 +2426,9 @@ void Renderer::SetPreviewed(IMediaSample* sample)
     previewed = sample;
 }
 
-bool Renderer::LookupFileMetadata(IMediaSample* sample, bool hdr, FileMetadata& out)
+bool Renderer::LookupFileMetadata(IMediaSample* sample, const VideoFrame& frame, FileMetadata& out)
 {
+    const bool hdr = pl_color_transfer_is_hdr(frame.color.transfer);
     // Only for decoders that pass pictures without their HDR metadata.
     REFERENCE_TIME start = 0, stop = 0;
     if (FAILED(sample->GetTime(&start, &stop)))
@@ -2120,11 +2445,13 @@ bool Renderer::LookupFileMetadata(IMediaSample* sample, bool hdr, FileMetadata& 
     // 8-bit SDR pictures carry neither Dolby Vision nor HDR: leave the file alone.
     if (!deep && !hdr)
         return false;
-    const bool decoderDovi = HasDoviSideData(sample);
-    if (!decoderDovi)
-        dv.SingleLayerMetadata(m_pGraph, upstream.Get(), start, base, out.dovi);
-    if (hdr && out.dovi.empty() && !decoderDovi && !HasHdr10PlusSideData(sample))
-        dv.Hdr10PlusMetadata(m_pGraph, upstream.Get(), start, base, out.hdr10Plus);
+    // Dolby Vision only where it is used; HDR10+ also beside it, read in the
+    // same pass, so switching Dolby Vision off finds it at once.
+    const bool dovi = !HasDoviSideData(sample) && KeepDolbyVision(frame);
+    const bool hdr10Plus = hdr && !HasHdr10PlusSideData(sample);
+    if (dovi || hdr10Plus)
+        dv.FileMetadata(
+            m_pGraph, upstream.Get(), start, base, dovi ? &out.dovi : nullptr, hdr10Plus ? &out.hdr10Plus : nullptr);
     if (hdr)
         out.container = dv.StaticHdrInfo();
     return !out.dovi.empty() || !out.hdr10Plus.empty() || out.container.mastering || out.container.light;
@@ -2535,6 +2862,7 @@ void Renderer::RunShortcut(int index)
         {
             CAutoLock guard(&m_InterfaceLock);
             shadersBypassed = !shadersBypassed;
+            backend.BypassHostShader(shadersBypassed);
             current = settings;
         }
         backend.SetSettings(BackendSettings(Effective(current)));
@@ -2738,6 +3066,8 @@ HRESULT Renderer::BeginFlush()
 
 HRESULT Renderer::EndFlush()
 {
+    // Whatever arrived while flushing belongs before the seek.
+    ClearInbound();
     dv.Resume();
     ResetFields();
     return CBaseVideoRenderer::EndFlush();
@@ -2753,7 +3083,11 @@ STDMETHODIMP Renderer::Stop()
     stepHeld = false;
     SetPreviewed(nullptr);
     ClearFileMetadata();
+    // Release a decoder waiting for room; what it delivers until the state
+    // changes is dropped below.
+    ClearInbound();
     HRESULT hr = CBaseVideoRenderer::Stop();
+    ClearInbound();
     if (SUCCEEDED(hr))
     {
         windowState = State_Stopped;
@@ -2768,6 +3102,11 @@ STDMETHODIMP Renderer::Stop()
         CAutoLock lock(&m_RendererLock);
         ResetFields();
     }
+    // The presentation thread may still be handling a picture, and as a paused
+    // preview keep it after the release above; a reconnect right after Stop
+    // must find all buffers back with the decoder.
+    inbound.WaitDrained(std::chrono::milliseconds(500));
+    SetPreviewed(nullptr);
     // Stop also occurs during an audio-track rebuild. It ends scheduling,
     // not the video connection: discard temporal inputs but leave the last
     // presented swapchain surface alone until a new picture arrives.
@@ -2833,6 +3172,9 @@ STDMETHODIMP Renderer::Pause()
             dv.Resume();
     }
     HRESULT hr = CBaseVideoRenderer::Pause();
+    // The presentation thread may have handed over a playing picture between
+    // the reset above and the state change: start over once more.
+    backend.ResetPresentationMeasurement();
     Trace("Renderer base pause returned result=%08lX", static_cast<unsigned long>(hr));
     if (SUCCEEDED(hr))
         windowState = State_Paused;
@@ -3380,6 +3722,9 @@ std::wstring Renderer::GraphFilters()
         if (info.pGraph)
             info.pGraph->Release();
         names += (names.empty() ? L"" : L", ") + std::wstring(info.achName);
+        // Which file it really is: one name can stand for several builds.
+        if (const auto module = LogDetails::ObjectModule(filter.Get()); !module.empty())
+            names += L" [" + module + L"]";
     }
     return names;
 }
@@ -3669,6 +4014,8 @@ void Renderer::UpdateMotionSettings()
     if (smoothEnabled.exchange(!!effective.smoothMotion) != !!effective.smoothMotion)
         backend.ResetClockMeasurement();
     presentAheadSetting = effective.presentAhead;
+    cpuQueueSize = effective.cpuQueue;
+    gpuQueueSize = effective.gpuQueue;
     motionRadius = BackendSettings(effective).motionRadius;
     motionLookahead = std::max(2, static_cast<int>(std::ceil(motionRadius.load())) + 1);
 }
@@ -3972,6 +4319,13 @@ STDMETHODIMP Renderer::Flt_GetInt64(LPCSTR field, __int64* value)
         }
         else if (!strcmp(field, "placeboStatsDrops"))
             *value = stats.drops;
+        else if (!strcmp(field, "placeboStatsLeftOutTicks"))
+            *value = static_cast<__int64>(leftOutTicks.load());
+        else if (!strcmp(field, "placeboStatsGpuQueued"))
+        {
+            CAutoLock render(&m_RendererLock);
+            *value = smoothBuffering ? static_cast<__int64>(motionQueue.size()) : 0;
+        }
         else if (!strcmp(field, "placeboStatsTimingActive"))
             *value = stats.timing;
         else if (!strcmp(field, "placeboStatsPending"))
@@ -4055,6 +4409,13 @@ STDMETHODIMP Renderer::Flt_SetBool(LPCSTR field, bool value)
         return S_OK;
     }
     return E_INVALIDARG;
+}
+
+STDMETHODIMP Renderer::Flt_SetBin(LPCSTR field, LPVOID value, int size)
+{
+    if (!field || strcmp(field, "cmd_setHostGlsl"))
+        return E_NOTIMPL;
+    return backend.SetHostShader(static_cast<const char*>(value), size);
 }
 
 STDMETHODIMP Renderer::Flt_SetInt(LPCSTR field, int value)

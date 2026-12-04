@@ -1,34 +1,15 @@
-- Changed: a new profile takes no settings from Main and starts fresh with the built-in settings; "Default" is now called "Main" ([#45](https://github.com/mryx007/FrankyRenderer/issues/45)). Existing profiles stay as they are. If you have a profile called "Main", rename it before updating.
-- Fixed 16-bit float output looking darker than 8/10-bit with Windows HDR on, and its slightly grey black.
-- Fixed 16-bit float output ignoring Display Gamma, Display Gamut, SDR Gamma Processing and RGB levels, and showing HDR colours less saturated.
-- Changed: Output Texture Format "Auto (Display)" uses 8-bit when the display receives 8 bits, so the renderer dithers instead of the GPU driver.
-- Fixed 16-bit float output not being dithered; it now dithers to the bit depth the display receives.
-- Fixed DVD line 21 caption dots keeping the top black bar visible.
-- Fixed Tone Mapping Metadata "Auto (Metadata)" not using the automatic HDR10+ / Dolby Vision selection once chosen in the menu.
-- Fixed SDR shadows being too dark without SDR Gamma Processing ([#48](https://github.com/mryx007/FrankyRenderer/issues/48)).
-- Fixed a new Starting Filter keeping the previous custom scaler values; Ctrl+J shows radius and blur ([#48](https://github.com/mryx007/FrankyRenderer/issues/48)).
-- Fixed RTX Super Resolution making SDR slightly too dark; SDR is now upscaled in 10 bits ([#48](https://github.com/mryx007/FrankyRenderer/issues/48)).
-- Fixed a black picture after switching from FrankyRenderer to another renderer in PotPlayer ([#48](https://github.com/mryx007/FrankyRenderer/issues/48)).
-- Fixed subtitles in the black bars stacking up with 16-bit float output ([#47](https://github.com/mryx007/FrankyRenderer/issues/47)).
-- RTX Super Resolution now also sharpens HDR video that does not arrive as P010.
-- Fewer dropped frames when entering full screen, showing player panels or resizing the window ([#49](https://github.com/mryx007/FrankyRenderer/issues/49)).
-- Fixed playback freezing for seconds when a large shader such as ArtCNN switches on in full screen.
-- The shader cache is now saved during playback, not only when the player closes.
-- Ctrl+J names the scalers as in the menu ("Downscaler: …") and lists the shaders right below the image scaler ([#50](https://github.com/mryx007/FrankyRenderer/issues/50)).
-- Fixed "Macrovision Error" when opening a DVD or DVD folder in MPC-HC and MPC-BE.
-- Fixed shaders such as denoising, debanding and chroma shaders doing nothing with RTX Video HDR or Super Resolution ([#51](https://github.com/mryx007/FrankyRenderer/issues/51)).
-- Ctrl+J shows a shorter RTX Video line.
-- Fixed interlaced video freezing with deinterlacing when Smooth Motion is off, for files with one sample per field ([#53](https://github.com/mryx007/FrankyRenderer/issues/53)).
-- Field Order Auto now detects a wrong field order from the picture, for broadcast streams that are marked wrong ([#53](https://github.com/mryx007/FrankyRenderer/issues/53)).
-- Fixed screen recordings with few frames: resizing, Ctrl+J and the statistics no longer wait for the next frame ([#54](https://github.com/mryx007/FrankyRenderer/issues/54)).
-- Added "Use HDR10+" (HDR > HDR Output): off plays HDR10+ videos as HDR10.
-- Fixed RGB videos such as screen recordings keeping their first size and position in MPC-HC and MPC-BE when the window or video frame changes ([#54](https://github.com/mryx007/FrankyRenderer/issues/54)).
-- Fixed screen recordings with long gaps between pictures staying black with Smooth Motion on, for example in MPC-BE ([#54](https://github.com/mryx007/FrankyRenderer/issues/54)).
-- Fixed Dolby Vision videos closing the player with an "Assertion failed" message while shaders were being prepared.
-- Fixed MPC-HC and MPC-BE video frames other than "Touch Window From Inside" (from outside, stretch, normal size, zoom) having no effect with Crop Black Bars; they now show the whole video.
-- Smooth Motion "Present in Advance: Automatic" now goes up to 4 refreshes, fixing repeated refreshes with 4K copy-back decoding.
-- Added HDR to SDR Gamma Processing: HDR on an SDR display can look like a chosen gamma, like SDR Gamma Processing ([#55](https://github.com/mryx007/FrankyRenderer/issues/55)).
-- Fixed Display Gamma values between the built-in curves (e.g. 2.35) having no effect with peak detection or colour adjustment on.
-- Fewer repeated refreshes right after starting a video with shaders.
-- Fixed occasional repeated refreshes during playback with Smooth Motion.
-- Added Korean as a menu language.
+- Fixed the RivaTuner (RTSS) on-screen display not showing.
+- Fixed a possible crash when closing or switching videos.
+- Players can set brightness, contrast, hue and saturation through the standard colour controls.
+- Players can pass an mpv GLSL shader directly to the renderer.
+- Added CPU Queue and GPU Queue (General > Output); removed Max Frames in Flight.
+- Fixed RGB video turning upside down with DirectVobSub when it extends or changes the picture size.
+- Fixed RGB video sometimes turning upside down after seeking or pausing.
+- Fixed the tone-mapping target and the Ctrl+J signal after Windows HDR was switched on automatically.
+- Ctrl+J shows the scaler that really runs after a scaling shader and marks shaders that are off at the current size.
+- Fixed the search field text changing size and position when clicking out of it.
+- Fixed a coloured line at the right edge of some videos with D3D11 decoding.
+- Fixed HDR10+ from LAV Video being ignored.
+- Fixed HDR10+ being ignored with Dolby Vision off when the decoder passes no metadata (e.g. MPC-BE's own decoder).
+- Dolby Vision and HDR10+ are now read from the file together, in one pass.
+- Ctrl+J shows the Dolby Vision sub-profile (8.1, 8.2, 8.4) and an HDR10+ base layer.

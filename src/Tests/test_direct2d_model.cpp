@@ -172,8 +172,8 @@ int wmain()
         Require(s.toneMapping == 1 && tone.choices[1].label == L"Spline", "Spline index");
         tone.reset();
         auto& scaler = find(L"Scaling", L"Filters", L"Image Upscaler");
-        auto& rtx = find(L"Scaling", L"RTX Video Super Resolution", L"RTX Video Super Resolution");
-        Require(rtx.headerToggle && !s.rtxSuperResolution, "RTX heading toggle defaults off");
+        auto& rtx = find(L"Scaling", L"Filters", L"RTX Video Super Resolution");
+        Require(!rtx.headerToggle && !s.rtxSuperResolution, "RTX filter row defaults off");
         rtx.set(1);
         Require(!scaler.Enabled(), "RTX owns image upscaling");
         rtx.reset();

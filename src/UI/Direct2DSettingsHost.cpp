@@ -2724,12 +2724,17 @@ void Direct2DHostWindow::DrawSearchBox(D2D1_RECT_F box)
         const auto& shown = empty ? hint : m_searchQuery;
         const auto wrap = m_fmtNav->GetWordWrapping();
         m_fmtNav->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+        // Draw on the whole pixel where the native field puts its text.
+        const float scale = Scale();
+        const float left = std::floor(text.left * scale) / scale;
+        const float top = std::floor(text.top * scale) / scale;
         m_pRenderTarget->DrawText(shown.c_str(),
                                   UINT32(shown.size()),
                                   m_fmtNav.Get(),
-                                  D2D1::RectF(text.left, text.top + 1, text.right, text.bottom),
+                                  D2D1::RectF(left, top, text.right, text.bottom),
                                   empty ? m_brushTextDim.Get() : m_brushTextMain.Get(),
-                                  D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                                  D2D1_DRAW_TEXT_OPTIONS_CLIP,
+                                  DWRITE_MEASURING_MODE_GDI_CLASSIC);
         m_fmtNav->SetWordWrapping(wrap);
     }
     if (!m_searchQuery.empty())
@@ -3587,10 +3592,13 @@ void Direct2DHostWindow::BeginEdit(D2DControl* control, const D2D1_RECT_F& r, bo
     if (m_editFont)
         DeleteObject(m_editFont);
     // Text controls and the search box keep the 14 DIP font they are drawn
-    // with. GDI renders Segoe UI medium as regular, so semibold matches it.
+    // with; DirectWrite draws both as Segoe UI Semibold. GDI turns Segoe UI
+    // semibold into bold, so the semibold face is named directly.
     // Numbers are drawn at 13 DIP with grayscale smoothing; GDI regular with
     // grayscale smoothing matches their stroke, ClearType makes them look thinner.
     const bool matchDrawn = (control && control->kind == ControlKind::Text) || (!control && !renameDisplay);
+    const std::wstring gdiFace = MenuGdiFont();
+    const wchar_t* face = matchDrawn && gdiFace == L"Segoe UI" ? L"Segoe UI Semibold" : gdiFace.c_str();
     m_editFont = CreateFontW(-int((matchDrawn ? 14 : 13) * scale + .5f),
                              0,
                              0,
@@ -3604,7 +3612,7 @@ void Direct2DHostWindow::BeginEdit(D2DControl* control, const D2D1_RECT_F& r, bo
                              0,
                              number ? ANTIALIASED_QUALITY : CLEARTYPE_QUALITY,
                              0,
-                             MenuGdiFont());
+                             face);
     SendMessageW(m_edit, WM_SETFONT, reinterpret_cast<WPARAM>(m_editFont), TRUE);
     if (matchDrawn || number)
         SendMessageW(m_edit, EM_SETMARGINS, EC_LEFTMARGIN | EC_RIGHTMARGIN, 0);

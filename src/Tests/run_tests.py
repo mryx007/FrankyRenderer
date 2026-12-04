@@ -18,7 +18,7 @@ TESTS = {
     'display-profiles': 'test_display_profiles', 'direct2d-model': 'test_direct2d_model',
     'direct2d-page': 'test_direct2d_page', 'choice-popup': 'test_choice_popup',
     'settings-ini': 'test_settings_ini', 'content-profiles': 'test_content_profiles','rtx-scaling': 'test_rtx_scaling',
-    'registration': 'test_registration', 'display-modes': 'test_display_modes', 'fp16-present': 'test_fp16_present', 'output-consistency': 'test_output_consistency', 'input-consistency': 'test_input_consistency', 'hdr-rolloff': 'test_hdr_rolloff', 'hdr-display-peak': 'test_hdr_display_peak', 'translation': 'test_translation', 'quality-presets': 'test_quality_presets', 'user-shaders': 'test_user_shaders', 'quality-benchmark': 'test_quality_benchmark', 'rtx-motion': 'test_rtx_motion', 'resize-shaders': 'test_resize_shaders',
+    'registration': 'test_registration', 'display-modes': 'test_display_modes', 'fp16-present': 'test_fp16_present', 'output-consistency': 'test_output_consistency', 'input-consistency': 'test_input_consistency', 'hdr-rolloff': 'test_hdr_rolloff', 'hdr-display-peak': 'test_hdr_display_peak', 'translation': 'test_translation', 'quality-presets': 'test_quality_presets', 'user-shaders': 'test_user_shaders', 'quality-benchmark': 'test_quality_benchmark', 'rtx-motion': 'test_rtx_motion', 'resize-shaders': 'test_resize_shaders', 'topdown-request': 'test_topdown_request',
 }
 # These tests exercise the live-preview session (Cancel restores the opening
 # state), which PLACEBO_RENDERER_TEST_DEFER_APPLY deliberately switches off.
@@ -27,6 +27,7 @@ FILTER_FLAGS = (
     'flush-race', 'gpu', 'nv12', 'p016', 'srv', 'interlaced', 'bff', 'weave',
     'eos', 'yadif', 'force-bff', 'motion', 'sharpen', 'measure', 'startup',
     'mpcbe-owner', 'rtx', 'rtx-hdr', 'focus', 'mixed-weave', 'mixed-order', 'field-duration', 'frame-step', 'sparse',
+    'hiccup', 'small-queues', 'queue-change',
 )
 
 
@@ -76,7 +77,7 @@ def main():
         print('Native test PID', process.pid, flush=True)
         timed_out = False
         try:
-            output = process.communicate(timeout=6 if options.flush_race else 90 if options.test == 'test_quality_benchmark' else 35)[0]
+            output = process.communicate(timeout=6 if options.flush_race else 90 if options.test == 'test_quality_benchmark' else 60 if options.hiccup else 35)[0]
         except subprocess.TimeoutExpired:
             timed_out = True
             process.kill()

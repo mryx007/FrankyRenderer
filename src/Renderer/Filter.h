@@ -5,6 +5,8 @@
 #include <windows.h>
 #include "DirectShow/external/BaseClasses/streams.h"
 #include <d3d11.h>
+#include <d3d9.h>
+#include <evr9.h>
 #include "DirectShow/Include/ID3DVideoMemoryConfiguration.h"
 #include "DirectShow/Include/ISubRender11.h"
 #include "Renderer/XySubConsumer.h"
@@ -21,9 +23,12 @@
 #include "Renderer/DisplayModes.h"
 #include "Renderer/WindowsHdrSwitch.h"
 #include "Settings/CustomShaders.h"
+#include "Renderer/InboundQueue.h"
+#include <wrl/client.h>
 #include <atomic>
 #include <map>
 #include <mutex>
+#include <thread>
 
 class Renderer;
 struct ModePause;
@@ -55,6 +60,8 @@ class DecoderPin final : public CRendererInputPin,
     // after loading a new script, and give up playback if that is refused.
     STDMETHODIMP ReceiveConnection(IPin*, const AM_MEDIA_TYPE*) override;
     bool TakeReconnected(CMediaType& type);
+    // A picture brought its type: stop handing the top-down request out.
+    void TypeArrived();
     STDMETHODIMP NotifyAllocator(IMemAllocator*, BOOL) override;
     DECLARE_IUNKNOWN
     STDMETHODIMP NonDelegatingQueryInterface(REFIID, void**) override;
@@ -78,6 +85,14 @@ class DecoderPin final : public CRendererInputPin,
     STDMETHODIMP BeginFlush() override;
     STDMETHODIMP NewSegment(REFERENCE_TIME, REFERENCE_TIME, double) override;
     STDMETHODIMP EndOfStream() override;
+    // The decoder's pictures go to the CPU Queue; the presentation thread
+    // delivers them (Renderer::PresentInbound).
+    STDMETHODIMP Receive(IMediaSample*) override;
+    // Run on the presentation thread, in stream order.
+    HRESULT DeliverSample(IMediaSample*);
+    HRESULT DeliverSegment(REFERENCE_TIME, REFERENCE_TIME, double);
+    HRESULT DeliverEndOfStream();
+    void DeliverReconnect(const CMediaType&);
 };
 
 class VideoWindow final : public CBaseControlWindow
@@ -142,6 +157,8 @@ class Renderer final : public CBaseVideoRenderer,
                        public ISubRenderConsumer2,
                        public IPlaceboSettings,
                        public IPlaceboDiagnostics,
+                       public IMFGetService,
+                       public IMFVideoProcessor,
                        public IKsPropertySet,
                        public CExFilterConfigImpl
 {
@@ -152,6 +169,7 @@ class Renderer final : public CBaseVideoRenderer,
     friend class VideoWindow;
     friend class VideoControl;
     PlaceboBackend backend;
+    DXVA2_ProcAmpValues procAmp = {{0, 0}, {0, 1}, {0, 0}, {0, 1}};
     DvProcessor dv;
     MediaFormat format;
     PlaceboSettings settings;
@@ -161,6 +179,39 @@ class Renderer final : public CBaseVideoRenderer,
     // Covers preprocessing and temporal delivery outside CBaseRenderer::Receive.
     // Flush/Stop must wake the base scheduler before waiting on this lock.
     CCritSec receiveLock;
+
+    // The CPU Queue between the decoder and the presentation thread, which
+    // does everything the decoder's thread did before: preprocessing,
+    // scheduling and presenting. The decoder only waits while it is full.
+    struct Inbound
+    {
+        enum class Kind
+        {
+            Sample,
+            Segment,
+            End,
+            Format
+        } kind = Kind::Sample;
+        Microsoft::WRL::ComPtr<IMediaSample> sample;
+        CMediaType type; // Format: a reconnect, for the pictures after it
+        REFERENCE_TIME start = 0, stop = 0;
+        double rate = 1;
+    };
+
+    InboundQueue<Inbound> inbound;
+    std::thread presenter;
+    std::once_flag presenterStarted;
+    std::atomic<int> cpuQueueSize = 16;
+    // The first error of the presentation thread, returned to the decoder.
+    std::atomic<HRESULT> inboundError = S_OK;
+    HRESULT Enqueue(Inbound&&);
+    void PresentInbound();
+    // While the decoder delivers nothing, Smooth Motion shows the pictures of
+    // its GPU Queue. True when it presented one.
+    bool PresentFromGpuQueue();
+    std::atomic<uint64_t> leftOutTicks = 0; // Smooth Motion ticks after their refresh
+    // Drops the queued pictures (flush, stop) and releases a waiting decoder.
+    void ClearInbound();
     std::unique_ptr<VideoWindow> window;
     std::unique_ptr<VideoControl> control;
     RECT source = {}, target = {};
@@ -191,7 +242,7 @@ class Renderer final : public CBaseVideoRenderer,
     // start until DoRenderSample applies it.
     std::mutex fileMetadataLock;
     std::map<REFERENCE_TIME, FileMetadata> fileMetadata;
-    bool LookupFileMetadata(IMediaSample*, bool hdr, FileMetadata&);
+    bool LookupFileMetadata(IMediaSample*, const VideoFrame&, FileMetadata&);
     void ClearFileMetadata();
     void SetPreviewed(IMediaSample*);
     bool TakePreviewed(IMediaSample*);
@@ -242,6 +293,8 @@ class Renderer final : public CBaseVideoRenderer,
     std::vector<QueuedVideoFrame> motionQueue, motionPast;
     std::atomic<float> motionRadius = 0;
     std::atomic<int> motionLookahead = 2;
+    // GPU Queue: pictures Smooth Motion uploads before showing the first.
+    std::atomic<int> gpuQueueSize = 8;
     int bufferedLookahead = 2;
     HRESULT DeliverQueuedMotion();
     HRESULT DeliverMotion(const QueuedVideoFrame&,
@@ -389,6 +442,60 @@ class Renderer final : public CBaseVideoRenderer,
     STDMETHODIMP Pause() override;
     HRESULT OnStartStreaming() override;
     STDMETHODIMP GetPages(CAUUID*) override;
+    STDMETHODIMP GetService(REFGUID, REFIID, void**) override;
+    STDMETHODIMP GetProcAmpRange(DWORD, DXVA2_ValueRange*) override;
+    STDMETHODIMP GetProcAmpValues(DWORD, DXVA2_ProcAmpValues*) override;
+    STDMETHODIMP SetProcAmpValues(DWORD, DXVA2_ProcAmpValues*) override;
+
+    STDMETHODIMP GetAvailableVideoProcessorModes(UINT* count, GUID** modes) override
+    {
+        if (count)
+            *count = 0;
+        if (modes)
+            *modes = nullptr;
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP GetVideoProcessorCaps(GUID*, DXVA2_VideoProcessorCaps*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP GetVideoProcessorMode(GUID*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP SetVideoProcessorMode(GUID*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP GetFilteringRange(DWORD, DXVA2_ValueRange*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP GetFilteringValue(DWORD, DXVA2_Fixed32*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP SetFilteringValue(DWORD, DXVA2_Fixed32*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP GetBackgroundColor(COLORREF*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP SetBackgroundColor(COLORREF) override
+    {
+        return E_NOTIMPL;
+    }
+
     // IKsPropertySet: AM_KSPROPSETID_FrameStep and copy protection.
     STDMETHODIMP Set(REFGUID, DWORD, LPVOID, DWORD, LPVOID, DWORD) override;
     STDMETHODIMP Get(REFGUID, DWORD, LPVOID, DWORD, LPVOID, DWORD, DWORD*) override;
@@ -428,4 +535,5 @@ class Renderer final : public CBaseVideoRenderer,
     STDMETHODIMP Flt_GetBin(LPCSTR, LPVOID*, unsigned*) override;
     STDMETHODIMP Flt_SetBool(LPCSTR, bool) override;
     STDMETHODIMP Flt_SetInt(LPCSTR, int) override;
+    STDMETHODIMP Flt_SetBin(LPCSTR, LPVOID, int) override;
 };

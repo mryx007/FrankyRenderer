@@ -312,7 +312,9 @@ HRESULT ParseFormat(const AM_MEDIA_TYPE& type, MediaFormat& out)
 static bool MapDynamicHdr(const MediaSideDataHDR10Plus& in, pl_hdr_metadata& out)
 {
     const auto unit = [](double v) { return std::isfinite(v) && v >= 0 && v <= 1; };
-    if (in.itu_t_t35_country_code != 0xb5 || in.application_version > 1 || in.num_windows < 1 || in.num_windows > 3)
+    // FFmpeg never fills the country code, so LAV Video passes 0 (issue #57).
+    const bool country = in.itu_t_t35_country_code == 0xb5 || in.itu_t_t35_country_code == 0;
+    if (!country || in.application_version > 1 || in.num_windows < 1 || in.num_windows > 3)
         return false;
     const auto& w = in.windows[0];
     if (w.num_distribution_maxrgb_percentiles > 15 || w.tone_mapping_flag > 1 || !unit(w.average_maxrgb))

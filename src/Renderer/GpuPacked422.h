@@ -9,7 +9,6 @@
 class GpuPacked422
 {
     Microsoft::WRL::ComPtr<ID3D11ComputeShader> shader;
-    Microsoft::WRL::ComPtr<ID3DDeviceContextState> state;
     Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> input;
     Microsoft::WRL::ComPtr<ID3D11Texture2D> targets[2];
     Microsoft::WRL::ComPtr<ID3D11UnorderedAccessView> views[2];
@@ -33,31 +32,15 @@ class GpuPacked422
     {
         ResetFrame();
         shader.Reset();
-        state.Reset();
     }
 
     HRESULT Run(pl_d3d11 d, ID3D11DeviceContext* context, ID3D11Texture2D* source, DXGI_FORMAT format, pl_tex* planes)
     {
         using Microsoft::WRL::ComPtr;
-        ComPtr<ID3D11Device1> device;
-        ComPtr<ID3D11DeviceContext1> ctx;
-        HRESULT hr = d->device->QueryInterface(IID_PPV_ARGS(&device));
-        if (FAILED(hr))
-            return hr;
-        hr = context->QueryInterface(IID_PPV_ARGS(&ctx));
-        if (FAILED(hr))
-            return hr;
+        HRESULT hr = S_OK;
         if (!shader)
         {
             hr = d->device->CreateComputeShader(Unpack422, sizeof(Unpack422), nullptr, &shader);
-            if (FAILED(hr))
-                return hr;
-        }
-        if (!state)
-        {
-            const D3D_FEATURE_LEVEL levels[] = {D3D_FEATURE_LEVEL_11_0};
-            hr = device->CreateDeviceContextState(
-                0, levels, 1, D3D11_SDK_VERSION, __uuidof(ID3D11Device), nullptr, &state);
             if (FAILED(hr))
                 return hr;
         }
@@ -100,24 +83,37 @@ class GpuPacked422
         hr = d->device->QueryInterface(IID_PPV_ARGS(&protection));
         if (FAILED(hr))
             return hr;
-        // State switching and dispatch must be atomic with respect to a decoder
+        // Saving, dispatch and restoring must be atomic with respect to a decoder
         // using the same immediate context, not merely protected per D3D call.
+        // Only the slots changed here are saved: SwapDeviceContextState would
+        // make RTSS treat the renderer as Direct3D 10 and hide its display.
         protection->Enter();
-        ComPtr<ID3DDeviceContextState> previous;
-        ctx->SwapDeviceContextState(state.Get(), &previous);
+        ComPtr<ID3D11ComputeShader> previousShader;
+        ID3D11ShaderResourceView* previousInput = nullptr;
+        ID3D11UnorderedAccessView* previousOutputs[2] = {};
+        context->CSGetShader(&previousShader, nullptr, nullptr);
+        context->CSGetShaderResources(0, 1, &previousInput);
+        context->CSGetUnorderedAccessViews(0, 2, previousOutputs);
         auto srv = input.Get();
         ID3D11UnorderedAccessView* outputs[] = {views[0].Get(), views[1].Get()};
-        ctx->CSSetShader(shader.Get(), nullptr, 0);
-        ctx->CSSetShaderResources(0, 1, &srv);
-        ctx->CSSetUnorderedAccessViews(0, 2, outputs, nullptr);
-        ctx->Dispatch((desc.Width / 2 + 15) / 16, (desc.Height + 15) / 16, 1);
-        // Unbind before restoring libplacebo/decoder state and sampling results.
+        context->CSSetShader(shader.Get(), nullptr, 0);
+        context->CSSetShaderResources(0, 1, &srv);
+        context->CSSetUnorderedAccessViews(0, 2, outputs, nullptr);
+        context->Dispatch((desc.Width / 2 + 15) / 16, (desc.Height + 15) / 16, 1);
+        // Unbind first so the results can be sampled even if nothing was bound.
         srv = nullptr;
         outputs[0] = outputs[1] = nullptr;
-        ctx->CSSetShaderResources(0, 1, &srv);
-        ctx->CSSetUnorderedAccessViews(0, 2, outputs, nullptr);
-        ctx->SwapDeviceContextState(previous.Get(), nullptr);
+        context->CSSetShaderResources(0, 1, &srv);
+        context->CSSetUnorderedAccessViews(0, 2, outputs, nullptr);
+        context->CSSetShader(previousShader.Get(), nullptr, 0);
+        context->CSSetShaderResources(0, 1, &previousInput);
+        context->CSSetUnorderedAccessViews(0, 2, previousOutputs, nullptr);
         protection->Leave();
+        if (previousInput)
+            previousInput->Release();
+        for (auto output : previousOutputs)
+            if (output)
+                output->Release();
         return S_OK;
     }
 };

@@ -84,8 +84,8 @@ struct RenderSettings
     float kneeAdaptation = .4f, splineContrast = .5f, kneeMinimum = .1f, kneeMaximum = .8f;
     float blackCutoff = 1, perceptualStrength = .8f, softclipKnee = .7f;
     bool showClipping = false;
-    int maximumFramesInFlight = 0;
     int presentAhead = 0;
+    int gpuQueue = 8;          // pictures Smooth Motion holds ahead, kept in the history
     int displayGammaCurve = 0; // 0=auto (sRGB), 1=BT.1886, 180-280=pure power x100
     int displayContrast = 0;   // BT.1886 display contrast, 0 = infinite
     int displayPrimaries = 0;  // 0=auto (BT.709), 1=SMPTE C, 2=EBU/PAL, 3=BT.2020, 4=DCI-P3, 5=Display P3
@@ -132,6 +132,8 @@ class PlaceboBackend
     PlaceboBackend();
     ~PlaceboBackend();
     HRESULT SetWindow(HWND window);
+    HRESULT SetHostShader(const char* source, int size);
+    void BypassHostShader(bool bypass);
     HRESULT SetDevice(ID3D11Device* device, HANDLE decoderMutex = nullptr);
     HRESULT SetSettings(const RenderSettings& settings);
     using OverlayPainter = std::function<HRESULT(ID3D11Device*, ID3D11DeviceContext*, int, int, const RECT&)>;
@@ -174,6 +176,7 @@ class PlaceboBackend
     void SetGeometry(const RECT& source, const RECT& target);
     // The video window size the player set (IVideoWindow::SetWindowPosition).
     void SetHostWindowSize(int width, int height);
+    void SetProcAmp(float brightness, float contrast, float hue, float saturation);
     HRESULT SetRotation(int degrees);
     int Rotation() const;
     void SetFlip(bool mirror);
@@ -196,6 +199,9 @@ class PlaceboBackend
     void ShowStatistics(bool enabled);
     // The decoder marks the video as interlaced, whether or not it is deinterlaced.
     void SetSourceInterlaced(bool interlaced);
+    // Ctrl+J: pictures waiting in the CPU Queue and, with Smooth Motion, the
+    // GPU Queue (gpuSize 0 = not in use).
+    void SetQueueFill(int cpu, int cpuSize, int gpu, int gpuSize);
     // Field order measured from the picture while deinterlacing: 0 unknown,
     // 1 top field first, 2 bottom field first (FieldOrderAnalysis.h).
     int DetectedFieldOrder() const;

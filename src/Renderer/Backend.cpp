@@ -4,6 +4,7 @@
 #include "Renderer/BlackBarAnalysis.h"
 #include "Renderer/FieldOrderAnalysis.h"
 #include "Renderer/ImagePosition.h"
+#include "Renderer/D3D11PipelineState.h"
 #include "Renderer/GpuPacked422.h"
 #include "Renderer/NativeHdrDisplay.h"
 #include "Renderer/NativeHdrSwapchain.h"
@@ -100,6 +101,26 @@ struct PlaceboBackend::State
     bool rtxUpscaled = false;
     // RTX read the decoder picture itself: the driver scaled its chroma.
     bool rtxDirect = false;
+
+    // What the main scaler really did with user shaders on (statistics): a
+    // shader may already reach the output size, then libplacebo skips it.
+    // An observer right before the scaler (PL_HOOK_RGB, no input, so free)
+    // sees the picture size there; the pass names tell which shaders ran.
+    struct ScaleObserver
+    {
+        pl_hook hook = {};
+        pl_rect2df from = {};
+        pl_rect2d to = {};
+        bool seen = false;
+    } scaleObserver;
+
+    std::vector<std::string> passNames;
+    bool collectPasses = false;
+    // Valid while user shaders run: -1 down, 0 skipped, 1 up.
+    bool scaleKnown = false;
+    int mainScale = 0;
+    bool shaderIdle[ShaderCount] = {};
+    ID3D11DeviceContext* flushContext = nullptr;
     pl_frame mixFrames[16] = {};
     // Gamma for the frame being presented. SDR gamma processing: the gamma
     // x100 the SDR picture should have on the display (0 = off). Output
@@ -129,6 +150,9 @@ struct PlaceboBackend::State
     pl_deinterlace_params deinterlace = pl_deinterlace_default_params;
     TonalHook tonalHook;
     const pl_hook* userHooks[ShaderCount] = {};
+    std::string hostSource; // Reparse on the decoder's device if it changes.
+    const pl_hook* hostHook = nullptr;
+    bool hostBypassed = false, hostFailed = false;
     ShaderConfig userCached[ShaderCount];
     // Global anti-ringing strength each parsed shader was given (ANTIRING).
     float userAntiring[ShaderCount] = {};
@@ -356,6 +380,7 @@ struct PlaceboBackend::State
     ImageAnalysis imageAnalysis;
     std::atomic<bool> showStatistics = false;
     std::atomic<bool> sourceInterlaced = false;
+    std::atomic<int> cpuQueued = 0, cpuQueueSize = 0, gpuQueued = 0, gpuQueueSize = 0;
     // Field of the picture being rendered, kept before RTX Video replaces the
     // picture with its progressive output; the statistics report this one.
     pl_field statisticsField = PL_FIELD_NONE;
@@ -645,7 +670,7 @@ struct PlaceboBackend::State
     ComPtr<ID3D11Texture2D> overlayTexture;
     ComPtr<ID3D11RenderTargetView> overlayView;
     pl_tex overlay = nullptr;
-    ComPtr<ID3DDeviceContextState> overlayState;
+    D3D11PipelineState overlayState;
     ComPtr<ID3D11VertexShader> overlayVS;
     ComPtr<ID3D11PixelShader> overlayPS;
     ComPtr<ID3D11InputLayout> overlayLayout;
@@ -673,6 +698,7 @@ struct PlaceboBackend::State
     bool targetPending = false, lastPlayerFrame = false;
     std::string tracedGeometry; // diagnostic log: last traced window geometry
     RenderSettings settings;
+    std::optional<pl_color_adjustment> procAmp;
     VideoFrame description;
     RECT source = {}, targetRect = {};
     std::atomic<bool> resizeHold = false, resizeResumed = false;
@@ -831,7 +857,7 @@ struct PlaceboBackend::State
         const int lead = settings.presentAhead   ? settings.presentAhead
                          : settings.smoothMotion ? PresentLead::Maximum
                                                  : 0;
-        return std::max(settings.maximumFramesInFlight, lead > 2 ? lead + 1 : 0);
+        return lead > 2 ? lead + 1 : 0;
     }
 
     HRESULT ConfigureLatency()
@@ -925,6 +951,8 @@ struct PlaceboBackend::State
         pl_renderer_destroy(&renderer);
         pl_renderer_destroy(&subtitleRenderer);
         pl_mpv_user_shader_destroy(&sharpenHook);
+        pl_mpv_user_shader_destroy(&hostHook);
+        hostFailed = false;
         sharpenCached = -1;
         for (int i = 0; i < ShaderCount; i++)
         {
@@ -1033,8 +1061,11 @@ struct PlaceboBackend::State
         description = displayedDescription;
         valid = wasValid;
         mixing = wasMixing;
+        // Smooth Motion's GPU Queue holds this many pictures ahead of the shown
+        // one; after the setting is lowered it holds more until it has shrunk.
+        const int ahead = std::max(settings.gpuQueue, gpuQueued.load());
         for (auto it = history.begin(); it != history.end();)
-            if (it->first + static_cast<uint64_t>(2 * std::ceil(settings.motionRadius) + 4) < id &&
+            if (it->first + static_cast<uint64_t>(2 * std::ceil(settings.motionRadius) + 4 + ahead) < id &&
                 !DisplayReferences(*it->second))
                 it = history.erase(it);
             else
@@ -1121,24 +1152,11 @@ struct PlaceboBackend::State
                 return E_FAIL;
             }
         }
-        ComPtr<ID3D11DeviceContext1> context1;
-        ComPtr<ID3DDeviceContextState> previous;
-        HRESULT hr = context.As(&context1);
-        if (FAILED(hr))
-            return hr;
-        if (!overlayState)
-        {
-            ComPtr<ID3D11Device1> device1;
-            hr = d3d->device->QueryInterface(IID_PPV_ARGS(&device1));
-            if (FAILED(hr))
-                return hr;
-            D3D_FEATURE_LEVEL level = d3d->device->GetFeatureLevel();
-            hr = device1->CreateDeviceContextState(
-                0, &level, 1, D3D11_SDK_VERSION, __uuidof(ID3D11Device), nullptr, &overlayState);
-            if (FAILED(hr))
-                return hr;
-        }
-        context1->SwapDeviceContextState(overlayState.Get(), &previous);
+        // The host keeps its own pipeline state between frames, apart from
+        // libplacebo's. libplacebo sets what it needs per pass and expects
+        // the rest at defaults, so the cleared context is all it gets back.
+        context->ClearState();
+        overlayState.Restore(context.Get());
         const float transparent[4] = {0, 0, 0, inverseOverlayAlpha ? 1.f : 0.f};
         context->ClearRenderTargetView(overlayView.Get(), transparent);
         auto view = overlayView.Get();
@@ -1151,7 +1169,7 @@ struct PlaceboBackend::State
         // Alpha normalization below leaves an alpha-only write mask in this
         // saved context. Restore normal writes before the next host bitmap.
         context->OMSetBlendState(nullptr, nullptr, 0xffffffff);
-        hr = painter(d3d->device, context.Get(), width, height, video);
+        HRESULT hr = painter(d3d->device, context.Get(), width, height, video);
         if (SUCCEEDED(hr) && inverseOverlayAlpha)
         {
             context->OMSetRenderTargets(1, &view, nullptr);
@@ -1168,7 +1186,8 @@ struct PlaceboBackend::State
             context->OMSetBlendState(overlayInvertBlend.Get(), nullptr, 0xffffffff);
             context->Draw(3, 0);
         }
-        context1->SwapDeviceContextState(previous.Get(), nullptr);
+        overlayState.Save(context.Get());
+        context->ClearState();
         return hr;
     }
 
@@ -1200,6 +1219,8 @@ struct PlaceboBackend::State
         {
             shaderCache.Attach(d3d->gpu);
             renderer = pl_renderer_create(log, d3d->gpu);
+            if (!hostHook && !hostSource.empty())
+                hostHook = pl_mpv_user_shader_parse(d3d->gpu, hostSource.c_str(), hostSource.size());
         }
         if (!options)
             options = pl_options_alloc(log);
@@ -1397,15 +1418,7 @@ struct PlaceboBackend::State
         DXGI_OUTPUT_DESC1 display = {};
         bool haveDisplay = false;
         if (swapchain || nativeSwapchain.Active())
-        {
-            ComPtr<IDXGISwapChain> native;
-            native = OutputSwapchain();
-            ComPtr<IDXGIOutput> out;
-            ComPtr<IDXGIOutput6> out6;
-            if (native && SUCCEEDED(native->GetContainingOutput(&out)) && SUCCEEDED(out.As(&out6)) &&
-                SUCCEEDED(out6->GetDesc1(&display)))
-                haveDisplay = true;
-        }
+            haveDisplay = OutputDesc(display);
         // Markup for StatisticsRasterizer: headings, label/value rows, colours.
         const auto heading = [&](const wchar_t* title)
         {
@@ -1544,8 +1557,12 @@ struct PlaceboBackend::State
                     off << dot << L"Profile " << description.dvSource.profile;
             }
             else
-                AppendDolbyVisionStatus(
-                    dv, description.dvSource, bool(image.repr.dovi), description.dvLayered, output.color);
+                AppendDolbyVisionStatus(dv,
+                                        description.dvSource,
+                                        bool(image.repr.dovi),
+                                        description.dvLayered,
+                                        output.color,
+                                        pl_hdr_metadata_contains(&description.color.hdr, PL_HDR_METADATA_HDR10PLUS));
             std::wistringstream lines(dv.str());
             for (std::wstring line; std::getline(lines, line);)
             {
@@ -1646,19 +1663,24 @@ struct PlaceboBackend::State
             row(L"Chroma") << L"Upscaler: " << filterName(chromaFilter, plainScaling, chromaPlane ? 2 : 0);
             filterValues(chromaFilter);
         }
-        const bool down = output.crop.x1 - output.crop.x0 < image.crop.x1 - image.crop.x0 ||
-                          output.crop.y1 - output.crop.y0 < image.crop.y1 - image.crop.y0;
+        bool down = output.crop.x1 - output.crop.x0 < image.crop.x1 - image.crop.x0 ||
+                    output.crop.y1 - output.crop.y0 < image.crop.y1 - image.crop.y0;
         const bool same = output.crop.x1 - output.crop.x0 == image.crop.x1 - image.crop.x0 &&
                           output.crop.y1 - output.crop.y0 == image.crop.y1 - image.crop.y0;
+        // With user shaders the scaler works on their output, not the source.
+        const bool skipped = !same && scaleKnown && mainScale == 0;
+        if (!same && scaleKnown && mainScale)
+            down = mainScale < 0;
         row(L"Image") << (same && rtxUpscaled ? L"RTX Super Resolution"
                           : same              ? L"native size"
                           : down              ? L"Downscaler: "
                                               : L"Upscaler: ")
-                      << (same ? L""
-                               : filterName(down ? options->params.downscaler : options->params.upscaler,
-                                            plainScaling,
-                                            down ? 1 : 0));
-        if (!same)
+                      << (same      ? L""
+                          : skipped ? L"skipped (done by shader)"
+                                    : filterName(down ? options->params.downscaler : options->params.upscaler,
+                                                 plainScaling,
+                                                 down ? 1 : 0));
+        if (!same && !skipped)
             filterValues(down ? options->params.downscaler : options->params.upscaler);
         // Shaders right below the image scaler: some build on it (SSimDownscaler).
         {
@@ -1678,6 +1700,8 @@ struct PlaceboBackend::State
                 std::wstring name = ShaderCatalog[id].label;
                 if (warmups[id] && !warmups[id]->state.load())
                     name += L" (preparing)";
+                else if (scaleKnown && shaderIdle[id])
+                    name += L" (off at this size)";
                 if (!shaders.empty() && shaders.size() + name.size() > 70)
                 {
                     shaders += L",";
@@ -1823,6 +1847,13 @@ struct PlaceboBackend::State
             else
                 value << L" (DXGI pending)";
         }
+        if (cpuQueueSize > 0)
+        {
+            auto& value = row(L"Buffers");
+            value << L"CPU " << cpuQueued.load() << L"/" << cpuQueueSize.load();
+            if (gpuQueueSize > 0)
+                value << dot << L"GPU " << gpuQueued.load() << L"/" << gpuQueueSize.load();
+        }
         if (statisticsDropped >= 0 || presentation.haveCounters)
         {
             // Only the counts that are not zero are coloured.
@@ -1908,6 +1939,102 @@ struct PlaceboBackend::State
     // Set when Windows HDR was switched: read again on the next frame.
     std::atomic<bool> outputStale = false;
 
+    // The DXGI factory a swapchain was made with keeps describing its outputs
+    // as they were then: after Windows HDR was switched during playback it
+    // still reports SDR, 8 bits and no peak (issue 65). This one is made anew
+    // whenever Windows changed the display configuration.
+    std::mutex displayLock;
+    ComPtr<IDXGIFactory1> displayFactory;
+    ComPtr<IDXGIOutput6> displayOutput;
+    HMONITOR displayOutputMonitor = nullptr;
+
+    bool CurrentOutputDesc(HMONITOR monitor, DXGI_OUTPUT_DESC1& desc)
+    {
+        if (!monitor)
+            return false;
+        std::lock_guard guard(displayLock);
+        if (!displayFactory || !displayFactory->IsCurrent())
+        {
+            displayFactory.Reset();
+            displayOutput.Reset();
+            if (FAILED(CreateDXGIFactory1(IID_PPV_ARGS(&displayFactory))))
+                return false;
+        }
+        if (displayOutput && displayOutputMonitor == monitor && SUCCEEDED(displayOutput->GetDesc1(&desc)) &&
+            desc.Monitor == monitor)
+            return true;
+        displayOutput.Reset();
+        ComPtr<IDXGIAdapter1> adapter;
+        for (UINT a = 0; displayFactory->EnumAdapters1(a, &adapter) != DXGI_ERROR_NOT_FOUND; ++a, adapter.Reset())
+        {
+            ComPtr<IDXGIOutput> output;
+            for (UINT o = 0; adapter->EnumOutputs(o, &output) != DXGI_ERROR_NOT_FOUND; ++o, output.Reset())
+            {
+                ComPtr<IDXGIOutput6> output6;
+                if (SUCCEEDED(output.As(&output6)) && SUCCEEDED(output6->GetDesc1(&desc)) && desc.Monitor == monitor)
+                {
+                    displayOutput = output6;
+                    displayOutputMonitor = monitor;
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    // The output showing the picture: the current description of the window's
+    // monitor, else what the swapchain's own output reports.
+    bool OutputDesc(DXGI_OUTPUT_DESC1& desc)
+    {
+        bool found = window && CurrentOutputDesc(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), desc);
+        if (!found)
+        {
+            ComPtr<IDXGIOutput> output;
+            ComPtr<IDXGIOutput6> output6;
+            // unwrap returns an owned reference. Retaining it prevents replacement
+            // of the flip-model swapchain on this HWND after an HDR mode change.
+            ComPtr<IDXGISwapChain> native;
+            native = OutputSwapchain();
+            found = native && SUCCEEDED(native->GetContainingOutput(&output)) && SUCCEEDED(output.As(&output6)) &&
+                    SUCCEEDED(output6->GetDesc1(&desc));
+        }
+        if (found)
+            TraceDisplay(desc);
+        return found;
+    }
+
+    // The display as Windows reports it now, when first seen and on every
+    // change (diagnostic log only).
+    std::string tracedDisplay;
+
+    void TraceDisplay(const DXGI_OUTPUT_DESC1& desc)
+    {
+        if (!TraceEnabled())
+            return;
+        const double period = window ? MonitorPeriod(window) : 0;
+        const bool pq = desc.ColorSpace == DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020;
+        char text[512];
+        snprintf(text,
+                 sizeof(text),
+                 "%ls %ldx%ld %.3f Hz, %u bit, %s (DXGI color space %d), peak %.1f nits, full-frame %.1f, black %.4f, "
+                 "SDR white %.1f nits",
+                 desc.DeviceName,
+                 desc.DesktopCoordinates.right - desc.DesktopCoordinates.left,
+                 desc.DesktopCoordinates.bottom - desc.DesktopCoordinates.top,
+                 period > 0 ? 1e7 / period : 0.0,
+                 desc.BitsPerColor,
+                 pq ? "Windows HDR on" : "Windows HDR off",
+                 int(desc.ColorSpace),
+                 desc.MaxLuminance,
+                 desc.MaxFullFrameLuminance,
+                 desc.MinLuminance,
+                 SdrWhiteLevel::Nits(desc.DeviceName));
+        if (tracedDisplay == text)
+            return;
+        tracedDisplay = text;
+        Trace("Display now: %s", text);
+    }
+
     void QueryOutput()
     {
         const auto now = GetTickCount64();
@@ -1918,15 +2045,8 @@ struct PlaceboBackend::State
         outputMonitor = monitor;
         outputHdr = false;
         outputPeak = outputSdrWhite = 0;
-        ComPtr<IDXGIOutput> output;
-        ComPtr<IDXGIOutput6> output6;
-        // unwrap returns an owned reference. Retaining it prevents replacement
-        // of the flip-model swapchain on this HWND after an HDR mode change.
-        ComPtr<IDXGISwapChain> native;
-        native = OutputSwapchain();
         DXGI_OUTPUT_DESC1 desc = {};
-        if (!native || FAILED(native->GetContainingOutput(&output)) || FAILED(output.As(&output6)) ||
-            FAILED(output6->GetDesc1(&desc)) || desc.ColorSpace != DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020)
+        if (!OutputDesc(desc) || desc.ColorSpace != DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020)
             return;
         outputHdr = true;
         outputPeak = std::isfinite(desc.MaxLuminance) && desc.MaxLuminance >= 80 ? desc.MaxLuminance : 0;
@@ -2077,8 +2197,54 @@ struct PlaceboBackend::State
         return S_OK;
     }
 
+    // After a render with user shaders: how the main scaler ran and which
+    // shaders had no pass (their WHEN condition did not hold). A render that
+    // drew no new frame (Smooth Motion reusing cached frames) keeps the last.
+    void ObserveScaling(const int* hookIds, int users)
+    {
+        if (!users)
+        {
+            scaleKnown = false;
+            return;
+        }
+        if (!scaleObserver.seen)
+            return;
+        const float fromW = std::abs(pl_rect_w(scaleObserver.from)), fromH = std::abs(pl_rect_h(scaleObserver.from));
+        const float toW = std::abs(float(pl_rect_w(scaleObserver.to))),
+                    toH = std::abs(float(pl_rect_h(scaleObserver.to)));
+        // As libplacebo decides: shrinking in either direction is downscaling.
+        const auto axis = [](float from, float to) { return to < from * (1 - 1e-6f) ? -1 : to > from * (1 + 1e-6f); };
+        const int x = axis(fromW, toW), y = axis(fromH, toH);
+        mainScale = x < 0 || y < 0 ? -1 : x || y ? 1 : 0;
+        std::fill(std::begin(shaderIdle), std::end(shaderIdle), false);
+        for (int n = 0; n < users; n++)
+        {
+            const auto names = ShaderTraits(hookIds[n]).passes;
+            // Without pass names it cannot be told apart; never call it idle.
+            bool ran = names.empty();
+            for (const auto& name : names)
+                for (const auto& pass : passNames)
+                    ran |= pass.find(name) != std::string::npos;
+            shaderIdle[hookIds[n]] = !ran;
+        }
+        scaleKnown = true;
+    }
+
     bool Render(pl_frame& target, bool hdrOutput = false, bool nativeOutput = false, bool windowGeometry = true)
     {
+        // With the diagnostic log on, note the display once a second if it
+        // changed (Windows HDR, bit depth, peak); nothing when it is off.
+        if (TraceEnabled())
+        {
+            static thread_local ULONGLONG displayChecked = 0;
+            if (const ULONGLONG now = GetTickCount64(); now - displayChecked >= 1000)
+            {
+                displayChecked = now;
+                DXGI_OUTPUT_DESC1 display = {};
+                OutputDesc(display);
+            }
+        }
+
         // Keep the decoded metadata for toggling during pause and for frames
         // held by Smooth Motion. Only the copies being rendered are filtered.
         struct RestoreHdr10Plus
@@ -2404,14 +2570,14 @@ struct PlaceboBackend::State
         // NATIVE hooks never run (issue #51). The order holds, since
         // libplacebo runs hooks by stage. A shader that also hooks after
         // scaling stays in the main pass.
-        const pl_hook* rtxHooks[ShaderCount] = {};
+        const pl_hook* rtxHooks[ShaderCount + 1] = {};
         int rtxHookIds[ShaderCount] = {};
         int rtxHookCount = 0;
         uint64_t rtxHookKey = 0;
+        constexpr unsigned beforeScaling = PL_HOOK_SIGMOID - 1;
         for (int n = 0; n < readyCount; ++n)
         {
             const int id = readyIds[n];
-            constexpr unsigned beforeScaling = PL_HOOK_SIGMOID - 1;
             const unsigned stages = userHooks[id]->stages;
             if (!stages || (stages & ~beforeScaling))
                 continue;
@@ -2427,6 +2593,13 @@ struct PlaceboBackend::State
             for (float v : userCached[id].values)
                 mixKey(std::bit_cast<uint32_t>(v));
             mixKey(std::bit_cast<uint32_t>(userAntiring[id]));
+        }
+        const auto* host = hostBypassed || hostFailed ? nullptr : hostHook;
+        const bool earlyHost = host && !(host->stages & ~beforeScaling);
+        if (earlyHost)
+        {
+            rtxHooks[rtxHookCount] = host;
+            rtxHookKey = (rtxHookKey ^ host->signature) * 0x100000001b3ULL;
         }
         bool rtxShaders = false;
         RtxScaling::Conversion rtxConversion;
@@ -2472,7 +2645,7 @@ struct PlaceboBackend::State
                                    targetH,
                                    NativePicture(image),
                                    rtxHooks,
-                                   rtxHookCount,
+                                   rtxHookCount + earlyHost,
                                    rtxHookKey);
             bool ready = bool(current);
             if (current)
@@ -2493,7 +2666,7 @@ struct PlaceboBackend::State
                                      targetH,
                                      NativePicture(mixFrames[i]),
                                      rtxHooks,
-                                     rtxHookCount,
+                                     rtxHookCount + earlyHost,
                                      rtxHookKey);
                 ready = bool(mixed);
                 if (mixed)
@@ -2502,8 +2675,11 @@ struct PlaceboBackend::State
             // A shader that broke the conversion pass is bypassed from now on.
             if (rtx.TakeHooksFailed())
             {
-                for (int n = 0; n < rtxHookCount; n++)
-                    userFailed[rtxHookIds[n]] = true;
+                if (earlyHost)
+                    hostFailed = true;
+                else
+                    for (int n = 0; n < rtxHookCount; n++)
+                        userFailed[rtxHookIds[n]] = true;
                 userShaderMessage = L"custom shaders bypassed after a render error";
                 rtxHookCount = 0;
             }
@@ -2576,6 +2752,13 @@ struct PlaceboBackend::State
             adjustment.hue = settings.hue;
             adjustment.temperature = settings.temperature;
         }
+        if (procAmp)
+        {
+            adjustment.brightness += procAmp->brightness;
+            adjustment.contrast *= procAmp->contrast;
+            adjustment.hue += procAmp->hue;
+            adjustment.saturation *= procAmp->saturation;
+        }
         // SDR gamma processing: the picture is decoded as gamma 2.2 after
         // this power on its signal, so its light follows the chosen gamma.
         if (sdrGammaCurve)
@@ -2588,7 +2771,23 @@ struct PlaceboBackend::State
         // still compiles once per scaling ratio step (its shared memory is
         // sized by the ratio), into the disk cache. Measured GPU cost: none.
         params.dynamic_constants = true;
-        params.color_adjustment = settings.colorAdjustment || sdrGammaCurve ? &adjustment : nullptr;
+        // Hand each finished render step to the GPU (madVR: flush after
+        // intermediate render steps). One frame as one long submission keeps
+        // the desktop compositor off a GPU that cannot interrupt it finely
+        // (integrated AMD), and a window misses refreshes.
+        // With user shaders, also note the passes of each frame (statistics).
+        flushContext = context.Get();
+        passNames.clear();
+        params.info_callback = [](void* priv, const pl_render_info* info)
+        {
+            auto* self = static_cast<State*>(priv);
+            self->flushContext->Flush();
+            if (self->collectPasses && info->stage == PL_RENDER_STAGE_FRAME && info->pass && info->pass->shader &&
+                info->pass->shader->description)
+                self->passNames.emplace_back(info->pass->shader->description);
+        };
+        params.info_priv = this;
+        params.color_adjustment = settings.colorAdjustment || sdrGammaCurve || procAmp ? &adjustment : nullptr;
         // Default preserves the established output-calibration stage. Manual
         // LUT types use libplacebo's actual color-mapping LUT semantics.
         if (!hdrOutput && colors && colors->lut && settings.extras.values[14] >= 0)
@@ -2617,7 +2816,7 @@ struct PlaceboBackend::State
                 sharpenState = 2;
         }
 
-        const pl_hook* hooks[ShaderCount + 5] = {};
+        const pl_hook* hooks[ShaderCount + 7] = {};
         int hookIds[ShaderCount] = {};
         int users = 0, count = 0;
         if (params.num_hooks)
@@ -2672,6 +2871,31 @@ struct PlaceboBackend::State
             for (int n = 0; n < users; n++)
                 if (userHooks[hookIds[n]]->signature == renderErrors.disabled_hooks[i])
                     userShaderMessage = std::wstring(L"shader failed: ") + ShaderCatalog[hookIds[n]].label;
+        const int hostIndex = count;
+        bool mainHost = host && !hostFailed && !(earlyHost && processed.active);
+        if (mainHost)
+            hooks[count++] = host;
+        collectPasses = users > 0;
+        scaleObserver.seen = false;
+        if (users)
+        {
+            if (!scaleObserver.hook.hook)
+            {
+                scaleObserver.hook.stages = PL_HOOK_RGB;
+                scaleObserver.hook.input = PL_HOOK_SIG_NONE;
+                scaleObserver.hook.signature = 0x5343414c454f4253ULL;
+                scaleObserver.hook.priv = &scaleObserver;
+                scaleObserver.hook.hook = [](void* priv, const pl_hook_params* p)
+                {
+                    auto* observer = static_cast<ScaleObserver*>(priv);
+                    observer->from = p->rect;
+                    observer->to = p->dst_rect;
+                    observer->seen = true;
+                    return pl_hook_res{}; // Observation only.
+                };
+            }
+            hooks[count++] = &scaleObserver.hook;
+        }
         // Observe after user filters; inject the test ramp last, immediately
         // before libplacebo's output dithering and target overlays.
         for (int i = 0; i < analysisCount; ++i)
@@ -2702,6 +2926,17 @@ struct PlaceboBackend::State
         {
             if (timedDraw(draw))
                 return true;
+            if (mainHost)
+            {
+                mainHost = false;
+                hostFailed = true;
+                // Drop it from the list; the observer and analysis hooks move up.
+                std::copy(hooks + hostIndex + 1, hooks + params.num_hooks, hooks + hostIndex);
+                --params.num_hooks;
+                pl_renderer_flush_cache(renderer);
+                if (draw())
+                    return true;
+            }
             if (!users)
                 return false;
             for (int n = 0; n < users; n++)
@@ -2978,9 +3213,14 @@ struct PlaceboBackend::State
                     mix.timestamps = kept;
                 }
             }
-            return finish(renderWithRecovery([&]() { return pl_render_image_mix(renderer, &mix, &target, &params); }));
+            const bool drawn =
+                renderWithRecovery([&]() { return pl_render_image_mix(renderer, &mix, &target, &params); });
+            ObserveScaling(hookIds, users);
+            return finish(drawn);
         }
-        return finish(renderWithRecovery([&]() { return pl_render_image(renderer, &shown, &target, &params); }));
+        const bool drawn = renderWithRecovery([&]() { return pl_render_image(renderer, &shown, &target, &params); });
+        ObserveScaling(hookIds, users);
+        return finish(drawn);
     }
 };
 
@@ -3024,6 +3264,60 @@ HRESULT PlaceboBackend::SetDevice(ID3D11Device* device, HANDLE mutex)
         return E_FAIL;
     s.NameRenderGpu();
     return s.Ensure();
+}
+
+HRESULT PlaceboBackend::SetHostShader(const char* source, int size)
+{
+    if (size < 0 || size > 16 * 1024 * 1024)
+        return E_INVALIDARG;
+    if (size && !source)
+        return E_POINTER;
+    if (size && memchr(source, 0, size))
+        return E_INVALIDARG;
+
+    auto& s = *state;
+    std::lock_guard guard(s.lock);
+    if (!size && s.hostSource.empty())
+        return S_OK;
+    std::string next;
+    const pl_hook* hook = nullptr;
+    if (size)
+    {
+        try
+        {
+            next.assign(source, size);
+        }
+        catch (const std::bad_alloc&)
+        {
+            return E_OUTOFMEMORY;
+        }
+        const HRESULT hr = s.EnsureDevice();
+        if (FAILED(hr))
+            return hr;
+        hook = pl_mpv_user_shader_parse(s.d3d->gpu, next.c_str(), next.size());
+        if (!hook || !hook->stages)
+        {
+            pl_mpv_user_shader_destroy(&hook);
+            return E_INVALIDARG;
+        }
+    }
+    pl_mpv_user_shader_destroy(&s.hostHook);
+    s.hostHook = hook;
+    s.hostSource.swap(next);
+    s.hostFailed = false;
+    if (s.renderer && s.options && s.options->params.preserve_mixing_cache)
+        pl_renderer_flush_cache(s.renderer);
+    if (s.window)
+        PostMessageW(s.window, WM_PAINT, 0, 0);
+    return S_OK;
+}
+
+void PlaceboBackend::BypassHostShader(bool bypass)
+{
+    std::lock_guard guard(state->lock);
+    state->hostBypassed = bypass;
+    if (state->hostHook && state->renderer && state->options && state->options->params.preserve_mixing_cache)
+        pl_renderer_flush_cache(state->renderer);
 }
 
 void PlaceboBackend::SetOverlayPainter(OverlayPainter painter, bool inverseAlpha)
@@ -3200,6 +3494,20 @@ HRESULT PlaceboBackend::SelectTemporalMix(const std::vector<TemporalFrame>& fram
     return S_OK;
 }
 
+void PlaceboBackend::SetProcAmp(float brightness, float contrast, float hue, float saturation)
+{
+    std::lock_guard guard(state->lock);
+    if (brightness == 0 && contrast == 1 && hue == 0 && saturation == 1)
+        state->procAmp.reset();
+    else
+    {
+        state->procAmp = pl_color_adjustment{
+            .brightness = brightness, .contrast = contrast, .saturation = saturation, .hue = hue, .gamma = 1.f};
+    }
+    if (state->renderer && state->options && state->options->params.preserve_mixing_cache)
+        pl_renderer_flush_cache(state->renderer);
+}
+
 HRESULT PlaceboBackend::SetSettings(const RenderSettings& settings)
 {
     if (!ValidTonal(settings.tonal))
@@ -3215,9 +3523,9 @@ HRESULT PlaceboBackend::SetSettings(const RenderSettings& settings)
     float radius = 0;
     if (settings.scaling && !ValidScaling(*settings.scaling, &radius))
         return E_INVALIDARG;
-    if (settings.maximumFramesInFlight < 0 || settings.maximumFramesInFlight > 16)
-        return E_INVALIDARG;
     if (settings.presentAhead < 0 || settings.presentAhead > 4)
+        return E_INVALIDARG;
+    if (settings.gpuQueue < 2 || settings.gpuQueue > 16)
         return E_INVALIDARG;
     if ((settings.displayGammaCurve != 0 && settings.displayGammaCurve != 1 &&
          !ValidGammaCurve(settings.displayGammaCurve)) ||
@@ -3526,13 +3834,22 @@ HRESULT PlaceboBackend::Import(const VideoFrame& frame, ID3D11Texture2D* texture
         return E_INVALIDARG;
     if (!semi && !packed && !y410 && !y416 && !rgb8 && !rgb16)
         return VFW_E_TYPE_NOT_ACCEPTED;
+    // Decoder textures are often wider or taller than the picture (3840 wide
+    // for a 3832 picture); the extra columns hold no picture. Copy only the
+    // picture, so filters reading neighbours (chroma scalers, KrigBilateral)
+    // end at its edge instead of pulling the padding's colour in.
+    const UINT visibleW = std::min<UINT>(desc.Width, UINT(frame.width) + (layout.chromaX ? UINT(frame.width) & 1 : 0));
+    const UINT visibleH =
+        std::min<UINT>(desc.Height, UINT(frame.height) + (layout.chromaY ? UINT(frame.height) & 1 : 0));
     D3D11_TEXTURE2D_DESC own = {};
     if (s.copy)
         s.copy->GetDesc(&own);
-    if (!s.copy || own.Width != desc.Width || own.Height != desc.Height || own.Format != desc.Format)
+    if (!s.copy || own.Width != visibleW || own.Height != visibleH || own.Format != desc.Format)
     {
         s.ClearFrame();
         own = desc;
+        own.Width = visibleW;
+        own.Height = visibleH;
         own.ArraySize = 1;
         own.MipLevels = 1;
         own.Usage = D3D11_USAGE_DEFAULT;
@@ -3553,8 +3870,9 @@ HRESULT PlaceboBackend::Import(const VideoFrame& frame, ID3D11Texture2D* texture
             return HRESULT_FROM_WIN32(ERROR_TIMEOUT);
         held = true;
     }
+    const D3D11_BOX visible = {0, 0, 0, visibleW, visibleH, 1};
     s.context->CopySubresourceRegion(
-        s.copy.Get(), 0, 0, 0, 0, texture, D3D11CalcSubresource(0, slice, desc.MipLevels), nullptr);
+        s.copy.Get(), 0, 0, 0, 0, texture, D3D11CalcSubresource(0, slice, desc.MipLevels), &visible);
     s.context->Flush();
     if (held)
         ReleaseMutex(s.decoderMutex);
@@ -3579,8 +3897,8 @@ HRESULT PlaceboBackend::Import(const VideoFrame& frame, ID3D11Texture2D* texture
                 wrap.tex = s.copy.Get();
                 wrap.fmt = type == DXGI_FORMAT_NV12 ? (i ? DXGI_FORMAT_R8G8_UNORM : DXGI_FORMAT_R8_UNORM)
                                                     : (i ? DXGI_FORMAT_R16G16_UNORM : DXGI_FORMAT_R16_UNORM);
-                wrap.w = desc.Width / (i ? 2 : 1);
-                wrap.h = desc.Height / (i ? 2 : 1);
+                wrap.w = visibleW / (i ? 2 : 1);
+                wrap.h = visibleH / (i ? 2 : 1);
                 s.planes[i] = pl_d3d11_wrap(s.d3d->gpu, &wrap);
                 if (!s.planes[i])
                 {
@@ -3609,8 +3927,8 @@ HRESULT PlaceboBackend::Import(const VideoFrame& frame, ID3D11Texture2D* texture
             if (y410 || y416)
             {
                 wrap.fmt = y410 ? DXGI_FORMAT_R10G10B10A2_UNORM : DXGI_FORMAT_R16G16B16A16_UNORM;
-                wrap.w = desc.Width;
-                wrap.h = desc.Height;
+                wrap.w = visibleW;
+                wrap.h = visibleH;
             }
             s.planes[0] = pl_d3d11_wrap(s.d3d->gpu, &wrap);
             if (!s.planes[0])
@@ -4249,6 +4567,14 @@ void PlaceboBackend::ShowStatistics(bool enabled)
 void PlaceboBackend::SetSourceInterlaced(bool interlaced)
 {
     state->sourceInterlaced = interlaced;
+}
+
+void PlaceboBackend::SetQueueFill(int cpu, int cpuSize, int gpu, int gpuSize)
+{
+    state->cpuQueued = cpu;
+    state->cpuQueueSize = cpuSize;
+    state->gpuQueued = gpu;
+    state->gpuQueueSize = gpuSize;
 }
 
 void PlaceboBackend::MeasureFieldOrder(uint64_t current, uint64_t next)

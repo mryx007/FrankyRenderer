@@ -15,6 +15,9 @@
 #include <atomic>
 #include <thread>
 #include <d3d11.h>
+#include <d3d9.h>
+#include <evr9.h>
+#pragma comment(lib, "mfuuid.lib")
 #include "DirectShow/Include/ID3DVideoMemoryConfiguration.h"
 #include <initguid.h>
 #include "DirectShow/Include/IMediaSideData.h"
@@ -92,6 +95,10 @@ static bool interlacedTest = false, bottomFirst = false, weaveTest = false, eosT
 static int mixedFields = 0;
 static bool flushRaceTest = false, rtxTest = false, rtxHdrTest = false;
 static bool frameStepTest = false;
+// A decoder that is fast enough on average but takes 250 ms longer for every
+// sixtieth picture (copy-back stalls). --small-queues: the buffering before
+// the CPU and GPU Queues existed, for comparison.
+static bool hiccupTest = false, smallQueues = false, queueChangeTest = false;
 // Screen recordings (issue 54): unchanged pictures are left out, so frames
 // arrive seconds apart. The pattern source sends two frames while playing,
 // then one every SparseFrame.
@@ -720,8 +727,10 @@ class PatternStream final : public CSourceStream
     {
         // The measurement starts after the other checks and needs pictures
         // still playing then: 20 s instead of 3 s.
-        if (index >= (eosTest || sparseTest ? 6u : measureTest ? 600u : 90u))
+        if (index >= (eosTest || sparseTest ? 6u : measureTest || queueChangeTest ? 600u : 90u))
             return S_FALSE;
+        if (hiccupTest && index > 30 && index % 60 == 0)
+            Sleep(250);
         BYTE* bytes = nullptr;
         HRESULT hr = sample->GetPointer(&bytes);
         if (FAILED(hr))
@@ -1101,6 +1110,12 @@ int wmain(int argc, wchar_t** argv)
     {
         if (wcscmp(argv[i], L"--frame-step") == 0)
             frameStepTest = true;
+        if (wcscmp(argv[i], L"--hiccup") == 0)
+            hiccupTest = true;
+        if (wcscmp(argv[i], L"--small-queues") == 0)
+            smallQueues = true;
+        if (wcscmp(argv[i], L"--queue-change") == 0)
+            queueChangeTest = true;
         if (wcscmp(argv[i], L"--sparse") == 0)
             sparseTest = true;
         if (wcscmp(argv[i], L"--flush-race") == 0)
@@ -1305,6 +1320,11 @@ int wmain(int argc, wchar_t** argv)
     }
     settings.adaptiveSharpen = sharpenTest;
     settings.smoothMotion = motionTest;
+    if (smallQueues)
+    {
+        settings.cpuQueue = 1;
+        settings.gpuQueue = 2;
+    }
     settings.rtxSuperResolution = rtxTest;
     settings.rtxHdr = rtxHdrTest;
     settings.autoHdr = FALSE;
@@ -2006,6 +2026,56 @@ int wmain(int argc, wchar_t** argv)
         }
         puts("PASS live Smooth Motion off/on without stopping playback");
     }
+    if (queueChangeTest)
+    {
+        // Larger queues, then back to the defaults, while playing.
+        for (auto [cpu, gpu] : {std::pair{32, 16}, std::pair{16, 8}, std::pair{32, 16}, std::pair{16, 8}})
+        {
+            settings.cpuQueue = cpu;
+            settings.gpuQueue = gpu;
+            Check(config->SetSettings(&settings), "live queue change");
+            UINT64 before = 0;
+            for (int step = 0; step < 150; ++step)
+            {
+                Sleep(10);
+                MSG msg;
+                while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+                {
+                    TranslateMessage(&msg);
+                    DispatchMessageW(&msg);
+                }
+                if (step == 50)
+                {
+                    actual = {};
+                    Check(diagnosticConfig->GetDiagnostics(&actual), "queue change diagnostics");
+                    before = actual.frames;
+                }
+            }
+            actual = {};
+            Check(diagnosticConfig->GetDiagnostics(&actual), "queue change diagnostics");
+            printf("queue change cpu=%d gpu=%d frames %llu -> %llu\n",
+                   cpu,
+                   gpu,
+                   (unsigned long long)before,
+                   (unsigned long long)actual.frames);
+            if (actual.frames < before + 10)
+            {
+                puts("FAIL live queue change stalled playback");
+                return 57;
+            }
+            // A smaller GPU Queue gives up its extra pictures within a second
+            // (one more while a new picture waits for the shown one).
+            __int64 gpuQueued = 0;
+            Check(hostConfig->Flt_GetInt64("placeboStatsGpuQueued", &gpuQueued), "GPU Queue fill");
+            printf("queue change gpu fill %lld\n", gpuQueued);
+            if (motionTest && gpuQueued > gpu + 1)
+            {
+                puts("FAIL smaller GPU Queue kept its extra pictures");
+                return 58;
+            }
+        }
+        puts("PASS live CPU/GPU Queue change without stalling playback");
+    }
     if (measureTest)
     {
         // Windows confirms presents of a small background window only now and
@@ -2074,6 +2144,47 @@ int wmain(int argc, wchar_t** argv)
                glitchesAfter - glitches,
                droppedAfter - droppedBefore);
     }
+    if (hiccupTest && measureTest)
+    {
+        // Twelve seconds of a decoder that stalls 250 ms every sixtieth picture.
+        ComPtr<IQualProp> quality;
+        Check(renderer->QueryInterface(IID_IQualProp, reinterpret_cast<void**>(quality.GetAddressOf())),
+              "hiccup quality interface");
+        const auto pumpFor = [](DWORD ms)
+        {
+            const auto until = GetTickCount64() + ms;
+            while (GetTickCount64() < until)
+            {
+                MSG msg;
+                while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+                {
+                    TranslateMessage(&msg);
+                    DispatchMessageW(&msg);
+                }
+                Sleep(5);
+            }
+        };
+        __int64 repeats[2] = {}, glitches[2] = {}, confirmed[2] = {}, leftOut[2] = {};
+        int drops[2] = {};
+        pumpFor(1000);
+        for (int i = 0; i < 2; i++)
+        {
+            if (i)
+                pumpFor(12000);
+            Check(hostConfig->Flt_GetInt64("placeboStatsRepeats", &repeats[i]), "hiccup repeats");
+            Check(hostConfig->Flt_GetInt64("placeboStatsGlitches", &glitches[i]), "hiccup glitches");
+            Check(hostConfig->Flt_GetInt64("placeboStatsConfirmed", &confirmed[i]), "hiccup confirmed");
+            Check(hostConfig->Flt_GetInt64("placeboStatsLeftOutTicks", &leftOut[i]), "hiccup left-out ticks");
+            Check(quality->get_FramesDroppedInRenderer(&drops[i]), "hiccup drops");
+        }
+        printf("MEASURE hiccup decoder over 12 s: repeats +%lld late +%lld drops +%d left-out ticks +%lld "
+               "(confirmed presents +%lld)\n",
+               repeats[1] - repeats[0],
+               glitches[1] - glitches[0],
+               drops[1] - drops[0],
+               leftOut[1] - leftOut[0],
+               confirmed[1] - confirmed[0]);
+    }
     double renderMs = 0, presentMs = 0;
     Check(hostConfig->Flt_GetDouble("placeboStatsRenderCpuMs", &renderMs), "render CPU measurement");
     Check(hostConfig->Flt_GetDouble("placeboStatsPresentCpuMs", &presentMs), "present CPU measurement");
@@ -2108,6 +2219,40 @@ int wmain(int argc, wchar_t** argv)
     std::vector<BYTE> color(64 * 64 * 4), gray(color.size());
     Check(config->ReadPixels(64, 64, color.data(), color.size()), "filter color pixels");
     {
+        auto profile = settings;
+        profile.colorAdjustment = TRUE;
+        profile.brightness = .125f;
+        Check(config->SetSettings(&profile), "non-default renderer color profile");
+        std::vector<BYTE> baseline(color.size());
+        Check(config->ReadPixels(64, 64, baseline.data(), baseline.size()), "profile pixels before ProcAmp");
+        ComPtr<IMFGetService> service;
+        ComPtr<IMFVideoProcessor> mixer;
+        Check(renderer.As(&service), "mixer service");
+        Check(service->GetService(MR_VIDEO_MIXER_SERVICE, IID_PPV_ARGS(&mixer)), "video processor");
+        for (const auto& [flag, field] : {std::pair{DXVA2_ProcAmp_Brightness, &DXVA2_ProcAmpValues::Brightness},
+                                          std::pair{DXVA2_ProcAmp_Contrast, &DXVA2_ProcAmpValues::Contrast},
+                                          std::pair{DXVA2_ProcAmp_Hue, &DXVA2_ProcAmpValues::Hue},
+                                          std::pair{DXVA2_ProcAmp_Saturation, &DXVA2_ProcAmpValues::Saturation}})
+        {
+            DXVA2_ValueRange range;
+            DXVA2_ProcAmpValues values{}, readback{};
+            Check(mixer->GetProcAmpRange(flag, &range), "ProcAmp range");
+            values.*field =
+                DXVA2FloatToFixed((DXVA2FixedToFloat(range.MinValue) + DXVA2FixedToFloat(range.DefaultValue)) / 2);
+            Check(mixer->SetProcAmpValues(flag, &values), "set ProcAmp");
+            Check(mixer->GetProcAmpValues(flag, &readback), "read ProcAmp");
+            Check((readback.*field).ll == (values.*field).ll ? S_OK : E_FAIL, "ProcAmp readback");
+            Check(config->ReadPixels(64, 64, gray.data(), gray.size()), "adjusted pixels");
+            Check(gray != baseline ? S_OK : E_FAIL, "ProcAmp changes picture");
+            values.*field = range.DefaultValue;
+            Check(mixer->SetProcAmpValues(flag, &values), "reset ProcAmp");
+            Check(config->ReadPixels(64, 64, gray.data(), gray.size()), "reset pixels");
+            Check(gray == baseline ? S_OK : E_FAIL, "ProcAmp reset restores exact pixels");
+        }
+        Check(config->SetSettings(&settings), "restore test profile");
+        puts("PASS each of four ProcAmp controls changes the picture and restores the original profile byte-for-byte");
+    }
+    {
         auto shaderSettings = settings;
         shaderSettings.userShaders.shaders[0].enabled = 1;
         Check(config->SetSettings(&shaderSettings), "packaged AMD CAS enable");
@@ -2127,6 +2272,26 @@ int wmain(int argc, wchar_t** argv)
         }
         if (delta < 10)
             exit(211);
+        // Keep the packaged shader active: clearing the host shader must restore its output.
+        char invert[] = "//!HOOK OUTPUT\n//!BIND HOOKED\n//!SAVE INVERTED\n"
+                        "vec4 hook(){vec4 c=HOOKED_tex(HOOKED_pos); return vec4(1.0-c.rgb,c.a);}\n"
+                        "//!HOOK OUTPUT\n//!BIND INVERTED\nvec4 hook(){return INVERTED_tex(INVERTED_pos);}\n";
+        char green[] = "//!HOOK OUTPUT\nvec4 hook(){return vec4(0.0,1.0,0.0,1.0);}\n";
+        std::vector<BYTE> inverted(color.size()), replaced(color.size());
+        Check(hostConfig->Flt_SetBin("cmd_setHostGlsl", invert, sizeof(invert) - 1), "set host GLSL");
+        Check(config->ReadPixels(64, 64, inverted.data(), inverted.size()), "host GLSL pixels");
+        Check(inverted != shaderPixels ? S_OK : E_FAIL, "host GLSL changes picture");
+        Check(hostConfig->Flt_SetBin("cmd_setHostGlsl", green, sizeof(green) - 1), "replace host GLSL");
+        Check(config->ReadPixels(64, 64, replaced.data(), replaced.size()), "replacement pixels");
+        Check(replaced != inverted && replaced != shaderPixels ? S_OK : E_FAIL, "replacement changes picture");
+        Check(hostConfig->Flt_SetBin("cmd_setHostGlsl", green, 4) == E_INVALIDARG ? S_OK : E_FAIL,
+              "reject malformed replacement");
+        Check(config->ReadPixels(64, 64, gray.data(), gray.size()), "pixels after rejected replacement");
+        Check(gray == replaced ? S_OK : E_FAIL, "failed parse preserves host shader");
+        Check(hostConfig->Flt_SetBin("cmd_setHostGlsl", nullptr, 0), "clear host GLSL");
+        Check(config->ReadPixels(64, 64, gray.data(), gray.size()), "cleared host GLSL pixels");
+        Check(gray == shaderPixels ? S_OK : E_FAIL, "clear restores exact picture with packaged shader");
+        puts("PASS host GLSL set, replace, rejected replacement and clear; original pixels restored byte-for-byte");
         Check(config->SetSettings(&settings), "packaged custom shader disable");
         Check(config->ReadPixels(64, 64, shaderPixels.data(), shaderPixels.size()), "packaged all off pixels");
         long long restored = 0;
@@ -2552,7 +2717,7 @@ int wmain(int argc, wchar_t** argv)
     persist.softclipKnee = .65f;
     persist.showClipping = TRUE;
     persist.imageAnalysis = TRUE;
-    persist.maximumFramesInFlight = 7;
+    persist.cpuQueue = 7;
     persist.toneMapping = 2;
     persist.hdrNits = 600;
     persist.antiringing = .6f;
@@ -2606,7 +2771,7 @@ int wmain(int argc, wchar_t** argv)
     PlaceboSettings readback;
     Check(secondConfig->GetSettings(&readback), "saved readback");
     if (wcscmp(readback.displayProfile, persist.displayProfile) || !readback.allowDelayedPeak ||
-        readback.maximumFramesInFlight != 7 || readback.kneeAdaptation != .7f || readback.splineContrast != .8f ||
+        readback.cpuQueue != 7 || readback.kneeAdaptation != .7f || readback.splineContrast != .8f ||
         readback.kneeMinimum != .2f || readback.kneeMaximum != .9f || readback.blackCutoff != 2 ||
         readback.perceptualStrength != .6f || readback.softclipKnee != .65f || !readback.showClipping ||
         !readback.imageAnalysis || readback.adaptiveSharpen != TRUE || readback.sharpenStrength != .75f ||

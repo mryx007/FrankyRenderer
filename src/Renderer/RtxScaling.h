@@ -134,6 +134,8 @@ class RtxScaling
     std::wstring hdrFailureDetail;
     uint64_t evaluations = 0, texturesCreated = 0;
     std::wstring status = L"off";
+    std::wstring mode;   // the RTX mode of the last evaluated frame
+    std::wstring traced; // the last detailed status written to the diagnostic log
 
     void Fail(HRESULT result)
     {
@@ -378,7 +380,22 @@ class RtxScaling
         Reset();
     }
 
-    const std::wstring& Status() const
+    // What RTX does, for the statistics: the mode and any refusal.
+    std::wstring Status() const
+    {
+        auto text = status;
+        for (const wchar_t* detail : {L" · decoder picture", L" · prepared", L" · shaders first"})
+            for (size_t at; (at = text.find(detail)) != std::wstring::npos;)
+                text.erase(at, wcslen(detail));
+        // A frame shown again keeps the mode it was evaluated with.
+        if (text.starts_with(L"cached") && !mode.empty())
+            text.replace(0, 6, mode);
+        return text;
+    }
+
+    // Status with the path details (decoder picture or prepared, shaders
+    // first, cached), for the diagnostic log and tests.
+    const std::wstring& Detail() const
     {
         return status;
     }
@@ -788,11 +805,17 @@ class RtxScaling
             Recycle(previous->second);
         frames[key] = saved;
         ++evaluations;
-        status = upscale && trueHdr ? L"Super Resolution + HDR" : trueHdr ? L"HDR" : L"Super Resolution";
+        mode = upscale && trueHdr ? L"Super Resolution + HDR" : trueHdr ? L"HDR" : L"Super Resolution";
+        status = mode;
         status += direct ? L" · decoder picture" : L" · prepared";
         if (hookKey)
             status += L" · shaders first";
         status += HdrRefusal();
+        if (status != traced)
+        {
+            Trace("RTX Video: %ls", status.c_str());
+            traced = status;
+        }
         lastDirect = direct;
         return saved;
     }
