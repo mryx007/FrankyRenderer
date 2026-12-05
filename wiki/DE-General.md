@@ -100,10 +100,12 @@ Verwende nur Modi, die dein Bildschirm über den aktuellen Anschluss unterstütz
 
 ## Darstellung
 
-- **Thema** Indigo, Graphite, Midnight, Ocean oder Light.
-- **Akzentfarbe** Wähle eine Farbe oder übernimm mit Windows den Systemakzent.
+- **Design** Nachtrose (Standard), Indigo, Graphit, Mitternacht, Ozean oder Hell.
+- **Akzentfarbe** Wähle eine Farbe, mit **Windows** den Systemakzent oder **Theme-Akzent**.
+- **Fensterhintergrund**, **Menüschrift**, **Hervorhebungen** Eigene Farben für das Menü. **Theme-Farben verwenden** stellt die Farben des Designs wieder her.
 - **Sprache** Automatisch folgt der Windows-Anzeigesprache. Die verfügbaren Sprachen hängen vom Build ab.
 - **Letzte Seite merken** Bei **Ein** kehrt das Menü zur letzten Seite, Registerkarte und Scrollposition zurück. Bei **Aus** öffnet es die Startansicht.
+- **Sidebar anzeigen** Zeigt die Seitensymbole links. Bei **Aus** wählst du Seiten über das Seitenmenü im Titel.
 
 ---
 

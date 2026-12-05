@@ -100,10 +100,12 @@ Use only modes your display supports over its current connection. Leaving fullsc
 
 ## Appearance
 
-- **Theme** Choose Indigo, Graphite, Midnight, Ocean or Light.
-- **Accent Color** Choose a color or use the Windows system accent.
+- **Theme** Choose Night Rose (default), Indigo, Graphite, Midnight, Ocean or Light.
+- **Accent Color** Choose a color, the Windows system accent or **Theme Accent**.
+- **Window Background**, **Menu Text**, **Menu Highlights** Pick your own colors for the menu. **Use Theme Colors** returns to the theme's colors.
 - **Language** Auto follows Windows. Available languages depend on the build.
 - **Remember Last Page** With **On**, the menu reopens at the last page, tab and scroll position. With **Off**, it opens the start view.
+- **Show Sidebar** Shows the page icons on the left. With **Off**, choose pages from the page menu in the title.
 
 ---
 
