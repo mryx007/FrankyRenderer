@@ -1,9 +1,11 @@
 #include "Renderer/Filter.h"
 #include <wrl/client.h>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <atomic>
 #include <functional>
+#include <string>
 #include <thread>
 using Microsoft::WRL::ComPtr;
 HINSTANCE g_hInst = nullptr;
@@ -31,9 +33,11 @@ class Source final : public CBaseFilter
     {
       public:
         CMediaType type;
+        int visible;
 
-        Output(Source* source, CCritSec* lock, HRESULT* hr)
-            : CBaseOutputPin(NAME("Restart test output"), source, lock, hr, L"Output")
+        // visible < 64: rows stay 64 pixels, the picture is in rcSource.
+        Output(Source* source, CCritSec* lock, HRESULT* hr, int visible)
+            : CBaseOutputPin(NAME("Restart test output"), source, lock, hr, L"Output"), visible(visible)
         {
             VIDEOINFOHEADER2 info{};
             info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
@@ -45,7 +49,10 @@ class Source final : public CBaseFilter
             info.bmiHeader.biCompression = BI_RGB;
             info.bmiHeader.biSizeImage = 64 * 64 * 4;
             info.AvgTimePerFrame = 400000;
-            info.dwPictAspectRatioX = info.dwPictAspectRatioY = 1;
+            info.dwPictAspectRatioX = visible;
+            info.dwPictAspectRatioY = 64;
+            if (visible < 64)
+                info.rcSource = info.rcTarget = {0, 0, visible, 64};
             type.SetType(&MEDIATYPE_Video);
             type.SetSubtype(&MEDIASUBTYPE_RGB32);
             type.SetFormatType(&FORMAT_VideoInfo2);
@@ -88,8 +95,9 @@ class Source final : public CBaseFilter
             BYTE* data = nullptr;
             Check(sample->GetPointer(&data), "video data");
             memset(data, 0, 64 * 64 * 4);
+            // Padding blue: it must never show.
             for (int i = 0; i < 64 * 64; ++i)
-                data[i * 4 + channel] = 180;
+                data[i * 4 + (i % 64 < visible ? channel : 0)] = 180;
             REFERENCE_TIME start = index * 400000LL, stop = start + 400000;
             sample->SetTime(&start, &stop);
             sample->SetSyncPoint(TRUE);
@@ -100,7 +108,8 @@ class Source final : public CBaseFilter
         }
     } output;
 
-    Source(HRESULT* hr) : CBaseFilter(NAME("Restart test source"), nullptr, &lock, CLSID_NULL), output(this, &lock, hr)
+    Source(HRESULT* hr, int visible = 64)
+        : CBaseFilter(NAME("Restart test source"), nullptr, &lock, CLSID_NULL), output(this, &lock, hr, visible)
     {
     }
 
@@ -228,6 +237,121 @@ class RendererRestartTest
         DestroyWindow(host);
         puts(
             "PASS screenshots: complete source frame, displayed viewport, live/paused pixels, offset destination, DIB sizes and LocalFree ownership");
+    }
+
+    // Rows wider than the picture (our 64-byte row request, issue #70): the
+    // player sees only the visible 48x64, in size, still image and Ctrl+J.
+    static void PaddedRows()
+    {
+        HRESULT hr = S_OK;
+        auto renderer = new Renderer(nullptr, &hr);
+        Check(hr, "padded renderer");
+        ComPtr<IBaseFilter> filter;
+        Check(renderer->QueryInterface(IID_PPV_ARGS(&filter)), "padded renderer interface");
+        auto source = new Source(&hr, 48);
+        Check(hr, "padded source");
+        ComPtr<IBaseFilter> sourceRef;
+        Check(source->QueryInterface(IID_PPV_ARGS(&sourceRef)), "padded source interface");
+        ComPtr<IGraphBuilder> graph;
+        Check(CoCreateInstance(CLSID_FilterGraph, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&graph)), "padded graph");
+        Check(graph->AddFilter(sourceRef.Get(), L"Source"), "add padded source");
+        Check(graph->AddFilter(filter.Get(), L"Renderer"), "add padded renderer");
+        source->output.delivered = [renderer] { renderer->inbound.WaitDrained(std::chrono::milliseconds(2000)); };
+        Check(graph->ConnectDirect(&source->output, renderer->GetPin(0), &source->output.type), "padded connection");
+        HWND host = CreateWindowExW(0,
+                                    L"STATIC",
+                                    L"Private padded rows test",
+                                    WS_OVERLAPPEDWINDOW,
+                                    0,
+                                    0,
+                                    256,
+                                    256,
+                                    nullptr,
+                                    nullptr,
+                                    GetModuleHandleW(nullptr),
+                                    nullptr);
+        Require(host != nullptr, "padded owner window");
+        ComPtr<IVideoWindow> video;
+        Check(filter.As(&video), "padded video window");
+        Check(video->put_Owner(reinterpret_cast<OAHWND>(host)), "padded video owner");
+        Check(video->SetWindowPosition(0, 0, 192, 256), "padded viewport");
+        PlaceboSettings settings;
+        Check(renderer->GetSettings(&settings), "padded settings");
+        settings.hdrMode = 2;
+        settings.smoothMotion = FALSE;
+        settings.ditherMethod = 3;
+        Check(renderer->SetSettings(&settings), "apply padded settings");
+        ComPtr<IExFilterConfig> config;
+        Check(filter.As(&config), "padded host interface");
+        ComPtr<IMediaControl> playback;
+        Check(graph.As(&playback), "padded playback");
+        Check(playback->Run(), "run padded graph");
+        for (int i = 0; i < 8; ++i)
+            source->output.Send(1, i);
+        ComPtr<IBasicVideo> basic;
+        Check(filter.As(&basic), "padded basic video");
+        long width = 0, height = 0, reportedWidth = 0;
+        Check(basic->GetVideoSize(&width, &height), "padded video size");
+        Check(basic->get_VideoWidth(&reportedWidth), "padded video width");
+        printf("Padded rows: video size %ldx%ld\n", width, height);
+        Require(width == 48 && height == 64 && reportedWidth == 48, "video size is the visible picture");
+        long bytes = 0;
+        Check(basic->GetCurrentImage(&bytes, nullptr), "padded still image size");
+        Require(bytes == long(sizeof(BITMAPINFOHEADER) + 48 * 64 * 4), "padded still image buffer size");
+        std::vector<BYTE> image(bytes);
+        Check(basic->GetCurrentImage(&bytes, reinterpret_cast<long*>(image.data())), "padded still image");
+        const auto* header = reinterpret_cast<const BITMAPINFOHEADER*>(image.data());
+        Require(header->biWidth == 48 && header->biHeight == -64, "still image has the visible size");
+        const auto* pixels = image.data() + sizeof(BITMAPINFOHEADER);
+        bool green = true;
+        for (int y : {0, 32, 63})
+            for (int x : {0, 24, 46, 47})
+            {
+                const BYTE* p = pixels + (y * 48 + x) * 4;
+                if (!(p[1] > 50 && p[0] < 30))
+                    printf("pixel %d,%d: B %d G %d R %d\n", x, y, p[0], p[1], p[2]);
+                green &= p[1] > 50 && p[0] < 30;
+            }
+        Require(green, "still image is all picture, no padding or black edge");
+        Check(config->Flt_SetBool("statsEnable", true), "padded statistics");
+        int frame = 8;
+        auto statistics = [&]
+        {
+            for (int i = 0; i < 4; ++i)
+                source->output.Send(1, frame++);
+            Sleep(300); // statistics refresh every 250 ms
+            LPVOID text = nullptr;
+            unsigned textBytes = 0;
+            Check(config->Flt_GetBin("statsText", &text, &textBytes), "padded statistics text");
+            std::wstring result = text ? static_cast<const wchar_t*>(text) : L"";
+            LocalFree(text);
+            return result;
+        };
+        std::wstring text = statistics();
+        const bool size = text.find(L"Size: 48×64 ") != std::wstring::npos;
+        if (!size)
+            printf("%ls\n", text.c_str());
+        Require(size, "Ctrl+J shows the visible size");
+        // Cropping black bars keeps the picture's shape: 48:64 fills the
+        // 192x256 window. It took the padded 64 as the width and drew 144x256.
+        settings.blackBars.enabled = settings.blackBars.crop = TRUE;
+        Check(renderer->SetSettings(&settings), "padded black bars crop");
+        for (int i = 0; i < 4; ++i)
+            text = statistics();
+        int drawnW = 0, drawnH = 0;
+        const auto sizeRow = text.find(L"Size: ");
+        const bool readable = sizeRow != std::wstring::npos &&
+                              swscanf_s(text.c_str() + sizeRow, L"Size: 48×64 → %d×%d", &drawnW, &drawnH) == 2;
+        printf("Padded rows with black bars crop: drawn %dx%d\n", drawnW, drawnH);
+        if (!readable || text.find(L"crop on") == std::wstring::npos)
+            printf("%ls\n", text.c_str());
+        Require(readable && text.find(L"crop on") != std::wstring::npos && drawnH > 0 &&
+                    std::abs(double(drawnW) / drawnH / .75 - 1) < .01,
+                "black bars crop keeps the visible picture's aspect ratio");
+        Check(playback->Stop(), "stop padded graph");
+        video->put_Owner(0);
+        DestroyWindow(host);
+        puts("PASS padded rows: video size, still image, Ctrl+J and black bars crop use only the visible picture");
     }
 
     static void Run(bool motion)
@@ -446,6 +570,7 @@ int main()
     SetEnvironmentVariableW(L"PLACEBO_RENDERER_TEST_DEFER_APPLY", L"1");
     Check(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED), "COM");
     RendererRestartTest::Screenshots();
+    RendererRestartTest::PaddedRows();
     RendererRestartTest::Run(false);
     RendererRestartTest::Run(true);
     RegDeleteTreeW(HKEY_CURRENT_USER, key);

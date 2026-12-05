@@ -255,22 +255,37 @@ STDMETHODIMP DecoderPin::ActivateD3D11Decoding(ID3D11Device* device, ID3D11Devic
     return hr;
 }
 
-void DecoderPin::RequestTopDown(IPin* upstream)
+void DecoderPin::RequestLayout(IPin* upstream)
 {
     CAutoLock guard(m_pLock);
-    wantTopDown = false;
+    wantLayout = false;
     CMediaType type = m_mt;
-    if (!upstream || !MakeTopDown(type))
+    if (!upstream || !MakePreferredLayout(type))
         return;
     const HRESULT accepted = upstream->QueryAccept(&type);
     if (TraceEnabled())
-        Trace("Top-down RGB request accepted=%08lX for %s",
+        Trace("Row layout request accepted=%08lX for %s",
               static_cast<unsigned long>(accepted),
               LogDetails::MediaType(type).c_str());
     if (accepted != S_OK)
         return;
-    topDown = type;
-    wantTopDown = true;
+    layoutType = type;
+    wantLayout = true;
+}
+
+void DecoderPin::HandOverLayout()
+{
+    // Wider rows need larger buffers before the decoder writes them.
+    MediaFormat format;
+    if (FAILED(ParseFormat(layoutType, format)))
+        return;
+    const size_t bytes = ImageBytes(format.frame.format, format.frame.stride, format.frame.height);
+    if (bytes > size_t(LONG_MAX) || FAILED(ownAllocator->Grow(static_cast<long>(bytes))))
+    {
+        Trace("Row layout request dropped: buffers could not grow to %zu bytes", bytes);
+        return;
+    }
+    ownAllocator->SetPendingType(layoutType);
 }
 
 STDMETHODIMP DecoderPin::ReceiveConnection(IPin* connector, const AM_MEDIA_TYPE* type)
@@ -315,10 +330,10 @@ STDMETHODIMP DecoderPin::ReceiveConnection(IPin* connector, const AM_MEDIA_TYPE*
     // (issue 64).
     if (hr == S_OK)
     {
-        RequestTopDown(connector);
+        RequestLayout(connector);
         CAutoLock guard(m_pLock);
-        if (wantTopDown && ownAllocator && m_pAllocator == static_cast<IMemAllocator*>(ownAllocator))
-            ownAllocator->SetPendingType(topDown);
+        if (wantLayout && ownAllocator && m_pAllocator == static_cast<IMemAllocator*>(ownAllocator))
+            HandOverLayout();
     }
     // The renderer takes the type with the first picture after the queued ones.
     if (hr == S_OK)
@@ -371,8 +386,8 @@ STDMETHODIMP DecoderPin::NotifyAllocator(IMemAllocator* allocator, BOOL readOnly
     {
         CAutoLock guard(m_pLock);
         // Only our allocator can hand the type over with a buffer.
-        if (wantTopDown && ownAllocator && allocator == static_cast<IMemAllocator*>(ownAllocator))
-            ownAllocator->SetPendingType(topDown);
+        if (wantLayout && ownAllocator && allocator == static_cast<IMemAllocator*>(ownAllocator))
+            HandOverLayout();
     }
     // A hardware decoder has handed over its device by now. For software
     // decoding, create ours here on the connecting thread: otherwise MPC-BE's
@@ -391,7 +406,7 @@ HRESULT DecoderPin::BreakConnect()
     if (SUCCEEDED(hr))
     {
         nativeDecoder = false;
-        wantTopDown = false;
+        wantLayout = false;
         if (!m_pAllocator)
             ownAllocator = nullptr;
         std::lock_guard lock(reconnectLock);
@@ -986,8 +1001,13 @@ VIDEOINFOHEADER* VideoControl::GetVideoFormat()
     // MPC-HC sizes the video frame from IBasicVideo::GetVideoSize. A negative
     // height (top-down RGB such as screen recordings) made it skip every
     // destination rectangle after the first one (issue 54).
+    // The size is the visible picture: decoders with wider rows (our 64-byte
+    // row request, issue #70) put it in rcSource, like EVR reports it.
     reported = owner->format.basic;
-    reported.bmiHeader.biHeight = std::abs(reported.bmiHeader.biHeight);
+    const RECT& picture = owner->format.source;
+    reported.bmiHeader.biWidth = picture.right - picture.left;
+    reported.bmiHeader.biHeight = picture.bottom - picture.top;
+    reported.rcSource = {0, 0, reported.bmiHeader.biWidth, reported.bmiHeader.biHeight};
     return &reported;
 }
 
@@ -1021,7 +1041,9 @@ HRESULT VideoControl::GetStaticImage(long* size, long* image)
 {
     if (!size)
         return E_POINTER;
-    const int width = owner->format.frame.width, height = owner->format.frame.height;
+    // Only the visible picture, without the padding of wider decoder rows.
+    const RECT& picture = owner->format.source;
+    const int width = picture.right - picture.left, height = picture.bottom - picture.top;
     if (width <= 0 || height <= 0)
         return VFW_E_NOT_CONNECTED;
     const uint64_t bytes = sizeof(BITMAPINFOHEADER) + uint64_t(width) * height * 4;
@@ -1401,7 +1423,7 @@ HRESULT Renderer::CompleteConnect(IPin* pin)
     // Hosts may supply the video owner before or after connection. AutoShow
     // belongs to Pause/Run; the video child starts hidden inside the player.
     backend.SetSourceCodec(SourceCodecFromOutput(pin));
-    static_cast<DecoderPin*>(m_pInputPin)->RequestTopDown(pin);
+    static_cast<DecoderPin*>(m_pInputPin)->RequestLayout(pin);
     // Connection alone must not create a desktop window. If the player has
     // not supplied a parent yet, put_Owner creates the child when it arrives.
     if (!window->GetOwnerWindow())
@@ -4196,6 +4218,20 @@ STDMETHODIMP Renderer::Flt_GetBin(LPCSTR field, LPVOID* value, unsigned* size)
         return E_POINTER;
     *value = nullptr;
     *size = 0;
+    if (!strcmp(field, "statsText"))
+    {
+        // The Ctrl+J text as plain UTF-16 (statsEnable switches it on), e.g.
+        // for Tests/test_file_playback.cpp. Released with LocalFree.
+        const auto text = Diagnostics::PlainStatistics(backend.StatisticsSnapshot());
+        const size_t bytes = (text.size() + 1) * sizeof(wchar_t);
+        const auto result = LocalAlloc(LMEM_FIXED, bytes);
+        if (!result)
+            return E_OUTOFMEMORY;
+        memcpy(result, text.c_str(), bytes);
+        *value = result;
+        *size = static_cast<unsigned>(bytes);
+        return S_OK;
+    }
     if (strcmp(field, "displayedImage"))
         return E_INVALIDARG;
     CAutoLock guard(&m_InterfaceLock);

@@ -122,12 +122,26 @@ int wmain()
         Require(Load().size() == 3 && Find(Load(), L"Old"), "Profiles were not put back");
         Restore({});
         Require(Load().empty(), "Profiles were not cleared");
+        // Rename keeps the stored settings and the page's folders (issue #73).
+        Require(Save(anime), "Profile for renaming was not saved");
+        auto onPage = anime;
+        onPage.overrides.clear();
+        onPage.folders = {L"G:\\Neu"};
+        Require(Rename(onPage, L"Zeichentrick") && onPage.name == L"Zeichentrick", "Profile was not renamed");
+        loaded = Load();
+        Require(loaded.size() == 1 && loaded[0].name == L"Zeichentrick", "Old name was kept");
+        Require(loaded[0].overrides == anime.overrides && onPage.overrides == anime.overrides,
+                "Renaming lost the profile's settings");
+        Require(loaded[0].folders == onPage.folders, "Renaming lost the page's folders");
+        Require(Rename(onPage, L"ZEICHENTRICK") && Load().size() == 1 && Load()[0].name == L"ZEICHENTRICK",
+                "Changing only the case failed");
+        Restore({});
         SetEnvironmentVariableW(L"PLACEBO_RENDERER_TEST_INI", nullptr);
         RegDeleteTreeW(HKEY_CURRENT_USER, root.c_str());
         std::filesystem::remove_all(folder);
         puts("PASS content profiles: folders, closest folder wins, sibling prefix, case, displays, folder owner, "
              "menu preview, differences, reset to Default, invalid profile ignored, empty profile, save and load in "
-             "Settings.ini, earlier files taken over, put back after Cancel");
+             "Settings.ini, earlier files taken over, put back after Cancel, rename");
 
         // LUT from Video Folder: the video's name wins, else the only .cube file.
         {

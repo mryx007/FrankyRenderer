@@ -43,8 +43,8 @@ class DecoderPin final : public CRendererInputPin,
     std::atomic<bool> nativeDecoder = false;
     // Our allocator, and the top-down RGB type the upstream filter accepted.
     class SideDataAllocator* ownAllocator = nullptr;
-    CMediaType topDown;
-    bool wantTopDown = false;
+    CMediaType layoutType;
+    bool wantLayout = false;
     // The type of a reconnect during playback, for the next picture.
     std::mutex reconnectLock;
     CMediaType reconnected;
@@ -55,7 +55,9 @@ class DecoderPin final : public CRendererInputPin,
     // Bottom-up RGB: ask the upstream filter to write top-down instead, as MPC
     // Video Renderer does. Filters such as DirectVobSub otherwise disagree
     // with the renderer about the row order and the picture turns upside down.
-    void RequestTopDown(IPin* upstream);
+    void RequestLayout(IPin* upstream);
+    // Gives our allocator's buffers the requested type (caller holds m_pLock).
+    void HandOverLayout();
     // Filters such as VapourSynth Filter reconnect while connected, for example
     // after loading a new script, and give up playback if that is refused.
     STDMETHODIMP ReceiveConnection(IPin*, const AM_MEDIA_TYPE*) override;

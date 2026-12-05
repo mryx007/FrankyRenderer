@@ -1,1 +1,2 @@
-- Fixed the old window picture flashing when MPC-BE opens some videos, such as RMVB ([#68](https://github.com/mryx007/FrankyRenderer/issues/68)).
+- Ctrl+J shows the scene brightness from Dolby Vision and HDR10+ ([#74](https://github.com/mryx007/FrankyRenderer/issues/74)).
+- Odd-width videos with software decoding: correct aspect ratio with black bar cropping, video size and screenshots (1.2.5).
