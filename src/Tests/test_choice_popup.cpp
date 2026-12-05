@@ -90,11 +90,7 @@ int main()
     {
         ChoicePopup popup;
         for (int i = 0; i < 30; ++i)
-        {
             popup.labels.push_back(L"Choice " + std::to_wstring(i));
-            if (scenario >= 6)
-                popup.descriptions.push_back(L"A description of the scaling filter.");
-        }
         popup.selected = 5;
         current = &popup;
         timerRan = inputPassed = false;

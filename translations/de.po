@@ -178,6 +178,10 @@ msgstr ""
 msgid "Image Analysis"
 msgstr "Bildanalyse"
 
+#. Setting name (General > Image Analysis)
+msgid "Show Analysis Tools"
+msgstr "Analysewerkzeuge anzeigen"
+
 #. Setting description (General > Image Analysis > Image Analysis)
 msgid ""
 "Waveform, histogram, RGB parade, false color and gray ramp, before or after "
@@ -4404,3 +4408,69 @@ msgstr "Schärfstes Bild. Für dedizierte GPUs."
 
 #~ msgid "INI backup exported."
 #~ msgstr "INI-Sicherung exportiert."
+
+msgid "Window Background"
+msgstr "Fensterhintergrund"
+
+msgid "Background across the entire settings window."
+msgstr "Hintergrundfarbe für das gesamte Einstellungsfenster."
+
+msgid "Menu Text"
+msgstr "Menüschrift"
+
+msgid "Text color for the settings menu."
+msgstr "Schriftfarbe im Einstellungsmenü."
+
+msgid "Menu Highlights"
+msgstr "Hervorhebungen"
+
+msgid "Color of active icons, tabs, switches and focus."
+msgstr "Farbe für aktive Symbole, Tabs, Schalter und den Tastaturfokus."
+
+msgid "Choose Color…"
+msgstr "Farbe wählen…"
+
+msgid "Custom Colors"
+msgstr "Eigene Farben"
+
+msgid "Use Theme Colors"
+msgstr "Theme-Farben verwenden"
+
+msgid "Night Rose"
+msgstr "Nachtrose"
+
+msgid "Theme Accent"
+msgstr "Theme-Akzent"
+
+msgid "Show Sidebar"
+msgstr "Sidebar anzeigen"
+
+msgid "Show page shortcuts beside the settings. All pages are also available from the page menu."
+msgstr "Zeigt Seitensymbole neben den Einstellungen. Alle Seiten stehen auch im Seitenauswahlmenü zur Verfügung."
+
+msgid "Color Adjustment"
+msgstr "Farbanpassung"
+
+msgid "Keyboard Shortcuts"
+msgstr "Tastenkürzel"
+
+msgid "Shader Chain"
+msgstr "Shader-Kette"
+
+msgid "Format & Buffering"
+msgstr "Format und Pufferung"
+
+msgid "Scaling & Motion"
+msgstr "Skalierung und Bewegung"
+
+msgid "Enable Debanding"
+msgstr "Debanding aktivieren"
+
+msgid "Image Enhancement"
+msgstr "Bildverbesserung"
+
+msgid "Filter to Edit"
+msgstr "Zu bearbeitender Filter"
+
+msgid "Could not open the wiki."
+msgstr "Das Wiki konnte nicht geöffnet werden."

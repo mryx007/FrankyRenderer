@@ -1,7 +1,7 @@
 #pragma once
 #include "UI/MenuTheme.h"
 
-inline constexpr float SidebarCornerRadius = 14.f;
+inline constexpr float SidebarCornerRadius = 6.f;
 
 // Frosted sidebar using only the existing Direct2D render target. Two resampling
 // passes provide a soft backdrop without an extra graphics device or runtime.

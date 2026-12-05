@@ -53,6 +53,7 @@ struct D2DControl
     std::function<bool(const std::wstring&)> setText;
     std::wstring placeholder, invalidText;
     std::wstring actionLabel;
+    std::function<UINT32()> actionSwatch;
     bool headerToggle = false;
     bool logarithmic = false;
     int shortcut = -1; // key field: a Shortcuts::Action, or Count + a tree row
