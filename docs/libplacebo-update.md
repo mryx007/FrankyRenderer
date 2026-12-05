@@ -26,6 +26,11 @@ Our renderer-side screenshot correction is retained.
   with LUTs, at native size) put its output at UAV 8 and failed on feature level
   11_0 devices, which decoders may supply. Check on every update whether upstream
   has fixed this, and remove the patch when it has.
+- `0002-error-diffusion-tiles.patch` runs error diffusion in tiles with one work
+  group each. Upstream used one work group for the whole image, which kept most of
+  the GPU idle for milliseconds per frame, and large kernels or 4K output exceeded
+  the shared memory and fell back to Blue Noise. Each tile first runs over a margin
+  of its neighbours so the seams stay invisible. Keep it until upstream parallelises.
 - The matching API-387 headers, DLL and MSVC import definition are used together.
   Packaged `libplacebo-387.dll` retains the user-facing name `VideoProcessing.dll`.
 - Frame-mixing timestamps use the upstream double-precision representation.

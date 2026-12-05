@@ -728,12 +728,8 @@ msgid "Dithering"
 msgstr "디더링"
 
 #. Setting description (Processing > Dithering > Algorithm)
-msgid ""
-"Error diffusion costs more GPU time. Large kernels fall back to Blue Noise "
-"at high resolutions."
-msgstr ""
-"오류 확산은 더 많은 GPU 시간을 소모합니다. 커널 크기가 클 경우, 고해상도에서"
-"는 블루 노이즈 방식으로 전환됩니다."
+msgid "Error diffusion costs more GPU time."
+msgstr "오류 확산은 더 많은 GPU 시간을 소모합니다."
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )

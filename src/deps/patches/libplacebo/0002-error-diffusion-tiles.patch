@@ -1,0 +1,141 @@
+Run error diffusion in tiles, one work group each, instead of one work group
+for the whole image. Each tile first runs over a margin of its neighbours
+(not written) so the seams carry realistic error. The single work group used
+only a small part of the GPU and took milliseconds per frame.
+
+--- a/src/renderer.c
++++ b/src/renderer.c
+@@ -2506,7 +2506,10 @@ static bool pass_error_diffusion(struct pass_state *pass, pl_shader *sh,
+     if (!params->error_diffusion || (rr->errors & PL_RENDER_ERR_ERROR_DIFFUSION))
+         return false;
+ 
+-    size_t shmem_req = pl_error_diffusion_shmem_req(params->error_diffusion, out_h);
++    // Tiles process at most this many rows each (sh_error_diffusion)
++    const int tile_rows = out_h > SH_EDF_TILE_H + SH_EDF_MARGIN_Y
++                        ? SH_EDF_TILE_H + SH_EDF_MARGIN_Y : out_h;
++    size_t shmem_req = pl_error_diffusion_shmem_req(params->error_diffusion, tile_rows);
+     if (shmem_req > rr->gpu->glsl.max_shmem_size) {
+         PL_TRACE(rr, "Disabling error diffusion due to shmem requirements (%zu) "
+                  "exceeding capabilities (%zu)", shmem_req, rr->gpu->glsl.max_shmem_size);
+@@ -2532,7 +2535,8 @@ static bool pass_error_diffusion(struct pass_state *pass, pl_shader *sh,
+         goto error;
+ 
+     pl_shader dsh = pl_dispatch_begin(rr->dp);
+-    if (!sh_error_diffusion(dsh, &edpars, steps)) {
++    int groups[2];
++    if (!sh_error_diffusion(dsh, &edpars, steps, groups)) {
+         pl_dispatch_abort(rr->dp, &dsh);
+         goto error;
+     }
+@@ -2546,7 +2550,7 @@ static bool pass_error_diffusion(struct pass_state *pass, pl_shader *sh,
+     if (ok) {
+         ok = pl_dispatch_compute(rr->dp, pl_dispatch_compute_params(
+             .shader = &dsh,
+-            .dispatch_size = {1, 1, 1},
++            .dispatch_size = {groups[0], groups[1], 1},
+         ));
+     }
+ 
+--- a/src/shaders.h
++++ b/src/shaders.h
+@@ -304,8 +304,16 @@ struct pl_error_diffusion_params;
+ void sh_dither(pl_shader sh, int new_depth, float steps,
+                pl_shader_obj *dither_state,
+                const struct pl_dither_params *params);
++// With `groups` set, the image is split into tiles processed by independent
++// work groups, dispatched as groups[0] x groups[1]. Each tile first runs over
++// a margin of its neighbours (not written) so the seams carry realistic error.
++// Without `groups`, one work group processes the whole image.
++#define SH_EDF_TILE_W 256
++#define SH_EDF_TILE_H 48
++#define SH_EDF_MARGIN_X 32
++#define SH_EDF_MARGIN_Y 16
+ bool sh_error_diffusion(pl_shader sh, const struct pl_error_diffusion_params *params,
+-                        float steps);
++                        float steps, int groups[2]);
+ 
+ // Backing memory type
+ enum sh_lut_type {
+--- a/src/shaders/dithering.c
++++ b/src/shaders/dithering.c
+@@ -346,20 +346,35 @@ bool pl_shader_error_diffusion(pl_shader sh, const struct pl_error_diffusion_par
+         return false;
+     }
+ 
+-    return sh_error_diffusion(sh, params, ldexpf(1.0f, params->new_depth) - 1.0f);
++    return sh_error_diffusion(sh, params, ldexpf(1.0f, params->new_depth) - 1.0f, NULL);
+ }
+ 
+ bool sh_error_diffusion(pl_shader sh, const struct pl_error_diffusion_params *params,
+-                        float steps)
++                        float steps, int groups[2])
+ {
+-    const int width = params->input_tex->params.w, height = params->input_tex->params.h;
++    const int image_w = params->input_tex->params.w, image_h = params->input_tex->params.h;
++    // Own area of a tile and the region it processes, including the margin
++    // to the left and above. Small images use a single tile.
++    int tile_w = image_w, tile_h = image_h, width = image_w, height = image_h;
++    if (groups) {
++        if (image_w > SH_EDF_TILE_W + SH_EDF_MARGIN_X) {
++            tile_w = SH_EDF_TILE_W;
++            width = SH_EDF_TILE_W + SH_EDF_MARGIN_X;
++        }
++        if (image_h > SH_EDF_TILE_H + SH_EDF_MARGIN_Y) {
++            tile_h = SH_EDF_TILE_H;
++            height = SH_EDF_TILE_H + SH_EDF_MARGIN_Y;
++        }
++        groups[0] = PL_DIV_UP(image_w, tile_w);
++        groups[1] = PL_DIV_UP(image_h, tile_h);
++    }
+     const struct pl_glsl_version glsl = sh_glsl(sh);
+     const struct pl_error_diffusion_kernel *kernel =
+         PL_DEF(params->kernel, &pl_error_diffusion_sierra_lite);
+ 
+-    pl_assert(params->output_tex->params.w == width);
+-    pl_assert(params->output_tex->params.h == height);
+-    if (!sh_require(sh, PL_SHADER_SIG_NONE, width, height))
++    pl_assert(params->output_tex->params.w == image_w);
++    pl_assert(params->output_tex->params.h == image_h);
++    if (!sh_require(sh, PL_SHADER_SIG_NONE, image_w, image_h))
+         return false;
+ 
+     // The parallel error diffusion works by applying the shift mapping first.
+@@ -429,8 +444,12 @@ bool sh_error_diffusion(pl_shader sh, const struct pl_error_diffusion_params *pa
+     GLSLH("shared uint err_rgb8["$"]; \n", ring_buffer_size);
+     GLSL("// pl_shader_error_diffusion                                          \n"
+          // Safeguard against accidental over-execution
+-         "if (gl_WorkGroupID != uvec3(0))                                       \n"
++         "if (any(greaterThanEqual(gl_WorkGroupID, uvec3(%d, %d, 1))))          \n"
+          "    return;                                                           \n"
++         // Own area of this tile and the start of its region.
++         "const ivec2 image_size = ivec2(%d, %d), tile_size = ivec2(%d, %d);    \n"
++         "ivec2 own = ivec2(gl_WorkGroupID.xy) * tile_size;                     \n"
++         "ivec2 region = max(own - ivec2(%d, %d), ivec2(0));                    \n"
+          // Initialize the ring buffer.
+          "for (uint i = gl_LocalInvocationIndex; i < "$"; i+=gl_WorkGroupSize.x)\n"
+          "    err_rgb8[i] = 0u;                                                 \n"
+@@ -450,8 +469,12 @@ bool sh_error_diffusion(pl_shader sh, const struct pl_error_diffusion_params *pa
+          // The index that the current pixel have on the ring buffer.
+          "uint idx = uint(x_shifted * "$" + y) %% "$";                          \n"
+          // Fetch the current pixel.
+-         "vec4 pix_orig = texelFetch("$", ivec2(x, y), 0);                      \n"
++         "ivec2 pos = region + ivec2(x, y);                                     \n"
++         "vec4 pix_orig = texelFetch("$", min(pos, image_size - 1), 0);         \n"
+          "vec3 pix = pix_orig.rgb;                                              \n",
++         groups ? groups[0] : 1, groups ? groups[1] : 1,
++         image_w, image_h, tile_w, tile_h,
++         width - tile_w, height - tile_h,
+          ring_buffer_size,
+          SH_UINT(blocks),
+          SH_UINT(height),
+@@ -501,7 +524,9 @@ bool sh_error_diffusion(pl_shader sh, const struct pl_error_diffusion_params *pa
+          "                        int( err_u32        & 0xFFu) - 128) / %d.0;   \n"
+          // Write the dithered pixel.
+          "vec3 dithered = round(pix);                                           \n"
+-         "imageStore("$", ivec2(x, y), vec4(dithered / "$", pix_orig.a));       \n"
++         "if (all(greaterThanEqual(pos, own)) &&                                \n"
++         "    all(lessThan(pos, min(own + tile_size, image_size))))             \n"
++         "    imageStore("$", pos, vec4(dithered / "$", pix_orig.a));           \n"
+          // Prepare for error propagation pass
+          "vec3 err_divided = (pix - dithered) * %d.0 / %d.0;                    \n"
+          "ivec3 tmp;                                                            \n",

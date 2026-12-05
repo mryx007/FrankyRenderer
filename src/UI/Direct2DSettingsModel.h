@@ -461,11 +461,7 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                       {{0, L"Auto (Source Flags)"}, {1, L"Top Field First"}, {2, L"Bottom Field First"}}));
         auto& t = card(p, L"Dithering");
         t.controls.push_back(D2DChoice(
-            s,
-            L"Algorithm",
-            &s.ditherMethod,
-            D2DChoices(DitherChoices),
-            L"Error diffusion costs more GPU time. Large kernels fall back to Blue Noise at high resolutions."));
+            s, L"Algorithm", &s.ditherMethod, D2DChoices(DitherChoices), L"Error diffusion costs more GPU time."));
         auto temporal = D2DBool(s, L"Change Dither for Every Frame", &s.ditherTemporal);
         temporal.enabled = [&s] { return s.ditherMethod < 3; };
         t.controls.push_back(std::move(temporal));

@@ -682,10 +682,8 @@ msgid "Dithering"
 msgstr "抖动"
 
 #. Setting description (Processing > Dithering > Algorithm)
-msgid ""
-"Error diffusion costs more GPU time. Large kernels fall back to Blue Noise "
-"at high resolutions."
-msgstr "误差扩散需要更多 GPU 时间。在高分辨率下，大型算法会回退到蓝噪声。"
+msgid "Error diffusion costs more GPU time."
+msgstr "误差扩散需要更多 GPU 时间。"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )

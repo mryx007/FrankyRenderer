@@ -746,12 +746,8 @@ msgid "Dithering"
 msgstr "Dithering"
 
 #. Setting description (Processing > Dithering > Algorithm)
-msgid ""
-"Error diffusion costs more GPU time. Large kernels fall back to Blue Noise "
-"at high resolutions."
-msgstr ""
-"Fehlerdiffusion kostet mehr GPU-Zeit. Große Verfahren fallen bei hohen "
-"Auflösungen auf Blue Noise zurück."
+msgid "Error diffusion costs more GPU time."
+msgstr "Fehlerdiffusion kostet mehr GPU-Zeit."
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
