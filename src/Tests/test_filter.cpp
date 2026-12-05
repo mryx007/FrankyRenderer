@@ -2573,7 +2573,8 @@ int wmain(int argc, wchar_t** argv)
                 DispatchMessageW(&msg);
             }
             Check(config->GetStatus(&status), "reconnect status");
-        } while (status.rendered < beforeFrames + 5 && GetTickCount() - deadline < 5000);
+            // The first GPU NV12 picture takes about 5 s with AddressSanitizer.
+        } while (status.rendered < beforeFrames + 5 && GetTickCount() - deadline < 15000);
         if (phase == 0)
         {
             // VapourSynth Filter reconnects while playing and stops the video
