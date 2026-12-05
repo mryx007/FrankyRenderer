@@ -85,8 +85,7 @@ class ChoicePopup
                 fill(rect, MenuColorRef(highlight));
             RECT text = rect;
             text.left += checkWidth;
-            DrawTextW(dc, labels[index].c_str(), -1, &text,
-                      DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+            DrawTextW(dc, labels[index].c_str(), -1, &text, DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
             if (index == selected)
             {
                 rect.right = rect.left + checkWidth;
@@ -256,10 +255,8 @@ class ChoicePopup
         GetMonitorInfoW(MonitorFromRect(&anchor, MONITOR_DEFAULTTONEAREST), &monitor);
         rowHeight = std::max(1, int(28 * scale));
         checkWidth = std::max(1, int(32 * scale));
-        rows = std::max(1,
-                        std::min({10,
-                                  int(labels.size()),
-                                  int(monitor.rcWork.bottom - monitor.rcWork.top - 16) / rowHeight}));
+        rows = std::max(
+            1, std::min({10, int(labels.size()), int(monitor.rcWork.bottom - monitor.rcWork.top - 16) / rowHeight}));
         // Semibold like the menu's DirectWrite text: GDI renders Segoe UI
         // "medium" as regular, which looked thinner than the closed field.
         font = CreateFontW(-int(14 * scale),

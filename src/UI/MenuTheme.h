@@ -20,7 +20,8 @@ struct MenuPalette
     UINT32 sidebar;
 };
 
-inline constexpr const wchar_t* MenuThemeNames[] = {L"Indigo", L"Graphite", L"Midnight", L"Ocean", L"Light", L"Night Rose"};
+inline constexpr const wchar_t* MenuThemeNames[] = {
+    L"Indigo", L"Graphite", L"Midnight", L"Ocean", L"Light", L"Night Rose"};
 inline constexpr const wchar_t* MenuAccentNames[] = {
     L"Violet", L"Blue", L"Teal", L"Green", L"Orange", L"Pink", L"Windows", L"Theme Accent"};
 
@@ -31,10 +32,16 @@ inline int g_menuTheme = DefaultMenuTheme, g_menuAccent = DefaultMenuAccent;
 // Bumped on every change so open views rebuild their brushes.
 inline int g_menuPaletteVersion = 0;
 
-enum class MenuColor { Background, Text, Accent };
+enum class MenuColor
+{
+    Background,
+    Text,
+    Accent
+};
 inline constexpr UINT32 UseThemeColor = 0xFFFFFFFFu;
 inline constexpr const wchar_t* CustomMenuColorKeys[] = {L"BackgroundRGB", L"TextRGB", L"AccentRGB"};
-inline std::array<UINT32, std::size(CustomMenuColorKeys)> g_customMenuColors = {UseThemeColor, UseThemeColor, UseThemeColor};
+inline std::array<UINT32, std::size(CustomMenuColorKeys)> g_customMenuColors = {
+    UseThemeColor, UseThemeColor, UseThemeColor};
 
 inline UINT32 CustomMenuColor(MenuColor role)
 {
@@ -87,14 +94,17 @@ inline void LoadMenuAppearance()
         value = UseThemeColor;
         size = sizeof(value);
         g_customMenuColors[i] =
-            SettingsStore::Get(MenuAppearanceKey(), CustomMenuColorKeys[i], REG_DWORD, &value, &size) == ERROR_SUCCESS &&
+            SettingsStore::Get(MenuAppearanceKey(), CustomMenuColorKeys[i], REG_DWORD, &value, &size) ==
+                        ERROR_SUCCESS &&
                     value <= 0xFFFFFFu
-                ? value : UseThemeColor;
+                ? value
+                : UseThemeColor;
     }
     value = 1;
     size = sizeof(value);
-    g_menuShowSidebar = SettingsStore::Get(MenuAppearanceKey(), L"ShowSidebar", REG_DWORD, &value, &size) !=
-                            ERROR_SUCCESS || value != 0;
+    g_menuShowSidebar =
+        SettingsStore::Get(MenuAppearanceKey(), L"ShowSidebar", REG_DWORD, &value, &size) != ERROR_SUCCESS ||
+        value != 0;
     LoadMenuRememberPage();
 }
 
@@ -234,42 +244,10 @@ inline MenuPalette CurrentMenuPalette()
 {
     static constexpr MenuPalette themes[] = {
         // app, header, border, text, muted, dim, toggleOff, glassTop, glassMid
-        {0x101321,
-         0x2B2E49,
-         0x3A405F,
-         0xF3F3FF,
-         0xC0C5E2,
-         0x959EBE,
-         0x414B68,
-         0x25283F,
-         0x171A30},
-        {0x111214,
-         0x222328,
-         0x303238,
-         0xF2F3F5,
-         0xC2C5CC,
-         0x8E929B,
-         0x45484F,
-         0x25272B,
-         0x17181B},
-        {0x000000,
-         0x17181D,
-         0x2A2C33,
-         0xF2F3F5,
-         0xB9BCC4,
-         0x858993,
-         0x3A3D45,
-         0x15161A,
-         0x0A0B0E},
-        {0x0E1620,
-         0x223446,
-         0x2F4A60,
-         0xEEF6FF,
-         0xB8CADC,
-         0x8AA2B8,
-         0x3C5468,
-         0x1E3040,
-         0x122030},
+        {0x101321, 0x2B2E49, 0x3A405F, 0xF3F3FF, 0xC0C5E2, 0x959EBE, 0x414B68, 0x25283F, 0x171A30},
+        {0x111214, 0x222328, 0x303238, 0xF2F3F5, 0xC2C5CC, 0x8E929B, 0x45484F, 0x25272B, 0x17181B},
+        {0x000000, 0x17181D, 0x2A2C33, 0xF2F3F5, 0xB9BCC4, 0x858993, 0x3A3D45, 0x15161A, 0x0A0B0E},
+        {0x0E1620, 0x223446, 0x2F4A60, 0xEEF6FF, 0xB8CADC, 0x8AA2B8, 0x3C5468, 0x1E3040, 0x122030},
         // Soft light grey cards on a slightly darker window, no pure white.
         {0xEEEFF2,
          0xEBECEF,
@@ -288,15 +266,7 @@ inline MenuPalette CurrentMenuPalette()
          0,
          true},
         // Night Rose: one continuous dark base with warmer accent colors.
-        {0x1B1D2C,
-         0x303246,
-         0x3B3E54,
-         0xF2F3F5,
-         0xC4C5D4,
-         0x9396AE,
-         0x40435A,
-         0x25283A,
-         0x1B1D2C}};
+        {0x1B1D2C, 0x303246, 0x3B3E54, 0xF2F3F5, 0xC4C5D4, 0x9396AE, 0x40435A, 0x25283A, 0x1B1D2C}};
     static constexpr UINT32 accents[] = {0xB59AFF, 0x79A5D2, 0x4FD1C5, 0x7BD88F, 0xFFAB5C, 0xFF8FC7};
     auto p = themes[std::clamp(g_menuTheme, 0, int(std::size(themes)) - 1)];
     p.cardHeader = MixColor(p.app, p.cardHeader, .25f);

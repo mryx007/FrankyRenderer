@@ -530,8 +530,10 @@ class Direct2DHostWindow
         {
             if (rect.right <= rect.left || rect.bottom <= rect.top || opacity <= 0)
                 return;
-            if (std::any_of(m_hitRegions.begin(), m_hitRegions.end(), [&](const HitRegion& hit)
-                { return hit.type == HitRegion::SettingHelp && SameHitRect(hit.rect, rect); }))
+            if (std::any_of(m_hitRegions.begin(),
+                            m_hitRegions.end(),
+                            [&](const HitRegion& hit)
+                            { return hit.type == HitRegion::SettingHelp && SameHitRect(hit.rect, rect); }))
                 return;
             m_brushHoverBg->SetOpacity(opacity * .65f);
             m_brushAccent->SetOpacity(opacity * .48f);
@@ -550,7 +552,8 @@ class Direct2DHostWindow
                 const float height = rect.bottom - rect.top;
                 const float radius = height <= 24.f ? height / 2 : 6.f;
                 m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(rect, radius, radius), m_brushHoverBg.Get());
-                m_pRenderTarget->DrawRoundedRectangle(D2D1::RoundedRect(rect, radius, radius), m_brushAccent.Get(), .65f);
+                m_pRenderTarget->DrawRoundedRectangle(
+                    D2D1::RoundedRect(rect, radius, radius), m_brushAccent.Get(), .65f);
             }
             m_brushHoverBg->SetOpacity(1);
             m_brushAccent->SetOpacity(1);
@@ -566,8 +569,8 @@ class Direct2DHostWindow
         if (!g_menuShowSidebar || x < IconRailInset || x >= IconRailWidth || y < IconRailTop)
             return -1;
         const int index = int((y - IconRailTop) / IconRailStep);
-        return index < int(m_pages.size()) && y <= IconRailTop + index * IconRailStep + IconRailButtonHeight
-                   ? index : -1;
+        return index < int(m_pages.size()) && y <= IconRailTop + index * IconRailStep + IconRailButtonHeight ? index
+                                                                                                             : -1;
     }
 
     void Hover(int page, int tab = -1, D2D1_RECT_F rect = {}, bool slider = false)
@@ -855,38 +858,46 @@ static UINT32 MenuColorValue(MenuColor role)
     const auto palette = CurrentMenuPalette();
     switch (role)
     {
-    case MenuColor::Background: return palette.app;
-    case MenuColor::Text: return palette.textMain;
-    case MenuColor::Accent: return palette.accent;
+    case MenuColor::Background:
+        return palette.app;
+    case MenuColor::Text:
+        return palette.textMain;
+    case MenuColor::Accent:
+        return palette.accent;
     }
     return 0;
 }
 
 static D2DControl MenuColorPicker(const wchar_t* name, const wchar_t* help, MenuColor role)
 {
-    auto control = D2DAction(name, L"Choose Color…", [role](HWND owner)
-    {
-        const UINT32 stored = CustomMenuColor(role);
-        const UINT32 initial = stored == UseThemeColor ? MenuColorValue(role) : stored;
-        static std::array<COLORREF, 16> recent = []
+    auto control = D2DAction(
+        name,
+        L"Choose Color…",
+        [role](HWND owner)
         {
-            std::array<COLORREF, 16> colors;
-            colors.fill(RGB(255, 255, 255));
-            return colors;
-        }();
-        CHOOSECOLORW picker = {sizeof(picker)};
-        picker.hwndOwner = owner;
-        picker.rgbResult = MenuColorRef(initial);
-        picker.lpCustColors = recent.data();
-        picker.Flags = CC_RGBINIT | CC_FULLOPEN;
-        if (ChooseColorW(&picker))
-        {
-            const UINT32 color = (UINT32(GetRValue(picker.rgbResult)) << 16) |
-                                 (UINT32(GetGValue(picker.rgbResult)) << 8) | GetBValue(picker.rgbResult);
-            if (!SetCustomMenuColor(role, color))
-                MessageBoxW(owner, Tr(L"Could not save settings.").c_str(), L"FrankyRenderer", MB_OK | MB_ICONERROR);
-        }
-    }, help);
+            const UINT32 stored = CustomMenuColor(role);
+            const UINT32 initial = stored == UseThemeColor ? MenuColorValue(role) : stored;
+            static std::array<COLORREF, 16> recent = []
+            {
+                std::array<COLORREF, 16> colors;
+                colors.fill(RGB(255, 255, 255));
+                return colors;
+            }();
+            CHOOSECOLORW picker = {sizeof(picker)};
+            picker.hwndOwner = owner;
+            picker.rgbResult = MenuColorRef(initial);
+            picker.lpCustColors = recent.data();
+            picker.Flags = CC_RGBINIT | CC_FULLOPEN;
+            if (ChooseColorW(&picker))
+            {
+                const UINT32 color = (UINT32(GetRValue(picker.rgbResult)) << 16) |
+                                     (UINT32(GetGValue(picker.rgbResult)) << 8) | GetBValue(picker.rgbResult);
+                if (!SetCustomMenuColor(role, color))
+                    MessageBoxW(
+                        owner, Tr(L"Could not save settings.").c_str(), L"FrankyRenderer", MB_OK | MB_ICONERROR);
+            }
+        },
+        help);
     control.actionSwatch = [role] { return MenuColorValue(role); };
     control.reset = [role] { SetCustomMenuColor(role, UseThemeColor); };
     return control;
@@ -966,28 +977,38 @@ static std::vector<D2DPage> PreviewPages(PlaceboSettings& settings)
                 }
             };
             c.defaultValue = [theme] { return float(theme ? DefaultMenuTheme : DefaultMenuAccent); };
-            c.reset = [theme] { theme ? SetMenuAppearance(DefaultMenuTheme, g_menuAccent) : SetMenuAppearance(g_menuTheme, DefaultMenuAccent); };
+            c.reset = [theme]
+            {
+                theme ? SetMenuAppearance(DefaultMenuTheme, g_menuAccent)
+                      : SetMenuAppearance(g_menuTheme, DefaultMenuAccent);
+            };
             return c;
         };
         look.controls.push_back(choice(L"Theme", L"", MenuThemeNames, &g_menuTheme, true));
         look.controls.push_back(choice(L"Accent Color", L"", MenuAccentNames, &g_menuAccent, false));
-        look.controls.push_back(MenuColorPicker(L"Window Background", L"Background across the entire settings window.",
-                                                MenuColor::Background));
+        look.controls.push_back(MenuColorPicker(
+            L"Window Background", L"Background across the entire settings window.", MenuColor::Background));
         look.controls.push_back(MenuColorPicker(L"Menu Text", L"Text color for the settings menu.", MenuColor::Text));
-        look.controls.push_back(MenuColorPicker(L"Menu Highlights", L"Color of active icons, tabs, switches and focus.",
-                                                MenuColor::Accent));
-        auto resetColors = D2DAction(L"Custom Colors", L"Use Theme Colors", [](HWND owner)
-        {
-            SettingsStore::Batch batch;
-            bool ok = true;
-            for (size_t i = 0; i < g_customMenuColors.size(); ++i)
-                ok &= SetCustomMenuColor(MenuColor(i), UseThemeColor);
-            if (!ok)
-                MessageBoxW(owner, Tr(L"Could not save settings.").c_str(), L"FrankyRenderer", MB_OK | MB_ICONERROR);
-        });
+        look.controls.push_back(MenuColorPicker(
+            L"Menu Highlights", L"Color of active icons, tabs, switches and focus.", MenuColor::Accent));
+        auto resetColors = D2DAction(L"Custom Colors",
+                                     L"Use Theme Colors",
+                                     [](HWND owner)
+                                     {
+                                         SettingsStore::Batch batch;
+                                         bool ok = true;
+                                         for (size_t i = 0; i < g_customMenuColors.size(); ++i)
+                                             ok &= SetCustomMenuColor(MenuColor(i), UseThemeColor);
+                                         if (!ok)
+                                             MessageBoxW(owner,
+                                                         Tr(L"Could not save settings.").c_str(),
+                                                         L"FrankyRenderer",
+                                                         MB_OK | MB_ICONERROR);
+                                     });
         resetColors.enabled = []
         {
-            return std::any_of(g_customMenuColors.begin(), g_customMenuColors.end(),
+            return std::any_of(g_customMenuColors.begin(),
+                               g_customMenuColors.end(),
                                [](UINT32 color) { return color != UseThemeColor; });
         };
         look.controls.push_back(std::move(resetColors));
@@ -1136,9 +1157,12 @@ static std::wstring WikiLinkFor(std::wstring_view page, std::wstring_view tab, i
         {L"Profiles", L"", L"Profiles", L""},
         {L"Shortcuts", L"", L"Shortcuts", L""},
     };
+
     static constexpr std::wstring_view customFilterAnchors[] = {
-        L"scaling-custom-image-upscaler", L"scaling-custom-image-downscaler",
-        L"scaling-custom-plane-upscaler-chroma-alpha", L"scaling-custom-plane-downscaler-chroma-alpha",
+        L"scaling-custom-image-upscaler",
+        L"scaling-custom-image-downscaler",
+        L"scaling-custom-plane-upscaler-chroma-alpha",
+        L"scaling-custom-plane-downscaler-chroma-alpha",
         L"scaling-custom-frame-mixer",
     };
     static_assert(std::size(customFilterAnchors) == std::size(ScalingLabels));
@@ -1263,9 +1287,14 @@ HRESULT Direct2DHostWindow::CreateTextFormats()
         iconFont = L"Segoe Fluent Icons";
     const auto makeIconFormat = [&](float size, DWRITE_FONT_WEIGHT weight, ComPtr<IDWriteTextFormat>& format)
     {
-        if (SUCCEEDED(m_pDWriteFactory->CreateTextFormat(iconFont, nullptr, weight, DWRITE_FONT_STYLE_NORMAL,
-                                                        DWRITE_FONT_STRETCH_NORMAL, size, locale.c_str(),
-                                                        format.ReleaseAndGetAddressOf())))
+        if (SUCCEEDED(m_pDWriteFactory->CreateTextFormat(iconFont,
+                                                         nullptr,
+                                                         weight,
+                                                         DWRITE_FONT_STYLE_NORMAL,
+                                                         DWRITE_FONT_STRETCH_NORMAL,
+                                                         size,
+                                                         locale.c_str(),
+                                                         format.ReleaseAndGetAddressOf())))
         {
             format->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
             format->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
@@ -1274,8 +1303,9 @@ HRESULT Direct2DHostWindow::CreateTextFormats()
     makeIconFormat(20.f, fluent ? DWRITE_FONT_WEIGHT_NORMAL : DWRITE_FONT_WEIGHT_SEMI_BOLD, m_fmtIcon);
     makeIconFormat(24.f, DWRITE_FONT_WEIGHT_BOLD, m_fmtSelectedIcon);
 
-    if (!m_fmtTitle || !m_fmtSubtitle || !m_fmtNav || !m_fmtTab || !m_fmtCardTitle || !m_fmtCardSubtitle || !m_fmtLabel ||
-        !m_fmtDesc || !m_fmtTextField || !m_fmtValue || !m_fmtChoice || !m_fmtRange || !m_fmtIcon || !m_fmtSelectedIcon)
+    if (!m_fmtTitle || !m_fmtSubtitle || !m_fmtNav || !m_fmtTab || !m_fmtCardTitle || !m_fmtCardSubtitle ||
+        !m_fmtLabel || !m_fmtDesc || !m_fmtTextField || !m_fmtValue || !m_fmtChoice || !m_fmtRange || !m_fmtIcon ||
+        !m_fmtSelectedIcon)
         return E_FAIL;
     if (m_fmtDesc)
         m_fmtDesc->SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP);
@@ -1342,11 +1372,10 @@ HRESULT Direct2DHostWindow::CreateDeviceResources()
     m_pRenderTarget->CreateSolidColorBrush(D2D1::ColorF(p.accent), m_brushSliderFill.GetAddressOf());
     m_pRenderTarget->CreateSolidColorBrush(D2D1::ColorF(p.sliderThumb), m_brushSliderThumb.GetAddressOf());
 
-    if (!m_brushBgCardHeader || !m_brushBorderCard ||
-        !m_brushAccent ||
-        !m_brushBorderSubtle || !m_brushTextMain || !m_brushSettingText || !m_brushTextMuted || !m_brushTextDim || !m_brushAccent ||
-        !m_brushAccentHover || !m_brushFieldBg || !m_brushHoverBg || !m_brushActiveBg || !m_brushToggleOn ||
-        !m_brushToggleOff || !m_brushSliderTrack || !m_brushSliderFill || !m_brushSliderThumb)
+    if (!m_brushBgCardHeader || !m_brushBorderCard || !m_brushAccent || !m_brushBorderSubtle || !m_brushTextMain ||
+        !m_brushSettingText || !m_brushTextMuted || !m_brushTextDim || !m_brushAccent || !m_brushAccentHover ||
+        !m_brushFieldBg || !m_brushHoverBg || !m_brushActiveBg || !m_brushToggleOn || !m_brushToggleOff ||
+        !m_brushSliderTrack || !m_brushSliderFill || !m_brushSliderThumb)
     {
         DiscardDeviceResources();
         return E_OUTOFMEMORY;
@@ -1379,8 +1408,8 @@ void Direct2DHostWindow::DiscardDeviceResources()
 
 void Direct2DHostWindow::Render()
 {
-    if (!m_fmtTitle || !m_fmtSubtitle || !m_fmtNav || !m_fmtTab || !m_fmtCardTitle || !m_fmtCardSubtitle || !m_fmtLabel ||
-        !m_fmtDesc || !m_fmtTextField || !m_fmtValue || !m_fmtIcon || !m_fmtSelectedIcon)
+    if (!m_fmtTitle || !m_fmtSubtitle || !m_fmtNav || !m_fmtTab || !m_fmtCardTitle || !m_fmtCardSubtitle ||
+        !m_fmtLabel || !m_fmtDesc || !m_fmtTextField || !m_fmtValue || !m_fmtIcon || !m_fmtSelectedIcon)
         return;
     // A new theme or accent colour rebuilds all brushes.
     // A new menu language rebuilds the translated settings model.
@@ -1489,8 +1518,7 @@ void Direct2DHostWindow::Render()
         const auto button = [&](const std::wstring& label, HitRegion::Type type)
         {
             const float width = measure(label) + 22.f;
-            const auto rect = D2D1::RectF(actionsRight - width, currentY + 57.f,
-                                         actionsRight, currentY + 83.f);
+            const auto rect = D2D1::RectF(actionsRight - width, currentY + 57.f, actionsRight, currentY + 83.f);
             const auto opacity = m_brushFieldBg->GetOpacity();
             m_brushFieldBg->SetOpacity(.5f);
             m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(rect, 4.f, 4.f), m_brushFieldBg.Get());
@@ -1498,8 +1526,8 @@ void Direct2DHostWindow::Render()
             const auto paragraph = m_fmtNav->GetParagraphAlignment();
             m_fmtNav->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
             m_fmtNav->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
-            m_pRenderTarget->DrawText(label.c_str(), UINT32(label.size()), m_fmtNav.Get(), rect,
-                                      m_brushTextMuted.Get());
+            m_pRenderTarget->DrawText(
+                label.c_str(), UINT32(label.size()), m_fmtNav.Get(), rect, m_brushTextMuted.Get());
             m_fmtNav->SetParagraphAlignment(paragraph);
             m_fmtNav->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
             HitRegion hit;
@@ -1510,8 +1538,10 @@ void Direct2DHostWindow::Render()
         };
         if (activeName != L"Shortcuts")
             button(Tr(L"Reset All"), HitRegion::ResetAllBtn);
-        button(Tr(activeName == L"Shaders" ? L"Reset Shader" :
-                  activeName == L"Shortcuts" ? L"Reset Shortcuts" : L"Reset Page"), HitRegion::ResetBtn);
+        button(Tr(activeName == L"Shaders"     ? L"Reset Shader"
+                  : activeName == L"Shortcuts" ? L"Reset Shortcuts"
+                                               : L"Reset Page"),
+               HitRegion::ResetBtn);
     }
     const float resetLeft = actionsRight - (m_standalone ? 114.f : 0.f);
     // The standalone settings window edits a draft; Save keeps it and shows
@@ -1538,7 +1568,6 @@ void Direct2DHostWindow::Render()
         saveHit.type = HitRegion::ApplyBtn;
         saveHit.rect = save;
         m_hitRegions.push_back(saveHit);
-
     }
     {
         const auto& label = presetLabel;
@@ -1553,8 +1582,10 @@ void Direct2DHostWindow::Render()
                                   D2D1_DRAW_TEXT_OPTIONS_CLIP);
         m_fmtNav->SetParagraphAlignment(paragraph);
         const float x = box.right - 15.f, y = (box.top + box.bottom) / 2.f;
-        m_pRenderTarget->DrawLine(D2D1::Point2F(x - 3.f, y - 1.5f), D2D1::Point2F(x, y + 1.5f), m_brushTextMuted.Get(), 1.1f);
-        m_pRenderTarget->DrawLine(D2D1::Point2F(x, y + 1.5f), D2D1::Point2F(x + 3.f, y - 1.5f), m_brushTextMuted.Get(), 1.1f);
+        m_pRenderTarget->DrawLine(
+            D2D1::Point2F(x - 3.f, y - 1.5f), D2D1::Point2F(x, y + 1.5f), m_brushTextMuted.Get(), 1.1f);
+        m_pRenderTarget->DrawLine(
+            D2D1::Point2F(x, y + 1.5f), D2D1::Point2F(x + 3.f, y - 1.5f), m_brushTextMuted.Get(), 1.1f);
         HitRegion presetHit;
         presetHit.type = HitRegion::QualityPresetBtn;
         presetHit.rect = box;
@@ -1574,8 +1605,10 @@ void Direct2DHostWindow::Render()
                                   D2D1_DRAW_TEXT_OPTIONS_CLIP);
         m_fmtNav->SetParagraphAlignment(paragraph);
         const float x = box.right - 15.f, y = (box.top + box.bottom) / 2.f;
-        m_pRenderTarget->DrawLine(D2D1::Point2F(x - 3.f, y - 1.5f), D2D1::Point2F(x, y + 1.5f), m_brushTextMuted.Get(), 1.1f);
-        m_pRenderTarget->DrawLine(D2D1::Point2F(x, y + 1.5f), D2D1::Point2F(x + 3.f, y - 1.5f), m_brushTextMuted.Get(), 1.1f);
+        m_pRenderTarget->DrawLine(
+            D2D1::Point2F(x - 3.f, y - 1.5f), D2D1::Point2F(x, y + 1.5f), m_brushTextMuted.Get(), 1.1f);
+        m_pRenderTarget->DrawLine(
+            D2D1::Point2F(x, y + 1.5f), D2D1::Point2F(x + 3.f, y - 1.5f), m_brushTextMuted.Get(), 1.1f);
         HitRegion profileHit;
         profileHit.type = HitRegion::ProfileSelectBtn;
         profileHit.rect = box;
@@ -1589,8 +1622,8 @@ void Direct2DHostWindow::Render()
         const auto paragraph = m_fmtNav->GetParagraphAlignment();
         m_fmtNav->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
         m_fmtNav->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
-        m_pRenderTarget->DrawText(wikiLabel, UINT32(std::size(wikiLabel) - 1), m_fmtNav.Get(), box,
-                                  m_brushTextMuted.Get());
+        m_pRenderTarget->DrawText(
+            wikiLabel, UINT32(std::size(wikiLabel) - 1), m_fmtNav.Get(), box, m_brushTextMuted.Get());
         m_fmtNav->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
         m_fmtNav->SetParagraphAlignment(paragraph);
         HitRegion wiki;
@@ -1610,14 +1643,17 @@ void Direct2DHostWindow::Render()
             const auto field = D2D1::RoundedRect(box, 6.f, 6.f);
             m_pRenderTarget->FillRoundedRectangle(field, m_brushFieldBg.Get());
             m_pRenderTarget->DrawRoundedRectangle(field, m_brushBorderCard.Get(), .65f);
-            m_pRenderTarget->DrawText(title.c_str(), UINT32(title.size()), m_fmtTitle.Get(),
+            m_pRenderTarget->DrawText(title.c_str(),
+                                      UINT32(title.size()),
+                                      m_fmtTitle.Get(),
                                       D2D1::RectF(box.left + 8.f, box.top, box.right - 21.f, box.bottom),
-                                      m_brushTextMain.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                                      m_brushTextMain.Get(),
+                                      D2D1_DRAW_TEXT_OPTIONS_CLIP);
             const float x = box.right - 11.f, y = (box.top + box.bottom) / 2.f;
-            m_pRenderTarget->DrawLine(D2D1::Point2F(x - 3.5f, y - 1.75f), D2D1::Point2F(x, y + 1.75f),
-                                      m_brushTextMuted.Get(), 1.15f);
-            m_pRenderTarget->DrawLine(D2D1::Point2F(x, y + 1.75f), D2D1::Point2F(x + 3.5f, y - 1.75f),
-                                      m_brushTextMuted.Get(), 1.15f);
+            m_pRenderTarget->DrawLine(
+                D2D1::Point2F(x - 3.5f, y - 1.75f), D2D1::Point2F(x, y + 1.75f), m_brushTextMuted.Get(), 1.15f);
+            m_pRenderTarget->DrawLine(
+                D2D1::Point2F(x, y + 1.75f), D2D1::Point2F(x + 3.5f, y - 1.75f), m_brushTextMuted.Get(), 1.15f);
             HitRegion pageSelect;
             pageSelect.type = HitRegion::PageSelect;
             pageSelect.rect = box;
@@ -1634,16 +1670,18 @@ void Direct2DHostWindow::Render()
 
             // These pages have a single view rather than tabs that switch cards.
             const bool singleRegister = page.name == L"Shortcuts" || page.name == L"Shaders";
-            const std::vector<std::wstring> singleLabel = singleRegister
-                ? std::vector<std::wstring>{page.name == L"Shaders" ? L"Shader Chain" : L"Keyboard Shortcuts"}
-                : std::vector<std::wstring>{};
+            const std::vector<std::wstring> singleLabel =
+                singleRegister
+                    ? std::vector<std::wstring>{page.name == L"Shaders" ? L"Shader Chain" : L"Keyboard Shortcuts"}
+                    : std::vector<std::wstring>{};
             const auto& registers = singleRegister ? singleLabel : tabs;
             const int activeRegister = singleRegister ? 0 : m_activeCard;
 
             const auto tabLabel = [&](const std::wstring& name)
             {
                 // Keep the saved tab identifier when changing its caption.
-                auto label = page.name == L"Processing" && name == L"Image Cleanup" ? Tr(L"Image Enhancement") : Tr(name);
+                auto label =
+                    page.name == L"Processing" && name == L"Image Cleanup" ? Tr(L"Image Enhancement") : Tr(name);
                 if (label.starts_with(L"Custom: "))
                     label.erase(0, 8);
                 const auto suffix = label.find(L" (Chroma / Alpha)");
@@ -1663,12 +1701,14 @@ void Direct2DHostWindow::Render()
                 for (const auto& name : registers)
                 {
                     const auto label = tabLabel(name);
-                    const bool closable = page.name == L"Profiles" && name != ProfilePage::NewTab &&
-                                          name != ProfilePage::DefaultTab;
+                    const bool closable =
+                        page.name == L"Profiles" && name != ProfilePage::NewTab && name != ProfilePage::DefaultTab;
                     const bool adds = page.name == L"Profiles" && name == ProfilePage::NewTab;
                     const float textWidth = TextWidth(label, m_fmtTab.Get(), 2000, float(label.size()) * 8.f, true);
-                    const float width = adds ? 44.f : std::min(contentW,
-                        std::max(112.f, std::ceil(textWidth) + 40.f + (closable ? 22.f : 0.f)));
+                    const float width =
+                        adds ? 44.f
+                             : std::min(contentW,
+                                        std::max(112.f, std::ceil(textWidth) + 40.f + (closable ? 22.f : 0.f)));
                     const float right = tabY == firstTabY ? resetLeft - 8.f : contentX + contentW;
                     if (tabX + width > right && (tabX > contentX || tabY == firstTabY))
                     {
@@ -1699,7 +1739,8 @@ void Direct2DHostWindow::Render()
                 for (const auto& row : tabRows)
                     m_pRenderTarget->DrawLine(D2D1::Point2F(contentX, row.bottom),
                                               D2D1::Point2F(contentX + contentW, row.bottom),
-                                              m_brushBorderCard.Get(), 1.5f);
+                                              m_brushBorderCard.Get(),
+                                              1.5f);
                 for (size_t i = 0; i < registers.size(); ++i)
                 {
                     const auto label = tabLabel(registers[i]);
@@ -1715,7 +1756,9 @@ void Direct2DHostWindow::Render()
                     {
                         auto* underline = page.name == L"Profiles" ? m_brushTextMuted.Get() : m_brushAccent.Get();
                         m_pRenderTarget->DrawLine(D2D1::Point2F(tab.left + 16.f, tab.bottom),
-                                                  D2D1::Point2F(tab.right - 16.f, tab.bottom), underline, 2.f);
+                                                  D2D1::Point2F(tab.right - 16.f, tab.bottom),
+                                                  underline,
+                                                  2.f);
                     }
                     // Centre the label in the tab, which is at least 112 pixels wide.
                     const auto wrap = m_fmtTab->GetWordWrapping();
@@ -1726,8 +1769,8 @@ void Direct2DHostWindow::Render()
                     auto labelRect = tab;
                     labelRect.right -= closeWidth;
                     // Hover brightens the label; selection is marked by the accent underline.
-                    ID2D1Brush* textBrush = int(i) == activeRegister || int(i) == m_hoverTab
-                                               ? m_brushTextMain.Get() : m_brushTextMuted.Get();
+                    ID2D1Brush* textBrush = int(i) == activeRegister || int(i) == m_hoverTab ? m_brushTextMain.Get()
+                                                                                             : m_brushTextMuted.Get();
                     if (adds)
                     {
                         const auto center = D2D1::Point2F((tab.left + tab.right) / 2, (tab.top + tab.bottom) / 2);
@@ -1896,19 +1939,22 @@ void Direct2DHostWindow::Render()
     };
     const auto drawSectionHeading = [&](const std::wstring& title, float top, float width, float titleHeight)
     {
-        m_pRenderTarget->DrawText(title.c_str(), UINT32(title.size()), m_fmtCardTitle.Get(),
-            D2D1::RectF(contentX + 16.f, top + 6.f,
-                        contentX + 16.f + width, top + 6.f + titleHeight),
+        m_pRenderTarget->DrawText(
+            title.c_str(),
+            UINT32(title.size()),
+            m_fmtCardTitle.Get(),
+            D2D1::RectF(contentX + 16.f, top + 6.f, contentX + 16.f + width, top + 6.f + titleHeight),
             m_brushTextMain.Get());
         const float underlineY = top + 10.f + titleHeight;
         const float titleRoom = std::max(0.f, width);
-        const float underlineWidth = std::min(titleRoom,
-            TextWidth(title, m_fmtCardTitle.Get(), std::max(1.f, titleRoom), 0.f));
+        const float underlineWidth =
+            std::min(titleRoom, TextWidth(title, m_fmtCardTitle.Get(), std::max(1.f, titleRoom), 0.f));
         const auto opacity = m_brushAccent->GetOpacity();
         m_brushAccent->SetOpacity(opacity * .80f);
         m_pRenderTarget->DrawLine(D2D1::Point2F(contentX + 16.f, underlineY),
                                   D2D1::Point2F(contentX + 16.f + underlineWidth, underlineY),
-                                  m_brushAccent.Get(), 2.f);
+                                  m_brushAccent.Get(),
+                                  2.f);
         m_brushAccent->SetOpacity(opacity);
     };
     m_shaderList = {};
@@ -2053,8 +2099,7 @@ void Direct2DHostWindow::Render()
     };
     const auto drawHelpIcon = [&](D2DControl& control, float x, float y)
     {
-        const auto rect = D2D1::RectF(x - 9.f, std::max(viewportTop, y - 9.f),
-                                      x + 9.f, std::min(size.height, y + 9.f));
+        const auto rect = D2D1::RectF(x - 9.f, std::max(viewportTop, y - 9.f), x + 9.f, std::min(size.height, y + 9.f));
         if (rect.bottom <= rect.top)
             return;
         auto* ink = SameHitRect(rect, m_hoverRect) ? m_brushTextMuted.Get() : m_brushTextDim.Get();
@@ -2115,11 +2160,11 @@ void Direct2DHostWindow::Render()
         constexpr float groupGap = 24.f;
         // Give repeated tab headings a more specific display title while keeping the model's identifiers.
         const auto title = isSearching && item.pageName == L"Shortcuts" && card.title.empty() ? L"Keyboard Shortcuts"
-                           : item.pageName == L"Color" && card.title == L"Picture Controls" ? L"Color Adjustment"
-                           : item.pageName == L"General" && card.title == L"Output" ? L"Format & Buffering"
-                           : item.pageName == L"Scaling" && card.title == L"Filters" ? L"Scaling & Motion"
-                           : item.pageName == L"Scaling" && card.title == CustomRoleCard ? L"Custom Filters"
-                                                                                       : card.title.c_str();
+                           : item.pageName == L"Color" && card.title == L"Picture Controls"   ? L"Color Adjustment"
+                           : item.pageName == L"General" && card.title == L"Output"           ? L"Format & Buffering"
+                           : item.pageName == L"Scaling" && card.title == L"Filters"          ? L"Scaling & Motion"
+                           : item.pageName == L"Scaling" && card.title == CustomRoleCard      ? L"Custom Filters"
+                                                                                              : card.title.c_str();
         const bool hasSectionTitle = *title != L'\0';
         std::wstring headerTitle = Tr(title);
         if (isSearching && hasSectionTitle)
@@ -2139,10 +2184,8 @@ void Direct2DHostWindow::Render()
         const float headerTextWidth = contentW - (headerToggle ? 88.f : 32.f) - (hasHeaderHelp ? helpWidth : 0.f);
         // Row heights stay valid until the width, the texts or a setting change.
         auto& cached = m_cardLayouts[&card];
-        const bool layoutCurrent =
-            cached.width == contentW && cached.title == headerTitle &&
-            cached.controls == visibleControls &&
-            cached.showHeader == showHeader;
+        const bool layoutCurrent = cached.width == contentW && cached.title == headerTitle &&
+                                   cached.controls == visibleControls && cached.showHeader == showHeader;
         if (!layoutCurrent)
         {
             cached = {};
@@ -2150,8 +2193,7 @@ void Direct2DHostWindow::Render()
             cached.title = headerTitle;
             cached.controls = visibleControls;
             cached.showHeader = showHeader;
-            cached.titleHeight = showHeader ? textHeightFor(headerTitle, m_fmtCardTitle.Get(),
-                                                            headerTextWidth) : 0.f;
+            cached.titleHeight = showHeader ? textHeightFor(headerTitle, m_fmtCardTitle.Get(), headerTextWidth) : 0.f;
             cached.headerHeight = showHeader ? std::max(38.f, 17.f + cached.titleHeight) : 12.f;
         }
         auto& rowHeights = cached.rowHeights;
@@ -2199,7 +2241,8 @@ void Direct2DHostWindow::Render()
         if (showShaders || item.pCard != cardsToRender.front().pCard)
             m_pRenderTarget->DrawLine(D2D1::Point2F(contentX + 16.f, currentY - 10.f),
                                       D2D1::Point2F(contentX + contentW - 16.f, currentY - 10.f),
-                                      m_brushBorderCard.Get(), 1.5f);
+                                      m_brushBorderCard.Get(),
+                                      1.5f);
         if (showHeader)
         {
             drawSectionHeading(headerTitle, currentY, headerTextWidth, titleHeight);
@@ -2232,7 +2275,8 @@ void Direct2DHostWindow::Render()
                 const float dividerY = rowY - .5f;
                 m_pRenderTarget->DrawLine(D2D1::Point2F(contentX + 16.f, dividerY),
                                           D2D1::Point2F(contentX + contentW - 16.f, dividerY),
-                                          m_brushBorderSubtle.Get(), 1.f);
+                                          m_brushBorderSubtle.Get(),
+                                          1.f);
             }
 
             // A key field: the keys, or a hint; an x before it removes the keys.
@@ -2295,7 +2339,9 @@ void Direct2DHostWindow::Render()
                 const float midY = rowY + rowHeight / 2.f;
                 if (top && ci > 0)
                     m_pRenderTarget->DrawLine(D2D1::Point2F(contentX + 16.f, rowY),
-                                              D2D1::Point2F(treeRight, rowY), m_brushBorderCard.Get(), 1.5f);
+                                              D2D1::Point2F(treeRight, rowY),
+                                              m_brushBorderCard.Get(),
+                                              1.5f);
                 if (branch)
                 {
                     // Chevron: right when closed, down when open.
@@ -2330,7 +2376,8 @@ void Direct2DHostWindow::Render()
                                           UINT32(ctrl.name.size()),
                                           format,
                                           labelRect,
-                                          enabled ? (top ? m_brushTextMain.Get() : m_brushSettingText.Get()) : m_brushTextDim.Get(),
+                                          enabled ? (top ? m_brushTextMain.Get() : m_brushSettingText.Get())
+                                                  : m_brushTextDim.Get(),
                                           D2D1_DRAW_TEXT_OPTIONS_CLIP);
                 const auto labelWidth = [&]
                 {
@@ -2377,10 +2424,12 @@ void Direct2DHostWindow::Render()
                     const auto tab = D2D1::RectF(tabX, rowY + 12.f, tabX + std::ceil(textWidth) + 32.f, rowY + 42.f);
                     const bool selected = int(ctrl.Value()) == choice.value;
                     m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(tab, 2, 2),
-                                                           selected ? m_brushActiveBg.Get() : m_brushFieldBg.Get());
+                                                          selected ? m_brushActiveBg.Get() : m_brushFieldBg.Get());
                     if (selected)
                         m_pRenderTarget->DrawLine(D2D1::Point2F(tab.left + 8.f, tab.bottom),
-                                                  D2D1::Point2F(tab.right - 8.f, tab.bottom), m_brushAccent.Get(), 2.f);
+                                                  D2D1::Point2F(tab.right - 8.f, tab.bottom),
+                                                  m_brushAccent.Get(),
+                                                  2.f);
                     const auto paragraph = m_fmtNav->GetParagraphAlignment();
                     m_fmtNav->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
                     m_fmtNav->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
@@ -2409,8 +2458,11 @@ void Direct2DHostWindow::Render()
             {
                 m_pRenderTarget->PushLayer(
                     D2D1::LayerParameters(D2D1::RectF(contentX, rowY, contentX + contentW, rowY + rowHeight),
-                                          nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
-                                          D2D1::Matrix3x2F::Identity(), .48f), nullptr);
+                                          nullptr,
+                                          D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
+                                          D2D1::Matrix3x2F::Identity(),
+                                          .48f),
+                    nullptr);
             };
             if (!enabled && !ctrl.include)
                 dimDisabledRow();
@@ -2420,8 +2472,10 @@ void Direct2DHostWindow::Render()
             const bool hasHelp = !describe(ctrl).empty();
             const float suffixWidth = hasHelp ? helpWidth : 0.f;
             const float textWidth = contentW - 316.f - indent;
-            const auto labelRect = D2D1::RectF(contentX + 16.f + indent, rowY + 9.f,
-                                               contentX + contentW - 300.f - suffixWidth, rowY + rowHeight - 4.f);
+            const auto labelRect = D2D1::RectF(contentX + 16.f + indent,
+                                               rowY + 9.f,
+                                               contentX + contentW - 300.f - suffixWidth,
+                                               rowY + rowHeight - 4.f);
             if (isSearching && m_pDWriteFactory)
             {
                 // Mark the matched part of the name.
@@ -2669,7 +2723,7 @@ void Direct2DHostWindow::Render()
                 {
                     ComPtr<ID2D1SolidColorBrush> swatch;
                     if (SUCCEEDED(m_pRenderTarget->CreateSolidColorBrush(D2D1::ColorF(ctrl.actionSwatch()),
-                                                                       swatch.GetAddressOf())))
+                                                                         swatch.GetAddressOf())))
                     {
                         const auto shape = D2D1::RoundedRect(
                             D2D1::RectF(text.left, r.top + 6.f, text.left + 19.f, r.bottom - 6.f), 2.f, 2.f);
@@ -2734,7 +2788,8 @@ void Direct2DHostWindow::Render()
         m_brushBorderCard->SetOpacity(opacity * .9f);
         m_pRenderTarget->DrawLine(D2D1::Point2F(sidebarWidth, viewportTop + 2.f),
                                   D2D1::Point2F(sidebarWidth, size.height - 10.f),
-                                  m_brushBorderCard.Get(), 1.5f);
+                                  m_brushBorderCard.Get(),
+                                  1.5f);
         m_brushBorderCard->SetOpacity(opacity);
     }
     DrawScrollbar(D2D1::RectF(size.width - 16, 8, size.width - 5, size.height - 8),
@@ -2761,10 +2816,11 @@ void Direct2DHostWindow::Render()
             const float top = IconRailTop + float(i) * IconRailStep;
             const auto rect = D2D1::RectF(IconRailInset, top, IconRailWidth, top + IconRailButtonHeight);
             const bool selected = int(i) == m_activePage;
-            auto* ink = selected ? m_brushAccent.Get()
-                        : int(i) == m_hoverPage ? m_brushTextMain.Get() : m_brushTextDim.Get();
-            m_pRenderTarget->DrawText(m_pages[i].icon.c_str(), 1,
-                                      selected ? m_fmtSelectedIcon.Get() : m_fmtIcon.Get(), rect, ink);
+            auto* ink = selected                ? m_brushAccent.Get()
+                        : int(i) == m_hoverPage ? m_brushTextMain.Get()
+                                                : m_brushTextDim.Get();
+            m_pRenderTarget->DrawText(
+                m_pages[i].icon.c_str(), 1, selected ? m_fmtSelectedIcon.Get() : m_fmtIcon.Get(), rect, ink);
         }
     }
     DrawInteractionFeedback();
@@ -2772,7 +2828,8 @@ void Direct2DHostWindow::Render()
         for (const auto& hit : m_hitRegions)
         {
             const bool hovered = m_hoverProgress > 0.f && SameHitRect(hit.rect, m_hoverRect);
-            const bool focused = size_t(m_keyboardIndex) < m_hitRegions.size() && &hit == &m_hitRegions[size_t(m_keyboardIndex)];
+            const bool focused =
+                size_t(m_keyboardIndex) < m_hitRegions.size() && &hit == &m_hitRegions[size_t(m_keyboardIndex)];
             if (hit.type != HitRegion::SettingHelp || hit.rect.bottom <= hit.rect.top || (!hovered && !focused))
                 continue;
             const auto description = describe(*hit.pControl);
@@ -2805,8 +2862,8 @@ void Direct2DHostWindow::Render()
             const auto box = D2D1::RectF(left, top, left + width, top + height);
             m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(box, 3.f, 3.f), m_brushBgCardHeader.Get());
             m_pRenderTarget->PushAxisAlignedClip(box, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
-            m_pRenderTarget->DrawTextLayout(D2D1::Point2F(left + padX, top + padY), layout, m_brushTextMain.Get(),
-                                            D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            m_pRenderTarget->DrawTextLayout(
+                D2D1::Point2F(left + padX, top + padY), layout, m_brushTextMain.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
             m_pRenderTarget->PopAxisAlignedClip();
             break;
         }
@@ -3948,7 +4005,9 @@ void Direct2DHostWindow::OnLButtonDown(float x, float y)
             return;
         // Search and text tabs provide their own feedback instead of a button frame.
         m_pressRect = h.type == HitRegion::SearchBox || h.type == HitRegion::TabClose ||
-                              (h.type == HitRegion::CardTab || h.type == HitRegion::SettingHelp) ? D2D1_RECT_F{} : h.rect;
+                              (h.type == HitRegion::CardTab || h.type == HitRegion::SettingHelp)
+                          ? D2D1_RECT_F{}
+                          : h.rect;
         m_pressSlider = h.type == HitRegion::Slider;
         if (m_pressSlider && h.pControl)
         {
@@ -3965,8 +4024,10 @@ void Direct2DHostWindow::OnLButtonDown(float x, float y)
             popup.selected = m_activePage;
             for (const auto& page : m_pages)
                 popup.labels.push_back(Tr(page.title));
-            RECT anchor = {int(h.rect.left * Scale()), int(h.rect.top * Scale()),
-                           int(h.rect.right * Scale()), int(h.rect.bottom * Scale())};
+            RECT anchor = {int(h.rect.left * Scale()),
+                           int(h.rect.top * Scale()),
+                           int(h.rect.right * Scale()),
+                           int(h.rect.bottom * Scale())};
             MapWindowPoints(m_hwnd, nullptr, reinterpret_cast<POINT*>(&anchor), 2);
             const int selected = popup.Show(m_hwnd, anchor, Scale());
             if (*alive && selected >= 0 && selected < int(m_pages.size()))
@@ -3984,12 +4045,14 @@ void Direct2DHostWindow::OnLButtonDown(float x, float y)
                 const auto& page = m_pages[m_activePage];
                 const auto tabs = CardTabs(page);
                 const std::wstring_view tab = m_activeCard >= 0 && m_activeCard < int(tabs.size())
-                                                  ? std::wstring_view(tabs[m_activeCard]) : std::wstring_view();
+                                                  ? std::wstring_view(tabs[m_activeCard])
+                                                  : std::wstring_view();
                 url = WikiLinkFor(page.name, tab, g_customRole);
             }
             else
                 url = WikiLinkFor({}, {}, g_customRole);
-            if (reinterpret_cast<INT_PTR>(ShellExecuteW(m_hwnd, L"open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL)) <= 32)
+            if (reinterpret_cast<INT_PTR>(
+                    ShellExecuteW(m_hwnd, L"open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL)) <= 32)
                 ShowToast(Tr(L"Could not open the wiki."));
             return;
         }
@@ -4266,8 +4329,7 @@ void Direct2DHostWindow::OnMouseMove(float x, float y, WPARAM flags)
     D2D1_RECT_F interactive = {};
     for (const auto& hit : m_hitRegions)
         if (x >= hit.rect.left && x <= hit.rect.right && y >= hit.rect.top && y <= hit.rect.bottom &&
-            hit.type != HitRegion::Scrollbar && hit.type != HitRegion::SearchBox &&
-            hit.type != HitRegion::TabClose)
+            hit.type != HitRegion::Scrollbar && hit.type != HitRegion::SearchBox && hit.type != HitRegion::TabClose)
         {
             if (hit.type == HitRegion::CardTab)
                 tab = hit.pageIndex;
