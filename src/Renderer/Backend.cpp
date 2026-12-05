@@ -1500,8 +1500,11 @@ struct PlaceboBackend::State
             clock.smoothMotion = settings.smoothMotion;
             row(L"Clock") << ClockStatistics::Text(clock);
         }
-        row(L"Size") << description.width << L"×" << description.height << arrow << int(output.crop.x1 - output.crop.x0)
-                     << L"×" << int(output.crop.y1 - output.crop.y0) << dot << std::setprecision(2)
+        // The visible picture; wider decoder rows only pad it (issue #70).
+        row(L"Size") << (IsRectEmpty(&source) ? description.width : int(source.right - source.left)) << L"×"
+                     << (IsRectEmpty(&source) ? description.height : int(source.bottom - source.top)) << arrow
+                     << int(output.crop.x1 - output.crop.x0) << L"×" << int(output.crop.y1 - output.crop.y0) << dot
+                     << std::setprecision(2)
                      << double(description.aspectX > 0 ? description.aspectX : description.width) /
                             (description.aspectY > 0 ? description.aspectY : description.height)
                      << L":1";
@@ -1598,13 +1601,30 @@ struct PlaceboBackend::State
             outputRow();
             pl_hdr_metadata measured = {};
             const bool haveMeasured = pl_renderer_get_hdr_metadata(renderer, &measured);
-            if ((std::isfinite(description.color.hdr.max_luma) && description.color.hdr.max_luma > 0) || haveMeasured)
+            // Dolby Vision and HDR10+ bring each scene's brightness, used instead
+            // of measuring (issue #74: Ctrl+J looked static for Dolby Vision).
+            const auto& hdr = image.color.hdr;
+            const float scene = dovi && hdr.max_pq_y > 0 ? pl_hdr_rescale(PL_HDR_PQ, PL_HDR_NITS, hdr.max_pq_y)
+                                : !dovi && plus ? std::max({hdr.scene_max[0], hdr.scene_max[1], hdr.scene_max[2]})
+                                                : 0.f;
+            const bool haveSource = std::isfinite(description.color.hdr.max_luma) && description.color.hdr.max_luma > 0;
+            if (haveSource || haveMeasured || scene > 0)
             {
                 auto& value = row(L"Peak");
-                if (std::isfinite(description.color.hdr.max_luma) && description.color.hdr.max_luma > 0)
+                const wchar_t* separator = L"";
+                if (haveSource)
+                {
                     value << std::setprecision(0) << description.color.hdr.max_luma << L" nits source";
+                    separator = dot;
+                }
+                if (scene > 0)
+                {
+                    value << separator << std::setprecision(0) << scene << L" nits scene ("
+                          << (dovi ? L"DV" : L"HDR10+") << L")";
+                    separator = dot;
+                }
                 if (haveMeasured)
-                    value << (description.color.hdr.max_luma > 0 ? dot : L"") << std::setprecision(1)
+                    value << separator << std::setprecision(1)
                           << pl_hdr_rescale(PL_HDR_PQ, PL_HDR_NITS, measured.max_pq_y) << L" nits measured";
             }
             if (!actualTone.empty() && actualTone != "n/a")
@@ -2421,9 +2441,12 @@ struct PlaceboBackend::State
         const float originalAspect = description.aspectX > 0 && description.aspectY > 0
                                          ? static_cast<float>(description.aspectX) / description.aspectY
                                          : static_cast<float>(description.width) / description.height;
-        float aspect = cropBars ? originalAspect * ((image.crop.x1 - image.crop.x0) / description.width) /
-                                      ((image.crop.y1 - image.crop.y0) / description.height)
-                                : originalAspect;
+        // The aspect ratio belongs to the visible picture (the crop before the
+        // bars), not to the decoded frame: wider decoder rows only pad it.
+        float aspect = cropBars
+                           ? originalAspect * ((image.crop.x1 - image.crop.x0) / (restore.main.x1 - restore.main.x0)) /
+                                 ((image.crop.y1 - image.crop.y0) / (restore.main.y1 - restore.main.y0))
+                           : originalAspect;
         // With automatic crop the renderer chooses the frame, but an aspect ratio
         // the player set (an override in MPC-HC or MPC-BE) still applies: its
         // rectangle then has another shape than the video. A player that only

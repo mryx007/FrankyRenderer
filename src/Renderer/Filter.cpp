@@ -1001,8 +1001,13 @@ VIDEOINFOHEADER* VideoControl::GetVideoFormat()
     // MPC-HC sizes the video frame from IBasicVideo::GetVideoSize. A negative
     // height (top-down RGB such as screen recordings) made it skip every
     // destination rectangle after the first one (issue 54).
+    // The size is the visible picture: decoders with wider rows (our 64-byte
+    // row request, issue #70) put it in rcSource, like EVR reports it.
     reported = owner->format.basic;
-    reported.bmiHeader.biHeight = std::abs(reported.bmiHeader.biHeight);
+    const RECT& picture = owner->format.source;
+    reported.bmiHeader.biWidth = picture.right - picture.left;
+    reported.bmiHeader.biHeight = picture.bottom - picture.top;
+    reported.rcSource = {0, 0, reported.bmiHeader.biWidth, reported.bmiHeader.biHeight};
     return &reported;
 }
 
@@ -1036,7 +1041,9 @@ HRESULT VideoControl::GetStaticImage(long* size, long* image)
 {
     if (!size)
         return E_POINTER;
-    const int width = owner->format.frame.width, height = owner->format.frame.height;
+    // Only the visible picture, without the padding of wider decoder rows.
+    const RECT& picture = owner->format.source;
+    const int width = picture.right - picture.left, height = picture.bottom - picture.top;
     if (width <= 0 || height <= 0)
         return VFW_E_NOT_CONNECTED;
     const uint64_t bytes = sizeof(BITMAPINFOHEADER) + uint64_t(width) * height * 4;
@@ -4211,6 +4218,20 @@ STDMETHODIMP Renderer::Flt_GetBin(LPCSTR field, LPVOID* value, unsigned* size)
         return E_POINTER;
     *value = nullptr;
     *size = 0;
+    if (!strcmp(field, "statsText"))
+    {
+        // The Ctrl+J text as plain UTF-16 (statsEnable switches it on), e.g.
+        // for Tests/test_file_playback.cpp. Released with LocalFree.
+        const auto text = Diagnostics::PlainStatistics(backend.StatisticsSnapshot());
+        const size_t bytes = (text.size() + 1) * sizeof(wchar_t);
+        const auto result = LocalAlloc(LMEM_FIXED, bytes);
+        if (!result)
+            return E_OUTOFMEMORY;
+        memcpy(result, text.c_str(), bytes);
+        *value = result;
+        *size = static_cast<unsigned>(bytes);
+        return S_OK;
+    }
     if (strcmp(field, "displayedImage"))
         return E_INVALIDARG;
     CAutoLock guard(&m_InterfaceLock);
