@@ -1,5 +1,5 @@
 - Error diffusion dithering needs far less GPU time and works with every kernel at 4K ([#75](https://github.com/mryx007/FrankyRenderer/issues/75)).
-- The menu sidebar can be hidden (Look > Show Sidebar).
+- The menu sidebar can be hidden (General > Appearance > Show Sidebar).
 - Settings menu UI improvements.
 - Ctrl+J shows the scene brightness from Dolby Vision and HDR10+ ([#74](https://github.com/mryx007/FrankyRenderer/issues/74)).
 - Odd-width videos with software decoding: correct aspect ratio with black bar cropping, video size and screenshots (1.2.5).
