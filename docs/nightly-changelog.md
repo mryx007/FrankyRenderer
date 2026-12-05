@@ -1,2 +1,3 @@
+- Redesigned settings menu: page menu in the title, slim icon sidebar, new Night Rose theme and own colours for background, text and highlights.
 - Ctrl+J shows the scene brightness from Dolby Vision and HDR10+ ([#74](https://github.com/mryx007/FrankyRenderer/issues/74)).
 - Odd-width videos with software decoding: correct aspect ratio with black bar cropping, video size and screenshots (1.2.5).

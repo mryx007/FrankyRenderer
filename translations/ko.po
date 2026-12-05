@@ -4287,3 +4287,72 @@ msgstr "고품질"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "가장 화질이 선명합니다. 외장 그래픽용입니다."
+
+msgid "Night Rose"
+msgstr "나이트 로즈"
+
+msgid "Theme Accent"
+msgstr "테마 강조색"
+
+msgid "Window Background"
+msgstr "창 배경"
+
+msgid "Background across the entire settings window."
+msgstr "설정 창 전체의 배경색입니다."
+
+msgid "Choose Color…"
+msgstr "색 선택…"
+
+msgid "Menu Text"
+msgstr "메뉴 글자"
+
+msgid "Text color for the settings menu."
+msgstr "설정 메뉴의 글자색입니다."
+
+msgid "Menu Highlights"
+msgstr "강조 표시"
+
+msgid "Color of active icons, tabs, switches and focus."
+msgstr "활성 아이콘, 탭, 스위치와 키보드 포커스의 색입니다."
+
+msgid "Custom Colors"
+msgstr "사용자 지정 색"
+
+msgid "Use Theme Colors"
+msgstr "테마 색 사용"
+
+msgid "Show Sidebar"
+msgstr "사이드바 표시"
+
+msgid "Show page shortcuts beside the settings. All pages are also available from the page menu."
+msgstr "설정 옆에 페이지 아이콘을 표시합니다. 모든 페이지는 페이지 메뉴에서도 열 수 있습니다."
+
+msgid "Color Adjustment"
+msgstr "색상 조정"
+
+msgid "Keyboard Shortcuts"
+msgstr "단축키"
+
+msgid "Shader Chain"
+msgstr "셰이더 체인"
+
+msgid "Format & Buffering"
+msgstr "형식 및 버퍼링"
+
+msgid "Scaling & Motion"
+msgstr "스케일링 및 모션"
+
+msgid "Show Analysis Tools"
+msgstr "분석 도구 표시"
+
+msgid "Enable Debanding"
+msgstr "밴드 제거 사용"
+
+msgid "Image Enhancement"
+msgstr "이미지 향상"
+
+msgid "Filter to Edit"
+msgstr "편집할 필터"
+
+msgid "Could not open the wiki."
+msgstr "위키를 열 수 없습니다."
