@@ -255,22 +255,37 @@ STDMETHODIMP DecoderPin::ActivateD3D11Decoding(ID3D11Device* device, ID3D11Devic
     return hr;
 }
 
-void DecoderPin::RequestTopDown(IPin* upstream)
+void DecoderPin::RequestLayout(IPin* upstream)
 {
     CAutoLock guard(m_pLock);
-    wantTopDown = false;
+    wantLayout = false;
     CMediaType type = m_mt;
-    if (!upstream || !MakeTopDown(type))
+    if (!upstream || !MakePreferredLayout(type))
         return;
     const HRESULT accepted = upstream->QueryAccept(&type);
     if (TraceEnabled())
-        Trace("Top-down RGB request accepted=%08lX for %s",
+        Trace("Row layout request accepted=%08lX for %s",
               static_cast<unsigned long>(accepted),
               LogDetails::MediaType(type).c_str());
     if (accepted != S_OK)
         return;
-    topDown = type;
-    wantTopDown = true;
+    layoutType = type;
+    wantLayout = true;
+}
+
+void DecoderPin::HandOverLayout()
+{
+    // Wider rows need larger buffers before the decoder writes them.
+    MediaFormat format;
+    if (FAILED(ParseFormat(layoutType, format)))
+        return;
+    const size_t bytes = ImageBytes(format.frame.format, format.frame.stride, format.frame.height);
+    if (bytes > size_t(LONG_MAX) || FAILED(ownAllocator->Grow(static_cast<long>(bytes))))
+    {
+        Trace("Row layout request dropped: buffers could not grow to %zu bytes", bytes);
+        return;
+    }
+    ownAllocator->SetPendingType(layoutType);
 }
 
 STDMETHODIMP DecoderPin::ReceiveConnection(IPin* connector, const AM_MEDIA_TYPE* type)
@@ -315,10 +330,10 @@ STDMETHODIMP DecoderPin::ReceiveConnection(IPin* connector, const AM_MEDIA_TYPE*
     // (issue 64).
     if (hr == S_OK)
     {
-        RequestTopDown(connector);
+        RequestLayout(connector);
         CAutoLock guard(m_pLock);
-        if (wantTopDown && ownAllocator && m_pAllocator == static_cast<IMemAllocator*>(ownAllocator))
-            ownAllocator->SetPendingType(topDown);
+        if (wantLayout && ownAllocator && m_pAllocator == static_cast<IMemAllocator*>(ownAllocator))
+            HandOverLayout();
     }
     // The renderer takes the type with the first picture after the queued ones.
     if (hr == S_OK)
@@ -368,10 +383,17 @@ STDMETHODIMP DecoderPin::NotifyAllocator(IMemAllocator* allocator, BOOL readOnly
     HRESULT hr = CRendererInputPin::NotifyAllocator(allocator, readOnly);
     if (FAILED(hr))
         return hr;
-    CAutoLock guard(m_pLock);
-    // Only our allocator can hand the type over with a buffer.
-    if (wantTopDown && ownAllocator && allocator == static_cast<IMemAllocator*>(ownAllocator))
-        ownAllocator->SetPendingType(topDown);
+    {
+        CAutoLock guard(m_pLock);
+        // Only our allocator can hand the type over with a buffer.
+        if (wantLayout && ownAllocator && allocator == static_cast<IMemAllocator*>(ownAllocator))
+            HandOverLayout();
+    }
+    // A hardware decoder has handed over its device by now. For software
+    // decoding, create ours here on the connecting thread: otherwise MPC-BE's
+    // first SetWindowPosition creates it on its UI thread, which then hangs
+    // while its grown window still shows the old picture (issue #68).
+    owner->AttachSubtitleDevice();
     return hr;
 }
 
@@ -384,7 +406,7 @@ HRESULT DecoderPin::BreakConnect()
     if (SUCCEEDED(hr))
     {
         nativeDecoder = false;
-        wantTopDown = false;
+        wantLayout = false;
         if (!m_pAllocator)
             ownAllocator = nullptr;
         std::lock_guard lock(reconnectLock);
@@ -1394,7 +1416,7 @@ HRESULT Renderer::CompleteConnect(IPin* pin)
     // Hosts may supply the video owner before or after connection. AutoShow
     // belongs to Pause/Run; the video child starts hidden inside the player.
     backend.SetSourceCodec(SourceCodecFromOutput(pin));
-    static_cast<DecoderPin*>(m_pInputPin)->RequestTopDown(pin);
+    static_cast<DecoderPin*>(m_pInputPin)->RequestLayout(pin);
     // Connection alone must not create a desktop window. If the player has
     // not supplied a parent yet, put_Owner creates the child when it arrives.
     if (!window->GetOwnerWindow())

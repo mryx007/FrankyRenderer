@@ -1,15 +1,3 @@
-- Fixed the RivaTuner (RTSS) on-screen display not showing.
-- Fixed a possible crash when closing or switching videos.
-- Players can set brightness, contrast, hue and saturation through the standard colour controls.
-- Players can pass an mpv GLSL shader directly to the renderer.
-- Added CPU Queue and GPU Queue (General > Output); removed Max Frames in Flight.
-- Fixed RGB video turning upside down with DirectVobSub when it extends or changes the picture size.
-- Fixed RGB video sometimes turning upside down after seeking or pausing.
-- Fixed the tone-mapping target and the Ctrl+J signal after Windows HDR was switched on automatically.
-- Ctrl+J shows the scaler that really runs after a scaling shader and marks shaders that are off at the current size.
-- Fixed the search field text changing size and position when clicking out of it.
-- Fixed a coloured line at the right edge of some videos with D3D11 decoding.
-- Fixed HDR10+ from LAV Video being ignored.
-- Fixed HDR10+ being ignored with Dolby Vision off when the decoder passes no metadata (e.g. MPC-BE's own decoder).
-- Dolby Vision and HDR10+ are now read from the file together, in one pass.
-- Ctrl+J shows the Dolby Vision sub-profile (8.1, 8.2, 8.4) and an HDR10+ base layer.
+- Fixed the old window picture flashing when MPC-BE opens some videos, such as RMVB ([#68](https://github.com/mryx007/FrankyRenderer/issues/68)).
+- Fixed pink colours and blue bands with MPC-BE when its decoder outputs P010 for 8-bit video ([#70](https://github.com/mryx007/FrankyRenderer/issues/70)).
+- Fixed MPC-BE crashing when renaming a profile ([#73](https://github.com/mryx007/FrankyRenderer/issues/73)).

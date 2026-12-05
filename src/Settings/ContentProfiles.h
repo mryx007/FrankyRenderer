@@ -234,6 +234,28 @@ inline bool Remove(const std::wstring& name)
     return SettingsStore::DeleteTree(KeyPath() + L"\\" + name) == ERROR_SUCCESS;
 }
 
+// Saves a profile under a new name: folders and displays as given, settings
+// from the store, since other pages may have changed them. The loaded list
+// must outlive the copy (issue #73: MPC-BE crashed).
+inline bool Rename(Profile& profile, const std::wstring& to)
+{
+    auto renamed = profile;
+    const auto stored = Load();
+    if (const auto* current = Find(stored, profile.name))
+        renamed.overrides = current->overrides;
+    renamed.name = to;
+    {
+        SettingsStore::Batch batch;
+        // Only the case changes: saving under the new name replaces it.
+        if (_wcsicmp(profile.name.c_str(), to.c_str()) && !Remove(profile.name))
+            return false;
+        if (!Save(renamed))
+            return false;
+    }
+    profile = renamed;
+    return true;
+}
+
 inline bool AllowsDisplay(const Profile& profile, const std::wstring& display)
 {
     if (profile.monitors.empty())

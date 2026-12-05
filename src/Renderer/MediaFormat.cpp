@@ -152,20 +152,60 @@ static HRESULT MapPixelFormat(const AM_MEDIA_TYPE& type, const BITMAPINFOHEADER&
     return S_OK;
 }
 
-bool MakeTopDown(AM_MEDIA_TYPE& type)
+bool MakePreferredLayout(AM_MEDIA_TYPE& type)
 {
     MediaFormat format;
-    if (FAILED(ParseFormat(type, format)) || !format.frame.bottomUp)
+    if (FAILED(ParseFormat(type, format)))
         return false;
     BITMAPINFOHEADER* bitmap = nullptr;
+    RECT* source = nullptr;
+    RECT* target = nullptr;
     if (type.formattype == FORMAT_VideoInfo2 && type.cbFormat >= sizeof(VIDEOINFOHEADER2))
-        bitmap = &reinterpret_cast<VIDEOINFOHEADER2*>(type.pbFormat)->bmiHeader;
+    {
+        auto& v = *reinterpret_cast<VIDEOINFOHEADER2*>(type.pbFormat);
+        bitmap = &v.bmiHeader;
+        source = &v.rcSource;
+        target = &v.rcTarget;
+    }
     else if (type.formattype == FORMAT_VideoInfo && type.cbFormat >= sizeof(VIDEOINFOHEADER))
-        bitmap = &reinterpret_cast<VIDEOINFOHEADER*>(type.pbFormat)->bmiHeader;
+    {
+        auto& v = *reinterpret_cast<VIDEOINFOHEADER*>(type.pbFormat);
+        bitmap = &v.bmiHeader;
+        source = &v.rcSource;
+        target = &v.rcTarget;
+    }
     if (!bitmap)
         return false;
-    bitmap->biHeight = -std::abs(bitmap->biHeight);
-    return true;
+    bool changed = false;
+    if (format.frame.bottomUp)
+    {
+        bitmap->biHeight = -std::abs(bitmap->biHeight);
+        changed = true;
+    }
+    // YUV rows a multiple of 64 bytes. MPC Video Decoder converts 8-bit
+    // pictures to P010 wrongly into tighter rows: 1490 pixels wide (2980
+    // bytes) got a broken blue channel (issue #70). Rows this wide are what
+    // MPC Video Renderer and EVR hand out; the picture stays in rcSource.
+    const auto layout = Layout(format.frame.format);
+    if (!layout.rgb && format.frame.stride % 64)
+    {
+        int width = format.frame.width;
+        while (MinimumStride(format.frame.format, width) % 64 && width < 16384)
+            width += 2;
+        if (MinimumStride(format.frame.format, width) % 64 == 0)
+        {
+            const RECT picture = {0, 0, format.frame.width, format.frame.height};
+            if (IsRectEmpty(source))
+                *source = picture;
+            if (IsRectEmpty(target))
+                *target = picture;
+            bitmap->biWidth = width;
+            bitmap->biSizeImage = static_cast<DWORD>(
+                ImageBytes(format.frame.format, MinimumStride(format.frame.format, width), format.frame.height));
+            changed = true;
+        }
+    }
+    return changed;
 }
 
 HRESULT ParseFormat(const AM_MEDIA_TYPE& type, MediaFormat& out)

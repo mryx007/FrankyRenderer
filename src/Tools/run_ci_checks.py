@@ -28,6 +28,7 @@ CHECKS = [
     ("dovi_mapping", SRC),
     ("dv_status", SRC),
     ("field_order", SRC),
+    ("content_profiles", ROOT),
 ]
 
 
