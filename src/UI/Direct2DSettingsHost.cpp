@@ -2835,7 +2835,7 @@ void Direct2DHostWindow::Render()
             const auto description = describe(*hit.pControl);
             constexpr float padX = 14.f, padY = 11.f, gap = 8.f;
             const float areaLeft = contentX + gap, areaRight = contentX + contentW - gap;
-            const float textRoom = std::min(700.f, areaRight - areaLeft - 2.f * padX);
+            const float textRoom = std::min(540.f, areaRight - areaLeft - 2.f * padX);
             const float heightRoom = size.height - 2.f * (padY + gap);
             if (description.empty() || textRoom <= 0.f || heightRoom <= 0.f)
                 break;
