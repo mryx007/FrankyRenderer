@@ -1,2 +1,3 @@
 - Fixed the old window picture flashing when MPC-BE opens some videos, such as RMVB ([#68](https://github.com/mryx007/FrankyRenderer/issues/68)).
 - Fixed pink colours and blue bands with MPC-BE when its decoder outputs P010 for 8-bit video ([#70](https://github.com/mryx007/FrankyRenderer/issues/70)).
+- Fixed MPC-BE crashing when renaming a profile ([#73](https://github.com/mryx007/FrankyRenderer/issues/73)).

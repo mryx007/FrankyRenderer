@@ -97,20 +97,8 @@ inline bool Rename(const std::wstring& from, const std::wstring& to)
     const size_t other = Find(to);
     if (other < profiles.size() && other != index)
         return false;
-    // Its settings come from the store: other pages may have changed them.
-    auto renamed = profiles[index];
-    if (const auto* stored = ContentProfiles::Find(ContentProfiles::Load(), from))
-        renamed.overrides = stored->overrides;
-    renamed.name = to;
-    {
-        SettingsStore::Batch batch;
-        // Only the case changes: saving under the new name replaces it.
-        if (_wcsicmp(from.c_str(), to.c_str()) && !ContentProfiles::Remove(from))
-            return false;
-        if (!ContentProfiles::Save(renamed))
-            return false;
-    }
-    profiles[index] = renamed;
+    if (!ContentProfiles::Rename(profiles[index], to))
+        return false;
     // The menu keeps showing a renamed profile.
     g_renamedFrom = from;
     g_renamedTo = to;
