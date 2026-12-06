@@ -64,6 +64,7 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 | <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Windows-HDR umschalten** | Bei **Nicht ändern** bleibt Windows HDR wie eingestellt. Die Einschaltmodi können es bei HDR-Wiedergabe aktivieren. Die Ein-/Ausschaltmodi können es bei SDR auch abschalten. Vollbildvarianten schalten HDR erst im Vollbild ein. Nach der Wiedergabe wird der ursprüngliche Zustand wiederhergestellt. **Im Vollbild einschalten** passt für die meisten am Desktop. Bleibt Windows HDR immer an, **Nicht ändern** lassen. |
 | <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | Bei **Ein** fordert der Renderer SDR-zu-HDR-Umwandlung vom NVIDIA-Treiber an. Dafür müssen Windows HDR und RTX Video HDR in der NVIDIA-App aktiv sein. Bei **Aus** entfällt diese Umwandlung durch den Treiber. |
 | <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Dolby Vision verwenden** | Bei **Ein** verarbeitet FrankyRenderer Dolby Vision. Bei **Aus** spielen Profile 7 und 8 ihre kompatible HDR10- oder HLG-Basisschicht ab. Profil 5 nutzt bei beiden Stellungen Dolby Vision. |
+| <a id="hdr-color-mapping-hdr-output-use-hdr10plus"></a>**HDR10+ verwenden** | Bei **Ein** gelten die dynamischen HDR10+-Szenenwerte aus der Datei. Bei **Aus** wird HDR10+ wie normales HDR10 abgespielt, etwa wenn die HDR10+-Daten einer Datei fehlerhaft sind. Die Spitzenhelligkeitserkennung läuft weiter. |
 
 <a id="choosing-a-tone-mapping-function"></a>
 
@@ -113,7 +114,22 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 
 ## Erkennung der Spitzenhelligkeit für HDR
 
-Die Glättung und Szenenschwellen bestimmen, wie schnell die geschätzte Spitzenhelligkeit auf Änderungen reagiert.
+Die Erkennung misst, wie hell das aktuelle Bild wirklich ist, und nutzt diesen Wert für das Tone Mapping. Viele HDR10-Dateien haben nur einen festen Helligkeitswert für den ganzen Film, oft zu hoch angegeben. Mit der Messung behalten dunkle Szenen ihre Helligkeit und werden nicht wegen Spitzen abgedunkelt, die nie vorkommen.
+
+**Wann sie läuft:** nur, wenn die Helligkeit angepasst werden muss, also bei HDR auf einem SDR-Bildschirm oder auf einem HDR-Bildschirm mit geringerer Spitzenhelligkeit (**HDR in SDR umrechnen** oder **HDR an die Spitzenhelligkeit des Bildschirms anpassen**).
+
+**Wann sie nicht läuft:**
+
+- **HDR an den Bildschirm weitergeben.** Der Bildschirm übernimmt das Tone Mapping.
+- **Dolby Vision mit Helligkeitswerten pro Szene.** Die Werte im Stream haben Vorrang.
+- **SDR-Video.** Es gibt nichts zu messen.
+- **Spitzenhelligkeitserkennung aktivieren** steht auf **Aus**. Dann gelten nur die Metadaten der Datei.
+
+**HDR10+:** Der Renderer bevorzugt die Szenenwerte aus der Datei. Ist [HDR10+ verwenden](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-use-hdr10plus) aus, gilt stattdessen die Messung.
+
+**Strg+J** zeigt den benutzten Wert in der Zeile **Peak**: die Szenenhelligkeit aus den Metadaten von Dolby Vision oder HDR10+, sonst den gemessenen Wert.
+
+Glättung und Szenenschwellen bestimmen, wie schnell die gemessene Spitzenhelligkeit auf Änderungen reagiert. Die Standardwerte passen für die meisten Filme.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |

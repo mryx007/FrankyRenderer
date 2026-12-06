@@ -64,6 +64,7 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Switch Windows HDR** | **Do Not Change** leaves Windows HDR as set. The Turn On modes can enable it for HDR playback. The Turn On/Off modes can also disable it for SDR. The fullscreen variants only turn it on in fullscreen. The original state is restored after playback. **Turn On in Fullscreen** suits most desktop users. Keep **Do Not Change** if Windows HDR is always on. |
 | <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | **On** requests SDR-to-HDR conversion from the NVIDIA driver. Windows HDR and RTX Video HDR in the NVIDIA app must be enabled. **Off** skips this driver conversion. |
 | <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Use Dolby Vision** | **On** processes Dolby Vision. **Off** plays the compatible HDR10 or HLG base layer of Profiles 7 and 8. Profile 5 uses Dolby Vision in both states. |
+| <a id="hdr-color-mapping-hdr-output-use-hdr10plus"></a>**Use HDR10+** | **On** uses the dynamic HDR10+ scene values from the file. **Off** plays HDR10+ as plain HDR10, for example when a file's HDR10+ data is faulty. Peak detection keeps working. |
 
 <a id="choosing-a-tone-mapping-function"></a>
 
@@ -113,7 +114,22 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 ## HDR Peak Detection
 
-Smoothing and scene thresholds control how quickly the measured peak reacts to brightness changes.
+Peak detection measures how bright the current picture really is and uses that value for tone mapping. Many HDR10 files carry one fixed brightness value for the whole film, often set too high. The measurement lets dark scenes keep their brightness instead of being dimmed for peaks that never appear.
+
+**When it runs:** only when brightness must be adjusted, so for HDR on an SDR display or on an HDR display with a lower peak (**Tone Map HDR to SDR** or **Tone Map HDR to Display Peak**).
+
+**When it does not run:**
+
+- **Passthrough HDR to Display.** The display does the tone mapping.
+- **Dolby Vision with brightness values per scene.** The values in the stream take priority.
+- **SDR video.** There is nothing to measure.
+- **Enable Peak Detection** is **Off**. Then only the file's metadata is used.
+
+**HDR10+:** The renderer prefers the scene values in the file. With [Use HDR10+](HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-use-hdr10plus) off, the measurement is used instead.
+
+**Ctrl+J** shows the value in use in the **Peak** row: the scene brightness from Dolby Vision or HDR10+ metadata, otherwise the measured value.
+
+Smoothing and scene thresholds control how quickly the measured peak reacts to brightness changes. The defaults suit most films.
 
 | Setting | What it does |
 | --- | --- |
