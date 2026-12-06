@@ -1754,7 +1754,7 @@ void Direct2DHostWindow::Render()
                     const bool selected = int(i) == activeRegister;
                     if (selected)
                     {
-                        auto* underline = page.name == L"Profiles" ? m_brushTextMuted.Get() : m_brushAccent.Get();
+                        auto* underline = m_brushAccent.Get();
                         m_pRenderTarget->DrawLine(D2D1::Point2F(tab.left + 16.f, tab.bottom),
                                                   D2D1::Point2F(tab.right - 16.f, tab.bottom),
                                                   underline,
