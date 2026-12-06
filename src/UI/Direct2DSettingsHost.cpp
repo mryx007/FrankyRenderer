@@ -1769,9 +1769,9 @@ void Direct2DHostWindow::Render()
                     auto labelRect = tab;
                     labelRect.right -= closeWidth;
                     // Hover brightens the label; selection is marked by the accent underline.
-                    ID2D1Brush* textBrush = selected && page.name != L"Profiles" ? m_brushAccent.Get()
-                                            : selected || int(i) == m_hoverTab   ? m_brushTextMain.Get()
-                                                                                 : m_brushTextMuted.Get();
+                    ID2D1Brush* textBrush = selected               ? m_brushAccent.Get()
+                                            : int(i) == m_hoverTab ? m_brushTextMain.Get()
+                                                                   : m_brushTextMuted.Get();
                     if (adds)
                     {
                         const auto center = D2D1::Point2F((tab.left + tab.right) / 2, (tab.top + tab.bottom) / 2);
