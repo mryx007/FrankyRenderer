@@ -342,6 +342,17 @@ inline bool WarmUpShader(ShaderWarmupJob& job)
     if (job.featureLevel)
         params.min_feature_level = params.max_feature_level = job.featureLevel;
     pl_d3d11 d3d = pl_d3d11_create(nullptr, &params);
+    // Playback comes first: the GPU runs this device's work only when the
+    // playing device leaves room.
+    if (d3d)
+    {
+        IDXGIDevice* dxgi = nullptr;
+        if (SUCCEEDED(d3d->device->QueryInterface(__uuidof(IDXGIDevice), reinterpret_cast<void**>(&dxgi))))
+        {
+            dxgi->SetGPUThreadPriority(-7);
+            dxgi->Release();
+        }
+    }
     bool ok = false;
     if (!d3d)
         Trace("Shader warm-up: no D3D11 device");
@@ -354,14 +365,30 @@ inline bool WarmUpShader(ShaderWarmupJob& job)
         pl_renderer renderer = pl_renderer_create(nullptr, gpu);
         std::vector<pl_tex> textures;
         pl_frame input = {};
+        // Smaller copies of the playing sizes: the passes and their shader
+        // text follow the ratios (sizes are runtime values), while full-size
+        // renders up to 8K kept the GPU from the playing device for up to a
+        // second. Halved while every plane divides evenly and the picture
+        // stays at least 960 wide.
+        int shrink = 1;
+        for (;;)
+        {
+            const int next = shrink * 2;
+            bool even = job.planes[0].width / next >= 960;
+            for (const auto& p : job.planes)
+                even = even && p.width % next == 0 && p.height % next == 0;
+            if (!even)
+                break;
+            shrink = next;
+        }
         bool ready =
             hook && options && renderer && (job.options.empty() || pl_options_load(options, job.options.c_str()));
         for (size_t i = 0; ready && i < job.planes.size(); i++)
         {
             const auto& p = job.planes[i];
             pl_tex_params tp = {};
-            tp.w = std::max(p.width, 1);
-            tp.h = std::max(p.height, 1);
+            tp.w = std::max(p.width / shrink, 1);
+            tp.h = std::max(p.height / shrink, 1);
             tp.format = pl_find_named_fmt(gpu, p.format.c_str());
             tp.sampleable = true;
             pl_tex tex = tp.format ? pl_tex_create(gpu, &tp) : nullptr;
@@ -394,15 +421,20 @@ inline bool WarmUpShader(ShaderWarmupJob& job)
             for (const double scale : {0.0, 2.0, 3.2})
                 for (const bool cropped : {false, true})
                 {
-                    input.crop = {0, cropped ? std::round(h * .02f) : 0, w, cropped ? h - std::round(h * .015f) : h};
-                    const float cw = pl_rect_w(input.crop), ch = pl_rect_h(input.crop);
+                    // Sizes as in playback, then divided exactly: the same ratios.
+                    const pl_rect2df crop = {
+                        0, cropped ? std::round(h * .02f) : 0, w, cropped ? h - std::round(h * .015f) : h};
+                    input.crop = {crop.x0 / shrink, crop.y0 / shrink, crop.x1 / shrink, crop.y1 / shrink};
+                    const float cw = pl_rect_w(crop), ch = pl_rect_h(crop);
                     const double enlarge = scale > 0 || !screen ? std::max(scale, 2.0)
                                                                 : std::min(job.screenWidth / cw, job.screenHeight / ch);
                     const int pictureW = std::clamp(int(std::lround(cw * enlarge)), 16, 8192),
                               pictureH = std::clamp(int(std::lround(ch * enlarge)), 16, 8192);
                     pl_tex_params tp = {};
-                    tp.w = scale > 0 || !screen ? pictureW : std::max(job.screenWidth, pictureW);
-                    tp.h = scale > 0 || !screen ? pictureH : std::max(job.screenHeight, pictureH);
+                    const int fullW = scale > 0 || !screen ? pictureW : std::max(job.screenWidth, pictureW);
+                    const int fullH = scale > 0 || !screen ? pictureH : std::max(job.screenHeight, pictureH);
+                    tp.w = (fullW + shrink - 1) / shrink;
+                    tp.h = (fullH + shrink - 1) / shrink;
                     tp.format = pl_find_named_fmt(gpu, job.targetFormat.c_str());
                     tp.renderable = true;
                     tp.blit_dst = true;
@@ -415,8 +447,8 @@ inline bool WarmUpShader(ShaderWarmupJob& job)
                         output.planes[0].component_mapping[c] = job.targetMapping[c];
                     output.repr = job.targetRepr;
                     output.color = job.targetColor;
-                    const float left = float(tp.w - pictureW) / 2, top = float(tp.h - pictureH) / 2;
-                    output.crop = {left, top, left + float(pictureW), top + float(pictureH)};
+                    const float left = float(fullW - pictureW) / 2 / shrink, top = float(fullH - pictureH) / 2 / shrink;
+                    output.crop = {left, top, left + float(pictureW) / shrink, top + float(pictureH) / shrink};
                     bool drawn = false;
                     if (target && job.mix)
                     {
