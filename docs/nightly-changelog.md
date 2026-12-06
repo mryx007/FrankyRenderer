@@ -2,5 +2,7 @@
 - The menu sidebar can be hidden (Appearance > Show Sidebar).
 - Settings menu UI improvements.
 - You can now choose any UI colors you want.
+- Ctrl+J shows the audio format and the video and file bitrate.
+- Less stutter on the first start after an update.
 - Ctrl+J shows the scene brightness from Dolby Vision and HDR10+ ([#74](https://github.com/mryx007/FrankyRenderer/issues/74)).
 - Odd-width videos with software decoding: correct aspect ratio with black bar cropping, video size and screenshots (1.2.5).
