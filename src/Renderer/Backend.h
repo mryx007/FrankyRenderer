@@ -236,6 +236,11 @@ class PlaceboBackend
     void ResetClockMeasurement();
     int64_t ClockDeviationPpb() const;
     void SetSourceCodec(const std::string& codec);
+    // Ctrl+J audio rows (empty: no audio renderer) and bitrates in bit/s (0: unknown).
+    void SetStreamInfo(const std::wstring& audioInput,
+                       const std::wstring& audioOutput,
+                       double videoBitrate,
+                       double fileBitrate);
     // Statistics line for content profiles, e.g. "Anime" or "none (no file path)".
     void SetContentProfile(const std::wstring& label);
     // fps: the file's frame rate; rate: the player's playback rate.

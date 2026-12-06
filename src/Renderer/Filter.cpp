@@ -1,5 +1,6 @@
 #include "DolbyVision/Transport.h"
 #include "Renderer/SourceCodec.h"
+#include "Renderer/StreamInfo.h"
 // DirectShow pin and state management use the MPC-distributed BaseClasses.
 // The D3D11 decoder interface follows MPC Source/VideoRendererInputPin.cpp.
 #include "Renderer/Filter.h"
@@ -3307,6 +3308,15 @@ HRESULT Renderer::OnStartStreaming()
         backend.SetSourceCodec(SourceCodecFromOutput(peer.Get()));
     dv.RefreshSource(m_pGraph, peer.Get());
     UpdateContentProfile(peer.Get());
+    // Ctrl+J audio and bitrate rows. A track change in the player seeks, which
+    // starts streaming again and reads them anew.
+    {
+        const auto audio = StreamInfo::ReadAudio(m_pGraph);
+        backend.SetStreamInfo(audio.input,
+                              audio.output,
+                              StreamInfo::ReadVideoBitrate(peer.Get()),
+                              StreamInfo::FileBitrate(contentPath, peer.Get()));
+    }
     dv.Resume();
     int rawDrops = 0;
     get_FramesDroppedInRenderer(&rawDrops);

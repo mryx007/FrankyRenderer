@@ -36,6 +36,7 @@ CHECKS = [
     ("dv_status", SRC),
     ("field_order", SRC),
     ("content_profiles", ROOT),
+    ("stream_info", SRC),
 ]
 
 

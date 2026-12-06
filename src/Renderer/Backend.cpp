@@ -9,6 +9,7 @@
 #include "Renderer/NativeHdrDisplay.h"
 #include "Renderer/NativeHdrSwapchain.h"
 #include "Renderer/ClockStatistics.h"
+#include "Renderer/StreamInfo.h"
 #include "Renderer/StatisticsGamma.h"
 #include "Renderer/ColorManagement.h"
 #include "Settings/SettingsChoices.h"
@@ -385,6 +386,9 @@ struct PlaceboBackend::State
     // picture with its progressive output; the statistics report this one.
     pl_field statisticsField = PL_FIELD_NONE;
     std::string sourceCodec;
+    // Ctrl+J audio and bitrate rows, read at stream start (Renderer/StreamInfo.h).
+    std::wstring audioInput, audioOutput;
+    double videoBitrate = 0, fileBitrate = 0;
     // statisticsFps is the rate the display receives (file rate × playback rate).
     double statisticsFps = 0, statisticsFileFps = 0, statisticsRate = 1;
     bool statisticsDirect = false;
@@ -1473,6 +1477,14 @@ struct PlaceboBackend::State
                            : !layout.chromaX && !layout.chromaY ? L"4:4:4"
                            : layout.chromaY                     ? L"4:2:0"
                                                                 : L"4:2:2");
+        if (videoBitrate > 0 || fileBitrate > 0)
+        {
+            auto& value = row(L"Bitrate");
+            if (videoBitrate > 0)
+                value << L"video " << StreamInfo::Rate(videoBitrate);
+            if (fileBitrate > 0)
+                value << (videoBitrate > 0 ? dot : L"") << L"file " << StreamInfo::Rate(fileBitrate);
+        }
         if (statisticsFps > 0 || period > 0)
         {
             auto& value = row(L"Timing");
@@ -1634,6 +1646,14 @@ struct PlaceboBackend::State
                 if (std::isfinite(actualTarget) && actualTarget > 0)
                     value << arrow << std::setprecision(0) << actualTarget << L" nits";
             }
+        }
+
+        if (!audioOutput.empty())
+        {
+            heading(L"Audio");
+            if (audioInput != audioOutput)
+                row(L"Input") << audioInput;
+            row(L"Output") << audioOutput;
         }
 
         heading(L"Processing");
@@ -4689,6 +4709,24 @@ void PlaceboBackend::SetSourceCodec(const std::string& codec)
     if (s.sourceCodec != codec)
     {
         s.sourceCodec = codec;
+        s.statisticsText.clear();
+    }
+}
+
+void PlaceboBackend::SetStreamInfo(const std::wstring& audioInput,
+                                   const std::wstring& audioOutput,
+                                   double videoBitrate,
+                                   double fileBitrate)
+{
+    auto& s = *state;
+    std::lock_guard guard(s.lock);
+    if (s.audioInput != audioInput || s.audioOutput != audioOutput || s.videoBitrate != videoBitrate ||
+        s.fileBitrate != fileBitrate)
+    {
+        s.audioInput = audioInput;
+        s.audioOutput = audioOutput;
+        s.videoBitrate = videoBitrate;
+        s.fileBitrate = fileBitrate;
         s.statisticsText.clear();
     }
 }
