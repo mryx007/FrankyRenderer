@@ -1435,6 +1435,9 @@ void Direct2DHostWindow::Render()
                 m_activeCard = int(wanted - tabs.begin());
             else if (m_activeCard >= int(tabs.size()))
                 m_activeCard = 0;
+            // A deleted last profile leaves the index on "+": select the tab before it.
+            if (m_activeCard > 0 && tabs[size_t(m_activeCard)] == ProfilePage::NewTab)
+                --m_activeCard;
             m_previousCard = -1;
         }
         ProfilePage::g_selectTab.clear();
