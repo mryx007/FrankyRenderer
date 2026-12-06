@@ -196,6 +196,35 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 
 **Clamped Mitchell** appears as **mitchell_clamp**. [Oversample Threshold](#scaling-filters-oversample-threshold) controls when a whole frame is preferred. [Present in Advance](#scaling-filters-present-in-advance) adjusts how far ahead frames are queued.
 
+<a id="kernel-window-choices"></a>
+
+### Kernel and window choices (custom filters)
+
+**Keep auto** unless you build your own filter. Auto keeps the kernel and window of the starting filter.
+
+| Kernel | Character |
+| --- | --- |
+| **box, triangle** | Simple averaging. Soft, no ringing. Mainly for downscaling. |
+| **hermite, bicubic, mitchell, robidoux** | Smooth cubic curves. Little ringing, slightly soft. Good for downscaling. |
+| **catmull_rom, robidouxsharp, bcspline** | Sharper cubic curves. A crisp middle ground. |
+| **spline16, spline36, spline64** | Sharp with moderate ringing. A higher number uses more samples: sharper and slower. spline36 is a popular choice for upscaling. |
+| **sinc** | The base of Lanczos. Very sharp, but rings strongly without a window. Use it with a window. |
+| **jinc** | The round version of sinc and the base of ewa_lanczos. Use it with **Polar (EWA)** on and a window. |
+| **sphinx** | Another round kernel, similar to jinc. For experiments. |
+| **gaussian** | Very soft, no ringing. |
+| **quadratic** | Soft and cheap, between box and gaussian. |
+| **cubic** | A general cubic curve whose shape comes from the kernel parameters. |
+| **oversample** | Keeps hard pixels and blends only at their borders. For pixel art. |
+| **cosine, hann, hamming, welch, kaiser, blackman, bohman** | Classic window functions. As a kernel only for experiments; normally chosen as **Window**. |
+
+| Window | Character |
+| --- | --- |
+| **none** | No window. The kernel is used as it is, which gives more ringing with sinc and jinc. |
+| **sinc, jinc** | The windows of lanczos and ewa_lanczos. |
+| **hann, hamming** | Balanced tapering. |
+| **blackman, kaiser, bohman** | Less ringing, slightly softer. |
+| **welch, cosine** | Sharper, with more ringing. |
+
 ### A five-minute comparison you can repeat
 
 1. Use the same detailed scene with a camera pan. Switch off additional sharpening and RTX VSR for the comparison.
@@ -221,7 +250,7 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 | <a id="scaling-filters-enable-smooth-motion"></a>**Enable Smooth Motion** | **On** blends neighboring frames to reduce judder from a frame-rate mismatch. Moving edges can show double contours. **Off** presents unmixed frames. |
 | <a id="scaling-filters-skip-downscale-anti-aliasing"></a>**Skip Downscale Anti-Aliasing** | **Off (default)** keeps anti-aliasing enabled when shrinking the picture. **On** skips it to save GPU time. Fine lines and patterns can then shimmer or show jagged edges. |
 | <a id="scaling-filters-preserve-frame-mixer-cache"></a>**Preserve Frame Mixer Cache** | **Off (default)** recalculates mixed frames after size or setting changes. **On** briefly reuses old frames. Resizing can look smoother with a short drop in sharpness. |
-| <a id="scaling-filters-present-in-advance"></a>**Present in Advance** | Controls how many display refreshes ahead Smooth Motion may hand pictures to the display. More advance can absorb rendering spikes but adds latency. |
+| <a id="scaling-filters-present-in-advance"></a>**Present in Advance** | How many display refreshes ahead pictures are handed to the display. **Automatic** is recommended: it starts low and adds more only after late pictures. **1 Refresh** gives the lowest delay, but every render peak can drop a picture. **2–4 Refreshes** absorb larger peaks, for example with expensive shaders, and add delay. |
 | <a id="scaling-filters-oversample-threshold"></a>**Oversample Threshold** | Avoids blending a second source picture when it contributes only a small share of one display refresh. A value of 0 retains all contributions; larger values can reduce double contours at the cost of a less exact blend. |
 
 <a id="scaling-rtx-video-super-resolution"></a>
@@ -240,8 +269,8 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 | --- | --- |
 | <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
 | <a id="scaling-custom-image-upscaler-starting-filter"></a>**Starting Filter** | Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one. |
-| <a id="scaling-custom-image-upscaler-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. |
-| <a id="scaling-custom-image-upscaler-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. |
+| <a id="scaling-custom-image-upscaler-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-image-upscaler-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
 | <a id="scaling-custom-image-upscaler-radius"></a>**Radius** | Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. |
 | <a id="scaling-custom-image-upscaler-clamp"></a>**Clamp** | Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. |
 | <a id="scaling-custom-image-upscaler-blur"></a>**Blur** | Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. |
@@ -261,8 +290,8 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 | --- | --- |
 | <a id="scaling-custom-image-downscaler-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
 | <a id="scaling-custom-image-downscaler-starting-filter"></a>**Starting Filter** | Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one. |
-| <a id="scaling-custom-image-downscaler-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. |
-| <a id="scaling-custom-image-downscaler-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. |
+| <a id="scaling-custom-image-downscaler-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-image-downscaler-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
 | <a id="scaling-custom-image-downscaler-radius"></a>**Radius** | Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. |
 | <a id="scaling-custom-image-downscaler-clamp"></a>**Clamp** | Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. |
 | <a id="scaling-custom-image-downscaler-blur"></a>**Blur** | Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. |
@@ -282,8 +311,8 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 | --- | --- |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a>**Starting Filter** | Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a>**Radius** | Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-clamp"></a>**Clamp** | Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-blur"></a>**Blur** | Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. |
@@ -303,8 +332,8 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 | --- | --- |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a>**Starting Filter** | Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a>**Radius** | Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-clamp"></a>**Clamp** | Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-blur"></a>**Blur** | Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. |
@@ -324,8 +353,8 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 | --- | --- |
 | <a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
 | <a id="scaling-custom-frame-mixer-starting-filter"></a>**Starting Filter** | Selects the temporal preset from which the custom Frame Mixer settings start. Parameters below override compatible parts of that preset. |
-| <a id="scaling-custom-frame-mixer-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. |
-| <a id="scaling-custom-frame-mixer-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. |
+| <a id="scaling-custom-frame-mixer-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-frame-mixer-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
 | <a id="scaling-custom-frame-mixer-radius"></a>**Radius** | Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. |
 | <a id="scaling-custom-frame-mixer-clamp"></a>**Clamp** | Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. |
 | <a id="scaling-custom-frame-mixer-blur"></a>**Blur** | Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. |

@@ -26,6 +26,7 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | Nach dem Deinterlacing zittern Bewegungen vor und zurück. | [Halbbildreihenfolge](#processing-deinterlacing-field-order) auf die andere Reihenfolge stellen. | Nur ändern, wenn **Automatisch** sichtbar falsch liegt. |
 | Das Bild wirkt auf dem großen Fernseher etwas weich. | [Kanten und Details verstärken](#processing-adaptive-sharpen-enhance-edges-and-details) **Ein**, [Stärke](#processing-adaptive-sharpen-strength) etwa 0,3. | Helle Säume um Schrift oder mehr Rauschen bedeuten: zu viel. |
 | Ein körniger alter Film rauscht nach dem Schärfen stärker. | Stärke senken oder Schärfen **Aus**. | Filmkorn ist gewollt und soll nicht hervortreten. |
+| Du willst Fehlerdiffusion wie bei madVR. | Dithering-[Algorithmus](#processing-dithering-algorithm) **Fehlerdiffusion: Floyd-Steinberg**. | Renderzeit mit Strg+J prüfen. Die meisten sehen keinen Unterschied zu blauem Rauschen. |
 | In dunklen Flächen flimmert ein feines Muster. | [Dithermuster bei jedem Bild ändern](#processing-dithering-change-dither-for-every-frame) **Aus**. | Das Muster steht dann still. |
 
 <a id="processing-debanding"></a>
@@ -58,16 +59,39 @@ Bei sichtbaren Stufen im Himmel hilft Debanding. [Dithering](#processing-ditheri
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="processing-deinterlacing-algorithm"></a>**Algorithmus** | Bwdif und Yadif bauen aus Halbbildern vollständige Bilder. Probier Bwdif zuerst, wenn bei alten TV-Aufnahmen Kammkanten auftreten. Aus lässt die Halbbilder unverarbeitet. |
-| <a id="processing-deinterlacing-field-order"></a>**Halbbildreihenfolge** | Automatisch folgt den Quellkennzeichnungen. Nur überschreiben, wenn Bewegungen in Material mit Zeilensprung die falsche Halbbildreihenfolge haben. |
+| <a id="processing-deinterlacing-field-order"></a>**Halbbildreihenfolge** | Bestimmt, welches Halbbild zuerst gezeigt wird. Empfohlen ist **Automatisch (Quellkennzeichnungen)**: Es liest die Kennzeichnung der Quelle und prüft sie am Bild. Strg+J zeigt **(detected)**, wenn das Bild entschieden hat. **Oberes Halbbild zuerst** und **Unteres Halbbild zuerst** erzwingen eine Reihenfolge. Nur wählen, wenn Bewegungen mit Automatisch weiter vor und zurück springen. |
 
 <a id="processing-dithering"></a>
 
 ## Dithering
 
+Dithering versteckt die Rundungsstufen der Ausgabe mit feinem Rauschen. Es ändert nur die letzte Ausgabestufe (1/255 bei 8 Bit), der Effekt ist also klein. Sichtbar ist er vor allem in glatten, dunklen Verläufen wie einem Nachthimmel.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="processing-dithering-algorithm"></a>**Algorithmus** | Blaues Rauschen kaschiert Farbstufen mit einem feinen Muster. Geordnetes Dithering kann ein Raster zeigen. Fehlerdiffusion braucht mehr GPU-Zeit und kann bei großen Bildern auf blaues Rauschen zurückfallen. **Aus** überspringt Dithering. |
+| <a id="processing-dithering-algorithm"></a>**Algorithmus** | Bestimmt, wie Rundungsstufen versteckt werden. Empfohlen ist **Blaues Rauschen**. Siehe [Welches Dithering soll ich wählen?](#choosing-dithering) |
 | <a id="processing-dithering-change-dither-for-every-frame"></a>**Dithermuster bei jedem Bild ändern** | Bei **Ein** wechselt das Muster je Bild. Das kaschiert ein festes Raster, kann aber flimmern. Bei **Aus** bleibt das Muster fest. Verfügbar bei blauem Rauschen, geordnetem und zufälligem Dithering. |
+
+<a id="choosing-dithering"></a>
+
+### Welches Dithering soll ich wählen?
+
+**Kurz gesagt:** Nimm **Blaues Rauschen**. Fehlerdiffusion ist Geschmackssache. Wenn du sie willst, nimm **Floyd-Steinberg**.
+
+| Algorithmus | Wann und was sich ändert |
+| --- | --- |
+| **Blaues Rauschen (empfohlen)** | Erste Wahl. Sehr feines, gleichmäßiges Rauschen, das das Auge kaum bemerkt. Wenig GPU-Last. |
+| **Geordnetes Dithering** | Am günstigsten. Ein regelmäßiges Muster, das in Verläufen als feines Raster sichtbar sein kann. |
+| **Zufälliges Dithering** | Weißes Rauschen. Gröber und sichtbarer als blaues Rauschen. Nur zum Vergleich. |
+| **Aus** | Kein Dithering. Verläufe können Stufen zeigen, besonders bei 8 Bit. Nur zum Testen. |
+| **Fehlerdiffusion: Floyd-Steinberg** | Die übliche Fehlerdiffusion. Jeder Rundungsfehler wird an die Nachbarpixel weitergegeben. Manche finden das Bild etwas knackiger als mit blauem Rauschen. Kostet etwas mehr. |
+| **Fehlerdiffusion: Sierra Lite** | Fast wie Floyd-Steinberg und etwas günstiger. Gut für schwache GPUs. |
+| **Fehlerdiffusion: Sierra 3, Jarvis-Judice-Ninke, Stucki** | Große Filterkerne. Etwas glatter, mit weniger wurmartigen Mustern in Verläufen. Etwa fünfmal so teuer wie Floyd-Steinberg. |
+| **Fehlerdiffusion: Sierra 2, Burkes** | Zwischen Floyd-Steinberg und den großen Filterkernen. Kein klarer Vorteil. |
+| **Fehlerdiffusion: Simple, False Floyd-Steinberg** | Die günstigste Fehlerdiffusion, mit gröberen, sichtbareren Mustern. Nicht empfohlen. |
+| **Fehlerdiffusion: Atkinson** | Gibt nur 75 % des Fehlers weiter. Das verändert den Kontrast in Schatten und Lichtern leicht. Für Grafiken gedacht, nicht für Video. |
+
+**Schnelltest:** Halte bei einem dunklen Himmel oder einer Abblende an. Geh nah an den Bildschirm und wechsle zwischen blauem Rauschen und Floyd-Steinberg. Aus normalem Abstand sehen die meisten keinen Unterschied.
 
 ---
 

@@ -59,9 +59,9 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 | <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**Modus für HDR** | HDR an das Display weitergeben; HDR behalten, aber Spitzlichter über der Display-Spitze absenken, für Bildschirme ohne eigenes Tone Mapping; oder in SDR umrechnen. |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**Zielhelligkeit für SDR (Nits)** | Zielleuchtdichte für die Umrechnung von HDR in SDR und das Referenzweiß für SDR bei der Ausgabe von HDR. |
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Funktion für Tone Mapping** | Legt fest, wie der Renderer helle Bildteile in den verfügbaren Helligkeitsbereich einpasst. Die [Auswahlhilfe](#choosing-a-tone-mapping-function) erklärt, wann welche Kurve sinnvoll ist. |
-| <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Funktion für Gamut Mapping** | Überführt die Quellfarben in den unterstützten Farbumfang des Ausgabebildschirms. |
+| <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Funktion für Gamut Mapping** | Bringt die Quellfarben in den Farbumfang, den der Bildschirm zeigen kann. Empfohlen ist **Standard (libplacebo)**. Siehe [Welche Gamut-Mapping-Funktion soll ich wählen?](#choosing-a-gamut-mapping-function) |
 | <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**Zielspitzenhelligkeit für HDR (0 = automatisch)** | Gibt dem Renderer die Helligkeit vor, bis zu der er HDR-Spitzlichter abbildet. 0 übernimmt die Angabe von Windows. Der Regler ändert die Helligkeit des Panels nicht. |
-| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Windows-HDR umschalten** | Bei **Nicht ändern** bleibt Windows HDR wie eingestellt. Die Einschaltmodi können es bei HDR-Wiedergabe aktivieren. Die Ein-/Ausschaltmodi können es bei SDR auch abschalten. Vollbildvarianten schalten HDR erst im Vollbild ein. Nach der Wiedergabe wird der ursprüngliche Zustand wiederhergestellt. |
+| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Windows-HDR umschalten** | Bei **Nicht ändern** bleibt Windows HDR wie eingestellt. Die Einschaltmodi können es bei HDR-Wiedergabe aktivieren. Die Ein-/Ausschaltmodi können es bei SDR auch abschalten. Vollbildvarianten schalten HDR erst im Vollbild ein. Nach der Wiedergabe wird der ursprüngliche Zustand wiederhergestellt. **Im Vollbild einschalten** passt für die meisten am Desktop. Bleibt Windows HDR immer an, **Nicht ändern** lassen. |
 | <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | Bei **Ein** fordert der Renderer SDR-zu-HDR-Umwandlung vom NVIDIA-Treiber an. Dafür müssen Windows HDR und RTX Video HDR in der NVIDIA-App aktiv sein. Bei **Aus** entfällt diese Umwandlung durch den Treiber. |
 | <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Dolby Vision verwenden** | Bei **Ein** verarbeitet FrankyRenderer Dolby Vision. Bei **Aus** spielen Profile 7 und 8 ihre kompatible HDR10- oder HLG-Basisschicht ab. Profil 5 nutzt bei beiden Stellungen Dolby Vision. |
 
@@ -88,6 +88,26 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 | **Lineares Licht** | Für kleine Änderungen der Zielspitze. Skaliert die tatsächliche Leuchtdichte proportional und kann bei HDR→SDR das ganze Bild stark abdunkeln. |
 
 **Schnelltest:** Halte ein Bild mit einem Gesicht und einem hellen Fenster an. Ändere nur die Kurve. Bleiben Hauttöne natürlich und Details im Fenster sichtbar? [Technische Beschreibung in libplacebo](https://github.com/haasn/libplacebo/blob/29a56f9290bacc3f7c6bd899ac7a64ec4e68c8e2/docs/options.md#tone_mappingfunction)
+
+<a id="choosing-a-gamut-mapping-function"></a>
+
+### Welche Gamut-Mapping-Funktion soll ich wählen?
+
+**Kurz gesagt:** Lass **Standard (libplacebo)** eingestellt, das nutzt Wahrnehmungsorientiert. Gamut Mapping spielt nur eine Rolle, wenn die Quelle mehr Farben hat als der Bildschirm, etwa BT.2020-HDR auf einem normalen Monitor.
+
+| Funktion | Wann und was sich ändert |
+| --- | --- |
+| **Standard (libplacebo)** | Erste Wahl. Nutzt Wahrnehmungsorientiert. |
+| **Wahrnehmungsorientiert** | Holt zu gesättigte Farben sanft in den Farbumfang und erhält ihren Eindruck. Farben innerhalb des Umfangs ändern sich kaum. |
+| **Relativ farbmetrisch** | Lässt alle Farben im Farbumfang exakt und schneidet den Rest ab, mit gleichem Farbton. Genau, aber kräftige Farben können Abstufungen verlieren. |
+| **Softclip** | Wie Wahrnehmungsorientiert, mit weichem Übergang am Rand des Farbumfangs. Einstellbar unter Konstanten für Gamut Mapping. |
+| **Sättigung** | Dehnt die Quellfarben über den ganzen Farbumfang des Bildschirms. Wirkt satter, ist aber nicht farbgetreu. |
+| **Entsättigen** | Bleicht zu gesättigte Farben Richtung Weiß aus. |
+| **Abdunkeln** | Dunkelt das ganze Bild leicht ab, damit helle Farben passen, und schneidet dann ab. |
+| **Abschneiden** | Schneidet einfach ab, was nicht passt. Am schnellsten; kräftige Farben können im Farbton kippen. |
+| **Absolut farbmetrisch** | Wie Relativ farbmetrisch, aber ohne Anpassung des Weißpunkts. Weiß kann einen Farbstich bekommen. Nur zum Vergleich. |
+| **Farben außerhalb des Farbumfangs hervorheben** | Diagnose: markiert die Pixel, die außerhalb des Farbumfangs liegen. |
+| **Linear** | Senkt die Sättigung des ganzen Bildes gleichmäßig, bis alles passt. |
 
 <a id="hdr-color-mapping-hdr-peak-detection"></a>
 

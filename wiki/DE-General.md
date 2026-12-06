@@ -38,10 +38,24 @@ Prüfe RGB-Ausgabepegel und Eingangsbereich am Display gemeinsam. Bei einem Pege
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="general-output-output-texture-format"></a>**Ausgabe-Texturformat** | Bestimmt, wie fein Helligkeiten und Farben im Ausgabebild abgestuft sind. Eine höhere Präzision kann sichtbare Stufen in weichen Verläufen reduzieren, wenn der Ausgabepfad sie unterstützt. |
+| <a id="general-output-output-texture-format"></a>**Ausgabe-Texturformat** | Genauigkeit des fertigen Bildes, das zum Bildschirm geht. Empfohlen ist **Auto (Bildschirm)**. Siehe [Welches Ausgabeformat soll ich wählen?](#choosing-output-format) |
 | <a id="general-output-rgb-output-levels"></a>**Ausgabebereich für RGB** | Stimmt den Schwarz- und Weißpegel auf Bildschirm und Treiber ab. Ein falscher Bereich macht Schwarz grau oder verschluckt Details in Schatten und Lichtern. |
-| <a id="general-output-dither-target-bit-depth"></a>**Ziel-Bittiefe für Dithering** | Passt das Dithering an die Bittiefe der Ausgabe an. Automatisch folgt dem Ausgabeformat. Eine passende Bittiefe kaschiert Stufen in Farbverläufen. |
-| <a id="general-output-max-frames-in-flight"></a>**Maximal gleichzeitig verarbeitete Bilder** | Erlaubt der GPU, mehrere Bilder parallel vorzubereiten. Ein größerer Puffer kann Lastspitzen abfangen, erhöht aber die Latenz. 0 lässt das Gerät wählen. |
+| <a id="general-output-dither-target-bit-depth"></a>**Ziel-Bittiefe für Dithering** | Sagt dem [Dithering](DE-Processing.md#processing-dithering), wie viele Stufen der Bildschirm zeigt. **Auto (Ausgabe-Textur)** folgt dem Ausgabeformat und ist empfohlen. **8 Bit** oder **10 Bit** nur wählen, wenn die Verbindung zum Bildschirm eine andere Tiefe nutzt als das Ausgabeformat. **4–6 Bit** machen das Dithering deutlich sichtbar, nur für Vergleiche. **12 Bit** und **16 Bit** schalten Dithering auf normalen Bildschirmen praktisch ab. |
+| <a id="general-output-cpu-queue"></a><a id="general-output-max-frames-in-flight"></a>**CPU-Warteschlange** | Dekodierte Bilder, die bereitliegen (1–32, Standard 16). Mehr glättet kurze Aussetzer des Decoders, etwa bei 4K-HEVC auf einer ausgelasteten CPU, braucht aber mehr Speicher. Ohne Grund beim Standard lassen. |
+| <a id="general-output-gpu-queue"></a>**GPU-Warteschlange** | Bilder, die Smooth Motion vorab auf die GPU lädt (2–16, Standard 8). Mehr fängt Spitzen beim Hochladen ab, braucht aber mehr Grafikspeicher. Bei wenig Grafikspeicher, etwa mit Onboard-Grafik, 4 probieren. |
+
+<a id="choosing-output-format"></a>
+
+### Welches Ausgabeformat soll ich wählen?
+
+**Kurz gesagt:** Lass **Auto (Bildschirm)** eingestellt. Die anderen Formate sind für Sonderfälle.
+
+| Format | Wann und was sich ändert |
+| --- | --- |
+| **Auto (Bildschirm)** | Erste Wahl. 8 Bit, wenn der Bildschirm 8 Bit empfängt, sonst 10 Bit. |
+| **8-bit Integer (SDR)** | Erzwingt 8 Bit bei SDR. Für Bildschirme, Aufnahmeprogramme oder Treiber, die mit 10 Bit Probleme haben. |
+| **10-bit Integer bevorzugen** | 10 Bit, wann immer das System es erlaubt. Nur sinnvoll, wenn der Bildschirm wirklich 10 Bit empfängt; das zeigt der Grafiktreiber. |
+| **16-bit Float bevorzugen** | Höchste Genauigkeit. Das Bild sieht aus wie mit 10 Bit, braucht aber mehr Grafikspeicher. Vor allem zum Testen. |
 
 <a id="general-image-analysis"></a>
 

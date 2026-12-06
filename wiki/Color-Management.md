@@ -60,7 +60,7 @@ A 3D LUT maps input colors to new colors. With **LUT from Video Folder**, a file
 
 | Setting | What it does |
 | --- | --- |
-| <a id="color-management-display-display-gamut"></a>**Display Gamut** | Describes the display's gamut for renderer colour conversion. Supported choices include standard video gamuts, BT.2020 and P3 variants. |
+| <a id="color-management-display-display-gamut"></a>**Display Gamut** | The colors your display shows. Not available while an ICC profile is used. **BT.709** (default) fits normal monitors and TVs in sRGB mode. **P3-D65 (Display P3)** fits wide-gamut monitors and TVs in their native mode; this keeps colors from looking oversaturated. **BT.2020** only for displays that really cover it. **DCI-P3 (DCI white)** is for cinema projectors; its white looks greenish on a monitor. **SMPTE C** and **EBU / PAL** are for old NTSC and PAL tube displays. |
 | <a id="color-management-display-display-gamma"></a>**Display Gamma** | Describes how the display decodes the SDR signal. The menu includes Auto, gamma values from 1.80 to 2.80 and BT.1886. |
 | <a id="color-management-display-display-contrast"></a>**Display Contrast** | Supplies the display contrast ratio used by the BT.1886 calibration curve. The black level affects the shape of that curve. |
 | <a id="color-management-display-sdr-gamma-processing"></a>**SDR Gamma Processing** | Optionally gives SDR material a chosen gamma appearance on the calibrated display. Off retains the ordinary SDR processing route. |

@@ -60,7 +60,7 @@ Unter **Strg+J** siehst du das Quellgamma und, soweit verfügbar, das Ausgabegam
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="color-management-display-display-gamut"></a>**Display-Farbraum** | Für einen Bildschirm mit großem Farbraum im nativen Modus, z. B. P3-D65. Verhindert übersättigte Farben. |
+| <a id="color-management-display-display-gamut"></a>**Display-Farbraum** | Die Farben, die dein Bildschirm zeigt. Nicht verfügbar, solange ein ICC-Profil genutzt wird. **BT.709** (Standard) passt für normale Monitore und Fernseher im sRGB-Modus. **P3-D65 (Display P3)** passt für Bildschirme mit großem Farbraum im nativen Modus; so wirken Farben nicht übersättigt. **BT.2020** nur für Bildschirme, die ihn wirklich abdecken. **DCI-P3 (DCI white)** ist für Kinoprojektoren; sein Weiß wirkt auf einem Monitor grünlich. **SMPTE C** und **EBU / PAL** sind für alte NTSC- und PAL-Röhrenbildschirme. |
 | <a id="color-management-display-display-gamma"></a>**Display-Gamma** | Wie der Bildschirm das Signal dekodiert, z. B. 2.4 bei vielen TVs. Wird genutzt, wenn HDR auf SDR umgerechnet wird, und von der SDR-Gamma-Verarbeitung. |
 | <a id="color-management-display-display-contrast"></a>**Display-Kontrast** | Für BT.1886: der gemessene Kontrast des Bildschirms, z. B. 1000 für 1000:1. 0 bedeutet unendlich (OLED), dann entspricht BT.1886 genau 2.40. |
 | <a id="color-management-display-sdr-gamma-processing"></a>**SDR-Gamma-Verarbeitung** | Aus lässt SDR unverändert. Sonst sieht SDR auf dem Bildschirm wie diese Gamma aus. |

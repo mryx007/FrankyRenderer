@@ -38,10 +38,24 @@ Match the RGB output levels to the display input. A mismatch can wash out blacks
 
 | Setting | What it does |
 | --- | --- |
-| <a id="general-output-output-texture-format"></a>**Output Texture Format** | Chooses the numerical precision of the final GPU image that is handed to the presentation stage. This is separate from the file’s encoded bit depth. |
+| <a id="general-output-output-texture-format"></a>**Output Texture Format** | Precision of the finished picture that goes to the display. **Auto (Display)** is recommended. See [Which output format should I choose?](#choosing-output-format) |
 | <a id="general-output-rgb-output-levels"></a>**RGB Output Levels** | Sets the relationship between black, white and the numerical RGB signal range. PC Levels uses the full RGB range; TV Levels reserves the end regions. |
-| <a id="general-output-dither-target-bit-depth"></a>**Dither Target Bit Depth** | Tells dithering how many output levels to target. Dithering distributes rounding errors as fine noise so smooth gradients are less likely to show visible steps. |
-| <a id="general-output-max-frames-in-flight"></a>**Max Frames in Flight** | Limits how much GPU/presentation work can be buffered ahead. A longer queue can help absorb short scheduling variations, but increases the time between processing an image and seeing it. |
+| <a id="general-output-dither-target-bit-depth"></a>**Dither Target Bit Depth** | Tells [dithering](Processing.md#processing-dithering) how many levels the display shows. **Auto (Output Texture)** follows the output format and is recommended. Set **8 Bit** or **10 Bit** only when the display connection uses a different depth than the output format. **4–6 Bit** make the dithering clearly visible, only for comparisons. **12 Bit** and **16 Bit** practically turn dithering off on normal displays. |
+| <a id="general-output-cpu-queue"></a><a id="general-output-max-frames-in-flight"></a>**CPU Queue** | Decoded pictures kept ready (1–32, default 16). More smooths over short decoder hiccups, for example 4K HEVC on a busy CPU, but uses more memory. Keep the default unless you have a reason. |
+| <a id="general-output-gpu-queue"></a>**GPU Queue** | Pictures that Smooth Motion uploads to the GPU ahead (2–16, default 8). More absorbs upload peaks but uses more video memory. On GPUs with little video memory, such as integrated graphics, try 4. |
+
+<a id="choosing-output-format"></a>
+
+### Which output format should I choose?
+
+**Start with Auto (Display).** The other choices are for special cases.
+
+| Format | When to use it and what changes |
+| --- | --- |
+| **Auto (Display)** | First choice. 8-bit when the display receives 8 bits, otherwise 10-bit. |
+| **8-bit Integer (SDR)** | Forces 8 bits for SDR. For displays, capture tools or drivers that have trouble with 10 bits. |
+| **Prefer 10-bit Integer** | 10 bits whenever the system allows. Only useful if the display really receives 10 bits; check this in the graphics driver. |
+| **Prefer 16-bit Float** | Highest precision. The picture looks the same as with 10-bit, but it uses more video memory. Mainly for testing. |
 
 <a id="general-image-analysis"></a>
 

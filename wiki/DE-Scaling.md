@@ -196,6 +196,35 @@ Smooth Motion mischt benachbarte Videobilder. Das kann Kameraschwenks glätten u
 
 **Clamped Mitchell** findest du als **mitchell_clamp** im Menü. Der [Schwellenwert für Oversampling](#scaling-filters-oversample-threshold) steuert, wann ein ganzes Bild bevorzugt wird. [Bilder im Voraus ausgeben](#scaling-filters-present-in-advance) beeinflusst den zeitlichen Vorlauf.
 
+<a id="kernel-window-choices"></a>
+
+### Filterkern und Fensterfunktion (eigene Filter)
+
+**Lass auto eingestellt**, außer du baust einen eigenen Filter. Auto übernimmt Filterkern und Fensterfunktion des Ausgangsfilters.
+
+| Filterkern | Charakter |
+| --- | --- |
+| **box, triangle** | Einfaches Mitteln. Weich, kein Ringing. Vor allem zum Verkleinern. |
+| **hermite, bicubic, mitchell, robidoux** | Weiche kubische Kurven. Wenig Ringing, etwas weich. Gut zum Verkleinern. |
+| **catmull_rom, robidouxsharp, bcspline** | Schärfere kubische Kurven. Ein knackiger Mittelweg. |
+| **spline16, spline36, spline64** | Scharf mit mäßigem Ringing. Eine höhere Zahl nutzt mehr Pixel: schärfer und langsamer. spline36 ist zum Vergrößern beliebt. |
+| **sinc** | Die Grundlage von Lanczos. Sehr scharf, aber ohne Fensterfunktion starkes Ringing. Mit einer Fensterfunktion verwenden. |
+| **jinc** | Die runde Form von sinc und die Grundlage von ewa_lanczos. Mit **Polar (EWA)** an und einer Fensterfunktion verwenden. |
+| **sphinx** | Ein weiterer runder Filterkern, ähnlich jinc. Für Experimente. |
+| **gaussian** | Sehr weich, kein Ringing. |
+| **quadratic** | Weich und günstig, zwischen box und gaussian. |
+| **cubic** | Eine allgemeine kubische Kurve; ihre Form kommt aus den Parametern des Filterkerns. |
+| **oversample** | Behält harte Pixel und mischt nur an ihren Rändern. Für Pixelgrafik. |
+| **cosine, hann, hamming, welch, kaiser, blackman, bohman** | Klassische Fensterfunktionen. Als Filterkern nur für Experimente; normalerweise als **Fensterfunktion** gewählt. |
+
+| Fensterfunktion | Charakter |
+| --- | --- |
+| **none** | Keine Fensterfunktion. Der Filterkern wirkt unverändert, mit sinc und jinc gibt das mehr Ringing. |
+| **sinc, jinc** | Die Fensterfunktionen von lanczos und ewa_lanczos. |
+| **hann, hamming** | Ausgewogenes Ausblenden. |
+| **blackman, kaiser, bohman** | Weniger Ringing, etwas weicher. |
+| **welch, cosine** | Schärfer, mit mehr Ringing. |
+
 ### Filtern in fünf Minuten vergleichen
 
 1. Nimm dieselbe Szene mit Details und einem Kameraschwenk. Schalte zusätzliche Schärfung und RTX VSR für den Vergleich aus.
@@ -221,7 +250,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | <a id="scaling-filters-enable-smooth-motion"></a>**Smooth Motion aktivieren** | Bei **Ein** mischt der Renderer benachbarte Bilder. Das kann Ruckeln bei unpassender Bildrate verringern, aber Doppelkonturen erzeugen. Bei **Aus** bleiben die Bilder ungemischt. |
 | <a id="scaling-filters-skip-downscale-anti-aliasing"></a>**Kantenglättung beim Herunterskalieren überspringen** | Bei **Aus (Standard)** bleibt die Kantenglättung beim Verkleinern aktiv. Bei **Ein** wird sie übersprungen, um GPU-Zeit zu sparen. Feine Linien und Muster können dann flimmern oder Treppenkanten zeigen. |
 | <a id="scaling-filters-preserve-frame-mixer-cache"></a>**Zwischenspeicher des Bildmischers beibehalten** | Bei **Aus (Standard)** berechnet der Bildmischer nach Änderungen die Bilder neu. Bei **Ein** nutzt er alte Bilder kurz weiter. Größenwechsel wirken flüssiger, können aber kurz unschärfer sein. |
-| <a id="scaling-filters-present-in-advance"></a>**Bilder im Voraus ausgeben** | Bilder, die vorab an das Display gehen. Mehr fängt Renderspitzen ab, erhöht aber die Latenz. Automatisch erhöht nur nach verspäteten Bildern. |
+| <a id="scaling-filters-present-in-advance"></a>**Bilder im Voraus ausgeben** | Wie viele Bildwiederholungen im Voraus Bilder an den Bildschirm gehen. Empfohlen ist **Automatisch**: Es beginnt niedrig und erhöht erst nach verspäteten Bildern. **1 Bildwiederholung** gibt die kleinste Verzögerung, aber jede Renderspitze kann ein Bild kosten. **2–4 Bildwiederholungen** fangen größere Spitzen ab, etwa bei aufwendigen Shadern, und erhöhen die Verzögerung. |
 | <a id="scaling-filters-oversample-threshold"></a>**Schwellenwert für Oversampling** | Zeigt ein ganzes Bild statt einer Mischung, wenn das andere weniger als diesen Anteil einer Bildwiederholung abdeckt. Weniger Doppelkanten; 0 mischt immer. |
 
 <a id="scaling-rtx-video-super-resolution"></a>
@@ -240,8 +269,8 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | --- | --- |
 | <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Bei **Ein** kannst du den gewählten Ausgangsfilter anpassen. Bei **Aus** kommt der Ausgangsfilter wieder direkt zum Einsatz. |
 | <a id="scaling-custom-image-upscaler-starting-filter"></a>**Ausgangsfilter** | Basisvorlage für diesen benutzerdefinierten Filter. Ihre Werte werden übernommen, bis ein Parameter geändert wird. |
-| <a id="scaling-custom-image-upscaler-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. |
-| <a id="scaling-custom-image-upscaler-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. |
+| <a id="scaling-custom-image-upscaler-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
+| <a id="scaling-custom-image-upscaler-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
 | <a id="scaling-custom-image-upscaler-radius"></a>**Radius** | Stützradius des Filterkerns. Nur für größenveränderliche Filterkerne verfügbar. Größere Radien tasten mehr Pixel ab. |
 | <a id="scaling-custom-image-upscaler-clamp"></a>**Begrenzung** | Unterdrückt negative Filtergewichte, um Ringing zu verringern. Höhere Werte machen das Ergebnis weicher. |
 | <a id="scaling-custom-image-upscaler-blur"></a>**Unschärfe** | Multiplikator für die Filterbreite. Unter 1 wird das Bild schärfer, über 1 weicher. 0 verwendet den Standardwert des Filters. |
@@ -261,8 +290,8 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | --- | --- |
 | <a id="scaling-custom-image-downscaler-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Bei **Ein** kannst du den gewählten Ausgangsfilter anpassen. Bei **Aus** kommt der Ausgangsfilter wieder direkt zum Einsatz. |
 | <a id="scaling-custom-image-downscaler-starting-filter"></a>**Ausgangsfilter** | Basisvorlage für diesen benutzerdefinierten Filter. Ihre Werte werden übernommen, bis ein Parameter geändert wird. |
-| <a id="scaling-custom-image-downscaler-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. |
-| <a id="scaling-custom-image-downscaler-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. |
+| <a id="scaling-custom-image-downscaler-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
+| <a id="scaling-custom-image-downscaler-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
 | <a id="scaling-custom-image-downscaler-radius"></a>**Radius** | Stützradius des Filterkerns. Nur für größenveränderliche Filterkerne verfügbar. Größere Radien tasten mehr Pixel ab. |
 | <a id="scaling-custom-image-downscaler-clamp"></a>**Begrenzung** | Unterdrückt negative Filtergewichte, um Ringing zu verringern. Höhere Werte machen das Ergebnis weicher. |
 | <a id="scaling-custom-image-downscaler-blur"></a>**Unschärfe** | Multiplikator für die Filterbreite. Unter 1 wird das Bild schärfer, über 1 weicher. 0 verwendet den Standardwert des Filters. |
@@ -282,8 +311,8 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | --- | --- |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Bei **Ein** kannst du den gewählten Ausgangsfilter anpassen. Bei **Aus** kommt der Ausgangsfilter wieder direkt zum Einsatz. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a>**Ausgangsfilter** | Basisvorlage für diesen benutzerdefinierten Filter. Ihre Werte werden übernommen, bis ein Parameter geändert wird. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a>**Radius** | Stützradius des Filterkerns. Nur für größenveränderliche Filterkerne verfügbar. Größere Radien tasten mehr Pixel ab. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-clamp"></a>**Begrenzung** | Unterdrückt negative Filtergewichte, um Ringing zu verringern. Höhere Werte machen das Ergebnis weicher. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-blur"></a>**Unschärfe** | Multiplikator für die Filterbreite. Unter 1 wird das Bild schärfer, über 1 weicher. 0 verwendet den Standardwert des Filters. |
@@ -303,8 +332,8 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | --- | --- |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Bei **Ein** kannst du den gewählten Ausgangsfilter anpassen. Bei **Aus** kommt der Ausgangsfilter wieder direkt zum Einsatz. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a>**Ausgangsfilter** | Basisvorlage für diesen benutzerdefinierten Filter. Ihre Werte werden übernommen, bis ein Parameter geändert wird. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a>**Radius** | Stützradius des Filterkerns. Nur für größenveränderliche Filterkerne verfügbar. Größere Radien tasten mehr Pixel ab. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-clamp"></a>**Begrenzung** | Unterdrückt negative Filtergewichte, um Ringing zu verringern. Höhere Werte machen das Ergebnis weicher. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-blur"></a>**Unschärfe** | Multiplikator für die Filterbreite. Unter 1 wird das Bild schärfer, über 1 weicher. 0 verwendet den Standardwert des Filters. |
@@ -324,8 +353,8 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | --- | --- |
 | <a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Bei **Ein** kannst du den gewählten Ausgangsfilter anpassen. Bei **Aus** kommt der Ausgangsfilter wieder direkt zum Einsatz. |
 | <a id="scaling-custom-frame-mixer-starting-filter"></a>**Ausgangsfilter** | Basisvorlage für diesen benutzerdefinierten Filter. Ihre Werte werden übernommen, bis ein Parameter geändert wird. |
-| <a id="scaling-custom-frame-mixer-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. |
-| <a id="scaling-custom-frame-mixer-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. |
+| <a id="scaling-custom-frame-mixer-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
+| <a id="scaling-custom-frame-mixer-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
 | <a id="scaling-custom-frame-mixer-radius"></a>**Radius** | Stützradius des Filterkerns. Nur für größenveränderliche Filterkerne verfügbar. Größere Radien tasten mehr Pixel ab. |
 | <a id="scaling-custom-frame-mixer-clamp"></a>**Begrenzung** | Unterdrückt negative Filtergewichte, um Ringing zu verringern. Höhere Werte machen das Ergebnis weicher. |
 | <a id="scaling-custom-frame-mixer-blur"></a>**Unschärfe** | Multiplikator für die Filterbreite. Unter 1 wird das Bild schärfer, über 1 weicher. 0 verwendet den Standardwert des Filters. |

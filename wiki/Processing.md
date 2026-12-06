@@ -26,6 +26,7 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | After deinterlacing, motion jitters back and forth. | Set [Field Order](#processing-deinterlacing-field-order) to the other order. | Only change it when **Automatic** is visibly wrong. |
 | The picture looks a little soft on a large TV. | [Enhance Edges and Details](#processing-adaptive-sharpen-enhance-edges-and-details) **On**, [Strength](#processing-adaptive-sharpen-strength) around 0.3. | Bright halos around text or more noise mean it is too much. |
 | A grainy old film gets noisier after sharpening. | Lower the strength or turn sharpening **Off**. | Film grain is intended and should not stand out. |
+| You want error diffusion, as in madVR. | Dithering [Algorithm](#processing-dithering-algorithm) **Error Diffusion: Floyd-Steinberg**. | Check the render time with Ctrl+J. Most people see no difference to Blue Noise. |
 | A fine pattern flickers in dark areas. | [Change Dither for Every Frame](#processing-dithering-change-dither-for-every-frame) **Off**. | The pattern then stays still. |
 
 <a id="processing-debanding"></a>
@@ -58,16 +59,39 @@ Debanding helps with visible steps in skies. [Dithering](#processing-dithering) 
 | Setting | What it does |
 | --- | --- |
 | <a id="processing-deinterlacing-algorithm"></a>**Algorithm** | Bwdif and Yadif turn interlaced fields into complete frames. Try Bwdif when movement in old TV recordings shows comb-like edges. Off skips this processing. |
-| <a id="processing-deinterlacing-field-order"></a>**Field Order** | Determines which field is considered earlier in time. Auto follows the source’s field flags. |
+| <a id="processing-deinterlacing-field-order"></a>**Field Order** | Determines which field is shown first. **Auto (Source Flags)** is recommended: it reads the source's flags and checks them against the picture. Ctrl+J shows **(detected)** when the picture decided. **Top Field First** and **Bottom Field First** force an order. Only set one when motion still jitters back and forth with Auto. |
 
 <a id="processing-dithering"></a>
 
 ## Dithering
 
+Dithering hides the rounding steps of the output with fine noise. It only changes the last output level (1/255 at 8 bits), so the effect is small. It is mostly visible in smooth, dark gradients such as a night sky.
+
 | Setting | What it does |
 | --- | --- |
-| <a id="processing-dithering-algorithm"></a>**Algorithm** | Blue Noise masks gradient steps with a fine pattern. Ordered Dithering can show a grid. Error diffusion uses more GPU time and can fall back to Blue Noise at high resolutions. **Off** skips dithering. |
+| <a id="processing-dithering-algorithm"></a>**Algorithm** | Chooses how rounding steps are hidden. **Blue Noise** is recommended. See [Which dithering should I choose?](#choosing-dithering) |
 | <a id="processing-dithering-change-dither-for-every-frame"></a>**Change Dither for Every Frame** | **On** changes the pattern every frame. This hides a fixed pattern and can cause shimmer. **Off** keeps the pattern fixed. Available with Blue Noise, Ordered and Random Dithering. |
+
+<a id="choosing-dithering"></a>
+
+### Which dithering should I choose?
+
+**Start with Blue Noise.** Error diffusion is a matter of taste. If you want it, choose **Floyd-Steinberg**.
+
+| Algorithm | When to use it and what changes |
+| --- | --- |
+| **Blue Noise (recommended)** | First choice. Very fine, even noise that the eye barely notices. Low GPU cost. |
+| **Ordered Dithering** | Lowest cost. A regular pattern that can show as a fine grid in gradients. |
+| **Random Dithering** | White noise. Coarser and more visible than Blue Noise. Only for comparison. |
+| **Off** | No dithering. Gradients can show steps, especially at 8 bits. Only for testing. |
+| **Error Diffusion: Floyd-Steinberg** | The usual error diffusion. Each rounding error is passed on to the neighbouring pixels. Some viewers find it slightly crisper than Blue Noise. Costs a little more. |
+| **Error Diffusion: Sierra Lite** | Almost like Floyd-Steinberg and slightly cheaper. Good for weak GPUs. |
+| **Error Diffusion: Sierra 3, Jarvis-Judice-Ninke, Stucki** | Large kernels. Slightly smoother, with fewer worm-like patterns in gradients. About five times the cost of Floyd-Steinberg. |
+| **Error Diffusion: Sierra 2, Burkes** | Between Floyd-Steinberg and the large kernels. No clear advantage. |
+| **Error Diffusion: Simple, False Floyd-Steinberg** | The cheapest error diffusion, with coarser, more visible patterns. Not recommended. |
+| **Error Diffusion: Atkinson** | Passes on only 75 % of the error. This slightly changes contrast in shadows and highlights. Made for graphics, not video. |
+
+**Quick test:** Pause on a dark sky or a fade to black. Move close to the screen and switch between Blue Noise and Floyd-Steinberg. From the normal viewing distance most people see no difference.
 
 ---
 

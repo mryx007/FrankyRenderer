@@ -59,9 +59,9 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**HDR Mode** | Passes HDR to the display, fits highlights to the display’s peak brightness, or converts HDR to SDR. |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**SDR Target Brightness (nits)** | Sets the nominal target/reference luminance used for SDR rendering and HDR-to-SDR mapping. A nit is one candela per square metre. |
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Tone Mapping Function** | Controls how bright areas fit into the target brightness range. The [guide below](#choosing-a-tone-mapping-function) shows when to choose each curve. |
-| <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Gamut Mapping Function** | Fits source colors into the range the output display can reproduce. |
+| <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Gamut Mapping Function** | Fits source colors into the range the display can reproduce. **Default (libplacebo)** is recommended. See [Which gamut mapping function should I choose?](#choosing-a-gamut-mapping-function) |
 | <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**HDR Target Peak (0 = Auto)** | Sets the peak brightness used by HDR tone mapping. 0 uses the value reported by Windows. The display’s own brightness setting is separate. |
-| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Switch Windows HDR** | **Do Not Change** leaves Windows HDR as set. The Turn On modes can enable it for HDR playback. The Turn On/Off modes can also disable it for SDR. The fullscreen variants only turn it on in fullscreen. The original state is restored after playback. |
+| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Switch Windows HDR** | **Do Not Change** leaves Windows HDR as set. The Turn On modes can enable it for HDR playback. The Turn On/Off modes can also disable it for SDR. The fullscreen variants only turn it on in fullscreen. The original state is restored after playback. **Turn On in Fullscreen** suits most desktop users. Keep **Do Not Change** if Windows HDR is always on. |
 | <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | **On** requests SDR-to-HDR conversion from the NVIDIA driver. Windows HDR and RTX Video HDR in the NVIDIA app must be enabled. **Off** skips this driver conversion. |
 | <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Use Dolby Vision** | **On** processes Dolby Vision. **Off** plays the compatible HDR10 or HLG base layer of Profiles 7 and 8. Profile 5 uses Dolby Vision in both states. |
 
@@ -88,6 +88,26 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | **Linear Light** | For small target-peak changes. It scales luminance proportionally and can make HDR-to-SDR output very dark. |
 
 **Quick test:** Pause on a face next to a bright window. Change only the curve. Do skin tones look natural, and can you still see detail in the window? [libplacebo tone mapping documentation](https://github.com/haasn/libplacebo/blob/29a56f9290bacc3f7c6bd899ac7a64ec4e68c8e2/docs/options.md#tone_mappingfunction)
+
+<a id="choosing-a-gamut-mapping-function"></a>
+
+### Which gamut mapping function should I choose?
+
+**Start with Default (libplacebo)**, which uses Perceptual. Gamut mapping only matters when the source has more colors than the display, for example BT.2020 HDR on a normal monitor.
+
+| Function | When to use it and what changes |
+| --- | --- |
+| **Default (libplacebo)** | First choice. Uses Perceptual. |
+| **Perceptual** | Gently pulls colors that are too saturated into range and keeps their look. Colors inside the range barely change. |
+| **Relative Colorimetric** | Keeps all colors inside the range exactly and clips the rest, keeping the hue. Accurate, but strong colors can lose gradation. |
+| **Softclip** | Like Perceptual with a soft knee near the edge of the range. Tunable under Gamut Mapping Constants. |
+| **Saturation** | Stretches the source colors over the whole display range. Looks more saturated, but not accurate. |
+| **Desaturate** | Fades colors that are too saturated toward white. |
+| **Darken** | Darkens the whole picture slightly so bright colors fit, then clips. |
+| **Clip** | Simply cuts off what does not fit. Fastest; strong colors can shift in hue. |
+| **Absolute Colorimetric** | Like Relative Colorimetric, but without adapting the white point. Whites can look tinted. Only for comparisons. |
+| **Highlight Out-of-Gamut** | Diagnostic: marks the pixels that are outside the display's range. |
+| **Linear** | Reduces the saturation of the whole picture evenly until everything fits. |
 
 <a id="hdr-color-mapping-hdr-peak-detection"></a>
 
