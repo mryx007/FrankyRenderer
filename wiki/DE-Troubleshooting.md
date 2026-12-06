@@ -2,48 +2,187 @@
 
 [Startseite](DE-Home.md) · [Menü bedienen](DE-Using-the-menu.md) · [Fehlerbehebung](DE-Troubleshooting.md)
 
+**Auf dieser Seite**
+
+- [Typische Situationen](#troubleshooting-examples)
+- [Zuerst prüfen](#troubleshooting-first-checks)
+- [NVIDIA: Player hinzufügen und maximale Leistung einstellen](#troubleshooting-nvidia-player)
+- [Laptop mit zwei GPUs](#troubleshooting-hybrid-laptop)
+- [Ruckeln und Bildaussetzer](#troubleshooting-stutter)
+- [Schwarzes Bild](#troubleshooting-black-picture)
+- [Sprünge beim Spulen oder Probleme mit anderen Filtern](#troubleshooting-filters)
+- [Tearing](#troubleshooting-tearing)
+- [Bild sieht falsch aus](#troubleshooting-picture)
+- [Renderer fehlt oder startet nicht](#troubleshooting-install)
+- [Kurzes Ruckeln beim ersten Start nach einem Update](#troubleshooting-first-start)
+- [Einstellungen weg oder kaputt](#troubleshooting-settings)
+- [RTX VSR läuft, RTX Video HDR nicht](#troubleshooting-rtx-hdr)
+- [Was Strg+J verrät](#troubleshooting-ctrl-j)
+- [Diagnosebericht speichern](#troubleshooting-report)
+
 <a id="troubleshooting-examples"></a>
 
 ## Typische Situationen
 
-Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche dieselbe Szene.
+Ändere jeweils nur eine Einstellung und vergleiche dieselbe Szene.
 
 | Situation | Einstellung | Worauf achten? |
 | --- | --- | --- |
-| Das Video ruckelt und unter Strg+J steigen die Drops. | **Qualität** auf **Schnell** oder Shader ausschalten. | **Render** sollte unter dem Zeitbudget pro Bild liegen. |
-| Schwarz ist grau, Farben wirken flau. | [Ausgabebereich für RGB](DE-General.md#general-output-rgb-output-levels) prüfen. | Bildschirm und Treiber müssen denselben Bereich verwenden. |
-| Ein HDR-Film wirkt blass und grau. | [Modus für HDR](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-hdr-mode) und Windows HDR prüfen. | Strg+J zeigt den aktiven HDR-Pfad. |
-| RTX VSR bleibt ohne Wirkung, Strg+J zeigt **Image: native size**. | Nichts ändern. | Das Video hat bereits die Größe des Bildschirms. |
-| Nach einem Sprung im Video bleibt das Bild schwarz. | Denselben Sprung ohne vorgeschaltete Filter testen. | So siehst du, ob der Renderer oder ein Filter die Ursache ist. |
+| Das Video ruckelt und die Drops in Strg+J steigen. | **Qualität** auf **Schnell** stellen oder Shader ausschalten. | **Render** sollte unter der Zeit pro Bild bleiben. |
+| Ruckeln, obwohl die GPU genug Leistung hat (NVIDIA). | [Energieverwaltungsmodus](#troubleshooting-nvidia-player) **Maximale Leistung bevorzugen** für den Player. | Die Drops sollten nicht mehr steigen. |
+| Eine waagerechte Linie wandert durchs Bild. | NVIDIA **Vertikale Synchronisierung** auf **3D-Anwendungseinstellung verwenden**. Siehe [Tearing](#troubleshooting-tearing). | Bei Laptops auch die [GPU-Wahl](#troubleshooting-hybrid-laptop) prüfen. |
+| Schwarz ist grau, Farben wirken flach. | [Ausgabebereich für RGB](DE-General.md#general-output-rgb-output-levels) prüfen. | Bildschirm und Treiber müssen denselben Bereich nutzen. |
+| Ein HDR-Film wirkt blass und grau. | [Modus für HDR](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-hdr-mode) und Windows HDR prüfen. | Strg+J zeigt den aktiven HDR-Weg. |
+| RTX VSR wirkt nicht und Strg+J zeigt **Image: native size**. | Nichts ändern. | Das Video hat schon die Größe des Bildschirms. |
+| Nach dem Spulen bleibt das Bild schwarz. | Dasselbe Spulen ohne andere Filter testen. Siehe [Schwarzes Bild](#troubleshooting-black-picture). | So siehst du, ob der Renderer oder ein Filter die Ursache ist. |
 
-## Verarbeitung mit Strg+J prüfen
+<a id="troubleshooting-first-checks"></a>
 
-Die Anzeige gliedert sich in Display, Video, Verarbeitung und Leistung. Prüfe Auflösung, Pixelformat, HDR-Metadaten, Profil, verwendete GPU und den Übertragungsweg. Je nach Ausgabe erscheinen das Quellgamma und das Gamma für die Anzeige.
+## Zuerst prüfen
 
-- **CPU memory → GPU upload** bedeutet, dass der Renderer Bilder aus dem Hauptspeicher auf die GPU lädt. **D3D11 texture (GPU direct)** bedeutet, dass der Decoder bzw. die vorgeschaltete Filterkette eine GPU-Textur liefert.
-- **RTX Video** zeigt den Zustand von VSR und HDR separat. Bei **Image: native size** passt die Bildgröße bereits. RTX Video HDR ist auch in Originalgröße möglich.
-- Die Dolby-Vision- und HDR-Quellangaben beschreiben das Eingangssignal. Prüfe für die tatsächliche Ausgabe den Ausgabepfad, Windows HDR und die Anzeige des Fernsehers.
+1. Nutze die neueste Nightly und einen aktuellen Grafiktreiber.
+2. Stelle **Qualität** auf **Standard** und schalte die Shader mit [Alle Shader deaktivieren](DE-Shaders.md#shaders-chain-controls-disable-all-shaders) aus.
+3. Drücke **Strg+J** und beobachte **Drops** und **Render** eine Minute lang.
+4. Ist das Problem weg, schalte deine Einstellungen einzeln wieder ein, bis es zurückkommt.
 
-## Renderzeit und Bildaussetzer
+<a id="troubleshooting-nvidia-player"></a>
 
-**Render** zeigt die durchschnittliche Renderzeit der letzten Bilder. **Present** und **Queue** beschreiben die Übergabe an die Anzeige und wartende Bilder. Bei Smooth Motion oder einer Quelle mit höherer Bildrate als der Anzeige gilt ein Bildwiederholintervall als Zeitbudget.
+## NVIDIA: Player hinzufügen und maximale Leistung einstellen
 
-Im Fenster setzt Windows den Desktop zusammen, bevor das Bild den Bildschirm erreicht. **Queue** zählt dann auch mit, was der Compositor noch hält, und kann über dem Limit liegen; das ist kein Stau. Gelegentliche Wiederholungen im Fenster entstehen, wenn der Compositor einen Bildaufbau verpasst. Im Vollbild hören sie auf, sobald Windows das Bild direkt an den Bildschirm gibt; dieses Umschalten selbst kann eine Wiederholung kosten.
+Bei wenig Last takten NVIDIA-Karten herunter. Kommt eine aufwendige Szene, braucht die Karte einen Moment, um hochzutakten, und einzelne Bilder kommen zu spät. Das zeigt sich als Ruckeln oder doppelte Bilder.
 
-Bei **120 fps auf 60 Hz** zeigt FrankyRenderer ohne Smooth Motion ein Bild pro Bildschirmaktualisierung. Strg+J zeigt die tatsächlich dargestellte Bildrate. Die zur Anpassung ausgelassenen Bilder zählen bei den Drops nicht mit. Setze die Statistik zurück und beobachte, ob Drops weiter zunehmen.
+1. Öffne die **NVIDIA App** und geh zu **Grafik > Programmeinstellungen**.
+2. Wähle **Programm hinzufügen** und wähle deinen Player, zum Beispiel `mpc-hc64.exe`, `mpc-be64.exe` oder `PotPlayerMini64.exe`.
+3. Stelle **Energieverwaltungsmodus** auf **Maximale Leistung bevorzugen**.
+4. Stelle **Vertikale Synchronisierung** auf **3D-Anwendungseinstellung verwenden**.
+5. Übernimm die Einstellungen und starte den Player neu.
 
-**Clock** zeigt die Abweichung der Audiouhr und das geschätzte Intervall zwischen dadurch verursachten Wiederholungen oder Auslassungen. Der Wert braucht kurz zum Einpendeln. Nach einem Sprung im Video, Neustart, einer sprunghaften Zeitkorrektur oder einem Wechsel von Smooth Motion beginnt die Messung erneut.
+In der älteren **NVIDIA Systemsteuerung** stehen dieselben Einstellungen unter **3D-Einstellungen verwalten > Programmeinstellungen**. Die Karte braucht dann nur während der Wiedergabe mehr Strom.
 
-## RTX VSR funktioniert, RTX Video HDR bleibt aus
+<a id="troubleshooting-hybrid-laptop"></a>
 
-1. Prüfe RTX-GPU, Treiber und den Schalter für **RTX Video HDR** in der NVIDIA-App.
-2. Aktiviere Windows HDR auf der richtigen Anzeige und teste mit einem SDR-Video. Kontrolliere unter **HDR** die Renderer-Option für RTX Video HDR.
-3. Lies den genauen Status unter Strg+J ab. Der Treiber kann HDR ablehnen, während VSR weiterläuft. Prüfe einen zweiten Clip, falls die Meldung auf die Auflösung oder das Eingabeformat hinweist.
+## Laptop mit zwei GPUs
 
-## Schwarzes Bild, Sprünge und Filter
+Viele Laptops haben eine schwache Onboard-GPU und eine starke Grafikkarte. Windows startet den Player oft auf der schwachen.
 
-Prüfe dieselbe Datei, denselben Decoder und die Filterkette bei normalem Start und nach einem Sprung. Wenn das Problem beim Wechsel eines Skripts oder Filters auftritt, gib den genauen Schritt an. Mit einem zweiten Versuch ohne vorgeschalteten Filter kannst du die betroffene Verarbeitung eingrenzen.
+1. Öffne in Windows **Einstellungen > System > Anzeige > Grafik**.
+2. Füge deinen Player hinzu und wähle **Hohe Leistung**.
+3. Starte den Player neu. Strg+J zeigt die verwendete GPU.
+
+Der Laptop-Bildschirm hängt oft an der Onboard-GPU. Jedes Bild wird dann hinüberkopiert, was Tearing oder einzelne verspätete Bilder verursachen kann. Ein externer Monitor am Anschluss der Grafikkarte vermeidet diese Kopie.
+
+<a id="troubleshooting-stutter"></a><a id="renderzeit-und-bildaussetzer"></a>
+
+## Ruckeln und Bildaussetzer
+
+1. Öffne Strg+J. Steigende **Drops** heißen, Bilder kommen zu spät. Liegt **Render** nahe an der Zeit pro Bild oder darüber (16,7 ms bei 60 Hz), ist die GPU für die Einstellungen zu langsam.
+2. Stelle **Qualität** auf **Schnell** oder schalte die Shader aus. Hilft das, senke die teuren Einstellungen einzeln, etwa Shader, Upscaler oder Fehlerdiffusion.
+3. Stelle den [NVIDIA-Energiemodus](#troubleshooting-nvidia-player) ein und, bei einem Laptop, die [GPU-Wahl](#troubleshooting-hybrid-laptop).
+4. Teste im Vollbild. Im Fenster setzt Windows erst den Desktop zusammen und kann einzelne Bildwiederholungen doppelt zeigen.
+5. Für gleichmäßige Bewegung bei 24-fps-Filmen auf einem 60-Hz-Bildschirm probiere [Smooth Motion aktivieren](DE-Scaling.md#scaling-filters-enable-smooth-motion).
+6. Schließe andere Programme mit Overlays oder Bildschirmaufnahme und teste erneut.
+
+<a id="troubleshooting-black-picture"></a>
+
+## Schwarzes Bild
+
+1. **Schwarz von Anfang an:** Spiele eine andere Datei ab. Ist nur eine Datei schwarz, liegt es am Decoder oder an der Datei. Teste in LAV Video einen anderen Hardware-Decoder oder **None** (Software).
+2. **Schwarz nur im Vollbild oder nach einem Moduswechsel:** Stelle **Windows-HDR umschalten** auf **Nicht ändern**, schalte **Anzeigemodus im Vollbild wechseln** aus und teste erneut.
+3. **Schwarz nach dem Spulen:** Teste dasselbe Spulen ohne andere Filter (siehe nächster Abschnitt).
+4. Hilft nichts, speichere einen [Diagnosebericht](#troubleshooting-report).
+
+<a id="troubleshooting-filters"></a>
+
+## Sprünge beim Spulen oder Probleme mit anderen Filtern
+
+Filter zwischen Decoder und Renderer können Größe, Format oder Timing ändern: Untertitelfilter wie DirectVobSub oder xy-VSFilter, ffdshow oder AviSynth- und VapourSynth-Skripte.
+
+1. Schalte diese Filter im Player aus oder spiele die Datei ohne sie ab.
+2. Wiederhole dasselbe Spulen oder dieselbe Szene.
+3. Ist das Problem weg, schalte die Filter einzeln wieder ein. Der zuletzt eingeschaltete ist die Ursache. Nenne seinen Namen und seine Version im Fehlerbericht.
+4. Bleibt das Problem auch ohne Filter, teste eine andere Decoder-Einstellung, etwa Hardware-Dekodierung an oder aus.
+
+<a id="troubleshooting-tearing"></a>
+
+## Tearing
+
+Der Renderer wartet immer auf die Bildwiederholung des Bildschirms. Tearing kommt deshalb von außen.
+
+1. Stelle in der NVIDIA App oder Systemsteuerung **Vertikale Synchronisierung** für den Player auf **3D-Anwendungseinstellung verwenden**, nicht auf **Aus** oder **Schnell**.
+2. Bei einem Laptop mit zwei GPUs siehe [Laptop mit zwei GPUs](#troubleshooting-hybrid-laptop).
+3. Teste Vollbild und Fenster. Tritt es nur in einem davon auf, schreib das in den Fehlerbericht.
+4. Eine feste Linie, die sich nicht bewegt, ist kein Tearing. Schick dann einen Screenshot oder ein kurzes Handyvideo.
+
+<a id="troubleshooting-picture"></a>
+
+## Bild sieht falsch aus
+
+| Was du siehst | Was du tun kannst |
+| --- | --- |
+| Schwarz ist grau, Farben sind flach | [Ausgabebereich für RGB](DE-General.md#general-output-rgb-output-levels) an Bildschirm und Grafiktreiber anpassen. |
+| Dunkle Flächen saufen ab, keine Details in Schatten | Dieselbe Ursache andersherum: Der Bildschirm erwartet vollen Bereich und bekommt eingeschränkten, oder umgekehrt. |
+| HDR wirkt blass oder grau | [Modus für HDR](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-hdr-mode) prüfen und ob Windows HDR an ist. |
+| Gesichter zu rot, Gras neongrün | [Display-Farbraum](DE-Color-Management.md#color-management-display-display-gamut) an einen Bildschirm mit großem Farbraum anpassen. |
+| Ringe oder Stufen im Himmel | [Debanding](DE-Processing.md#processing-debanding-debanding) einschalten. Stufen durch die Ausgabe übernimmt das [Dithering](DE-Processing.md#processing-dithering). |
+| Bild schräg, verzerrt oder falsche Größe | Auflösung der Datei und Decoder notieren und einen [Diagnosebericht](#troubleshooting-report) speichern. |
+
+<a id="troubleshooting-install"></a>
+
+## Renderer fehlt oder startet nicht
+
+1. Entpacke das **ganze** ZIP in einen Ordner, der an seinem Platz bleibt, zum Beispiel `C:\FrankyRenderer`. Eine einzeln kopierte `.ax`-Datei funktioniert nicht.
+2. Schließe alle Player, klicke mit rechts auf **Install.cmd** und wähle **Als Administrator ausführen**.
+3. Nutze einen 64-Bit-Player.
+4. Wähle FrankyRenderer im Player aus:
+   - **MPC-HC:** Optionen > Wiedergabe > Ausgabe > Videorenderer.
+   - **MPC-BE:** Optionen > Video > Videorenderer.
+   - **PotPlayer:** Einstellungen (F5) > Video > Videorenderer.
+5. Nach dem Verschieben des Ordners Install.cmd am neuen Ort erneut ausführen.
+
+<a id="troubleshooting-first-start"></a>
+
+## Kurzes Ruckeln beim ersten Start nach einem Update
+
+Nach einem Update übersetzt der Renderer seine Shader einmal neu. In den ersten Sekunden des ersten Videos können ein paar Bilder doppelt kommen. Das Ergebnis wird in `%LOCALAPPDATA%\FrankyRenderer\Cache` gespeichert. Ab dem zweiten Start läuft es flüssig. Dasselbe passiert einmal nach dem Ändern großer Einstellungen wie Upscaler oder Shader.
+
+<a id="troubleshooting-settings"></a>
+
+## Einstellungen weg oder kaputt
+
+Alle Einstellungen stehen in einer Datei: `%APPDATA%\FrankyRenderer\Settings.ini`. Im Menü zeigt **Profile > Einstellungsdatei > Öffnen** sie an.
+
+- **Sichern:** Führe **Backup Settings.cmd** im Renderer-Ordner aus. Es kopiert die Datei in diesen Ordner.
+- **Wiederherstellen:** Lege eine `Settings.ini` in den Renderer-Ordner und führe **Import Settings.cmd** aus.
+- **Neu anfangen:** Schließe den Player und lösche `Settings.ini`. Der Renderer startet dann mit den Standardeinstellungen.
+
+Mehr unter [Einstellungen sichern und wiederherstellen](DE-Profiles.md#einstellungen-sichern-und-wiederherstellen).
+
+<a id="troubleshooting-rtx-hdr"></a>
+
+## RTX VSR läuft, RTX Video HDR nicht
+
+1. Prüfe RTX-GPU, Treiber und den Schalter **RTX Video HDR** in der NVIDIA App.
+2. Schalte Windows HDR für den richtigen Bildschirm ein und spiele einen SDR-Clip ab. Prüfe **RTX Video HDR** im HDR-Menü des Renderers.
+3. Lies die ganze Zeile **RTX Video** in Strg+J. **HDR extension** heißt, die Anfrage an den Treiber ist fehlgeschlagen. **HDR white validation** heißt, die Prüfung beim Start ist fehlgeschlagen. VSR kann trotzdem weiterlaufen. Nennt die Meldung Eingabegröße oder Format, teste einen zweiten Clip.
+
+<a id="troubleshooting-ctrl-j"></a>
+
+## Was Strg+J verrät
+
+| Zeile | Was sie verrät |
+| --- | --- |
+| **Drops** | Bilder, die zu spät kamen. Steigen sie während der Wiedergabe, ruckelt es. |
+| **Render** | GPU-Zeit pro Bild. Sie sollte deutlich unter der Zeit pro Bild bleiben. |
+| **Output** | Format und Bittiefe zum Bildschirm sowie der HDR-Weg. |
+| **GPU** | Welche Grafikkarte rendert. Wichtig bei Laptops. |
+| **Transfer** | **CPU memory → GPU upload** oder **D3D11 texture (GPU direct)**. Das entscheidet der Decoder. |
+| **RTX Video** | Ob VSR oder RTX Video HDR läuft und warum nicht. |
+| **Clock** | Wie weit die Audio-Uhr abweicht. Der Wert pendelt sich nach einigen Sekunden ein. |
+
+Metadaten der Quelle wie HDR oder Dolby Vision beschreiben die Datei. Ob HDR wirklich beim Bildschirm ankommt, zeigen **Output**, Windows HDR und die Anzeige des Bildschirms selbst.
+
+<a id="troubleshooting-report"></a>
 
 ## Diagnosebericht speichern
 
-Aktiviere unter **Allgemein > Diagnose** das **Diagnoseprotokoll**. Starte den Player neu, reproduziere das Problem und wähle **Bericht speichern**. Die Protokollierung gilt für einen Playerstart. Hänge den Bericht nach Prüfung privater Pfade an das GitHub-Issue an. Gib außerdem Build-ID, Player-Version, Decoder, GPU und die Schritte zum Nachstellen an. [Fehler melden](https://github.com/mryx007/FrankyRenderer/issues)
+Schalte unter **Allgemein > Diagnose** das **Diagnoseprotokoll** ein. Starte den Player neu, stelle das Problem nach und wähle **Bericht speichern**. Die Aufzeichnung gilt für einen Playerstart. Prüfe den Bericht vor dem Anhängen auf private Pfade. Gib Build-ID, Playerversion, Decoder, GPU und die Schritte zum Nachstellen an. [Fehler melden](https://github.com/mryx007/FrankyRenderer/issues)
