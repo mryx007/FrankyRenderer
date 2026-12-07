@@ -9,6 +9,7 @@ the tool with `src/Tests/build_file_playback_tests.cmd`.
 | `--scenarios` | Player sequences: fullscreen controls while paused, window size, zoom and pan, Ctrl+J, rotation, display change, frame step, seeking, stop and start. The picture is checked after every step. |
 | `--replay REPORT` | Replays the player calls in a diagnostic report's log, in order and with the same gaps, using the report's settings (display mode and HDR switches off). `--session N` picks an older renderer session. |
 | `--player-matrix` | `--scenarios` for every file in `src/Tests/player_matrix.json` (software decoding where it takes another path), four at a time, plus a summary. |
+| `--soak N` | Opens, plays and closes the file (and every `--also FILE`) N times in one process, as PotPlayer does, and fails when GPU memory, private memory, handles, threads, GDI/USER objects or render time keep growing. |
 | `--warp` | Renders on the Windows software adapter (WARP), a second driver besides the local GPU. |
 | `--between DLL` | Puts a subtitle filter DLL (DirectVobSub, VSFilterMod, XySubFilter) into the graph unregistered, as in the report's graph, and checks that the first picture is not upside down against the same picture without it. |
 | `--dll AX` | Uses another `FrankyRenderer.ax`, for example an older build or a release, to compare. |

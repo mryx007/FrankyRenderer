@@ -18,6 +18,9 @@
 #include <windows.h>
 #include <dshow.h>
 #include <dvdmedia.h>
+#include <dxgi1_4.h>
+#include <psapi.h>
+#include <tlhelp32.h>
 #include <d3d9.h>
 #include <dxva2api.h>
 #include <evr9.h>
@@ -32,12 +35,15 @@
 #include <cstdio>
 #include <cwchar>
 #include <fstream>
+#include <functional>
 #include <sstream>
 #include <string>
 #include <vector>
 #pragma comment(lib, "strmiids.lib")
 #pragma comment(lib, "ole32.lib")
 #pragma comment(lib, "user32.lib")
+#pragma comment(lib, "dxgi.lib")
+#pragma comment(lib, "psapi.lib")
 
 using Microsoft::WRL::ComPtr;
 
@@ -429,6 +435,287 @@ static std::string Scenarios(long width, long height, long videoW, long videoH)
     return text;
 }
 
+// What this process holds: grows from round to round when the renderer
+// leaves something behind on close (a player like PotPlayer opens many files
+// in one process).
+struct Holdings
+{
+    double gpuMb = 0, privateMb = 0;
+    DWORD handles = 0, threads = 0, gdi = 0, user = 0;
+};
+
+static Holdings Measure()
+{
+    Holdings h;
+    ComPtr<IDXGIFactory1> factory;
+    ComPtr<IDXGIAdapter1> adapter;
+    ComPtr<IDXGIAdapter3> adapter3;
+    if (SUCCEEDED(CreateDXGIFactory1(IID_PPV_ARGS(&factory))))
+        for (UINT i = 0; factory->EnumAdapters1(i, &adapter) == S_OK; ++i, adapter.Reset())
+            if (SUCCEEDED(adapter.As(&adapter3)))
+            {
+                DXGI_QUERY_VIDEO_MEMORY_INFO local = {}, shared = {};
+                adapter3->QueryVideoMemoryInfo(0, DXGI_MEMORY_SEGMENT_GROUP_LOCAL, &local);
+                adapter3->QueryVideoMemoryInfo(0, DXGI_MEMORY_SEGMENT_GROUP_NON_LOCAL, &shared);
+                h.gpuMb += (local.CurrentUsage + shared.CurrentUsage) / 1048576.0;
+            }
+    PROCESS_MEMORY_COUNTERS_EX memory = {};
+    GetProcessMemoryInfo(GetCurrentProcess(), reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memory), sizeof(memory));
+    h.privateMb = memory.PrivateUsage / 1048576.0;
+    GetProcessHandleCount(GetCurrentProcess(), &h.handles);
+    h.gdi = GetGuiResources(GetCurrentProcess(), GR_GDIOBJECTS);
+    h.user = GetGuiResources(GetCurrentProcess(), GR_USEROBJECTS);
+    const HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+    THREADENTRY32 thread = {sizeof(thread)};
+    for (BOOL more = Thread32First(snapshot, &thread); more; more = Thread32Next(snapshot, &thread))
+        h.threads += thread.th32OwnerProcessID == GetCurrentProcessId();
+    CloseHandle(snapshot);
+    return h;
+}
+
+// One file opened, played and closed again, as a player does it.
+struct RoundResult
+{
+    unsigned long long frames = 0;
+    double cpuMs = 0, gpuMs = 0, playingGpuMb = 0;
+    int dropped = 0;
+    HRESULT result = S_OK;
+};
+
+static RoundResult PlayOnce(const std::wstring& file,
+                            const std::wstring& lav,
+                            const std::wstring& renderer,
+                            LAVHWAccel accel,
+                            HWND host,
+                            double place,
+                            DWORD milliseconds)
+{
+    RoundResult round;
+    ComPtr<IGraphBuilder> graph;
+    Check(CoCreateInstance(CLSID_FilterGraph, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&graph)), "graph");
+    {
+        auto source = Create(lav + L"LAVSplitter.ax", CLSID_LAVSplitterSource, "LAV Splitter Source");
+        auto video = Create(lav + L"LAVVideo.ax", CLSID_LAVVideo, "LAV Video");
+        auto franky = Create(renderer, CLSID_FrankyRenderer, "FrankyRenderer");
+        ComPtr<ILAVFSettings> splitterSettings;
+        if (SUCCEEDED(source.As(&splitterSettings)))
+            splitterSettings->SetRuntimeConfig(TRUE);
+        ComPtr<ILAVVideoSettings> videoSettings;
+        Check(video.As(&videoSettings), "LAV Video settings");
+        videoSettings->SetRuntimeConfig(TRUE);
+        videoSettings->SetHWAccel(accel);
+        Check(graph->AddFilter(source.Get(), L"LAV Splitter Source"), "add source");
+        ComPtr<IFileSourceFilter> load;
+        Check(source.As(&load), "file source");
+        Check(load->Load(file.c_str(), nullptr), "open file");
+        Check(graph->AddFilter(video.Get(), L"LAV Video Decoder"), "add decoder");
+        Check(graph->AddFilter(franky.Get(), L"FrankyRenderer"), "add renderer");
+        Check(graph->ConnectDirect(FindPin(source.Get(), PINDIR_OUTPUT, &MEDIATYPE_Video).Get(),
+                                   FindPin(video.Get(), PINDIR_INPUT, nullptr).Get(),
+                                   nullptr),
+              "connect decoder");
+        Check(graph->ConnectDirect(FindPin(video.Get(), PINDIR_OUTPUT, nullptr).Get(),
+                                   FindPin(franky.Get(), PINDIR_INPUT, nullptr).Get(),
+                                   nullptr),
+              "connect renderer");
+        RECT client;
+        GetClientRect(host, &client);
+        ComPtr<IVideoWindow> window;
+        Check(graph.As(&window), "video window");
+        window->put_Owner(reinterpret_cast<OAHWND>(host));
+        window->put_WindowStyle(WS_CHILD | WS_CLIPSIBLINGS | WS_CLIPCHILDREN);
+        window->SetWindowPosition(0, 0, client.right, client.bottom);
+        ComPtr<IExFilterConfig> config;
+        Check(franky.As(&config), "renderer host interface");
+        config->Flt_SetBool("statsEnable", true);
+        ComPtr<IPlaceboDiagnostics> diagnostics;
+        Check(franky.As(&diagnostics), "renderer diagnostics");
+        ComPtr<IMediaControl> control;
+        ComPtr<IMediaSeeking> seeking;
+        ComPtr<IMediaEventEx> events;
+        graph.As(&control);
+        graph.As(&seeking);
+        graph.As(&events);
+        LONGLONG duration = 0, position = 0;
+        seeking->GetDuration(&duration);
+        position = static_cast<LONGLONG>(duration * place / 100);
+        seeking->SetPositions(&position, AM_SEEKING_AbsolutePositioning, nullptr, AM_SEEKING_NoPositioning);
+        Check(control->Run(), "play");
+        Pump(milliseconds, events.Get());
+        PlaceboDiagnostics after;
+        diagnostics->GetDiagnostics(&after);
+        round.frames = after.frames;
+        round.playingGpuMb = Measure().gpuMb;
+        round.result = after.result;
+        const auto text = StatisticsText(config.Get());
+        if (const auto at = text.find(L"Render: "); at != std::wstring::npos)
+            swscanf_s(text.c_str() + at, L"Render: %lf ms CPU · %lf ms GPU", &round.cpuMs, &round.gpuMs);
+        if (const auto at = text.find(L"Drops: "); at != std::wstring::npos)
+            swscanf_s(text.c_str() + at, L"Drops: %d", &round.dropped);
+        control->Stop();
+        window->put_Visible(OAFALSE);
+        window->put_Owner(0);
+        // Players take the filters out of the graph before letting it go.
+        graph->RemoveFilter(franky.Get());
+        graph->RemoveFilter(video.Get());
+        graph->RemoveFilter(source.Get());
+    }
+    graph.Reset();
+    CoFreeUnusedLibraries();
+    return round;
+}
+
+// Opens and closes the files ROUNDS times in this one process and reports
+// whether memory, handles, threads or render time keep growing.
+static int Soak(const std::vector<std::wstring>& files,
+                const std::wstring& lav,
+                const std::wstring& renderer,
+                LAVHWAccel accel,
+                int rounds,
+                double place,
+                double seconds)
+{
+    WNDCLASSW cls = {};
+    cls.lpfnWndProc = DefWindowProcW;
+    cls.hInstance = GetModuleHandleW(nullptr);
+    cls.lpszClassName = L"FrankyFileSoak";
+    cls.hbrBackground = static_cast<HBRUSH>(GetStockObject(BLACK_BRUSH));
+    RegisterClassW(&cls);
+    HWND host = CreateWindowExW(0,
+                                cls.lpszClassName,
+                                L"FrankyRenderer open and close check",
+                                WS_OVERLAPPEDWINDOW | WS_VISIBLE,
+                                40,
+                                40,
+                                1280,
+                                720,
+                                nullptr,
+                                nullptr,
+                                cls.hInstance,
+                                nullptr);
+    printf("%d rounds over %zu file(s), %.1f s each\n\n", rounds, files.size(), seconds);
+    printf("%5s %-28s %7s %8s %8s %8s %7s %7s %5s %5s %8s %8s %6s\n",
+           "round",
+           "file",
+           "frames",
+           "GPU play",
+           "GPU MB",
+           "priv MB",
+           "handles",
+           "threads",
+           "GDI",
+           "USER",
+           "CPU ms",
+           "GPU ms",
+           "drops");
+    std::vector<Holdings> held;
+    std::vector<RoundResult> played;
+    bool failed = false;
+    for (int i = 0; i < rounds; ++i)
+    {
+        const auto& file = files[i % files.size()];
+        const auto round = PlayOnce(file, lav, renderer, accel, host, place, DWORD(seconds * 1000));
+        Pump(300, nullptr);
+        const auto now = Measure();
+        held.push_back(now);
+        played.push_back(round);
+        const auto name = Utf8(file.substr(file.find_last_of(L"\\/") + 1));
+        printf("%5d %-28.28s %7llu %8.0f %8.0f %8.0f %7lu %7lu %5lu %5lu %8.2f %8.2f %6d\n",
+               i + 1,
+               name.c_str(),
+               round.frames,
+               round.playingGpuMb,
+               now.gpuMb,
+               now.privateMb,
+               now.handles,
+               now.threads,
+               now.gdi,
+               now.user,
+               round.cpuMs,
+               round.gpuMs,
+               round.dropped);
+        if (!round.frames || FAILED(round.result))
+        {
+            printf("FAIL round %d: no playback (%08lX)\n", i + 1, static_cast<unsigned long>(round.result));
+            failed = true;
+        }
+    }
+    DestroyWindow(host);
+    // After warming up (shader cache, first allocations) the values must stay
+    // flat: compare the second fifth with the last fifth of the rounds.
+    const size_t fifth = std::max<size_t>(1, held.size() / 5);
+    if (held.size() >= 10)
+    {
+        // The lowest value: pools that come and go do not count, a leak
+        // raises the floor.
+        const auto average = [&](size_t from, auto value)
+        {
+            double lowest = value(from);
+            for (size_t i = from; i < from + fifth; ++i)
+                lowest = std::min(lowest, value(i));
+            return lowest;
+        };
+
+        struct Limit
+        {
+            const char* what;
+            double limit;
+            std::function<double(size_t)> value;
+        };
+
+        const Limit checks[] = {
+            {"GPU memory (MB)", 64, [&](size_t i) { return held[i].gpuMb; }},
+            {"private memory (MB)", 64, [&](size_t i) { return held[i].privateMb; }},
+            {"handles", 50, [&](size_t i) { return double(held[i].handles); }},
+            {"threads", 4, [&](size_t i) { return double(held[i].threads); }},
+            {"GDI objects", 20, [&](size_t i) { return double(held[i].gdi); }},
+            {"USER objects", 20, [&](size_t i) { return double(held[i].user); }},
+        };
+        printf(
+            "\nGrowth from rounds %zu-%zu to %zu-%zu:\n", fifth + 1, 2 * fifth, held.size() - fifth + 1, held.size());
+        for (const auto& c : checks)
+        {
+            const double early = average(fifth, c.value), late = average(held.size() - fifth, c.value);
+            printf("  %-20s %10.1f -> %10.1f\n", c.what, early, late);
+            if (late - early > c.limit)
+            {
+                printf("FAIL %s grows by %.1f\n", c.what, late - early);
+                failed = true;
+            }
+        }
+        // Render time of the same file early and late.
+        for (size_t f = 0; f < files.size(); ++f)
+        {
+            double early = 0, late = 0;
+            int earlyCount = 0, lateCount = 0;
+            for (size_t i = fifth; i < held.size(); ++i)
+                if (i % files.size() == f && played[i].gpuMs > 0)
+                {
+                    if (i < 2 * fifth + files.size())
+                        early += played[i].gpuMs + played[i].cpuMs, ++earlyCount;
+                    else if (i >= held.size() - fifth - files.size())
+                        late += played[i].gpuMs + played[i].cpuMs, ++lateCount;
+                }
+            if (earlyCount && lateCount)
+            {
+                early /= earlyCount;
+                late /= lateCount;
+                const auto name = Utf8(files[f].substr(files[f].find_last_of(L"\\/") + 1));
+                printf("  render %-.28s %6.2f -> %6.2f ms\n", name.c_str(), early, late);
+                if (late > early * 1.5 + 1)
+                {
+                    printf("FAIL render time grows for %s\n", name.c_str());
+                    failed = true;
+                }
+            }
+        }
+    }
+    if (failed)
+        return 1;
+    printf("\nPASS open and close: %d rounds, nothing grows\n", rounds);
+    return 0;
+}
+
 int wmain(int argc, wchar_t** argv)
 {
     setvbuf(stdout, nullptr, _IONBF, 0);
@@ -443,6 +730,8 @@ int wmain(int argc, wchar_t** argv)
     std::wstring file, renderer = Folder(executable) + L"FrankyRenderer.ax",
                        lav = Folder(executable) + L"..\\..\\deps\\lavfilters\\";
     std::vector<double> places = {10, 50, 90};
+    std::vector<std::wstring> also;
+    int soak = 0;
     double seconds = 3;
     bool pauseRedraw = false, scenarios = false, stillOnly = false;
     int slot = -1;
@@ -489,6 +778,10 @@ int wmain(int argc, wchar_t** argv)
                 next += *next == L',';
             }
         }
+        else if (a == L"--soak" && more)
+            soak = _wtoi(argv[++i]);
+        else if (a == L"--also" && more)
+            also.push_back(argv[++i]);
         else
             file = a;
     }
@@ -498,6 +791,11 @@ int wmain(int argc, wchar_t** argv)
         return 2;
     }
     Check(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED), "COM");
+    if (soak > 0)
+    {
+        also.insert(also.begin(), file);
+        return Soak(also, lav, renderer, accel, soak, places.front(), seconds);
+    }
 
     auto source = Create(lav + L"LAVSplitter.ax", CLSID_LAVSplitterSource, "LAV Splitter Source");
     auto video = Create(lav + L"LAVVideo.ax", CLSID_LAVVideo, "LAV Video");

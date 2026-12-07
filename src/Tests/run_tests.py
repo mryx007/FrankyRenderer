@@ -77,6 +77,11 @@ def main():
     parser.add_argument('--between', metavar='DLL',
                         help='with --play: a subtitle filter DLL (DirectVobSub, VSFilterMod, XySubFilter) as in the '
                              "report's graph, unregistered; also checks the picture is not upside down")
+    parser.add_argument('--soak', type=int, metavar='ROUNDS',
+                        help='with --play: open, play and close ROUNDS times in one process (as PotPlayer does) and '
+                             'check memory, handles, threads and render time do not grow')
+    parser.add_argument('--also', action='append', default=[], metavar='FILE',
+                        help='with --soak: more files, opened in turn')
     parser.add_argument('--warp', action='store_true',
                         help='with --play: render on the Windows software adapter (WARP), a second driver')
     parser.add_argument('--player-matrix', action='store_true',
@@ -102,6 +107,9 @@ def main():
         playing += ['--pause-redraw'] if options.pause_redraw else []
         playing += ['--scenarios'] if options.scenarios else []
         playing += ['--slot', str(options.slot)] if options.slot is not None else []
+        playing += ['--soak', str(options.soak)] if options.soak else []
+        for extra in options.also:
+            playing += ['--also', str(pathlib.Path(extra).resolve())]
         playing += ['--between', str(pathlib.Path(options.between).resolve())] if options.between else []
         playing += ['--dll', str(pathlib.Path(options.dll).resolve())] if options.dll else []
         if options.warp and not options.hw:
@@ -196,6 +204,8 @@ def main():
                 if options.replay:
                     timeout = 90 + sum(int(step.split()[1]) / 1000 + .5 if step.startswith('wait') else 1.5
                                        for step in steps)
+                if options.soak:
+                    timeout = 60 + options.soak * (options.seconds + 3)
                 if options.warp:
                     timeout *= 4
             # AddressSanitizer is up to six times slower in pixel loops.
