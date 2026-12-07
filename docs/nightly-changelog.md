@@ -4,5 +4,6 @@
 - You can now choose any UI colors you want.
 - Ctrl+J shows the audio format and the video and file bitrate.
 - Less stutter on the first start after an update.
+- Dolby Vision Profile 7: no green picture when paused in fullscreen ([#76](https://github.com/mryx007/FrankyRenderer/issues/76)).
 - Ctrl+J shows the scene brightness from Dolby Vision and HDR10+ ([#74](https://github.com/mryx007/FrankyRenderer/issues/74)).
 - Odd-width videos with software decoding: correct aspect ratio with black bar cropping, video size and screenshots (1.2.5).

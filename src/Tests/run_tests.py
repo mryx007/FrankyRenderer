@@ -54,6 +54,8 @@ def main():
     parser.add_argument('--at', help='with --play: places in percent, e.g. 10,50,90')
     parser.add_argument('--seconds', type=float, default=3, help='with --play: seconds at each place')
     parser.add_argument('--hw', choices=('d3d11', 'dxva2', 'none'), help='with --play: LAV hardware decoding')
+    parser.add_argument('--pause-redraw', action='store_true',
+                        help='with --play: pause and redraw like a player showing its controls (issue 76)')
     parser.add_argument('--crop', action='store_true',
                         help='with --play: black bars on and cropped (in the disposable test settings only)')
     parser.add_argument('--sanitize', action='store_true',
@@ -70,6 +72,7 @@ def main():
         playing = [options.play, '--seconds', str(options.seconds)]
         playing += ['--at', options.at] if options.at else []
         playing += ['--hw', options.hw] if options.hw else []
+        playing += ['--pause-redraw'] if options.pause_redraw else []
     elif options.crop:
         parser.error('--crop goes with --play.')
     if options.test != 'test_filter' and (forwarded or options.package):

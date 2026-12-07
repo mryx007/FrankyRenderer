@@ -4499,14 +4499,15 @@ void PlaceboBackend::SetGeometry(const RECT& source, const RECT& target)
     }
     if (s.valid)
     {
-        const auto saved = s.image;
-        s.Describe(s.description);
-        for (int i = 0; i < saved.num_planes; i++)
-            s.image.planes[i] = saved.planes[i];
-        s.image.field = saved.field;
-        s.image.first_field = saved.first_field;
-        s.image.prev = saved.prev;
-        s.image.next = saved.next;
+        // Only the crop follows the new rectangle. Describing the held picture
+        // anew from its media type undid what the import set after Describe:
+        // a paused Dolby Vision picture lost its third plane and turned green
+        // (issue 76). A new RTX key makes RTX scale the new crop.
+        s.image.crop =
+            IsRectEmpty(&source)
+                ? pl_rect2df{0, 0, float(s.description.width), float(s.description.height)}
+                : pl_rect2df{float(source.left), float(source.top), float(source.right), float(source.bottom)};
+        s.rtxKey = (uint64_t(1) << 63) | (++s.rtxSerial << 2);
         if (s.mixing)
             for (auto& f : s.mixFrames)
                 f.crop = s.image.crop;

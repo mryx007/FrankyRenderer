@@ -220,6 +220,7 @@ int wmain(int argc, wchar_t** argv)
                        lav = Folder(executable) + L"..\\..\\deps\\lavfilters\\";
     std::vector<double> places = {10, 50, 90};
     double seconds = 3;
+    bool pauseRedraw = false;
     LAVHWAccel accel = HWAccel_D3D11;
     for (int i = 1; i < argc; ++i)
     {
@@ -229,6 +230,8 @@ int wmain(int argc, wchar_t** argv)
             renderer = argv[++i];
         else if (a == L"--lav" && more)
             lav = std::wstring(argv[++i]) + L"\\";
+        else if (a == L"--pause-redraw")
+            pauseRedraw = true;
         else if (a == L"--seconds" && more)
             seconds = _wtof(argv[++i]);
         else if (a == L"--hw" && more)
@@ -347,6 +350,47 @@ int wmain(int argc, wchar_t** argv)
         diagnostics->GetDiagnostics(&after);
         // Ctrl+J first: the still image is drawn off screen, and the
         // statistics would then briefly describe that drawing.
+        if (pauseRedraw)
+        {
+            // Issue 76: pause, then the player shows its controls and asks for
+            // redraws with the same window position (MPC-HC fullscreen).
+            const auto playing = Look(picture.Get());
+            printf("Playing: average R %.0f G %.0f B %.0f, black %.0f%%\n",
+                   playing.red,
+                   playing.green,
+                   playing.blue,
+                   playing.black * 100);
+            Check(control->Pause(), "pause");
+            Pump(400, events.Get());
+            for (int i = 0; i < 6; ++i)
+            {
+                window->SetWindowPosition(0, 0, client.right, client.bottom);
+                // MPC-HC sends a new video rectangle when its fullscreen
+                // controls appear (issue 76: the held picture lost a plane).
+                const long inset = i % 2 ? 40 : 0;
+                picture->SetDestinationPosition(inset, 0, client.right - 2 * inset, client.bottom);
+                config->Flt_SetBool("cmd_redraw", true);
+                Pump(250, events.Get());
+                const auto paused = Look(picture.Get());
+                printf("Paused redraw %d: average R %.0f G %.0f B %.0f, black %.0f%%\n",
+                       i,
+                       paused.red,
+                       paused.green,
+                       paused.blue,
+                       paused.black * 100);
+                if ((playing.black < .9 && paused.black > .98) || std::abs(paused.red - playing.red) +
+                                                                          std::abs(paused.green - playing.green) +
+                                                                          std::abs(paused.blue - playing.blue) >
+                                                                      30)
+                {
+                    printf("FAIL paused redraw %d lost the picture\n", i);
+                    failed = true;
+                }
+            }
+            picture->SetDefaultDestinationPosition();
+            Check(control->Run(), "resume");
+            Pump(1000, events.Get());
+        }
         const auto text = StatisticsText(config.Get());
         const auto look = Look(picture.Get());
         printf("\n== at %.0f%% (%.1f s): %llu new frames, result %08lX\n",
