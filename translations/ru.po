@@ -5,109 +5,115 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FrankyRenderer\n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Alex Skb <skbalex@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/frankyrenderer/"
 "settings-menu/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"PO-Revision-Date: 2026-12-07 22:51+0000\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "General"
-msgstr ""
+msgstr "Общие"
 
 #. Category description
 msgid ""
 "Output precision, display mode switching, background and image analysis."
-msgstr ""
+msgstr "Точность вывода, переключение режима дисплея, фон и анализ изображения."
 
 #. Tab (General)
 #. Section heading (General)
 #. Setting name (Shortcuts > )
 msgid "Output"
-msgstr ""
+msgstr "Вывод"
 
 #. Tab (General)
 msgid "Background"
-msgstr ""
+msgstr "Фон"
 
 #. Tab (General)
 msgid "Appearance"
-msgstr ""
+msgstr "Оформление"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "Output Texture Format"
-msgstr ""
+msgstr "Формат выходной текстуры"
 
 #. Setting description (General > Output > Output Texture Format)
 msgid ""
 "Precision of the final output texture. Auto: 8-bit when the display receives "
 "8 bits, otherwise 10-bit."
 msgstr ""
+"Точность итоговой выходной текстуры. Авто: 8 бит, если дисплей принимает 8 "
+"бит, иначе 10 бит."
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
 msgid "Auto (Display)"
-msgstr ""
+msgstr "Авто (дисплей)"
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
 msgid "8-bit Integer (SDR)"
-msgstr ""
+msgstr "8-битное целое (SDR)"
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
 msgid "Prefer 10-bit Integer"
-msgstr ""
+msgstr "Предпочитать 10-битное целое"
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
 msgid "Prefer 16-bit Float"
-msgstr ""
+msgstr "Предпочитать 16-битное с плавающей точкой"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "RGB Output Levels"
-msgstr ""
+msgstr "Уровни RGB на выходе"
 
 #. Setting description (General > Output > RGB Output Levels)
 msgid "Match the RGB range used by the display and GPU driver."
-msgstr ""
+msgstr "Сопоставить диапазон RGB, используемый дисплеем и драйвером ГП."
 
 #. Choice (General > Output > RGB Output Levels)
 #. Setting name (Shortcuts > )
 msgid "Auto (Output)"
-msgstr ""
+msgstr "Авто (вывод)"
 
 #. Choice (General > Output > RGB Output Levels)
 #. Setting name (Shortcuts > )
 msgid "PC Levels (0–255)"
-msgstr ""
+msgstr "Уровни ПК (0–255)"
 
 #. Choice (General > Output > RGB Output Levels)
 #. Setting name (Shortcuts > )
 msgid "TV Levels (16–235)"
-msgstr ""
+msgstr "Уровни ТВ (16–235)"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "Dither Target Bit Depth"
-msgstr ""
+msgstr "Целевая битовая глубина дизеринга"
 
 #. Setting description (General > Output > Dither Target Bit Depth)
 msgid "Dither to the actual output precision; Auto follows the output texture."
 msgstr ""
+"Дизеринг до фактической точности вывода; «Авто» следует за выходной "
+"текстурой."
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "Auto (Output Texture)"
-msgstr ""
+msgstr "Авто (выходная текстура)"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
@@ -147,181 +153,210 @@ msgstr ""
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "CPU Queue"
-msgstr ""
+msgstr "Очередь ЦП"
 
 #. Setting description (General > Output > CPU Queue)
 msgid ""
 "Decoded pictures kept ready. More smooths over decoder hiccups but uses more "
 "memory."
 msgstr ""
+"Декодированные изображения, удерживаемые наготове. Большее значение "
+"сглаживает сбои декодера, но расходует больше памяти."
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "GPU Queue"
-msgstr ""
+msgstr "Очередь ГП"
 
 #. Setting description (General > Output > GPU Queue)
 msgid "Pictures Smooth Motion uploads ahead. More uses more video memory."
 msgstr ""
+"Изображения, которые «Плавное движение» загружает заранее. Большее значение "
+"расходует больше видеопамяти."
 
 #. Section heading (General)
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
 msgid "Image Analysis"
-msgstr ""
+msgstr "Анализ изображения"
 
 #. Setting description (General > Image Analysis > Image Analysis)
 msgid ""
 "Waveform, histogram, RGB parade, false color and gray ramp, before or after "
 "color mapping, without subtitles."
 msgstr ""
+"Осциллограмма, гистограмма, RGB-парад, ложные цвета и серая шкала, до или "
+"после цветового преобразования, без субтитров."
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
 msgid "Statistics Text Size (%)"
-msgstr ""
+msgstr "Размер текста статистики (%)"
 
 #. Setting description (General > Image Analysis > Statistics Text Size (%))
 msgid "Size of the Ctrl+J statistics. 100 is the automatic size."
-msgstr ""
+msgstr "Размер статистики по Ctrl+J. 100 — автоматический размер."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )
 msgid "Display Mode"
-msgstr ""
+msgstr "Режим дисплея"
 
 #. Section description (General > Display Mode)
 msgid ""
 "Switches the display to a listed mode matching the video frame rate in "
 "fullscreen and restores it when leaving fullscreen or stopping."
 msgstr ""
+"Переключает дисплей в указанный режим, соответствующий частоте кадров видео, "
+"в полноэкранном режиме и восстанавливает его при выходе из полноэкранного "
+"режима или остановке."
 
 #. Setting name (General > Display Mode)
 #. Setting name (Shortcuts > )
 msgid "Switch Display Mode in Fullscreen"
-msgstr ""
+msgstr "Переключать режим дисплея в полноэкранном режиме"
 
 #. Setting description (General > Display Mode > Switch Display Mode in Fullscreen)
 msgid ""
 "Uses the listed mode whose refresh rate is the lowest whole multiple of the "
 "frame rate. Only for this display."
 msgstr ""
+"Использует указанный режим, частота обновления которого является наименьшим "
+"целым кратным частоты кадров. Только для этого дисплея."
 
 #. Setting name (General > Display Mode)
 msgid "Allowed Modes"
-msgstr ""
+msgstr "Разрешённые режимы"
 
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
 "59 mean 23.976, 29.97 and 59.94 Hz."
 msgstr ""
+"Через запятую, например 2160p23, или просто 23, чтобы сохранить разрешение. "
+"23, 29 и 59 означают 23,976, 29,97 и 59,94 Гц."
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"
-msgstr ""
+msgstr "например: 2160p23, 2160p24, 2160p60"
 
 #. Input error (General > Display Mode > Allowed Modes)
 msgid ""
 "Enter display modes like 2160p23, 2160p24, 2160p50, 2160p60 or just 23, 24, "
 "60."
 msgstr ""
+"Введите режимы дисплея, например 2160p23, 2160p24, 2160p50, 2160p60, или "
+"просто 23, 24, 60."
 
 #. Setting name (General > Display Mode)
 #. Setting name (Shortcuts > )
 msgid "Pause After Switching (seconds)"
-msgstr ""
+msgstr "Пауза после переключения (секунды)"
 
 #. Setting description (General > Display Mode > Pause After Switching (seconds))
 msgid "Pauses playback while the display resynchronises after a mode change."
 msgstr ""
+"Приостанавливает воспроизведение, пока дисплей пересинхронизируется после "
+"смены режима."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )
 msgid "Background & Transparency"
-msgstr ""
+msgstr "Фон и прозрачность"
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Background Red"
-msgstr ""
+msgstr "Фон — красный"
 
 #. Setting description (General > Background & Transparency > Background Red)
 msgid ""
 "Red channel for uncovered borders and transparent pixels. RGB range: 0 to 1."
 msgstr ""
+"Красный канал для непокрытых краёв и прозрачных пикселей. Диапазон RGB: от 0 "
+"до 1."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Background Green"
-msgstr ""
+msgstr "Фон — зелёный"
 
 #. Setting description (General > Background & Transparency > Background Green)
 msgid ""
 "Green channel for uncovered borders and transparent pixels. RGB range: 0 to "
 "1."
 msgstr ""
+"Зелёный канал для непокрытых краёв и прозрачных пикселей. Диапазон RGB: от 0 "
+"до 1."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Background Blue"
-msgstr ""
+msgstr "Фон — синий"
 
 #. Setting description (General > Background & Transparency > Background Blue)
 msgid ""
 "Blue channel for uncovered borders and transparent pixels. RGB range: 0 to 1."
 msgstr ""
+"Синий канал для непокрытых краёв и прозрачных пикселей. Диапазон RGB: от 0 "
+"до 1."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Background Transparency"
-msgstr ""
+msgstr "Прозрачность фона"
 
 #. Setting description (General > Background & Transparency > Background Transparency)
 msgid ""
 "0 is opaque; 1 is transparent. Changes rendered alpha, not Windows desktop/"
 "window transparency."
 msgstr ""
+"0 — непрозрачный, 1 — прозрачный. Меняет отрисовываемую альфу, а не "
+"прозрачность рабочего стола или окна Windows."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Corner Rounding"
-msgstr ""
+msgstr "Скругление углов"
 
 #. Setting description (General > Background & Transparency > Corner Rounding)
 msgid ""
 "Relative amount of rounded video corners. 0 keeps square corners; 1 applies "
 "the maximum rounding."
 msgstr ""
+"Относительная величина скругления углов видео. 0 оставляет прямые углы; 1 "
+"применяет максимальное скругление."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Skip Target Clearing"
-msgstr ""
+msgstr "Пропускать очистку"
 
 #. Setting description (General > Background & Transparency > Skip Target Clearing)
 msgid ""
 "Skips clearing the borders around the picture. Old pixels may remain there. "
 "Default: Off."
 msgstr ""
+"Пропускает очистку краёв вокруг изображения. Там могут оставаться старые "
+"пиксели. По умолчанию: Выкл."
 
 #. Choice (General > Background & Transparency > Skip Target Clearing)
 #. Choice (General > Background & Transparency > Blend Against Tiles)
 #. Choice (Scaling > Filters > Skip Downscale Anti-Aliasing)
 msgid "Default (Off)"
-msgstr ""
+msgstr "По умолчанию (Выкл)"
 
 #. Choice (General > Background & Transparency > Skip Target Clearing)
 #. Choice (General > Background & Transparency > Blend Against Tiles)
 #. Choice (Processing > Deinterlacing > Algorithm)
 msgid "Off"
-msgstr ""
+msgstr "Выкл"
 
 #. Choice (General > Background & Transparency > Skip Target Clearing)
 #. Choice (General > Background & Transparency > Blend Against Tiles)
 #. Choice (Scaling > Filters > Skip Downscale Anti-Aliasing)
 msgid "On"
-msgstr ""
+msgstr "Вкл"
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
@@ -363,6 +398,8 @@ msgstr ""
 msgid ""
 "Blue channel of the light checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
+"Синий канал светлых плиток шахматного фона. Используется со «Смешивание с "
+"шахматной плиткой»."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
@@ -408,60 +445,62 @@ msgstr ""
 #. Section heading (General)
 #. Setting name (Shortcuts > )
 msgid "Diagnostics"
-msgstr ""
+msgstr "Диагностика"
 
 #. Setting name (General > Diagnostics)
 msgid "Diagnostic Log"
-msgstr ""
+msgstr "Журнал диагностики"
 
 #. Setting description (General > Diagnostics > Diagnostic Log)
 msgid ""
 "Records the next start of the player for a bug report, then turns itself off."
 msgstr ""
+"Записывает следующий запуск плеера для отчёта об ошибке, затем автоматически "
+"отключается."
 
 #. Setting name (General > Diagnostics)
 msgid "Save Report"
-msgstr ""
+msgstr "Сохранить отчёт"
 
 #. Setting description (General > Diagnostics > Save Report)
 msgid "Saves a report for a bug report on the desktop."
-msgstr ""
+msgstr "Cохраняет отчёт об ошибке на рабочем столе."
 
 #. Button (General > Diagnostics > Save Report)
 msgid "Save"
-msgstr ""
+msgstr "Сохранить"
 
 #. Section heading (General)
 msgid "Menu Appearance"
-msgstr ""
+msgstr "Оформление меню"
 
 #. Section description (General > Menu Appearance)
 msgid "Look and behaviour of this settings window. Applies immediately."
-msgstr ""
+msgstr "Внешний вид и поведение этого окна настроек. Применяется немедленно."
 
 #. Setting name (General > Menu Appearance)
 msgid "Theme"
-msgstr ""
+msgstr "Тема"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Indigo"
-msgstr ""
+msgstr "Индиго"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Graphite"
-msgstr ""
+msgstr "Графит"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Midnight"
-msgstr ""
+msgstr "Полночь"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Ocean"
-msgstr ""
+msgstr "Океан"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Light"
-msgstr ""
+msgstr "Светлая"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Night Rose"
@@ -469,35 +508,35 @@ msgstr ""
 
 #. Setting name (General > Menu Appearance)
 msgid "Accent Color"
-msgstr ""
+msgstr "Акцентный цвет"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Violet"
-msgstr ""
+msgstr "Фиолетовый"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Blue"
-msgstr ""
+msgstr "Синий"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Teal"
-msgstr ""
+msgstr "Бирюзовый"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Green"
-msgstr ""
+msgstr "Зелёный"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Orange"
-msgstr ""
+msgstr "Оранжевый"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Pink"
-msgstr ""
+msgstr "Розовый"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Windows"
-msgstr ""
+msgstr "Windows"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Theme Accent"
@@ -550,24 +589,26 @@ msgid ""
 "Language of this settings window. Automatic follows Windows; missing "
 "translations show English."
 msgstr ""
+"Язык этого окна настроек. «Авто» следует за Windows; отсутствующие переводы "
+"отображаются на английском."
 
 #. Choice (General > Menu Appearance > Language)
 #. Menu text; keep %d and %s placeholders
 msgid "Automatic (Windows)"
-msgstr ""
+msgstr "Авто (Windows)"
 
 #. Choice (General > Menu Appearance > Language)
 #. Menu text; keep %d and %s placeholders
 msgid "English"
-msgstr ""
+msgstr "English"
 
 #. Setting name (General > Menu Appearance)
 msgid "Remember Last Page"
-msgstr ""
+msgstr "Запоминать последнюю страницу"
 
 #. Setting description (General > Menu Appearance > Remember Last Page)
 msgid "Opens this window on the page you left."
-msgstr ""
+msgstr "Открывает это окно на странице, на которой вы остановились."
 
 #. Setting name (General > Menu Appearance)
 msgid "Show Sidebar"
@@ -588,398 +629,420 @@ msgstr ""
 #. Category description
 msgid "Image cleanup, field processing, dithering and black bar handling."
 msgstr ""
+"Очистка изображения, обработка полей, дизеринг и работа с чёрными полосами."
 
 #. Tab (Processing)
 msgid "Image Cleanup"
-msgstr ""
+msgstr "Очистка изображения"
 
 #. Tab (Processing)
 msgid "Deinterlacing & Dithering"
-msgstr ""
+msgstr "Деинтерлейсинг и дизеринг"
 
 #. Tab (Processing)
 msgid "Black Bars / Zoom"
-msgstr ""
+msgstr "Чёрные полосы / Масштаб"
 
 #. Section heading (Processing)
 #. Setting name (Processing > Debanding)
 #. Setting name (Shortcuts > )
 msgid "Debanding"
-msgstr ""
+msgstr "Дебандинг"
 
 #. Setting description (Processing > Debanding > Debanding)
 msgid ""
 "Reduce visible steps in smooth gradients. Excessive settings can remove fine "
 "detail."
 msgstr ""
+"Уменьшает видимые ступени на плавных градиентах. Чрезмерные значения могут "
+"удалить мелкие детали."
 
 #. Setting name (Processing > Debanding)
 #. Setting name (Shortcuts > )
 msgid "Iterations"
-msgstr ""
+msgstr "Итерации"
 
 #. Setting description (Processing > Debanding > Iterations)
 msgid "More iterations remove stronger banding; may lose detail."
 msgstr ""
+"Больше итераций устраняют более сильный бандинг, но могут терять детали."
 
 #. Setting name (Processing > Debanding)
 #. Setting name (Shortcuts > )
 msgid "Threshold"
-msgstr ""
+msgstr "Порог"
 
 #. Setting description (Processing > Debanding > Threshold)
 msgid "Difference threshold for detecting banding."
-msgstr ""
+msgstr "Порог разницы для обнаружения бандинга."
 
 #. Setting name (Processing > Debanding)
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 msgid "Radius"
-msgstr ""
+msgstr "Радиус"
 
 #. Setting description (Processing > Debanding > Radius)
 msgid "Search radius in pixels."
-msgstr ""
+msgstr "Радиус поиска в пикселях."
 
 #. Setting name (Processing > Debanding)
 #. Setting name (Shortcuts > )
 msgid "Grain"
-msgstr ""
+msgstr "Зерно"
 
 #. Setting description (Processing > Debanding > Grain)
 msgid "Grain added after debanding."
-msgstr ""
+msgstr "Зерно, добавляемое после дебандинга."
 
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Adaptive Sharpen"
-msgstr ""
+msgstr "Адаптивное повышение резкости"
 
 #. Setting name (Processing > Adaptive Sharpen)
 #. Setting name (Shortcuts > )
 msgid "Enhance Edges and Details"
-msgstr ""
+msgstr "Усиление краёв и деталей"
 
 #. Setting description (Processing > Adaptive Sharpen > Enhance Edges and Details)
 msgid "Apply adaptive sharpening with built-in anti-ringing."
 msgstr ""
+"Применяет адаптивное повышение резкости со встроенным подавлением ореолов."
 
 #. Setting name (Processing > Adaptive Sharpen)
 #. Setting name (Shortcuts > )
 msgid "Strength"
-msgstr ""
+msgstr "Сила"
 
 #. Setting description (Processing > Adaptive Sharpen > Strength)
 msgid "Amount of adaptive sharpening. 0 disables the sharpening effect."
-msgstr ""
+msgstr "Величина адаптивного повышения резкости. 0 отключает эффект."
 
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Deinterlacing"
-msgstr ""
+msgstr "Деинтерлейсинг"
 
 #. Setting name (Processing > Deinterlacing)
 #. Setting name (Processing > Dithering)
 #. Setting name (Shortcuts > )
 msgid "Algorithm"
-msgstr ""
+msgstr "Алгоритм"
 
 #. Setting description (Processing > Deinterlacing > Algorithm)
 msgid "Choose the processing method. Off bypasses this processing stage."
-msgstr ""
+msgstr "Выберите метод обработки. «Выкл» пропускает этот этап обработки."
 
 #. Choice (Processing > Deinterlacing > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Bwdif"
-msgstr ""
+msgstr "Bwdif"
 
 #. Choice (Processing > Deinterlacing > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Yadif"
-msgstr ""
+msgstr "Yadif"
 
 #. Setting name (Processing > Deinterlacing)
 #. Setting name (Shortcuts > )
 msgid "Field Order"
-msgstr ""
+msgstr "Порядок полей"
 
 #. Setting description (Processing > Deinterlacing > Field Order)
 msgid ""
 "Auto follows source flags. Override only if interlaced motion has the wrong "
 "field order."
 msgstr ""
+"«Авто» следует флагам источника. Переопределяйте только если у "
+"чересстрочного движения неверный порядок полей."
 
 #. Choice (Processing > Deinterlacing > Field Order)
 #. Setting name (Shortcuts > )
 msgid "Auto (Source Flags)"
-msgstr ""
+msgstr "Авто (флаги источника)"
 
 #. Choice (Processing > Deinterlacing > Field Order)
 #. Setting name (Shortcuts > )
 msgid "Top Field First"
-msgstr ""
+msgstr "Сначала верхнее поле"
 
 #. Choice (Processing > Deinterlacing > Field Order)
 #. Setting name (Shortcuts > )
 msgid "Bottom Field First"
-msgstr ""
+msgstr "Сначала нижнее поле"
 
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"
-msgstr ""
+msgstr "Дизеринг"
 
 #. Setting description (Processing > Dithering > Algorithm)
 msgid "Error diffusion costs more GPU time."
-msgstr ""
+msgstr "Диффузия ошибки требует больше времени ГП."
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Blue Noise (recommended)"
-msgstr ""
+msgstr "Синий шум (рекомендуется)"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Ordered Dithering"
-msgstr ""
+msgstr "Упорядоченный дизеринг"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Random Dithering"
-msgstr ""
+msgstr "Случайный дизеринг"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Simple"
-msgstr ""
+msgstr "Диффузия ошибки: простая"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: False Floyd-Steinberg"
-msgstr ""
+msgstr "Диффузия ошибки: ложный Флойд–Стейнберг"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Sierra Lite"
-msgstr ""
+msgstr "Диффузия ошибки: Sierra Lite"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Floyd-Steinberg"
-msgstr ""
+msgstr "Диффузия ошибки: Флойд–Стейнберг"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Atkinson"
-msgstr ""
+msgstr "Диффузия ошибки: Аткинсон"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Jarvis-Judice-Ninke"
-msgstr ""
+msgstr "Диффузия ошибки: Джарвис–Джудис–Нинке"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Stucki"
-msgstr ""
+msgstr "Диффузия ошибки: Stucki"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Burkes"
-msgstr ""
+msgstr "Диффузия ошибки: Бёркс"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Sierra 2"
-msgstr ""
+msgstr "Диффузия ошибки: Sierra 2"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Sierra 3"
-msgstr ""
+msgstr "Диффузия ошибки: Sierra 3"
 
 #. Setting name (Processing > Dithering)
 #. Setting name (Shortcuts > )
 msgid "Change Dither for Every Frame"
-msgstr ""
+msgstr "Менять дизеринг для каждого кадра"
 
 #. Setting description (Processing > Dithering > Change Dither for Every Frame)
 msgid "Vary the dither pattern over time instead of keeping a static pattern."
 msgstr ""
+"Изменяет шаблон дизеринга во времени вместо сохранения статичного шаблона."
 
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Detection & Zoom"
-msgstr ""
+msgstr "Обнаружение и масштаб"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Vertical Image Position"
-msgstr ""
+msgstr "Вертикальное положение изображения"
 
 #. Setting description (Processing > Detection & Zoom > Vertical Image Position)
 msgid ""
 "Aligns the image to the top or bottom. With Protect Burned-in Subtitles, "
 "subtitles in the bars stay visible."
 msgstr ""
+"Выравнивает изображение по верху или низу. С включённой «Защитой вшитых "
+"субтитров» субтитры в полосах остаются видимыми."
 
 #. Choice (Processing > Detection & Zoom > Vertical Image Position)
 #. Setting name (Shortcuts > )
 msgid "Center"
-msgstr ""
+msgstr "По центру"
 
 #. Choice (Processing > Detection & Zoom > Vertical Image Position)
 #. Setting name (Shortcuts > )
 msgid "Bottom"
-msgstr ""
+msgstr "Снизу"
 
 #. Choice (Processing > Detection & Zoom > Vertical Image Position)
 #. Setting name (Shortcuts > )
 msgid "Top"
-msgstr ""
+msgstr "Сверху"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Detect Hardcoded Black Bars"
-msgstr ""
+msgstr "Обнаруживать вшитые чёрные полосы"
 
 #. Setting description (Processing > Detection & Zoom > Detect Hardcoded Black Bars)
 msgid "Analyze decoded pixels to find bars encoded into the video."
-msgstr ""
+msgstr "Анализирует декодированные пиксели, чтобы найти полосы, вшитые в видео."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Crop Black Bars"
-msgstr ""
+msgstr "Обрезать чёрные полосы"
 
 #. Setting description (Processing > Detection & Zoom > Crop Black Bars)
 msgid ""
 "Remove detected bars from the active image before fitting or zooming it."
 msgstr ""
+"Удаляет обнаруженные полосы из активного изображения перед его вписыванием "
+"или масштабированием."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Protect Burned-in Subtitles"
-msgstr ""
+msgstr "Защищать вшитые субтитры"
 
 #. Setting description (Processing > Detection & Zoom > Protect Burned-in Subtitles)
 msgid "Temporarily restore bars if they contain visible content."
-msgstr ""
+msgstr "Временно восстанавливает полосы, если они содержат видимое содержимое."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Zoom Mode"
-msgstr ""
+msgstr "Режим масштабирования"
 
 #. Setting description (Processing > Detection & Zoom > Zoom Mode)
 msgid ""
 "Fit keeps all active content. Fill covers the output and can crop image "
 "content."
 msgstr ""
+"«Вписать» сохраняет всё активное содержимое. «Заполнить» покрывает вывод и "
+"может обрезать содержимое изображения."
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
 msgid "Fit (Keep All Content)"
-msgstr ""
+msgstr "Вписать (сохранить всё содержимое)"
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
 msgid "Fill (May Crop Content)"
-msgstr ""
+msgstr "Заполнить (может обрезать содержимое)"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Black Threshold"
-msgstr ""
+msgstr "Порог чёрного"
 
 #. Setting description (Processing > Detection & Zoom > Black Threshold)
 msgid "Maximum detected bar brightness, as a percentage of decoded SDR white."
 msgstr ""
+"Максимальная яркость обнаруживаемой полосы в процентах от декодированного "
+"белого SDR."
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "Scaling"
-msgstr ""
+msgstr "Масштабирование"
 
 #. Category description
 msgid ""
 "Built-in scaling filters, RTX Video Super Resolution and custom filters."
 msgstr ""
+"Встроенные фильтры масштабирования, RTX Video Super Resolution и "
+"пользовательские фильтры."
 
 #. Tab (Scaling)
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Filters"
-msgstr ""
+msgstr "Фильтры"
 
 #. Tab (Scaling)
 msgid "Custom Filters"
-msgstr ""
+msgstr "Пользовательские фильтры"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "RTX Video Super Resolution"
-msgstr ""
+msgstr "RTX Video Super Resolution"
 
 #. Setting description (Scaling > Filters > RTX Video Super Resolution)
 msgid ""
 "Request AI upscaling through the NVIDIA driver. Requires Super Resolution "
 "enabled in the NVIDIA app."
 msgstr ""
+"Запрашивает ИИ-апскейлинг через драйвер NVIDIA. Требуется включённая Super "
+"Resolution в приложении NVIDIA."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Image Upscaler"
-msgstr ""
+msgstr "Пользовательский: апскейлер изображения"
 
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
 "filter for editing."
 msgstr ""
+"Восстанавливает детали изображения при увеличении видео. «Пользовательский» "
+"копирует выбранный фильтр для редактирования."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Use the renderer's default filter."
-msgstr ""
+msgstr "Использовать фильтр рендерера по умолчанию."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
-msgstr ""
+msgstr "Без фильтра, только базовая выборка текстуры ГП"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Configure a custom filter using the controls below."
-msgstr ""
+msgstr "Настроить пользовательский фильтр с помощью элементов ниже."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Nearest-neighbour (box) sampling (very fast)"
-msgstr ""
+msgstr "Выборка по ближайшему соседу (box) (очень быстро)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Bilinear sampling (very fast)"
-msgstr ""
+msgstr "Билинейная выборка (очень быстро)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Aspect-ratio preserving nearest neighbour sampling (very fast)"
-msgstr ""
+msgstr "Выборка по ближайшему соседу с сохранением пропорций (очень быстро)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Bicubic interpolation (fast)"
-msgstr ""
+msgstr "Бикубическая интерполяция (быстро)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
@@ -1003,19 +1066,19 @@ msgstr ""
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "EWA Lanczos (Jinc) reconstruction (slow)"
-msgstr ""
+msgstr "Восстановление EWA-Ланцоша (Jinc) (медленно)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Sharpened version of ewa_lanczos (slow)"
-msgstr ""
+msgstr "Заострённая версия ewa_lanczos (медленно)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Very sharp version of ewa_lanczos, with anti-ringing (very slow)"
-msgstr ""
+msgstr "Очень резкая версия ewa_lanczos с подавлением ореолов (очень медленно)"
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
