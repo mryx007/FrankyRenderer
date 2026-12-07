@@ -10,6 +10,7 @@ the tool with `src/Tests/build_file_playback_tests.cmd`.
 | `--replay REPORT` | Replays the player calls in a diagnostic report's log, in order and with the same gaps, using the report's settings (display mode and HDR switches off). `--session N` picks an older renderer session. |
 | `--player-matrix` | `--scenarios` for every file in `src/Tests/player_matrix.json` (software decoding where it takes another path), four at a time, plus a summary. |
 | `--warp` | Renders on the Windows software adapter (WARP), a second driver besides the local GPU. |
+| `--between DLL` | Puts a subtitle filter DLL (DirectVobSub, VSFilterMod, XySubFilter) into the graph unregistered, as in the report's graph, and checks that the first picture is not upside down against the same picture without it. |
 | `--dll AX` | Uses another `FrankyRenderer.ax`, for example an older build or a release, to compare. |
 
 After each step the check fails when a paused picture turns flat or black or

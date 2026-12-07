@@ -17,6 +17,7 @@
 // run_tests.py --replay takes from a reporter's log, in the player's order.
 #include <windows.h>
 #include <dshow.h>
+#include <dvdmedia.h>
 #include <d3d9.h>
 #include <dxva2api.h>
 #include <evr9.h>
@@ -80,6 +81,18 @@ static std::wstring FullPath(const std::wstring& path)
 }
 
 // A filter from a DLL that is not registered: its class factory directly.
+// Subtitle streams of LAV Splitter (MEDIATYPE_Subtitle of the MPC sources).
+static constexpr GUID MEDIATYPE_SubtitleStream = {
+    0xe487eb08, 0x6b26, 0x4be9, {0x9d, 0xd3, 0x99, 0x34, 0x34, 0xd3, 0x13, 0xfd}};
+// Filters a player puts between decoder and renderer, as diagnostic logs name
+// them: auto-loading DirectVobSub first (VSFilter, VSFilterMod, xy-VSFilter),
+// then the plain DirectVobSub and XySubFilter.
+static constexpr CLSID BetweenFilters[] = {
+    {0x9852a670, 0xf845, 0x491b, {0x9b, 0xe6, 0xeb, 0xd8, 0x41, 0xb8, 0xa6, 0x13}},
+    {0x93a22e7a, 0x5091, 0x45ef, {0xba, 0x61, 0x6d, 0xa2, 0x61, 0x56, 0xa5, 0xd0}},
+    {0x2dfcb782, 0xec20, 0x4a7c, {0xb5, 0x30, 0x45, 0x77, 0xad, 0xb3, 0x3f, 0x21}},
+};
+
 static ComPtr<IBaseFilter> Create(const std::wstring& dll, const CLSID& id, const char* name)
 {
     // LAV loads its own FFmpeg next to it; players load LAV before the
@@ -136,6 +149,52 @@ static ComPtr<IPin> FindPin(IBaseFilter* filter, PIN_DIRECTION direction, const 
     return nullptr;
 }
 
+// The next input pin of a filter that nothing is connected to yet.
+static ComPtr<IPin> FreeInput(IBaseFilter* filter)
+{
+    ComPtr<IEnumPins> pins;
+    Check(filter->EnumPins(&pins), "pins");
+    for (ComPtr<IPin> pin; pins->Next(1, &pin, nullptr) == S_OK; pin.Reset())
+    {
+        PIN_DIRECTION direction;
+        ComPtr<IPin> peer;
+        pin->QueryDirection(&direction);
+        if (direction == PINDIR_INPUT && pin->ConnectedTo(&peer) == VFW_E_NOT_CONNECTED)
+            return pin;
+    }
+    return nullptr;
+}
+
+// The next filter from DLL that implements one of BetweenFilters, from
+// BetweenFilters[next] on; nullptr when there is none left.
+static ComPtr<IBaseFilter> CreateBetween(const std::wstring& dll, size_t& next)
+{
+    HMODULE module = LoadLibraryExW(FullPath(dll).c_str(), nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
+    using Getter = HRESULT(WINAPI*)(REFCLSID, REFIID, void**);
+    const auto getter = module ? reinterpret_cast<Getter>(GetProcAddress(module, "DllGetClassObject")) : nullptr;
+    if (!getter)
+    {
+        printf("FAIL load %s (%lu)\n", Utf8(dll).c_str(), GetLastError());
+        exit(1);
+    }
+    for (; next < std::size(BetweenFilters); ++next)
+    {
+        const auto& id = BetweenFilters[next];
+        ComPtr<IClassFactory> factory;
+        ComPtr<IBaseFilter> filter;
+        if (SUCCEEDED(getter(id, IID_PPV_ARGS(&factory))) &&
+            SUCCEEDED(factory->CreateInstance(nullptr, IID_PPV_ARGS(&filter))))
+        {
+            wchar_t text[64];
+            StringFromGUID2(id, text, 64);
+            printf("Filter between decoder and renderer: %s %s\n", Utf8(dll).c_str(), Utf8(text).c_str());
+            ++next;
+            return filter;
+        }
+    }
+    return nullptr;
+}
+
 static void Pump(DWORD milliseconds, IMediaEventEx* events)
 {
     const DWORD start = GetTickCount();
@@ -174,6 +233,16 @@ struct Picture
     std::vector<float> grid;
 };
 
+// The blocks of a picture turned upside down.
+static Picture Mirrored(Picture picture)
+{
+    auto& grid = picture.grid;
+    const size_t row = Picture::GridW * 3;
+    for (int y = 0; y < Picture::GridH / 2 && grid.size() == row * Picture::GridH; ++y)
+        std::swap_ranges(grid.begin() + y * row, grid.begin() + (y + 1) * row, grid.end() - (y + 1) * row);
+    return picture;
+}
+
 // Average difference of two pictures' blocks, 0..255.
 static double Difference(const Picture& a, const Picture& b)
 {
@@ -185,7 +254,9 @@ static double Difference(const Picture& a, const Picture& b)
     return sum / a.grid.size();
 }
 
-static Picture Look(IBasicVideo* video)
+// trimBars: the blocks cover only the rows between black bars, so pictures
+// with added bars (VSFilter "Extend to 4:3") compare with the plain one.
+static Picture Look(IBasicVideo* video, bool trimBars = false)
 {
     Picture result;
     long size = 0;
@@ -201,6 +272,26 @@ static Picture Look(IBasicVideo* video)
     const size_t count = size_t(result.width) * result.height;
     if (header->biBitCount != 32 || !count)
         return result;
+    int top = 0, bottom = result.height - 1;
+    if (trimBars)
+    {
+        // A bar row is dark on average; subtitles in a bar stay sparse.
+        const auto content = [&](int row)
+        {
+            double sum = 0;
+            const BYTE* line = pixels + size_t(row) * result.width * 4;
+            for (int x = 0; x < result.width; x += 4)
+                sum += std::max({line[x * 4], line[x * 4 + 1], line[x * 4 + 2]});
+            return sum / ((result.width + 3) / 4) > 10;
+        };
+        while (top < bottom && !content(top))
+            ++top;
+        while (bottom > top && !content(bottom))
+            --bottom;
+        if (bottom - top < result.height / 4)
+            top = 0, bottom = result.height - 1;
+    }
+    const int rows = bottom - top + 1;
     double black = 0, luma = 0, squares = 0;
     std::vector<double> cells(Picture::GridW * Picture::GridH * 3);
     std::vector<int> filled(Picture::GridW * Picture::GridH);
@@ -208,11 +299,15 @@ static Picture Look(IBasicVideo* video)
     {
         const BYTE b = pixels[i * 4], g = pixels[i * 4 + 1], r = pixels[i * 4 + 2];
         const int column = int(i % result.width), row = int(i / result.width);
-        const int cell = row * Picture::GridH / result.height * Picture::GridW + column * Picture::GridW / result.width;
-        cells[cell * 3] += r;
-        cells[cell * 3 + 1] += g;
-        cells[cell * 3 + 2] += b;
-        ++filled[cell];
+        if (row >= top && row <= bottom)
+        {
+            const int cell =
+                (row - top) * Picture::GridH / rows * Picture::GridW + column * Picture::GridW / result.width;
+            cells[cell * 3] += r;
+            cells[cell * 3 + 1] += g;
+            cells[cell * 3 + 2] += b;
+            ++filled[cell];
+        }
         result.red += r;
         result.green += g;
         result.blue += b;
@@ -349,8 +444,9 @@ int wmain(int argc, wchar_t** argv)
                        lav = Folder(executable) + L"..\\..\\deps\\lavfilters\\";
     std::vector<double> places = {10, 50, 90};
     double seconds = 3;
-    bool pauseRedraw = false, scenarios = false;
+    bool pauseRedraw = false, scenarios = false, stillOnly = false;
     int slot = -1;
+    std::wstring between, stillOut, stillIn;
     std::wstring script;
     LAVHWAccel accel = HWAccel_D3D11;
     for (int i = 1; i < argc; ++i)
@@ -367,6 +463,14 @@ int wmain(int argc, wchar_t** argv)
             scenarios = true;
         else if (a == L"--slot" && more)
             slot = _wtoi(argv[++i]);
+        else if (a == L"--between" && more)
+            between = argv[++i];
+        else if (a == L"--still-out" && more)
+            stillOut = argv[++i];
+        else if (a == L"--still-in" && more)
+            stillIn = argv[++i];
+        else if (a == L"--still-only")
+            stillOnly = true;
         else if (a == L"--script" && more)
             script = argv[++i];
         else if (a == L"--seconds" && more)
@@ -420,10 +524,71 @@ int wmain(int argc, wchar_t** argv)
         Fail("no video stream");
     Check(graph->ConnectDirect(stream.Get(), FindPin(video.Get(), PINDIR_INPUT, nullptr).Get(), nullptr),
           "connect decoder");
-    Check(graph->ConnectDirect(FindPin(video.Get(), PINDIR_OUTPUT, nullptr).Get(),
-                               FindPin(franky.Get(), PINDIR_INPUT, nullptr).Get(),
-                               nullptr),
-          "connect renderer");
+    // DirectVobSub sits between decoder and renderer; XySubFilter only takes
+    // the subtitles and hands them to the renderer. The auto-loading
+    // DirectVobSub refuses when it sees no reason to load: then the plain one.
+    ComPtr<IBaseFilter> middle;
+    ComPtr<IPin> middleOut;
+    for (size_t next = 0; !between.empty();)
+    {
+        middle = CreateBetween(between, next);
+        if (!middle)
+            Fail("no subtitle filter of the DLL connects");
+        Check(graph->AddFilter(middle.Get(), L"Between"), "add the filter between");
+        middleOut = FindPin(middle.Get(), PINDIR_OUTPUT, nullptr);
+        if (!middleOut)
+            break;
+        const HRESULT in = graph->ConnectDirect(
+            FindPin(video.Get(), PINDIR_OUTPUT, nullptr).Get(), FreeInput(middle.Get()).Get(), nullptr);
+        if (SUCCEEDED(in))
+        {
+            Check(graph->ConnectDirect(middleOut.Get(), FindPin(franky.Get(), PINDIR_INPUT, nullptr).Get(), nullptr),
+                  "connect the filter between to the renderer");
+            break;
+        }
+        printf("  refused the decoder (%08lX)\n", static_cast<unsigned long>(in));
+        graph->RemoveFilter(middle.Get());
+        middleOut.Reset();
+    }
+    if (!middleOut)
+        Check(graph->ConnectDirect(FindPin(video.Get(), PINDIR_OUTPUT, nullptr).Get(),
+                                   FindPin(franky.Get(), PINDIR_INPUT, nullptr).Get(),
+                                   nullptr),
+              "connect renderer");
+    if (middle)
+    {
+        auto subtitles = FindPin(source.Get(), PINDIR_OUTPUT, &MEDIATYPE_SubtitleStream);
+        if (!subtitles)
+            subtitles = FindPin(source.Get(), PINDIR_OUTPUT, &MEDIATYPE_Text);
+        const auto input = FreeInput(middle.Get());
+        if (subtitles && input)
+            printf("Subtitle stream to the filter: %08lX\n",
+                   static_cast<unsigned long>(graph->ConnectDirect(subtitles.Get(), input.Get(), nullptr)));
+        else
+            printf("No subtitle stream connected to the filter\n");
+        AM_MEDIA_TYPE type = {};
+        ComPtr<IPin> rendererIn = FindPin(franky.Get(), PINDIR_INPUT, nullptr);
+        if (SUCCEEDED(rendererIn->ConnectionMediaType(&type)) && type.formattype == FORMAT_VideoInfo2)
+        {
+            const auto* info = reinterpret_cast<const VIDEOINFOHEADER2*>(type.pbFormat);
+            printf("Renderer input %.4s %ldx%ld\n",
+                   reinterpret_cast<const char*>(&info->bmiHeader.biCompression),
+                   info->bmiHeader.biWidth,
+                   info->bmiHeader.biHeight);
+        }
+        else if (type.formattype == FORMAT_VideoInfo)
+        {
+            const auto* info = reinterpret_cast<const VIDEOINFOHEADER*>(type.pbFormat);
+            printf("Renderer input %.4s %ldx%ld\n",
+                   reinterpret_cast<const char*>(&info->bmiHeader.biCompression),
+                   info->bmiHeader.biWidth,
+                   info->bmiHeader.biHeight);
+        }
+        if (type.cbFormat)
+            CoTaskMemFree(type.pbFormat);
+        if (type.pUnk)
+            type.pUnk->Release();
+    }
 
     WNDCLASSW cls = {};
     cls.lpfnWndProc = DefWindowProcW;
@@ -528,6 +693,65 @@ int wmain(int argc, wchar_t** argv)
         // Without a start in the steps: the first place of --at.
         if (steps.empty() || (steps.front().what != "seek"))
             seekTo(duration * places.front() / 100 / 1e7);
+        else if (!steps.front().values.empty())
+            seekTo(steps.front().values[0]);
+        if (!stillOut.empty() || !stillIn.empty())
+        {
+            // Which way up: the first picture against the same picture
+            // without the filter between (run_tests.py --between).
+            config->Flt_SetBool("statsEnable", false);
+            Check(control->Pause(), "pause for the still picture");
+            Pump(500, events.Get());
+            auto still = Look(picture.Get(), true);
+            for (int i = 0; i < 20; ++i)
+            {
+                Pump(150, events.Get());
+                const auto next = Look(picture.Get(), true);
+                const bool stable = Difference(still, next) < 1;
+                still = next;
+                if (stable)
+                    break;
+            }
+            if (!stillOut.empty())
+            {
+                FILE* out = nullptr;
+                if (_wfopen_s(&out, stillOut.c_str(), L"wb") || !out)
+                    Fail("write the still picture");
+                fwrite(still.grid.data(), sizeof(float), still.grid.size(), out);
+                fclose(out);
+                printf("Still picture %dx%d saved\n", still.width, still.height);
+            }
+            if (!stillIn.empty())
+            {
+                Picture plain;
+                plain.grid.resize(still.grid.size());
+                FILE* in = nullptr;
+                if (_wfopen_s(&in, stillIn.c_str(), L"rb") || !in ||
+                    fread(plain.grid.data(), sizeof(float), plain.grid.size(), in) != plain.grid.size())
+                    Fail("read the still picture");
+                fclose(in);
+                const double upright = Difference(still, plain), turned = Difference(Mirrored(still), plain);
+                printf("Still picture %dx%d: difference %.1f upright, %.1f turned over\n",
+                       still.width,
+                       still.height,
+                       upright,
+                       turned);
+                if (turned < upright * .6)
+                {
+                    puts("FAIL the picture is upside down");
+                    failed = true;
+                }
+            }
+            control->Stop();
+            Pump(200, events.Get());
+            if (stillOnly)
+            {
+                window->put_Visible(OAFALSE);
+                window->put_Owner(0);
+                DestroyWindow(host);
+                return failed ? 1 : 0;
+            }
+        }
         // The statistics are part of the still image; off while comparing.
         config->Flt_SetBool("statsEnable", false);
         ComPtr<IVideoFrameStep> stepper;

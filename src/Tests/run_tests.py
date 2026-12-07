@@ -74,6 +74,9 @@ def main():
                         help='with --replay: which renderer session of the log, counted from the end')
     parser.add_argument('--dll', metavar='AX',
                         help='with --play: this FrankyRenderer.ax instead of build/bin (an older build, a release)')
+    parser.add_argument('--between', metavar='DLL',
+                        help='with --play: a subtitle filter DLL (DirectVobSub, VSFilterMod, XySubFilter) as in the '
+                             "report's graph, unregistered; also checks the picture is not upside down")
     parser.add_argument('--warp', action='store_true',
                         help='with --play: render on the Windows software adapter (WARP), a second driver')
     parser.add_argument('--player-matrix', action='store_true',
@@ -99,12 +102,13 @@ def main():
         playing += ['--pause-redraw'] if options.pause_redraw else []
         playing += ['--scenarios'] if options.scenarios else []
         playing += ['--slot', str(options.slot)] if options.slot is not None else []
+        playing += ['--between', str(pathlib.Path(options.between).resolve())] if options.between else []
         playing += ['--dll', str(pathlib.Path(options.dll).resolve())] if options.dll else []
         if options.warp and not options.hw:
             # LAV's D3D11 textures belong to the GPU, not to WARP.
             playing += ['--hw', 'none']
-    elif options.crop or options.scenarios or options.replay or options.warp or options.dll:
-        parser.error('--crop, --scenarios, --replay, --dll and --warp go with --play.')
+    elif options.crop or options.scenarios or options.replay or options.warp or options.dll or options.between:
+        parser.error('--crop, --scenarios, --replay, --dll, --between and --warp go with --play.')
     replay_settings = None
     if options.replay:
         report = pathlib.Path(options.replay).read_text(encoding='utf-8-sig', errors='replace')
@@ -127,6 +131,16 @@ def main():
             replay_settings.write_text(report_replay.test_settings(settings), encoding='utf-8')
             print('  Settings from the report (display switches off):', replay_settings)
         print('  Steps:', folder / 'steps.txt', flush=True)
+    reference = None
+    if options.between:
+        # The same first picture without the filter: which way up it belongs.
+        folder = pathlib.Path(tempfile.mkdtemp(prefix='franky-between-'))
+        if not options.scenarios and not options.replay:
+            (folder / 'steps.txt').write_text('pause\nwait 500\nrun\nwait 2500\n', encoding='utf-8')
+            playing += ['--script', str(folder / 'steps.txt')]
+        at = playing.index('--between')
+        reference = playing[:at] + playing[at + 2:] + ['--still-out', str(folder / 'plain.bin'), '--still-only']
+        playing += ['--still-in', str(folder / 'plain.bin')]
     if options.test != 'test_filter' and (forwarded or options.package):
         parser.error('Playback and --package options require the default test_filter target.')
     executable = ROOT / 'build' / 'bin' / (options.test + '.exe')
@@ -162,6 +176,11 @@ def main():
                 # BlackBarSettings: enabled, crop, keepSubtitles, zoom, threshold, delay, stableZoom.
                 winreg.SetValueEx(settings, 'BlackBarsV1', 0, winreg.REG_BINARY,
                                   struct.pack('<iiiiffi', 1, 1, 1, 0, 2.0, 2.0, 0))
+        if reference is not None:
+            plain = subprocess.run([str(executable)] + [a for a in forwarded if a not in playing] + reference,
+                                   env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
+            print('Without the filter:', ' | '.join(line for line in plain.stdout.decode(errors='replace').splitlines()
+                                                     if line.startswith(('Still', 'FAIL'))), flush=True)
         process = subprocess.Popen(
             [str(executable)] + forwarded, env=env,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
