@@ -1202,7 +1202,18 @@ struct PlaceboBackend::State
             pl_d3d11_params params = pl_d3d11_default_params;
             params.min_feature_level = D3D_FEATURE_LEVEL_11_0;
             params.flags |= D3D11_CREATE_DEVICE_VIDEO_SUPPORT;
+            // Tests only: the Windows software adapter (WARP), a second driver
+            // besides the developer's GPU (Tests/run_tests.py --warp).
+            wchar_t adapter[8] = {};
+            params.force_software = GetEnvironmentVariableW(L"PLACEBO_RENDERER_TEST_ROOT", nullptr, 0) &&
+                                    GetEnvironmentVariableW(L"PLACEBO_RENDERER_TEST_ADAPTER", adapter, 8) == 4 &&
+                                    !wcscmp(adapter, L"warp");
             d3d = pl_d3d11_create(log, &params);
+            if (!d3d && params.force_software)
+            {
+                params.flags &= ~D3D11_CREATE_DEVICE_VIDEO_SUPPORT;
+                d3d = pl_d3d11_create(log, &params);
+            }
             if (!d3d)
                 return E_FAIL;
             NameRenderGpu();

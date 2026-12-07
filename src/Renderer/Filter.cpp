@@ -494,6 +494,7 @@ STDMETHODIMP DecoderPin::EndOfStream()
 {
     if (IsFlushing())
         return S_FALSE;
+    Trace("End of stream");
     // After the queued pictures.
     Renderer::Inbound item;
     item.kind = Renderer::Inbound::Kind::End;
@@ -687,6 +688,7 @@ HRESULT VideoWindow::SetHiddenStyle(long style, int index)
 
 STDMETHODIMP VideoWindow::put_WindowStyle(long style)
 {
+    Trace("Host WindowStyle %08lX", static_cast<unsigned long>(style));
     if (!m_pPin || !m_pPin->IsConnected())
         return VFW_E_NOT_CONNECTED;
     style = (style | WS_CHILD) & ~WS_POPUP;
@@ -698,11 +700,24 @@ STDMETHODIMP VideoWindow::put_WindowStyle(long style)
 
 STDMETHODIMP VideoWindow::put_WindowStyleEx(long style)
 {
+    Trace("Host WindowStyleEx %08lX", static_cast<unsigned long>(style));
     if (!m_pPin || !m_pPin->IsConnected())
         return VFW_E_NOT_CONNECTED;
     if (IsWindowVisible(GetWindowHWND()))
         return CBaseControlWindow::put_WindowStyleEx(style);
     return SetHiddenStyle(style, GWL_EXSTYLE);
+}
+
+STDMETHODIMP VideoWindow::put_Visible(long visible)
+{
+    Trace("Host Visible %d", visible ? 1 : 0);
+    return CBaseControlWindow::put_Visible(visible);
+}
+
+STDMETHODIMP VideoWindow::put_WindowState(long state)
+{
+    Trace("Host WindowState %ld", state);
+    return CBaseControlWindow::put_WindowState(state);
 }
 
 STDMETHODIMP VideoWindow::SetWindowPosition(long left, long top, long width, long height)
@@ -724,6 +739,7 @@ STDMETHODIMP VideoWindow::put_Owner(OAHWND next)
     if (!m_pPin)
         return E_UNEXPECTED;
     const HWND parent = reinterpret_cast<HWND>(next);
+    Trace("Host Owner %s", parent ? "window" : "none");
     if (parent && !IsWindow(parent))
         return HRESULT_FROM_WIN32(ERROR_INVALID_WINDOW_HANDLE);
     VideoBackground::Ensure(parent);
@@ -943,6 +959,7 @@ HRESULT VideoControl::IsDefaultTargetRect()
 
 HRESULT VideoControl::SetDefaultTargetRect()
 {
+    Trace("Host destination default");
     owner->target = {};
     owner->backend.SetGeometry(owner->source, owner->target);
     return S_OK;
@@ -975,6 +992,7 @@ HRESULT VideoControl::IsDefaultSourceRect()
 
 HRESULT VideoControl::SetDefaultSourceRect()
 {
+    Trace("Host source default");
     owner->source = owner->format.source;
     owner->backend.SetGeometry(owner->source, owner->target);
     return S_OK;
@@ -985,6 +1003,7 @@ HRESULT VideoControl::SetSourceRect(RECT* r)
     if (!r)
         return E_POINTER;
     owner->source = *r;
+    Trace("Host source %ld,%ld,%ld,%ld", r->left, r->top, r->right, r->bottom);
     owner->backend.SetGeometry(owner->source, owner->target);
     return S_OK;
 }
@@ -1035,6 +1054,8 @@ STDMETHODIMP VideoControl::GetCurrentImage(long* size, long* image)
         return VFW_E_NOT_CONNECTED;
     // Both calls describe our converted BGRA DIB, not the decoder's YUV
     // format. MPC-HC also requests images without pausing playback first.
+    if (image)
+        Trace("Host GetCurrentImage");
     return GetStaticImage(size, image);
 }
 
@@ -1312,6 +1333,12 @@ STDMETHODIMP Renderer::SetProcAmpValues(DWORD flags, DXVA2_ProcAmpValues* values
         return E_POINTER;
     if (!flags || (flags & ~DXVA2_ProcAmp_Mask))
         return E_INVALIDARG;
+    Trace("Host ProcAmp flags=%lu brightness=%.3f contrast=%.3f hue=%.3f saturation=%.3f",
+          static_cast<unsigned long>(flags),
+          DXVA2FixedToFloat(values->Brightness),
+          DXVA2FixedToFloat(values->Contrast),
+          DXVA2FixedToFloat(values->Hue),
+          DXVA2FixedToFloat(values->Saturation));
     CAutoLock guard(&m_InterfaceLock);
     auto next = procAmp;
     for (const auto& c : procAmpControls)
@@ -4466,6 +4493,7 @@ STDMETHODIMP Renderer::Flt_SetBool(LPCSTR field, bool value)
 
 STDMETHODIMP Renderer::Flt_SetBin(LPCSTR field, LPVOID value, int size)
 {
+    Trace("Host Flt_SetBin %s size=%d", field ? field : "(none)", size);
     if (!field || strcmp(field, "cmd_setHostGlsl"))
         return E_NOTIMPL;
     return backend.SetHostShader(static_cast<const char*>(value), size);
@@ -4475,6 +4503,7 @@ STDMETHODIMP Renderer::Flt_SetInt(LPCSTR field, int value)
 {
     if (!field)
         return E_POINTER;
+    Trace("Host Flt_SetInt %s=%d", field, value);
     if (strcmp(field, "rotation"))
         return E_INVALIDARG;
     const HRESULT hr = backend.SetRotation(value);

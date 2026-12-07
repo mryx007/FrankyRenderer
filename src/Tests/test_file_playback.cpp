@@ -8,18 +8,30 @@
 // settings; on its own it refuses to start, as it would use the real ones.
 //
 //   test_file_playback FILE [--at 10,50,90] [--seconds 3] [--hw d3d11|dxva2|none]
-//                      [--dll FrankyRenderer.ax] [--lav DIR]
+//                      [--dll FrankyRenderer.ax] [--lav DIR] [--pause-redraw]
+//                      [--scenarios | --script STEPS]
+//
+// --scenarios plays fixed player sequences (fullscreen controls while paused,
+// window size, zoom and pan, frame step, paused seek, Ctrl+J, stop and start)
+// and checks the picture after every step. --script runs the steps
+// run_tests.py --replay takes from a reporter's log, in the player's order.
 #include <windows.h>
 #include <dshow.h>
+#include <d3d9.h>
+#include <dxva2api.h>
+#include <evr9.h>
 #include <wrl/client.h>
 #include "DirectShow/Include/FilterInterfaces.h"
 #include "Renderer/Diagnostics.h"
 #include <initguid.h>
 #include "deps/lavfilters/include/LAVSplitterSettings.h"
 #include "deps/lavfilters/include/LAVVideoSettings.h"
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cwchar>
+#include <fstream>
+#include <sstream>
 #include <string>
 #include <vector>
 #pragma comment(lib, "strmiids.lib")
@@ -154,7 +166,24 @@ struct Picture
 {
     int width = 0, height = 0;
     double red = 0, green = 0, blue = 0, black = 0;
+    // Spread of the brightness: near 0 for a flat picture (issue 76: one
+    // colour where the paused picture lost a plane).
+    double spread = 0;
+    // Average colour of 32x18 blocks, to tell a held picture from a changed one.
+    static constexpr int GridW = 32, GridH = 18;
+    std::vector<float> grid;
 };
+
+// Average difference of two pictures' blocks, 0..255.
+static double Difference(const Picture& a, const Picture& b)
+{
+    if (a.grid.size() != b.grid.size() || a.grid.empty())
+        return 255;
+    double sum = 0;
+    for (size_t i = 0; i < a.grid.size(); ++i)
+        sum += std::abs(a.grid[i] - b.grid[i]);
+    return sum / a.grid.size();
+}
 
 static Picture Look(IBasicVideo* video)
 {
@@ -172,19 +201,35 @@ static Picture Look(IBasicVideo* video)
     const size_t count = size_t(result.width) * result.height;
     if (header->biBitCount != 32 || !count)
         return result;
-    double black = 0;
+    double black = 0, luma = 0, squares = 0;
+    std::vector<double> cells(Picture::GridW * Picture::GridH * 3);
+    std::vector<int> filled(Picture::GridW * Picture::GridH);
     for (size_t i = 0; i < count; ++i)
     {
         const BYTE b = pixels[i * 4], g = pixels[i * 4 + 1], r = pixels[i * 4 + 2];
+        const int column = int(i % result.width), row = int(i / result.width);
+        const int cell = row * Picture::GridH / result.height * Picture::GridW + column * Picture::GridW / result.width;
+        cells[cell * 3] += r;
+        cells[cell * 3 + 1] += g;
+        cells[cell * 3 + 2] += b;
+        ++filled[cell];
         result.red += r;
         result.green += g;
         result.blue += b;
         black += r < 16 && g < 16 && b < 16;
+        const double y = .2126 * r + .7152 * g + .0722 * b;
+        luma += y;
+        squares += y * y;
     }
     result.red /= count;
     result.green /= count;
     result.blue /= count;
     result.black = black / count;
+    luma /= count;
+    result.spread = std::sqrt(std::max(0.0, squares / count - luma * luma));
+    result.grid.resize(cells.size());
+    for (size_t i = 0; i < cells.size(); ++i)
+        result.grid[i] = float(cells[i] / std::max(1, filled[i / 3]));
     return result;
 }
 
@@ -205,6 +250,90 @@ static std::wstring StatisticsText(IExFilterConfig* config)
     return text;
 }
 
+// One player call of a scenario or of a reporter's log, in the player's order:
+//   wait MS | run | pause | stop | step | seek SECONDS | seekby SECONDS
+//   window LEFT TOP WIDTH HEIGHT | dest LEFT TOP RIGHT BOTTOM | dest default
+//   source LEFT TOP RIGHT BOTTOM | source default | bool NAME 0|1 | int NAME N
+//   visible 0|1 | windowstate SW_N | procamp FLAGS BRIGHTNESS CONTRAST HUE SATURATION
+//   screenshot (every step ends with one)
+struct Step
+{
+    std::string what, name;
+    std::vector<double> values;
+    std::string line;
+};
+
+static std::vector<Step> ParseSteps(std::istream& in)
+{
+    std::vector<Step> steps;
+    std::string line;
+    while (std::getline(in, line))
+    {
+        // A comment ends the step (the replay notes the log line there).
+        line = line.substr(0, line.find('#'));
+        std::istringstream words(line);
+        Step step;
+        if (!(words >> step.what))
+            continue;
+        if (step.what == "bool" || step.what == "int")
+            words >> step.name;
+        for (std::string word; words >> word;)
+            if (word == "default")
+                step.name = word;
+            else
+                step.values.push_back(atof(word.c_str()));
+        while (!line.empty() && (line.back() == '\r' || line.back() == '\n' || line.back() == ' '))
+            line.pop_back();
+        step.line = line;
+        steps.push_back(step);
+    }
+    return steps;
+}
+
+// Fixed player sequences, in a window of WIDTH x HEIGHT and a picture of
+// VIDEO_W x VIDEO_H.
+static std::string Scenarios(long width, long height, long videoW, long videoH)
+{
+    char text[2048];
+    snprintf(text,
+             sizeof text,
+             "run\nwait 1300\npause\nwait 250\n"
+             "# MPC-HC fullscreen controls while paused (issue 76)\n"
+             "dest 40 0 %ld %ld\nbool cmd_redraw 1\ndest default\nbool cmd_redraw 1\n"
+             "window 0 0 %ld %ld\nbool cmd_redraw 1\nwindow 0 0 %ld %ld\nbool cmd_redraw 1\n"
+             "# zoom and pan while paused\n"
+             "dest %ld %ld %ld %ld\nsource %ld %ld %ld %ld\nsource default\ndest default\n"
+             "# Ctrl+J, rotation, display change\n"
+             "bool statsEnable 1\nbool statsEnable 0\nint rotation 90\nint rotation 0\nbool displayChange 1\n"
+             "# frame step and seeking while paused\n"
+             "step\nstep\nseekby 10\nwait 250\n"
+             "# playing: fullscreen, window, seek, stop and start\n"
+             "run\nwait 1300\ndest 40 0 %ld %ld\nwait 250\ndest default\nwait 250\n"
+             "window 0 0 %ld %ld\nwait 250\nwindow 0 0 %ld %ld\nwait 250\n"
+             "seekby 20\nwait 1300\nstop\nwait 200\nrun\nwait 1300\npause\nwait 200\nrun\nwait 800\n",
+             width - 40,
+             height,
+             width * 3 / 4,
+             height * 3 / 4,
+             width,
+             height,
+             -width / 4,
+             -height / 4,
+             width * 5 / 4,
+             height * 5 / 4,
+             videoW / 4,
+             videoH / 4,
+             videoW * 3 / 4,
+             videoH * 3 / 4,
+             width - 40,
+             height,
+             width * 3 / 4,
+             height * 3 / 4,
+             width,
+             height);
+    return text;
+}
+
 int wmain(int argc, wchar_t** argv)
 {
     setvbuf(stdout, nullptr, _IONBF, 0);
@@ -220,7 +349,9 @@ int wmain(int argc, wchar_t** argv)
                        lav = Folder(executable) + L"..\\..\\deps\\lavfilters\\";
     std::vector<double> places = {10, 50, 90};
     double seconds = 3;
-    bool pauseRedraw = false;
+    bool pauseRedraw = false, scenarios = false;
+    int slot = -1;
+    std::wstring script;
     LAVHWAccel accel = HWAccel_D3D11;
     for (int i = 1; i < argc; ++i)
     {
@@ -232,6 +363,12 @@ int wmain(int argc, wchar_t** argv)
             lav = std::wstring(argv[++i]) + L"\\";
         else if (a == L"--pause-redraw")
             pauseRedraw = true;
+        else if (a == L"--scenarios")
+            scenarios = true;
+        else if (a == L"--slot" && more)
+            slot = _wtoi(argv[++i]);
+        else if (a == L"--script" && more)
+            script = argv[++i];
         else if (a == L"--seconds" && more)
             seconds = _wtof(argv[++i]);
         else if (a == L"--hw" && more)
@@ -294,14 +431,26 @@ int wmain(int argc, wchar_t** argv)
     cls.lpszClassName = L"FrankyFilePlayback";
     cls.hbrBackground = static_cast<HBRUSH>(GetStockObject(BLACK_BRUSH));
     RegisterClassW(&cls);
+    // Several runs side by side (run_tests.py --player-matrix): one quarter
+    // of the screen each, so no window covers another.
+    int windowX = 40, windowY = 40, windowW = 1280, windowH = 720;
+    if (slot >= 0)
+    {
+        RECT work;
+        SystemParametersInfoW(SPI_GETWORKAREA, 0, &work, 0);
+        windowW = std::min(1280L, (work.right - work.left) / 2 - 20);
+        windowH = std::min(long(windowW * 9 / 16 + 40), (work.bottom - work.top) / 2 - 20);
+        windowX = work.left + (slot % 2) * ((work.right - work.left) / 2) + 10;
+        windowY = work.top + (slot / 2 % 2) * ((work.bottom - work.top) / 2) + 10;
+    }
     HWND host = CreateWindowExW(0,
                                 cls.lpszClassName,
                                 L"FrankyRenderer file playback check",
                                 WS_OVERLAPPEDWINDOW | WS_VISIBLE,
-                                40,
-                                40,
-                                1280,
-                                720,
+                                windowX,
+                                windowY,
+                                windowW,
+                                windowH,
                                 nullptr,
                                 nullptr,
                                 cls.hInstance,
@@ -337,6 +486,255 @@ int wmain(int argc, wchar_t** argv)
                                     : "DXVA2 copy-back");
 
     bool failed = false;
+    if (scenarios || !script.empty())
+    {
+        std::vector<Step> steps;
+        if (scenarios)
+        {
+            long videoW = 0, videoH = 0;
+            picture->GetVideoSize(&videoW, &videoH);
+            std::istringstream in(Scenarios(client.right, client.bottom, videoW, videoH));
+            steps = ParseSteps(in);
+        }
+        else
+        {
+            std::ifstream in(script.c_str());
+            if (!in)
+                Fail("open the step file");
+            steps = ParseSteps(in);
+        }
+        // A player window larger than this screen keeps its shape, smaller.
+        double scale = 1;
+        RECT work;
+        SystemParametersInfoW(SPI_GETWORKAREA, 0, &work, 0);
+        for (const auto& step : steps)
+            if (step.what == "window" && step.values.size() == 4)
+                scale = std::min({scale,
+                                  (work.right - work.left - 40) / std::max(1.0, step.values[0] + step.values[2]),
+                                  (work.bottom - work.top - 80) / std::max(1.0, step.values[1] + step.values[3])});
+        if (scale < 1)
+            printf("Player windows scaled to %.0f%% to fit this screen\n", scale * 100);
+        const auto scaled = [scale](double value) { return static_cast<long>(std::lround(value * scale)); };
+        const auto seekTo = [&](double seconds)
+        {
+            if (seconds * 1e7 > duration - 30000000LL || seconds < 0)
+            {
+                printf("  (position %.1f s is outside this file: %.1f s instead)\n", seconds, duration * .3 / 1e7);
+                seconds = duration * .3 / 1e7;
+            }
+            LONGLONG position = static_cast<LONGLONG>(seconds * 1e7);
+            seeking->SetPositions(&position, AM_SEEKING_AbsolutePositioning, nullptr, AM_SEEKING_NoPositioning);
+        };
+        // Without a start in the steps: the first place of --at.
+        if (steps.empty() || (steps.front().what != "seek"))
+            seekTo(duration * places.front() / 100 / 1e7);
+        // The statistics are part of the still image; off while comparing.
+        config->Flt_SetBool("statsEnable", false);
+        ComPtr<IVideoFrameStep> stepper;
+        graph.As(&stepper);
+        ComPtr<IMFVideoProcessor> procAmp;
+        franky.As(&procAmp);
+
+        enum
+        {
+            Stopped,
+            Paused,
+            Running
+        } state = Stopped;
+
+        Picture held, played;
+        bool hasHeld = false, hasPlayed = false, runChecked = true;
+        DWORD runTick = 0;
+        unsigned long long runFrames = 0;
+        int number = 0;
+        printf("\n%-44s %5s %5s %5s %6s %6s %5s\n", "step", "R", "G", "B", "black", "spread", "diff");
+        for (const auto& step : steps)
+        {
+            ++number;
+            const DWORD start = GetTickCount();
+            DWORD settle = 120;
+            // A new still picture: wait until it stops changing.
+            bool newStill = false;
+            const auto& v = step.values;
+            if (step.what == "wait" && !v.empty())
+                settle = static_cast<DWORD>(v[0]);
+            else if (step.what == "run")
+            {
+                Check(control->Run(), "run");
+                PlaceboDiagnostics now;
+                diagnostics->GetDiagnostics(&now);
+                state = Running;
+                runTick = GetTickCount();
+                runFrames = now.frames;
+                runChecked = false;
+                hasHeld = false;
+            }
+            else if (step.what == "pause")
+            {
+                Check(control->Pause(), "pause");
+                state = Paused;
+                hasHeld = false;
+                newStill = true;
+            }
+            else if (step.what == "stop")
+            {
+                control->Stop();
+                state = Stopped;
+                hasHeld = false;
+            }
+            else if (step.what == "step" && stepper)
+            {
+                stepper->Step(1, nullptr);
+                state = Paused;
+                hasHeld = false;
+                newStill = true;
+            }
+            else if ((step.what == "seek" || step.what == "seekby") && !v.empty())
+            {
+                LONGLONG now = 0;
+                seeking->GetCurrentPosition(&now);
+                seekTo(step.what == "seek" ? v[0] : now / 1e7 + v[0]);
+                hasHeld = false;
+                runTick = GetTickCount();
+                newStill = true;
+            }
+            else if (step.what == "window" && v.size() == 4)
+            {
+                RECT outer = {0, 0, scaled(v[0] + v[2]), scaled(v[1] + v[3])};
+                AdjustWindowRect(&outer, WS_OVERLAPPEDWINDOW, FALSE);
+                SetWindowPos(host,
+                             nullptr,
+                             0,
+                             0,
+                             outer.right - outer.left,
+                             outer.bottom - outer.top,
+                             SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+                window->SetWindowPosition(scaled(v[0]), scaled(v[1]), scaled(v[2]), scaled(v[3]));
+            }
+            else if (step.what == "dest" && step.name == "default")
+                picture->SetDefaultDestinationPosition();
+            else if (step.what == "dest" && v.size() == 4)
+                picture->SetDestinationPosition(
+                    scaled(v[0]), scaled(v[1]), scaled(v[2]) - scaled(v[0]), scaled(v[3]) - scaled(v[1]));
+            else if (step.what == "source" && step.name == "default")
+            {
+                // The still image shows the chosen part of the picture.
+                picture->SetDefaultSourcePosition();
+                hasHeld = false;
+            }
+            else if (step.what == "source" && v.size() == 4)
+            {
+                picture->SetSourcePosition(long(v[0]), long(v[1]), long(v[2] - v[0]), long(v[3] - v[1]));
+                hasHeld = false;
+            }
+            else if (step.what == "bool" && !v.empty())
+            {
+                config->Flt_SetBool(step.name.c_str(), v[0] != 0);
+                // The statistics are part of the still image.
+                hasHeld = hasHeld && step.name != "statsEnable";
+            }
+            else if (step.what == "int" && !v.empty())
+            {
+                // Rotation turns the still image as well.
+                config->Flt_SetInt(step.name.c_str(), int(v[0]));
+                hasHeld = false;
+            }
+            else if (step.what == "visible" && !v.empty())
+                window->put_Visible(v[0] ? OATRUE : OAFALSE);
+            else if (step.what == "windowstate" && !v.empty())
+                window->put_WindowState(long(v[0]));
+            else if (step.what == "procamp" && v.size() == 5 && procAmp)
+            {
+                DXVA2_ProcAmpValues values = {DXVA2FloatToFixed(float(v[1])),
+                                              DXVA2FloatToFixed(float(v[2])),
+                                              DXVA2FloatToFixed(float(v[3])),
+                                              DXVA2FloatToFixed(float(v[4]))};
+                procAmp->SetProcAmpValues(DWORD(v[0]), &values);
+                hasHeld = false;
+            }
+            else if (step.what == "screenshot")
+            {
+            }
+            else
+                printf("  (step not understood: %s)\n", step.line.c_str());
+            Pump(settle, events.Get());
+            if (newStill && state == Paused)
+                for (auto last = Look(picture.Get()); GetTickCount() - start < 3000;)
+                {
+                    Pump(150, events.Get());
+                    const auto now = Look(picture.Get());
+                    if (Difference(last, now) < 1)
+                        break;
+                    last = now;
+                }
+
+            PlaceboDiagnostics now;
+            diagnostics->GetDiagnostics(&now);
+            const auto look = state == Stopped ? Picture() : Look(picture.Get());
+            if (state == Stopped)
+                printf("%3d %-40.40s (stopped)\n", number, step.line.c_str());
+            else
+                printf("%3d %-40.40s %5.0f %5.0f %5.0f %5.0f%% %6.1f %5.1f\n",
+                       number,
+                       step.line.c_str(),
+                       look.red,
+                       look.green,
+                       look.blue,
+                       look.black * 100,
+                       look.spread,
+                       state == Paused && hasHeld ? Difference(held, look) : 0.0);
+            const auto problem = [&](const char* what)
+            {
+                printf("FAIL step %d (%s): %s\n", number, step.line.c_str(), what);
+                failed = true;
+            };
+            if (FAILED(now.result))
+                problem("renderer error");
+            if (state == Running)
+            {
+                if (!runChecked && GetTickCount() - runTick >= 1200)
+                {
+                    runChecked = true;
+                    if (now.frames <= runFrames)
+                        problem("no new frames while playing");
+                }
+                if (look.width)
+                {
+                    played = look;
+                    hasPlayed = true;
+                }
+            }
+            else if (state == Paused && look.width)
+            {
+                const auto flat = [](const Picture& was, const Picture& is) { return was.spread > 4 && is.spread < 1; };
+                if (!hasHeld)
+                {
+                    held = look;
+                    hasHeld = true;
+                    if (hasPlayed && flat(played, look))
+                        problem("the paused picture is flat");
+                }
+                else if (flat(held, look))
+                    problem("the paused picture turned flat");
+                else if (held.black < .9 && look.black > .98)
+                    problem("the paused picture turned black");
+                else if (Difference(held, look) > 3)
+                    problem("the paused picture changed");
+            }
+        }
+        config->Flt_SetBool("statsEnable", true);
+        control->Run();
+        Pump(1000, events.Get());
+        printf("\n%s\n", Utf8(StatisticsText(config.Get())).c_str());
+        control->Stop();
+        window->put_Visible(OAFALSE);
+        window->put_Owner(0);
+        DestroyWindow(host);
+        if (failed)
+            return 1;
+        printf("\nPASS player steps: %d step(s), picture checked after each\n", number);
+        return 0;
+    }
     for (double place : places)
     {
         LONGLONG position = static_cast<LONGLONG>(duration * place / 100);

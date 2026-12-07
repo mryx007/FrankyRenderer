@@ -1,0 +1,25 @@
+{
+  "folder": "../../../Testdateien für Renderer",
+  "files": [
+    {"kind": "Dolby Vision P7 FEL", "file": "Nuremberg-FEL-AC3-Test-05m.mkv", "decoding": ["d3d11", "none"]},
+    {"kind": "Dolby Vision P7 MEL (from FEL)", "file": "Nuremberg-MEL-AC3-Test (aus FEL).mkv", "decoding": ["d3d11", "none"]},
+    {"kind": "Dolby Vision P7 FEL, two tracks", "file": "FEL-Frau-Zusatzfilter-Test.mkv", "decoding": ["d3d11"]},
+    {"kind": "Dolby Vision P8", "file": "Mobland.2025.S02E03.German.DL.EAC3.2160p.DV.HDR.WEB.h265-iSSEYMiYAKE.mkv", "decoding": ["d3d11", "none"]},
+    {"kind": "HDR10 4K", "file": "Mobland.S02E01.German.DL.HDR.2160p.WEB.h265.REPACK-W4K.mkv"},
+    {"kind": "HDR10+", "file": "Spirited.2022.1080p.AMZN.WEB-DL.AAC2.0.HDR10+.H.265.DUAL-Lup1n.mkv"},
+    {"kind": "SDR 1080p H.264", "file": "Backrooms.2026.Extended.Cut.German.AC3.DL.1080p.BluRay.x264-MAMA.mkv"},
+    {"kind": "SDR 10-bit HEVC anime", "file": "[LoliHouse] Juuou Mujin Dandivine - 05 [WebRip 1080p HEVC-10bit AAC ASSx2].mkv", "decoding": ["d3d11", "none"]},
+    {"kind": "1080i MPEG-2", "file": "test-1080i-mpeg2-tff.ts", "decoding": ["d3d11", "none"]},
+    {"kind": "1080i MPEG-2 4:2:2", "file": "test-1080i-mpeg2-422-tff.ts", "decoding": ["none"]},
+    {"kind": "50i H.264", "file": "demo1_60p_converted_to_50i.mp4"},
+    {"kind": "IPTV transport stream", "file": "2560000_20260301_073846_073853.ts"},
+    {"kind": "4K MPEG-2 m2ts", "file": "sample_3840x2160.m2ts"},
+    {"kind": "odd width 342x192", "file": "Test-342x192-h264.mp4", "decoding": ["d3d11", "none"]},
+    {"kind": "852x480 (row pitch)", "file": "Faith Final Cut EVP Logo_YouTube_1080p_HTML5_768Kbps_480p.mp4", "decoding": ["d3d11", "none"]},
+    {"kind": "1490x1080 (P010 rows, #70)", "file": "output bug 70.mp4", "decoding": ["d3d11", "none"]},
+    {"kind": "RGB top-down tscc (#54)", "file": "Issue54-Video-Giris.avi", "decoding": ["none"]},
+    {"kind": "letterbox, black bars cropped", "file": "Test-Line21-Letterbox.mp4", "crop": true},
+    {"kind": "120 fps 1440p", "file": "test-120fps-1440p-schwenk.mp4"},
+    {"kind": "Unicode file name", "file": "看不见的客人 (1).mkv", "decoding": ["d3d11"]}
+  ]
+}

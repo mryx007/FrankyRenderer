@@ -1,14 +1,19 @@
 """Run current native checks with disposable renderer settings."""
 
 import argparse
+import concurrent.futures
 import ctypes
+import json
 import os
 import pathlib
 import struct
 import subprocess
 import sys
+import tempfile
 import uuid
 import winreg
+
+import report_replay
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TESTS = {
@@ -43,6 +48,8 @@ def remove_test_settings(path):
 
 
 def main():
+    # Statistics text has arrows and dots a legacy console code page lacks.
+    sys.stdout.reconfigure(errors='replace')
     parser = argparse.ArgumentParser(description=__doc__)
     selected = parser.add_mutually_exclusive_group()
     for flag, name in TESTS.items():
@@ -58,11 +65,28 @@ def main():
                         help='with --play: pause and redraw like a player showing its controls (issue 76)')
     parser.add_argument('--crop', action='store_true',
                         help='with --play: black bars on and cropped (in the disposable test settings only)')
+    parser.add_argument('--scenarios', action='store_true',
+                        help='with --play: player sequences (controls, window, zoom, step, seek, stop), picture checked '
+                             'after every step')
+    parser.add_argument('--replay', metavar='REPORT',
+                        help="with --play: replay the player calls of a diagnostic report's log, with its settings")
+    parser.add_argument('--session', type=int, default=1,
+                        help='with --replay: which renderer session of the log, counted from the end')
+    parser.add_argument('--dll', metavar='AX',
+                        help='with --play: this FrankyRenderer.ax instead of build/bin (an older build, a release)')
+    parser.add_argument('--warp', action='store_true',
+                        help='with --play: render on the Windows software adapter (WARP), a second driver')
+    parser.add_argument('--player-matrix', action='store_true',
+                        help='--scenarios over every file in Tests/player_matrix.json, side by side')
+    parser.add_argument('--jobs', type=int, default=4, help='with --player-matrix: runs at the same time')
+    parser.add_argument('--slot', type=int, help=argparse.SUPPRESS)
     parser.add_argument('--sanitize', action='store_true',
                         help='use the AddressSanitizer builds in build/asan (Tools/run_sanitized_checks.py)')
     for flag in FILTER_FLAGS:
         parser.add_argument('--' + flag, action='store_true')
     options = parser.parse_args()
+    if options.player_matrix:
+        return player_matrix(options)
     forwarded = ['--' + flag for flag in FILTER_FLAGS if getattr(options, flag.replace('-', '_'))]
     playing = []
     if options.play:
@@ -73,8 +97,36 @@ def main():
         playing += ['--at', options.at] if options.at else []
         playing += ['--hw', options.hw] if options.hw else []
         playing += ['--pause-redraw'] if options.pause_redraw else []
-    elif options.crop:
-        parser.error('--crop goes with --play.')
+        playing += ['--scenarios'] if options.scenarios else []
+        playing += ['--slot', str(options.slot)] if options.slot is not None else []
+        playing += ['--dll', str(pathlib.Path(options.dll).resolve())] if options.dll else []
+        if options.warp and not options.hw:
+            # LAV's D3D11 textures belong to the GPU, not to WARP.
+            playing += ['--hw', 'none']
+    elif options.crop or options.scenarios or options.replay or options.warp or options.dll:
+        parser.error('--crop, --scenarios, --replay, --dll and --warp go with --play.')
+    replay_settings = None
+    if options.replay:
+        report = pathlib.Path(options.replay).read_text(encoding='utf-8-sig', errors='replace')
+        log, settings = report_replay.split_report(report)
+        steps, notes = report_replay.steps_from_log(log, options.session)
+        print('Replay of', options.replay)
+        for note in notes:
+            print('  ' + note)
+        if not steps:
+            return 1
+        decoding = report_replay.decoding(report)
+        if decoding and not options.hw and not options.warp:
+            print('  LAV decoding as in the report:', decoding)
+            playing += ['--hw', decoding]
+        folder = pathlib.Path(tempfile.mkdtemp(prefix='franky-replay-'))
+        (folder / 'steps.txt').write_text('\n'.join(steps) + '\n', encoding='utf-8')
+        playing += ['--script', str(folder / 'steps.txt')]
+        if settings.strip():
+            replay_settings = folder / 'Settings.ini'
+            replay_settings.write_text(report_replay.test_settings(settings), encoding='utf-8')
+            print('  Settings from the report (display switches off):', replay_settings)
+        print('  Steps:', folder / 'steps.txt', flush=True)
     if options.test != 'test_filter' and (forwarded or options.package):
         parser.error('Playback and --package options require the default test_filter target.')
     executable = ROOT / 'build' / 'bin' / (options.test + '.exe')
@@ -95,6 +147,10 @@ def main():
     key = r'Software\PlaceboRendererTest_' + uuid.uuid4().hex
     env = os.environ.copy()
     env['PLACEBO_RENDERER_TEST_ROOT'] = key
+    if replay_settings:
+        env['PLACEBO_RENDERER_TEST_INI'] = str(replay_settings)
+    if options.warp:
+        env['PLACEBO_RENDERER_TEST_ADAPTER'] = 'warp'
     if options.test in LIVE_APPLY:
         env.pop('PLACEBO_RENDERER_TEST_DEFER_APPLY', None)
     else:
@@ -116,6 +172,13 @@ def main():
             timeout = 6 if options.flush_race else 90 if options.test == 'test_quality_benchmark' else 60 if options.hiccup else 35
             if playing:
                 timeout = 60 + options.seconds * (len(options.at.split(',')) if options.at else 3)
+                if options.scenarios:
+                    timeout = 120
+                if options.replay:
+                    timeout = 90 + sum(int(step.split()[1]) / 1000 + .5 if step.startswith('wait') else 1.5
+                                       for step in steps)
+                if options.warp:
+                    timeout *= 4
             # AddressSanitizer is up to six times slower in pixel loops.
             output = process.communicate(timeout=timeout * 6 if options.sanitize else timeout)[0]
         except subprocess.TimeoutExpired:
@@ -130,6 +193,50 @@ def main():
         return 0 if process.returncode == 0 and not timed_out else 1
     finally:
         remove_test_settings(key)
+
+
+def player_matrix(options):
+    """--scenarios for every picture kind in Tests/player_matrix.json, several at a time."""
+    listing = json.loads((ROOT / 'Tests' / 'player_matrix.json').read_text(encoding='utf-8'))
+    folder = pathlib.Path(os.path.expandvars(listing['folder']))
+    if not folder.is_absolute():
+        folder = (ROOT / 'Tests' / folder).resolve()
+    runs = [(entry, decoding) for entry in listing['files'] for decoding in entry.get('decoding', ['d3d11'])]
+    jobs = max(1, min(options.jobs, 4))
+    slots = list(range(jobs))
+
+    def play(run):
+        entry, decoding = run
+        path = folder / entry['file']
+        if not path.is_file():
+            return entry['kind'], decoding, 'MISSING', str(path), ''
+        slot = slots.pop()
+        try:
+            command = [sys.executable, __file__, '--play', str(path), '--scenarios', '--hw', decoding,
+                       '--at', str(entry.get('at', 10)), '--slot', str(slot)]
+            command += ['--warp'] if options.warp else []
+            command += ['--dll', options.dll] if options.dll else []
+            command += ['--crop'] if entry.get('crop') else []
+            done = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        finally:
+            slots.append(slot)
+        text = done.stdout.decode(errors='replace')
+        failures = [line for line in text.splitlines() if line.startswith(('FAIL', 'TIMEOUT'))]
+        return (entry['kind'], decoding, 'PASS' if done.returncode == 0 else 'FAIL',
+                failures[0] if failures else '', text)
+
+    results = []
+    with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+        for kind, decoding, verdict, detail, text in pool.map(play, runs):
+            if verdict != 'PASS':
+                print(f'\n=== {kind}, {decoding} ===\n{text}', flush=True)
+            results.append((kind, decoding, verdict, detail))
+    print('\nPlayer matrix' + (' (WARP)' if options.warp else ''))
+    for kind, decoding, verdict, detail in results:
+        print(f'  {verdict:7} {kind:34} {decoding:6} {detail[:110]}')
+    failed = [r for r in results if r[2] == 'FAIL']
+    print(f'{len(results) - len(failed)} of {len(results)} passed' + ('' if not failed else ', FAIL'))
+    return 1 if failed else 0
 
 
 if __name__ == '__main__':

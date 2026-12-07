@@ -117,6 +117,8 @@ class VideoWindow final : public CBaseControlWindow
     STDMETHODIMP put_Owner(OAHWND) override;
     STDMETHODIMP put_WindowStyle(long) override;
     STDMETHODIMP put_WindowStyleEx(long) override;
+    STDMETHODIMP put_Visible(long) override;
+    STDMETHODIMP put_WindowState(long) override;
     STDMETHODIMP SetWindowPosition(long, long, long, long) override;
     BOOL OnSize(LONG, LONG) override;
     INT_PTR OnReceiveMessage(HWND, UINT, WPARAM, LPARAM) override;
