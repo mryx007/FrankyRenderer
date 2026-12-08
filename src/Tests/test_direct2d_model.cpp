@@ -774,6 +774,30 @@ int wmain()
                 host->SelectProfile(ContentProfiles::DefaultName);
                 Require(host->m_editing.empty() && s.saturation == normal, "Default shows the normal settings");
                 Require(ContentProfiles::Preview(L"") == ContentProfiles::DefaultName, "video previews the choice");
+                // A profile's own key chooses it in the open menu, pressed again Main;
+                // the key arrives through the menu's message hook.
+                {
+                    Require(Shortcuts::AssignProfile(L"Anime", Shortcuts::Combo(VK_F7, false, false, false)) < 0,
+                            "profile key assigned");
+                    auto press = [&]
+                    {
+                        PostMessageW(view, WM_KEYDOWN, VK_F7, 1);
+                        MSG msg;
+                        for (int i = 0; i < 4; ++i)
+                            while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+                            {
+                                TranslateMessage(&msg);
+                                DispatchMessageW(&msg);
+                            }
+                    };
+                    press();
+                    Require(host->m_editing == L"Anime" && ContentProfiles::Preview(L"") == L"Anime",
+                            "profile key in the menu chooses the profile");
+                    press();
+                    Require(host->m_editing.empty() && ContentProfiles::Preview(L"") == ContentProfiles::DefaultName,
+                            "pressed again, the menu shows Main");
+                    Require(Shortcuts::AssignProfile(L"Anime", 0) < 0, "profile key removed");
+                }
                 // #45: a new profile starts with built-in values and keeps them
                 // when Main changes; its reset arrow returns to the built-in value.
                 {

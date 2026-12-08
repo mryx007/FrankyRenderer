@@ -696,6 +696,14 @@ class Direct2DHostWindow
     void StartShortcutCapture(int action);
     void StopShortcutCapture();
     void OnShortcutKey(UINT key, bool control, bool alt, bool shift);
+    // A profile's own key also works while the menu is open: it chooses that
+    // profile at the top, pressed again Main. Taken before the player's
+    // accelerators, like the key fields.
+    HHOOK m_profileHook = nullptr;
+    static inline HWND s_profileWindow = nullptr;
+    static constexpr UINT ProfileKeyMessage = WM_APP + 0x5c2;
+    static LRESULT CALLBACK ProfileKeyProc(int, WPARAM, LPARAM);
+    void OnProfileKey(int shortcut);
     void BeginEdit(D2DControl*, const D2D1_RECT_F&, bool renameDisplay = false);
     void EndEdit(bool accept = true);
     void EditChanged();
@@ -4527,6 +4535,41 @@ void Direct2DHostWindow::StartShortcutCapture(int action)
     InvalidateRect(m_hwnd, nullptr, FALSE);
 }
 
+LRESULT CALLBACK Direct2DHostWindow::ProfileKeyProc(int code, WPARAM w, LPARAM l)
+{
+    auto& message = *reinterpret_cast<MSG*>(l);
+    if (code >= 0 && w == PM_REMOVE && s_profileWindow && !s_captureWindow &&
+        (message.message == WM_KEYDOWN || message.message == WM_SYSKEYDOWN) && !(message.lParam & (1 << 30)) &&
+        !Shortcuts::ModifierKey(UINT(message.wParam)) &&
+        GetAncestor(message.hwnd, GA_ROOT) == GetAncestor(s_profileWindow, GA_ROOT))
+    {
+        const bool control = GetKeyState(VK_CONTROL) & 0x8000, alt = GetKeyState(VK_MENU) & 0x8000;
+        // Typing in a text field keeps its plain keys.
+        wchar_t kind[16] = {};
+        const bool typing = !control && !alt && GetClassNameW(GetFocus(), kind, 16) && !_wcsicmp(kind, L"Edit");
+        const int shortcut = typing ? -1
+                                    : Shortcuts::FindAny(Shortcuts::Combo(
+                                          UINT(message.wParam), control, alt, GetKeyState(VK_SHIFT) & 0x8000));
+        if (shortcut >= Shortcuts::ProfileBase)
+        {
+            PostMessageW(s_profileWindow, ProfileKeyMessage, WPARAM(shortcut), 0);
+            message.message = WM_NULL;
+            message.wParam = message.lParam = 0;
+        }
+    }
+    return CallNextHookEx(nullptr, code, w, l);
+}
+
+void Direct2DHostWindow::OnProfileKey(int shortcut)
+{
+    const auto profiles = ContentProfiles::Load();
+    const auto* profile = ContentProfiles::Find(profiles, Shortcuts::ProfileName(shortcut));
+    if (!profile)
+        return;
+    SelectProfile(_wcsicmp(m_editing.c_str(), profile->name.c_str()) ? profile->name
+                                                                     : std::wstring(ContentProfiles::DefaultName));
+}
+
 void Direct2DHostWindow::StopShortcutCapture()
 {
     if (m_captureHook)
@@ -4690,7 +4733,15 @@ LRESULT CALLBACK Direct2DHostWindow::WndProc(HWND hwnd, UINT msg, WPARAM wParam,
     {
         CREATESTRUCTW* cs = reinterpret_cast<CREATESTRUCTW*>(lParam);
         SetWindowLongPtrW(hwnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(cs->lpCreateParams));
-        static_cast<Direct2DHostWindow*>(cs->lpCreateParams)->m_hwnd = hwnd;
+        auto* self = static_cast<Direct2DHostWindow*>(cs->lpCreateParams);
+        self->m_hwnd = hwnd;
+        HMODULE module = nullptr;
+        GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                           reinterpret_cast<LPCWSTR>(&ProfileKeyProc),
+                           &module);
+        self->m_profileHook = SetWindowsHookExW(WH_GETMESSAGE, ProfileKeyProc, module, GetCurrentThreadId());
+        if (self->m_profileHook)
+            s_profileWindow = hwnd;
         return TRUE;
     }
     case WM_APP + 301:
@@ -4919,6 +4970,10 @@ LRESULT CALLBACK Direct2DHostWindow::WndProc(HWND hwnd, UINT msg, WPARAM wParam,
         InvalidateRect(hwnd, nullptr, FALSE);
         return 0;
     }
+    case Direct2DHostWindow::ProfileKeyMessage:
+        if (pThis)
+            pThis->OnProfileKey(int(wParam));
+        return 0;
     case Direct2DHostWindow::CaptureKeyMessage:
     {
         if (pThis)
@@ -4942,6 +4997,10 @@ LRESULT CALLBACK Direct2DHostWindow::WndProc(HWND hwnd, UINT msg, WPARAM wParam,
     {
         if (pThis)
         {
+            if (pThis->m_profileHook)
+                UnhookWindowsHookEx(pThis->m_profileHook);
+            if (Direct2DHostWindow::s_profileWindow == hwnd)
+                Direct2DHostWindow::s_profileWindow = nullptr;
             delete pThis;
             SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0);
         }
