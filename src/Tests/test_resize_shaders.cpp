@@ -204,5 +204,114 @@ int main()
         DestroyWindow(window);
     }
     puts("PASS Ctrl+J names the scaler that runs after a scaling shader");
+
+    // Issue #78: Windows HDR switched off in a small window, where enlarging
+    // shaders are off (//!WHEN), then full screen. The warm-up ran once for
+    // the HDR output with RTX Video HDR; the new output must be prepared on
+    // the worker while the window is small, or full screen compiles ArtCNN
+    // on the playing thread and the picture freezes for seconds. Measured
+    // against the same steps without the shader, whose own passes compile
+    // in any case.
+    {
+        int artcnn = 0;
+        while (artcnn < ShaderCount && strcmp(ShaderCatalog[artcnn].file, "ArtCNN_C4F16.glsl"))
+            ++artcnn;
+        Check(artcnn < ShaderCount, "ArtCNN listed");
+        const int screenW = GetSystemMetrics(SM_CXSCREEN), screenH = GetSystemMetrics(SM_CYSCREEN);
+        double stalls[2] = {};
+        for (const bool shader : {false, true})
+        {
+            HWND window = CreateWindowExW(0,
+                                          wc.lpszClassName,
+                                          L"Output change",
+                                          WS_POPUP,
+                                          0,
+                                          0,
+                                          1280,
+                                          720,
+                                          nullptr,
+                                          nullptr,
+                                          wc.hInstance,
+                                          nullptr);
+            Check(window != nullptr, "hidden test window");
+            PlaceboBackend b;
+            RenderSettings s;
+            s.userShaders.shaders[artcnn].enabled = shader;
+            s.rtxHdr = true;
+            Check(SUCCEEDED(b.SetSettings(s)), "settings");
+            b.SetDisplayHdrState(1, true);
+            Check(SUCCEEDED(b.SetWindow(window)), "window");
+            ID3D11Device* device = b.EnsureDevice();
+            Check(device != nullptr, "device");
+            b.ShowStatistics(true);
+            ComPtr<ID3D11DeviceContext> context;
+            device->GetImmediateContext(&context);
+            D3D11_QUERY_DESC qd = {D3D11_QUERY_EVENT, 0};
+            ComPtr<ID3D11Query> done;
+            device->CreateQuery(&qd, &done);
+            VideoFrame f;
+            f.width = 1920;
+            f.height = 1080;
+            f.stride = 1920;
+            f.format = PixelFormat::NV12;
+            f.color = pl_color_space_bt709;
+            std::vector<uint8_t> data(1920 * 1080 * 3 / 2, 128);
+            for (size_t i = 0; i < 1920 * 1080; i++)
+                data[i] = uint8_t(16 + i * 11 % 219);
+            auto present = [&]
+            {
+                Check(SUCCEEDED(b.Upload(f, data.data(), data.size())), "upload");
+                const double start = Now();
+                Check(SUCCEEDED(b.Present()), "present");
+                context->End(done.Get());
+                BOOL flag;
+                while (context->GetData(done.Get(), &flag, sizeof(flag), 0) == S_FALSE)
+                    ;
+                return Now() - start;
+            };
+            // Playback in the window until the shaders are prepared.
+            std::wstring text;
+            const auto settle = [&]
+            {
+                for (int i = 0; i < 1500; i++)
+                {
+                    present();
+                    text = b.StatisticsSnapshot();
+                    if (i > 30 && text.find(L"(preparing)") == text.npos)
+                        break;
+                    Sleep(20);
+                }
+            };
+            settle();
+            const auto at = text.find(L"RTX Video\t");
+            const std::wstring rtxRow = at == text.npos ? L"-" : text.substr(at, text.find(L'\n', at) - at);
+            // Windows HDR off in the window, then full screen.
+            b.SetDisplayHdrState(0, true);
+            settle();
+            SetWindowPos(window, nullptr, 0, 0, screenW, screenH, SWP_NOZORDER | SWP_NOACTIVATE);
+            double worst = 0;
+            for (int i = 0; i < 15; i++)
+            {
+                worst = std::max(worst, present());
+                Sleep(20);
+            }
+            text = b.StatisticsSnapshot();
+            Check(!shader || (text.find(L"ArtCNN") != text.npos && text.find(L"(off at this size)") == text.npos &&
+                              text.find(L"(preparing)") == text.npos),
+                  "ArtCNN runs at full screen");
+            stalls[shader] = worst;
+            printf("Windows HDR off in a window, then full screen %dx%d %s: longest picture %.1f ms (before: %ls)\n",
+                   screenW,
+                   screenH,
+                   shader ? "with ArtCNN" : "without shaders",
+                   worst,
+                   rtxRow.c_str());
+            b.SetWindow(nullptr);
+            DestroyWindow(window);
+        }
+        // ArtCNN compiled on the playing thread added seconds.
+        Check(stalls[1] < stalls[0] + 250, "full screen after a new output compiles no shader during playback");
+    }
+    puts("PASS a new output prepares the shaders again on the worker");
     return 0;
 }

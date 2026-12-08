@@ -163,6 +163,8 @@ struct PlaceboBackend::State
     std::shared_ptr<ShaderWarmupJob> warmups[ShaderCount];
     bool warmupMerged[ShaderCount] = {}, warmupReported[ShaderCount] = {}, warmupLaunched[ShaderCount] = {};
     uint64_t warmupStarted[ShaderCount] = {}, cacheSaveChecked = 0;
+    // The output the warm-ups were prepared for; see Render.
+    uint64_t warmupSetup = 0;
 
     // Starts the prepared warm-ups with this frame's setup: the final render
     // parameters, the source planes and the output format (ShaderWarmup.h).
@@ -966,6 +968,7 @@ struct PlaceboBackend::State
             userCached[i] = {};
             warmups[i].reset();
         }
+        warmupSetup = 0;
         userShaderMessage.clear();
         pl_d3d11_destroy(&d3d);
         context.Reset();
@@ -2599,6 +2602,35 @@ struct PlaceboBackend::State
         } processed{image, mixFrames, image};
 
         statisticsField = image.field;
+        // The switches only take effect when the NVIDIA app has the feature on;
+        // otherwise the driver would just scale plainly instead of libplacebo.
+        const bool rtxUpscale =
+            settings.rtxSuperResolution && nvidiaApp.SuperResolution() != NvidiaAppSettings::State::Off;
+        // RTX Video HDR: an SDR source on HDR output becomes HDR10 in the driver.
+        const bool rtxHdr = settings.rtxHdr && nvidiaApp.TrueHdr() != NvidiaAppSettings::State::Off && hdrOutput &&
+                            !pl_color_space_is_hdr(&image.color);
+        // A new output (Windows HDR switched, RTX Video's pass on or off)
+        // compiles the shaders anew: prepare them again on the worker, as at
+        // the start, instead of compiling during playback (seconds for
+        // ArtCNN). Meanwhile the picture runs without them.
+        {
+            uint64_t setup = 0xcbf29ce484222325ULL;
+            auto mix = [&](uint64_t v) { setup = (setup ^ v) * 0x100000001b3ULL; };
+            for (const char* c = target.planes[0].texture ? target.planes[0].texture->params.format->name : ""; *c; ++c)
+                mix(uint64_t(*c));
+            mix(uint64_t(target.color.primaries));
+            mix(uint64_t(target.color.transfer));
+            mix(uint64_t(target.repr.levels));
+            mix(uint64_t(target.repr.bits.color_depth));
+            mix(uint64_t(rtxUpscale || rtxHdr));
+            if (warmupSetup && setup != warmupSetup)
+            {
+                Trace("Shader warm-up again: new output");
+                for (auto& job : warmups)
+                    job.reset();
+            }
+            warmupSetup = setup;
+        }
         // The user shaders ready for this frame, in chain order.
         userShaderMessage.clear();
         int readyIds[ShaderCount] = {};
@@ -2663,13 +2695,6 @@ struct PlaceboBackend::State
         std::vector<std::shared_ptr<RtxScaling::Frame>> rtxFrames;
         rtxUpscaled = rtxDirect = false;
         probe.Next(RenderProbe::Rtx);
-        // The switches only take effect when the NVIDIA app has the feature on;
-        // otherwise the driver would just scale plainly instead of libplacebo.
-        const bool rtxUpscale =
-            settings.rtxSuperResolution && nvidiaApp.SuperResolution() != NvidiaAppSettings::State::Off;
-        // RTX Video HDR: an SDR source on HDR output becomes HDR10 in the driver.
-        const bool rtxHdr = settings.rtxHdr && nvidiaApp.TrueHdr() != NvidiaAppSettings::State::Off && hdrOutput &&
-                            !pl_color_space_is_hdr(&image.color);
         if (rtxUpscale || rtxHdr)
         {
             int outW = int(std::lround(target.crop.x1 - target.crop.x0));
