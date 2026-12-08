@@ -1488,6 +1488,11 @@ HRESULT Renderer::BreakConnect()
     ClearInbound();
     dv.Cancel();
     dv.Disconnect();
+    profileDecided = false;
+    {
+        std::lock_guard first(firstPictureLock);
+        firstPictureSeen = false;
+    }
     SetPreviewed(nullptr);
     ClearFileMetadata();
     backend.SetSourceCodec({});
@@ -1838,6 +1843,16 @@ HRESULT Renderer::Receive(IMediaSample* sample)
     }
     REFERENCE_TIME start = 0, stop = 0;
     const bool timed = SUCCEEDED(sample->GetTime(&start, &stop)) && stop > start;
+    if (timed)
+    {
+        std::lock_guard first(firstPictureLock);
+        if (!firstPictureSeen)
+        {
+            firstPictureSeen = true;
+            firstPictureStart = start;
+            firstPictureHdr10Plus = HasHdr10PlusSideData(sample);
+        }
+    }
     if (!reconstructed && current.interlaced && fieldOverride)
     {
         interlaced = true;
@@ -3134,6 +3149,10 @@ HRESULT Renderer::EndFlush()
 STDMETHODIMP Renderer::Stop()
 {
     Trace("Renderer stop begin");
+    {
+        std::lock_guard first(firstPictureLock);
+        firstPictureSeen = false;
+    }
     if (ExternalStateChange())
         modeHoldUntil = 0;
     dv.Cancel();
@@ -4087,13 +4106,109 @@ void Renderer::UpdateMotionSettings()
     motionLookahead = std::max(2, static_cast<int>(std::ceil(motionRadius.load())) + 1);
 }
 
+ContentProfiles::Video Renderer::ContentVideo(const std::vector<ContentProfiles::Profile>& profiles, bool readFile)
+{
+    ContentProfiles::Video video;
+    MediaFormat current;
+    REFERENCE_TIME base = 0;
+    {
+        CAutoLock render(&m_RendererLock);
+        current = format;
+        base = segment;
+    }
+    const auto& r = current.source;
+    const int width = r.right > r.left ? int(r.right - r.left) : current.frame.width;
+    const int height = r.bottom > r.top ? int(r.bottom - r.top) : std::abs(current.frame.height);
+    video.lines = ContentProfiles::LineClass(width, height);
+    video.fps = ContentProfiles::FrameRateClass(current.averageDuration);
+    if (!video.lines)
+        return video;
+    // Dolby Vision may sit on a base layer of its own (Profile 7/8: HDR10,
+    // HDR10+, SDR or HLG), which counts as well. The range shown comes first.
+    const auto dvSource = dv.SourceInfo();
+    const auto transfer = current.frame.color.transfer;
+    std::wstring baseRange;
+    if (dvSource.present && !dvSource.hdr10Base && dvSource.compatibility == 2)
+        baseRange = L"SDR";
+    else if (dvSource.present && !dvSource.hdr10Base && dvSource.compatibility == 4)
+        baseRange = L"HLG";
+    else if (dvSource.present && !dvSource.hdr10Base)
+    {
+        // Profile 5: no picture without Dolby Vision.
+    }
+    else if (transfer == PL_COLOR_TRC_HLG)
+        baseRange = L"HLG";
+    else if (dvSource.present || transfer == PL_COLOR_TRC_PQ ||
+             (!pl_color_transfer_is_hdr(transfer) && dv.StaticHdrInfo().mastering))
+    {
+        baseRange = L"HDR10";
+        // HDR10+ travels with the pictures: read the first one from the file,
+        // only when a profile tells HDR10 and HDR10+ apart.
+        if (readFile && ContentProfiles::SeparatesHdr10Plus(profiles))
+        {
+            bool seen, attached;
+            REFERENCE_TIME first;
+            {
+                std::lock_guard guard(firstPictureLock);
+                seen = firstPictureSeen;
+                attached = firstPictureHdr10Plus;
+                first = firstPictureStart;
+            }
+            std::vector<BYTE> plus;
+            if (!attached)
+            {
+                ComPtr<IPin> upstream;
+                m_pInputPin->ConnectedTo(&upstream);
+                dv.FileMetadata(m_pGraph, upstream.Get(), seen ? first : 0, base, nullptr, &plus);
+            }
+            if (attached || !plus.empty())
+                baseRange = L"HDR10+";
+        }
+    }
+    else
+        baseRange = L"SDR";
+    if (dvSource.present && KeepDolbyVision(current.frame))
+        video.ranges.push_back(L"DV");
+    if (!baseRange.empty())
+        video.ranges.push_back(baseRange);
+    if (dvSource.present && (video.ranges.empty() || video.ranges.front() != L"DV"))
+        video.ranges.push_back(L"DV");
+    return video;
+}
+
 // Reads the profiles from disk and picks the one for the playing file on the
-// display: the profile the open menu previews, else by folder. Returns whether
-// it changed; the caller applies it.
-bool Renderer::SelectContentProfile(const wchar_t* display)
+// display: the profile the open menu previews, else the one the file got at
+// its start. Returns whether it changed; the caller applies it.
+bool Renderer::SelectContentProfile(const wchar_t* display, bool decide)
 {
     const auto profiles = ContentProfiles::Load();
-    const auto* automatic = ContentProfiles::Match(profiles, contentPath, display);
+    const ContentProfiles::Profile* automatic = nullptr;
+    if (profileDecided)
+    {
+        automatic = decidedProfile.empty() ? nullptr : ContentProfiles::Find(profiles, decidedProfile);
+        // Renamed or removed in the menu: decide again with what the start saw.
+        if (!decidedProfile.empty() && !automatic)
+        {
+            automatic = ContentProfiles::Match(profiles, contentPath, display, decidedVideo);
+            decidedProfile = automatic ? automatic->name : L"";
+        }
+    }
+    else
+    {
+        const auto video = ContentVideo(profiles, decide);
+        automatic = ContentProfiles::Match(profiles, contentPath, display, video);
+        if (decide)
+        {
+            profileDecided = true;
+            decidedProfile = automatic ? automatic->name : L"";
+            decidedVideo = video;
+            Trace("Content profile decided: %ls (%dp, %d fps, %ls)",
+                  automatic ? automatic->name.c_str() : L"Main",
+                  video.lines,
+                  video.fps,
+                  video.ranges.empty() ? L"unknown" : ContentProfiles::JoinList(video.ranges).c_str());
+        }
+    }
     // The menu shows the profile of the playing video and may preview another
     // one on it. A renderer the player creates only for the menu has no video
     // and stays out of both.
@@ -4107,11 +4222,11 @@ bool Renderer::SelectContentProfile(const wchar_t* display)
     const bool forced = preview.empty() && !forcedProfile.empty();
     if (forced)
         preview = forcedProfile;
-    const auto* match = ContentProfiles::Resolve(profiles, preview, contentPath, display);
+    const auto* match = ContentProfiles::Resolve(profiles, preview, automatic);
     auto next = match ? *match : ContentProfiles::Profile{};
     backend.SetContentProfile(!preview.empty() ? (match ? next.name : std::wstring(L"Main")) +
                                                      (forced ? L" (shortcut)" : L" (menu preview)")
-                              : match          ? next.name
+                              : match          ? next.name + L" (auto)"
                               : !profiles.empty() && contentPath.empty() ? L"Main (file path unknown)"
                                                                          : L"Main");
     if (next.name == contentProfile.name && next.overrides == contentProfile.overrides)
@@ -4135,6 +4250,7 @@ void Renderer::UpdateContentProfile(IPin* peer)
     {
         forcedProfile.clear();
         folderLutFailed.clear();
+        profileDecided = false;
     }
     contentPath = path;
     // The folder is looked at again each time, so a LUT copied there applies
@@ -4161,7 +4277,7 @@ void Renderer::UpdateContentProfile(IPin* peer)
                 filter.Reset();
             }
     }
-    const bool profileChanged = SelectContentProfile(settings.displayProfile);
+    const bool profileChanged = SelectContentProfile(settings.displayProfile, true);
     if (!profileChanged && !lutChanged)
     {
         if (newFile)

@@ -346,7 +346,22 @@ class Renderer final : public CBaseVideoRenderer,
     void AnnounceFolderLut(bool unreadable);
     void UpdateMotionSettings();
     void UpdateContentProfile(IPin* peer);
-    bool SelectContentProfile(const wchar_t* display);
+    // decide: playback starts, so the profile the file gets is fixed until
+    // another file plays; before that it follows the conditions.
+    bool SelectContentProfile(const wchar_t* display, bool decide = false);
+    // The video's resolution, frame rate and dynamic range; readFile looks for
+    // HDR10+ in the file when a profile needs it.
+    ContentProfiles::Video ContentVideo(const std::vector<ContentProfiles::Profile>&, bool readFile);
+    // The profile chosen automatically at the start of the file (empty = Main),
+    // so it never changes by itself during playback.
+    bool profileDecided = false;
+    std::wstring decidedProfile;
+    ContentProfiles::Video decidedVideo;
+    // The first picture since the start or a stop: its time, to read HDR10+
+    // from the file, and whether the decoder attached HDR10+ itself.
+    std::mutex firstPictureLock;
+    bool firstPictureSeen = false, firstPictureHdr10Plus = false;
+    REFERENCE_TIME firstPictureStart = 0;
 
     // Display mode switching in fullscreen. The window thread owns the switcher;
     // other threads publish the active profile's list and request a check.

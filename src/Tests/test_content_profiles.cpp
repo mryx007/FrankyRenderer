@@ -39,17 +39,58 @@ int wmain()
         Require(match(L"D:\\Anime2\\x.mkv").empty(), "Folder prefix matched a sibling folder");
         Require(match(L"D:\\Filme\\x.mkv").empty(), "Unrelated folder matched");
         Require(match(L"").empty(), "Stream without file matched");
-        // The folder decides; a display the profile does not allow gets Default.
-        Require(match(L"D:\\Anime\\4K\\x.mkv", monitor).empty(), "Profile applied on a display it does not allow");
+        // A display the closest profile does not allow gets the next matching one.
+        Require(match(L"D:\\Anime\\4K\\x.mkv", monitor) == L"Anime", "Profile applied on a display it does not allow");
         Require(FolderOwner(profiles, L"d:/anime/") == &profiles[0], "Folder owner was not found");
         Require(!FolderOwner(profiles, L"D:\\Filme"), "Free folder had an owner");
 
-        // A profile the menu previews wins over the folder; Default means none.
-        Require(Resolve(profiles, L"Anime 4K", L"D:\\Filme\\x.mkv", monitor) == &profiles[1],
-                "Chosen profile was not used");
-        Require(!Resolve(profiles, DefaultName, L"D:\\Anime\\x.mkv", tv), "Default still used a profile");
-        Require(Resolve(profiles, L"", L"D:\\Anime\\x.mkv", tv) == &profiles[0],
-                "Folder did not decide without a preview");
+        // A profile the menu previews wins over the automatic one; Default means none.
+        Require(Resolve(profiles, L"Anime 4K", nullptr) == &profiles[1], "Chosen profile was not used");
+        Require(!Resolve(profiles, DefaultName, &profiles[0]), "Default still used a profile");
+        Require(Resolve(profiles, L"", &profiles[0]) == &profiles[0], "Automatic profile was not used");
+
+        // Video conditions: resolution class, rounded frame rate, dynamic range.
+        Require(LineClass(1920, 800) == 1080 && LineClass(1440, 1080) == 1080 && LineClass(4096, 2160) == 2160 &&
+                    LineClass(720, 576) == 576 && LineClass(854, 480) == 480 && LineClass(0, 0) == 0,
+                "Resolution class is wrong");
+        Require(FrameRateClass(417083) == 24 && FrameRateClass(166833) == 60 && FrameRateClass(0) == 0,
+                "Frame rate class is wrong");
+        {
+            Profile hdr{L"HDR"}, uhd{L"UHD"}, lowFps{L"Low"}, animeHdr{L"Anime HDR"}, plain{L"Plain"};
+            hdr.ranges = {L"HDR10", L"HDR10+", L"DV"};
+            uhd.minLines = 2160;
+            uhd.ranges = {L"HDR10"};
+            lowFps.maxFps = 30;
+            lowFps.maxLines = 1080;
+            lowFps.ranges = {L"SDR"};
+            animeHdr.folders = {L"D:\\Anime"};
+            animeHdr.ranges = {L"HDR10"};
+            plain.monitors = {tv};
+            const std::vector<Profile> list{animeHdr, hdr, lowFps, plain, uhd};
+            const auto pick = [&](const wchar_t* file, Video video)
+            {
+                const auto* found = Match(list, file, tv, video);
+                return found ? found->name : std::wstring();
+            };
+            Require(pick(L"D:\\Filme\\x.mkv", {1080, 24, {L"HDR10+"}}) == L"HDR", "Dynamic range did not match");
+            Require(pick(L"D:\\Filme\\x.mkv", {2160, 24, {L"HDR10"}}) == L"UHD", "More conditions did not win");
+            Require(pick(L"D:\\Anime\\x.mkv", {2160, 24, {L"HDR10"}}) == L"Anime HDR", "Folder did not win");
+            Require(pick(L"D:\\Anime\\x.mkv", {1080, 24, {L"SDR"}}) == L"Low", "Folder profile ignored its range");
+            Require(pick(L"", {720, 30, {L"SDR"}}) == L"Low", "Stream without file was left out");
+            Require(pick(L"D:\\Filme\\x.mkv", {1080, 60, {L"SDR"}}).empty(), "Frame rate limit was ignored");
+            Require(pick(L"D:\\Filme\\x.mkv", {}).empty(), "Unknown video matched a condition");
+            Require(SeparatesHdr10Plus({uhd}) && !SeparatesHdr10Plus({hdr}), "HDR10+ need was wrong");
+            // Dolby Vision on an HDR10+ base layer counts as both; the range shown wins a tie.
+            Profile plus{L"Plus"}, dolby{L"Dolby"};
+            plus.ranges = {L"HDR10+"};
+            dolby.ranges = {L"DV"};
+            const Video layered{2160, 24, {L"DV", L"HDR10+"}};
+            Require(Match({plus}, L"", tv, layered) == nullptr ? false : true, "HDR10+ base layer was ignored");
+            const std::vector<Profile> both{plus, dolby};
+            Require(Match(both, L"", tv, layered) == &both[1], "The range shown did not win");
+            const Video baseShown{2160, 24, {L"HDR10+", L"DV"}};
+            Require(Match(both, L"", tv, baseShown) == &both[0], "The base layer shown did not win");
+        }
 
         // The menu previews only on the video that was playing when it chose.
         PublishPlaying(L"D:\\Anime\\x.mkv", L"Anime");
@@ -102,6 +143,19 @@ int wmain()
                     loaded[2].name == L"Old",
                 "Saved profiles were not loaded in order");
         Require(loaded[0].folders == anime.folders && loaded[1].monitors == fourK.monitors, "Lists changed");
+        {
+            Profile video{L"Video"};
+            video.minLines = 2160;
+            video.maxFps = 30;
+            video.ranges = {L"HDR10+", L"DV"};
+            Require(Save(video), "Video profile was not saved");
+            const auto back = Load();
+            const auto* found = Find(back, L"Video");
+            Require(found && found->minLines == 2160 && !found->maxLines && !found->minFps && found->maxFps == 30 &&
+                        found->ranges == video.ranges,
+                    "Video conditions were not kept");
+            Require(Remove(L"Video"), "Video profile was not removed");
+        }
         Require(loaded[0].overrides == anime.overrides, "Overrides changed");
         Require(loaded[0].folders[0] == L"D:\\Anime", "Folder was not kept as written");
         Require(loaded[2].folders == std::vector<std::wstring>{L"F:\\Old"} && loaded[2].overrides.size() == 1 &&
@@ -139,9 +193,10 @@ int wmain()
         SetEnvironmentVariableW(L"PLACEBO_RENDERER_TEST_INI", nullptr);
         RegDeleteTreeW(HKEY_CURRENT_USER, root.c_str());
         std::filesystem::remove_all(folder);
-        puts("PASS content profiles: folders, closest folder wins, sibling prefix, case, displays, folder owner, "
-             "menu preview, differences, reset to Default, invalid profile ignored, empty profile, save and load in "
-             "Settings.ini, earlier files taken over, put back after Cancel, rename");
+        puts(
+            "PASS content profiles: folders, closest folder wins, sibling prefix, case, displays, folder owner, "
+            "video conditions, menu preview, differences, reset to Default, invalid profile ignored, empty profile, save and load in "
+            "Settings.ini, earlier files taken over, put back after Cancel, rename");
 
         // LUT from Video Folder: the video's name wins, else the only .cube file.
         {

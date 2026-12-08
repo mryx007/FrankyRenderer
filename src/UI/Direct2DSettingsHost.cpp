@@ -17,6 +17,7 @@
 #include <cmath>
 #include <cstdio>
 #include <functional>
+#include <map>
 #include <memory>
 #include <unordered_map>
 #include <type_traits>
@@ -1224,8 +1225,38 @@ void Direct2DHostWindow::InitPages()
 {
     StopNumberRepeat();
     ++m_generation;
+    // Switch animations belong to controls by address. Rebuilt controls get
+    // new addresses, some of them those of other switches: carry the state
+    // over by name, or switches flicker after a change on the Profiles page.
+    std::map<std::wstring, ToggleTween> tweens;
+    const auto visit = [this](auto&& each)
+    {
+        for (auto& page : m_pages)
+            for (auto& card : page.cards)
+                for (auto& control : card.controls)
+                {
+                    const auto key = page.name + L'\n' + card.tab + L'\n' + card.title + L'\n' +
+                                     (control.id.empty() ? control.name : control.id);
+                    each(key, control);
+                    if (control.include)
+                        each(key + L"\ninclude", *control.include);
+                }
+    };
+    visit(
+        [&](const std::wstring& key, const D2DControl& control)
+        {
+            if (const auto found = m_toggleTweens.find(&control); found != m_toggleTweens.end())
+                tweens[key] = found->second;
+        });
+    m_toggleTweens.clear();
     m_pages = PreviewPages(*m_pSettings);
     TranslatePages(m_pages);
+    visit(
+        [&](const std::wstring& key, const D2DControl& control)
+        {
+            if (const auto found = tweens.find(key); found != tweens.end())
+                m_toggleTweens[&control] = found->second;
+        });
     CountUnsaved();
 }
 
