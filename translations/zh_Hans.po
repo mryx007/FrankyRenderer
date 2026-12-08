@@ -2492,11 +2492,13 @@ msgid "None"
 msgstr "无"
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
+#. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10"
 msgstr "HDR10"
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
+#. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10+"
 msgstr "HDR10+"
@@ -3465,6 +3467,11 @@ msgstr "文件夹"
 msgid "Displays"
 msgstr "显示器"
 
+#. Tab (Profiles)
+#. Section heading (Profiles)
+msgid "Video"
+msgstr "视频"
+
 #. Setting name (Profiles > Display)
 msgid "Same Settings on All Displays"
 msgstr "所有显示器使用相同设置"
@@ -3563,6 +3570,48 @@ msgstr "所有显示器"
 #. Setting description (Profiles > Displays > All Displays)
 msgid "Off: only on the displays switched on below."
 msgstr "关闭：仅适用于下方开启的显示器。"
+
+#. Section description (Profiles > Video)
+msgid "Applies only to videos that match. Without folders: to any such video."
+msgstr "仅适用于符合条件的视频。未设文件夹时：适用于所有此类视频。"
+
+#. Setting name (Profiles > Video)
+msgid "Lowest Resolution"
+msgstr "最低分辨率"
+
+#. Choice (Profiles > Video > Lowest Resolution)
+#. Choice (Profiles > Video > Highest Resolution)
+#. Choice (Profiles > Video > Lowest Frame Rate)
+msgid "Any"
+msgstr "不限"
+
+#. Setting name (Profiles > Video)
+msgid "Highest Resolution"
+msgstr "最高分辨率"
+
+#. Setting name (Profiles > Video)
+msgid "Lowest Frame Rate"
+msgstr "最低帧率"
+
+#. Setting name (Profiles > Video)
+msgid "Highest Frame Rate"
+msgstr "最高帧率"
+
+#. Setting name (Profiles > Video)
+msgid "All Dynamic Ranges"
+msgstr "所有动态范围"
+
+#. Setting name (Profiles > Video)
+msgid "SDR"
+msgstr "SDR"
+
+#. Setting name (Profiles > Video)
+msgid "HLG"
+msgstr "HLG"
+
+#. Setting name (Profiles > Video)
+msgid "Dolby Vision"
+msgstr "Dolby Vision"
 
 #. Section heading (Profiles)
 #. Setting name (Profiles > New Profile)
@@ -4118,56 +4167,6 @@ msgstr "画面最锐利。适用于独立显卡。"
 
 #~ msgid "INI backup exported."
 #~ msgstr "INI 备份已导出。"
-
-#. Tab (Profiles)
-#. Section heading (Profiles)
-msgid "Video"
-msgstr "视频"
-
-#. Section description (Profiles > Video)
-msgid "Applies only to videos that match. Without folders: to any such video."
-msgstr "仅适用于符合条件的视频。未设文件夹时：适用于所有此类视频。"
-
-#. Setting name (Profiles > Video)
-msgid "Lowest Resolution"
-msgstr "最低分辨率"
-
-
-#. Choice (Profiles > Video > Lowest Resolution)
-#. Choice (Profiles > Video > Highest Resolution)
-#. Choice (Profiles > Video > Lowest Frame Rate)
-msgid "Any"
-msgstr "不限"
-
-#. Setting name (Profiles > Video)
-msgid "Highest Resolution"
-msgstr "最高分辨率"
-
-#. Setting name (Profiles > Video)
-msgid "Lowest Frame Rate"
-msgstr "最低帧率"
-
-
-#. Setting name (Profiles > Video)
-msgid "Highest Frame Rate"
-msgstr "最高帧率"
-
-#. Setting name (Profiles > Video)
-msgid "All Dynamic Ranges"
-msgstr "所有动态范围"
-
-
-#. Setting name (Profiles > Video)
-msgid "SDR"
-msgstr "SDR"
-
-#. Setting name (Profiles > Video)
-msgid "HLG"
-msgstr "HLG"
-
-#. Setting name (Profiles > Video)
-msgid "Dolby Vision"
-msgstr "Dolby Vision"
 
 #. Setting name (Profiles > Profile)
 msgid "Shortcut"

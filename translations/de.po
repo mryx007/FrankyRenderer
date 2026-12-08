@@ -2714,11 +2714,13 @@ msgid "None"
 msgstr "Keine"
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
+#. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10"
 msgstr "HDR10"
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
+#. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10+"
 msgstr "HDR10+"
@@ -3826,6 +3828,11 @@ msgstr "Ordner"
 msgid "Displays"
 msgstr "Bildschirme"
 
+#. Tab (Profiles)
+#. Section heading (Profiles)
+msgid "Video"
+msgstr "Video"
+
 #. Setting name (Profiles > Display)
 msgid "Same Settings on All Displays"
 msgstr "Gleiche Einstellungen auf allen Displays"
@@ -3927,6 +3934,48 @@ msgstr "Alle Bildschirme"
 #. Setting description (Profiles > Displays > All Displays)
 msgid "Off: only on the displays switched on below."
 msgstr "Aus: nur auf den unten eingeschalteten Bildschirmen."
+
+#. Section description (Profiles > Video)
+msgid "Applies only to videos that match. Without folders: to any such video."
+msgstr "Gilt nur für passende Videos. Ohne Ordner: für jedes solche Video."
+
+#. Setting name (Profiles > Video)
+msgid "Lowest Resolution"
+msgstr "Niedrigste Auflösung"
+
+#. Choice (Profiles > Video > Lowest Resolution)
+#. Choice (Profiles > Video > Highest Resolution)
+#. Choice (Profiles > Video > Lowest Frame Rate)
+msgid "Any"
+msgstr "Beliebig"
+
+#. Setting name (Profiles > Video)
+msgid "Highest Resolution"
+msgstr "Höchste Auflösung"
+
+#. Setting name (Profiles > Video)
+msgid "Lowest Frame Rate"
+msgstr "Niedrigste Bildrate"
+
+#. Setting name (Profiles > Video)
+msgid "Highest Frame Rate"
+msgstr "Höchste Bildrate"
+
+#. Setting name (Profiles > Video)
+msgid "All Dynamic Ranges"
+msgstr "Alle Dynamikumfänge"
+
+#. Setting name (Profiles > Video)
+msgid "SDR"
+msgstr "SDR"
+
+#. Setting name (Profiles > Video)
+msgid "HLG"
+msgstr "HLG"
+
+#. Setting name (Profiles > Video)
+msgid "Dolby Vision"
+msgstr "Dolby Vision"
 
 #. Section heading (Profiles)
 #. Setting name (Profiles > New Profile)
@@ -4497,56 +4546,6 @@ msgstr "Schärfstes Bild. Für dedizierte GPUs."
 
 #~ msgid "INI backup exported."
 #~ msgstr "INI-Sicherung exportiert."
-
-#. Tab (Profiles)
-#. Section heading (Profiles)
-msgid "Video"
-msgstr "Video"
-
-#. Section description (Profiles > Video)
-msgid "Applies only to videos that match. Without folders: to any such video."
-msgstr "Gilt nur für passende Videos. Ohne Ordner: für jedes solche Video."
-
-#. Setting name (Profiles > Video)
-msgid "Lowest Resolution"
-msgstr "Niedrigste Auflösung"
-
-
-#. Choice (Profiles > Video > Lowest Resolution)
-#. Choice (Profiles > Video > Highest Resolution)
-#. Choice (Profiles > Video > Lowest Frame Rate)
-msgid "Any"
-msgstr "Beliebig"
-
-#. Setting name (Profiles > Video)
-msgid "Highest Resolution"
-msgstr "Höchste Auflösung"
-
-#. Setting name (Profiles > Video)
-msgid "Lowest Frame Rate"
-msgstr "Niedrigste Bildrate"
-
-
-#. Setting name (Profiles > Video)
-msgid "Highest Frame Rate"
-msgstr "Höchste Bildrate"
-
-#. Setting name (Profiles > Video)
-msgid "All Dynamic Ranges"
-msgstr "Alle Dynamikumfänge"
-
-
-#. Setting name (Profiles > Video)
-msgid "SDR"
-msgstr "SDR"
-
-#. Setting name (Profiles > Video)
-msgid "HLG"
-msgstr "HLG"
-
-#. Setting name (Profiles > Video)
-msgid "Dolby Vision"
-msgstr "Dolby Vision"
 
 #. Setting name (Profiles > Profile)
 msgid "Shortcut"
