@@ -3726,6 +3726,7 @@ msgstr ""
 
 #. Category
 #. Category heading
+#. Setting name (Shortcuts > )
 msgid "Profiles"
 msgstr "プロファイル"
 
@@ -3734,13 +3735,13 @@ msgid "Different settings for videos from chosen folders."
 msgstr "選択したフォルダー内の動画に個別の設定を使用します。"
 
 #. Tab (Profiles)
+#. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Main"
 msgstr "メイン"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
-#. Menu text; keep %d and %s placeholders
 msgid "Profile"
 msgstr "プロファイル"
 
@@ -3785,6 +3786,15 @@ msgstr "ディスプレイ名"
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a display name (1 to 80 characters)."
 msgstr "ディスプレイ名を入力してください（1～80文字）。"
+
+#. Setting name (Profiles > Profile)
+msgid "Shortcut"
+msgstr "ショートカット"
+
+#. Setting description (Profiles > Profile > Shortcut)
+#. Setting description (Shortcuts >  > Main)
+msgid "Switches the playing video to Main; pressed again, back to automatic."
+msgstr "再生中の動画をメインに切り替えます。もう一度押すと自動に戻ります。"
 
 #. Section heading (Profiles)
 msgid "Settings File"
@@ -3837,6 +3847,12 @@ msgstr "最大60文字です。"
 #. Input error (Profiles > Profile > Name)
 msgid "Enter a profile name that is not in use (1 to 60 characters)."
 msgstr "使用されていないプロファイル名を入力してください（1～60文字）。"
+
+#. Setting description (Profiles > Profile > Shortcut)
+msgid ""
+"Switches the playing video to this profile; pressed again, back to automatic."
+msgstr ""
+"再生中の動画をこのプロファイルに切り替えます。もう一度押すと自動に戻ります。"
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -4447,18 +4463,3 @@ msgstr "高画質"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "最も鮮明な映像です。専用GPU向けです。"
-
-#. Setting name (Profiles > Profile)
-msgid "Shortcut"
-msgstr "ショートカット"
-
-#. Setting description (Profiles > Profile > Shortcut)
-msgid ""
-"Switches the playing video to this profile; pressed again, back to "
-"automatic."
-msgstr "再生中の動画をこのプロファイルに切り替えます。もう一度押すと自動に戻ります。"
-
-#. Setting description (Profiles > Profile > Shortcut)
-#. Setting description (Shortcuts >  > Main)
-msgid "Switches the playing video to Main; pressed again, back to automatic."
-msgstr "再生中の動画をメインに切り替えます。もう一度押すと自動に戻ります。"

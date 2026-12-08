@@ -3706,6 +3706,7 @@ msgstr ""
 
 #. Category
 #. Category heading
+#. Setting name (Shortcuts > )
 msgid "Profiles"
 msgstr "프로필"
 
@@ -3714,13 +3715,13 @@ msgid "Different settings for videos from chosen folders."
 msgstr "선택한 폴더 내의 영상들에 대해 서로 다른 설정을 적용합니다."
 
 #. Tab (Profiles)
+#. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Main"
 msgstr "메인"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
-#. Menu text; keep %d and %s placeholders
 msgid "Profile"
 msgstr "프로필"
 
@@ -3765,6 +3766,15 @@ msgstr "디스플레이 이름"
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a display name (1 to 80 characters)."
 msgstr "표시 이름을 입력하세요. (1~80자)"
+
+#. Setting name (Profiles > Profile)
+msgid "Shortcut"
+msgstr "바로 가기"
+
+#. Setting description (Profiles > Profile > Shortcut)
+#. Setting description (Shortcuts >  > Main)
+msgid "Switches the playing video to Main; pressed again, back to automatic."
+msgstr "재생 중인 영상을 메인으로 전환합니다. 다시 누르면 자동으로 돌아갑니다."
 
 #. Section heading (Profiles)
 msgid "Settings File"
@@ -3817,6 +3827,12 @@ msgstr "최대 60자까지 입력 가능합니다."
 #. Input error (Profiles > Profile > Name)
 msgid "Enter a profile name that is not in use (1 to 60 characters)."
 msgstr "사용 중이지 않은 프로필 이름을 입력하세요. (1~60자)"
+
+#. Setting description (Profiles > Profile > Shortcut)
+msgid ""
+"Switches the playing video to this profile; pressed again, back to automatic."
+msgstr ""
+"재생 중인 영상을 이 프로필로 전환합니다. 다시 누르면 자동으로 돌아갑니다."
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -4431,18 +4447,3 @@ msgstr "가장 화질이 선명합니다. 외장 그래픽용입니다."
 #~ msgstr ""
 #~ "먼저 엔비디아 앱에서 초고해상도 기능을 활성화하세요. 화질 설정은 해당 항목"
 #~ "에서 조정할 수 있습니다."
-
-#. Setting name (Profiles > Profile)
-msgid "Shortcut"
-msgstr "바로 가기"
-
-#. Setting description (Profiles > Profile > Shortcut)
-msgid ""
-"Switches the playing video to this profile; pressed again, back to "
-"automatic."
-msgstr "재생 중인 영상을 이 프로필로 전환합니다. 다시 누르면 자동으로 돌아갑니다."
-
-#. Setting description (Profiles > Profile > Shortcut)
-#. Setting description (Shortcuts >  > Main)
-msgid "Switches the playing video to Main; pressed again, back to automatic."
-msgstr "재생 중인 영상을 메인으로 전환합니다. 다시 누르면 자동으로 돌아갑니다."

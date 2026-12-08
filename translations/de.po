@@ -3800,6 +3800,7 @@ msgstr ""
 
 #. Category
 #. Category heading
+#. Setting name (Shortcuts > )
 msgid "Profiles"
 msgstr "Profile"
 
@@ -3808,13 +3809,13 @@ msgid "Different settings for videos from chosen folders."
 msgstr "Eigene Einstellungen für Videos aus ausgewählten Ordnern."
 
 #. Tab (Profiles)
+#. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Main"
 msgstr "Haupt"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
-#. Menu text; keep %d and %s placeholders
 msgid "Profile"
 msgstr "Profil"
 
@@ -3858,6 +3859,17 @@ msgstr "Bildschirmname"
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a display name (1 to 80 characters)."
 msgstr "Einen Bildschirmnamen eingeben (1 bis 80 Zeichen)."
+
+#. Setting name (Profiles > Profile)
+msgid "Shortcut"
+msgstr "Tastenkürzel"
+
+#. Setting description (Profiles > Profile > Shortcut)
+#. Setting description (Shortcuts >  > Main)
+msgid "Switches the playing video to Main; pressed again, back to automatic."
+msgstr ""
+"Schaltet das laufende Video auf Haupt; erneut gedrückt, zurück auf "
+"Automatisch."
 
 #. Section heading (Profiles)
 msgid "Settings File"
@@ -3910,6 +3922,13 @@ msgstr "Bis zu 60 Zeichen."
 #. Input error (Profiles > Profile > Name)
 msgid "Enter a profile name that is not in use (1 to 60 characters)."
 msgstr "Gib einen noch nicht verwendeten Profilnamen ein (1 bis 60 Zeichen)."
+
+#. Setting description (Profiles > Profile > Shortcut)
+msgid ""
+"Switches the playing video to this profile; pressed again, back to automatic."
+msgstr ""
+"Schaltet das laufende Video auf dieses Profil; erneut gedrückt, zurück auf "
+"Automatisch."
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -4546,22 +4565,3 @@ msgstr "Schärfstes Bild. Für dedizierte GPUs."
 
 #~ msgid "INI backup exported."
 #~ msgstr "INI-Sicherung exportiert."
-
-#. Setting name (Profiles > Profile)
-msgid "Shortcut"
-msgstr "Tastenkürzel"
-
-#. Setting description (Profiles > Profile > Shortcut)
-msgid ""
-"Switches the playing video to this profile; pressed again, back to "
-"automatic."
-msgstr ""
-"Schaltet das laufende Video auf dieses Profil; erneut gedrückt, zurück auf "
-"Automatisch."
-
-#. Setting description (Profiles > Profile > Shortcut)
-#. Setting description (Shortcuts >  > Main)
-msgid "Switches the playing video to Main; pressed again, back to automatic."
-msgstr ""
-"Schaltet das laufende Video auf Haupt; erneut gedrückt, zurück auf "
-"Automatisch."
