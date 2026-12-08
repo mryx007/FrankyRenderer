@@ -169,6 +169,9 @@ class PlaceboBackend
     HRESULT Present(bool holdSwap = false);
     HRESULT Swap();
     void HoldForResize(bool hold);
+    // The last picture was drawn plainly while its shaders compile in the
+    // background; a paused picture is drawn again once they are ready.
+    bool DrawnPlainly() const;
     HRESULT TryPresent(bool blackWhenEmpty = false);
 #ifdef PLACEBO_TEST_PRESENT_PIXELS
     void SetPresentProbeForTest(std::function<void(ID3D11Texture2D*)>);

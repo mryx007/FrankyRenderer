@@ -170,7 +170,7 @@ int main()
         {
             SetWindowPos(window, nullptr, 0, 0, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
             std::wstring text;
-            // The shader is prepared on a worker first, then runs.
+            // The shader compiles in the background first, then runs.
             for (int i = 0; i < 300; i++)
             {
                 Check(SUCCEEDED(b.Upload(f, data.data(), data.size())), "upload");
@@ -206,12 +206,10 @@ int main()
     puts("PASS Ctrl+J names the scaler that runs after a scaling shader");
 
     // Issue #78: Windows HDR switched off in a small window, where enlarging
-    // shaders are off (//!WHEN), then full screen. The warm-up ran once for
-    // the HDR output with RTX Video HDR; the new output must be prepared on
-    // the worker while the window is small, or full screen compiles ArtCNN
-    // on the playing thread and the picture freezes for seconds. Measured
-    // against the same steps without the shader, whose own passes compile
-    // in any case.
+    // shaders are off (//!WHEN), then full screen: ArtCNN for the new output
+    // and size compiles in the background while the picture goes on plainly;
+    // compiled on the playing thread it froze the picture for seconds.
+    // Measured against the same steps without the shader.
     {
         int artcnn = 0;
         while (artcnn < ShaderCount && strcmp(ShaderCatalog[artcnn].file, "ArtCNN_C4F16.glsl"))
@@ -269,7 +267,7 @@ int main()
                     ;
                 return Now() - start;
             };
-            // Playback in the window until the shaders are prepared.
+            // Playback in the window until the shaders are compiled.
             std::wstring text;
             const auto settle = [&]
             {
@@ -289,22 +287,30 @@ int main()
             b.SetDisplayHdrState(0, true);
             settle();
             SetWindowPos(window, nullptr, 0, 0, screenW, screenH, SWP_NOZORDER | SWP_NOACTIVATE);
+            // The picture goes on plainly until ArtCNN is compiled.
             double worst = 0;
-            for (int i = 0; i < 15; i++)
+            int plain = 0;
+            for (int i = 0; i < 3000; i++)
             {
                 worst = std::max(worst, present());
+                text = b.StatisticsSnapshot();
+                const bool preparing = text.find(L"(preparing)") != text.npos;
+                plain += preparing;
+                if (!preparing && i >= 15)
+                    break;
                 Sleep(20);
             }
-            text = b.StatisticsSnapshot();
             Check(!shader || (text.find(L"ArtCNN") != text.npos && text.find(L"(off at this size)") == text.npos &&
                               text.find(L"(preparing)") == text.npos),
                   "ArtCNN runs at full screen");
             stalls[shader] = worst;
-            printf("Windows HDR off in a window, then full screen %dx%d %s: longest picture %.1f ms (before: %ls)\n",
+            printf("Windows HDR off in a window, then full screen %dx%d %s: longest picture %.1f ms, %d plain "
+                   "pictures while compiling (before: %ls)\n",
                    screenW,
                    screenH,
                    shader ? "with ArtCNN" : "without shaders",
                    worst,
+                   plain,
                    rtxRow.c_str());
             b.SetWindow(nullptr);
             DestroyWindow(window);
@@ -312,6 +318,6 @@ int main()
         // ArtCNN compiled on the playing thread added seconds.
         Check(stalls[1] < stalls[0] + 250, "full screen after a new output compiles no shader during playback");
     }
-    puts("PASS a new output prepares the shaders again on the worker");
+    puts("PASS a new output compiles the shaders in the background");
     return 0;
 }

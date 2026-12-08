@@ -1,6 +1,7 @@
 #pragma once
 #include "Renderer/Trace.h"
 #include "Renderer/RtxVideoProcessor.h"
+#include "Renderer/BackgroundCompile.h"
 #include <libplacebo/d3d11.h>
 #include <libplacebo/renderer.h>
 #include <libplacebo/filters.h>
@@ -129,6 +130,8 @@ class RtxScaling
     bool failed = false;
     // The conversion pass failed with the given shaders and ran without them.
     bool hooksFailed = false;
+    // The conversion pass waited for a shader compiling in the background.
+    bool compiling = false;
     // Why the driver refused RTX Video HDR; Super Resolution stays available.
     HRESULT hdrRefused = S_OK;
     std::wstring hdrFailureDetail;
@@ -366,62 +369,6 @@ class RtxScaling
         return conversion;
     }
 
-    // The conversion pass Get runs for this picture once shaders go with it,
-    // for a shader warm-up to compile beforehand (issue #51), with
-    // ConversionParams of the renderer's options. The texture pointers of
-    // `prepared` stay empty; `formats`, `widths` and `heights` describe its
-    // planes. False when the picture would not take that pass.
-    struct Conversion
-    {
-        pl_frame picture = {};
-        pl_frame prepared = {};
-        const char* formats[2] = {};
-        int widths[2] = {}, heights[2] = {};
-        bool scaled = false;
-    };
-
-    bool DescribeConversion(const pl_frame& source,
-                            int outW,
-                            int outH,
-                            bool superResolution,
-                            bool trueHdr,
-                            const pl_rect2df* whole,
-                            Conversion& out,
-                            bool scaleFirst = false,
-                            int targetW = 0,
-                            int targetH = 0) const
-    {
-        if (failed)
-            return false;
-        const Plan plan =
-            Decide(source, outW, outH, superResolution, trueHdr, whole, nullptr, true, scaleFirst, targetW, targetH);
-        if (!plan.bypass.empty() || plan.direct)
-            return false;
-        out.picture = source;
-        out.picture.crop = PictureCrop(plan);
-        out.prepared = PreparedFrame(plan, source.color);
-        out.scaled = plan.scaled;
-        // The driver's input texture (see RtxVideoProcessor::Configure); P010
-        // has even sizes.
-        if (plan.preparedP010)
-        {
-            const int evenW = (plan.inW + 1) & ~1, evenH = (plan.inH + 1) & ~1;
-            out.formats[0] = "r16";
-            out.formats[1] = "rg16";
-            out.widths[0] = evenW;
-            out.heights[0] = evenH;
-            out.widths[1] = evenW / 2;
-            out.heights[1] = evenH / 2;
-        }
-        else
-        {
-            out.formats[0] = plan.kind == RtxVideoProcessor::InputKind::Rgba8 ? "rgba8" : "rgb10a2";
-            out.widths[0] = plan.inW;
-            out.heights[0] = plan.inH;
-        }
-        return true;
-    }
-
     ~RtxScaling()
     {
         Reset();
@@ -470,6 +417,13 @@ class RtxScaling
     bool TakeHooksFailed()
     {
         return std::exchange(hooksFailed, false);
+    }
+
+    // A conversion since the last call needed a shader still being compiled;
+    // it returned nothing and the picture is drawn without RTX meanwhile.
+    bool TakeCompiling()
+    {
+        return std::exchange(compiling, false);
     }
 
     // Shaders libplacebo turned off in the conversion pass.
@@ -765,7 +719,16 @@ class RtxScaling
             pl_render_params conversion = ConversionParams(options, mapping, plan.scaled);
             conversion.hooks = hooks;
             conversion.num_hooks = hookCount;
-            bool rendered = pl_render_image(converter, &picture, &prepared, &conversion);
+            bool rendered;
+            {
+                BackgroundCompile::Render render(gpu, converter);
+                rendered = pl_render_image(converter, &picture, &prepared, &conversion);
+                if (render.Incomplete())
+                {
+                    compiling = true;
+                    return {};
+                }
+            }
             if (!rendered && hookCount)
             {
                 // A shader broke the pass: convert without the shaders.

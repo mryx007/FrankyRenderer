@@ -22,7 +22,6 @@
 #include "Renderer/RenderProbe.h"
 #include "Renderer/MotionTiming.h"
 #include "Renderer/ShaderCache.h"
-#include "Renderer/ShaderWarmup.h"
 #include <deque>
 #include <filesystem>
 #include <sstream>
@@ -31,6 +30,7 @@
 #include "Renderer/SharpenShader.h"
 #include "Renderer/ShaderHooks.h"
 #include "Renderer/RtxScaling.h"
+#include "Renderer/BackgroundCompile.h"
 #include "Renderer/NvidiaAppSettings.h"
 #include "Renderer/RenderOptions.h"
 #include "Renderer/TonalHook.h"
@@ -159,173 +159,7 @@ struct PlaceboBackend::State
     // Global anti-ringing strength each parsed shader was given (ANTIRING).
     float userAntiring[ShaderCount] = {};
     bool userFailed[ShaderCount] = {};
-    // Shaders compiled on a worker device, once per session; see ShaderWarmup.h.
-    std::shared_ptr<ShaderWarmupJob> warmups[ShaderCount];
-    bool warmupMerged[ShaderCount] = {}, warmupReported[ShaderCount] = {}, warmupLaunched[ShaderCount] = {};
-    uint64_t warmupStarted[ShaderCount] = {}, cacheSaveChecked = 0;
-    // The output the warm-ups were prepared for; see Render.
-    uint64_t warmupSetup = 0;
-
-    // Starts the prepared warm-ups with this frame's setup: the final render
-    // parameters, the source planes and the output format (ShaderWarmup.h).
-    void StartShaderWarmups(const pl_frame& picture,
-                            const pl_frame& output,
-                            const pl_render_params& params,
-                            bool mix,
-                            const RtxScaling::Conversion* conversion)
-    {
-        bool pending = false;
-        for (int id = 0; id < ShaderCount; id++)
-            pending |= warmups[id] && !warmupLaunched[id];
-        if (!pending || !picture.num_planes || picture.num_planes > 4 || !output.planes[0].texture)
-            return;
-        // pl_options_reset copies the parameter structs the pointers lead to;
-        // hooks (built-in and user shaders) and LUTs are not options.
-        pl_render_params plain = params;
-        plain.hooks = nullptr;
-        plain.num_hooks = 0;
-        plain.lut = nullptr;
-        plain.info_callback = nullptr;
-        plain.info_priv = nullptr;
-        std::string saved;
-        if (pl_options saving = pl_options_alloc(nullptr))
-        {
-            pl_options_reset(saving, &plain);
-            if (const char* text = pl_options_save(saving))
-                saved = text;
-            pl_options_free(&saving);
-        }
-        std::vector<ShaderWarmupPlane> described;
-        for (int i = 0; i < picture.num_planes; i++)
-        {
-            const auto& plane = picture.planes[i];
-            if (!plane.texture)
-                return;
-            ShaderWarmupPlane p;
-            p.format = plane.texture->params.format->name;
-            p.width = plane.texture->params.w;
-            p.height = plane.texture->params.h;
-            p.components = plane.components;
-            for (int c = 0; c < 4; c++)
-                p.mapping[c] = plane.component_mapping[c];
-            described.push_back(p);
-        }
-        // RTX's conversion pass, where shaders before scaling then run.
-        const auto rtxPass = conversion ? DescribeWarmupConversion(*conversion) : ShaderWarmupJob::Conversion{};
-        MONITORINFO monitor = {sizeof(monitor)};
-        const bool screen = window && GetMonitorInfoW(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), &monitor);
-        // Marks are trusted only while the cache has room: near its limit
-        // libplacebo drops old shaders, which a mark would still vouch for.
-        const bool marksValid = pl_cache_size(shaderCache.Handle()) < 40u * 1024 * 1024;
-        std::vector<uint8_t> cache;
-        bool skipped = false;
-        for (int id = 0; id < ShaderCount; id++)
-        {
-            auto& job = warmups[id];
-            if (!job || warmupLaunched[id])
-                continue;
-            job->options = saved;
-            job->planes = described;
-            job->sourceRepr = picture.repr;
-            KeepDoviMetadata(job->sourceRepr, job->sourceDovi);
-            job->sourceColor = picture.color;
-            job->targetRepr = output.repr;
-            KeepDoviMetadata(job->targetRepr, job->targetDovi);
-            job->targetColor = output.color;
-            job->targetFormat = output.planes[0].texture->params.format->name;
-            job->targetComponents = output.planes[0].components;
-            for (int c = 0; c < 4; c++)
-                job->targetMapping[c] = output.planes[0].component_mapping[c];
-            if (screen)
-            {
-                job->screenWidth = monitor.rcMonitor.right - monitor.rcMonitor.left;
-                job->screenHeight = monitor.rcMonitor.bottom - monitor.rcMonitor.top;
-            }
-            job->mix = mix;
-            job->conversion = rtxPass;
-            job->adapter = AdapterLuid();
-            job->featureLevel = d3d ? d3d->device->GetFeatureLevel() : D3D_FEATURE_LEVEL(0);
-            static const std::string build = __DATE__ " " __TIME__;
-            job->key = WarmupKey(*job, build);
-            warmupLaunched[id] = true;
-            warmupStarted[id] = GetTickCount64();
-            if (marksValid && WarmupMarked(shaderCache.Handle(), job->key))
-            {
-                // Everything is cached: the shader starts with the next picture.
-                job->state = 1;
-                warmupMerged[id] = warmupReported[id] = skipped = true;
-                Trace("Shader warm-up skipped: %s, prepared before for this setup", ShaderCatalog[id].file);
-                continue;
-            }
-            if (cache.empty())
-                cache = shaderCache.Snapshot();
-            job->cache = cache;
-            Trace("Shader warm-up start: %s, feature level %x, video %dx%d %s, target %s%s, cache %zu bytes",
-                  ShaderCatalog[id].file,
-                  unsigned(job->featureLevel),
-                  described[0].width,
-                  described[0].height,
-                  described[0].format.c_str(),
-                  job->targetFormat.c_str(),
-                  mix ? ", frame mixing" : "",
-                  job->cache.size());
-            StartShaderWarmup(job);
-        }
-        // A paused first picture shows the shaders before playback starts.
-        if (skipped && window)
-            PostMessageW(window, WM_PAINT, 0, 0);
-    }
-
-    LUID AdapterLuid() const
-    {
-        ComPtr<IDXGIDevice> dxgi;
-        ComPtr<IDXGIAdapter> adapter;
-        DXGI_ADAPTER_DESC desc = {};
-        if (d3d && SUCCEEDED(d3d->device->QueryInterface(IID_PPV_ARGS(&dxgi))) &&
-            SUCCEEDED(dxgi->GetAdapter(&adapter)) && SUCCEEDED(adapter->GetDesc(&desc)))
-            return desc.AdapterLuid;
-        return {};
-    }
-
-    // False while the worker still compiles: this frame runs without the shader.
-    bool ShaderReady(int id)
-    {
-        auto& job = warmups[id];
-        if (!job)
-        {
-            // Started by StartShaderWarmups once this frame's setup is known.
-            job = std::make_shared<ShaderWarmupJob>();
-            job->id = id;
-            job->config = settings.userShaders.shaders[id];
-            job->antiring = userAntiring[id];
-            job->notify = window;
-            warmupMerged[id] = warmupReported[id] = warmupLaunched[id] = false;
-            return false;
-        }
-        if (!warmupLaunched[id])
-            return false;
-        const int state = job->state.load();
-        // The statistics show the shader as preparing meanwhile.
-        if (state == 0)
-            return false;
-        if (!warmupReported[id])
-        {
-            warmupReported[id] = true;
-            Trace("Shader warm-up %s: %s after %llu ms",
-                  state == 1 ? "done" : "FAILED, compiling during playback",
-                  ShaderCatalog[id].file,
-                  GetTickCount64() - warmupStarted[id]);
-        }
-        if (state == 1 && !warmupMerged[id])
-        {
-            warmupMerged[id] = true;
-            shaderCache.Import(job->cache);
-            std::vector<uint8_t>().swap(job->cache);
-            MarkWarmup(shaderCache.Handle(), job->key);
-            shaderCache.SaveInBackground();
-        }
-        return true;
-    }
+    uint64_t cacheSaveChecked = 0;
 
     std::wstring userShaderMessage;
     // Content profile in use, or why none applies; shown in the statistics.
@@ -651,6 +485,10 @@ struct PlaceboBackend::State
     pl_d3d11 d3d = nullptr;
     pl_renderer renderer = nullptr;
     pl_renderer subtitleRenderer = nullptr;
+    // Draws the picture plainly while its shaders compile in the background.
+    pl_renderer simpleRenderer = nullptr;
+    // The last picture was drawn plainly; for Ctrl+J and the repaint.
+    std::atomic<bool> drawnPlainly = false;
     pl_swapchain swapchain = nullptr;
     pl_options options = nullptr;
     pl_tex planes[4] = {};
@@ -713,12 +551,16 @@ struct PlaceboBackend::State
     bool flip = false;
     bool valid = false;
     std::string error;
+    mutable std::mutex errorLock; // libplacebo also logs from its compile threads
 
     static void Log(void* opaque, pl_log_level level, const char* message)
     {
         auto self = static_cast<State*>(opaque);
         if (level <= PL_LOG_ERR)
+        {
+            std::lock_guard guard(self->errorLock);
             self->error = message;
+        }
         OutputDebugStringA(message);
         OutputDebugStringA("\n");
         Trace("libplacebo: %s", message);
@@ -957,6 +799,7 @@ struct PlaceboBackend::State
         pl_dispatch_destroy(&floatDispatch);
         pl_renderer_destroy(&renderer);
         pl_renderer_destroy(&subtitleRenderer);
+        pl_renderer_destroy(&simpleRenderer);
         pl_mpv_user_shader_destroy(&sharpenHook);
         pl_mpv_user_shader_destroy(&hostHook);
         hostFailed = false;
@@ -966,9 +809,7 @@ struct PlaceboBackend::State
             pl_mpv_user_shader_destroy(&userHooks[i]);
             userFailed[i] = false;
             userCached[i] = {};
-            warmups[i].reset();
         }
-        warmupSetup = 0;
         userShaderMessage.clear();
         pl_d3d11_destroy(&d3d);
         context.Reset();
@@ -1237,6 +1078,7 @@ struct PlaceboBackend::State
         if (!renderer)
         {
             shaderCache.Attach(d3d->gpu);
+            BackgroundCompile::Enable(d3d->gpu);
             renderer = pl_renderer_create(log, d3d->gpu);
             if (!hostHook && !hostSource.empty())
                 hostHook = pl_mpv_user_shader_parse(d3d->gpu, hostSource.c_str(), hostSource.size());
@@ -1754,7 +1596,7 @@ struct PlaceboBackend::State
                 if (!settings.userShaders.shaders[id].enabled || !ShaderListed(id))
                     continue;
                 std::wstring name = ShaderCatalog[id].label;
-                if (warmups[id] && !warmups[id]->state.load())
+                if (drawnPlainly)
                     name += L" (preparing)";
                 else if (scaleKnown && shaderIdle[id])
                     name += L" (off at this size)";
@@ -2286,6 +2128,37 @@ struct PlaceboBackend::State
         scaleKnown = true;
     }
 
+    // The picture without the user shaders, with a simple scaler and the same
+    // colours (built-in hooks such as output gamma stay), while the shaders
+    // it needs compile in the background. Its few small shaders hardly depend
+    // on the size: compiled in place, once.
+    bool DrawPlainly(const pl_frame& image,
+                     const pl_frame& target,
+                     const pl_render_params& full,
+                     const pl_hook* const* kept,
+                     int keptCount)
+    {
+        if (!simpleRenderer)
+            simpleRenderer = pl_renderer_create(log, d3d->gpu);
+        if (!simpleRenderer)
+            return false;
+        pl_render_params simple = full;
+        simple.hooks = kept;
+        simple.num_hooks = keptCount;
+        simple.upscaler = simple.downscaler = &pl_filter_bilinear;
+        simple.plane_upscaler = simple.plane_downscaler = &pl_filter_bilinear;
+        simple.frame_mixer = nullptr;
+        simple.deband_params = nullptr;
+        simple.sigmoid_params = nullptr;
+        simple.cone_params = nullptr;
+        simple.antiringing_strength = 0;
+        simple.error_diffusion = nullptr;
+        simple.info_callback = nullptr;
+        simple.info_priv = nullptr;
+        simple.dynamic_constants = true;
+        return pl_render_image(simpleRenderer, &image, &target, &simple);
+    }
+
     bool Render(pl_frame& target, bool hdrOutput = false, bool nativeOutput = false, bool windowGeometry = true)
     {
         // With the diagnostic log on, note the display once a second if it
@@ -2609,28 +2482,6 @@ struct PlaceboBackend::State
         // RTX Video HDR: an SDR source on HDR output becomes HDR10 in the driver.
         const bool rtxHdr = settings.rtxHdr && nvidiaApp.TrueHdr() != NvidiaAppSettings::State::Off && hdrOutput &&
                             !pl_color_space_is_hdr(&image.color);
-        // A new output (Windows HDR switched, RTX Video's pass on or off)
-        // compiles the shaders anew: prepare them again on the worker, as at
-        // the start, instead of compiling during playback (seconds for
-        // ArtCNN). Meanwhile the picture runs without them.
-        {
-            uint64_t setup = 0xcbf29ce484222325ULL;
-            auto mix = [&](uint64_t v) { setup = (setup ^ v) * 0x100000001b3ULL; };
-            for (const char* c = target.planes[0].texture ? target.planes[0].texture->params.format->name : ""; *c; ++c)
-                mix(uint64_t(*c));
-            mix(uint64_t(target.color.primaries));
-            mix(uint64_t(target.color.transfer));
-            mix(uint64_t(target.repr.levels));
-            mix(uint64_t(target.repr.bits.color_depth));
-            mix(uint64_t(rtxUpscale || rtxHdr));
-            if (warmupSetup && setup != warmupSetup)
-            {
-                Trace("Shader warm-up again: new output");
-                for (auto& job : warmups)
-                    job.reset();
-            }
-            warmupSetup = setup;
-        }
         // The user shaders ready for this frame, in chain order.
         userShaderMessage.clear();
         int readyIds[ShaderCount] = {};
@@ -2646,10 +2497,7 @@ struct PlaceboBackend::State
                 continue;
             }
             if (PrepareUserShader(id))
-            {
-                if (ShaderReady(id))
-                    readyIds[readyCount++] = id;
-            }
+                readyIds[readyCount++] = id;
             else
                 userShaderMessage = std::wstring(L"shader failed: ") + ShaderCatalog[id].label;
         }
@@ -2690,8 +2538,8 @@ struct PlaceboBackend::State
             rtxHookKey = (rtxHookKey ^ host->signature) * 0x100000001b3ULL;
         }
         bool rtxShaders = false;
-        RtxScaling::Conversion rtxConversion;
-        bool rtxConversionKnown = false;
+        // A shader of this picture is still compiling in the background.
+        bool compiling = false;
         std::vector<std::shared_ptr<RtxScaling::Frame>> rtxFrames;
         rtxUpscaled = rtxDirect = false;
         probe.Next(RenderProbe::Rtx);
@@ -2755,6 +2603,8 @@ struct PlaceboBackend::State
                 if (mixed)
                     rtxFrames.push_back(std::move(mixed));
             }
+            if (rtx.TakeCompiling())
+                compiling = true;
             // A shader that broke the conversion pass is bypassed from now on.
             if (rtx.TakeHooksFailed())
             {
@@ -2773,9 +2623,6 @@ struct PlaceboBackend::State
                         userShaderMessage = std::wstring(L"shader failed: ") + ShaderCatalog[rtxHookIds[n]].label;
             if (ready)
             {
-                // For the shader warm-up: the pass the shaders run in.
-                rtxConversionKnown = rtx.DescribeConversion(
-                    image, outW, outH, rtxUpscale, rtxHdr, &restore.main, rtxConversion, true, targetW, targetH);
                 processed.active = true;
                 rtxShaders = rtxHookCount > 0;
                 rtxUpscaled = rtx.Upscaling();
@@ -2985,6 +2832,13 @@ struct PlaceboBackend::State
             hooks[count++] = analysisHooks[i];
         params.hooks = hooks;
         params.num_hooks = count;
+        // Kept in the plain picture: everything but the user shaders.
+        const pl_hook* plainHooks[8] = {};
+        int plainCount = 0;
+        for (int i = 0; i < builtins; i++)
+            plainHooks[plainCount++] = hooks[i];
+        for (int i = 0; i < analysisCount; ++i)
+            plainHooks[plainCount++] = analysisHooks[i];
         auto timedDraw = [&](auto&& draw)
         {
             // A render that compiles a shader stops playback; say which.
@@ -3007,7 +2861,19 @@ struct PlaceboBackend::State
         };
         auto renderWithRecovery = [&](auto&& draw)
         {
-            if (timedDraw(draw))
+            if (compiling)
+                return true; // The plain picture follows.
+            bool drawn;
+            {
+                BackgroundCompile::Render render(d3d->gpu, renderer);
+                drawn = timedDraw(draw);
+                if (render.Incomplete())
+                {
+                    compiling = true;
+                    return true;
+                }
+            }
+            if (drawn)
                 return true;
             if (mainHost)
             {
@@ -3230,11 +3096,6 @@ struct PlaceboBackend::State
                                                                : PL_COLOR_TRC_UNKNOWN;
         if (shownTransfer)
             shown.color.transfer = shownTransfer;
-        StartShaderWarmups(shown,
-                           target,
-                           params,
-                           mixing && settings.smoothMotion && !stillPicture,
-                           rtxConversionKnown ? &rtxConversion : nullptr);
         // Shaders compiled during playback reach the disk within seconds,
         // not only when the player closes.
         if (const uint64_t now = GetTickCount64(); now - cacheSaveChecked >= 10000)
@@ -3299,11 +3160,13 @@ struct PlaceboBackend::State
             const bool drawn =
                 renderWithRecovery([&]() { return pl_render_image_mix(renderer, &mix, &target, &params); });
             ObserveScaling(hookIds, users);
-            return finish(drawn);
+            drawnPlainly = compiling;
+            return finish(compiling ? DrawPlainly(shown, target, params, plainHooks, plainCount) : drawn);
         }
         const bool drawn = renderWithRecovery([&]() { return pl_render_image(renderer, &shown, &target, &params); });
         ObserveScaling(hookIds, users);
-        return finish(drawn);
+        drawnPlainly = compiling;
+        return finish(compiling ? DrawPlainly(shown, target, params, plainHooks, plainCount) : drawn);
     }
 };
 
@@ -4400,7 +4263,11 @@ PlaceboBackend::RenderOffscreen(
         const float display = s.settings.hdrMode == 3 ? s.DisplayPeak() : 0;
         target.color.hdr.max_luma = s.settings.hdrNits > 0 ? s.settings.hdrNits : display > 0 ? display : 1000;
     }
-    bool ok = s.Render(target, hdrTarget, false, windowGeometry);
+    bool ok;
+    {
+        BackgroundCompile::InPlace complete; // a saved image waits for its shaders
+        ok = s.Render(target, hdrTarget, false, windowGeometry);
+    }
     rgba.resize(static_cast<size_t>(width) * height * format->texel_size);
     pl_tex_transfer_params transfer = {};
     transfer.tex = tex;
@@ -4618,8 +4485,14 @@ ID3D11Device* PlaceboBackend::EnsureDevice()
     return SUCCEEDED(s.EnsureDevice()) ? s.d3d->device : nullptr;
 }
 
+bool PlaceboBackend::DrawnPlainly() const
+{
+    return state->drawnPlainly.load();
+}
+
 std::string PlaceboBackend::LastError() const
 {
+    std::lock_guard guard(state->errorLock);
     return state->error;
 }
 

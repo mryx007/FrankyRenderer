@@ -73,6 +73,7 @@ struct Shot
     ComPtr<ID3D11Texture2D> staging;
     int previous, next;
     float position;
+    bool plain; // drawn plainly while its shaders compiled: one picture, no blend
 };
 } // namespace
 
@@ -113,6 +114,7 @@ int main()
             d.MiscFlags = 0;
             Check(SUCCEEDED(device->CreateTexture2D(&d, nullptr, &pending.staging)), "capture texture");
             context->CopyResource(pending.staging.Get(), texture); // no Map here: no wait
+            pending.plain = b.DrawnPlainly();
             shots.push_back(pending);
         });
     VideoFrame f;
@@ -148,18 +150,23 @@ int main()
             LARGE_INTEGER now;
             QueryPerformanceCounter(&now);
             b.SetPresentationTiming(now.QuadPart, true);
-            pending = {nullptr, i - 1, i, position};
+            pending = {nullptr, i - 1, i, position, false};
             Check(SUCCEEDED(b.Present()), "present");
         }
     }
     const uint64_t rtx = b.RtxFrames();
     const std::wstring stats = b.StatisticsSnapshot();
     // Read every refresh now.
-    int ghosts = 0, missing = 0;
+    int ghosts = 0, missing = 0, plain = 0;
     float background[3] = {}, strongest = 0;
     for (size_t k = 0; k < shots.size(); k++)
     {
         auto& shot = shots[k];
+        if (shot.plain)
+        {
+            ++plain;
+            continue;
+        }
         D3D11_TEXTURE2D_DESC d;
         shot.staging->GetDesc(&d);
         D3D11_MAPPED_SUBRESOURCE map = {};
@@ -207,6 +214,7 @@ int main()
         }
         context->Unmap(shot.staging.Get(), 0);
     }
+    printf("%d plain while compiling; ", plain);
     printf("%zu refreshes read after the run, RTX pictures %llu, strongest marker %.3f, old markers %d, missing %d\n",
            shots.size(),
            (unsigned long long)rtx,
@@ -222,6 +230,7 @@ int main()
     }
     // A refresh can occasionally be skipped (no picture handed over); nearly all must be there.
     Check(shots.size() + 3 >= size_t((Pictures - 1) * std::size(Positions)), "refreshes captured");
+    Check(plain < int(shots.size()) / 4, "the blends follow once the shaders are compiled");
     Check(ghosts == 0, "no older picture shows in a Smooth Motion blend");
     Check(missing == 0, "every blend shows both mixed pictures");
     puts("PASS RTX with Smooth Motion on prepared HDR pictures: no older pictures in any blend");

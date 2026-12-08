@@ -1,5 +1,5 @@
 - Upscaling shaders like AiUpscale work with RTX Video HDR ([#78](https://github.com/mryx007/FrankyRenderer/issues/78)).
-- No freeze with shaders when going full screen after Windows HDR was switched.
+- Shaders compile in the background: no more freezes when turning on shaders, going full screen or switching HDR.
 - Ctrl+J rows in a clearer order.
 - Japanese menu translation.
 - Profiles can switch automatically by video resolution, frame rate and dynamic range (SDR, HDR10, HDR10+, HLG, Dolby Vision), alone or together with folders and displays; chosen once when a file starts ([#77](https://github.com/mryx007/FrankyRenderer/issues/77)).

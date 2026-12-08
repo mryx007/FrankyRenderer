@@ -3095,6 +3095,10 @@ void Renderer::Repaint(const char* source)
     // pending even while paused, when no new video sample will repaint it.
     if (result == HRESULT_FROM_WIN32(ERROR_BUSY) && window && window->WindowExists())
         SetTimer(window->GetWindowHWND(), 0x46525950, 16, nullptr);
+    // A picture drawn plainly while its shaders compile in the background:
+    // draw it again shortly, as no new video sample may follow (paused).
+    if (result == S_OK && !running && backend.DrawnPlainly() && window && window->WindowExists())
+        SetTimer(window->GetWindowHWND(), 0x46525950, 100, nullptr);
     if (result != S_OK)
         Trace("Repaint not presented result=%08lX", static_cast<unsigned long>(result));
     else if (running)
