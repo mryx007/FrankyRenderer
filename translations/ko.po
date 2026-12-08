@@ -2633,11 +2633,13 @@ msgid "None"
 msgstr "없음"
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
+#. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10"
 msgstr "HDR10"
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
+#. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10+"
 msgstr "HDR10+"
@@ -3732,6 +3734,11 @@ msgstr "폴더"
 msgid "Displays"
 msgstr "디스플레이"
 
+#. Tab (Profiles)
+#. Section heading (Profiles)
+msgid "Video"
+msgstr "영상"
+
 #. Setting name (Profiles > Display)
 msgid "Same Settings on All Displays"
 msgstr "모든 디스플레이에 동일한 설정 적용"
@@ -3834,6 +3841,50 @@ msgstr "모든 디스플레이"
 #. Setting description (Profiles > Displays > All Displays)
 msgid "Off: only on the displays switched on below."
 msgstr "끔 : 아래에서 켜진 디스플레이에만 적용됩니다."
+
+#. Section description (Profiles > Video)
+msgid "Applies only to videos that match. Without folders: to any such video."
+msgstr ""
+"조건에 맞는 영상에만 적용됩니다. 폴더가 없으면 조건에 맞는 모든 영상에 적용됩"
+"니다."
+
+#. Setting name (Profiles > Video)
+msgid "Lowest Resolution"
+msgstr "최저 해상도"
+
+#. Choice (Profiles > Video > Lowest Resolution)
+#. Choice (Profiles > Video > Highest Resolution)
+#. Choice (Profiles > Video > Lowest Frame Rate)
+msgid "Any"
+msgstr "제한 없음"
+
+#. Setting name (Profiles > Video)
+msgid "Highest Resolution"
+msgstr "최고 해상도"
+
+#. Setting name (Profiles > Video)
+msgid "Lowest Frame Rate"
+msgstr "최저 프레임 레이트"
+
+#. Setting name (Profiles > Video)
+msgid "Highest Frame Rate"
+msgstr "최고 프레임 레이트"
+
+#. Setting name (Profiles > Video)
+msgid "All Dynamic Ranges"
+msgstr "모든 다이내믹 레인지"
+
+#. Setting name (Profiles > Video)
+msgid "SDR"
+msgstr "SDR"
+
+#. Setting name (Profiles > Video)
+msgid "HLG"
+msgstr "HLG"
+
+#. Setting name (Profiles > Video)
+msgid "Dolby Vision"
+msgstr "Dolby Vision"
 
 #. Section heading (Profiles)
 #. Setting name (Profiles > New Profile)
@@ -4380,53 +4431,3 @@ msgstr "가장 화질이 선명합니다. 외장 그래픽용입니다."
 #~ msgstr ""
 #~ "먼저 엔비디아 앱에서 초고해상도 기능을 활성화하세요. 화질 설정은 해당 항목"
 #~ "에서 조정할 수 있습니다."
-
-#. Tab (Profiles)
-#. Section heading (Profiles)
-msgid "Video"
-msgstr "영상"
-
-#. Section description (Profiles > Video)
-msgid "Applies only to videos that match. Without folders: to any such video."
-msgstr "조건에 맞는 영상에만 적용됩니다. 폴더가 없으면 조건에 맞는 모든 영상에 적용됩니다."
-
-#. Setting name (Profiles > Video)
-msgid "Lowest Resolution"
-msgstr "최저 해상도"
-
-
-#. Choice (Profiles > Video > Lowest Resolution)
-#. Choice (Profiles > Video > Highest Resolution)
-#. Choice (Profiles > Video > Lowest Frame Rate)
-msgid "Any"
-msgstr "제한 없음"
-
-#. Setting name (Profiles > Video)
-msgid "Highest Resolution"
-msgstr "최고 해상도"
-
-#. Setting name (Profiles > Video)
-msgid "Lowest Frame Rate"
-msgstr "최저 프레임 레이트"
-
-
-#. Setting name (Profiles > Video)
-msgid "Highest Frame Rate"
-msgstr "최고 프레임 레이트"
-
-#. Setting name (Profiles > Video)
-msgid "All Dynamic Ranges"
-msgstr "모든 다이내믹 레인지"
-
-
-#. Setting name (Profiles > Video)
-msgid "SDR"
-msgstr "SDR"
-
-#. Setting name (Profiles > Video)
-msgid "HLG"
-msgstr "HLG"
-
-#. Setting name (Profiles > Video)
-msgid "Dolby Vision"
-msgstr "Dolby Vision"

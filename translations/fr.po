@@ -2568,11 +2568,13 @@ msgid "None"
 msgstr ""
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
+#. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10"
 msgstr ""
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
+#. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10+"
 msgstr ""
@@ -3543,6 +3545,11 @@ msgstr ""
 msgid "Displays"
 msgstr "Mode d'affichage"
 
+#. Tab (Profiles)
+#. Section heading (Profiles)
+msgid "Video"
+msgstr ""
+
 #. Setting name (Profiles > Display)
 msgid "Same Settings on All Displays"
 msgstr ""
@@ -3640,6 +3647,48 @@ msgstr ""
 
 #. Setting description (Profiles > Displays > All Displays)
 msgid "Off: only on the displays switched on below."
+msgstr ""
+
+#. Section description (Profiles > Video)
+msgid "Applies only to videos that match. Without folders: to any such video."
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Lowest Resolution"
+msgstr ""
+
+#. Choice (Profiles > Video > Lowest Resolution)
+#. Choice (Profiles > Video > Highest Resolution)
+#. Choice (Profiles > Video > Lowest Frame Rate)
+msgid "Any"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Highest Resolution"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Lowest Frame Rate"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Highest Frame Rate"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "All Dynamic Ranges"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "SDR"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "HLG"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Dolby Vision"
 msgstr ""
 
 #. Section heading (Profiles)

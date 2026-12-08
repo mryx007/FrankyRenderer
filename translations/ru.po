@@ -5,6 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FrankyRenderer\n"
+"PO-Revision-Date: 2026-12-07 22:51+0000\n"
 "Last-Translator: Alex Skb <skbalex@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/frankyrenderer/"
 "settings-menu/ru/>\n"
@@ -14,7 +15,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"PO-Revision-Date: 2026-12-07 22:51+0000\n"
 "X-Generator: Weblate 2026.12.2.dev0\n"
 
 #. Category
@@ -26,7 +26,8 @@ msgstr "Общие"
 #. Category description
 msgid ""
 "Output precision, display mode switching, background and image analysis."
-msgstr "Точность вывода, переключение режима дисплея, фон и анализ изображения."
+msgstr ""
+"Точность вывода, переключение режима дисплея, фон и анализ изображения."
 
 #. Tab (General)
 #. Section heading (General)
@@ -897,7 +898,8 @@ msgstr "Обнаруживать вшитые чёрные полосы"
 
 #. Setting description (Processing > Detection & Zoom > Detect Hardcoded Black Bars)
 msgid "Analyze decoded pixels to find bars encoded into the video."
-msgstr "Анализирует декодированные пиксели, чтобы найти полосы, вшитые в видео."
+msgstr ""
+"Анализирует декодированные пиксели, чтобы найти полосы, вшитые в видео."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -2524,11 +2526,13 @@ msgid "None"
 msgstr ""
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
+#. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10"
 msgstr ""
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
+#. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10+"
 msgstr ""
@@ -3497,6 +3501,11 @@ msgstr ""
 msgid "Displays"
 msgstr ""
 
+#. Tab (Profiles)
+#. Section heading (Profiles)
+msgid "Video"
+msgstr ""
+
 #. Setting name (Profiles > Display)
 msgid "Same Settings on All Displays"
 msgstr ""
@@ -3592,6 +3601,50 @@ msgstr ""
 
 #. Setting description (Profiles > Displays > All Displays)
 msgid "Off: only on the displays switched on below."
+msgstr ""
+
+#. Section description (Profiles > Video)
+msgid "Applies only to videos that match. Without folders: to any such video."
+msgstr ""
+
+#. Setting name (Profiles > Video)
+#, fuzzy
+#| msgid "RTX Video Super Resolution"
+msgid "Lowest Resolution"
+msgstr "RTX Video Super Resolution"
+
+#. Choice (Profiles > Video > Lowest Resolution)
+#. Choice (Profiles > Video > Highest Resolution)
+#. Choice (Profiles > Video > Lowest Frame Rate)
+msgid "Any"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Highest Resolution"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Lowest Frame Rate"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Highest Frame Rate"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "All Dynamic Ranges"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "SDR"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "HLG"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Dolby Vision"
 msgstr ""
 
 #. Section heading (Profiles)
