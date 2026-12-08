@@ -738,6 +738,102 @@ int main()
                 pl_cache_destroy(&cache);
                 puts("PASS the shader warm-up covers RTX's conversion pass");
             }
+            if (!hdrSource)
+            {
+                // Issue #78: described in a small window, where an enlarging
+                // shader is off (//!WHEN), the warm-up still compiles the
+                // scaling pass for full screen: going full screen then
+                // compiles nothing (it froze the picture for seconds).
+                auto cacheParams = pl_cache_default_params;
+                cacheParams.max_object_size = 16 << 20;
+                cacheParams.max_total_size = 64 << 20;
+                pl_cache cache = pl_cache_create(&cacheParams);
+                pl_gpu_set_cache(d3d->gpu, cache);
+                const int screenW = w * 2, screenH = h * 2;
+                const std::string text = "//!HOOK LUMA\n//!BIND HOOKED\n//!DESC warm-up 2x\n"
+                                         "//!WHEN OUTPUT.w LUMA.w 1.200 * >\n"
+                                         "//!WIDTH LUMA.w 2 *\n//!HEIGHT LUMA.h 2 *\n"
+                                         "vec4 hook() { return HOOKED_tex(HOOKED_pos) * 0.75; }\n";
+                const pl_hook* hook = pl_mpv_user_shader_parse(d3d->gpu, text.data(), text.size());
+                Require(hook != nullptr, "enlarging test shader parses");
+                RtxScaling fresh;
+                const auto get = [&](uint64_t frame, int outW, int outH)
+                {
+                    return fresh.Get(d3d,
+                                     context.Get(),
+                                     source,
+                                     frame,
+                                     outW,
+                                     outH,
+                                     pl_render_default_params,
+                                     false,
+                                     true,
+                                     nullptr,
+                                     outW,
+                                     outH,
+                                     decoded.Get(),
+                                     &hook,
+                                     1,
+                                     5,
+                                     true);
+                };
+                const int windowW = w * 3 / 4, windowH = h * 3 / 4;
+                Require(bool(get(80, windowW, windowH)), "RTX Video HDR with the shader in a small window");
+                RtxScaling::Conversion conversion;
+                Require(fresh.DescribeConversion(
+                            source, windowW, windowH, false, true, nullptr, conversion, true, windowW, windowH) &&
+                            conversion.scaled,
+                        "the small window's scaling pass is described");
+                ShaderWarmupJob job;
+                job.conversion = DescribeWarmupConversion(conversion);
+                job.screenWidth = screenW;
+                job.screenHeight = screenH;
+                RtxScaling::Conversion other;
+                Require(fresh.DescribeConversion(source, w, h, false, true, nullptr, other, true, w, h),
+                        "another window size is described");
+                ShaderWarmupJob otherJob;
+                otherJob.conversion = DescribeWarmupConversion(other);
+                otherJob.screenWidth = screenW;
+                otherJob.screenHeight = screenH;
+                Require(WarmupKey(job, "test") == WarmupKey(otherJob, "test"),
+                        "a new window size starts no new warm-up of the scaling pass");
+                {
+                    std::vector<uint8_t> bytes(pl_cache_save(cache, nullptr, 0));
+                    pl_cache_save(cache, bytes.data(), bytes.size());
+                    pl_cache workerCache = pl_cache_create(&cacheParams);
+                    pl_cache_load(workerCache, bytes.data(), bytes.size());
+                    auto workerParams = pl_d3d11_default_params;
+                    pl_d3d11 worker = pl_d3d11_create(nullptr, &workerParams);
+                    Require(worker != nullptr, "warm-up device");
+                    pl_gpu_set_cache(worker->gpu, workerCache);
+                    const pl_hook* workerHook = pl_mpv_user_shader_parse(worker->gpu, text.data(), text.size());
+                    pl_renderer renderer = pl_renderer_create(nullptr, worker->gpu);
+                    const bool warmed =
+                        workerHook && renderer && WarmUpConversion(worker->gpu, renderer, workerHook, job);
+                    pl_renderer_destroy(&renderer);
+                    pl_mpv_user_shader_destroy(&workerHook);
+                    pl_gpu_set_cache(worker->gpu, nullptr);
+                    pl_d3d11_destroy(&worker);
+                    Require(warmed, "the warm-up renders the scaling pass");
+                    bytes.resize(pl_cache_save(workerCache, nullptr, 0));
+                    pl_cache_save(workerCache, bytes.data(), bytes.size());
+                    pl_cache_destroy(&workerCache);
+                    pl_cache_load(cache, bytes.data(), bytes.size());
+                }
+                const size_t warmed = pl_cache_size(cache);
+                auto full = get(81, screenW, screenH);
+                Require(bool(full), "RTX Video HDR with the shader at full screen");
+                printf("RTX scaling pass: warm-up cache %zu bytes, full screen -> %zu bytes\n",
+                       warmed,
+                       pl_cache_size(cache));
+                Require(pl_cache_size(cache) == warmed, "full screen compiles nothing new after the warm-up");
+                full.reset();
+                pl_mpv_user_shader_destroy(&hook);
+                fresh.Reset();
+                pl_gpu_set_cache(d3d->gpu, nullptr);
+                pl_cache_destroy(&cache);
+                puts("PASS the shader warm-up covers the scaling pass at full screen (issue #78)");
+            }
             if (variant == 0)
             {
                 // A refused RTX Video HDR leaves Super Resolution working.

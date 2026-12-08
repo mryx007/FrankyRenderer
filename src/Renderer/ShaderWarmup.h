@@ -262,6 +262,20 @@ inline ShaderWarmupJob::Conversion DescribeWarmupConversion(const RtxScaling::Co
     described.targetColor = prepared.color;
     described.targetCrop = prepared.crop;
     described.scaled = conversion.scaled;
+    if (described.scaled && complete && !described.targets.empty())
+    {
+        // A pass that scales is warmed up at its own sizes (WarmUpConversion),
+        // not at this window's: a new window size or crop starts no new job.
+        // The target planes keep only their subsampling, as divisors.
+        const int w0 = std::max(described.targets[0].width, 1), h0 = std::max(described.targets[0].height, 1);
+        for (auto& p : described.targets)
+        {
+            p.width = std::max(1, int(std::lround(double(w0) / std::max(p.width, 1))));
+            p.height = std::max(1, int(std::lround(double(h0) / std::max(p.height, 1))));
+        }
+        described.sourceCrop = {0, 0, float(described.sources[0].width), float(described.sources[0].height)};
+        described.targetCrop = {};
+    }
     if (!complete)
         described = {};
     return described;
@@ -302,24 +316,68 @@ inline bool WarmUpConversion(pl_gpu gpu, pl_renderer renderer, const pl_hook* ho
         frame.num_planes = int(from.size());
     };
     planes(c.sources, source, false);
-    planes(c.targets, target, true);
     source.repr = c.sourceRepr;
     source.color = c.sourceColor;
     source.crop = c.sourceCrop;
     source.field = c.field;
     target.repr = c.targetRepr;
     target.color = c.targetColor;
-    target.crop = c.targetCrop;
+    pl_color_map_params mapping;
+    pl_render_params render = {};
     if (ok)
     {
         // As in playback: dynamic constants only when the pass scales.
-        pl_color_map_params mapping;
-        pl_render_params render = RtxScaling::ConversionParams(
-            job.options.empty() ? pl_render_default_params : options->params, mapping, job.conversion.scaled);
+        render = RtxScaling::ConversionParams(
+            job.options.empty() ? pl_render_default_params : options->params, mapping, c.scaled);
         render.hooks = &hook;
         render.num_hooks = 1;
-        ok = pl_render_image(renderer, &source, &target, &render);
+    }
+    if (ok && !c.scaled)
+    {
+        planes(c.targets, target, true);
+        target.crop = c.targetCrop;
+        ok = ok && pl_render_image(renderer, &source, &target, &render);
         pl_gpu_finish(gpu);
+    }
+    else if (ok)
+    {
+        // The pass scales to the output size (issue #78): as the main pass's
+        // warm-up, full screen on this monitor (where enlarging shaders switch
+        // on, //!WHEN), then twice and three times the size, each with the
+        // whole picture and with black bars cropped. The picture lies in the
+        // corner of a larger input, as in playback.
+        const float w = pl_rect_w(c.sourceCrop), h = pl_rect_h(c.sourceCrop);
+        const bool screen = job.screenWidth > 0 && job.screenHeight > 0;
+        for (const double scale : {0.0, 2.0, 3.2})
+            for (const bool cropped : {false, true})
+            {
+                if (!ok)
+                    break;
+                const pl_rect2df crop = {
+                    0, cropped ? std::round(h * .02f) : 0, w, cropped ? h - std::round(h * .015f) : h};
+                source.crop = crop;
+                const float cw = pl_rect_w(crop), ch = pl_rect_h(crop);
+                const double enlarge =
+                    scale > 0 || !screen ? std::max(scale, 2.0) : std::min(job.screenWidth / cw, job.screenHeight / ch);
+                const int pictureW = std::clamp(int(std::lround(cw * enlarge)), 16, 8192),
+                          pictureH = std::clamp(int(std::lround(ch * enlarge)), 16, 8192);
+                const int fullW = std::max(job.screenWidth, pictureW), fullH = std::max(job.screenHeight, pictureH);
+                std::vector<ShaderWarmupPlane> sized = c.targets;
+                for (auto& p : sized)
+                {
+                    p.width = (fullW + p.width - 1) / p.width;
+                    p.height = (fullH + p.height - 1) / p.height;
+                }
+                const size_t first = textures.size();
+                target.num_planes = 0;
+                planes(sized, target, true);
+                target.crop = {0, 0, float(pictureW), float(pictureH)};
+                ok = ok && pl_render_image(renderer, &source, &target, &render);
+                pl_gpu_finish(gpu);
+                for (size_t i = first; i < textures.size(); i++)
+                    pl_tex_destroy(gpu, &textures[i]);
+                textures.resize(first);
+            }
     }
     if (!ok)
         Trace("Shader warm-up: RTX conversion pass failed");
