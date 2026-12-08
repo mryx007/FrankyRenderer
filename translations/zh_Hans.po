@@ -3439,6 +3439,7 @@ msgstr "调整此着色器的 LBD。默认保留着色器作者的设定。"
 
 #. Category
 #. Category heading
+#. Setting name (Shortcuts > )
 msgid "Profiles"
 msgstr "配置文件"
 
@@ -3447,13 +3448,13 @@ msgid "Different settings for videos from chosen folders."
 msgstr "为所选文件夹中的视频使用不同的设置。"
 
 #. Tab (Profiles)
+#. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Main"
 msgstr "主配置"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
-#. Menu text; keep %d and %s placeholders
 msgid "Profile"
 msgstr "配置文件"
 
@@ -3494,6 +3495,15 @@ msgstr "显示器名称"
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a display name (1 to 80 characters)."
 msgstr "输入显示器名称 (1 到 80 个字符)。"
+
+#. Setting name (Profiles > Profile)
+msgid "Shortcut"
+msgstr "快捷键"
+
+#. Setting description (Profiles > Profile > Shortcut)
+#. Setting description (Shortcuts >  > Main)
+msgid "Switches the playing video to Main; pressed again, back to automatic."
+msgstr "将正在播放的视频切换到主配置；再按一次则恢复自动。"
 
 #. Section heading (Profiles)
 msgid "Settings File"
@@ -3546,6 +3556,11 @@ msgstr "最多 60 个字符。"
 #. Input error (Profiles > Profile > Name)
 msgid "Enter a profile name that is not in use (1 to 60 characters)."
 msgstr "请输入一个未被使用的配置文件名称 (1 到 60 个字符)。"
+
+#. Setting description (Profiles > Profile > Shortcut)
+msgid ""
+"Switches the playing video to this profile; pressed again, back to automatic."
+msgstr "将正在播放的视频切换到此配置文件；再按一次则恢复自动。"
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -4167,18 +4182,3 @@ msgstr "画面最锐利。适用于独立显卡。"
 
 #~ msgid "INI backup exported."
 #~ msgstr "INI 备份已导出。"
-
-#. Setting name (Profiles > Profile)
-msgid "Shortcut"
-msgstr "快捷键"
-
-#. Setting description (Profiles > Profile > Shortcut)
-msgid ""
-"Switches the playing video to this profile; pressed again, back to "
-"automatic."
-msgstr "将正在播放的视频切换到此配置文件；再按一次则恢复自动。"
-
-#. Setting description (Profiles > Profile > Shortcut)
-#. Setting description (Shortcuts >  > Main)
-msgid "Switches the playing video to Main; pressed again, back to automatic."
-msgstr "将正在播放的视频切换到主配置；再按一次则恢复自动。"
