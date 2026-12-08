@@ -2747,6 +2747,8 @@ void Direct2DHostWindow::Render()
                 if (enabled)
                     m_hitRegions.push_back(h);
             }
+            else if (ctrl.kind == ControlKind::Shortcut)
+                drawKeyField(D2D1::RectF(rightEdge - 220, rowY + 13, rightEdge, rowY + 41));
             else if (ctrl.kind == ControlKind::Action)
             {
                 D2D1_RECT_F r = D2D1::RectF(rightEdge - 220, rowY + 13, rightEdge, rowY + 41);
@@ -3171,6 +3173,7 @@ void Direct2DHostWindow::TransferIni(bool importing)
             LoadMenuLanguage();
             ++g_menuPaletteVersion;
             Shortcuts::g_cachedAt = Shortcuts::g_customAt = 0;
+            Shortcuts::g_profilesAt = 0;
             ++ProfilePage::g_version;
             const std::wstring selected = m_pSettings->displayProfile;
             m_devices = DisplayProfiles::All();
@@ -4277,7 +4280,12 @@ void Direct2DHostWindow::OnLButtonDown(float x, float y)
             }
             else if (h.type == HitRegion::ShortcutClear)
             {
-                if (c->shortcut >= Shortcuts::Count)
+                if (c->shortcut >= Shortcuts::ProfileBase)
+                {
+                    Shortcuts::AssignProfile(Shortcuts::ProfileName(c->shortcut), 0);
+                    ++ShortcutsPage::g_version; // counts in the groups
+                }
+                else if (c->shortcut >= Shortcuts::Count)
                 {
                     const size_t leaf = size_t(c->shortcut - Shortcuts::Count);
                     if (leaf < ShortcutsPage::g_leaves.size())
@@ -4504,7 +4512,8 @@ LRESULT CALLBACK Direct2DHostWindow::CaptureProc(int code, WPARAM w, LPARAM l)
 void Direct2DHostWindow::StartShortcutCapture(int action)
 {
     StopShortcutCapture();
-    if (action < 0 || action >= Shortcuts::Count + int(ShortcutsPage::g_leaves.size()))
+    if (action < 0 ||
+        (action >= Shortcuts::Count + int(ShortcutsPage::g_leaves.size()) && Shortcuts::ProfileName(action).empty()))
         return;
     HMODULE module = nullptr;
     GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
@@ -4539,9 +4548,11 @@ static std::wstring KeyText(const std::wstring& name)
     return text == id ? name : text;
 }
 
-// The name of a fixed action or custom entry, for messages.
+// The name of a fixed action, custom entry or profile, for messages.
 static std::wstring ShortcutName(int index)
 {
+    if (index >= Shortcuts::ProfileBase)
+        return Tr(L"Profiles") + L" \x203A " + Shortcuts::ProfileName(index);
     if (index < Shortcuts::Count)
         return Tr(Shortcuts::Actions[index].name);
     const auto list = Shortcuts::LoadCustom();
@@ -4562,11 +4573,14 @@ void Direct2DHostWindow::OnShortcutKey(UINT key, bool control, bool alt, bool sh
     const DWORD combo = (key == VK_DELETE || key == VK_BACK) && !control && !alt && !shift
                             ? 0
                             : Shortcuts::Combo(key, control, alt, shift);
+    const bool profile = action >= Shortcuts::ProfileBase;
     const size_t leaf = size_t(action - Shortcuts::Count);
-    if (action >= Shortcuts::Count && leaf >= ShortcutsPage::g_leaves.size())
+    if (profile ? Shortcuts::ProfileName(action).empty()
+                : action >= Shortcuts::Count && leaf >= ShortcutsPage::g_leaves.size())
         return;
-    const int other = action < Shortcuts::Count ? Shortcuts::Assign(Shortcuts::Action(action), combo)
-                                                : Shortcuts::AssignTarget(ShortcutsPage::g_leaves[leaf], combo);
+    const int other = profile                     ? Shortcuts::AssignProfile(Shortcuts::ProfileName(action), combo)
+                      : action < Shortcuts::Count ? Shortcuts::Assign(Shortcuts::Action(action), combo)
+                                                  : Shortcuts::AssignTarget(ShortcutsPage::g_leaves[leaf], combo);
     if (other < 0)
         ++ShortcutsPage::g_version; // counts in the groups
     if (other < 0 && !combo)

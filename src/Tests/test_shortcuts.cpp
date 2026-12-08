@@ -137,7 +137,43 @@ int main()
         Require(std::abs(s.brightness - .02f) < 1e-6f, "brightness keeps its key step");
         Custom position{0, CustomMode::Next, 0, L"Shaders", ShaderCatalog[0].label, L"Chain Position"};
         Require(!CustomShortcuts::Find(edit, position), "chain position has no keys");
+
+        // A profile's own keys, stored in the profile.
+        ContentProfiles::Profile anime;
+        anime.name = L"Anime";
+        anime.folders = {L"D:\\Anime"};
+        Require(ContentProfiles::Save(anime), "profile saved");
+        const DWORD f7 = Combo(VK_F7, true, false, true), f10 = Combo(VK_F10, true, false, true);
+        Require(AssignProfile(L"Anime", f7) < 0 && ProfileCombo(L"anime") == f7, "a profile gets keys");
+        const int animeKey = ProfileShortcut(L"Anime");
+        Require(animeKey >= ProfileBase && ProfileName(animeKey) == L"Anime" && FindAny(f7) == animeKey,
+                "profile keys found after the other keys");
+        Require(StatisticsKey::ActionFor(WM_KEYDOWN, VK_F7, true, false, true) == animeKey,
+                "key hook finds profile keys");
+        Require(AssignProfile(L"Anime", altS) == int(Action::Quality) && AssignProfile(L"Anime", choice.combo) >= Count,
+                "a profile cannot take a used key");
+        Require(Assign(Action::Profile, f7) == animeKey && AssignTarget(number, f7) == animeKey,
+                "other keys cannot take a profile's key");
+        anime.folders.push_back(L"E:\\Anime");
+        Require(ContentProfiles::Save(anime) && ContentProfiles::Load()[0].shortcut == f7 &&
+                    ContentProfiles::Load()[0].folders.size() == 2,
+                "saving a profile loaded earlier keeps its keys");
+        Require(ContentProfiles::Rename(anime, L"Cartoons") && ContentProfiles::Load()[0].shortcut == f7,
+                "renaming keeps the keys");
+        const auto opening = ContentProfiles::Capture();
+        ContentProfiles::Profile sport;
+        sport.name = L"Sport";
+        Require(ContentProfiles::Save(sport) && AssignProfile(L"Cartoons", f10) < 0, "keys changed in the menu");
+        Require(AssignProfile(L"Sport", f10) == ProfileShortcut(L"Cartoons"), "two profiles cannot share keys");
+        ContentProfiles::Restore(opening);
+        const auto restored = ContentProfiles::Load();
+        Require(restored.size() == 1 && restored[0].shortcut == f10, "Cancel keeps the keys set meanwhile");
+        const DWORD f11 = Combo(VK_F11, true, false, true);
+        Require(AssignProfile(L"Missing", f11) < 0 && FindAny(f11) < 0, "a missing profile gets no keys");
+        Require(ContentProfiles::Remove(L"Cartoons") && (g_profilesAt = 0, FindAny(f10) < 0),
+                "deleting a profile frees its keys");
     }
     RegDeleteTreeW(HKEY_CURRENT_USER, root);
-    puts("PASS shortcuts: names, Ctrl+J default, conflicts, removal, key hook lookup and setting actions");
+    puts("PASS shortcuts: names, Ctrl+J default, conflicts, removal, key hook lookup, setting actions and "
+         "profile keys");
 }

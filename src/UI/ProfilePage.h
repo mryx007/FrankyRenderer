@@ -6,6 +6,7 @@
 // Direct2DSettingsHost.cpp after the settings model. Changes are saved at once.
 #include "Settings/ContentProfiles.h"
 #include "Settings/SettingsStore.h"
+#include "Settings/Shortcuts.h"
 #include <shlobj.h>
 #include <shobjidl.h>
 #include <memory>
@@ -103,6 +104,7 @@ inline bool Rename(const std::wstring& from, const std::wstring& to)
     g_renamedFrom = from;
     g_renamedTo = to;
     g_selectTab = to;
+    Shortcuts::g_profilesAt = 0; // its keys follow the new name at once
     ++g_version;
     return true;
 }
@@ -116,6 +118,20 @@ inline D2DControl RenameControl(const std::wstring& name)
     c.getText = [name] { return name; };
     c.setText = [name](const std::wstring& text) { return Rename(name, text); };
     c.invalidText = L"Enter a profile name that is not in use (1 to 60 characters).";
+    return c;
+}
+
+// Key field for a profile's own keys, here and on the Shortcuts page. They
+// apply at once, outside OK/Cancel, like every shortcut.
+inline D2DControl ShortcutControl(const std::wstring& name)
+{
+    D2DControl c;
+    c.name = L"Shortcut";
+    c.kind = ControlKind::Shortcut;
+    c.desc = L"Switches the playing video to this profile; pressed again, back to automatic.";
+    c.shortcut = Shortcuts::ProfileShortcut(name);
+    c.get = [name] { return float(Shortcuts::ProfileCombo(name)); };
+    c.defaultValue = [] { return 0.f; };
     return c;
 }
 
@@ -157,6 +173,7 @@ inline void Create()
 inline void Delete(const std::wstring& name)
 {
     ContentProfiles::Remove(name);
+    Shortcuts::g_profilesAt = 0; // its keys are free at once
     ++g_version;
 }
 
@@ -406,6 +423,7 @@ inline void ProfileCards(D2DPage& page, size_t index, const std::vector<DisplayP
     name.name = L"Name";
     name.desc = L"Up to 60 characters.";
     about.controls.push_back(std::move(name));
+    about.controls.push_back(ShortcutControl(tab));
     page.cards.push_back(std::move(about));
 
     D2DCard folders{L"Folders", L"", {}, tab};

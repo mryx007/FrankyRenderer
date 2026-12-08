@@ -11,7 +11,8 @@
 // window. No renderer pointers are retained by the hook callback.
 namespace StatisticsKey
 {
-// wParam: a Shortcuts::Action, or Count + a custom entry (Shortcuts::FindAny).
+// wParam: a Shortcuts::Action, Count + a custom entry, or a profile key
+// (Shortcuts::FindAny).
 inline constexpr UINT ActionMessage = WM_APP + 0x4b1;
 
 // The renderer action for a key message with the given modifiers, or -1.

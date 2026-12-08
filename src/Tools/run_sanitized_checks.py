@@ -42,6 +42,7 @@ SCENARIOS = [
     ["--hiccup"],
     ["--small-queues"],
     ["--queue-change"],
+    ["--profile-key"],
     ["--flush-race", "--gpu"],
 ]
 OTHER_CHECKS = ["--input-consistency", "--output-consistency"]

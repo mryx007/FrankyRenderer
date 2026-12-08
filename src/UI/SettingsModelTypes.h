@@ -56,7 +56,7 @@ struct D2DControl
     std::function<UINT32()> actionSwatch;
     bool headerToggle = false;
     bool logarithmic = false;
-    int shortcut = -1; // key field: a Shortcuts::Action, or Count + a tree row
+    int shortcut = -1; // key field: a Shortcuts::Action, Count + a tree row, or a profile
     // Not drawn on its page; keyboard shortcuts use it.
     bool hidden = false;
     // A hidden control the search still lists when its card's name matches.

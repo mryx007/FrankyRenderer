@@ -121,7 +121,7 @@ inline D2DPage Build()
     reset.hidden = true;
     reset.get = []
     {
-        int changed = int(Shortcuts::CachedCustom().size());
+        int changed = int(Shortcuts::CachedCustom().size() + Shortcuts::CachedProfiles().size());
         for (int i = 0; i < Shortcuts::Count; ++i)
             changed += Shortcuts::Cached()[i] != Shortcuts::DefaultCombo(Shortcuts::Action(i));
         return float(changed);
@@ -130,6 +130,9 @@ inline D2DPage Build()
     reset.reset = []
     {
         Shortcuts::SaveCustom({});
+        for (const auto& profile : ContentProfiles::Load())
+            if (profile.shortcut)
+                Shortcuts::AssignProfile(profile.name, 0);
         for (int i = 0; i < Shortcuts::Count; ++i)
             Shortcuts::Assign(Shortcuts::Action(i), 0);
         for (int i = 0; i < Shortcuts::Count; ++i)
@@ -155,6 +158,22 @@ inline D2DPage Build()
                 c.shortcut = i;
                 c.get = [i] { return float(Shortcuts::Cached()[i]); };
                 c.defaultValue = [action] { return float(Shortcuts::DefaultCombo(action)); };
+                tree.controls.push_back(std::move(c));
+            }
+    }
+
+    // Profiles with their own keys, also set in each profile's tab.
+    if (const auto profiles =
+            ProfilePage::g_template ? std::vector<ContentProfiles::Profile>{} : ContentProfiles::Load();
+        !profiles.empty())
+    {
+        tree.controls.push_back(Branch(L"Profiles", L"Profiles", 0, int(Shortcuts::CachedProfiles().size())));
+        if (Open(L"Profiles"))
+            for (const auto& profile : profiles)
+            {
+                auto c = ProfilePage::ShortcutControl(profile.name);
+                c.name = profile.name;
+                c.treeLevel = 1;
                 tree.controls.push_back(std::move(c));
             }
     }

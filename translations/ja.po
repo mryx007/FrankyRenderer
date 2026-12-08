@@ -4171,3 +4171,13 @@ msgstr "HLG"
 #. Setting name (Profiles > Video)
 msgid "Dolby Vision"
 msgstr "Dolby Vision"
+
+#. Setting name (Profiles > Profile)
+msgid "Shortcut"
+msgstr "ショートカット"
+
+#. Setting description (Profiles > Profile > Shortcut)
+msgid ""
+"Switches the playing video to this profile; pressed again, back to "
+"automatic."
+msgstr "再生中の動画をこのプロファイルに切り替えます。もう一度押すと自動に戻ります。"

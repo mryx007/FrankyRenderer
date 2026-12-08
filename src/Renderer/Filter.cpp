@@ -2910,8 +2910,9 @@ void Renderer::RunShortcut(int index)
     using Shortcuts::Action;
     if (index < 0)
         return;
-    // Custom entries follow the fixed actions.
-    const bool custom = index >= Shortcuts::Count;
+    // Custom entries follow the fixed actions; profile keys come last.
+    const bool profileKey = index >= Shortcuts::ProfileBase;
+    const bool custom = index >= Shortcuts::Count && !profileKey;
     Shortcuts::Custom entry;
     if (custom)
     {
@@ -2946,18 +2947,31 @@ void Renderer::RunShortcut(int index)
         backend.ResetStatistics();
         message = Tr(L"Statistics") + L": " + Tr(L"Reset");
     }
-    else if (action == Action::Profile)
+    else if (action == Action::Profile || profileKey)
     {
-        // By folder -> Main -> each profile -> by folder, for this file only.
+        // Next Profile: by folder -> Main -> each profile -> by folder. A
+        // profile's own key: that profile, pressed again by folder. For this
+        // file only.
         const auto profiles = ContentProfiles::Load();
         std::vector<std::wstring> order{L"", ContentProfiles::DefaultName};
         for (const auto& profile : profiles)
             order.push_back(profile.name);
+        std::wstring chosen;
+        if (profileKey)
+        {
+            const auto* profile = ContentProfiles::Find(profiles, Shortcuts::ProfileName(index));
+            if (!profile)
+                return;
+            chosen = profile->name;
+        }
         PlaceboSettings current;
         {
             CAutoLock guard(&m_InterfaceLock);
             const auto at = std::find(order.begin(), order.end(), forcedProfile);
-            forcedProfile = order[at == order.end() ? 0 : (at - order.begin() + 1) % order.size()];
+            if (profileKey)
+                forcedProfile = forcedProfile == chosen ? std::wstring() : chosen;
+            else
+                forcedProfile = order[at == order.end() ? 0 : (at - order.begin() + 1) % order.size()];
             SelectContentProfile(settings.displayProfile);
             current = settings;
         }

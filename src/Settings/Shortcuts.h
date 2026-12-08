@@ -1,15 +1,19 @@
 #pragma once
 #include "Settings/Settings.h"
 #include "Settings/DisplayProfiles.h"
+#include "Settings/ContentProfiles.h"
 #include <windows.h>
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cstdio>
+#include <mutex>
 #include <string>
 
 // Keyboard shortcuts for the playing video. One combination per action, the
-// same for every display and profile, stored in HKCU\...\Shortcuts. Only
-// Ctrl+J (statistics) is assigned by default: the players use most keys.
+// same for every display and profile, stored in HKCU\...\Shortcuts; a
+// profile's own key is stored in that profile. Only Ctrl+J (statistics) is
+// assigned by default: the players use most keys.
 namespace Shortcuts
 {
 // A combination: virtual key in the low word, modifiers above.
@@ -327,8 +331,75 @@ inline bool SaveCustom(const std::vector<Custom>& list)
     return ok;
 }
 
+// Profile keys, stored in the profiles themselves (ContentProfiles). Their
+// shortcut numbers start at ProfileBase, one per profile name, and stay the
+// same while the process runs, so key fields and the key hook agree.
+inline constexpr int ProfileBase = 0x100000;
+
+struct ProfileKeys
+{
+    std::mutex lock;
+    std::vector<std::wstring> names;
+};
+
+inline ProfileKeys& ProfileNames()
+{
+    static ProfileKeys keys;
+    return keys;
+}
+
+inline int ProfileShortcut(const std::wstring& name)
+{
+    auto& keys = ProfileNames();
+    std::lock_guard guard(keys.lock);
+    for (size_t i = 0; i < keys.names.size(); ++i)
+        if (!_wcsicmp(keys.names[i].c_str(), name.c_str()))
+            return ProfileBase + int(i);
+    keys.names.push_back(name);
+    return ProfileBase + int(keys.names.size() - 1);
+}
+
+// The profile name of a shortcut number, or empty.
+inline std::wstring ProfileName(int shortcut)
+{
+    auto& keys = ProfileNames();
+    std::lock_guard guard(keys.lock);
+    const size_t index = size_t(shortcut - ProfileBase);
+    return shortcut >= ProfileBase && index < keys.names.size() ? keys.names[index] : std::wstring();
+}
+
+// 0 makes the next CachedProfiles() read the profiles again.
+inline std::atomic<uint64_t> g_profilesAt = 0;
+
+// Profiles with keys, read at most once a second like the other keys. A copy:
+// the key hook and the menu may ask from different threads.
+inline std::vector<std::pair<std::wstring, DWORD>> CachedProfiles()
+{
+    static std::mutex lock;
+    static std::vector<std::pair<std::wstring, DWORD>> cache;
+    std::lock_guard guard(lock);
+    const uint64_t now = GetTickCount64();
+    if (const uint64_t at = g_profilesAt; !at || now - at > 1000)
+    {
+        cache.clear();
+        for (const auto& profile : ContentProfiles::Load())
+            if (Key(profile.shortcut) && !ModifierKey(Key(profile.shortcut)))
+                cache.emplace_back(profile.name, profile.shortcut);
+        g_profilesAt = now;
+    }
+    return cache;
+}
+
+inline DWORD ProfileCombo(const std::wstring& name)
+{
+    for (const auto& [profile, combo] : CachedProfiles())
+        if (!_wcsicmp(profile.c_str(), name.c_str()))
+            return combo;
+    return 0;
+}
+
 // The shortcut using a combination: a fixed action (0..Count-1), a custom
-// entry (Count + its index), or -1.
+// entry (Count + its index), a profile (ProfileShortcut), or -1.
 inline int FindAny(DWORD combo)
 {
     if (const int fixed = Find(Cached(), combo); fixed >= 0)
@@ -339,6 +410,9 @@ inline int FindAny(DWORD combo)
     for (size_t i = 0; i < list.size(); ++i)
         if (list[i].combo == combo)
             return Count + int(i);
+    for (const auto& [profile, keys] : CachedProfiles())
+        if (keys == combo)
+            return ProfileShortcut(profile);
     return -1;
 }
 
@@ -364,6 +438,7 @@ inline int AssignTarget(const Custom& target, DWORD combo)
     const auto at = std::find_if(list.begin(), list.end(), [&](const Custom& c) { return SameTarget(c, target); });
     const int self = at == list.end() ? -1 : Count + int(at - list.begin());
     g_cachedAt = g_customAt = 0;
+    g_profilesAt = 0;
     if (const int other = FindAny(combo); other >= 0 && other != self)
         return other;
     if (!Key(combo))
@@ -389,10 +464,23 @@ inline int AssignTarget(const Custom& target, DWORD combo)
 inline int Assign(Action action, DWORD combo)
 {
     g_cachedAt = g_customAt = 0;
+    g_profilesAt = 0;
     if (const int other = FindAny(combo); other >= 0 && other != int(action))
         return other;
     SettingsStore::At(KeyPath()).Set(Actions[int(action)].id, REG_DWORD, &combo, sizeof(combo));
     g_cachedAt = 0;
+    return -1;
+}
+
+// Gives a profile keys (0 removes them), like Assign.
+inline int AssignProfile(const std::wstring& name, DWORD combo)
+{
+    g_cachedAt = g_customAt = 0;
+    g_profilesAt = 0;
+    if (const int other = FindAny(combo); other >= 0 && other != ProfileShortcut(name))
+        return other;
+    ContentProfiles::SetShortcut(name, combo);
+    g_profilesAt = 0;
     return -1;
 }
 

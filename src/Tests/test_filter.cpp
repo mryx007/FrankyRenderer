@@ -8,6 +8,7 @@
 #include "Settings/SettingsChoices.h"
 #include "UI/LegacyPropertyPages.h"
 #include "Renderer/StatisticsKey.h"
+#include "Settings/ContentProfiles.h"
 #include <commctrl.h>
 #include "DirectShow/Include/FilterInterfaces.h"
 #include "DirectShow/Include/ISubRender11.h"
@@ -103,6 +104,7 @@ static bool hiccupTest = false, smallQueues = false, queueChangeTest = false;
 // arrive seconds apart. The pattern source sends two frames while playing,
 // then one every SparseFrame.
 static bool sparseTest = false;
+static bool profileKeyTest = false;
 constexpr REFERENCE_TIME SparseFrame = 80000000;
 static std::atomic<bool> blockSampleTime = false;
 static HANDLE sampleTimeEntered = nullptr, sampleTimeRelease = nullptr;
@@ -1118,6 +1120,8 @@ int wmain(int argc, wchar_t** argv)
             queueChangeTest = true;
         if (wcscmp(argv[i], L"--sparse") == 0)
             sparseTest = true;
+        if (wcscmp(argv[i], L"--profile-key") == 0)
+            profileKeyTest = true;
         if (wcscmp(argv[i], L"--flush-race") == 0)
             flushRaceTest = true;
         if (wcscmp(argv[i], L"--sharpen") == 0)
@@ -1533,6 +1537,63 @@ int wmain(int argc, wchar_t** argv)
         Check(config->GetStatus(&status), "status");
     } while (status.rendered < (sparseTest ? 2u : 5u) && SUCCEEDED(sourceFailure.load()) &&
              GetTickCount() - start < 10000);
+    if (profileKeyTest)
+    {
+        // A profile's own key switches the playing video to it, pressed
+        // again back to automatic. The key arrives as in the player: a
+        // key press in the video window, looked up by the renderer.
+        auto pump = [](DWORD ms)
+        {
+            const DWORD until = GetTickCount() + ms;
+            do
+            {
+                MSG msg;
+                while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+                {
+                    TranslateMessage(&msg);
+                    DispatchMessageW(&msg);
+                }
+                Sleep(5);
+            } while (GetTickCount() < until);
+        };
+        auto profileRow = [&]
+        {
+            void* data = nullptr;
+            unsigned size = 0;
+            if (FAILED(hostConfig->Flt_GetBin("statsText", &data, &size)) || !data)
+                return std::wstring();
+            std::wstring text(static_cast<const wchar_t*>(data), size / sizeof(wchar_t));
+            LocalFree(data);
+            const auto at = text.find(L"Profile");
+            return at == std::wstring::npos ? std::wstring() : text.substr(at, text.find(L'\n', at) - at);
+        };
+        const HWND video = FindWindowExW(ownerWindow.handle, nullptr, L"PlaceboRendererVideoWindow", nullptr);
+        Check(video ? S_OK : E_FAIL, "video window");
+        Check(hostConfig->Flt_SetBool("statsEnable", true), "statistics on");
+        ContentProfiles::Profile anime;
+        anime.name = L"Anime";
+        anime.folders = {L"Z:\\No Such Folder"};
+        Check(ContentProfiles::Save(anime) && Shortcuts::AssignProfile(L"Anime", VK_F7) < 0 ? S_OK : E_FAIL,
+              "profile with its own key");
+        pump(1100); // the renderer reads keys at most once a second
+        const auto before = profileRow();
+        PostMessageW(video, WM_KEYDOWN, VK_F7, 1);
+        pump(700);
+        const auto chosen = profileRow();
+        PostMessageW(video, WM_KEYDOWN, VK_F7, 1);
+        pump(700);
+        const auto back = profileRow();
+        const bool ok = before.find(L"Anime") == std::wstring::npos &&
+                        chosen.find(L"Anime (shortcut)") != std::wstring::npos &&
+                        back.find(L"Anime") == std::wstring::npos;
+        printf("%s profile key: \"%ls\" -> \"%ls\" -> \"%ls\"\n",
+               ok ? "PASS" : "FAIL",
+               before.c_str(),
+               chosen.c_str(),
+               back.c_str());
+        control->Stop();
+        return ok ? 0 : 68;
+    }
     if (sparseTest)
     {
         // Issue 54: between frames seconds apart, a resize, Ctrl+J and the

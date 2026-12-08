@@ -9,6 +9,7 @@
 //   Resolution="1080-2160"   (lines; 0 = open end)
 //   FrameRate="0-30"
 //   Ranges="SDR;HDR10+"
+//   Shortcut=<key combination, see Settings/Shortcuts.h>
 //   Renderer.smoothMotion=0
 //
 // A profile only stores what differs from the display's normal settings
@@ -28,6 +29,7 @@
 #include <fstream>
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <iterator>
 #include <map>
 #include <mutex>
@@ -44,6 +46,9 @@ struct Profile
     int minLines = 0, maxLines = 0, minFps = 0, maxFps = 0;
     std::vector<std::wstring> ranges;
     SettingsIni::Entries overrides;
+    // Keys that switch the playing video to this profile (Shortcuts::Combo);
+    // 0 = none. Set with SetShortcut; Save keeps the stored one.
+    DWORD shortcut = 0;
 };
 
 // Dynamic ranges a profile can ask for, as stored.
@@ -233,6 +238,12 @@ inline SettingsStore::Value Text(const std::wstring& text)
     return {REG_SZ, std::vector<BYTE>(bytes, bytes + (text.size() + 1) * sizeof(wchar_t))};
 }
 
+inline SettingsStore::Value Number(DWORD value)
+{
+    const auto bytes = reinterpret_cast<const BYTE*>(&value);
+    return {REG_DWORD, std::vector<BYTE>(bytes, bytes + sizeof(value))};
+}
+
 // Writes the profile as it is, replacing what was stored under its name.
 inline bool Store(const Profile& profile)
 {
@@ -245,6 +256,8 @@ inline bool Store(const Profile& profile)
         node.values[L"FrameRate"] = Text(fps);
     if (!profile.ranges.empty())
         node.values[L"Ranges"] = Text(JoinList(profile.ranges));
+    if (profile.shortcut)
+        node.values[L"Shortcut"] = Number(profile.shortcut);
     if (!profile.overrides.empty())
     {
         const auto text = SettingsIni::JoinEntries(profile.overrides);
@@ -320,6 +333,9 @@ inline std::vector<Profile> Load()
                 SplitRange(text, profile.minLines, profile.maxLines);
             else if (!_wcsicmp(value.c_str(), L"FrameRate") && SettingsStore::PlainString(data, text))
                 SplitRange(text, profile.minFps, profile.maxFps);
+            else if (!_wcsicmp(value.c_str(), L"Shortcut") && data.type == REG_DWORD &&
+                     data.data.size() == sizeof(DWORD))
+                memcpy(&profile.shortcut, data.data.data(), sizeof(DWORD));
             else if (!_wcsicmp(value.c_str(), L"Ranges") && SettingsStore::PlainString(data, text))
                 for (const auto& range : SplitList(text))
                     for (const auto* known : RangeNames)
@@ -342,10 +358,36 @@ inline const Profile* Find(const std::vector<Profile>& profiles, const std::wstr
     return nullptr;
 }
 
+inline DWORD StoredShortcut(const std::wstring& name)
+{
+    DWORD value = 0, size = sizeof(value), type = 0;
+    return SettingsStore::At(KeyPath() + L"\\" + name).Query(L"Shortcut", &type, &value, &size) == ERROR_SUCCESS &&
+                   type == REG_DWORD && size == sizeof(value)
+               ? value
+               : 0;
+}
+
+// Saves folders, displays, conditions and settings; the shortcut stays as
+// stored, since a copy loaded earlier may not know a key set since then.
 inline bool Save(const Profile& profile)
 {
     MoveOldFiles();
-    return Store(profile);
+    auto saved = profile;
+    saved.shortcut = StoredShortcut(profile.name);
+    return Store(saved);
+}
+
+// Gives a profile its keys (0 removes them); false when it does not exist.
+inline bool SetShortcut(const std::wstring& name, DWORD combo)
+{
+    const auto profiles = Load();
+    const auto found = std::find_if(
+        profiles.begin(), profiles.end(), [&](const Profile& p) { return !_wcsicmp(p.name.c_str(), name.c_str()); });
+    if (found == profiles.end())
+        return false;
+    auto changed = *found;
+    changed.shortcut = combo;
+    return Store(changed);
 }
 
 inline bool Remove(const std::wstring& name)
@@ -362,14 +404,17 @@ inline bool Rename(Profile& profile, const std::wstring& to)
     auto renamed = profile;
     const auto stored = Load();
     if (const auto* current = Find(stored, profile.name))
+    {
         renamed.overrides = current->overrides;
+        renamed.shortcut = current->shortcut;
+    }
     renamed.name = to;
     {
         SettingsStore::Batch batch;
         // Only the case changes: saving under the new name replaces it.
         if (_wcsicmp(profile.name.c_str(), to.c_str()) && !Remove(profile.name))
             return false;
-        if (!Save(renamed))
+        if (!Store(renamed))
             return false;
     }
     profile = renamed;
@@ -448,9 +493,18 @@ inline SettingsStore::Node Capture()
     return SettingsStore::Subtree(KeyPath());
 }
 
+// Puts the profiles back as captured. Keys apply at once, outside OK/Cancel:
+// a profile that is still there keeps the keys it has now.
 inline void Restore(const SettingsStore::Node& profiles)
 {
-    SettingsStore::ReplaceSubtree(KeyPath(), profiles);
+    auto restored = profiles;
+    for (auto& [name, node] : restored.keys)
+    {
+        node.values.erase(L"Shortcut");
+        if (const DWORD keys = StoredShortcut(name))
+            node.values[L"Shortcut"] = Number(keys);
+    }
+    SettingsStore::ReplaceSubtree(KeyPath(), restored);
 }
 
 // The profile for the playing file: the one the menu previews (a profile
