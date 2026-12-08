@@ -89,6 +89,7 @@ static void ApplyFileMetadata(const FileMetadata& metadata, VideoFrame& frame, b
     // own luminance values take precedence in libplacebo.
     if (!metadata.hdr10Plus.empty() && !(hdr.scene_avg > 0))
         ApplyHdr10PlusSideData(metadata.hdr10Plus, frame);
+    frame.hdr10Plus |= !metadata.hdr10Plus.empty();
     if (!pl_color_transfer_is_hdr(frame.color.transfer))
         return;
     const auto& container = metadata.container;

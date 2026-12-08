@@ -559,6 +559,7 @@ HdrSideDataStatus ReadHdrSideData(IMediaSample* sample, VideoFrame& frame, bool 
     frame.dovi.reset();
     frame.dvSource = {};
     frame.dvLayered = false;
+    frame.hdr10Plus = false;
     HdrSideDataStatus status;
     Microsoft::WRL::ComPtr<IMediaSideData> side;
     status.interfaceResult = sample->QueryInterface(IID_PPV_ARGS(&side));
@@ -617,6 +618,7 @@ HdrSideDataStatus ReadHdrSideData(IMediaSample* sample, VideoFrame& frame, bool 
             hdr.itu_t_t35_country_code = 0xb5;
             std::memcpy(reinterpret_cast<BYTE*>(&hdr) + offset, data, size);
             status.dynamic = MapDynamicHdr(hdr, frame.color.hdr);
+            frame.hdr10Plus = status.dynamic;
         }
         if (!status.dynamic)
             status.dynamicResult = E_INVALIDARG;

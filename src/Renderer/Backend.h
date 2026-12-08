@@ -37,6 +37,8 @@ struct VideoFrame
     std::shared_ptr<const pl_dovi_metadata> dovi;
     DolbyVisionSource dvSource;
     bool dvLayered = false;
+    // The picture carries HDR10+, also where Dolby Vision's values replaced it.
+    bool hdr10Plus = false;
     pl_color_system matrix = PL_COLOR_SYSTEM_BT_709;
     pl_color_levels levels = PL_COLOR_LEVELS_LIMITED;
     pl_chroma_location chroma = PL_CHROMA_LEFT;

@@ -1,3 +1,4 @@
+- Ctrl+J shows an HDR10+ base layer under Dolby Vision also with LAV.
 - Error diffusion dithering needs far less GPU time and works with every kernel at 4K ([#75](https://github.com/mryx007/FrankyRenderer/issues/75)).
 - The menu sidebar can be hidden (Appearance > Show Sidebar).
 - Settings menu UI improvements.
