@@ -606,6 +606,55 @@ int main()
                 pl_mpv_user_shader_destroy(&dark);
                 puts("PASS user shaders before scaling run before RTX and refresh its cache");
             }
+            if (!hdrSource)
+            {
+                // Issue #78: RTX Video HDR alone with an enlarging shader before
+                // scaling. The conversion pass scales to the output size, so
+                // the shader's larger picture is not shrunk back to the source.
+                const std::string text = "//!HOOK MAIN\n//!BIND HOOKED\n//!WIDTH HOOKED.w 2 *\n"
+                                         "//!HEIGHT HOOKED.h 2 *\n//!DESC test 2x\n"
+                                         "vec4 hook() { return HOOKED_tex(HOOKED_pos); }\n";
+                const pl_hook* hook = pl_mpv_user_shader_parse(d3d->gpu, text.data(), text.size());
+                Require(hook != nullptr, "test 2x shader parses");
+                const auto size = [&](bool scaleFirst)
+                {
+                    auto frame = scaling.Get(d3d,
+                                             context.Get(),
+                                             source,
+                                             scaleFirst ? 71 : 70,
+                                             1920,
+                                             1080,
+                                             pl_render_default_params,
+                                             false,
+                                             true,
+                                             nullptr,
+                                             2560,
+                                             1440,
+                                             decoded.Get(),
+                                             &hook,
+                                             1,
+                                             9,
+                                             scaleFirst);
+                    if (!frame)
+                        wprintf(L"RTX status: %ls\n", scaling.Status().c_str());
+                    Require(bool(frame) && scaling.Status().starts_with(L"HDR"), "RTX Video HDR with a 2x shader");
+                    D3D11_TEXTURE2D_DESC desc;
+                    frame->pixels->GetDesc(&desc);
+                    return std::pair{int(desc.Width), int(desc.Height)};
+                };
+                const auto [plainW, plainH] = size(false);
+                Require(plainW == w && plainH == h, "without scaleFirst RTX Video HDR keeps the source size");
+                const auto [scaledW, scaledH] = size(true);
+                Require(scaledW == 1920 && scaledH == 1080, "with scaleFirst the conversion pass scales to the output");
+                RtxScaling::Conversion conversion;
+                Require(scaling.DescribeConversion(
+                            source, 1920, 1080, false, true, nullptr, conversion, true, 2560, 1440) &&
+                            conversion.scaled && conversion.widths[0] == 2560 && conversion.prepared.crop.x1 == 1920.f,
+                        "the scaled conversion pass is described for the warm-up");
+                Require(!scaling.TakeHooksFailed(), "the 2x shader works in the scaled pass");
+                pl_mpv_user_shader_destroy(&hook);
+                puts("PASS RTX Video HDR alone scales before the driver with shaders (issue #78)");
+            }
             if (variant != 0)
             {
                 // Issue #51: the shader warm-up compiles RTX's conversion pass

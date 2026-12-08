@@ -72,6 +72,8 @@ struct ShaderWarmupJob
         pl_color_space sourceColor = pl_color_space_bt709, targetColor = pl_color_space_bt709;
         pl_rect2df sourceCrop = {}, targetCrop = {};
         pl_field field = PL_FIELD_NONE;
+        // The pass also scales (RTX Video HDR alone, issue #78).
+        bool scaled = false;
     } conversion;
 
     // In: the playing device's cache, so known shaders load at once.
@@ -169,6 +171,7 @@ inline uint64_t WarmupKey(const ShaderWarmupJob& job, const std::string& build)
     rect(job.conversion.sourceCrop);
     rect(job.conversion.targetCrop);
     value(job.conversion.field);
+    value(job.conversion.scaled);
     value(job.featureLevel);
     return hash ? hash : 1;
 }
@@ -258,6 +261,7 @@ inline ShaderWarmupJob::Conversion DescribeWarmupConversion(const RtxScaling::Co
     KeepDoviMetadata(described.targetRepr, described.targetDovi);
     described.targetColor = prepared.color;
     described.targetCrop = prepared.crop;
+    described.scaled = conversion.scaled;
     if (!complete)
         described = {};
     return described;
@@ -308,10 +312,10 @@ inline bool WarmUpConversion(pl_gpu gpu, pl_renderer renderer, const pl_hook* ho
     target.crop = c.targetCrop;
     if (ok)
     {
-        // As in playback: no dynamic constants in this pass.
+        // As in playback: dynamic constants only when the pass scales.
         pl_color_map_params mapping;
-        pl_render_params render =
-            RtxScaling::ConversionParams(job.options.empty() ? pl_render_default_params : options->params, mapping);
+        pl_render_params render = RtxScaling::ConversionParams(
+            job.options.empty() ? pl_render_default_params : options->params, mapping, job.conversion.scaled);
         render.hooks = &hook;
         render.num_hooks = 1;
         ok = pl_render_image(renderer, &source, &target, &render);

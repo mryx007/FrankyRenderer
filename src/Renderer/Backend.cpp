@@ -2702,7 +2702,8 @@ struct PlaceboBackend::State
                                    NativePicture(image),
                                    rtxHooks,
                                    rtxHookCount + earlyHost,
-                                   rtxHookKey);
+                                   rtxHookKey,
+                                   true);
             bool ready = bool(current);
             if (current)
                 rtxFrames.push_back(std::move(current));
@@ -2723,7 +2724,8 @@ struct PlaceboBackend::State
                                      NativePicture(mixFrames[i]),
                                      rtxHooks,
                                      rtxHookCount + earlyHost,
-                                     rtxHookKey);
+                                     rtxHookKey,
+                                     true);
                 ready = bool(mixed);
                 if (mixed)
                     rtxFrames.push_back(std::move(mixed));
@@ -2747,8 +2749,8 @@ struct PlaceboBackend::State
             if (ready)
             {
                 // For the shader warm-up: the pass the shaders run in.
-                rtxConversionKnown =
-                    rtx.DescribeConversion(image, outW, outH, rtxUpscale, rtxHdr, &restore.main, rtxConversion);
+                rtxConversionKnown = rtx.DescribeConversion(
+                    image, outW, outH, rtxUpscale, rtxHdr, &restore.main, rtxConversion, true, targetW, targetH);
                 processed.active = true;
                 rtxShaders = rtxHookCount > 0;
                 rtxUpscaled = rtx.Upscaling();

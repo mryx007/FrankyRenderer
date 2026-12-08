@@ -185,6 +185,9 @@ class RtxScaling
         int w = 0, h = 0, outW = 0, outH = 0, inW = 0, inH = 0, bits = 8;
         float fullX = 0, fullY = 0;
         bool upscale = false, trueHdr = false, direct = false, preparedP010 = false, pq = false, bt2020 = false;
+        // The conversion pass scales to the output size (issue #78).
+        bool scaled = false;
+        pl_rect2df pictureCrop = {};
         RtxVideoProcessor::InputKind kind = RtxVideoProcessor::InputKind::Rgba8;
     };
 
@@ -195,7 +198,10 @@ class RtxScaling
                 bool trueHdr,
                 const pl_rect2df* whole,
                 ID3D11Texture2D* native,
-                bool hooks) const
+                bool hooks,
+                bool scaleFirst = false,
+                int targetW = 0,
+                int targetH = 0) const
     {
         Plan p;
         const int w = p.w = int(std::ceil(std::abs(source.crop.x1 - source.crop.x0)));
@@ -208,8 +214,13 @@ class RtxScaling
             p.bypass = L"off (no upscaling)" + HdrRefusal();
             return p;
         }
-        p.outW = upscale ? outW : w;
-        p.outH = upscale ? outH : h;
+        // RTX Video HDR alone with shaders before scaling: the conversion pass
+        // scales the picture to the output size, so a shader that enlarges
+        // it (AiUpscale) is not shrunk back to the source size (issue #78).
+        // The driver then only turns it into HDR, at that size.
+        const bool scaled = p.scaled = scaleFirst && hooks && trueHdr && !upscale && outW >= 1 && outH >= 1;
+        p.outW = upscale || scaled ? outW : w;
+        p.outH = upscale || scaled ? outH : h;
         // A progressive NV12 or P010 decoder picture goes to the driver as it is; the
         // picture texture is then the input and the crop is a rectangle in it.
         // Not for BT.709 SDR Super Resolution alone (issue #48): the driver's own
@@ -232,6 +243,18 @@ class RtxScaling
         p.fullY = direct ? 0.f : std::min(full.y0, full.y1);
         p.inW = direct ? int(nativeDesc.Width) : std::max(w, int(std::ceil(std::abs(full.x1 - full.x0))));
         p.inH = direct ? int(nativeDesc.Height) : std::max(h, int(std::ceil(std::abs(full.y1 - full.y0))));
+        p.pictureCrop = {p.fullX, p.fullY, p.fullX + float(p.inW), p.fullY + float(p.inH)};
+        if (scaled)
+        {
+            // The scaled picture in the corner of an input as large as the
+            // whole target: a new crop only renders it again.
+            p.w = p.outW;
+            p.h = p.outH;
+            p.inW = std::max(p.outW, targetW);
+            p.inH = std::max(p.outH, targetH);
+            p.fullX = p.fullY = 0;
+            p.pictureCrop = source.crop;
+        }
         if (source.rotation || source.repr.dovi || source.repr.alpha != PL_ALPHA_UNKNOWN ||
             source.color.transfer == PL_COLOR_TRC_HLG || source.color.transfer == PL_COLOR_TRC_LINEAR ||
             (source.color.transfer == PL_COLOR_TRC_PQ && source.color.primaries != PL_COLOR_PRIM_BT_2020))
@@ -259,10 +282,11 @@ class RtxScaling
         return p;
     }
 
-    // The part of the source the conversion pass reads: the full picture.
+    // The part of the source the conversion pass reads: the full picture,
+    // or only the shown part when the pass scales.
     static pl_rect2df PictureCrop(const Plan& p)
     {
-        return {p.fullX, p.fullY, p.fullX + float(p.inW), p.fullY + float(p.inH)};
+        return p.pictureCrop;
     }
 
     // The prepared picture the conversion pass writes, without its textures.
@@ -273,7 +297,8 @@ class RtxScaling
         prepared.planes[0].components = 3;
         for (int i = 0; i < 4; ++i)
             prepared.planes[0].component_mapping[i] = i < 3 ? i : -1;
-        prepared.crop = {0, 0, float(p.inW), float(p.inH)};
+        prepared.crop =
+            p.scaled ? pl_rect2df{0, 0, float(p.outW), float(p.outH)} : pl_rect2df{0, 0, float(p.inW), float(p.inH)};
         prepared.color = color;
         prepared.repr = pl_color_repr_rgb;
         prepared.repr.bits.sample_depth = prepared.repr.bits.color_depth = p.bits;
@@ -305,10 +330,26 @@ class RtxScaling
 
   public:
     // The conversion pass: plain, only chroma scaling and deinterlacing as set.
-    static pl_render_params ConversionParams(const pl_render_params& options, pl_color_map_params& mapping)
+    // With scaled, it also scales the picture with the renderer's scalers.
+    static pl_render_params
+    ConversionParams(const pl_render_params& options, pl_color_map_params& mapping, bool scaled = false)
     {
         pl_render_params conversion = pl_render_fast_params;
         conversion.upscaler = conversion.downscaler = &pl_filter_nearest;
+        if (scaled)
+        {
+            conversion.upscaler = options.upscaler;
+            conversion.downscaler = options.downscaler;
+            conversion.sigmoid_params = options.sigmoid_params;
+            conversion.disable_linear_scaling = options.disable_linear_scaling;
+            conversion.correct_subpixel_offsets = options.correct_subpixel_offsets;
+            // It reads the shown part of the picture, which moves with black
+            // bars and window sizes: as runtime values, so no recompile.
+            conversion.dynamic_constants = true;
+            // The picture fills only part of the driver's input, which
+            // cannot be cleared (no blit_dst); the driver reads that part.
+            conversion.background = conversion.border = PL_CLEAR_SKIP;
+        }
         conversion.plane_upscaler = options.plane_upscaler ? options.plane_upscaler
                                     : options.upscaler     ? options.upscaler
                                                            : &pl_filter_bilinear;
@@ -336,6 +377,7 @@ class RtxScaling
         pl_frame prepared = {};
         const char* formats[2] = {};
         int widths[2] = {}, heights[2] = {};
+        bool scaled = false;
     };
 
     bool DescribeConversion(const pl_frame& source,
@@ -344,16 +386,21 @@ class RtxScaling
                             bool superResolution,
                             bool trueHdr,
                             const pl_rect2df* whole,
-                            Conversion& out) const
+                            Conversion& out,
+                            bool scaleFirst = false,
+                            int targetW = 0,
+                            int targetH = 0) const
     {
         if (failed)
             return false;
-        const Plan plan = Decide(source, outW, outH, superResolution, trueHdr, whole, nullptr, true);
+        const Plan plan =
+            Decide(source, outW, outH, superResolution, trueHdr, whole, nullptr, true, scaleFirst, targetW, targetH);
         if (!plan.bypass.empty() || plan.direct)
             return false;
         out.picture = source;
         out.picture.crop = PictureCrop(plan);
         out.prepared = PreparedFrame(plan, source.color);
+        out.scaled = plan.scaled;
         // The driver's input texture (see RtxVideoProcessor::Configure); P010
         // has even sizes.
         if (plan.preparedP010)
@@ -489,7 +536,8 @@ class RtxScaling
     // picture at its own size: user shaders that work before scaling, which
     // the driver's RGB result no longer offers (issue #51). With hooks the
     // picture always goes through that pass; hookKey names them and their
-    // settings, so a change evaluates cached frames again.
+    // settings, so a change evaluates cached frames again. With scaleFirst
+    // and RTX Video HDR alone, that pass also scales to outW x outH.
     std::shared_ptr<Frame> Get(pl_d3d11 d3d,
                                ID3D11DeviceContext* context,
                                const pl_frame& source,
@@ -505,7 +553,8 @@ class RtxScaling
                                ID3D11Texture2D* native = nullptr,
                                const pl_hook* const* hooks = nullptr,
                                int hookCount = 0,
-                               uint64_t hookKey = 0)
+                               uint64_t hookKey = 0,
+                               bool scaleFirst = false)
     {
         if (!hooks || hookCount <= 0)
         {
@@ -513,7 +562,8 @@ class RtxScaling
             hookCount = 0;
             hookKey = 0;
         }
-        const Plan plan = Decide(source, outW, outH, superResolution, trueHdr, whole, native, hookCount > 0);
+        const Plan plan = Decide(
+            source, outW, outH, superResolution, trueHdr, whole, native, hookCount > 0, scaleFirst, targetW, targetH);
         if (!plan.bypass.empty() && !plan.lateBypass)
         {
             status = plan.bypass;
@@ -538,9 +588,15 @@ class RtxScaling
         const auto type = bits == 10 ? DXGI_FORMAT_R10G10B10A2_UNORM : DXGI_FORMAT_R8G8B8A8_UNORM;
         const int maxW = std::max(outW, targetW), maxH = std::max(outH, targetH);
         // The part of the full picture to process.
+        // A scaled picture lies in the input's corner.
         const LONG left =
-            std::clamp(LONG(std::lround(std::min(source.crop.x0, source.crop.x1) - fullX)), 0L, LONG(inW));
-        const LONG top = std::clamp(LONG(std::lround(std::min(source.crop.y0, source.crop.y1) - fullY)), 0L, LONG(inH));
+            plan.scaled
+                ? 0
+                : std::clamp(LONG(std::lround(std::min(source.crop.x0, source.crop.x1) - fullX)), 0L, LONG(inW));
+        const LONG top =
+            plan.scaled
+                ? 0
+                : std::clamp(LONG(std::lround(std::min(source.crop.y0, source.crop.y1) - fullY)), 0L, LONG(inH));
         const RECT sourceRect = {left, top, std::min(LONG(inW), left + w), std::min(LONG(inH), top + h)};
         const RECT destinationRect = {0, 0, outW, outH};
         // A larger picture than the processor was made for needs a new one;
@@ -605,7 +661,8 @@ class RtxScaling
                        native,
                        hooks,
                        hookCount,
-                       hookKey);
+                       hookKey,
+                       scaleFirst);
         }
         if (FAILED(hr))
         {
@@ -705,7 +762,7 @@ class RtxScaling
             if (pooled)
                 prepared.planes[1].texture = pooled->planes[1];
             pl_color_map_params mapping;
-            pl_render_params conversion = ConversionParams(options, mapping);
+            pl_render_params conversion = ConversionParams(options, mapping, plan.scaled);
             conversion.hooks = hooks;
             conversion.num_hooks = hookCount;
             bool rendered = pl_render_image(converter, &picture, &prepared, &conversion);
