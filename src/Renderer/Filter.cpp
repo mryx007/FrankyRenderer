@@ -2947,16 +2947,16 @@ void Renderer::RunShortcut(int index)
         backend.ResetStatistics();
         message = Tr(L"Statistics") + L": " + Tr(L"Reset");
     }
-    else if (action == Action::Profile || profileKey)
+    else if (action == Action::Profile || action == Action::MainProfile || profileKey)
     {
         // Next Profile: by folder -> Main -> each profile -> by folder. A
-        // profile's own key: that profile, pressed again by folder. For this
-        // file only.
+        // profile's own key (Main's too): that profile, pressed again by
+        // folder. For this file only.
         const auto profiles = ContentProfiles::Load();
         std::vector<std::wstring> order{L"", ContentProfiles::DefaultName};
         for (const auto& profile : profiles)
             order.push_back(profile.name);
-        std::wstring chosen;
+        std::wstring chosen = ContentProfiles::DefaultName;
         if (profileKey)
         {
             const auto* profile = ContentProfiles::Find(profiles, Shortcuts::ProfileName(index));
@@ -2968,7 +2968,7 @@ void Renderer::RunShortcut(int index)
         {
             CAutoLock guard(&m_InterfaceLock);
             const auto at = std::find(order.begin(), order.end(), forcedProfile);
-            if (profileKey)
+            if (action != Action::Profile)
                 forcedProfile = forcedProfile == chosen ? std::wstring() : chosen;
             else
                 forcedProfile = order[at == order.end() ? 0 : (at - order.begin() + 1) % order.size()];

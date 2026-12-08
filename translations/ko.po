@@ -4440,3 +4440,8 @@ msgid ""
 "Switches the playing video to this profile; pressed again, back to "
 "automatic."
 msgstr "재생 중인 영상을 이 프로필로 전환합니다. 다시 누르면 자동으로 돌아갑니다."
+
+#. Setting description (Profiles > Profile > Shortcut)
+#. Setting description (Shortcuts >  > Main)
+msgid "Switches the playing video to Main; pressed again, back to automatic."
+msgstr "재생 중인 영상을 메인으로 전환합니다. 다시 누르면 자동으로 돌아갑니다."

@@ -4181,3 +4181,8 @@ msgid ""
 "Switches the playing video to this profile; pressed again, back to "
 "automatic."
 msgstr "再生中の動画をこのプロファイルに切り替えます。もう一度押すと自動に戻ります。"
+
+#. Setting description (Profiles > Profile > Shortcut)
+#. Setting description (Shortcuts >  > Main)
+msgid "Switches the playing video to Main; pressed again, back to automatic."
+msgstr "再生中の動画をメインに切り替えます。もう一度押すと自動に戻ります。"

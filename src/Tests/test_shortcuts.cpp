@@ -165,6 +165,11 @@ int main()
         sport.name = L"Sport";
         Require(ContentProfiles::Save(sport) && AssignProfile(L"Cartoons", f10) < 0, "keys changed in the menu");
         Require(AssignProfile(L"Sport", f10) == ProfileShortcut(L"Cartoons"), "two profiles cannot share keys");
+        Require(Assign(Action::MainProfile, f10) == ProfileShortcut(L"Cartoons") &&
+                    Assign(Action::MainProfile, Combo(VK_F12, true, false, true)) < 0 &&
+                    AssignProfile(L"Sport", Combo(VK_F12, true, false, true)) == int(Action::MainProfile),
+                "Main's key is checked against the profiles' keys");
+        Require(Assign(Action::MainProfile, 0) < 0, "Main's key removed");
         ContentProfiles::Restore(opening);
         const auto restored = ContentProfiles::Load();
         Require(restored.size() == 1 && restored[0].shortcut == f10, "Cancel keeps the keys set meanwhile");

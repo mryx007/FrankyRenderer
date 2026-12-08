@@ -779,9 +779,9 @@ int wmain()
                 {
                     Require(Shortcuts::AssignProfile(L"Anime", Shortcuts::Combo(VK_F7, false, false, false)) < 0,
                             "profile key assigned");
-                    auto press = [&]
+                    auto press = [&](WPARAM key = VK_F7)
                     {
-                        PostMessageW(view, WM_KEYDOWN, VK_F7, 1);
+                        PostMessageW(view, WM_KEYDOWN, key, 1);
                         MSG msg;
                         for (int i = 0; i < 4; ++i)
                             while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
@@ -796,7 +796,16 @@ int wmain()
                     press();
                     Require(host->m_editing.empty() && ContentProfiles::Preview(L"") == ContentProfiles::DefaultName,
                             "pressed again, the menu shows Main");
-                    Require(Shortcuts::AssignProfile(L"Anime", 0) < 0, "profile key removed");
+                    Require(Shortcuts::Assign(Shortcuts::Action::MainProfile,
+                                              Shortcuts::Combo(VK_F8, false, false, false)) < 0,
+                            "Main's key assigned");
+                    press();
+                    press(VK_F8);
+                    Require(host->m_editing.empty() && ContentProfiles::Preview(L"") == ContentProfiles::DefaultName,
+                            "Main's key in the menu shows Main");
+                    Require(Shortcuts::AssignProfile(L"Anime", 0) < 0 &&
+                                Shortcuts::Assign(Shortcuts::Action::MainProfile, 0) < 0,
+                            "profile keys removed");
                 }
                 // #45: a new profile starts with built-in values and keeps them
                 // when Main changes; its reset arrow returns to the built-in value.

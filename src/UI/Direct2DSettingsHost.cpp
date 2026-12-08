@@ -4550,7 +4550,7 @@ LRESULT CALLBACK Direct2DHostWindow::ProfileKeyProc(int code, WPARAM w, LPARAM l
         const int shortcut = typing ? -1
                                     : Shortcuts::FindAny(Shortcuts::Combo(
                                           UINT(message.wParam), control, alt, GetKeyState(VK_SHIFT) & 0x8000));
-        if (shortcut >= Shortcuts::ProfileBase)
+        if (shortcut >= Shortcuts::ProfileBase || shortcut == int(Shortcuts::Action::MainProfile))
         {
             PostMessageW(s_profileWindow, ProfileKeyMessage, WPARAM(shortcut), 0);
             message.message = WM_NULL;
@@ -4562,6 +4562,11 @@ LRESULT CALLBACK Direct2DHostWindow::ProfileKeyProc(int code, WPARAM w, LPARAM l
 
 void Direct2DHostWindow::OnProfileKey(int shortcut)
 {
+    if (shortcut == int(Shortcuts::Action::MainProfile))
+    {
+        SelectProfile(ContentProfiles::DefaultName);
+        return;
+    }
     const auto profiles = ContentProfiles::Load();
     const auto* profile = ContentProfiles::Find(profiles, Shortcuts::ProfileName(shortcut));
     if (!profile)
@@ -4594,8 +4599,9 @@ static std::wstring KeyText(const std::wstring& name)
 // The name of a fixed action, custom entry or profile, for messages.
 static std::wstring ShortcutName(int index)
 {
-    if (index >= Shortcuts::ProfileBase)
-        return Tr(L"Profiles") + L" \x203A " + Shortcuts::ProfileName(index);
+    if (index >= Shortcuts::ProfileBase || index == int(Shortcuts::Action::MainProfile))
+        return Tr(L"Profiles") + L" \x203A " +
+               (index == int(Shortcuts::Action::MainProfile) ? Tr(L"Main") : Shortcuts::ProfileName(index));
     if (index < Shortcuts::Count)
         return Tr(Shortcuts::Actions[index].name);
     const auto list = Shortcuts::LoadCustom();

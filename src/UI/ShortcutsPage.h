@@ -142,12 +142,14 @@ inline D2DPage Build()
 
     // Actions of the renderer itself.
     {
+        // Main's key is listed with the profiles.
+        const int actions = int(Shortcuts::Action::MainProfile);
         int keys = 0;
-        for (int i = 0; i < Shortcuts::Count; ++i)
+        for (int i = 0; i < actions; ++i)
             keys += ProfilePage::g_template ? 0 : Shortcuts::Cached()[i] != 0;
         tree.controls.push_back(Branch(L"Renderer", L"Renderer", 0, keys));
         if (Open(L"Renderer"))
-            for (int i = 0; i < Shortcuts::Count; ++i)
+            for (int i = 0; i < actions; ++i)
             {
                 const auto action = Shortcuts::Action(i);
                 D2DControl c;
@@ -162,13 +164,19 @@ inline D2DPage Build()
             }
     }
 
-    // Profiles with their own keys, also set in each profile's tab.
-    if (const auto profiles =
-            ProfilePage::g_template ? std::vector<ContentProfiles::Profile>{} : ContentProfiles::Load();
-        !profiles.empty())
+    // Main and the profiles with their own keys, also set in each profile's tab.
     {
-        tree.controls.push_back(Branch(L"Profiles", L"Profiles", 0, int(Shortcuts::CachedProfiles().size())));
+        const auto profiles =
+            ProfilePage::g_template ? std::vector<ContentProfiles::Profile>{} : ContentProfiles::Load();
+        const bool mainKey = !ProfilePage::g_template && Shortcuts::Cached()[int(Shortcuts::Action::MainProfile)];
+        tree.controls.push_back(
+            Branch(L"Profiles", L"Profiles", 0, int(Shortcuts::CachedProfiles().size()) + int(mainKey)));
         if (Open(L"Profiles"))
+        {
+            auto main = ProfilePage::MainShortcutControl();
+            main.name = ProfilePage::DefaultTab;
+            main.treeLevel = 1;
+            tree.controls.push_back(std::move(main));
             for (const auto& profile : profiles)
             {
                 auto c = ProfilePage::ShortcutControl(profile.name);
@@ -176,6 +184,7 @@ inline D2DPage Build()
                 c.treeLevel = 1;
                 tree.controls.push_back(std::move(c));
             }
+        }
     }
 
     // Every menu setting, in menu order.

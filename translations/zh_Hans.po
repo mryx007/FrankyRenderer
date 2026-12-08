@@ -4178,3 +4178,8 @@ msgid ""
 "Switches the playing video to this profile; pressed again, back to "
 "automatic."
 msgstr "将正在播放的视频切换到此配置文件；再按一次则恢复自动。"
+
+#. Setting description (Profiles > Profile > Shortcut)
+#. Setting description (Shortcuts >  > Main)
+msgid "Switches the playing video to Main; pressed again, back to automatic."
+msgstr "将正在播放的视频切换到主配置；再按一次则恢复自动。"

@@ -1583,14 +1583,26 @@ int wmain(int argc, wchar_t** argv)
         PostMessageW(video, WM_KEYDOWN, VK_F7, 1);
         pump(700);
         const auto back = profileRow();
-        const bool ok = before.find(L"Anime") == std::wstring::npos &&
-                        chosen.find(L"Anime (shortcut)") != std::wstring::npos &&
-                        back.find(L"Anime") == std::wstring::npos;
-        printf("%s profile key: \"%ls\" -> \"%ls\" -> \"%ls\"\n",
+        // Main's key: Main for this file, pressed again automatic.
+        Check(Shortcuts::Assign(Shortcuts::Action::MainProfile, VK_F8) < 0 ? S_OK : E_FAIL, "Main's own key");
+        pump(1100);
+        PostMessageW(video, WM_KEYDOWN, VK_F8, 1);
+        pump(700);
+        const auto mainRow = profileRow();
+        PostMessageW(video, WM_KEYDOWN, VK_F8, 1);
+        pump(700);
+        const auto automatic = profileRow();
+        const bool ok =
+            before.find(L"Anime") == std::wstring::npos && chosen.find(L"Anime (shortcut)") != std::wstring::npos &&
+            back.find(L"Anime") == std::wstring::npos && mainRow.find(L"Main (shortcut)") != std::wstring::npos &&
+            automatic.find(L"(shortcut)") == std::wstring::npos;
+        printf("%s profile key: \"%ls\" -> \"%ls\" -> \"%ls\"; Main key: \"%ls\" -> \"%ls\"\n",
                ok ? "PASS" : "FAIL",
                before.c_str(),
                chosen.c_str(),
-               back.c_str());
+               back.c_str(),
+               mainRow.c_str(),
+               automatic.c_str());
         control->Stop();
         return ok ? 0 : 68;
     }

@@ -4559,3 +4559,10 @@ msgid ""
 msgstr ""
 "Schaltet das laufende Video auf dieses Profil; erneut gedrückt, zurück auf "
 "Automatisch."
+
+#. Setting description (Profiles > Profile > Shortcut)
+#. Setting description (Shortcuts >  > Main)
+msgid "Switches the playing video to Main; pressed again, back to automatic."
+msgstr ""
+"Schaltet das laufende Video auf Haupt; erneut gedrückt, zurück auf "
+"Automatisch."

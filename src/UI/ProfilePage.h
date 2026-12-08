@@ -135,6 +135,20 @@ inline D2DControl ShortcutControl(const std::wstring& name)
     return c;
 }
 
+// Key field for Main: like a profile's, stored with the renderer's keys.
+inline D2DControl MainShortcutControl()
+{
+    constexpr int main = int(Shortcuts::Action::MainProfile);
+    D2DControl c;
+    c.name = L"Shortcut";
+    c.kind = ControlKind::Shortcut;
+    c.desc = Shortcuts::Actions[main].help;
+    c.shortcut = main;
+    c.get = [] { return float(Shortcuts::Cached()[main]); };
+    c.defaultValue = [] { return 0.f; };
+    return c;
+}
+
 inline std::wstring PickFolder(HWND owner)
 {
     std::wstring result;
@@ -539,6 +553,11 @@ inline D2DPage Build(const PlaceboSettings& settings)
     D2DPage page{L"Profiles", L"\xE8B7", L"Profiles", L"Different settings for videos from chosen folders.", {}};
     if (!devices.empty())
         DefaultCards(page, display, devices);
+    {
+        D2DCard main{L"Profile", L"", {}, DefaultTab};
+        main.controls.push_back(MainShortcutControl());
+        page.cards.push_back(std::move(main));
+    }
     SettingsFileCard(page);
     for (size_t i = 0; i < profiles.size(); ++i)
         ProfileCards(page, i, devices);
