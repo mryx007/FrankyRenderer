@@ -11,6 +11,7 @@
 #include "Renderer/ClockStatistics.h"
 #include "Renderer/StreamInfo.h"
 #include "Renderer/StatisticsGamma.h"
+#include "Renderer/StatisticsOrder.h"
 #include "Renderer/ColorManagement.h"
 #include "Settings/SettingsChoices.h"
 #include "Settings/HdrTuning.h"
@@ -1922,7 +1923,7 @@ struct PlaceboBackend::State
         }
         row(L"DXGI timing") << presentation.confirmed << L" confirmed" << dot << presentation.resets << L" resets ("
                             << (presentation.timing ? L"active" : L"collecting") << L")";
-        statisticsText = text.str();
+        statisticsText = StatisticsOrder::Arrange(text.str());
     }
 
     void Describe(const VideoFrame& frame)
