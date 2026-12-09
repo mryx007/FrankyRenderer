@@ -1,3 +1,4 @@
+- MPC-HC's full screen controls no longer flicker on first appearance during playback ([#82](https://github.com/mryx007/FrankyRenderer/issues/82)).
 - RAVU Zoom no longer needs the image scaler after it with software decoding (1.2.5) ([#79](https://github.com/mryx007/FrankyRenderer/issues/79)).
 - Upscaling shaders like AiUpscale work with RTX Video HDR ([#78](https://github.com/mryx007/FrankyRenderer/issues/78)).
 - Shaders compile in the background: no more freezes when turning on shaders, going full screen or switching HDR.
