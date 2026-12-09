@@ -135,8 +135,11 @@ def main():
         (folder / 'steps.txt').write_text('\n'.join(steps) + '\n', encoding='utf-8')
         playing += ['--script', str(folder / 'steps.txt')]
         if settings.strip():
+            # The report holds the settings backup format; report_settings.exe
+            # turns it into the renderer's Settings.ini once the test root exists.
+            report_settings = folder / 'Report settings.ini'
+            report_settings.write_text(report_replay.test_settings(settings), encoding='utf-8')
             replay_settings = folder / 'Settings.ini'
-            replay_settings.write_text(report_replay.test_settings(settings), encoding='utf-8')
             print('  Settings from the report (display switches off):', replay_settings)
         print('  Steps:', folder / 'steps.txt', flush=True)
     reference = None
@@ -184,6 +187,15 @@ def main():
                 # BlackBarSettings: enabled, crop, keepSubtitles, zoom, threshold, delay, stableZoom.
                 winreg.SetValueEx(settings, 'BlackBarsV1', 0, winreg.REG_BINARY,
                                   struct.pack('<iiiiffi', 1, 1, 1, 0, 2.0, 2.0, 0))
+        if replay_settings:
+            converter = ROOT / 'build' / 'bin' / 'report_settings.exe'
+            if not converter.is_file():
+                parser.error('Build report_settings.exe first (Tests/build_file_playback_tests.cmd).')
+            converted = subprocess.run([str(converter), str(report_settings)], env=env,
+                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60)
+            if converted.returncode or not replay_settings.is_file():
+                print(converted.stdout.decode(errors='replace').strip() or 'The report settings were not written.')
+                return 1
         if reference is not None:
             plain = subprocess.run([str(executable)] + [a for a in forwarded if a not in playing] + reference,
                                    env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
