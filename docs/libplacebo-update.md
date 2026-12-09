@@ -31,6 +31,10 @@ Our renderer-side screenshot correction is retained.
   the GPU idle for milliseconds per frame, and large kernels or 4K output exceeded
   the shared memory and fell back to Blue Noise. Each tile first runs over a margin
   of its neighbours so the seams stay invisible. Keep it until upstream parallelises.
+- `0004-output-size-crop.patch` grows `OUTPUT` for user shader hooks by the part of
+  the hooked texture that is cropped away. Shaders like RAVU Zoom scale the whole
+  texture to `OUTPUT` size, so with a black bar crop the shown part fell short and
+  the main scaler ran again. Keep it while upstream sizes `OUTPUT` from `dst_rect` alone.
 - The matching API-387 headers, DLL and MSVC import definition are used together.
   Packaged `libplacebo-387.dll` retains the user-facing name `VideoProcessing.dll`.
 - Frame-mixing timestamps use the upstream double-precision representation.
