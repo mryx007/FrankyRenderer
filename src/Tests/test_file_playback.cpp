@@ -1141,8 +1141,8 @@ int wmain(int argc, wchar_t** argv)
                 // MPC-HC sets the window and destination on its window thread
                 // while the video plays. A call that waited for the next
                 // picture left its full screen controls black (issue 82).
-                RECT client = {};
-                GetClientRect(host, &client);
+                RECT area = {};
+                GetClientRect(host, &area);
                 LARGE_INTEGER frequency = {};
                 QueryPerformanceFrequency(&frequency);
                 double worst = 0, total = 0;
@@ -1151,7 +1151,7 @@ int wmain(int argc, wchar_t** argv)
                 {
                     LARGE_INTEGER before = {}, after = {};
                     QueryPerformanceCounter(&before);
-                    window->SetWindowPosition(0, 0, client.right, client.bottom);
+                    window->SetWindowPosition(0, 0, area.right, area.bottom);
                     picture->SetDefaultDestinationPosition();
                     QueryPerformanceCounter(&after);
                     const double took = 1000.0 * double(after.QuadPart - before.QuadPart) / double(frequency.QuadPart);
