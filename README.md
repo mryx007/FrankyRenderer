@@ -4,8 +4,7 @@
 
 After years of using madVR, I wanted to build my own renderer. I used libplacebo for scaling, HDR tone mapping and color management and reused a few pieces of code from MPC Video Renderer. I named it Franky after Frankenstein, who also built something new from existing parts.
 
-[![Download latest release](https://img.shields.io/badge/Download-latest%20release-1F6F43?style=for-the-badge)](https://github.com/mryx007/FrankyRenderer/releases/latest)<br>
-[![Download latest nightly](https://img.shields.io/badge/Download-latest%20nightly-465362?style=for-the-badge)](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest)
+[![Download latest release](https://img.shields.io/badge/Download-latest%20release-1F6F43?style=for-the-badge)](https://github.com/mryx007/FrankyRenderer/releases/latest) [![Download latest nightly](https://img.shields.io/badge/Download-latest%20nightly-3155BA?style=for-the-badge)](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest)
 
 [![Installation](https://img.shields.io/badge/Installation-245A85?style=for-the-badge)](#installation)
 [![English guide](https://img.shields.io/badge/English%20guide-57458C?style=for-the-badge)](https://mryx007.github.io/FrankyRenderer/?lang=en)
@@ -159,7 +158,7 @@ Tested on **Windows 11 x64**. Windows 10 x64 is expected to work and has yet to 
 
 ## Feedback and translations
 
-Use [Issues](https://github.com/mryx007/FrankyRenderer/issues) to report bugs or browse the [nightly test builds](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest) for fixes awaiting feedback.
+Use [Issues](https://github.com/mryx007/FrankyRenderer/issues) to report bugs.
 
 Help translate the settings menu on [Weblate](https://hosted.weblate.org/projects/frankyrenderer/). New translations reach Nightly builds first.
 
