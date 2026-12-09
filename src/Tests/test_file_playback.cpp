@@ -411,7 +411,10 @@ static std::string Scenarios(long width, long height, long videoW, long videoH)
              "# playing: fullscreen, window, seek, stop and start\n"
              "run\nwait 1300\ndest 40 0 %ld %ld\nwait 250\ndest default\nwait 250\n"
              "window 0 0 %ld %ld\nwait 250\nwindow 0 0 %ld %ld\nwait 250\n"
-             "seekby 20\nwait 1300\nstop\nwait 200\nrun\nwait 1300\npause\nwait 200\nrun\nwait 800\n",
+             "seekby 20\nwait 1300\n"
+             "# MPC-HC's window thread while playing: showing its controls (issue 82)\n"
+             "hostcalls 120\n"
+             "stop\nwait 200\nrun\nwait 1300\npause\nwait 200\nrun\nwait 800\n",
              width - 40,
              height,
              width * 3 / 4,
@@ -1132,6 +1135,36 @@ int wmain(int argc, wchar_t** argv)
                              outer.bottom - outer.top,
                              SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
                 window->SetWindowPosition(scaled(v[0]), scaled(v[1]), scaled(v[2]), scaled(v[3]));
+            }
+            else if (step.what == "hostcalls" && !v.empty())
+            {
+                // MPC-HC sets the window and destination on its window thread
+                // while the video plays. A call that waited for the next
+                // picture left its full screen controls black (issue 82).
+                RECT client = {};
+                GetClientRect(host, &client);
+                LARGE_INTEGER frequency = {};
+                QueryPerformanceFrequency(&frequency);
+                double worst = 0, total = 0;
+                const int calls = int(v[0]);
+                for (int i = 0; i < calls; i++)
+                {
+                    LARGE_INTEGER before = {}, after = {};
+                    QueryPerformanceCounter(&before);
+                    window->SetWindowPosition(0, 0, client.right, client.bottom);
+                    picture->SetDefaultDestinationPosition();
+                    QueryPerformanceCounter(&after);
+                    const double took = 1000.0 * double(after.QuadPart - before.QuadPart) / double(frequency.QuadPart);
+                    worst = std::max(worst, took);
+                    total += took;
+                    Pump(DWORD(5 + i % 7), events.Get());
+                }
+                printf("  host window calls while playing: %d, average %.1f ms, longest %.1f ms\n",
+                       calls,
+                       total / std::max(calls, 1),
+                       worst);
+                if (worst > 15)
+                    Fail("host window calls wait for the next picture (issue 82)");
             }
             else if (step.what == "dest" && step.name == "default")
                 picture->SetDefaultDestinationPosition();

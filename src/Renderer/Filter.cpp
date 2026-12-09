@@ -2454,6 +2454,34 @@ void Renderer::ExcludeWait(int64_t begin)
 
 // Waits until a QPC moment; false when Stop or a flush releases the
 // streaming thread (the base class's thread signal) before it.
+// The base renderer holds its interface and sample locks around
+// DoRenderSample. A wait inside it gives both up: the host's window and video
+// calls (IVideoWindow, IBasicVideo) take the interface lock, and MPC-HC's
+// window thread waited up to a frame for it while showing its full screen
+// controls, which stayed black meanwhile (issue #82). Stop and flush wake the
+// wait; the locks are taken back in the base renderer's order.
+struct BaseLocksReleased
+{
+    CCritSec& interfaceLock;
+    CCritSec& rendererLock;
+
+    BaseLocksReleased(CCritSec& interfaceLock, CCritSec& rendererLock)
+        : interfaceLock(interfaceLock), rendererLock(rendererLock)
+    {
+        rendererLock.Unlock();
+        interfaceLock.Unlock();
+    }
+
+    ~BaseLocksReleased()
+    {
+        interfaceLock.Lock();
+        rendererLock.Lock();
+    }
+
+    BaseLocksReleased(const BaseLocksReleased&) = delete;
+    BaseLocksReleased& operator=(const BaseLocksReleased&) = delete;
+};
+
 bool Renderer::WaitForPresent(int64_t until)
 {
     LARGE_INTEGER now = {}, frequency = {};
@@ -2757,7 +2785,10 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
     {
         LARGE_INTEGER waitBegin = {};
         QueryPerformanceCounter(&waitBegin);
-        tickOnTime = WaitForQpc(field->presentQpc, field->deadlineQpc);
+        {
+            BaseLocksReleased released(m_InterfaceLock, m_RendererLock);
+            tickOnTime = WaitForQpc(field->presentQpc, field->deadlineQpc);
+        }
         ExcludeWait(waitBegin.QuadPart);
     }
     if (!tickOnTime)
@@ -2778,6 +2809,7 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
         hr = backend.Present(true);
         if (SUCCEEDED(hr))
         {
+            BaseLocksReleased released(m_InterfaceLock, m_RendererLock);
             LARGE_INTEGER waitBegin = {};
             QueryPerformanceCounter(&waitBegin);
             WaitForPresent(presentAt);
