@@ -1,7 +1,7 @@
-- RAVU Zoom no longer needs the image scaler after it when black bars are cropped.
+- Shaders that scale to the window size no longer need the image scaler after them when black bars are cropped.
 - MPC-HC's status bar shows a steady frame rate ([#83](https://github.com/mryx007/FrankyRenderer/issues/83)).
 - MPC-HC's full screen controls no longer flicker on first appearance during playback ([#82](https://github.com/mryx007/FrankyRenderer/issues/82)).
-- RAVU Zoom no longer needs the image scaler after it with software decoding (1.2.5) ([#79](https://github.com/mryx007/FrankyRenderer/issues/79)).
+- Shaders that scale to the window size no longer need the image scaler after them with software decoding (1.2.5) ([#79](https://github.com/mryx007/FrankyRenderer/issues/79)).
 - Upscaling shaders like AiUpscale work with RTX Video HDR ([#78](https://github.com/mryx007/FrankyRenderer/issues/78)).
 - Shaders compile in the background: no more freezes when turning on shaders, going full screen or switching HDR.
 - Profiles and Main can have their own shortcut, set in the profile; works in the menu too.
