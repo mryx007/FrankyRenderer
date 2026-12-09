@@ -3473,6 +3473,7 @@ msgstr ""
 
 #. Category
 #. Category heading
+#. Setting name (Shortcuts > )
 msgid "Profiles"
 msgstr ""
 
@@ -3481,13 +3482,13 @@ msgid "Different settings for videos from chosen folders."
 msgstr ""
 
 #. Tab (Profiles)
+#. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Main"
 msgstr ""
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
-#. Menu text; keep %d and %s placeholders
 msgid "Profile"
 msgstr ""
 
@@ -3527,6 +3528,15 @@ msgstr ""
 #. Input error (Profiles > Display > Display Name)
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a display name (1 to 80 characters)."
+msgstr ""
+
+#. Setting name (Profiles > Profile)
+msgid "Shortcut"
+msgstr ""
+
+#. Setting description (Profiles > Profile > Shortcut)
+#. Setting description (Shortcuts >  > Main)
+msgid "Switches the playing video to Main; pressed again, back to automatic."
 msgstr ""
 
 #. Section heading (Profiles)
@@ -3579,6 +3589,11 @@ msgstr ""
 
 #. Input error (Profiles > Profile > Name)
 msgid "Enter a profile name that is not in use (1 to 60 characters)."
+msgstr ""
+
+#. Setting description (Profiles > Profile > Shortcut)
+msgid ""
+"Switches the playing video to this profile; pressed again, back to automatic."
 msgstr ""
 
 #. Setting name (Profiles > Folders)
