@@ -557,8 +557,8 @@ class SubtitleProbe final : public ISubRender11Callback
         return device->CreateSamplerState(&sample, &sampler);
     }
 
-    STDMETHODIMP Render11(REFERENCE_TIME, REFERENCE_TIME, REFERENCE_TIME atpf, RECT, RECT, RECT, double, int, DWORD)
-        override
+    STDMETHODIMP
+    Render11(REFERENCE_TIME, REFERENCE_TIME, REFERENCE_TIME atpf, RECT, RECT, RECT, double, int, DWORD) override
     {
         if (!device)
             return E_UNEXPECTED;

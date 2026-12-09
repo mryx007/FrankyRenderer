@@ -290,10 +290,11 @@ int main()
                     if (!complete)
                         std::this_thread::sleep_for(std::chrono::milliseconds(5));
                 }
-                printf("Gated compile: %d full tries, %llu passes missing in the first dry run, complete after %.0f ms\n",
-                       tries,
-                       static_cast<unsigned long long>(foundByDryRun),
-                       since(gated));
+                printf(
+                    "Gated compile: %d full tries, %llu passes missing in the first dry run, complete after %.0f ms\n",
+                    tries,
+                    static_cast<unsigned long long>(foundByDryRun),
+                    since(gated));
                 Require(complete, "the gated picture completes");
                 Require(foundByDryRun > 0, "the dry run finds the passes after the missing one");
                 Require(tries <= 3, "the full picture is not tried while its shaders compile");
@@ -352,8 +353,8 @@ int main()
                         {
                             BackgroundCompile::Render pass(gpu, fresh);
                             const bool drawn = drawWith(part.data(), int(part.size()));
-                            if (!pass.Incomplete() && drawn &&
-                                std::count(part.begin(), part.end(), quick) && !std::count(part.begin(), part.end(), both[0]))
+                            if (!pass.Incomplete() && drawn && std::count(part.begin(), part.end(), quick) &&
+                                !std::count(part.begin(), part.end(), both[0]))
                             {
                                 Require(parts.LeftOut(both[0]->signature) && !parts.LeftOut(quick->signature),
                                         "the large shader is the one left out");
@@ -364,10 +365,11 @@ int main()
                             ++plain;
                         std::this_thread::sleep_for(std::chrono::milliseconds(5));
                     }
-                    printf("Shaders one by one: %d pictures with the small shader alone, %d plain, complete after %.0f ms\n",
-                           smallAlone,
-                           plain,
-                           since(started));
+                    printf(
+                        "Shaders one by one: %d pictures with the small shader alone, %d plain, complete after %.0f ms\n",
+                        smallAlone,
+                        plain,
+                        since(started));
                     Require(complete, "both shaders complete");
                     Require(smallAlone > 0, "the small shader runs while the large one compiles");
                     Require(pl_renderer_get_errors(fresh).errors == PL_RENDER_ERR_NONE,

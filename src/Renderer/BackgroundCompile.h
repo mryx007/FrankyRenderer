@@ -39,6 +39,7 @@ struct LogLine
     int level;
     std::string message;
 };
+
 inline thread_local std::vector<LogLine>* heldLog = nullptr;
 // Where held messages go when nothing holds them any more (the backend's log).
 inline void (*passLog)(void* log, int level, const char* message) = nullptr;
@@ -189,9 +190,9 @@ class Gate
               std::vector<const pl_hook*>& part)
     {
         const int pending = Pending(gpu);
-        const uint64_t now = uint64_t(std::chrono::duration_cast<std::chrono::milliseconds>(
-                                          std::chrono::steady_clock::now().time_since_epoch())
-                                          .count());
+        const uint64_t now = uint64_t(
+            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch())
+                .count());
         if (pending != lookedAtPending && now - lookedAt >= 250)
         {
             lookedAt = now;
