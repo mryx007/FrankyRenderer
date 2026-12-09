@@ -1,3 +1,4 @@
+- RAVU Zoom no longer needs the image scaler after it when black bars are cropped.
 - MPC-HC's status bar shows a steady frame rate ([#83](https://github.com/mryx007/FrankyRenderer/issues/83)).
 - MPC-HC's full screen controls no longer flicker on first appearance during playback ([#82](https://github.com/mryx007/FrankyRenderer/issues/82)).
 - RAVU Zoom no longer needs the image scaler after it with software decoding (1.2.5) ([#79](https://github.com/mryx007/FrankyRenderer/issues/79)).
