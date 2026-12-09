@@ -10,6 +10,7 @@
 #include "Renderer/MediaFormat.h"
 #include <wrl/client.h>
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -273,7 +274,20 @@ int main()
     // shown at 2845x1440. RAVU Zoom scales the whole picture, bars included,
     // so its output must be larger than the window for the crop to fill it
     // (libplacebo patch 0004); else the main scaler ran again afterwards.
-    // A bright cross must still land where the crop puts it.
+    // A bright cross must still land where the crop puts it. The second case
+    // crops through black bar detection in a 1312-row player window: the
+    // file's 16:9 makes the shown part a fraction wider than the picture
+    // (-0.1..1280.1) and the grown output is rounded to whole pixels.
+    struct CropCase
+    {
+        int windowW, windowH;
+        bool detect; // black bar detection crops (else the crop is given)
+        RECT target;
+        double crossX, crossY; // x0 + 640 * w / 1280, (360 - 36) * h / 648
+    };
+
+    for (const CropCase& c : {CropCase{3440, 1440, false, {297, 0, 3142, 1440}, 1719.5, 720},
+                              CropCase{3440, 1312, true, {554, 0, 2886, 1312}, 1719.5, 656}})
     {
         int ravu = 0;
         while (ravu < ShaderCount && strcmp(ShaderCatalog[ravu].file, "ravu_zoom_ar_r2.glsl"))
@@ -284,8 +298,8 @@ int main()
                                       WS_POPUP,
                                       0,
                                       0,
-                                      3440,
-                                      1440,
+                                      c.windowW,
+                                      c.windowH,
                                       nullptr,
                                       nullptr,
                                       wc.hInstance,
@@ -294,24 +308,32 @@ int main()
         PlaceboBackend b;
         RenderSettings s;
         s.userShaders.shaders[ravu].enabled = 1;
+        if (c.detect)
+        {
+            s.blackBars.enabled = s.blackBars.crop = TRUE;
+            s.blackBars.delay = 0;
+        }
         Check(SUCCEEDED(b.SetSettings(s)), "settings");
         Check(SUCCEEDED(b.SetWindow(window)), "window");
         Check(b.EnsureDevice() != nullptr, "device");
         b.ShowStatistics(true);
-        b.SetGeometry(RECT{0, 36, 1280, 684}, RECT{297, 0, 3142, 1440});
+        // The player's rectangle for the whole 16:9 picture, or the crop itself
+        b.SetGeometry(c.detect ? RECT{0, 0, 1280, 720} : RECT{0, 36, 1280, 684}, c.target);
         VideoFrame f;
         f.width = 1280;
         f.height = 720;
         f.stride = 1280;
         f.format = PixelFormat::NV12;
         f.color = pl_color_space_bt709;
+        f.aspectX = 16;
+        f.aspectY = 9;
         std::vector<uint8_t> data(1280 * 720 * 3 / 2, 128);
         for (int y = 0; y < 720; y++)
             for (int x = 0; x < 1280; x++)
                 data[size_t(y) * 1280 + x] = y < 36 || y >= 684                               ? 16
                                              : (y >= 358 && y < 362) || (x >= 638 && x < 642) ? 235
                                                                                               : 110;
-        std::vector<int> column(1440), row(3440);
+        std::vector<int> column(c.windowH), row(c.windowW);
         b.SetPresentProbeForTest(
             [&](ID3D11Texture2D* texture)
             {
@@ -321,7 +343,7 @@ int main()
                 device->GetImmediateContext(&context);
                 D3D11_TEXTURE2D_DESC d;
                 texture->GetDesc(&d);
-                if (d.Width != 3440 || d.Height != 1440)
+                if (d.Width != UINT(c.windowW) || d.Height != UINT(c.windowH))
                     return;
                 d.Usage = D3D11_USAGE_STAGING;
                 d.BindFlags = 0;
@@ -339,9 +361,9 @@ int main()
                                                                       size_t(y) * map.RowPitch)[x];
                     return ten ? int(px >> 10 & 1023) : int(px >> 8 & 255) * 4;
                 };
-                for (UINT y = 0; y < 1440; y++)
+                for (UINT y = 0; y < UINT(c.windowH); y++)
                     column[y] = green(1100, y);
-                for (UINT x = 0; x < 3440; x++)
+                for (UINT x = 0; x < UINT(c.windowW); x++)
                     row[x] = green(x, 300);
                 context->Unmap(staging.Get(), 0);
             });
@@ -351,7 +373,8 @@ int main()
             Check(SUCCEEDED(b.Upload(f, data.data(), data.size())), "upload");
             Check(SUCCEEDED(b.Present()), "present");
             text = b.StatisticsSnapshot();
-            if (i > 30 && text.find(L"(preparing)") == text.npos && text.find(L"RAVU") != text.npos)
+            if (i > 30 && text.find(L"(preparing)") == text.npos && text.find(L"RAVU") != text.npos &&
+                (!c.detect || text.find(L"crop on") != text.npos))
                 break;
             Sleep(20);
         }
@@ -368,8 +391,7 @@ int main()
         const auto shaders = text.find(L"Shaders\t");
         const auto list =
             shaders == text.npos ? std::wstring() : text.substr(shaders, text.find(L'\n', shaders) - shaders);
-        // Centre of the bright lines: row 360 -> (360 - 36) * 1440 / 648 = 720,
-        // column 640 -> 297 + 640 * 2845 / 1280 = 1719.5
+        // Centre of the bright lines (rows 358..361, columns 638..641)
         const auto centre = [](const std::vector<int>& v)
         {
             const int peak = *std::max_element(v.begin(), v.end());
@@ -380,7 +402,10 @@ int main()
             return weight ? sum / weight : -1.;
         };
         const double y = centre(column), x = centre(row);
-        printf("1280x720 cropped 36..684 to 2845x1440: %ls | %ls | cross at %.1f, %.1f\n",
+        printf("1280x720 cropped 36..684 (%s) in %dx%d: %ls | %ls | cross at %.1f, %.1f\n",
+               c.detect ? "black bar detection" : "given",
+               c.windowW,
+               c.windowH,
                line.c_str(),
                list.c_str(),
                x,
@@ -388,7 +413,7 @@ int main()
         Check(list.find(L"(off at this size)") == list.npos, "RAVU Zoom ran");
         Check(line.find(L"Upscaler: skipped (done by shader)") != line.npos,
               "RAVU Zoom fills the cropped output; no scaler after it");
-        Check(y > 717.5 && y < 722.5 && x > 1717 && x < 1722, "the crop lands where it should");
+        Check(std::abs(y - c.crossY) < 2.5 && std::abs(x - c.crossX) < 2.5, "the crop lands where it should");
         b.SetWindow(nullptr);
         DestroyWindow(window);
     }

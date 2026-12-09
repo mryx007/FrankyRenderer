@@ -6,6 +6,7 @@ import ctypes
 import json
 import os
 import pathlib
+import shutil
 import struct
 import subprocess
 import sys
@@ -70,6 +71,10 @@ def main():
                              'after every step')
     parser.add_argument('--replay', metavar='REPORT',
                         help="with --play: replay the player calls of a diagnostic report's log, with its settings")
+    parser.add_argument('--script', metavar='STEPS',
+                        help='with --play: player steps from this file (run, pause, seek S, window X Y W H, wait MS)')
+    parser.add_argument('--settings', metavar='INI',
+                        help="with --play: a copy of this Settings.ini (e.g. the user's own) instead of test settings")
     parser.add_argument('--session', type=int, default=1,
                         help='with --replay: which renderer session of the log, counted from the end')
     parser.add_argument('--dll', metavar='AX',
@@ -106,6 +111,7 @@ def main():
         playing += ['--hw', options.hw] if options.hw else []
         playing += ['--pause-redraw'] if options.pause_redraw else []
         playing += ['--scenarios'] if options.scenarios else []
+        playing += ['--script', str(pathlib.Path(options.script).resolve())] if options.script else []
         playing += ['--slot', str(options.slot)] if options.slot is not None else []
         playing += ['--soak', str(options.soak)] if options.soak else []
         for extra in options.also:
@@ -118,6 +124,7 @@ def main():
     elif options.crop or options.scenarios or options.replay or options.warp or options.dll or options.between:
         parser.error('--crop, --scenarios, --replay, --dll, --between and --warp go with --play.')
     replay_settings = None
+    report_settings = None
     if options.replay:
         report = pathlib.Path(options.replay).read_text(encoding='utf-8-sig', errors='replace')
         log, settings = report_replay.split_report(report)
@@ -142,6 +149,12 @@ def main():
             replay_settings = folder / 'Settings.ini'
             print('  Settings from the report (display switches off):', replay_settings)
         print('  Steps:', folder / 'steps.txt', flush=True)
+    if options.settings:
+        folder = pathlib.Path(tempfile.mkdtemp(prefix='franky-settings-'))
+        replay_settings = folder / 'Settings.ini'
+        shutil.copyfile(options.settings, replay_settings)
+        report_settings = None
+        print('  Settings copied from', options.settings, flush=True)
     reference = None
     if options.between:
         # The same first picture without the filter: which way up it belongs.
@@ -187,7 +200,7 @@ def main():
                 # BlackBarSettings: enabled, crop, keepSubtitles, zoom, threshold, delay, stableZoom.
                 winreg.SetValueEx(settings, 'BlackBarsV1', 0, winreg.REG_BINARY,
                                   struct.pack('<iiiiffi', 1, 1, 1, 0, 2.0, 2.0, 0))
-        if replay_settings:
+        if replay_settings and report_settings is not None:
             converter = ROOT / 'build' / 'bin' / 'report_settings.exe'
             if not converter.is_file():
                 parser.error('Build report_settings.exe first (Tests/build_file_playback_tests.cmd).')
