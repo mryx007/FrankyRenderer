@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <string>
 #include <thread>
 #include <vector>
 
@@ -27,6 +28,29 @@ inline int Pending(pl_gpu gpu)
 }
 
 inline thread_local int inPlace = 0;
+
+// libplacebo's messages from this thread during a Render: a try that meets a
+// shader still compiling fails with a chain of errors ("Failed dispatching
+// intermediate pass", "incompatible signature") that only say so. They are
+// dropped when the render was incomplete and passed on otherwise.
+struct LogLine
+{
+    void* log;
+    int level;
+    std::string message;
+};
+inline thread_local std::vector<LogLine>* heldLog = nullptr;
+// Where held messages go when nothing holds them any more (the backend's log).
+inline void (*passLog)(void* log, int level, const char* message) = nullptr;
+
+// For the log callback: true when the message is held back for now.
+inline bool Hold(void* log, int level, const char* message)
+{
+    if (!heldLog)
+        return false;
+    heldLog->push_back({log, level, message});
+    return true;
+}
 
 // A picture that must be complete (a saved image) waits for its shaders.
 struct InPlace
@@ -58,12 +82,19 @@ class Render
         before = errors.errors;
         hooks.assign(errors.disabled_hooks, errors.disabled_hooks + errors.num_disabled_hooks);
         pl_d3d11_compile_in_place(gpu, false);
+        outer = heldLog;
+        heldLog = &held;
     }
 
     ~Render()
     {
-        if (background)
-            pl_d3d11_compile_in_place(gpu, true);
+        if (!background)
+            return;
+        pl_d3d11_compile_in_place(gpu, true);
+        heldLog = outer;
+        for (const auto& line : held)
+            if (!Hold(line.log, line.level, line.message.c_str()) && passLog)
+                passLog(line.log, line.level, line.message.c_str());
     }
 
     Render(const Render&) = delete;
@@ -76,6 +107,7 @@ class Render
     {
         if (!background || pl_d3d11_deferred_passes(gpu) == deferred)
             return false;
+        held.clear();
         const pl_render_errors now = pl_renderer_get_errors(renderer);
         std::vector<uint64_t> added;
         for (int i = 0; i < now.num_disabled_hooks; i++)
@@ -103,6 +135,8 @@ class Render
     uint64_t deferred;
     pl_render_error before = PL_RENDER_ERR_NONE;
     std::vector<uint64_t> hooks;
+    std::vector<LogLine> held;
+    std::vector<LogLine>* outer = nullptr;
 };
 
 // Keeps one renderer from trying its full picture while that picture's

@@ -368,6 +368,12 @@ int main()
                               text.find(L"(preparing)") == text.npos),
                   "ArtCNN runs at full screen");
             stalls[shader] = worst;
+            // A try that met a shader still compiling is no error (issue #82
+            // log: "incompatible signature" at each new size).
+            const auto error = b.LastError();
+            if (!error.empty())
+                printf("libplacebo error: %s\n", error.c_str());
+            Check(error.empty(), "renders that wait for a compiling shader log no error");
             printf("Windows HDR off in a window, then full screen %dx%d %s: longest picture %.1f ms, %d plain "
                    "pictures while compiling (before: %ls)\n",
                    screenW,

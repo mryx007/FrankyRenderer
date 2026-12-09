@@ -559,11 +559,17 @@ struct PlaceboBackend::State
 
     static void Log(void* opaque, pl_log_level level, const char* message)
     {
-        auto self = static_cast<State*>(opaque);
+        if (BackgroundCompile::Hold(opaque, level, message))
+            return;
+        static_cast<State*>(opaque)->Pass(level, message);
+    }
+
+    void Pass(int level, const char* message)
+    {
         if (level <= PL_LOG_ERR)
         {
-            std::lock_guard guard(self->errorLock);
-            self->error = message;
+            std::lock_guard guard(errorLock);
+            error = message;
         }
         OutputDebugStringA(message);
         OutputDebugStringA("\n");
@@ -575,6 +581,8 @@ struct PlaceboBackend::State
         pl_log_params params = {};
         params.log_cb = Log;
         params.log_priv = this;
+        BackgroundCompile::passLog = [](void* self, int level, const char* message)
+        { static_cast<State*>(self)->Pass(level, message); };
         params.log_level = PL_LOG_WARN;
         log = pl_log_create(PL_API_VER, &params);
     }
