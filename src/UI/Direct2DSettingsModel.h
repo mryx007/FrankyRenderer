@@ -685,6 +685,23 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
         c.controls.push_back(D2DChoice(
             s, L"Zoom Mode", &s.blackBars.zoom, {{0, L"Fit (Keep All Content)"}, {1, L"Fill (May Crop Content)"}}));
         c.controls.push_back(D2DNumber(s, L"Black Threshold", &s.blackBars.threshold, 0, 10, .01f));
+        auto& ambient = card(
+            p,
+            L"Ambient Border",
+            L"Fills extra letterbox and pillarbox borders with soft ambient light without shrinking or resampling the video.");
+        ambient.controls.push_back(D2DBool(s, L"Enable Ambient Border", &s.ambientBorder.enabled));
+        auto ambientSlider = [&](const wchar_t* name, float* value, float low, float high, float step, float key)
+        {
+            auto n = D2DNumber(s, name, value, low, high, step);
+            n.keyStep = key;
+            n.enabled = [&s] { return !!s.ambientBorder.enabled; };
+            ambient.controls.push_back(std::move(n));
+        };
+        ambientSlider(L"Ambient Intensity", &s.ambientBorder.intensity, .05f, 1.80f, .01f, .05f);
+        ambientSlider(L"Ambient Saturation", &s.ambientBorder.saturation, 0.f, 2.50f, .01f, .05f);
+        ambientSlider(L"Ambient Blur", &s.ambientBorder.blur, .35f, 2.50f, .01f, .10f);
+        ambientSlider(L"Ambient Falloff", &s.ambientBorder.falloff, 0.f, 4.00f, .01f, .10f);
+        ambientSlider(L"Ambient Edge Inset", &s.ambientBorder.edgeInset, 0.f, .08f, .001f, .005f);
     }
     {
         auto& p = page(L"Color Adjustment",

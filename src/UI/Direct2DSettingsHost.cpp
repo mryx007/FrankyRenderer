@@ -946,9 +946,9 @@ static std::wstring TabGroup(const D2DPage& page, const D2DCard& card)
                : title == L"Menu Appearance"         ? L"Appearance"
                                                      : L"Output";
     if (page.name == L"Processing")
-        return title == L"Debanding" || title == L"Adaptive Sharpen" ? L"Image Cleanup"
-               : title == L"Detection & Zoom"                        ? L"Black Bars / Zoom"
-                                                                     : L"Deinterlacing & Dithering";
+        return title == L"Debanding" || title == L"Adaptive Sharpen"        ? L"Image Cleanup"
+               : title == L"Detection & Zoom" || title == L"Ambient Border" ? L"Black Bars / Zoom"
+                                                                            : L"Deinterlacing & Dithering";
     if (page.name == L"Scaling")
         return title.starts_with(L"Custom:") || title == CustomRoleCard ? L"Custom Filters" : L"Filters";
     if (page.name == L"Color")

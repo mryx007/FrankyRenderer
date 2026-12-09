@@ -107,6 +107,16 @@ inline void VisitFields(BlackBarSettings& s, auto&& field)
     field("stableZoom", s.stableZoom);
 }
 
+inline void VisitFields(AmbientBorderSettings& s, auto&& field)
+{
+    field("enabled", s.enabled);
+    field("intensity", s.intensity);
+    field("saturation", s.saturation);
+    field("blur", s.blur);
+    field("falloff", s.falloff);
+    field("edgeInset", s.edgeInset);
+}
+
 inline void VisitFields(RendererExtras& s, auto&& field)
 {
     for (int i = 0; i < ExtraCount; ++i)
@@ -290,6 +300,7 @@ inline void Register()
         return;
     codecs.push_back(Simple<TonalSettings>(L"HdrTonalV1", "Tonal", false));
     codecs.push_back(Simple<BlackBarSettings>(L"BlackBarsV1", "BlackBars", false));
+    codecs.push_back(Simple<AmbientBorderSettings>(L"AmbientBorderV1", "AmbientBorder", false));
     codecs.push_back(Simple<RendererExtras>(L"RendererExtrasV1", "Extras", false));
     codecs.push_back(Simple<ColorMappingSettings>(L"ColorMappingV1", "ColorMapping", false));
     codecs.push_back(Simple<ScalingSettings>(L"ScalingV1", "Scaling", false));

@@ -16,6 +16,7 @@
 #include "Settings/ColorMappingSettings.h"
 #include "Renderer/RendererExtras.h"
 #include "Settings/BlackBarSettings.h"
+#include "Settings/AmbientBorderSettings.h"
 #include "Settings/ShaderCatalog.h"
 #include "Settings/TonalSettings.h"
 #include "DolbyVision/DolbyVisionStatus.h"
@@ -55,6 +56,7 @@ struct RenderSettings
     TonalSettings tonal;
     UserShaderSettings userShaders;
     BlackBarSettings blackBars;
+    AmbientBorderSettings ambientBorder;
     int imagePosition = 0; // 0=center, 1=bottom, 2=top
     RendererExtras extras;
     ColorMappingSettings colorMapping;

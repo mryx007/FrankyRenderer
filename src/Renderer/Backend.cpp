@@ -1,6 +1,7 @@
 #include "DolbyVision/Transport.h"
 // libplacebo integration uses only its public API. No existing MPC pixel path.
 #include "Renderer/Backend.h"
+#include "Renderer/AmbientBorder.h"
 #include "Renderer/BlackBarAnalysis.h"
 #include "Renderer/FieldOrderAnalysis.h"
 #include "Renderer/ImagePosition.h"
@@ -681,6 +682,7 @@ struct PlaceboBackend::State
     ComPtr<ID3D11RasterizerState> overlayRasterizer;
     GpuPacked422 unpack422;
     BlackBarAnalysis blackBars;
+    AmbientBorder ambientBorder;
     // Field order measured from the picture; the frames SelectField chose.
     FieldOrderAnalysis fieldOrder;
     uint64_t fieldCurrent = 0, fieldNext = 0;
@@ -915,6 +917,7 @@ struct PlaceboBackend::State
     void Destroy()
     {
         blackBars.Reset();
+        ambientBorder.Reset();
         fieldOrder.Reset();
         rtx.Reset();
         unpack422.Reset();
@@ -2816,7 +2819,7 @@ struct PlaceboBackend::State
                 sharpenState = 2;
         }
 
-        const pl_hook* hooks[ShaderCount + 7] = {};
+        const pl_hook* hooks[ShaderCount + 8] = {};
         int hookIds[ShaderCount] = {};
         int users = 0, count = 0;
         if (params.num_hooks)
@@ -2900,6 +2903,7 @@ struct PlaceboBackend::State
         // before libplacebo's output dithering and target overlays.
         for (int i = 0; i < analysisCount; ++i)
             hooks[count++] = analysisHooks[i];
+        bool ambientActive = false;
         params.hooks = hooks;
         params.num_hooks = count;
         auto timedDraw = [&](auto&& draw)
@@ -2944,8 +2948,11 @@ struct PlaceboBackend::State
             userShaderMessage = L"custom shaders bypassed after a render error";
             for (int i = 0; i < analysisCount; ++i)
                 hooks[builtins + i] = analysisHooks[i];
+            int recovered = builtins + analysisCount;
+            if (ambientActive)
+                hooks[recovered++] = ambientBorder.Hook();
             params.hooks = hooks;
-            params.num_hooks = builtins + analysisCount;
+            params.num_hooks = recovered;
             pl_renderer_flush_cache(renderer);
             return draw();
         };
@@ -2989,6 +2996,13 @@ struct PlaceboBackend::State
             dynamicMap.show_clipping = false;
             params.color_map_params = &dynamicMap;
             params.peak_detect_params = nullptr;
+        }
+        ambientActive = ambientBorder.Begin(d3d->gpu, settings.ambientBorder, target, rotation, params);
+        if (ambientActive)
+        {
+            params.border = PL_CLEAR_SKIP;
+            hooks[count++] = ambientBorder.Hook();
+            params.num_hooks = count;
         }
         actualTone = dynamicMap.tone_mapping_function ? dynamicMap.tone_mapping_function->name : "n/a";
         actualTarget = target.color.hdr.max_luma;
@@ -3553,7 +3567,8 @@ HRESULT PlaceboBackend::SetSettings(const RenderSettings& settings)
         !range(settings.brightness, -1, 1) || !range(settings.gamma, 0, 100) ||
         !range(settings.hue, -3.141593f, 3.141593f) || !range(settings.temperature, -1.143f, 5.286f))
         return E_INVALIDARG;
-    if (!ValidBlackBars(settings.blackBars) || settings.imagePosition < 0 || settings.imagePosition > 2)
+    if (!ValidBlackBars(settings.blackBars) || !ValidAmbientBorder(settings.ambientBorder) ||
+        settings.imagePosition < 0 || settings.imagePosition > 2)
         return E_INVALIDARG;
     if (!range(settings.sharpenStrength, 0, 2))
         return E_INVALIDARG;

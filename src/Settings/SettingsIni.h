@@ -117,6 +117,14 @@ template <class F> void Visit(PlaceboSettings& s, F field)
     INI_BAR(delay);
     INI_BAR(stableZoom);
 #undef INI_BAR
+#define INI_AMBIENT(name) field("AmbientBorder", #name, s.ambientBorder.name)
+    INI_AMBIENT(enabled);
+    INI_AMBIENT(intensity);
+    INI_AMBIENT(saturation);
+    INI_AMBIENT(blur);
+    INI_AMBIENT(falloff);
+    INI_AMBIENT(edgeInset);
+#undef INI_AMBIENT
     for (int i = 0; i < ExtraCount; ++i)
         field("Extras", ExtraOptions[i].key, s.extras.values[i]);
     for (int i = 0; i < MappingOptionCount; ++i)

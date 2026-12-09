@@ -60,6 +60,12 @@ int wmain()
         original.blackBars.enabled = TRUE;
         original.blackBars.delay = 3.25f;
         original.blackBars.zoom = 1;
+        original.ambientBorder.enabled = TRUE;
+        original.ambientBorder.intensity = 0.85f;
+        original.ambientBorder.saturation = 1.5f;
+        original.ambientBorder.blur = 1.25f;
+        original.ambientBorder.falloff = 1.75f;
+        original.ambientBorder.edgeInset = 0.015f;
         original.useDolbyVision = FALSE;
         original.useHdr10Plus = FALSE;
         original.extras.values[0] = .12345679f;
@@ -94,6 +100,11 @@ int wmain()
                     restored.displayPrimaries == 4,
                 "Display gamma was lost");
         Require(restored.motionThreshold == .25f, "Oversample threshold was lost");
+        Require(restored.ambientBorder.enabled && restored.ambientBorder.intensity == 0.85f &&
+                    restored.ambientBorder.saturation == 1.5f && restored.ambientBorder.blur == 1.25f &&
+                    restored.ambientBorder.falloff == 1.75f && restored.ambientBorder.edgeInset == 0.015f &&
+                    !PlaceboSettings{}.ambientBorder.enabled,
+                "Ambient border settings were lost or enabled by default");
         Require(SettingsIni::Serialize(restored) == text, "Backup round-trip changed values");
         Require(restored.saturation == original.saturation, "Float precision was lost");
         Require(restored.debandThreshold == -1 && restored.scaling.antiringing == -1, "Default sentinel was lost");
@@ -137,6 +148,8 @@ int wmain()
                                 std::string("[FrankyRenderer]\nFormatVersion=1\n[Renderer]\nbrightness=nan\n"),
                                 std::string("[FrankyRenderer]\nFormatVersion=1\n[Renderer]\nbrightness=2\n"),
                                 std::string("[FrankyRenderer]\nFormatVersion=1\n[Renderer]\nautoHdr=2\n"),
+                                std::string("[FrankyRenderer]\nFormatVersion=1\n[AmbientBorder]\nenabled=2\n"),
+                                std::string("[FrankyRenderer]\nFormatVersion=1\n[AmbientBorder]\nintensity=5\n"),
                                 std::string("[FrankyRenderer]\nFormatVersion=1\n[Renderer]\niccPath=\"broken\\\"\n"),
                                 text + "\n[Renderer]\nunknownSetting=1\n",
                                 std::string(1024 * 1024 + 1, 'x')})
