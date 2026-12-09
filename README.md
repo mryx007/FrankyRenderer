@@ -1,18 +1,14 @@
 # FrankyRenderer
 
-I've been using the madVR renderer for many years now. Unfortunately, updates have become quite rare, with what feels like only one update per year.
+**A video renderer for Windows 11 x64, powered by libplacebo and Direct3D 11.** Works with MPC-BE, MPC-HC and PotPlayer.
 
-Meanwhile, MPC Video Renderer is still being actively developed, and libplacebo, which also continues to receive regular updates, has built a very good reputation for its image processing capabilities.
+After years of using madVR, I wanted to build my own renderer. I used libplacebo for scaling, HDR tone mapping and color management and reused a few pieces of code from MPC Video Renderer. I named it Franky after Frankenstein, who also built something new from existing parts.
 
-So I thought: Why not take the core functionality of MPC Video Renderer, build my own renderer around it, and let libplacebo handle the image processing?
+[![Download latest release](https://img.shields.io/badge/Download-latest%20release-1F6F43?style=for-the-badge)](https://github.com/mryx007/FrankyRenderer/releases/latest)
 
-And that's exactly what I did.
-
-I decided to call my renderer Franky, inspired by Frankenstein, who pieced together different body parts to create something entirely new. Since my renderer is also built by combining different components into something new, I thought the name was quite fitting.
-
-It's still a work in progress, so there are probably quite a few bugs I haven't discovered yet, especially considering the number of available settings.
-
-Questions, ideas and general feedback are welcome. Please use [Issues](https://github.com/mryx007/FrankyRenderer/issues) for bug reports.
+[![Installation](https://img.shields.io/badge/Installation-245A85?style=for-the-badge)](#installation)
+[![English guide](https://img.shields.io/badge/English%20guide-57458C?style=for-the-badge)](https://mryx007.github.io/FrankyRenderer/?lang=en)
+[![Deutsche Anleitung](https://img.shields.io/badge/Deutsche%20Anleitung-80530C?style=for-the-badge)](https://mryx007.github.io/FrankyRenderer/)
 
 ## Screenshots
 
@@ -31,10 +27,19 @@ Questions, ideas and general feedback are welcome. Please use [Issues](https://g
 
 Click a preview to open the full-size image. The screenshots show example settings, not recommended presets.
 
-## Features
+## Playback features
+
+| Feature | What it does |
+| --- | --- |
+| **Dolby Vision and HDR** | Processes Dolby Vision Profile 7 FEL/MEL from local files, including UHD Blu-ray clips and playlists. Supports HDR10 passthrough and tone mapping to your display’s peak brightness or to SDR. |
+| **Scaling and shaders** | Offers separate luma and chroma filters, a custom filter editor and support for mpv-compatible shaders. |
+| **Smooth Motion and refresh rate** | Uses frame mixing to smooth uneven cadence and can switch to a display mode you choose in fullscreen. |
+| **Profiles and live settings** | Saves settings per display or video folder and lets you compare adjustments during playback. |
+
+## Full feature list
 
 <details>
-<summary>Show features</summary>
+<summary><strong>Show all features and supported formats</strong></summary>
 
 ### Video input and output
 
@@ -133,74 +138,28 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 </details>
 
-## Installation and system requirements
+## Installation
 
-Tested on **Windows 11 x64**. Windows 10 x64 is expected to work, but I have not tested it because I do not have a Windows 10 system available.
+Tested on **Windows 11 x64**. Windows 10 x64 is expected to work and has yet to be tested.
 
-- **MPC-BE:** Use MPC-BE 1.9.3 or newer and select **FrankyRenderer** in the video renderer settings.
-- **PotPlayer:** Use PotPlayer 261030 Beta 64-bit or a newer build with native FrankyRenderer support. Select **FrankyRenderer** in the video renderer settings.
-- **MPC-HC:** Use MPC-HC 2.8.5.14 or newer and select **FrankyRenderer** in the video renderer settings.
+| Player | Minimum version |
+| --- | --- |
+| [MPC-BE](https://github.com/Aleksoid1978/MPC-BE/releases/latest) | 1.9.3 |
+| [MPC-HC](https://github.com/clsid2/mpc-hc/releases/) | 2.8.5.14 |
+| [PotPlayer](https://t1.daumcdn.net/potplayer/beta/PotPlayerSetup64.exe) | 261030 Beta 64-bit |
 
-Keep the installation folder in place. To remove the renderer, run `Uninstall.cmd`.
+1. Close your player and extract the [latest release ZIP](https://github.com/mryx007/FrankyRenderer/releases/latest) to a folder you can keep in place.
+2. Run `Install.cmd` as administrator.
+3. Reopen your player and choose **FrankyRenderer** as its video renderer.
 
-**Settings backup:** **Export** saves all display profiles to an INI file; **Import** restores them. Keep external ICC and LUT files separately.
+**Settings backup.** Use **Export** and **Import** to back up or restore all display profiles in one INI file. Keep external ICC profiles and LUT files separately.
 
-## Downloads
+**Uninstall.** Run `Uninstall.cmd` from the installation folder.
 
-- **[Stable release](https://github.com/mryx007/FrankyRenderer/releases/latest)** — recommended for normal use.
-- **[Nightly test builds](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest)** — fixes awaiting user feedback.
-- **[MPC-BE 1.9.3](https://github.com/Aleksoid1978/MPC-BE/releases/latest)** — official release with native FrankyRenderer selection.
-- **[MPC-HC](https://github.com/clsid2/mpc-hc/releases/)** — official release with native FrankyRenderer selection.
-- **[PotPlayer Beta 64-bit](https://t1.daumcdn.net/potplayer/beta/PotPlayerSetup64.exe)** — player build with native FrankyRenderer selection.
+## Feedback and translations
 
+Use [Issues](https://github.com/mryx007/FrankyRenderer/issues) to report bugs or browse the [nightly test builds](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest) for fixes awaiting feedback.
 
-## Wiki
-
-[English](https://mryx007.github.io/FrankyRenderer/?lang=en) · [Deutsch](https://mryx007.github.io/FrankyRenderer/)
-
-## Translations
-
-The settings menu is translated on [Weblate](https://hosted.weblate.org/projects/frankyrenderer/). Anyone can help there, no Git knowledge needed. New translations ship with the Nightly builds first.
+Help translate the settings menu on [Weblate](https://hosted.weblate.org/projects/frankyrenderer/). New translations reach Nightly builds first.
 
 [![Translation status](https://hosted.weblate.org/widget/frankyrenderer/svg-badge.svg)](https://hosted.weblate.org/projects/frankyrenderer/)
-
-## Source code and dependency sources
-
-The renderer source and build instructions are available in this repository. [Dependency sources](docs/dependency-sources.md) lists the exact official source packages, build recipes and SHA-256 checksums corresponding to the bundled runtime libraries.
-
-## Project layout
-
-- `src` - renderer, settings, UI, shaders, tests and tools in [separate folders](src/README.md); required DirectShow compatibility code remains under `src/DirectShow`.
-- `dist` - locally generated installable package, excluded from Git.
-- `LICENSE` and `THIRD_PARTY.md` - licensing and attribution.
-
-## Build
-
-Requires Windows x64, Visual Studio 2022 or later with C++ tools, a Windows SDK with `fxc.exe`, and Python 3.14 x64.
-
-Follow the [build guide](docs/build.md) to prepare dependencies, then run these commands from the repository root in a Visual Studio x64 developer shell:
-
-```powershell
-.\build.cmd
-python src/Tools/package_release.py --output releases/local-packages
-```
-
-This builds the shared native renderer and creates one ZIP without installing it. For automated builds and releases, see [GitHub automation](docs/automation.md).
-
-## Code formatting
-
-The project's C++ sources use the checked-in `.clang-format` configuration with four-space indentation and expanded control flow. Third-party sources under `src/DirectShow` retain their upstream formatting.
-
-```powershell
-python -m pip install -r requirements-dev.txt
-python src/Tools/format_code.py
-python src/Tools/format_code.py --check
-```
-
-The formatting script uses clang-format 21.1.8 and only processes tracked project C++ files in `src/Renderer`, `src/Settings`, `src/UI`, `src/DolbyVision` and `src/Tests`.
-
-## License and credits
-
-FrankyRenderer is distributed under **GPL-3.0-or-later**, due to its MPC Video Renderer code reuse. See [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md). Existing copyright notices and individual shader licenses are preserved. FrankyRenderer is an independent project and is not an official MPC Video Renderer, libplacebo, mpv or PotPlayer release.
-
-Image processing is powered by [libplacebo](https://github.com/haasn/libplacebo), the rendering library also used by mpv. It provides scaling, HDR tone mapping, color management and other image processing features.
