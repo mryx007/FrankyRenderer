@@ -103,4 +103,58 @@ class Render
     pl_render_error before = PL_RENDER_ERR_NONE;
     std::vector<uint64_t> hooks;
 };
+
+// Keeps one renderer from trying its full picture while that picture's
+// shaders compile: a try runs every pass that is ready before it reaches the
+// missing one, and then the plain picture is drawn as well, so each frame
+// would cost more than the finished picture. A dry run queues every missing
+// shader at once, so they compile side by side; the full picture is tried
+// again once nothing is compiling and a dry run finds nothing missing.
+class Gate
+{
+  public:
+    // True when the full picture may be drawn now. `key` names the shaders
+    // asked for: a different set is tried at once.
+    template <class Draw> bool Ready(pl_gpu gpu, pl_renderer renderer, uint64_t key, Draw&& draw)
+    {
+        if (!waiting || key != waitingKey)
+            return waiting = false, true;
+        if (Pending(gpu) || Discover(gpu, renderer, draw))
+            return false;
+        waiting = false;
+        return true;
+    }
+
+    // After an incomplete picture: queues everything else it is missing.
+    template <class Draw> void Wait(pl_gpu gpu, pl_renderer renderer, uint64_t key, Draw&& draw)
+    {
+        waiting = true;
+        waitingKey = key;
+        Discover(gpu, renderer, draw);
+    }
+
+    bool Waiting() const
+    {
+        return waiting;
+    }
+
+  private:
+    // A dry run: creates every pass of the picture and draws nothing.
+    // True when a shader was missing (now queued).
+    template <class Draw> static bool Discover(pl_gpu gpu, pl_renderer renderer, Draw&& draw)
+    {
+        Render render(gpu, renderer);
+        pl_d3d11_discover_passes(gpu, true);
+        draw();
+        pl_d3d11_discover_passes(gpu, false);
+        const bool missing = render.Incomplete();
+        // Frames kept from the dry run hold nothing.
+        if (!missing)
+            pl_renderer_flush_cache(renderer);
+        return missing;
+    }
+
+    bool waiting = false;
+    uint64_t waitingKey = 0;
+};
 } // namespace BackgroundCompile

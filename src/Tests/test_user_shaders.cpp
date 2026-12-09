@@ -252,6 +252,56 @@ int main()
                 }
                 Require(download() == background, "the same picture as compiled in the background");
                 puts("PASS a picture that must be complete compiles in place");
+
+                // The player's flow: the full picture waits behind the gate,
+                // and a dry run queues every missing shader at once.
+                pl_renderer_destroy(&fresh);
+                pl_gpu_set_cache(gpu, nullptr);
+                pl_cache_destroy(&cache);
+                cache = pl_cache_create(&cacheParams);
+                pl_gpu_set_cache(gpu, cache);
+                // A new compiler: the old one remembers what it compiled.
+                pl_d3d11_background_compile(gpu, 0);
+                BackgroundCompile::Enable(gpu);
+                fresh = pl_renderer_create(nullptr, gpu);
+                BackgroundCompile::Gate gate;
+                auto draw = [&]() { return pl_render_image(fresh, &image, &out, &render); };
+                int tries = 0;
+                uint64_t foundByDryRun = 0;
+                complete = false;
+                const auto gated = std::chrono::steady_clock::now();
+                while (!complete && since(gated) < 60000)
+                {
+                    if (gate.Ready(gpu, fresh, hooks[ravu]->signature, draw))
+                    {
+                        ++tries;
+                        BackgroundCompile::Render pass(gpu, fresh);
+                        const bool drawn = draw();
+                        complete = !pass.Incomplete();
+                        Require(drawn || !complete, "a complete gated render succeeds");
+                        if (!complete)
+                        {
+                            const uint64_t before = pl_d3d11_deferred_passes(gpu);
+                            gate.Wait(gpu, fresh, hooks[ravu]->signature, draw);
+                            if (tries == 1)
+                                foundByDryRun = pl_d3d11_deferred_passes(gpu) - before;
+                        }
+                    }
+                    if (!complete)
+                        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+                }
+                printf("Gated compile: %d full tries, %llu passes missing in the first dry run, complete after %.0f ms\n",
+                       tries,
+                       static_cast<unsigned long long>(foundByDryRun),
+                       since(gated));
+                Require(complete, "the gated picture completes");
+                Require(foundByDryRun > 0, "the dry run finds the passes after the missing one");
+                Require(tries <= 3, "the full picture is not tried while its shaders compile");
+                Require(!gate.Waiting(), "the gate opens once everything is compiled");
+                Require(download() == background, "the dry runs leave the same picture");
+                Require(pl_renderer_get_errors(fresh).errors == PL_RENDER_ERR_NONE,
+                        "nothing stays turned off after the gated renders");
+                puts("PASS a missing shader set is queued at once and the full picture waits for it");
                 pl_renderer_destroy(&fresh);
                 pl_d3d11_background_compile(gpu, 0);
                 pl_gpu_set_cache(gpu, nullptr);

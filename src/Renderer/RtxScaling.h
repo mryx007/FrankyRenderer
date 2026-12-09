@@ -46,6 +46,8 @@ class RtxScaling
     RtxVideoProcessor processor;
     pl_gpu gpu = nullptr;
     pl_renderer converter = nullptr;
+    // The conversion pass waits here while its shaders compile.
+    BackgroundCompile::Gate compileGate;
     pl_tex input = nullptr;
     pl_color_space sourceColor = {};
     std::map<uint64_t, std::shared_ptr<Frame>> frames;
@@ -719,12 +721,19 @@ class RtxScaling
             pl_render_params conversion = ConversionParams(options, mapping, plan.scaled);
             conversion.hooks = hooks;
             conversion.num_hooks = hookCount;
+            auto convert = [&]() { return pl_render_image(converter, &picture, &prepared, &conversion); };
+            if (!compileGate.Ready(gpu, converter, hookKey, convert))
+            {
+                compiling = true;
+                return {};
+            }
             bool rendered;
             {
                 BackgroundCompile::Render render(gpu, converter);
-                rendered = pl_render_image(converter, &picture, &prepared, &conversion);
+                rendered = convert();
                 if (render.Incomplete())
                 {
+                    compileGate.Wait(gpu, converter, hookKey, convert);
                     compiling = true;
                     return {};
                 }

@@ -487,6 +487,8 @@ struct PlaceboBackend::State
     pl_renderer subtitleRenderer = nullptr;
     // Draws the picture plainly while its shaders compile in the background.
     pl_renderer simpleRenderer = nullptr;
+    // The full picture waits here while its shaders compile.
+    BackgroundCompile::Gate compileGate;
     // The last picture was drawn plainly; for Ctrl+J and the repaint.
     std::atomic<bool> drawnPlainly = false;
     pl_swapchain swapchain = nullptr;
@@ -2863,12 +2865,21 @@ struct PlaceboBackend::State
         {
             if (compiling)
                 return true; // The plain picture follows.
+            uint64_t hookKey = 0;
+            for (int i = 0; i < params.num_hooks; i++)
+                hookKey = (hookKey ^ params.hooks[i]->signature) * 0x100000001b3ULL;
+            if (!compileGate.Ready(d3d->gpu, renderer, hookKey, draw))
+            {
+                compiling = true;
+                return true;
+            }
             bool drawn;
             {
                 BackgroundCompile::Render render(d3d->gpu, renderer);
                 drawn = timedDraw(draw);
                 if (render.Incomplete())
                 {
+                    compileGate.Wait(d3d->gpu, renderer, hookKey, draw);
                     compiling = true;
                     return true;
                 }
