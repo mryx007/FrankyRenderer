@@ -14,6 +14,7 @@
 #include "DirectShow/Include/ISubRender11.h"
 #include "DirectShow/Include/SubRenderIntf.h"
 #include <atomic>
+#include <climits>
 #include <thread>
 #include <d3d11.h>
 #include <d3d9.h>
@@ -94,6 +95,7 @@ static bool interlacedTest = false, bottomFirst = false, weaveTest = false, eosT
 // Broadcast TV (issue 24): the decoder's per-picture flags change while
 // playing. 1 = alternate woven and field pictures, 2 = alternate field order.
 static int mixedFields = 0;
+static std::atomic<bool> unevenDurations = false;
 static bool flushRaceTest = false, rtxTest = false, rtxHdrTest = false;
 static bool frameStepTest = false;
 // A decoder that is fast enough on average but takes 250 ms longer for every
@@ -481,6 +483,9 @@ class SubtitleProbe final : public ISubRender11Callback
   public:
     unsigned attached = 0, detached = 0, drawn = 0;
     bool empty = false;
+    // The frame duration given with each call, of which MPC-HC shows
+    // 1e7 / duration as the frame rate in its status bar.
+    std::atomic<REFERENCE_TIME> shortest = LLONG_MAX, longest = 0;
 
     STDMETHODIMP QueryInterface(REFIID id, void** out) override
     {
@@ -552,10 +557,13 @@ class SubtitleProbe final : public ISubRender11Callback
         return device->CreateSamplerState(&sample, &sampler);
     }
 
-    STDMETHODIMP Render11(REFERENCE_TIME, REFERENCE_TIME, REFERENCE_TIME, RECT, RECT, RECT, double, int, DWORD) override
+    STDMETHODIMP Render11(REFERENCE_TIME, REFERENCE_TIME, REFERENCE_TIME atpf, RECT, RECT, RECT, double, int, DWORD)
+        override
     {
         if (!device)
             return E_UNEXPECTED;
+        shortest = std::min(shortest.load(), atpf);
+        longest = std::max(longest.load(), atpf);
         if (empty)
             return E_FAIL; // MPC-BE returns this when no subtitle is active.
         ComPtr<ID3D11DeviceContext> context;
@@ -826,6 +834,9 @@ class PatternStream final : public CSourceStream
                                : index < 2 ? index * 333333LL
                                            : (index - 1) * SparseFrame,
                        stop = start + (mixedFields == 3 ? 166666 : 333333);
+        // Durations as with millisecond time stamps (33/34 ms).
+        if (unevenDurations)
+            stop = start + (index % 2 ? 330000 : 340000);
         sample->SetTime(&start, &stop);
         sample->SetSyncPoint(TRUE);
         sample->SetActualDataLength(SampleBytes());
@@ -2263,6 +2274,19 @@ int wmain(int argc, wchar_t** argv)
     Check(hostConfig->Flt_GetDouble("placeboStatsPresentCpuMs", &presentMs), "present CPU measurement");
     if (renderMs < 0 || presentMs < 0)
         exit(105);
+    // The paused picture lasts 33 or 34 ms (issue 83 check below): play on
+    // until the queued pictures with even durations are shown.
+    unevenDurations = true;
+    for (const DWORD until = GetTickCount() + 1000; GetTickCount() < until;)
+    {
+        MSG msg;
+        while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+        {
+            TranslateMessage(&msg);
+            DispatchMessageW(&msg);
+        }
+        Sleep(5);
+    }
     Check(control->Pause(), "pause");
     OAFilterState paused;
     Check(control->GetState(3000, &paused), "paused state");
@@ -2420,6 +2444,19 @@ int wmain(int argc, wchar_t** argv)
                probe->attached,
                probe->drawn);
         return 5;
+    }
+    {
+        // The paused picture lasts 33 or 34 ms (millisecond time stamps):
+        // the player still gets the stream's frame duration, so MPC-HC shows
+        // a steady frame rate (issue 83).
+        printf("Subtitle frame duration: %lld..%lld\n", probe->shortest.load(), probe->longest.load());
+        if (probe->shortest.load() != 333333 || probe->longest.load() != 333333)
+        {
+            puts("FAIL subtitle callback frame duration follows single pictures (issue 83)");
+            return 11;
+        }
+        puts("PASS subtitle callback gets the stream's frame duration (MPC-HC status bar fps)");
+        unevenDurations = false;
     }
     {
         // XySubFilter-style subtitle renderer together with the player's own subtitles.

@@ -3509,8 +3509,19 @@ STDMETHODIMP Renderer::SetCallback11(ISubRender11Callback* next)
         if (FAILED(hr))
             return hr;
         const RECT viewport = {0, 0, width, height};
-        hr = bridge->callback->Render11(
-            frameStart.load(), frameStop.load(), frameDuration.load(), video, video, viewport, 1., 0, 0);
+        // MPC-HC shows 1e7 / this duration as the frame rate in its status
+        // bar: the file's frame duration, not the single picture's, which
+        // millisecond time stamps make alternate (41/42 ms, issue #83).
+        const REFERENCE_TIME nominal = contentDuration.load();
+        hr = bridge->callback->Render11(frameStart.load(),
+                                        frameStop.load(),
+                                        nominal > 0 ? nominal : frameDuration.load(),
+                                        video,
+                                        video,
+                                        viewport,
+                                        1.,
+                                        0,
+                                        0);
         // MPC-BE uses E_FAIL for an empty subtitle queue. The overlay was
         // cleared before the callback; keep the video and its empty overlay.
         // Device initialization failures above remain actual errors.
