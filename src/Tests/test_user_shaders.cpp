@@ -302,6 +302,81 @@ int main()
                 Require(pl_renderer_get_errors(fresh).errors == PL_RENDER_ERR_NONE,
                         "nothing stays turned off after the gated renders");
                 puts("PASS a missing shader set is queued at once and the full picture waits for it");
+
+                // Several user shaders: a small one runs while a large one
+                // still compiles, and the large one joins once it is ready.
+                int artcnn = 0;
+                while (artcnn < ShaderBuiltinCount && strcmp(ShaderCatalog[artcnn].file, "ArtCNN_C4F16.glsl"))
+                    ++artcnn;
+                Require(artcnn < ShaderBuiltinCount && hooks[artcnn], "ArtCNN C4F16 parses");
+                const pl_hook* quick = ParseUserShader(gpu, id, {});
+                Require(quick != nullptr, "the small shader parses");
+                pl_renderer_destroy(&fresh);
+                pl_gpu_set_cache(gpu, nullptr);
+                pl_cache_destroy(&cache);
+                cache = pl_cache_create(&cacheParams);
+                pl_gpu_set_cache(gpu, cache);
+                pl_d3d11_background_compile(gpu, 0);
+                BackgroundCompile::Enable(gpu);
+                fresh = pl_renderer_create(nullptr, gpu);
+                {
+                    const pl_hook* both[2] = {hooks[artcnn], quick};
+                    const bool optional[2] = {true, true};
+                    const uint64_t key = both[0]->signature * 31 + both[1]->signature;
+                    auto drawWith = [&](const pl_hook* const* list, int listCount)
+                    {
+                        render.hooks = list;
+                        render.num_hooks = listCount;
+                        return pl_render_image(fresh, &image, &out, &render);
+                    };
+                    auto drawBoth = [&]() { return drawWith(both, 2); };
+                    BackgroundCompile::Gate parts;
+                    int smallAlone = 0, plain = 0;
+                    complete = false;
+                    const auto started = std::chrono::steady_clock::now();
+                    while (!complete && since(started) < 120000)
+                    {
+                        if (parts.Ready(gpu, fresh, key, drawBoth))
+                        {
+                            BackgroundCompile::Render pass(gpu, fresh);
+                            const bool drawn = drawBoth();
+                            complete = !pass.Incomplete();
+                            Require(drawn || !complete, "the full picture succeeds");
+                            if (!complete)
+                                parts.Wait(gpu, fresh, key, drawBoth);
+                        }
+                        if (complete)
+                            break;
+                        std::vector<const pl_hook*> part;
+                        if (parts.Part(gpu, fresh, both, 2, optional, drawWith, part))
+                        {
+                            BackgroundCompile::Render pass(gpu, fresh);
+                            const bool drawn = drawWith(part.data(), int(part.size()));
+                            if (!pass.Incomplete() && drawn &&
+                                std::count(part.begin(), part.end(), quick) && !std::count(part.begin(), part.end(), both[0]))
+                            {
+                                Require(parts.LeftOut(both[0]->signature) && !parts.LeftOut(quick->signature),
+                                        "the large shader is the one left out");
+                                ++smallAlone;
+                            }
+                        }
+                        else
+                            ++plain;
+                        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+                    }
+                    printf("Shaders one by one: %d pictures with the small shader alone, %d plain, complete after %.0f ms\n",
+                           smallAlone,
+                           plain,
+                           since(started));
+                    Require(complete, "both shaders complete");
+                    Require(smallAlone > 0, "the small shader runs while the large one compiles");
+                    Require(pl_renderer_get_errors(fresh).errors == PL_RENDER_ERR_NONE,
+                            "nothing stays turned off after the partial pictures");
+                }
+                pl_mpv_user_shader_destroy(&quick);
+                render.hooks = &hooks[ravu];
+                render.num_hooks = 1;
+                puts("PASS a ready shader runs while another still compiles");
                 pl_renderer_destroy(&fresh);
                 pl_d3d11_background_compile(gpu, 0);
                 pl_gpu_set_cache(gpu, nullptr);

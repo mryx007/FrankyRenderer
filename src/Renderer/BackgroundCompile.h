@@ -4,6 +4,7 @@
 #include <libplacebo/renderer.h>
 
 #include <algorithm>
+#include <chrono>
 #include <thread>
 #include <vector>
 
@@ -131,6 +132,7 @@ class Gate
         waiting = true;
         waitingKey = key;
         Discover(gpu, renderer, draw);
+        Recheck();
     }
 
     bool Waiting() const
@@ -138,7 +140,72 @@ class Gate
         return waiting;
     }
 
+    // While the full picture waits: the part of it that is ready. Optional
+    // hooks (user shaders) whose passes are all compiled run; the others are
+    // left out until they are. Looked at again when a compile finished, at
+    // most four times a second, as each look is a few dry runs. Fills `part`
+    // with the hooks to draw and returns true, or false for the plain picture.
+    template <class DrawWith>
+    bool Part(pl_gpu gpu,
+              pl_renderer renderer,
+              const pl_hook* const* hooks,
+              int count,
+              const bool* optional,
+              DrawWith&& drawWith,
+              std::vector<const pl_hook*>& part)
+    {
+        const int pending = Pending(gpu);
+        const uint64_t now = uint64_t(std::chrono::duration_cast<std::chrono::milliseconds>(
+                                          std::chrono::steady_clock::now().time_since_epoch())
+                                          .count());
+        if (pending != lookedAtPending && now - lookedAt >= 250)
+        {
+            lookedAt = now;
+            lookedAtPending = pending;
+            left.clear();
+            std::vector<const pl_hook*> alone;
+            for (int i = 0; i < count; i++)
+            {
+                if (!optional[i])
+                    continue;
+                alone.clear();
+                for (int j = 0; j < count; j++)
+                    if (!optional[j] || j == i)
+                        alone.push_back(hooks[j]);
+                if (Discover(gpu, renderer, [&]() { return drawWith(alone.data(), int(alone.size())); }))
+                    left.push_back(hooks[i]->signature);
+            }
+            Build(hooks, count, optional, part);
+            // Together they can need passes of their own (the scaler after them).
+            partReady = !Discover(gpu, renderer, [&]() { return drawWith(part.data(), int(part.size())); });
+        }
+        Build(hooks, count, optional, part);
+        return partReady;
+    }
+
+    // The part could not be drawn after all: look again on the next frame.
+    void Recheck()
+    {
+        lookedAt = 0;
+        lookedAtPending = -1;
+        partReady = false;
+    }
+
+    // True when Part left this hook out (still compiling).
+    bool LeftOut(uint64_t signature) const
+    {
+        return std::find(left.begin(), left.end(), signature) != left.end();
+    }
+
   private:
+    void Build(const pl_hook* const* hooks, int count, const bool* optional, std::vector<const pl_hook*>& part) const
+    {
+        part.clear();
+        for (int i = 0; i < count; i++)
+            if (!optional[i] || !LeftOut(hooks[i]->signature))
+                part.push_back(hooks[i]);
+    }
+
     // A dry run: creates every pass of the picture and draws nothing.
     // True when a shader was missing (now queued).
     template <class Draw> static bool Discover(pl_gpu gpu, pl_renderer renderer, Draw&& draw)
@@ -156,5 +223,9 @@ class Gate
 
     bool waiting = false;
     uint64_t waitingKey = 0;
+    uint64_t lookedAt = 0;
+    int lookedAtPending = -1;
+    bool partReady = false;
+    std::vector<uint64_t> left; // signatures of the optional hooks left out
 };
 } // namespace BackgroundCompile

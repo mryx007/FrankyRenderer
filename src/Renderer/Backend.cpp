@@ -491,6 +491,8 @@ struct PlaceboBackend::State
     BackgroundCompile::Gate compileGate;
     // The last picture was drawn plainly; for Ctrl+J and the repaint.
     std::atomic<bool> drawnPlainly = false;
+    // User shaders left out of the picture until they are compiled.
+    std::atomic<bool> shaderPreparing[ShaderCount] = {};
     pl_swapchain swapchain = nullptr;
     pl_options options = nullptr;
     pl_tex planes[4] = {};
@@ -1598,7 +1600,7 @@ struct PlaceboBackend::State
                 if (!settings.userShaders.shaders[id].enabled || !ShaderListed(id))
                     continue;
                 std::wstring name = ShaderCatalog[id].label;
-                if (drawnPlainly)
+                if (shaderPreparing[id])
                     name += L" (preparing)";
                 else if (scaleKnown && shaderIdle[id])
                     name += L" (off at this size)";
@@ -2542,6 +2544,8 @@ struct PlaceboBackend::State
         bool rtxShaders = false;
         // A shader of this picture is still compiling in the background.
         bool compiling = false;
+        // Drawn with the user shaders that are ready; the others still compile.
+        bool partial = false;
         std::vector<std::shared_ptr<RtxScaling::Frame>> rtxFrames;
         rtxUpscaled = rtxDirect = false;
         probe.Next(RenderProbe::Rtx);
@@ -2868,21 +2872,53 @@ struct PlaceboBackend::State
             uint64_t hookKey = 0;
             for (int i = 0; i < params.num_hooks; i++)
                 hookKey = (hookKey ^ params.hooks[i]->signature) * 0x100000001b3ULL;
+            // While some user shaders compile, the ready ones run already.
+            auto drawPart = [&]()
+            {
+                if (!users)
+                    return false;
+                bool optional[ShaderCount + 7] = {};
+                for (int n = 0; n < users; n++)
+                    optional[builtins + n] = true;
+                const pl_hook* const* full = params.hooks;
+                const int fullCount = params.num_hooks;
+                auto drawWith = [&](const pl_hook* const* list, int listCount)
+                {
+                    params.hooks = list;
+                    params.num_hooks = listCount;
+                    const bool ok = draw();
+                    params.hooks = full;
+                    params.num_hooks = fullCount;
+                    return ok;
+                };
+                std::vector<const pl_hook*> part;
+                if (!compileGate.Part(d3d->gpu, renderer, full, fullCount, optional, drawWith, part))
+                    return false;
+                BackgroundCompile::Render render(d3d->gpu, renderer);
+                const bool drawn = timedDraw([&]() { return drawWith(part.data(), int(part.size())); });
+                if (render.Incomplete() || !drawn)
+                {
+                    compileGate.Recheck();
+                    return false;
+                }
+                return partial = true;
+            };
             if (!compileGate.Ready(d3d->gpu, renderer, hookKey, draw))
             {
-                compiling = true;
+                compiling = !drawPart();
                 return true;
             }
-            bool drawn;
+            bool drawn, incomplete;
             {
                 BackgroundCompile::Render render(d3d->gpu, renderer);
                 drawn = timedDraw(draw);
-                if (render.Incomplete())
-                {
-                    compileGate.Wait(d3d->gpu, renderer, hookKey, draw);
-                    compiling = true;
-                    return true;
-                }
+                incomplete = render.Incomplete();
+            }
+            if (incomplete)
+            {
+                compileGate.Wait(d3d->gpu, renderer, hookKey, draw);
+                compiling = !drawPart();
+                return true;
             }
             if (drawn)
                 return true;
@@ -2908,6 +2944,15 @@ struct PlaceboBackend::State
             params.num_hooks = builtins + analysisCount;
             pl_renderer_flush_cache(renderer);
             return draw();
+        };
+        // For Ctrl+J and the repaint while paused: which shaders are not in the picture yet.
+        auto notePreparing = [&]()
+        {
+            drawnPlainly = compiling || partial;
+            for (auto& preparing : shaderPreparing)
+                preparing = compiling;
+            for (int n = 0; partial && n < users; n++)
+                shaderPreparing[hookIds[n]] = compileGate.LeftOut(userHooks[hookIds[n]]->signature);
         };
         pl_color_map_params dynamicMap =
             params.color_map_params ? *params.color_map_params : pl_color_map_default_params;
@@ -3171,12 +3216,12 @@ struct PlaceboBackend::State
             const bool drawn =
                 renderWithRecovery([&]() { return pl_render_image_mix(renderer, &mix, &target, &params); });
             ObserveScaling(hookIds, users);
-            drawnPlainly = compiling;
+            notePreparing();
             return finish(compiling ? DrawPlainly(shown, target, params, plainHooks, plainCount) : drawn);
         }
         const bool drawn = renderWithRecovery([&]() { return pl_render_image(renderer, &shown, &target, &params); });
         ObserveScaling(hookIds, users);
-        drawnPlainly = compiling;
+        notePreparing();
         return finish(compiling ? DrawPlainly(shown, target, params, plainHooks, plainCount) : drawn);
     }
 };
