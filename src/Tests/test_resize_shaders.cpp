@@ -7,6 +7,7 @@
 // every run starts cold.
 // Run through Tests/run_tests.py --resize-shaders (it uses test settings).
 #include "Renderer/Backend.h"
+#include "Renderer/MediaFormat.h"
 #include <wrl/client.h>
 #include <algorithm>
 #include <cstdio>
@@ -204,6 +205,69 @@ int main()
         DestroyWindow(window);
     }
     puts("PASS Ctrl+J names the scaler that runs after a scaling shader");
+
+    // Issue #79: 1440x1080 from LAV in rows of 1472 (our 64-byte row
+    // request), pillarboxed in 4K. RAVU Zoom writes the output size; with the
+    // padding in the picture its output was too narrow and the main scaler
+    // stretched it afterwards.
+    {
+        VIDEOINFOHEADER2 info = {};
+        info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+        info.bmiHeader.biWidth = 1472;
+        info.bmiHeader.biHeight = 1080;
+        info.bmiHeader.biPlanes = 1;
+        info.bmiHeader.biBitCount = 12;
+        info.bmiHeader.biCompression = MAKEFOURCC('N', 'V', '1', '2');
+        info.rcSource = info.rcTarget = {0, 0, 1440, 1080};
+        info.dwPictAspectRatioX = 4;
+        info.dwPictAspectRatioY = 3;
+        AM_MEDIA_TYPE type = {};
+        type.majortype = MEDIATYPE_Video;
+        type.subtype = MEDIASUBTYPE_NV12;
+        type.formattype = FORMAT_VideoInfo2;
+        type.cbFormat = sizeof(info);
+        type.pbFormat = reinterpret_cast<BYTE*>(&info);
+        MediaFormat format;
+        Check(SUCCEEDED(ParseFormat(type, format)) && format.frame.stride == 1472, "padded LAV type");
+        int ravu = 0;
+        while (ravu < ShaderCount && strcmp(ShaderCatalog[ravu].file, "ravu_zoom_ar_r2.glsl"))
+            ++ravu;
+        Check(ravu < ShaderCount, "RAVU Zoom AR listed");
+        HWND window = CreateWindowExW(
+            0, wc.lpszClassName, L"Padded rows", WS_POPUP, 0, 0, 3840, 2160, nullptr, nullptr, wc.hInstance, nullptr);
+        Check(window != nullptr, "hidden test window");
+        PlaceboBackend b;
+        RenderSettings s;
+        s.userShaders.shaders[ravu].enabled = 1;
+        Check(SUCCEEDED(b.SetSettings(s)), "settings");
+        Check(SUCCEEDED(b.SetWindow(window)), "window");
+        Check(b.EnsureDevice() != nullptr, "device");
+        b.ShowStatistics(true);
+        b.SetGeometry(format.source, RECT{480, 0, 3360, 2160});
+        VideoFrame f = format.frame;
+        f.color = pl_color_space_bt709;
+        std::vector<uint8_t> data(size_t(f.stride) * 1080 * 3 / 2, 128);
+        for (size_t i = 0; i < size_t(f.stride) * 1080; i++)
+            data[i] = uint8_t(16 + i * 13 % 219);
+        std::wstring text;
+        for (int i = 0; i < 300; i++)
+        {
+            Check(SUCCEEDED(b.Upload(f, data.data(), data.size())), "upload");
+            Check(SUCCEEDED(b.Present()), "present");
+            text = b.StatisticsSnapshot();
+            if (i > 30 && text.find(L"(preparing)") == text.npos && text.find(L"RAVU") != text.npos)
+                break;
+            Sleep(20);
+        }
+        const auto at = text.find(L"Image\t");
+        const auto line = at == text.npos ? std::wstring() : text.substr(at, text.find(L'\n', at) - at);
+        printf("1440x1080 in rows of 1472, RAVU Zoom to 2880x2160: %ls\n", line.c_str());
+        Check(line.find(L"Upscaler: skipped (done by shader)") != line.npos,
+              "RAVU Zoom fills the output; no scaler after it");
+        b.SetWindow(nullptr);
+        DestroyWindow(window);
+    }
+    puts("PASS padded rows: RAVU Zoom output needs no scaler after it (issue #79)");
 
     // Issue #78: Windows HDR switched off in a small window, where enlarging
     // shaders are off (//!WHEN), then full screen: ArtCNN for the new output

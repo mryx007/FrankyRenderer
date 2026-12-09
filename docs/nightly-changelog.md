@@ -1,3 +1,4 @@
+- RAVU Zoom no longer needs the image scaler after it with software decoding (1.2.5) ([#79](https://github.com/mryx007/FrankyRenderer/issues/79)).
 - Upscaling shaders like AiUpscale work with RTX Video HDR ([#78](https://github.com/mryx007/FrankyRenderer/issues/78)).
 - Shaders compile in the background: no more freezes when turning on shaders, going full screen or switching HDR.
 - Profiles and Main can have their own shortcut, set in the profile; works in the menu too.

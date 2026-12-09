@@ -83,7 +83,8 @@ int main()
         Require(MakePreferredLayout(type) && info.bmiHeader.biWidth == 1504 && info.rcSource.right == 1490 &&
                     info.rcSource.bottom == 1080 && info.bmiHeader.biSizeImage == 3008u * 1080 * 3 / 2,
                 "narrow P010 rows widen to 64 bytes");
-        Require(SUCCEEDED(ParseFormat(type, format)) && format.frame.stride == 3008 && format.source.right == 1490,
+        Require(SUCCEEDED(ParseFormat(type, format)) && format.frame.stride == 3008 && format.source.right == 1490 &&
+                    format.frame.width == 1490,
                 "the widened type keeps the picture");
         Require(!MakePreferredLayout(type), "widened rows stay as they are");
     }
@@ -112,6 +113,13 @@ int main()
         info.rcSource = {0, 0, 854, 480};
         Require(SUCCEEDED(ParseFormat(type, format)) && format.frame.stride == 864 && format.source.right == 854,
                 "a wider biWidth is the pitch, rcSource the picture");
+        // The picture is only rcSource wide (issue #79): RAVU Zoom scaled the
+        // padding too and the main scaler ran after it.
+        Require(format.frame.width == 854, "the picture ends at rcSource, not at the pitch");
+        info.rcSource = {0, 0, 853, 480};
+        Require(SUCCEEDED(ParseFormat(type, format)) && format.frame.width == 854 && format.frame.stride == 864,
+                "an odd rcSource keeps whole 4:2:0 chroma pairs");
+        info.rcSource = {};
         type.subtype = MEDIASUBTYPE_RGB24;
         info.bmiHeader.biCompression = BI_RGB;
         info.bmiHeader.biBitCount = 24;
