@@ -4,7 +4,8 @@
 
 After years of using madVR, I wanted to build my own renderer. I used libplacebo for scaling, HDR tone mapping and color management and reused a few pieces of code from MPC Video Renderer. I named it Franky after Frankenstein, who also built something new from existing parts.
 
-[![Download latest release](https://img.shields.io/badge/Download-latest%20release-1F6F43?style=for-the-badge)](https://github.com/mryx007/FrankyRenderer/releases/latest)
+[![Download latest release](https://img.shields.io/badge/Download-latest%20release-1F6F43?style=for-the-badge)](https://github.com/mryx007/FrankyRenderer/releases/latest)<br>
+[![Download latest nightly](https://img.shields.io/badge/Download-latest%20nightly-465362?style=for-the-badge)](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest)
 
 [![Installation](https://img.shields.io/badge/Installation-245A85?style=for-the-badge)](#installation)
 [![English guide](https://img.shields.io/badge/English%20guide-57458C?style=for-the-badge)](https://mryx007.github.io/FrankyRenderer/?lang=en)
