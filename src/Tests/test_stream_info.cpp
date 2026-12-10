@@ -100,6 +100,25 @@ int main()
                L"Bitstream Dolby Digital (AC-3) · 48 kHz",
                "AC-3 SPDIF");
     }
+    // TrueHD 7.1 as LAV Splitter offers it: the stated rate is the decoded
+    // 24-bit PCM size, not the track's, so no bitrate is shown. AC-3 keeps its.
+    {
+        static constexpr GUID truehd = {0xeb27cec4, 0x163e, 0x4ca3, {0x8b, 0x74, 0x8e, 0x25, 0xf9, 0x1b, 0x51, 0x7e}};
+        static constexpr GUID ac3 = {0xe06d802c, 0xdb46, 0x11cf, {0xb4, 0xd1, 0x00, 0x80, 0x5f, 0x6c, 0xbb, 0xea}};
+        WAVEFORMATEXTENSIBLE f = {};
+        f.Format.wFormatTag = 0x2000;
+        f.Format.nChannels = 8;
+        f.Format.nSamplesPerSec = 48000;
+        f.Format.wBitsPerSample = 24;
+        f.Format.nAvgBytesPerSec = 1152000;
+        Expect(StreamInfo::AudioFormatText(Wave(truehd, f, false)), L"Dolby TrueHD · 48 kHz · 7.1", "TrueHD");
+        f.Format.nChannels = 6;
+        f.Format.wBitsPerSample = 0;
+        f.Format.nAvgBytesPerSec = 80000;
+        Expect(StreamInfo::AudioFormatText(Wave(ac3, f, false)),
+               L"Dolby Digital (AC-3) · 48 kHz · 5.1 · 640 kb/s",
+               "AC-3 640 kb/s");
+    }
     // AAC mono without a channel mask; an unknown four-character code.
     {
         WAVEFORMATEXTENSIBLE f = {};

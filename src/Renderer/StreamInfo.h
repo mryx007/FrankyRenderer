@@ -207,7 +207,11 @@ inline std::wstring AudioFormatText(const AM_MEDIA_TYPE& type)
     // count says nothing about the track.
     if (wave.nChannels && text.rfind(L"Bitstream", 0) != 0)
         text += dot + ChannelLayout(wave.nChannels, ext ? ext->dwChannelMask : 0);
-    if (!pcm && text.rfind(L"Bitstream", 0) != 0 && wave.nAvgBytesPerSec > 0)
+    // Splitters state lossless tracks (TrueHD, DTS-HD MA) at the size of the
+    // decoded PCM (48 kHz 24 bit 7.1: 9.2 Mb/s), not their real bitrate.
+    const bool decodedSize =
+        wave.nAvgBytesPerSec == DWORD(uint64_t(wave.nSamplesPerSec) * wave.nChannels * wave.wBitsPerSample / 8);
+    if (!pcm && text.rfind(L"Bitstream", 0) != 0 && wave.nAvgBytesPerSec > 0 && !decodedSize)
         text += dot + Rate(wave.nAvgBytesPerSec * 8.);
     return text;
 }
