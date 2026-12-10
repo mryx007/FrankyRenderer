@@ -37,10 +37,14 @@ Click a preview to open the full-size image. The screenshots show example settin
 - Frame stepping in MPC-HC and MPC-BE.
 - D3D11 subtitles from the player, and XySubFilter.
 
+---
+
 ### ![Dolby Vision and HDR metadata](https://img.shields.io/badge/Dolby%20Vision%20and%20HDR%20metadata-3A4A5C?style=for-the-badge)
 
 - Dolby Vision Profile 7 FEL/MEL from local files, including UHD Blu-ray `.m2ts` clips and `.mpls` playlists, without an extra filter.
 - Dolby Vision Profile 5/8, HDR10 and HDR10+ metadata is applied even when the decoder does not pass it on.
+
+---
 
 ### ![Scaling and Smooth Motion](https://img.shields.io/badge/Scaling%20and%20Smooth%20Motion-3A4A5C?style=for-the-badge)
 
@@ -51,12 +55,16 @@ Click a preview to open the full-size image. The screenshots show example settin
 - Smooth Motion through frame mixing, with selectable mixers, "Present in Advance" and "Oversample Threshold".
 - NVIDIA RTX Video Super Resolution through the driver, for SDR and HDR10.
 
+---
+
 ### ![Image processing](https://img.shields.io/badge/Image%20processing-3A4A5C?style=for-the-badge)
 
 - Debanding and Adaptive Sharpen.
 - Bwdif and Yadif deinterlacing, automatic or manual field order.
 - Blue-noise, ordered, random and error diffusion dithering, optionally temporal.
 - Analysis overlay: waveform, histogram, RGB parade, false colour and gray ramp.
+
+---
 
 ### ![HDR and colour mapping](https://img.shields.io/badge/HDR%20and%20colour%20mapping-3A4A5C?style=for-the-badge)
 
@@ -72,6 +80,8 @@ Click a preview to open the full-size image. The screenshots show example settin
 - HDR shadows, midtones and highlights, each with exposure, contrast and saturation.
 - Inverse tone mapping, gamut expansion, metadata selection and clipping visualization.
 
+---
+
 ### ![Colour adjustment and calibration](https://img.shields.io/badge/Colour%20adjustment%20and%20calibration-3A4A5C?style=for-the-badge)
 
 - Brightness, contrast, saturation, gamma, hue and colour temperature.
@@ -79,6 +89,8 @@ Click a preview to open the full-size image. The screenshots show example settin
 - Display gamma (1.80–2.80 or BT.1886) for HDR to SDR, and SDR gamma processing.
 - ICC profiles with selectable rendering intent.
 - `.cube` LUTs, also picked up from the video folder.
+
+---
 
 ### ![Shader chain](https://img.shields.io/badge/Shader%20chain-3A4A5C?style=for-the-badge)
 
@@ -94,11 +106,15 @@ Click a preview to open the full-size image. The screenshots show example settin
 - Shaders compile in the background, so playback does not freeze.
 - Shaders also work with RTX Video HDR.
 
+---
+
 ### ![Black bars and zoom](https://img.shields.io/badge/Black%20bars%20and%20zoom-3A4A5C?style=for-the-badge)
 
 - Detects hardcoded black bars; end credits are not mistaken for them.
 - Crop and zoom to fit or fill the screen.
 - Adjustable threshold; subtitles in the bars stay visible.
+
+---
 
 ### ![Profiles and displays](https://img.shields.io/badge/Profiles%20and%20displays-3A4A5C?style=for-the-badge)
 
@@ -106,6 +122,8 @@ Click a preview to open the full-size image. The screenshots show example settin
 - Each profile can have its own shortcut.
 - Separate settings per display, or the same on all.
 - Export and import everything in one INI file.
+
+---
 
 ### ![Settings and diagnostics](https://img.shields.io/badge/Settings%20and%20diagnostics-3A4A5C?style=for-the-badge)
 
