@@ -27,6 +27,7 @@ jobs:
       - run: python .github/scripts/test_weblate_prs.py
       - run: python .github/scripts/test_dependency_updates.py
       - run: python .github/scripts/test_nightly_notes.py
+      - run: python .github/scripts/test_spam_guard.py
   formatting:
     runs-on: windows-2022
     steps:
