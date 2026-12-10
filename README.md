@@ -25,19 +25,7 @@ After years of using madVR, I wanted to build my own renderer. I used libplacebo
 
 Click a preview to open the full-size image. The screenshots show example settings, not recommended presets.
 
-## Playback features
-
-| Feature | What it does |
-| --- | --- |
-| **Dolby Vision and HDR** | Processes Dolby Vision Profile 7 FEL/MEL from local files, including UHD Blu-ray clips and playlists. Supports HDR10 passthrough and tone mapping to your display’s peak brightness or to SDR. |
-| **Scaling and shaders** | Offers separate luma and chroma filters, a custom filter editor and support for mpv-compatible shaders. |
-| **Smooth Motion and refresh rate** | Uses frame mixing to smooth uneven cadence and can switch to a display mode you choose in fullscreen. |
-| **Profiles and live settings** | Saves settings per display or video folder and lets you compare adjustments during playback. |
-
 ## Full feature list
-
-<details>
-<summary><strong>Show all features and supported formats</strong></summary>
 
 ### Video input and output
 
@@ -131,8 +119,6 @@ Click a preview to open the full-size image. The screenshots show example settin
 - Ctrl+J statistics: display, video, audio, bitrate, processing and performance, Dolby Vision and HDR10+ scene brightness; on the picture or in the black bars.
 - Diagnostic log and report for bug reports.
 - Shader cache across sessions.
-
-</details>
 
 ## Installation
 
