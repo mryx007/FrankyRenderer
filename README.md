@@ -41,98 +41,96 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ### Video input and output
 
-- DirectShow video rendering for Windows x64, with libplacebo image processing and Direct3D 11 / DXGI presentation.
-- Native D3D11 decoder textures and CPU video input, with the active transfer path shown in the statistics overlay.
-- Support for 8-, 10-, 12- and 16-bit input layouts, including NV12, P010/P012/P016, planar YUV, packed YUV, RGB and grayscale formats. Native GPU input depends on the decoder's texture format and device capabilities.
-- Selectable output texture format: automatic, 8-bit integer, preferred 10-bit integer or preferred 16-bit float.
-- Configurable RGB output levels, dither target bit depth and maximum frames in flight.
-- Display mode switching in fullscreen like madVR: each display has its own list of allowed modes (for example 2160p23, 2160p24, 2160p50, 2160p60), the original mode is restored when leaving fullscreen or stopping, and playback can pause while the TV resynchronises.
-- D3D11 subtitle composition through compatible host callbacks, and XySubFilter support.
+- DirectShow renderer for Windows x64: libplacebo processing, Direct3D 11 output.
+- D3D11 decoder textures and CPU input; Ctrl+J shows the active path.
+- 8- to 16-bit input: NV12, P010/P012/P016, planar and packed YUV, RGB and grayscale.
+- Output as 8-bit, 10-bit or 16-bit float (or automatic), with adjustable RGB levels, dither depth and frames in flight.
+- Display mode switching in fullscreen like madVR: allowed modes per display, original mode restored, optional pause while the TV resyncs.
+- Frame stepping in MPC-HC and MPC-BE.
+- D3D11 subtitles from the player, and XySubFilter.
 
 ### Dolby Vision and HDR metadata
 
-- Automatic Dolby Vision Profile 7 FEL/MEL processing for local files, including UHD Blu-ray BDMV `.m2ts` clips and `.mpls` playlists, integrated into the renderer without an additional DirectShow filter. The existing splitter and base-layer decoder remain in use.
-- Dolby Vision Profile 5 and 8, HDR10 and HDR10+ metadata (including the HDR10+ tone-mapping curve) is applied even when the player's decoder does not pass it on.
+- Dolby Vision Profile 7 FEL/MEL from local files, including UHD Blu-ray `.m2ts` clips and `.mpls` playlists, without an extra filter.
+- Dolby Vision Profile 5/8, HDR10 and HDR10+ metadata is applied even when the decoder does not pass it on.
 
 ### Scaling and Smooth Motion
 
-- Separate image upscaling, image downscaling, chroma/alpha upscaling and chroma/alpha downscaling filters.
-- EWA Lanczos / Jinc, EWA Lanczos Sharp, Lanczos, Spline16/36/64, Mitchell, Bicubic, Robidoux and additional libplacebo filters.
-- Custom filter editor with a starting filter, kernel, window, radius, clamp, blur, taper, anti-ringing, kernel/window parameters and EWA mode.
-- Global anti-ringing strength and configurable downscaling anti-aliasing behavior.
-- Smooth Motion through temporal frame mixing, with selectable and customizable frame mixer filters (including Clamped Mitchell), "Present in Advance" (1 to 4 refreshes or automatic, like madVR) and an "Oversample Threshold" for fewer double edges on motion.
-- Optional NVIDIA RTX Video Super Resolution through the driver, without an additional NVIDIA runtime DLL or helper process. Enable Super Resolution and choose quality in the NVIDIA app or Control Panel. Supports SDR and HDR10/PQ with 8-/10-bit processing; unsupported formats and native-size/downscaled output keep normal libplacebo scaling.
+- Separate filters for image and chroma upscaling and downscaling.
+- EWA Lanczos / Jinc, Lanczos, Spline, Mitchell, Bicubic, Robidoux and more.
+- Custom filter editor: kernel, window, radius, blur, taper, anti-ringing and EWA mode.
+- Anti-ringing strength and downscaling anti-aliasing.
+- Smooth Motion through frame mixing, with selectable mixers, "Present in Advance" and "Oversample Threshold".
+- NVIDIA RTX Video Super Resolution through the driver, for SDR and HDR10.
 
 ### Image processing
 
-- Debanding with adjustable iterations, threshold, radius and grain.
-- Adaptive Sharpen with adjustable strength.
-- Bwdif and Yadif deinterlacing with temporal references, automatic field order and manual top/bottom-field overrides.
-- Blue-noise, ordered, random and error diffusion dithering, with optional temporal dithering.
-- Image analysis overlay: waveform, histogram, RGB parade, false colour and a gray ramp, sampled before and after colour mapping.
+- Debanding and Adaptive Sharpen.
+- Bwdif and Yadif deinterlacing, automatic or manual field order.
+- Blue-noise, ordered, random and error diffusion dithering, optionally temporal.
+- Analysis overlay: waveform, histogram, RGB parade, false colour and gray ramp.
 
-### HDR and color mapping
+### HDR and colour mapping
 
-- Three HDR modes: Passthrough HDR to Display, Tone Map HDR to Display Peak (keeps HDR output but rolls off highlights above the display's peak, for monitors and laptops that do not tone map themselves) and Tone Map HDR to SDR.
-- Native NVIDIA HDR10 passthrough sends HDR metadata to the display while leaving the Windows HDR setting off. Moving the video between displays updates the HDR output, including while paused, and restores the previous display's state. AMD native HDR output is not implemented.
-- RTX Video HDR for SDR videos (NVIDIA RTX GPU, Windows HDR on).
-- "Switch Windows HDR": turns Windows HDR on for HDR videos and off for SDR videos (always or only in fullscreen) and restores it afterwards.
-- Tone mapping functions including Spline, BT.2390, BT.2446A, Reinhard, Mobius, Hable and ST 2094 curves.
-- Adjustable SDR target brightness, HDR target peak and HDR peak override.
-- HDR peak detection with smoothing, scene-change thresholds, percentile selection, black cutoff and delayed peak detection control.
-- Detailed tone curve controls for knee adaptation, Spline slope/contrast and other function-specific parameters.
-- Local contrast recovery with adjustable strength and smoothness.
-- Perceptual, relative/absolute colorimetric, softclip, saturation and additional gamut mapping methods.
-- Gamut compression controls, internal LUT resolution and optional tricubic gamut interpolation.
-- Separate HDR Shadows, Midtones and Highlights controls, each with exposure, contrast and saturation adjustments.
-- Inverse tone mapping, gamut expansion, metadata selection and clipping/LUT visualization controls.
+- HDR passthrough, tone mapping to the display's peak, or tone mapping to SDR.
+- NVIDIA HDR10 passthrough without turning on Windows HDR; follows the video between displays.
+- RTX Video HDR for SDR videos.
+- "Switch Windows HDR": on for HDR videos, off for SDR, restored afterwards.
+- Tone mapping with Spline, BT.2390, BT.2446A, Reinhard, Mobius, Hable and ST 2094, with detailed curve controls.
+- SDR target brightness, HDR target peak and peak override.
+- Peak detection with smoothing, scene-change and percentile controls.
+- Local contrast recovery.
+- Gamut mapping and compression, LUT resolution and tricubic interpolation.
+- HDR shadows, midtones and highlights, each with exposure, contrast and saturation.
+- Inverse tone mapping, gamut expansion, metadata selection and clipping visualization.
 
-### Color adjustment and calibration
+### Colour adjustment and calibration
 
-- Brightness, contrast, saturation, gamma, hue and color temperature controls.
-- Display gamut (BT.709, SMPTE C, EBU / PAL, BT.2020, DCI-P3, P3-D65) for wide-gamut displays in their native mode.
-- Display gamma (Auto, 1.80 to 2.80 in steps of 0.05, or BT.1886 with the display's measured contrast) for HDR tone mapped to SDR, and SDR gamma processing to make SDR look like a chosen gamma on that display.
-- SDR ICC profile support with selectable rendering intent.
-- Custom `.cube` LUT loading and LUT interpretation controls, or "LUT from Video Folder" to use a `.cube` file next to the video.
+- Brightness, contrast, saturation, gamma, hue and colour temperature.
+- Display gamut (BT.709 to DCI-P3 and BT.2020) for wide-gamut displays.
+- Display gamma (1.80–2.80 or BT.1886) for HDR to SDR, and SDR gamma processing.
+- ICC profiles with selectable rendering intent.
+- `.cube` LUTs, also picked up from the video folder.
 
 ### Shader chain
 
-- 23 bundled mpv-compatible GLSL shaders, with original authorship and license notices preserved.
-- Neural/adaptive upscaling options: FSRCNNX 2x, AiUpscale Photo 2x, RAVU Zoom, RAVU Zoom R3 and RAVU Zoom AR R3.
-- Animation-oriented upscaling: Anime4K CNN 2x M, ArtCNN C4F16 and CuNNy 2x12 DS.
-- Chroma reconstruction: KrigBilateral and CfL Prediction.
-- Sharpening, detail and local contrast: AMD CAS, Guided Detail Enhance and Clarity.
-- Edge cleanup: FineDehalo, Anti-Ringing and PixelClipper.
-- Denoising and debanding: NLMeans, Bilateral Denoise, Chroma Denoise, hdeband and neo-f3kdb.
-- Detail-aware downscaling: SSimDownscaler and DPID.
-- Your own mpv shaders (`.glsl` / `.hook`, packs such as Anime4K) from the `shaders\Custom` folder.
-- Per-shader parameters (on/off switches where a parameter only knows 0 or 1) and an automatic or manual processing order.
+- 23 bundled mpv shaders, with authors and licenses kept:
+  - Upscaling: FSRCNNX, AiUpscale, RAVU Zoom (R3, AR R3), Anime4K, ArtCNN, CuNNy
+  - Chroma: KrigBilateral, CfL Prediction
+  - Sharpening and detail: AMD CAS, Guided Detail Enhance, Clarity
+  - Cleanup: FineDehalo, Anti-Ringing, PixelClipper
+  - Denoising and debanding: NLMeans, Bilateral Denoise, Chroma Denoise, hdeband, neo-f3kdb
+  - Downscaling: SSimDownscaler, DPID
+- Your own mpv shaders and packs (such as Anime4K) from `shaders\Custom`.
+- Parameters per shader, automatic or manual order.
+- Shaders compile in the background, so playback does not freeze.
+- Shaders also work with RTX Video HDR.
 
 ### Black bars and zoom
 
-- Automatic detection of hardcoded black bars from video pixels; end credits are not mistaken for black bars.
-- Crop and zoom controls to fit active content or fill the output.
-- Adjustable detection threshold and switching delay.
-- Protection for detected subtitle content in the black bars.
+- Detects hardcoded black bars; end credits are not mistaken for them.
+- Crop and zoom to fit or fill the screen.
+- Adjustable threshold; subtitles in the bars stay visible.
 
 ### Profiles and displays
 
-- Profiles: videos from folders you choose get their own settings, for example a different upscaler for anime. A profile only stores what differs from the normal settings and can be limited to certain displays.
-- Separate normal settings for each display, with editable device names, or "Same Settings on All Displays" to set every display at once.
-- Import and export all saved settings in one INI backup, including disconnected displays and custom names.
+- Profiles switch by video folder, display, resolution, frame rate or dynamic range (SDR, HDR10, HDR10+, HLG, Dolby Vision) and only store what differs.
+- Each profile can have its own shortcut.
+- Separate settings per display, or the same on all.
+- Export and import everything in one INI file.
 
 ### Settings and diagnostics
 
-- Settings menu drawn with Direct2D and DirectWrite, with themes and translations (English, German, Chinese Simplified; more on Weblate).
-- The player stays usable while the menu is open: pause, seek or switch to fullscreen and compare settings live. OK keeps the changes, Cancel restores the opening values.
-- Quality presets (Fast / Default / High Quality), "Measure this PC" to pick the best settings for the GPU, and "Custom" to return to your own settings.
-- Search across settings, readable descriptions, explicit default values and ranges, Reset Page and Reset All.
-- Keyboard shortcuts: any setting can get a key on the Shortcuts page.
-- "Remember Last Page": the settings window reopens where it was closed.
-- Configurable background color, transparency and rendering quality/performance options.
-- Ctrl+J statistics grouped into Display, Video, Processing and Performance, with render time against the time available per picture, drop counters, Dolby Vision status and custom scalers in detail. "Statistics in Video Area" places them on the picture instead of in the black bars.
-- Diagnostic Log and Save Report for bug reports.
-- Persistent shader cache for reusing compiled processing work across playback sessions.
+- Settings menu with themes and your own colours, in English, German, Japanese, Korean and Chinese (Simplified); more on Weblate.
+- The player stays usable while the menu is open; OK keeps changes, Cancel restores them.
+- Quality presets, "Measure this PC" and Custom.
+- Search, descriptions, defaults and ranges, Reset Page and Reset All.
+- A shortcut for any setting.
+- The menu reopens on the last page; the sidebar can be hidden.
+- Background colour and quality/performance options.
+- Ctrl+J statistics: display, video, audio, bitrate, processing and performance, Dolby Vision and HDR10+ scene brightness; on the picture or in the black bars.
+- Diagnostic log and report for bug reports.
+- Shader cache across sessions.
 
 </details>
 
