@@ -27,7 +27,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ## Features
 
-### ![Video input and output](https://img.shields.io/badge/Video%20input%20and%20output-3A4A5C?style=for-the-badge)
+### ![Video input and output](https://img.shields.io/badge/Video%20input%20and%20output-5B7290?style=for-the-badge)
 
 - DirectShow renderer for Windows x64: libplacebo processing, Direct3D 11 output.
 - D3D11 decoder textures and CPU input; Ctrl+J shows the active path.
@@ -39,14 +39,14 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ---
 
-### ![Dolby Vision and HDR metadata](https://img.shields.io/badge/Dolby%20Vision%20and%20HDR%20metadata-3A4A5C?style=for-the-badge)
+### ![Dolby Vision and HDR metadata](https://img.shields.io/badge/Dolby%20Vision%20and%20HDR%20metadata-5B7290?style=for-the-badge)
 
 - Dolby Vision Profile 7 FEL/MEL from local files, including UHD Blu-ray `.m2ts` clips and `.mpls` playlists, without an extra filter.
 - Dolby Vision Profile 5/8, HDR10 and HDR10+ metadata is applied even when the decoder does not pass it on.
 
 ---
 
-### ![Scaling and Smooth Motion](https://img.shields.io/badge/Scaling%20and%20Smooth%20Motion-3A4A5C?style=for-the-badge)
+### ![Scaling and Smooth Motion](https://img.shields.io/badge/Scaling%20and%20Smooth%20Motion-5B7290?style=for-the-badge)
 
 - Separate filters for image and chroma upscaling and downscaling.
 - EWA Lanczos / Jinc, Lanczos, Spline, Mitchell, Bicubic, Robidoux and more.
@@ -57,7 +57,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ---
 
-### ![Image processing](https://img.shields.io/badge/Image%20processing-3A4A5C?style=for-the-badge)
+### ![Image processing](https://img.shields.io/badge/Image%20processing-5B7290?style=for-the-badge)
 
 - Debanding and Adaptive Sharpen.
 - Bwdif and Yadif deinterlacing, automatic or manual field order.
@@ -66,7 +66,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ---
 
-### ![HDR and colour mapping](https://img.shields.io/badge/HDR%20and%20colour%20mapping-3A4A5C?style=for-the-badge)
+### ![HDR and colour mapping](https://img.shields.io/badge/HDR%20and%20colour%20mapping-5B7290?style=for-the-badge)
 
 - HDR passthrough, tone mapping to the display's peak, or tone mapping to SDR.
 - NVIDIA HDR10 passthrough without turning on Windows HDR; follows the video between displays.
@@ -82,7 +82,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ---
 
-### ![Colour adjustment and calibration](https://img.shields.io/badge/Colour%20adjustment%20and%20calibration-3A4A5C?style=for-the-badge)
+### ![Colour adjustment and calibration](https://img.shields.io/badge/Colour%20adjustment%20and%20calibration-5B7290?style=for-the-badge)
 
 - Brightness, contrast, saturation, gamma, hue and colour temperature.
 - Display gamut (BT.709 to DCI-P3 and BT.2020) for wide-gamut displays.
@@ -92,7 +92,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ---
 
-### ![Shader chain](https://img.shields.io/badge/Shader%20chain-3A4A5C?style=for-the-badge)
+### ![Shader chain](https://img.shields.io/badge/Shader%20chain-5B7290?style=for-the-badge)
 
 - 23 bundled mpv shaders, with authors and licenses kept:
   - Upscaling: FSRCNNX, AiUpscale, RAVU Zoom (R3, AR R3), Anime4K, ArtCNN, CuNNy
@@ -108,7 +108,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ---
 
-### ![Black bars and zoom](https://img.shields.io/badge/Black%20bars%20and%20zoom-3A4A5C?style=for-the-badge)
+### ![Black bars and zoom](https://img.shields.io/badge/Black%20bars%20and%20zoom-5B7290?style=for-the-badge)
 
 - Detects hardcoded black bars; end credits are not mistaken for them.
 - Crop and zoom to fit or fill the screen.
@@ -116,7 +116,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ---
 
-### ![Profiles and displays](https://img.shields.io/badge/Profiles%20and%20displays-3A4A5C?style=for-the-badge)
+### ![Profiles and displays](https://img.shields.io/badge/Profiles%20and%20displays-5B7290?style=for-the-badge)
 
 - Profiles switch by video folder, display, resolution, frame rate or dynamic range (SDR, HDR10, HDR10+, HLG, Dolby Vision) and only store what differs.
 - Each profile can have its own shortcut.
@@ -125,7 +125,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ---
 
-### ![Settings and diagnostics](https://img.shields.io/badge/Settings%20and%20diagnostics-3A4A5C?style=for-the-badge)
+### ![Settings and diagnostics](https://img.shields.io/badge/Settings%20and%20diagnostics-5B7290?style=for-the-badge)
 
 - Settings menu with themes and your own colours, in English, German, Japanese, Korean and Chinese (Simplified); more on Weblate.
 - The player stays usable while the menu is open; OK keeps changes, Cancel restores them.
