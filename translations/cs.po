@@ -9,25 +9,28 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: cs\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
-"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"Last-Translator: Michal Várady <majkl82@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Czech <https://hosted.weblate.org/projects/frankyrenderer/"
+"settings-menu/cs/>\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"PO-Revision-Date: 2026-12-10 12:17+0000\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "General"
-msgstr ""
+msgstr "Obecné"
 
 #. Category description
 msgid "Output precision, display mode switching, background and image analysis."
-msgstr ""
+msgstr "Přesnost výstupu, přepínání režimu displeje, pozadí a analýza obrazu."
 
 #. Tab (General)
 #. Section heading (General)
 #. Setting name (Shortcuts > )
 msgid "Output"
-msgstr ""
+msgstr "Výstup"
 
 #. Tab (General)
 msgid "Background"
@@ -40,163 +43,180 @@ msgstr ""
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "Output Texture Format"
-msgstr ""
+msgstr "Formát výstupní textury"
 
 #. Setting description (General > Output > Output Texture Format)
 msgid "Precision of the final output texture. Auto: 8-bit when the display receives 8 bits, otherwise 10-bit."
 msgstr ""
+"Přesnost výsledné výstupní textury. Automaticky: 8 bitů, pokud displej "
+"přijímá 8 bitů, jinak 10 bitů."
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
 msgid "Auto (Display)"
-msgstr ""
+msgstr "Automaticky (podle displeje)"
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
 msgid "8-bit Integer (SDR)"
-msgstr ""
+msgstr "8bitový celočíselný (SDR)"
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
 msgid "Prefer 10-bit Integer"
-msgstr ""
+msgstr "Upřednostnit 10bitový celočíselný"
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
 msgid "Prefer 16-bit Float"
-msgstr ""
+msgstr "Upřednostnit 16bitový s plovoucí řádovou čárkou"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "RGB Output Levels"
-msgstr ""
+msgstr "Výstupní rozsah RGB"
 
 #. Setting description (General > Output > RGB Output Levels)
 msgid "Match the RGB range used by the display and GPU driver."
-msgstr ""
+msgstr "Přizpůsobí rozsah RGB nastavení displeje a ovladače GPU."
 
 #. Choice (General > Output > RGB Output Levels)
 #. Setting name (Shortcuts > )
 msgid "Auto (Output)"
-msgstr ""
+msgstr "Automaticky (podle výstupu)"
 
 #. Choice (General > Output > RGB Output Levels)
 #. Setting name (Shortcuts > )
 msgid "PC Levels (0–255)"
-msgstr ""
+msgstr "Rozsah PC (0–255)"
 
 #. Choice (General > Output > RGB Output Levels)
 #. Setting name (Shortcuts > )
 msgid "TV Levels (16–235)"
-msgstr ""
+msgstr "Rozsah TV (16–235)"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "Dither Target Bit Depth"
-msgstr ""
+msgstr "Cílová bitová hloubka rozkladu barev"
 
 #. Setting description (General > Output > Dither Target Bit Depth)
 msgid "Dither to the actual output precision; Auto follows the output texture."
 msgstr ""
+"Při rozkladu barev se použije skutečná přesnost výstupu. Automatický režim "
+"se řídí výstupní texturou."
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "Auto (Output Texture)"
-msgstr ""
+msgstr "Automaticky (podle výstupní textury)"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "4 Bit"
-msgstr ""
+msgstr "4 bity"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "5 Bit"
-msgstr ""
+msgstr "5 bitů"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "6 Bit"
-msgstr ""
+msgstr "6 bitů"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "8 Bit"
-msgstr ""
+msgstr "8 bitů"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "10 Bit"
-msgstr ""
+msgstr "10 bitů"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "12 Bit"
-msgstr ""
+msgstr "12 bitů"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "16 Bit"
-msgstr ""
+msgstr "16 bitů"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "CPU Queue"
-msgstr ""
+msgstr "Fronta CPU"
 
 #. Setting description (General > Output > CPU Queue)
 msgid "Decoded pictures kept ready. More smooths over decoder hiccups but uses more memory."
 msgstr ""
+"Připravené dekódované snímky. Větší počet pomáhá překlenout nepravidelnosti "
+"v dekódování, ale zabírá více paměti."
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "GPU Queue"
-msgstr ""
+msgstr "Fronta GPU"
 
 #. Setting description (General > Output > GPU Queue)
 msgid "Pictures Smooth Motion uploads ahead. More uses more video memory."
 msgstr ""
+"Snímky, které funkce Plynulý pohyb nahrává předem. Větší počet zabírá více "
+"videopaměti."
 
 #. Section heading (General)
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
 msgid "Image Analysis"
-msgstr ""
+msgstr "Analýza obrazu"
 
 #. Setting description (General > Image Analysis > Image Analysis)
 msgid "Waveform, histogram, RGB parade, false color and gray ramp, before or after color mapping, without subtitles."
 msgstr ""
+"Průběh signálu, histogram, oddělené průběhy RGB, nepravé barvy a přechod ve "
+"stupních šedi před mapováním barev nebo po něm, bez titulků."
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
 msgid "Statistics Text Size (%)"
-msgstr ""
+msgstr "Velikost textu statistik (%)"
 
 #. Setting description (General > Image Analysis > Statistics Text Size (%))
 msgid "Size of the Ctrl+J statistics. 100 is the automatic size."
 msgstr ""
+"Velikost textu statistik zobrazovaných klávesami Ctrl+J. Hodnota 100 nastaví "
+"velikost automaticky."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )
 msgid "Display Mode"
-msgstr ""
+msgstr "Režim displeje"
 
 #. Section description (General > Display Mode)
 msgid "Switches the display to a listed mode matching the video frame rate in fullscreen and restores it when leaving fullscreen or stopping."
 msgstr ""
+"Při přehrávání na celé obrazovce přepne displej do režimu ze seznamu, který "
+"odpovídá snímkové frekvenci videa. Při ukončení zobrazení na celé obrazovce "
+"nebo zastavení přehrávání obnoví původní režim."
 
 #. Setting name (General > Display Mode)
 #. Setting name (Shortcuts > )
 msgid "Switch Display Mode in Fullscreen"
-msgstr ""
+msgstr "Přepínat režim displeje při přehrávání na celé obrazovce"
 
 #. Setting description (General > Display Mode > Switch Display Mode in Fullscreen)
 msgid "Uses the listed mode whose refresh rate is the lowest whole multiple of the frame rate. Only for this display."
 msgstr ""
+"Použije režim ze seznamu, jehož obnovovací frekvence je nejnižším "
+"celočíselným násobkem snímkové frekvence. Platí pouze pro tento displej."
 
 #. Setting name (General > Display Mode)
 msgid "Allowed Modes"
-msgstr ""
+msgstr "Povolené režimy"
 
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and 59 mean 23.976, 29.97 and 59.94 Hz."
