@@ -1,3 +1,4 @@
+- Ctrl+J statistics stay inside the visible picture, also on CinemaScope screens ([#84](https://github.com/mryx007/FrankyRenderer/issues/84)).
 - HDR tone controls no longer crash with SSimDownscaler ([#85](https://github.com/mryx007/FrankyRenderer/issues/85)).
 - Shaders that scale to the window size no longer need the image scaler after them when black bars are cropped.
 - MPC-HC's status bar shows a steady frame rate ([#83](https://github.com/mryx007/FrankyRenderer/issues/83)).
