@@ -50,6 +50,7 @@ inline constexpr Place Table[] = {
     {L"Performance", L"GPU", L"Performance"},
     {L"Processing", L"Transfer", L"Performance"},
     {L"Performance", L"Render", L"Performance"},
+    {L"Performance", L"Load", L"Performance"},
     {L"Performance", L"CPU peak work", L"Performance"},
     {L"Performance", L"Present", L"Performance"},
     {L"Performance", L"Queue", L"Performance"},

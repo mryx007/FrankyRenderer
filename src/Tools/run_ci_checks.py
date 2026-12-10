@@ -37,6 +37,7 @@ CHECKS = [
     ("field_order", SRC),
     ("content_profiles", ROOT),
     ("stream_info", SRC),
+    ("load_meter", SRC),
 ]
 
 

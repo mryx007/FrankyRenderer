@@ -11,6 +11,7 @@
 #include "Renderer/ClockStatistics.h"
 #include "Renderer/StreamInfo.h"
 #include "Renderer/StatisticsGamma.h"
+#include "Renderer/LoadMeter.h"
 #include "Renderer/StatisticsOrder.h"
 #include "Renderer/ColorManagement.h"
 #include "Settings/SettingsChoices.h"
@@ -232,6 +233,8 @@ struct PlaceboBackend::State
     int statisticsDropped = -1;
     std::wstring statisticsText;
     bool statisticsShown = false;
+    // Ctrl+J "Load" row: process CPU and GPU engine use, measured while shown.
+    LoadMeter::Meter loadMeter;
     ULONGLONG statisticsUpdated = 0;
     PresentationMeasurement presentation;
     DropMeasurement drops;
@@ -1726,6 +1729,8 @@ struct PlaceboBackend::State
             row(L"Render") << value.str();
         };
         render();
+        if (const auto load = loadMeter.Latest(); !load.empty())
+            row(L"Load") << load;
         if (const auto* peak = renderProbe.Peak(now))
         {
             int first = 0, second = 1;
@@ -3061,6 +3066,7 @@ struct PlaceboBackend::State
         probe.Next(RenderProbe::StatisticsInfo);
         // The overlay box keeps its largest size while shown; start over each
         // time the statistics are switched on.
+        loadMeter.SetActive(statistics);
         if (statistics && !statisticsShown)
             statisticsBitmap.Reset();
         statisticsShown = statistics;
