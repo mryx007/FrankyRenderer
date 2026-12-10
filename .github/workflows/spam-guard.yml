@@ -1,0 +1,23 @@
+name: Spam guard
+# Deletes issue comments that tell readers to run a download-and-execute command
+# (fake fixes that install malware). Links and videos are never affected.
+on:
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    if: ${{ !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - run: python3 .github/scripts/spam_guard.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
