@@ -25,9 +25,9 @@ After years of using madVR, I wanted to build my own renderer. I used libplacebo
 
 Click a preview to open the full-size image. The screenshots show example settings, not recommended presets.
 
-## Full feature list
+## Features
 
-### Video input and output
+### ![Video input and output](https://img.shields.io/badge/Video%20input%20and%20output-3A4A5C?style=for-the-badge)
 
 - DirectShow renderer for Windows x64: libplacebo processing, Direct3D 11 output.
 - D3D11 decoder textures and CPU input; Ctrl+J shows the active path.
@@ -37,12 +37,12 @@ Click a preview to open the full-size image. The screenshots show example settin
 - Frame stepping in MPC-HC and MPC-BE.
 - D3D11 subtitles from the player, and XySubFilter.
 
-### Dolby Vision and HDR metadata
+### ![Dolby Vision and HDR metadata](https://img.shields.io/badge/Dolby%20Vision%20and%20HDR%20metadata-3A4A5C?style=for-the-badge)
 
 - Dolby Vision Profile 7 FEL/MEL from local files, including UHD Blu-ray `.m2ts` clips and `.mpls` playlists, without an extra filter.
 - Dolby Vision Profile 5/8, HDR10 and HDR10+ metadata is applied even when the decoder does not pass it on.
 
-### Scaling and Smooth Motion
+### ![Scaling and Smooth Motion](https://img.shields.io/badge/Scaling%20and%20Smooth%20Motion-3A4A5C?style=for-the-badge)
 
 - Separate filters for image and chroma upscaling and downscaling.
 - EWA Lanczos / Jinc, Lanczos, Spline, Mitchell, Bicubic, Robidoux and more.
@@ -51,14 +51,14 @@ Click a preview to open the full-size image. The screenshots show example settin
 - Smooth Motion through frame mixing, with selectable mixers, "Present in Advance" and "Oversample Threshold".
 - NVIDIA RTX Video Super Resolution through the driver, for SDR and HDR10.
 
-### Image processing
+### ![Image processing](https://img.shields.io/badge/Image%20processing-3A4A5C?style=for-the-badge)
 
 - Debanding and Adaptive Sharpen.
 - Bwdif and Yadif deinterlacing, automatic or manual field order.
 - Blue-noise, ordered, random and error diffusion dithering, optionally temporal.
 - Analysis overlay: waveform, histogram, RGB parade, false colour and gray ramp.
 
-### HDR and colour mapping
+### ![HDR and colour mapping](https://img.shields.io/badge/HDR%20and%20colour%20mapping-3A4A5C?style=for-the-badge)
 
 - HDR passthrough, tone mapping to the display's peak, or tone mapping to SDR.
 - NVIDIA HDR10 passthrough without turning on Windows HDR; follows the video between displays.
@@ -72,7 +72,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 - HDR shadows, midtones and highlights, each with exposure, contrast and saturation.
 - Inverse tone mapping, gamut expansion, metadata selection and clipping visualization.
 
-### Colour adjustment and calibration
+### ![Colour adjustment and calibration](https://img.shields.io/badge/Colour%20adjustment%20and%20calibration-3A4A5C?style=for-the-badge)
 
 - Brightness, contrast, saturation, gamma, hue and colour temperature.
 - Display gamut (BT.709 to DCI-P3 and BT.2020) for wide-gamut displays.
@@ -80,7 +80,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 - ICC profiles with selectable rendering intent.
 - `.cube` LUTs, also picked up from the video folder.
 
-### Shader chain
+### ![Shader chain](https://img.shields.io/badge/Shader%20chain-3A4A5C?style=for-the-badge)
 
 - 23 bundled mpv shaders, with authors and licenses kept:
   - Upscaling: FSRCNNX, AiUpscale, RAVU Zoom (R3, AR R3), Anime4K, ArtCNN, CuNNy
@@ -94,20 +94,20 @@ Click a preview to open the full-size image. The screenshots show example settin
 - Shaders compile in the background, so playback does not freeze.
 - Shaders also work with RTX Video HDR.
 
-### Black bars and zoom
+### ![Black bars and zoom](https://img.shields.io/badge/Black%20bars%20and%20zoom-3A4A5C?style=for-the-badge)
 
 - Detects hardcoded black bars; end credits are not mistaken for them.
 - Crop and zoom to fit or fill the screen.
 - Adjustable threshold; subtitles in the bars stay visible.
 
-### Profiles and displays
+### ![Profiles and displays](https://img.shields.io/badge/Profiles%20and%20displays-3A4A5C?style=for-the-badge)
 
 - Profiles switch by video folder, display, resolution, frame rate or dynamic range (SDR, HDR10, HDR10+, HLG, Dolby Vision) and only store what differs.
 - Each profile can have its own shortcut.
 - Separate settings per display, or the same on all.
 - Export and import everything in one INI file.
 
-### Settings and diagnostics
+### ![Settings and diagnostics](https://img.shields.io/badge/Settings%20and%20diagnostics-3A4A5C?style=for-the-badge)
 
 - Settings menu with themes and your own colours, in English, German, Japanese, Korean and Chinese (Simplified); more on Weblate.
 - The player stays usable while the menu is open; OK keeps changes, Cancel restores them.
