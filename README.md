@@ -41,8 +41,11 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ### ![Dolby Vision and HDR metadata](https://img.shields.io/badge/Dolby%20Vision%20and%20HDR%20metadata-5B7290?style=for-the-badge)
 
-- Dolby Vision Profile 7 FEL/MEL from local files, including UHD Blu-ray `.m2ts` clips and `.mpls` playlists, without an extra filter.
-- Dolby Vision Profile 5/8, HDR10 and HDR10+ metadata is applied even when the decoder does not pass it on.
+- Dolby Vision Profile 5.
+- Dolby Vision Profile 7 FEL and MEL from local files, including UHD Blu-ray `.m2ts` clips and `.mpls` playlists, without an extra filter.
+- Dolby Vision Profile 8.1 (HDR10 base), 8.2 (SDR base) and 8.4 (HLG base).
+- HDR10 and HDR10+, including the HDR10+ tone-mapping curve.
+- Dolby Vision and HDR10+ metadata is read from the file when the decoder does not pass it on.
 
 ---
 
