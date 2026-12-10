@@ -75,10 +75,12 @@ Click a preview to open the full-size image. The screenshots show example settin
 - NVIDIA HDR10 passthrough without turning on Windows HDR; follows the video between displays.
 - RTX Video HDR for SDR videos.
 - "Switch Windows HDR": on for HDR videos, off for SDR, restored afterwards.
-- Tone mapping with Spline, BT.2390, BT.2446A, Reinhard, Mobius, Hable and ST 2094, with detailed curve controls.
-- SDR target brightness, HDR target peak and peak override.
-- Peak detection with smoothing, scene-change and percentile controls.
-- Local contrast recovery.
+- Tone mapping to your display's real peak brightness, with Spline, BT.2390, BT.2446A, Reinhard, Mobius, Hable and ST 2094 curves.
+- Fine-tune each curve: knee, slope, contrast and more.
+- Peak detection measures every scene and adapts tone mapping to it, with smoothing and scene-change detection.
+- Uses the scene brightness from Dolby Vision and HDR10+ metadata.
+- Set the SDR brightness and your display's HDR peak, or override the video's peak.
+- Contrast recovery brings back detail that tone mapping flattens.
 - Gamut mapping and compression, LUT resolution and tricubic interpolation.
 - HDR shadows, midtones and highlights, each with exposure, contrast and saturation.
 - Inverse tone mapping, gamut expansion, metadata selection and clipping visualization.
