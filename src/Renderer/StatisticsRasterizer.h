@@ -46,6 +46,7 @@ class StatisticsRasterizer
     std::optional<Image> ready;
     uint64_t generation = 0;
     bool stopping = false;
+    const bool fitText;
 
     // The box never shrinks and the font never grows while the view size
     // stays the same, so changing numbers and a row that comes and goes (Queue
@@ -123,7 +124,7 @@ class StatisticsRasterizer
         return lines;
     }
 
-    static std::optional<Image> Draw(const Request& request, int minWidth, int minHeight, int maxFont = 0)
+    static std::optional<Image> Draw(const Request& request, int minWidth, int minHeight, int maxFont, bool fitText)
     {
         const int viewWidth = request.width, viewHeight = request.height;
         if (viewWidth <= 16 || viewHeight <= 0)
@@ -142,8 +143,8 @@ class StatisticsRasterizer
             fontHeight = std::min(fontHeight, maxFont);
         while (fontHeight > 10 && contentHeight(fontHeight + std::max(4, fontHeight / 3)) > viewHeight)
             --fontHeight;
-        const int lineHeight = fontHeight + std::max(4, fontHeight / 3),
-                  h = std::min(viewHeight, std::max(minHeight, contentHeight(lineHeight)));
+        const int lineHeight = fontHeight + std::max(4, fontHeight / 3);
+        const int fullHeight = contentHeight(lineHeight);
         // DirectWrite places glyphs at fractional positions without hinting,
         // so letter spacing and stroke weight stay even at small sizes (GDI
         // rounded every glyph to whole pixels).
@@ -205,7 +206,14 @@ class StatisticsRasterizer
                 std::max(textWidth,
                          (line.kind == Line::Kind::Row ? valueX : 0) +
                              extent(Plain(line.value), line.kind == Line::Kind::Heading ? bold.Get() : font.Get()));
-        const int w = std::min(viewWidth - 16, std::max(minWidth, int(std::ceil(textWidth)) + 24));
+        const int fullWidth = int(std::ceil(textWidth)) + 24;
+        // If the normal font still cannot fit, scale the complete layout
+        // into the bitmap so neither long rows nor bottom sections are cut.
+        const float scale =
+            fitText ? std::min({1.f, float(viewWidth - 16) / float(fullWidth), float(viewHeight) / float(fullHeight)})
+                    : 1.f;
+        const int w = std::min(viewWidth - 16, std::max(minWidth, int(std::ceil(fullWidth * scale))));
+        const int h = std::min(viewHeight, std::max(minHeight, int(std::ceil(fullHeight * scale))));
         Image image;
         image.width = w;
         image.height = h;
@@ -265,6 +273,7 @@ class StatisticsRasterizer
             target->SetTextRenderingParams(params.Get());
         Microsoft::WRL::ComPtr<ID2D1SolidColorBrush> brush;
         target->BeginDraw();
+        target->SetTransform(D2D1::Matrix3x2F::Scale(scale, scale));
         target->CreateSolidColorBrush(D2D1::ColorF(0, 0, 0), brush.GetAddressOf());
         if (!brush)
         {
@@ -280,7 +289,7 @@ class StatisticsRasterizer
         };
         const float x = 12;
         int y = 8;
-        for (size_t i = 0; i < lines.size() && y < h; ++i)
+        for (size_t i = 0; i < lines.size() && y * scale < h; ++i)
         {
             const auto& line = lines[i];
             if (line.kind == Line::Kind::Heading)
@@ -355,7 +364,7 @@ class StatisticsRasterizer
             std::optional<Image> image;
             try
             {
-                image = Draw(*request, same ? keptWidth : 0, same ? keptHeight : 0, same ? keptFont : 0);
+                image = Draw(*request, same ? keptWidth : 0, same ? keptHeight : 0, same ? keptFont : 0, fitText);
             }
             catch (...)
             { /* Retain the previous overlay on allocation failure. */
@@ -383,6 +392,8 @@ class StatisticsRasterizer
     }
 
   public:
+    explicit StatisticsRasterizer(bool fit = false) : fitText(fit) {}
+
     ~StatisticsRasterizer()
     {
         Stop();

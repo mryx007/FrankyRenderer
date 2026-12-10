@@ -1,5 +1,6 @@
 #define NOMINMAX
 #include "Renderer/StatisticsBitmap.h"
+#include "Renderer/ImagePosition.h"
 #include "Renderer/ClockStatistics.h"
 #include "Renderer/StatisticsGamma.h"
 #include <libplacebo/d3d11.h>
@@ -235,6 +236,44 @@ int main()
         Check(white && red && blue, "white and red values and a blue heading in RGB order");
         raster.Stop();
         Check(!raster.Submit(L"stopped", 1280, 1080), "no work after shutdown");
+    }
+    {
+        const pl_rect2df source = {0, 0, 1920, 1080};
+        const pl_rect2df zoomed = {0, -60, 1920, 1020};
+        const RECT scope = {0, 140, 1920, 940};
+        const auto mapped = MapVideoContent(source, zoomed, scope, 0, false);
+        Check(std::abs(mapped.y0 - 80) < .01f && std::abs(mapped.y1 - 880) < .01f,
+              "OSD bounds exclude encoded bars in the player's zoomed destination");
+        const auto alreadyCropped = MapVideoContent({0, 140, 1920, 940}, {0, 0, 1920, 800}, scope, 0, false);
+        Check(alreadyCropped.y0 == 0 && alreadyCropped.y1 == 800, "the encoded bars are never removed twice");
+        const auto rotated = MapVideoContent({0, 0, 100, 100}, {0, 0, 100, 100}, {10, 20, 60, 70}, 90, true);
+        Check(std::abs(rotated.x0 - 30) < .01f && std::abs(rotated.x1 - 80) < .01f &&
+                  std::abs(rotated.y0 - 40) < .01f && std::abs(rotated.y1 - 90) < .01f,
+              "the overlay follows the same clockwise rotation and source mirroring as the video");
+
+        StatisticsRasterizer fitted{true};
+        std::wstring lines = L"\x01"
+                             L"First section";
+        for (int i = 0; i < 8; ++i)
+            lines += L"\n\x02rA longer bright row";
+        const int viewWidth = 100, viewHeight = 75;
+        Check(fitted.Submit(lines, viewWidth, viewHeight), "queue a full overlay for narrow scope bounds");
+        const auto image = Wait(fitted, viewWidth);
+        Check(image && image->width <= viewWidth - 16 && image->height <= viewHeight, "complete layout fits the area");
+        int redRows = 0;
+        bool inRed = false;
+        for (int y = 0; y < image->height; ++y)
+        {
+            bool red = false;
+            for (int x = 0; x < image->width; ++x)
+            {
+                const auto p = (size_t(y) * image->width + x) * 4;
+                red |= image->pixels[p] > 45 && image->pixels[p] > image->pixels[p + 1] + 15;
+            }
+            redRows += red && !inRed;
+            inRed = red;
+        }
+        Check(redRows == 8, "none of the eight rows are clipped when the regular font cannot fit");
     }
     // Statistics in the video area: start at the top of the picture, move up
     // into the top bar only as far as needed, never above the window.

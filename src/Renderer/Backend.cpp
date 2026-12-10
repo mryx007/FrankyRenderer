@@ -209,7 +209,7 @@ struct PlaceboBackend::State
     const pl_hook* sharpenHook = nullptr;
     float sharpenCached = -1;
     std::atomic<int> sharpenState = 0;
-    StatisticsBitmap statisticsBitmap;
+    StatisticsBitmap statisticsBitmap{true};
     // Shortcut feedback shown at the top centre until messageUntil.
     StatisticsBitmap messageBitmap;
     std::mutex messageLock;
@@ -2215,9 +2215,13 @@ struct PlaceboBackend::State
                 ApplyHdr10PlusPreference(mixFrames[i].color);
             }
         }
-        RenderProbe::Scope probe(renderProbe, showStatistics.load());
+        const bool statistics = showStatistics.load();
+        RenderProbe::Scope probe(renderProbe, statistics);
         auto analysisSettings = settings.blackBars;
-        analysisSettings.enabled = analysisSettings.enabled || settings.imagePosition != 0;
+        const bool geometryUsesBars = analysisSettings.enabled || settings.imagePosition != 0;
+        analysisSettings.enabled = geometryUsesBars || statistics;
+        if (!geometryUsesBars)
+            analysisSettings.keepSubtitles = FALSE;
         // Crop Black Bars fits the cropped picture like MPC-HC's default video
         // frame, touch window from inside. Any other frame the player chose
         // (touch window from outside, stretch, normal size, zoom, pan and scan)
@@ -2467,6 +2471,9 @@ struct PlaceboBackend::State
                     ++subtitleBarCount;
             }
         const bool drawSubtitleBar = subtitleBarCount != 0;
+        // Preprocessing can replace the source texture. Keep the crop in the
+        // decoded coordinates used by the detector.
+        const auto statisticsSource = image.crop;
 
         struct RestoreProcessed
         {
@@ -3040,15 +3047,16 @@ struct PlaceboBackend::State
             target.overlays = &overlayInfo;
             target.num_overlays = 1;
         }
-        const bool statistics = showStatistics.load();
-        // The visible picture inside the window, for statistics placed on it.
         const float viewW = float(target.planes[0].texture->params.w),
                     viewH = float(target.planes[0].texture->params.h);
-        const pl_rect2df picture = {std::clamp(std::min(target.crop.x0, target.crop.x1), 0.f, viewW),
-                                    std::clamp(std::min(target.crop.y0, target.crop.y1), 0.f, viewH),
-                                    std::clamp(std::max(target.crop.x0, target.crop.x1), 0.f, viewW),
-                                    std::clamp(std::max(target.crop.y0, target.crop.y1), 0.f, viewH)};
-        // Statistics and analysis sit on the picture, never in black bars.
+        const auto clipToView = [viewW, viewH](const pl_rect2df& rect)
+        {
+            return pl_rect2df{std::clamp(std::min(rect.x0, rect.x1), 0.f, viewW),
+                              std::clamp(std::min(rect.y0, rect.y1), 0.f, viewH),
+                              std::clamp(std::max(rect.x0, rect.x1), 0.f, viewW),
+                              std::clamp(std::max(rect.y0, rect.y1), 0.f, viewH)};
+        };
+        const auto picture = clipToView(target.crop);
         const pl_rect2df* placement = &picture;
         probe.Next(RenderProbe::StatisticsInfo);
         // The overlay box keeps its largest size while shown; start over each
@@ -3058,18 +3066,22 @@ struct PlaceboBackend::State
         statisticsShown = statistics;
         if (statistics)
         {
+            const auto statsArea =
+                blackBars.detector.measured && !blackBars.failed
+                    ? clipToView(MapVideoContent(statisticsSource, target.crop, contentBounds, rotation, flip))
+                    : picture;
             UpdateStatistics(target);
             probe.Next(RenderProbe::StatisticsUpload);
             if (statisticsBitmap.Update(d3d->gpu,
                                         statisticsText,
-                                        target.planes[0].texture->params.w,
-                                        target.planes[0].texture->params.h,
+                                        int(statsArea.x1 - statsArea.x0),
+                                        int(statsArea.y1 - statsArea.y0),
                                         window,
                                         settings.statisticsTextScale,
                                         true))
             {
                 const int index = target.num_overlays;
-                statisticsBitmap.Describe(overlays[index], parts[index], placement);
+                statisticsBitmap.Describe(overlays[index], parts[index], &statsArea);
                 target.overlays = overlays;
                 target.num_overlays = index + 1;
             }
@@ -3183,9 +3195,10 @@ struct PlaceboBackend::State
                 mix.num_frames = 1;
             mix.frames = frames;
             uint64_t signatures[16];
+            const uint64_t geometryGeneration = geometryUsesBars ? blackBars.generation : 0;
             for (int i = 0; i < mixCount; i++)
                 signatures[i] =
-                    mixSignatures[i] ^ (blackBars.generation * 0x9e3779b97f4a7c15ULL) ^
+                    mixSignatures[i] ^ (geometryGeneration * 0x9e3779b97f4a7c15ULL) ^
                     (uint64_t(rotation + int(flip)) * 0xd6e8feb86659fd93ULL) ^
                     (uint64_t(sdrGammaCurve + (sdrUnchanged ? 1000 : 0)) * 0xbf58476d1ce4e5b9ULL) ^
                     (uint64_t(outputGamma * 1e6f) * 0x2545f4914f6cdd1dULL) ^

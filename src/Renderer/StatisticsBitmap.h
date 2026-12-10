@@ -30,6 +30,8 @@ class StatisticsBitmap
     float shownWidth = 0, shownHeight = 0;
 
   public:
+    explicit StatisticsBitmap(bool fitText = false) : rasterizer(fitText) {}
+
     ~StatisticsBitmap()
     {
         rasterizer.Stop();
