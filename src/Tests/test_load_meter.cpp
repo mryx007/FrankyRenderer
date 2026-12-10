@@ -55,10 +55,11 @@ int main()
     LoadMeter::Sample sample;
     sample.cpu = 6.2;
     sample.gpu = gpu;
-    Expect(LoadMeter::Text(sample), L"CPU 6.2% \u00b7 GPU 18% \u00b7 decode 9.6%", "text");
+    Expect(LoadMeter::Text(sample), L"CPU 6% \u00b7 GPU 18% \u00b7 decode 10%", "text");
     sample.gpu.decode = -1;
+    sample.cpu = .4;
     sample.gpu.processing = 4;
-    Expect(LoadMeter::Text(sample), L"CPU 6.2% \u00b7 GPU 18% \u00b7 video processing 4.0%", "RTX Video text");
+    Expect(LoadMeter::Text(sample), L"CPU 0.4% \u00b7 GPU 18% \u00b7 video processing 4%", "RTX Video text");
     Expect(LoadMeter::Text(LoadMeter::Sample{}), L"", "nothing measured yet");
 
     // The live meter: nothing while hidden, a CPU value soon after it is shown.

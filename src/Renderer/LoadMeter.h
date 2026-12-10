@@ -73,7 +73,7 @@ struct Sample
     Gpu gpu;
 };
 
-// "CPU 0.4% · GPU 18% · decode 9.6%"; empty before the first full sample.
+// "CPU 0.4% · GPU 18% · decode 10%"; empty before the first full sample.
 inline std::wstring Text(const Sample& s)
 {
     std::wstring text;
@@ -82,10 +82,10 @@ inline std::wstring Text(const Sample& s)
     {
         if (value < 0)
             return;
-        // One decimal below 10% like Task Manager: on many cores the player
-        // often uses well under 1%.
+        // Whole percent; one decimal only below 1%, which on many cores is
+        // where the player often is.
         swprintf_s(
-            part, value < 9.95 ? L"%s%s %.1f%%" : L"%s%s %.0f%%", text.empty() ? L"" : L" \u00b7 ", label, value);
+            part, value < 0.95 ? L"%s%s %.1f%%" : L"%s%s %.0f%%", text.empty() ? L"" : L" \u00b7 ", label, value);
         text += part;
     };
     add(L"CPU", s.cpu);
