@@ -73,8 +73,13 @@ struct Sample
     Gpu gpu;
 };
 
+// Samples in a row without hardware decoder work before frames from CPU
+// memory count as software decoding (a copy-back decoder keeps it busy).
+inline constexpr int SoftwareAfter = 3;
+
 // "CPU 0.4% · GPU 18% · decode 10%"; empty before the first full sample.
-inline std::wstring Text(const Sample& s)
+// software: the decoder engine stays idle while frames arrive in CPU memory.
+inline std::wstring Text(const Sample& s, bool software = false)
 {
     std::wstring text;
     wchar_t part[48];
@@ -92,7 +97,10 @@ inline std::wstring Text(const Sample& s)
     if (s.gpu.valid)
     {
         add(L"GPU", std::max(s.gpu.threeD, 0.0));
-        add(L"decode", s.gpu.decode);
+        if (software)
+            text += L" \u00b7 decode off (software)";
+        else
+            add(L"decode", s.gpu.decode);
         add(L"video processing", s.gpu.processing);
     }
     return text;
@@ -104,7 +112,10 @@ class Meter
     std::condition_variable wake;
     std::thread worker;
     bool active = false, stopping = false;
-    std::wstring latest;
+    Sample latest;
+    bool measured = false;
+    int decodeIdle = 0;       // samples in a row with the decoder engine idle
+    bool decoderSeen = false; // copy-back decoding: idle in a pause is no software decoding
 
     void Run()
     {
@@ -164,7 +175,12 @@ class Meter
             primed = true;
             guard.lock();
             if (!first)
-                latest = Text(sample);
+            {
+                latest = sample;
+                measured = true;
+                decodeIdle = sample.gpu.valid && sample.gpu.decode < 0.05 ? decodeIdle + 1 : 0;
+                decoderSeen = decoderSeen || sample.gpu.decode >= 0.05;
+            }
             // A rate needs two samples; the first comes quickly.
             wake.wait_for(guard, std::chrono::milliseconds(first ? 250 : 1000), [&] { return stopping || !active; });
         }
@@ -198,15 +214,20 @@ class Meter
                 return;
             active = on;
             if (!on)
-                latest.clear();
+            {
+                measured = false;
+                decodeIdle = 0;
+                decoderSeen = false;
+            }
         }
         wake.notify_all();
     }
 
-    std::wstring Latest()
+    // cpuFrames: the pictures arrive in CPU memory (Ctrl+J "Transfer").
+    std::wstring Latest(bool cpuFrames = false)
     {
         std::lock_guard guard(lock);
-        return latest;
+        return measured ? Text(latest, cpuFrames && !decoderSeen && decodeIdle >= SoftwareAfter) : std::wstring();
     }
 };
 } // namespace LoadMeter

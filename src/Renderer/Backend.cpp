@@ -1729,7 +1729,7 @@ struct PlaceboBackend::State
             row(L"Render") << value.str();
         };
         render();
-        if (const auto load = loadMeter.Latest(); !load.empty())
+        if (const auto load = loadMeter.Latest(!statisticsDirect); !load.empty())
             row(L"Load") << load;
         if (const auto* peak = renderProbe.Peak(now))
         {
