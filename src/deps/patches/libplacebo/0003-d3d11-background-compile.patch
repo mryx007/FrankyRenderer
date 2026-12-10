@@ -4,6 +4,9 @@ A pass whose shader is not in the cache fails at once while background threads
 compile it into the cache; pl_dispatch does not keep that failure, so the next
 frame finds the compiled pass. Playback draws a simpler picture meanwhile
 instead of stopping until the compiler is done. Such a failure is not logged.
+A failed intermediate pass with a fallback texture (a user hook's input)
+used to leave both that texture and an empty shader in the img; the next
+img_tex() then asserted !img->sh. It now keeps the texture alone.
 
 A dry run (pl_d3d11_discover_passes) creates every pass of a render without
 drawing, so all missing shaders are queued at once and compile in parallel,
@@ -503,3 +506,16 @@ source compiles first, so small shaders do not wait behind a large one.
  struct pl_d3d11_swapchain_params {
      // The Direct3D 11 swapchain to wrap. Optional. If NULL, libplacebo will
      // create its own swapchain using the options below. If set, all the
+--- a/src/renderer.c
++++ b/src/renderer.c
+@@ -568,7 +568,9 @@ static pl_tex _img_tex(struct pass_state *pass, struct img *img, pl_debug_tag ta
+     if (!ok) {
+         PL_ERR(rr, "%s", PL_DEF(err_msg, "Failed dispatching intermediate pass!"));
+         rr->errors |= err_enum;
+-        img->sh = pl_dispatch_begin(rr->dp);
++        // An img is either a texture or a shader: with a fallback texture
++        // (the hook's input), use that alone; else an empty shader.
++        img->sh = err_tex ? NULL : pl_dispatch_begin(rr->dp);
+         img->tex = err_tex;
+         return img->tex;
+     }

@@ -57,6 +57,7 @@ struct TonalHook
         // shadows fade from 1 to 50 nits; highlights rise from 50 to 203 nits.
         // Middle tones occupy the transition. Exposure and contrast preserve
         // RGB ratios; saturation changes chroma around source-primary luminance.
+        // The nine controls are uniforms: changing them compiles nothing.
         sprintf_s(body,
                   R"GLSL({
             vec3 lum=vec3(%.9f,%.9f,%.9f);
@@ -65,9 +66,9 @@ struct TonalHook
             w.x=1.0-smoothstep(0.004926108,0.246305419,y);
             w.z=smoothstep(0.246305419,1.0,y);
             w.y=max(1.0-w.x-w.z,0.0);
-            vec3 e=vec3(%.9f,%.9f,%.9f);
-            vec3 c=vec3(%.9f,%.9f,%.9f);
-            vec3 s=vec3(%.9f,%.9f,%.9f);
+            vec3 e=franky_tonal_exposure;
+            vec3 c=franky_tonal_contrast;
+            vec3 s=franky_tonal_saturation;
             vec3 pivots=vec3(0.049261084,0.246305419,1.0);
             float stops=dot(w,e)+dot(w*c,log2(vec3(max(y,1e-8))/pivots));
             color.rgb*=exp2(clamp(stops,-16.0,16.0));
@@ -76,21 +77,23 @@ struct TonalHook
         })GLSL",
                   double(xyz.m[1][0]),
                   double(xyz.m[1][1]),
-                  double(xyz.m[1][2]),
-                  double(s.exposure[0]),
-                  double(s.exposure[1]),
-                  double(s.exposure[2]),
-                  double(s.contrast[0]),
-                  double(s.contrast[1]),
-                  double(s.contrast[2]),
-                  double(s.saturation[0]),
-                  double(s.saturation[1]),
-                  double(s.saturation[2]));
+                  double(xyz.m[1][2]));
+        pl_shader_var variables[3] = {};
+        variables[0].var = pl_var_vec3("franky_tonal_exposure");
+        variables[0].data = s.exposure;
+        variables[1].var = pl_var_vec3("franky_tonal_contrast");
+        variables[1].data = s.contrast;
+        variables[2].var = pl_var_vec3("franky_tonal_saturation");
+        variables[2].data = s.saturation;
+        for (auto& v : variables)
+            v.dynamic = true;
         pl_shader_linearize(r.sh, &p->color);
         pl_custom_shader custom = {};
         custom.description = "HDR Shadows / Midtones / Highlights";
         custom.input = custom.output = PL_SHADER_SIG_COLOR;
         custom.body = body;
+        custom.variables = variables;
+        custom.num_variables = 3;
         custom.output_w = p->tex->params.w;
         custom.output_h = p->tex->params.h;
         r.failed = !pl_shader_custom(r.sh, &custom);
