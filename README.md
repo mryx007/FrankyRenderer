@@ -133,7 +133,6 @@ Click a preview to open the full-size image. The screenshots show example settin
 ### ![Settings and diagnostics](https://img.shields.io/badge/Settings%20and%20diagnostics-5B7290?style=for-the-badge)
 
 - Settings menu with themes and your own colours, in English, German, Japanese, Korean and Chinese (Simplified); more on Weblate.
-- The player stays usable while the menu is open; OK keeps changes, Cancel restores them.
 - Quality presets, "Measure this PC" and Custom.
 - Search, descriptions, defaults and ranges, Reset Page and Reset All.
 - A shortcut for any setting.
@@ -141,7 +140,6 @@ Click a preview to open the full-size image. The screenshots show example settin
 - Background colour and quality/performance options.
 - Ctrl+J statistics: display, video, audio, bitrate, processing and performance, Dolby Vision and HDR10+ scene brightness; on the picture or in the black bars.
 - Diagnostic log and report for bug reports.
-- Shader cache across sessions.
 
 ## Installation
 
