@@ -26,7 +26,7 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | Schatten versinken komplett, helle Wolken wirken ausgefressen. | Ebenfalls [Ausgabebereich für RGB](#general-output-rgb-output-levels) prüfen. | Bildschirm, Grafiktreiber und FrankyRenderer müssen denselben Bereich verwenden. |
 | Kinofilme ruckeln bei Kameraschwenks am 60-Hz-Fernseher. | [Anzeigemodus im Vollbild wechseln](#general-display-mode-switch-display-mode-in-fullscreen) **Ein**, [Zulässige Modi](#general-display-mode-allowed-modes) `23, 24, 50, 59, 60`. | Strg+J zeigt die neue Bildwiederholrate. Ein 23,976-fps-Film läuft dann mit 23,976 Hz. |
 | Nach dem Umschalten fehlen die ersten Sekunden, weil der Fernseher noch schwarz ist. | [Pause nach dem Wechsel](#general-display-mode-pause-after-switching-seconds) auf 3 bis 5 Sekunden. | Die Wiedergabe soll erst starten, wenn das Bild wieder da ist. |
-| Bei CinemaScope-Filmen ist die Strg+J-Statistik klein. | [Statistik über unterem Balken](#general-image-analysis-statistics-over-bottom-bar) **Ein**. | Die Statistik darf dann über den schwarzen Balken unter dem Bild reichen und muss weniger schrumpfen. |
+| Bei CinemaScope-Filmen ist die Strg+J-Statistik klein. | [Statistik über unterem Balken](#general-image-analysis-statistics-over-bottom-bar) **Ein** (Standard). | Die Statistik darf dann über den schwarzen Balken unter dem Bild reichen und muss weniger schrumpfen. |
 | Du willst sehen, ob Lichter oder Schatten abgeschnitten werden. | [Bildanalyse](#general-image-analysis-image-analysis) **Ein**, etwa mit Histogramm oder Falschfarben. | Für normales Schauen wieder ausschalten. |
 | Ein Fehler tritt auf und du willst ihn melden. | [Diagnoseprotokoll](#general-diagnostics-diagnostic-log) **Ein**, Player neu starten, Fehler nachstellen, dann [Bericht speichern](#general-diagnostics-save-report). | Der Bericht liegt danach auf dem Desktop. |
 
@@ -66,7 +66,7 @@ Die Strg+J-Statistik und die Bildanalyse erscheinen direkt im Video.
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="general-image-analysis-image-analysis"></a>**Bildanalyse** | Bei **Ein** zeigt die Bildanalyse Messbilder wie Wellenform, Histogramm oder Falschfarben über dem Video. **Aus** blendet diese Anzeige aus. |
-| <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistik über unterem Balken** | Ctrl+J darf nach unten über den schwarzen Balken unter dem Bild reichen. Aus hält die Statistik im Bild; bei vielen Zeilen wird die Schrift bei breiten Filmen dann kleiner. Die Schriftgröße ist automatisch. |
+| <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistik über unterem Balken** | Ctrl+J darf nach unten über den schwarzen Balken unter dem Bild reichen. Standardmäßig ein. Aus hält die Statistik im Bild; bei vielen Zeilen wird die Schrift bei breiten Filmen dann kleiner. Die Schriftgröße ist automatisch. |
 
 <a id="general-background-transparency"></a>
 
