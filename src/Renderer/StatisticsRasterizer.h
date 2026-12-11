@@ -36,7 +36,7 @@ class StatisticsRasterizer
         int width, height;
         uint64_t generation;
         HWND window;
-        int textScale; // percent of the automatic size
+        int sizeHeight; // the height the automatic size follows (0: height)
     };
 
     std::mutex mutex;
@@ -46,11 +46,12 @@ class StatisticsRasterizer
     std::optional<Image> ready;
     uint64_t generation = 0;
     bool stopping = false;
+    const bool fitText;
 
     // The box never shrinks and the font never grows while the view size
     // stays the same, so changing numbers and a row that comes and goes (Queue
     // while playing) do not make it jitter. Worker thread only.
-    int keptWidth = 0, keptHeight = 0, keptViewWidth = 0, keptViewHeight = 0, keptFont = 0, keptTextScale = 0;
+    int keptWidth = 0, keptHeight = 0, keptViewWidth = 0, keptViewHeight = 0, keptFont = 0, keptSizeHeight = 0;
     uint64_t keptGeneration = 0;
 
     // Statistics text markup: a line "\x01Title" is a section heading, a line
@@ -123,7 +124,7 @@ class StatisticsRasterizer
         return lines;
     }
 
-    static std::optional<Image> Draw(const Request& request, int minWidth, int minHeight, int maxFont = 0)
+    static std::optional<Image> Draw(const Request& request, int minWidth, int minHeight, int maxFont, bool fitText)
     {
         const int viewWidth = request.width, viewHeight = request.height;
         if (viewWidth <= 16 || viewHeight <= 0)
@@ -135,15 +136,16 @@ class StatisticsRasterizer
         // Sections are separated by half a line.
         const auto contentHeight = [&](int lineHeight)
         { return int(lines.size()) * lineHeight + gaps * lineHeight / 2 + 16; };
-        // 1/45 of the view height, at most 24 pixels, scaled by the setting.
-        const int automatic = std::clamp(viewHeight / 45, 10, 24);
-        int fontHeight = std::max(10, (automatic * std::clamp(request.textScale, 50, 200) + 50) / 100);
+        // 1/45 of the picture height, at most 24 pixels. The view may be
+        // taller (the black bar below the picture), which only gives the text
+        // room so it needs to shrink less.
+        int fontHeight = std::clamp((request.sizeHeight > 0 ? request.sizeHeight : viewHeight) / 45, 10, 24);
         if (maxFont > 0)
             fontHeight = std::min(fontHeight, maxFont);
         while (fontHeight > 10 && contentHeight(fontHeight + std::max(4, fontHeight / 3)) > viewHeight)
             --fontHeight;
-        const int lineHeight = fontHeight + std::max(4, fontHeight / 3),
-                  h = std::min(viewHeight, std::max(minHeight, contentHeight(lineHeight)));
+        const int lineHeight = fontHeight + std::max(4, fontHeight / 3);
+        const int fullHeight = contentHeight(lineHeight);
         // DirectWrite places glyphs at fractional positions without hinting,
         // so letter spacing and stroke weight stay even at small sizes (GDI
         // rounded every glyph to whole pixels).
@@ -205,7 +207,14 @@ class StatisticsRasterizer
                 std::max(textWidth,
                          (line.kind == Line::Kind::Row ? valueX : 0) +
                              extent(Plain(line.value), line.kind == Line::Kind::Heading ? bold.Get() : font.Get()));
-        const int w = std::min(viewWidth - 16, std::max(minWidth, int(std::ceil(textWidth)) + 24));
+        const int fullWidth = int(std::ceil(textWidth)) + 24;
+        // If the normal font still cannot fit, scale the complete layout
+        // into the bitmap so neither long rows nor bottom sections are cut.
+        const float scale =
+            fitText ? std::min({1.f, float(viewWidth - 16) / float(fullWidth), float(viewHeight) / float(fullHeight)})
+                    : 1.f;
+        const int w = std::min(viewWidth - 16, std::max(minWidth, int(std::ceil(fullWidth * scale))));
+        const int h = std::min(viewHeight, std::max(minHeight, int(std::ceil(fullHeight * scale))));
         Image image;
         image.width = w;
         image.height = h;
@@ -265,6 +274,7 @@ class StatisticsRasterizer
             target->SetTextRenderingParams(params.Get());
         Microsoft::WRL::ComPtr<ID2D1SolidColorBrush> brush;
         target->BeginDraw();
+        target->SetTransform(D2D1::Matrix3x2F::Scale(scale, scale));
         target->CreateSolidColorBrush(D2D1::ColorF(0, 0, 0), brush.GetAddressOf());
         if (!brush)
         {
@@ -280,7 +290,7 @@ class StatisticsRasterizer
         };
         const float x = 12;
         int y = 8;
-        for (size_t i = 0; i < lines.size() && y < h; ++i)
+        for (size_t i = 0; i < lines.size() && y * scale < h; ++i)
         {
             const auto& line = lines[i];
             if (line.kind == Line::Kind::Heading)
@@ -351,11 +361,11 @@ class StatisticsRasterizer
                 pending.reset();
             }
             const bool same = request->generation == keptGeneration && request->width == keptViewWidth &&
-                              request->height == keptViewHeight && request->textScale == keptTextScale;
+                              request->height == keptViewHeight && request->sizeHeight == keptSizeHeight;
             std::optional<Image> image;
             try
             {
-                image = Draw(*request, same ? keptWidth : 0, same ? keptHeight : 0, same ? keptFont : 0);
+                image = Draw(*request, same ? keptWidth : 0, same ? keptHeight : 0, same ? keptFont : 0, fitText);
             }
             catch (...)
             { /* Retain the previous overlay on allocation failure. */
@@ -368,7 +378,7 @@ class StatisticsRasterizer
                 keptViewWidth = request->width;
                 keptViewHeight = request->height;
                 keptGeneration = request->generation;
-                keptTextScale = request->textScale;
+                keptSizeHeight = request->sizeHeight;
             }
             {
                 std::lock_guard guard(mutex);
@@ -383,6 +393,8 @@ class StatisticsRasterizer
     }
 
   public:
+    explicit StatisticsRasterizer(bool fit = false) : fitText(fit) {}
+
     ~StatisticsRasterizer()
     {
         Stop();
@@ -408,7 +420,7 @@ class StatisticsRasterizer
         ready.reset();
     }
 
-    bool Submit(const std::wstring& text, int width, int height, HWND window = nullptr, int textScale = 100) noexcept
+    bool Submit(const std::wstring& text, int width, int height, HWND window = nullptr, int sizeHeight = 0) noexcept
     {
         try
         {
@@ -417,7 +429,7 @@ class StatisticsRasterizer
                 return false;
             if (!worker.joinable())
                 worker = std::thread([this] { Run(); });
-            pending = Request{text, width, height, generation, window, textScale};
+            pending = Request{text, width, height, generation, window, sizeHeight};
             wake.notify_one();
             return true;
         }

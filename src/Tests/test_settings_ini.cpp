@@ -38,7 +38,7 @@ int wmain()
         }
         original.rtxSuperResolution = TRUE;
         original.imageAnalysis = TRUE;
-        original.statisticsTextScale = 150;
+        original.statisticsOverBottomBar = FALSE;
         original.clippingProtection = TRUE;
         auto legacy = SettingsIni::Parse(
             "[FrankyRenderer]\nFormatVersion=1\n[Renderer]\nhdrMode=0\nhdrPassthrough=1\nautoHdr=1\n");
@@ -79,9 +79,11 @@ int wmain()
         Require(restored.imageAnalysis, "Image analysis flag was lost");
         // Statistics in Video Area was removed; files that still have it load.
         auto retired = text;
-        retired.insert(retired.find("[Renderer]\r\n") + 12, "maximumFramesInFlight=8\r\nstatisticsInVideo=1\r\n");
+        retired.insert(retired.find("[Renderer]\r\n") + 12,
+                       "maximumFramesInFlight=8\r\nstatisticsInVideo=1\r\nstatisticsTextScale=150\r\n");
         Require(SettingsIni::Serialize(SettingsIni::Parse(retired)) == text, "Removed setting blocked an import");
-        Require(restored.statisticsTextScale == 150, "Statistics text size was lost");
+        Require(restored.statisticsOverBottomBar == FALSE && PlaceboSettings{}.statisticsOverBottomBar,
+                "Statistics Over Bottom Bar was lost or is not on by default");
         Require(restored.useDolbyVision == FALSE && PlaceboSettings{}.useDolbyVision,
                 "Use Dolby Vision was lost or is not on by default");
         Require(restored.useHdr10Plus == FALSE && PlaceboSettings{}.useHdr10Plus,

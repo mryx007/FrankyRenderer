@@ -6,6 +6,7 @@
 // Direct2DSettingsHost.cpp after the settings model. Changes are saved at once.
 #include "Settings/ContentProfiles.h"
 #include "Settings/SettingsStore.h"
+#include "Settings/Shortcuts.h"
 #include <shlobj.h>
 #include <shobjidl.h>
 #include <memory>
@@ -103,6 +104,7 @@ inline bool Rename(const std::wstring& from, const std::wstring& to)
     g_renamedFrom = from;
     g_renamedTo = to;
     g_selectTab = to;
+    Shortcuts::g_profilesAt = 0; // its keys follow the new name at once
     ++g_version;
     return true;
 }
@@ -116,6 +118,34 @@ inline D2DControl RenameControl(const std::wstring& name)
     c.getText = [name] { return name; };
     c.setText = [name](const std::wstring& text) { return Rename(name, text); };
     c.invalidText = L"Enter a profile name that is not in use (1 to 60 characters).";
+    return c;
+}
+
+// Key field for a profile's own keys, here and on the Shortcuts page. They
+// apply at once, outside OK/Cancel, like every shortcut.
+inline D2DControl ShortcutControl(const std::wstring& name)
+{
+    D2DControl c;
+    c.name = L"Shortcut";
+    c.kind = ControlKind::Shortcut;
+    c.desc = L"Switches the playing video to this profile; pressed again, back to automatic.";
+    c.shortcut = Shortcuts::ProfileShortcut(name);
+    c.get = [name] { return float(Shortcuts::ProfileCombo(name)); };
+    c.defaultValue = [] { return 0.f; };
+    return c;
+}
+
+// Key field for Main: like a profile's, stored with the renderer's keys.
+inline D2DControl MainShortcutControl()
+{
+    constexpr int main = int(Shortcuts::Action::MainProfile);
+    D2DControl c;
+    c.name = L"Shortcut";
+    c.kind = ControlKind::Shortcut;
+    c.desc = Shortcuts::Actions[main].help;
+    c.shortcut = main;
+    c.get = [] { return float(Shortcuts::Cached()[main]); };
+    c.defaultValue = [] { return 0.f; };
     return c;
 }
 
@@ -157,6 +187,7 @@ inline void Create()
 inline void Delete(const std::wstring& name)
 {
     ContentProfiles::Remove(name);
+    Shortcuts::g_profilesAt = 0; // its keys are free at once
     ++g_version;
 }
 
@@ -276,6 +307,125 @@ DefaultCards(D2DPage& page, const std::wstring& display, const std::vector<Displ
     page.cards.push_back(std::move(card));
 }
 
+// A choice of a profile's video condition: "Any" or one of the values.
+template <class Field>
+inline D2DControl ConditionChoice(size_t index,
+                                  const wchar_t* name,
+                                  const wchar_t* desc,
+                                  const int* values,
+                                  size_t count,
+                                  const wchar_t* unit,
+                                  Field field)
+{
+    D2DControl c;
+    c.name = name;
+    c.kind = ControlKind::Choice;
+    c.desc = desc;
+    c.choices.push_back({0, L"Any", L""});
+    for (size_t i = 0; i < count; ++i)
+        c.choices.push_back({values[i], std::to_wstring(values[i]) + unit, L""});
+    c.get = [index, field] { return index < Profiles().size() ? float(Profiles()[index].*field) : 0.f; };
+    c.defaultValue = [] { return 0.f; };
+    c.set = [index, field](float v)
+    {
+        auto& profiles = Profiles();
+        if (index >= profiles.size())
+            return;
+        profiles[index].*field = int(v);
+        Save(index);
+    };
+    return c;
+}
+
+// When a profile applies besides its folders: resolution, frame rate and
+// dynamic range, decided once when a video starts.
+inline void VideoCard(D2DPage& page, size_t index, const std::wstring& tab)
+{
+    using ContentProfiles::Profile;
+    D2DCard card{L"Video", L"Applies only to videos that match. Without folders: to any such video.", {}, tab};
+    card.controls.push_back(ConditionChoice(index,
+                                            L"Lowest Resolution",
+                                            L"",
+                                            ContentProfiles::LineClasses,
+                                            std::size(ContentProfiles::LineClasses),
+                                            L"p",
+                                            &Profile::minLines));
+    card.controls.push_back(ConditionChoice(index,
+                                            L"Highest Resolution",
+                                            L"",
+                                            ContentProfiles::LineClasses,
+                                            std::size(ContentProfiles::LineClasses),
+                                            L"p",
+                                            &Profile::maxLines));
+    card.controls.push_back(ConditionChoice(index,
+                                            L"Lowest Frame Rate",
+                                            L"",
+                                            ContentProfiles::FrameRates,
+                                            std::size(ContentProfiles::FrameRates),
+                                            L"",
+                                            &Profile::minFps));
+    card.controls.push_back(ConditionChoice(index,
+                                            L"Highest Frame Rate",
+                                            L"",
+                                            ContentProfiles::FrameRates,
+                                            std::size(ContentProfiles::FrameRates),
+                                            L"",
+                                            &Profile::maxFps));
+
+    D2DControl all;
+    all.name = L"All Dynamic Ranges";
+    all.kind = ControlKind::Toggle;
+    all.get = [index] { return index < Profiles().size() && Profiles()[index].ranges.empty() ? 1.f : 0.f; };
+    all.defaultValue = [] { return 1.f; };
+    all.set = [index](float v)
+    {
+        auto& profiles = Profiles();
+        if (index >= profiles.size())
+            return;
+        if (v)
+            profiles[index].ranges.clear();
+        else if (profiles[index].ranges.empty())
+            profiles[index].ranges.assign(std::begin(ContentProfiles::RangeNames),
+                                          std::end(ContentProfiles::RangeNames));
+        Save(index);
+    };
+    card.controls.push_back(std::move(all));
+    for (const auto* range : ContentProfiles::RangeNames)
+    {
+        D2DControl one;
+        one.name = wcscmp(range, L"DV") ? range : L"Dolby Vision";
+        one.kind = ControlKind::Toggle;
+        const std::wstring id = range;
+        const auto has = [index, id]
+        {
+            const auto& list = Profiles()[index].ranges;
+            return list.empty() || std::find(list.begin(), list.end(), id) != list.end();
+        };
+        one.get = [index, has] { return index < Profiles().size() && has() ? 1.f : 0.f; };
+        one.defaultValue = [] { return 1.f; };
+        one.enabled = [index] { return index < Profiles().size() && !Profiles()[index].ranges.empty(); };
+        one.set = [index, id](float v)
+        {
+            auto& profiles = Profiles();
+            if (index >= profiles.size())
+                return;
+            auto& list = profiles[index].ranges;
+            const auto found = std::find(list.begin(), list.end(), id);
+            if (v && found == list.end())
+                list.push_back(id);
+            // At least one stays on; none would never apply.
+            else if (!v && found != list.end() && list.size() > 1)
+                list.erase(found);
+            Save(index);
+        };
+        card.controls.push_back(std::move(one));
+    }
+    page.cards.push_back(std::move(card));
+}
+
+inline void
+DisplaysCard(D2DPage& page, size_t index, const std::wstring& tab, const std::vector<DisplayProfiles::Device>& devices);
+
 // The cards of one profile, all in the tab named after it.
 inline void ProfileCards(D2DPage& page, size_t index, const std::vector<DisplayProfiles::Device>& devices)
 {
@@ -287,6 +437,7 @@ inline void ProfileCards(D2DPage& page, size_t index, const std::vector<DisplayP
     name.name = L"Name";
     name.desc = L"Up to 60 characters.";
     about.controls.push_back(std::move(name));
+    about.controls.push_back(ShortcutControl(tab));
     page.cards.push_back(std::move(about));
 
     D2DCard folders{L"Folders", L"", {}, tab};
@@ -323,7 +474,14 @@ inline void ProfileCards(D2DPage& page, size_t index, const std::vector<DisplayP
         L"Videos in these folders and their subfolders use this profile; when folders are nested, the closest one "
         L"wins."));
     page.cards.push_back(std::move(folders));
+    DisplaysCard(page, index, tab, devices);
+    VideoCard(page, index, tab);
+}
 
+// The displays a profile applies on.
+inline void
+DisplaysCard(D2DPage& page, size_t index, const std::wstring& tab, const std::vector<DisplayProfiles::Device>& devices)
+{
     if (devices.empty())
         return;
     D2DCard displays{L"Displays", L"", {}, tab};
@@ -395,6 +553,11 @@ inline D2DPage Build(const PlaceboSettings& settings)
     D2DPage page{L"Profiles", L"\xE8B7", L"Profiles", L"Different settings for videos from chosen folders.", {}};
     if (!devices.empty())
         DefaultCards(page, display, devices);
+    {
+        D2DCard main{L"Profile", L"", {}, DefaultTab};
+        main.controls.push_back(MainShortcutControl());
+        page.cards.push_back(std::move(main));
+    }
     SettingsFileCard(page);
     for (size_t i = 0; i < profiles.size(); ++i)
         ProfileCards(page, i, devices);

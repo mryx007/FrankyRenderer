@@ -59,7 +59,7 @@ template <class F> void Visit(PlaceboSettings& s, F field)
     INI_FIELD(useDolbyVision);
     INI_FIELD(useHdr10Plus);
     INI_FIELD(imageAnalysis);
-    INI_FIELD(statisticsTextScale);
+    INI_FIELD(statisticsOverBottomBar);
     INI_FIELD(sharpenStrength);
     INI_FIELD(smoothMotion);
     INI_FIELD(outputLevels);
@@ -366,7 +366,8 @@ inline PlaceboSettings Parse(const std::string& text)
         throw std::runtime_error("Unsupported settings file version.");
     entries.erase(version);
     // Settings that no longer exist; older files still load.
-    for (const char* retired : {"statisticsInVideo", "displayGamma", "sdrGamma", "maximumFramesInFlight"})
+    for (const char* retired :
+         {"statisticsInVideo", "displayGamma", "sdrGamma", "maximumFramesInFlight", "statisticsTextScale"})
         entries.erase({"Renderer", retired});
     PlaceboSettings candidate;
     Visit(candidate,
@@ -399,6 +400,7 @@ inline PlaceboSettings Parse(const std::string& text)
                       candidate.peakDetect,
                       candidate.showClipping,
                       candidate.imageAnalysis,
+                      candidate.statisticsOverBottomBar,
                       candidate.colorAdjustment,
                       candidate.allowDelayedPeak,
                       candidate.shaderAutoOrder})

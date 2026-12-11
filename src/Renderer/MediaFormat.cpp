@@ -271,6 +271,14 @@ HRESULT ParseFormat(const AM_MEDIA_TYPE& type, MediaFormat& out)
         next.frame.aspectX = next.source.right - next.source.left;
         next.frame.aspectY = next.source.bottom - next.source.top;
     }
+    // Rows wider than the picture (our 64-byte row request, issue #70) keep
+    // their pitch, but the picture ends at rcSource: a shader that writes the
+    // output size (RAVU Zoom) scaled the padding too and left the main
+    // scaler a stretch to do (issue #79).
+    const int chroma = (1 << layout.chromaX) - 1;
+    const int visible = (int(next.source.right) + chroma) & ~chroma;
+    if (visible < next.frame.width)
+        next.frame.width = visible;
     auto& frame = next.frame;
     frame.color.primaries = frame.height <= 576
                                 ? (frame.height <= 480 ? PL_COLOR_PRIM_BT_601_525 : PL_COLOR_PRIM_BT_601_625)
@@ -559,6 +567,7 @@ HdrSideDataStatus ReadHdrSideData(IMediaSample* sample, VideoFrame& frame, bool 
     frame.dovi.reset();
     frame.dvSource = {};
     frame.dvLayered = false;
+    frame.hdr10Plus = false;
     HdrSideDataStatus status;
     Microsoft::WRL::ComPtr<IMediaSideData> side;
     status.interfaceResult = sample->QueryInterface(IID_PPV_ARGS(&side));
@@ -617,6 +626,7 @@ HdrSideDataStatus ReadHdrSideData(IMediaSample* sample, VideoFrame& frame, bool 
             hdr.itu_t_t35_country_code = 0xb5;
             std::memcpy(reinterpret_cast<BYTE*>(&hdr) + offset, data, size);
             status.dynamic = MapDynamicHdr(hdr, frame.color.hdr);
+            frame.hdr10Plus = status.dynamic;
         }
         if (!status.dynamic)
             status.dynamicResult = E_INVALIDARG;

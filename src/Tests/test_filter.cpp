@@ -8,11 +8,13 @@
 #include "Settings/SettingsChoices.h"
 #include "UI/LegacyPropertyPages.h"
 #include "Renderer/StatisticsKey.h"
+#include "Settings/ContentProfiles.h"
 #include <commctrl.h>
 #include "DirectShow/Include/FilterInterfaces.h"
 #include "DirectShow/Include/ISubRender11.h"
 #include "DirectShow/Include/SubRenderIntf.h"
 #include <atomic>
+#include <climits>
 #include <thread>
 #include <d3d11.h>
 #include <d3d9.h>
@@ -93,6 +95,7 @@ static bool interlacedTest = false, bottomFirst = false, weaveTest = false, eosT
 // Broadcast TV (issue 24): the decoder's per-picture flags change while
 // playing. 1 = alternate woven and field pictures, 2 = alternate field order.
 static int mixedFields = 0;
+static std::atomic<bool> unevenDurations = false;
 static bool flushRaceTest = false, rtxTest = false, rtxHdrTest = false;
 static bool frameStepTest = false;
 // A decoder that is fast enough on average but takes 250 ms longer for every
@@ -103,6 +106,7 @@ static bool hiccupTest = false, smallQueues = false, queueChangeTest = false;
 // arrive seconds apart. The pattern source sends two frames while playing,
 // then one every SparseFrame.
 static bool sparseTest = false;
+static bool profileKeyTest = false;
 constexpr REFERENCE_TIME SparseFrame = 80000000;
 static std::atomic<bool> blockSampleTime = false;
 static HANDLE sampleTimeEntered = nullptr, sampleTimeRelease = nullptr;
@@ -479,6 +483,9 @@ class SubtitleProbe final : public ISubRender11Callback
   public:
     unsigned attached = 0, detached = 0, drawn = 0;
     bool empty = false;
+    // The frame duration given with each call, of which MPC-HC shows
+    // 1e7 / duration as the frame rate in its status bar.
+    std::atomic<REFERENCE_TIME> shortest = LLONG_MAX, longest = 0;
 
     STDMETHODIMP QueryInterface(REFIID id, void** out) override
     {
@@ -550,10 +557,13 @@ class SubtitleProbe final : public ISubRender11Callback
         return device->CreateSamplerState(&sample, &sampler);
     }
 
-    STDMETHODIMP Render11(REFERENCE_TIME, REFERENCE_TIME, REFERENCE_TIME, RECT, RECT, RECT, double, int, DWORD) override
+    STDMETHODIMP
+    Render11(REFERENCE_TIME, REFERENCE_TIME, REFERENCE_TIME atpf, RECT, RECT, RECT, double, int, DWORD) override
     {
         if (!device)
             return E_UNEXPECTED;
+        shortest = std::min(shortest.load(), atpf);
+        longest = std::max(longest.load(), atpf);
         if (empty)
             return E_FAIL; // MPC-BE returns this when no subtitle is active.
         ComPtr<ID3D11DeviceContext> context;
@@ -824,6 +834,9 @@ class PatternStream final : public CSourceStream
                                : index < 2 ? index * 333333LL
                                            : (index - 1) * SparseFrame,
                        stop = start + (mixedFields == 3 ? 166666 : 333333);
+        // Durations as with millisecond time stamps (33/34 ms).
+        if (unevenDurations)
+            stop = start + (index % 2 ? 330000 : 340000);
         sample->SetTime(&start, &stop);
         sample->SetSyncPoint(TRUE);
         sample->SetActualDataLength(SampleBytes());
@@ -1118,6 +1131,8 @@ int wmain(int argc, wchar_t** argv)
             queueChangeTest = true;
         if (wcscmp(argv[i], L"--sparse") == 0)
             sparseTest = true;
+        if (wcscmp(argv[i], L"--profile-key") == 0)
+            profileKeyTest = true;
         if (wcscmp(argv[i], L"--flush-race") == 0)
             flushRaceTest = true;
         if (wcscmp(argv[i], L"--sharpen") == 0)
@@ -1533,6 +1548,75 @@ int wmain(int argc, wchar_t** argv)
         Check(config->GetStatus(&status), "status");
     } while (status.rendered < (sparseTest ? 2u : 5u) && SUCCEEDED(sourceFailure.load()) &&
              GetTickCount() - start < 10000);
+    if (profileKeyTest)
+    {
+        // A profile's own key switches the playing video to it, pressed
+        // again back to automatic. The key arrives as in the player: a
+        // key press in the video window, looked up by the renderer.
+        auto pump = [](DWORD ms)
+        {
+            const DWORD until = GetTickCount() + ms;
+            do
+            {
+                MSG msg;
+                while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+                {
+                    TranslateMessage(&msg);
+                    DispatchMessageW(&msg);
+                }
+                Sleep(5);
+            } while (GetTickCount() < until);
+        };
+        auto profileRow = [&]
+        {
+            void* data = nullptr;
+            unsigned size = 0;
+            if (FAILED(hostConfig->Flt_GetBin("statsText", &data, &size)) || !data)
+                return std::wstring();
+            std::wstring text(static_cast<const wchar_t*>(data), size / sizeof(wchar_t));
+            LocalFree(data);
+            const auto at = text.find(L"Profile");
+            return at == std::wstring::npos ? std::wstring() : text.substr(at, text.find(L'\n', at) - at);
+        };
+        const HWND video = FindWindowExW(ownerWindow.handle, nullptr, L"PlaceboRendererVideoWindow", nullptr);
+        Check(video ? S_OK : E_FAIL, "video window");
+        Check(hostConfig->Flt_SetBool("statsEnable", true), "statistics on");
+        ContentProfiles::Profile anime;
+        anime.name = L"Anime";
+        anime.folders = {L"Z:\\No Such Folder"};
+        Check(ContentProfiles::Save(anime) && Shortcuts::AssignProfile(L"Anime", VK_F7) < 0 ? S_OK : E_FAIL,
+              "profile with its own key");
+        pump(1100); // the renderer reads keys at most once a second
+        const auto before = profileRow();
+        PostMessageW(video, WM_KEYDOWN, VK_F7, 1);
+        pump(700);
+        const auto chosen = profileRow();
+        PostMessageW(video, WM_KEYDOWN, VK_F7, 1);
+        pump(700);
+        const auto back = profileRow();
+        // Main's key: Main for this file, pressed again automatic.
+        Check(Shortcuts::Assign(Shortcuts::Action::MainProfile, VK_F8) < 0 ? S_OK : E_FAIL, "Main's own key");
+        pump(1100);
+        PostMessageW(video, WM_KEYDOWN, VK_F8, 1);
+        pump(700);
+        const auto mainRow = profileRow();
+        PostMessageW(video, WM_KEYDOWN, VK_F8, 1);
+        pump(700);
+        const auto automatic = profileRow();
+        const bool ok =
+            before.find(L"Anime") == std::wstring::npos && chosen.find(L"Anime (shortcut)") != std::wstring::npos &&
+            back.find(L"Anime") == std::wstring::npos && mainRow.find(L"Main (shortcut)") != std::wstring::npos &&
+            automatic.find(L"(shortcut)") == std::wstring::npos;
+        printf("%s profile key: \"%ls\" -> \"%ls\" -> \"%ls\"; Main key: \"%ls\" -> \"%ls\"\n",
+               ok ? "PASS" : "FAIL",
+               before.c_str(),
+               chosen.c_str(),
+               back.c_str(),
+               mainRow.c_str(),
+               automatic.c_str());
+        control->Stop();
+        return ok ? 0 : 68;
+    }
     if (sparseTest)
     {
         // Issue 54: between frames seconds apart, a resize, Ctrl+J and the
@@ -2190,6 +2274,19 @@ int wmain(int argc, wchar_t** argv)
     Check(hostConfig->Flt_GetDouble("placeboStatsPresentCpuMs", &presentMs), "present CPU measurement");
     if (renderMs < 0 || presentMs < 0)
         exit(105);
+    // The paused picture lasts 33 or 34 ms (issue 83 check below): play on
+    // until the queued pictures with even durations are shown.
+    unevenDurations = true;
+    for (const DWORD until = GetTickCount() + 1000; GetTickCount() < until;)
+    {
+        MSG msg;
+        while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+        {
+            TranslateMessage(&msg);
+            DispatchMessageW(&msg);
+        }
+        Sleep(5);
+    }
     Check(control->Pause(), "pause");
     OAFilterState paused;
     Check(control->GetState(3000, &paused), "paused state");
@@ -2347,6 +2444,19 @@ int wmain(int argc, wchar_t** argv)
                probe->attached,
                probe->drawn);
         return 5;
+    }
+    {
+        // The paused picture lasts 33 or 34 ms (millisecond time stamps):
+        // the player still gets the stream's frame duration, so MPC-HC shows
+        // a steady frame rate (issue 83).
+        printf("Subtitle frame duration: %lld..%lld\n", probe->shortest.load(), probe->longest.load());
+        if (probe->shortest.load() != 333333 || probe->longest.load() != 333333)
+        {
+            puts("FAIL subtitle callback frame duration follows single pictures (issue 83)");
+            return 11;
+        }
+        puts("PASS subtitle callback gets the stream's frame duration (MPC-HC status bar fps)");
+        unevenDurations = false;
     }
     {
         // XySubFilter-style subtitle renderer together with the player's own subtitles.
@@ -2573,7 +2683,8 @@ int wmain(int argc, wchar_t** argv)
                 DispatchMessageW(&msg);
             }
             Check(config->GetStatus(&status), "reconnect status");
-        } while (status.rendered < beforeFrames + 5 && GetTickCount() - deadline < 5000);
+            // The first GPU NV12 picture takes about 5 s with AddressSanitizer.
+        } while (status.rendered < beforeFrames + 5 && GetTickCount() - deadline < 15000);
         if (phase == 0)
         {
             // VapourSynth Filter reconnects while playing and stops the video

@@ -6,19 +6,30 @@
 //   [Settings\Profiles\Anime]
 //   Folders="D:\Anime;E:\Serien\Anime"
 //   Monitors="<display profile id>;<display profile id>"
+//   Resolution="1080-2160"   (lines; 0 = open end)
+//   FrameRate="0-30"
+//   Ranges="SDR;HDR10+"
+//   Shortcut=<key combination, see Settings/Shortcuts.h>
 //   Renderer.smoothMotion=0
 //
 // A profile only stores what differs from the display's normal settings
-// ("Main"), as "Section.key" lines of the settings backup. The folder
-// decides: a folder belongs to one profile, includes its subfolders, and the
-// folder closest to the file wins. Without monitors the profile applies on
-// every display, otherwise only on the listed ones. While the menu shows
-// another profile, the playing video previews it.
+// ("Main"), as "Section.key" lines of the settings backup. A profile applies
+// to videos that meet all its conditions: in one of its folders (subfolders
+// included), in its resolution and frame rate range and of one of its dynamic
+// ranges. Without folders it applies wherever the other conditions hold; with
+// no condition at all it applies nowhere. Among matching profiles the closest
+// folder wins, then the one with more conditions, then the first tab. Without
+// monitors the profile applies on every display, otherwise only on the listed
+// ones. The renderer decides once per file, before the first picture. While
+// the menu shows another profile, the playing video previews it.
 #include "Settings/SettingsIni.h"
 #include "Settings/QualityPresets.h"
 #include "Settings/SettingsStore.h"
 #include <filesystem>
 #include <fstream>
+#include <algorithm>
+#include <cmath>
+#include <cstring>
 #include <iterator>
 #include <map>
 #include <mutex>
@@ -31,8 +42,107 @@ struct Profile
 {
     std::wstring name;
     std::vector<std::wstring> folders, monitors;
+    // Video conditions; 0 and empty mean any.
+    int minLines = 0, maxLines = 0, minFps = 0, maxFps = 0;
+    std::vector<std::wstring> ranges;
     SettingsIni::Entries overrides;
+    // Keys that switch the playing video to this profile (Shortcuts::Combo);
+    // 0 = none. Set with SetShortcut; Save keeps the stored one.
+    DWORD shortcut = 0;
 };
+
+// Dynamic ranges a profile can ask for, as stored.
+inline constexpr const wchar_t* RangeNames[] = {L"SDR", L"HDR10", L"HDR10+", L"HLG", L"DV"};
+// Resolution classes in lines, and frame rates, the menu offers.
+inline constexpr int LineClasses[] = {480, 576, 720, 1080, 1440, 2160, 4320};
+inline constexpr int FrameRates[] = {24, 25, 30, 50, 60, 120};
+
+// What the video conditions look at, known before the first picture; 0 and
+// empty mean unknown, which no condition accepts. A file can carry several
+// dynamic ranges, e.g. Dolby Vision on an HDR10+ base layer; the first is the
+// one shown.
+struct Video
+{
+    int lines = 0, fps = 0;
+    std::vector<std::wstring> ranges;
+};
+
+// Whether the profile lists the range the video shows (its first one).
+inline bool MatchesShownRange(const Profile& profile, const Video& video)
+{
+    return !video.ranges.empty() &&
+           std::find(profile.ranges.begin(), profile.ranges.end(), video.ranges.front()) != profile.ranges.end();
+}
+
+// The resolution class closest to the picture: 1920x800 is 1080p, 4096x2160
+// and 1440x1080 too keep their height's class.
+inline int LineClass(int width, int height)
+{
+    if (width <= 0 || height <= 0)
+        return 0;
+    const double lines = std::max(double(height), width * 9.0 / 16.0);
+    int best = LineClasses[0];
+    for (const int value : LineClasses)
+        if (std::abs(std::log(lines / value)) < std::abs(std::log(lines / best)))
+            best = value;
+    return best;
+}
+
+// 23.976 counts as 24, 59.94 as 60.
+inline int FrameRateClass(long long averageDuration)
+{
+    return averageDuration > 0 ? int(std::lround(1e7 / double(averageDuration))) : 0;
+}
+
+inline bool HasVideoConditions(const Profile& profile)
+{
+    return profile.minLines || profile.maxLines || profile.minFps || profile.maxFps || !profile.ranges.empty();
+}
+
+// Whether HDR10 and HDR10+ lead to different profiles, so HDR10+ must be
+// known before the decision.
+inline bool SeparatesHdr10Plus(const std::vector<Profile>& profiles)
+{
+    for (const auto& profile : profiles)
+    {
+        const auto has = [&](const wchar_t* name)
+        { return std::find(profile.ranges.begin(), profile.ranges.end(), name) != profile.ranges.end(); };
+        if (has(L"HDR10") != has(L"HDR10+"))
+            return true;
+    }
+    return false;
+}
+
+inline bool MatchesVideo(const Profile& profile, const Video& video)
+{
+    const auto within = [](int value, int low, int high)
+    { return (!low && !high) || (value > 0 && (!low || value >= low) && (!high || value <= high)); };
+    if (!within(video.lines, profile.minLines, profile.maxLines) || !within(video.fps, profile.minFps, profile.maxFps))
+        return false;
+    if (profile.ranges.empty())
+        return true;
+    for (const auto& range : video.ranges)
+        if (std::find(profile.ranges.begin(), profile.ranges.end(), range) != profile.ranges.end())
+            return true;
+    return false;
+}
+
+inline std::wstring JoinRange(int low, int high)
+{
+    return low || high ? std::to_wstring(low) + L"-" + std::to_wstring(high) : L"";
+}
+
+inline void SplitRange(const std::wstring& text, int& low, int& high)
+{
+    low = high = 0;
+    const auto dash = text.find(L'-');
+    if (dash == std::wstring::npos)
+        return;
+    low = std::clamp(_wtoi(text.substr(0, dash).c_str()), 0, 100000);
+    high = std::clamp(_wtoi(text.substr(dash + 1).c_str()), 0, 100000);
+    if (low && high && low > high)
+        std::swap(low, high);
+}
 
 // The normal settings ("Main") in the menu and in a forced choice.
 inline constexpr const wchar_t* DefaultName = L"Main";
@@ -128,12 +238,26 @@ inline SettingsStore::Value Text(const std::wstring& text)
     return {REG_SZ, std::vector<BYTE>(bytes, bytes + (text.size() + 1) * sizeof(wchar_t))};
 }
 
+inline SettingsStore::Value Number(DWORD value)
+{
+    const auto bytes = reinterpret_cast<const BYTE*>(&value);
+    return {REG_DWORD, std::vector<BYTE>(bytes, bytes + sizeof(value))};
+}
+
 // Writes the profile as it is, replacing what was stored under its name.
 inline bool Store(const Profile& profile)
 {
     SettingsStore::Node node;
     node.values[L"Folders"] = Text(JoinList(profile.folders));
     node.values[L"Monitors"] = Text(JoinList(profile.monitors));
+    if (const auto lines = JoinRange(profile.minLines, profile.maxLines); !lines.empty())
+        node.values[L"Resolution"] = Text(lines);
+    if (const auto fps = JoinRange(profile.minFps, profile.maxFps); !fps.empty())
+        node.values[L"FrameRate"] = Text(fps);
+    if (!profile.ranges.empty())
+        node.values[L"Ranges"] = Text(JoinList(profile.ranges));
+    if (profile.shortcut)
+        node.values[L"Shortcut"] = Number(profile.shortcut);
     if (!profile.overrides.empty())
     {
         const auto text = SettingsIni::JoinEntries(profile.overrides);
@@ -205,6 +329,18 @@ inline std::vector<Profile> Load()
                 profile.folders = SplitList(text);
             else if (!_wcsicmp(value.c_str(), L"Monitors") && SettingsStore::PlainString(data, text))
                 profile.monitors = SplitList(text);
+            else if (!_wcsicmp(value.c_str(), L"Resolution") && SettingsStore::PlainString(data, text))
+                SplitRange(text, profile.minLines, profile.maxLines);
+            else if (!_wcsicmp(value.c_str(), L"FrameRate") && SettingsStore::PlainString(data, text))
+                SplitRange(text, profile.minFps, profile.maxFps);
+            else if (!_wcsicmp(value.c_str(), L"Shortcut") && data.type == REG_DWORD &&
+                     data.data.size() == sizeof(DWORD))
+                memcpy(&profile.shortcut, data.data.data(), sizeof(DWORD));
+            else if (!_wcsicmp(value.c_str(), L"Ranges") && SettingsStore::PlainString(data, text))
+                for (const auto& range : SplitList(text))
+                    for (const auto* known : RangeNames)
+                        if (!_wcsicmp(range.c_str(), known))
+                            profile.ranges.push_back(known);
         }
         profiles.push_back(std::move(profile));
     }
@@ -222,10 +358,36 @@ inline const Profile* Find(const std::vector<Profile>& profiles, const std::wstr
     return nullptr;
 }
 
+inline DWORD StoredShortcut(const std::wstring& name)
+{
+    DWORD value = 0, size = sizeof(value), type = 0;
+    return SettingsStore::At(KeyPath() + L"\\" + name).Query(L"Shortcut", &type, &value, &size) == ERROR_SUCCESS &&
+                   type == REG_DWORD && size == sizeof(value)
+               ? value
+               : 0;
+}
+
+// Saves folders, displays, conditions and settings; the shortcut stays as
+// stored, since a copy loaded earlier may not know a key set since then.
 inline bool Save(const Profile& profile)
 {
     MoveOldFiles();
-    return Store(profile);
+    auto saved = profile;
+    saved.shortcut = StoredShortcut(profile.name);
+    return Store(saved);
+}
+
+// Gives a profile its keys (0 removes them); false when it does not exist.
+inline bool SetShortcut(const std::wstring& name, DWORD combo)
+{
+    const auto profiles = Load();
+    const auto found = std::find_if(
+        profiles.begin(), profiles.end(), [&](const Profile& p) { return !_wcsicmp(p.name.c_str(), name.c_str()); });
+    if (found == profiles.end())
+        return false;
+    auto changed = *found;
+    changed.shortcut = combo;
+    return Store(changed);
 }
 
 inline bool Remove(const std::wstring& name)
@@ -242,14 +404,17 @@ inline bool Rename(Profile& profile, const std::wstring& to)
     auto renamed = profile;
     const auto stored = Load();
     if (const auto* current = Find(stored, profile.name))
+    {
         renamed.overrides = current->overrides;
+        renamed.shortcut = current->shortcut;
+    }
     renamed.name = to;
     {
         SettingsStore::Batch batch;
         // Only the case changes: saving under the new name replaces it.
         if (_wcsicmp(profile.name.c_str(), to.c_str()) && !Remove(profile.name))
             return false;
-        if (!Save(renamed))
+        if (!Store(renamed))
             return false;
     }
     profile = renamed;
@@ -266,26 +431,48 @@ inline bool AllowsDisplay(const Profile& profile, const std::wstring& display)
     return false;
 }
 
-// The profile whose folder is closest to the file, or nullptr. On a display
-// the profile does not allow, the normal settings apply.
-inline const Profile*
-Match(const std::vector<Profile>& profiles, const std::wstring& file, const std::wstring& display = {})
+// The profile for the file and video, or nullptr: of those whose conditions
+// all hold, the one with the closest folder, then with more conditions, then
+// one that lists the range shown over one that matched another range of the
+// file, then the first. Profiles the display does not allow are left out.
+inline const Profile* Match(const std::vector<Profile>& profiles,
+                            const std::wstring& file,
+                            const std::wstring& display = {},
+                            const Video& video = {})
 {
-    if (file.empty())
-        return nullptr;
-    auto path = FolderKey(file);
-    path.pop_back(); // a file, not a folder
+    std::wstring path;
+    if (!file.empty())
+    {
+        path = FolderKey(file);
+        path.pop_back(); // a file, not a folder
+    }
     const Profile* best = nullptr;
     size_t bestLength = 0;
+    int bestCount = -1;
+    bool bestShown = false;
     for (const auto& profile : profiles)
+    {
+        size_t length = 0;
         for (const auto& entry : profile.folders)
             if (const auto folder = FolderKey(entry);
-                folder.size() > bestLength && path.size() > folder.size() && !path.compare(0, folder.size(), folder))
-            {
-                best = &profile;
-                bestLength = folder.size();
-            }
-    return best && AllowsDisplay(*best, display) ? best : nullptr;
+                folder.size() > length && path.size() > folder.size() && !path.compare(0, folder.size(), folder))
+                length = folder.size();
+        if ((!profile.folders.empty() && !length) || (profile.folders.empty() && !HasVideoConditions(profile)) ||
+            !MatchesVideo(profile, video) || !AllowsDisplay(profile, display))
+            continue;
+        const int count =
+            !!(profile.minLines || profile.maxLines) + !!(profile.minFps || profile.maxFps) + !profile.ranges.empty();
+        const bool shown = MatchesShownRange(profile, video);
+        if (length > bestLength || (length == bestLength && count > bestCount) ||
+            (length == bestLength && count == bestCount && shown && !bestShown))
+        {
+            best = &profile;
+            bestLength = length;
+            bestCount = count;
+            bestShown = shown;
+        }
+    }
+    return best;
 }
 
 // The profile that already holds this folder, if any (a folder belongs to one).
@@ -306,20 +493,27 @@ inline SettingsStore::Node Capture()
     return SettingsStore::Subtree(KeyPath());
 }
 
+// Puts the profiles back as captured. Keys apply at once, outside OK/Cancel:
+// a profile that is still there keeps the keys it has now.
 inline void Restore(const SettingsStore::Node& profiles)
 {
-    SettingsStore::ReplaceSubtree(KeyPath(), profiles);
+    auto restored = profiles;
+    for (auto& [name, node] : restored.keys)
+    {
+        node.values.erase(L"Shortcut");
+        if (const DWORD keys = StoredShortcut(name))
+            node.values[L"Shortcut"] = Number(keys);
+    }
+    SettingsStore::ReplaceSubtree(KeyPath(), restored);
 }
 
-// The profile for a file on a display: the one the menu previews (a profile
-// name or DefaultName), else by folder.
-inline const Profile* Resolve(const std::vector<Profile>& profiles,
-                              const std::wstring& preview,
-                              const std::wstring& file,
-                              const std::wstring& display)
+// The profile for the playing file: the one the menu previews (a profile
+// name or DefaultName), else the automatic one.
+inline const Profile*
+Resolve(const std::vector<Profile>& profiles, const std::wstring& preview, const Profile* automatic)
 {
     if (preview.empty())
-        return Match(profiles, file, display);
+        return automatic;
     return _wcsicmp(preview.c_str(), DefaultName) ? Find(profiles, preview) : nullptr;
 }
 

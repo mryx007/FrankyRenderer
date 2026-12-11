@@ -1,7 +1,9 @@
 #include "Settings/Settings.h"
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <limits>
+#include <vector>
 
 static void Check(bool ok, const char* what)
 {
@@ -162,4 +164,68 @@ int main()
     Check(FAILED(backend.SetSettings(bad)), "reject out of range");
     printf(
         "PASS HDR tonal grading: 9 controls, SDR/HDR targets, neutral identity, isolated highlights, SDR bypass, persistence, validation\n");
+
+    // Issue #85: 4K HDR shown smaller with SSimDownscaler, tone controls
+    // switched on and changed during playback. The grading pass is still
+    // compiling in the background when it first runs; SSimDownscaler then
+    // needs its output as a texture, and libplacebo's fallback left both a
+    // texture and a shader (assertion !img->sh, the player closed).
+    {
+        int ssim = 0;
+        while (ssim < ShaderCount && strcmp(ShaderCatalog[ssim].file, "SSimDownscaler_RT.glsl"))
+            ++ssim;
+        Check(ssim < ShaderCount, "SSimDownscaler listed");
+        WNDCLASSW wc = {};
+        wc.lpfnWndProc = DefWindowProcW;
+        wc.hInstance = GetModuleHandleW(nullptr);
+        wc.lpszClassName = L"FrankyTonalPlaybackTest";
+        RegisterClassW(&wc);
+        HWND window = CreateWindowExW(0,
+                                      wc.lpszClassName,
+                                      L"Tonal playback",
+                                      WS_POPUP,
+                                      0,
+                                      0,
+                                      1920,
+                                      1080,
+                                      nullptr,
+                                      nullptr,
+                                      wc.hInstance,
+                                      nullptr);
+        Check(window != nullptr, "hidden test window");
+        PlaceboBackend player;
+        RenderSettings p;
+        p.userShaders.shaders[ssim].enabled = 1;
+        Check(SUCCEEDED(player.SetSettings(p)), "playback settings");
+        Check(SUCCEEDED(player.SetWindow(window)), "window");
+        Check(player.EnsureDevice() != nullptr, "device");
+        player.SetGeometry(RECT{0, 0, 3840, 2160}, RECT{0, 0, 1920, 1080});
+        VideoFrame big;
+        big.width = 3840;
+        big.height = 2160;
+        big.stride = 3840 * 2;
+        big.format = PixelFormat::P010;
+        big.matrix = PL_COLOR_SYSTEM_BT_2020_NC;
+        big.color = pl_color_space_hdr10;
+        big.color.hdr.max_luma = 1000;
+        std::vector<uint16_t> picture(size_t(3840) * 2160 * 3 / 2, 512 << 6);
+        for (size_t i = 0; i < size_t(3840) * 2160; i++)
+            picture[i] = uint16_t((64 + i * 13 % 876) << 6);
+        for (int i = 0; i < 300; i++)
+        {
+            if (i > 30 && i % 5 == 0)
+            {
+                p.tonal.exposure[0] = float((i / 5) % 20) * .01f + .01f;
+                p.tonal.contrast[1] = i % 40 < 20 ? .1f : 0.f;
+                Check(SUCCEEDED(player.SetSettings(p)), "live tone controls");
+            }
+            Check(SUCCEEDED(player.Upload(big, reinterpret_cast<const uint8_t*>(picture.data()), picture.size() * 2)),
+                  "upload 4K HDR");
+            player.Present();
+            Sleep(10);
+        }
+        player.SetWindow(nullptr);
+        DestroyWindow(window);
+    }
+    puts("PASS tone controls changed during playback with SSimDownscaler (issue #85)");
 }

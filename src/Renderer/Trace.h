@@ -137,13 +137,14 @@ inline void Trace(const char* format, ...)
     SYSTEMTIME now;
     GetLocalTime(&now);
     fprintf(file,
-            "%04u-%02u-%02u %02u:%02u:%02u PID=%lu ",
+            "%04u-%02u-%02u %02u:%02u:%02u.%03u PID=%lu ",
             now.wYear,
             now.wMonth,
             now.wDay,
             now.wHour,
             now.wMinute,
             now.wSecond,
+            now.wMilliseconds,
             GetCurrentProcessId());
     va_list args;
     va_start(args, format);

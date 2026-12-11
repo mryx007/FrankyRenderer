@@ -15,3 +15,4 @@ releases/
 src/deps/lavffmpeg/
 
 promotion/
+src/deps/lavfilters/

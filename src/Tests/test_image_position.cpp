@@ -40,6 +40,57 @@ int main(int argc, char** argv)
         AlignImageVertically(bottom, source, active, angle, 2, 160);
         Require(bottom.y0 == 0 && bottom.y1 == 108, "top alignment does not resize");
     }
+    {
+        PlaceboBackend scope;
+        RenderSettings defaults;
+        defaults.peakDetect = defaults.colorAdjustment = false;
+        defaults.ditherMethod = 3;
+        defaults.statisticsOverBottomBar = false; // inside the picture: never over the encoded bars
+        Require(SUCCEEDED(scope.SetSettings(defaults)), "scope playback with regular crop options disabled");
+        constexpr int w = 640, h = 360, top = 48, bottom = h - top;
+        VideoFrame frame;
+        frame.width = frame.stride = w;
+        frame.height = h;
+        frame.aspectX = 16;
+        frame.aspectY = 9;
+        frame.color = pl_color_space_bt709;
+        std::vector<uint8_t> source(w * h * 3 / 2, 128);
+        std::fill(source.begin(), source.begin() + w * h, uint8_t(16));
+        std::fill(source.begin() + w * top, source.begin() + w * bottom, uint8_t(110));
+        Require(SUCCEEDED(scope.Upload(frame, source.data(), source.size())), "upload letterboxed scope video");
+        std::vector<uint8_t> baseline, pixels;
+        Require(SUCCEEDED(scope.RenderOffscreen(w, h, baseline)), "scope playback without statistics");
+        Require(!scope.BlackBars().measured, "scope analysis is off until statistics appear");
+        scope.ShowStatistics(true);
+        const auto until = GetTickCount64() + 5000;
+        bool visible = false;
+        do
+        {
+            Require(SUCCEEDED(scope.RenderOffscreen(w, h, pixels)), "scope playback with statistics");
+            if (scope.BlackBars().measured)
+            {
+                int first = h, last = -1;
+                for (int y = 0; y < h; ++y)
+                {
+                    const auto from = size_t(y) * w * 4;
+                    if (!std::equal(pixels.begin() + from, pixels.begin() + from + w * 4, baseline.begin() + from))
+                    {
+                        first = std::min(first, y);
+                        last = y;
+                    }
+                }
+                // The detector uses a small safety margin around the content.
+                visible = first >= top - 4 && first < top + 8 && last > top && last < bottom + 4;
+            }
+            if (!visible)
+                std::this_thread::sleep_for(std::chrono::milliseconds(15));
+        } while (!visible && GetTickCount64() < until);
+        Require(visible, "Ctrl+J follows the detected bounds without zooming or drawing over the encoded bars");
+        scope.ShowStatistics(false);
+        Require(SUCCEEDED(scope.RenderOffscreen(w, h, pixels)) && pixels == baseline,
+                "disabling Ctrl+J restores the identical video frame");
+        puts("PASS active picture scope statistics");
+    }
     PlaceboBackend backend;
     RenderSettings settings;
     settings.peakDetect = settings.colorAdjustment = false;

@@ -1,0 +1,9 @@
+[
+  {
+    "package": "LAV Filters 0.83 x64 (portable)",
+    "use": "Local file playback checks only (Tests/test_file_playback.cpp); loaded from src/deps/lavfilters without registration, never packaged",
+    "license": "GPL-2.0-or-later",
+    "url": "https://github.com/Nevcairiel/LAVFilters/releases/download/0.83/LAVFilters-0.83-x64.zip",
+    "sha256": "0126982f47157bb86a6dbb43c4f332f7f98beba9ad552c19b65f9db2e7d4f186"
+  }
+]

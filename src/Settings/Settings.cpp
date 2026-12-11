@@ -186,7 +186,7 @@ static PlaceboSettings Salvage(const PlaceboSettings& loaded)
         FIELD(useDolbyVision),
         FIELD(useHdr10Plus),
         FIELD(imageAnalysis),
-        FIELD(statisticsTextScale),
+        FIELD(statisticsOverBottomBar),
         FIELD(displayModeSwitch),
         COPY_TEXT(displayModes),
         FIELD(displayModeDelay),
@@ -353,6 +353,7 @@ PlaceboSettings LoadSettings(const std::wstring& display)
     Bool(key, L"UseDolbyVision", settings.useDolbyVision);
     Bool(key, L"UseHdr10Plus", settings.useHdr10Plus);
     Bool(key, L"ImageAnalysis", settings.imageAnalysis);
+    Bool(key, L"StatisticsOverBottomBar", settings.statisticsOverBottomBar);
     Bool(key, L"DisplayModeSwitch", settings.displayModeSwitch);
     String(key, L"DisplayModes", settings.displayModes);
     Float(key, L"DisplayModeDelay", settings.displayModeDelay);
@@ -440,11 +441,6 @@ PlaceboSettings LoadSettings(const std::wstring& display)
     if (key.Query(L"ImagePosition", &type, reinterpret_cast<BYTE*>(&value), &size) == ERROR_SUCCESS &&
         type == REG_DWORD && size == 4 && value <= 2)
         settings.imagePosition = static_cast<int>(value);
-    size = 4;
-    value = 0;
-    if (key.Query(L"StatisticsTextScale", &type, reinterpret_cast<BYTE*>(&value), &size) == ERROR_SUCCESS &&
-        type == REG_DWORD && size == 4 && value >= 50 && value <= 200)
-        settings.statisticsTextScale = static_cast<int>(value);
     size = 4;
     value = 0;
     if (key.Query(L"PresentAhead", &type, reinterpret_cast<BYTE*>(&value), &size) == ERROR_SUCCESS &&
@@ -581,8 +577,8 @@ HRESULT ValidateSettings(const PlaceboSettings& s)
         (s.hdrSdrGammaCurve != 0 && s.hdrSdrGammaCurve != 1 && !ValidGammaCurve(s.hdrSdrGammaCurve)) ||
         s.displayContrast < 0 || s.displayContrast > 1000000 || s.displayPrimaries < 0 || s.displayPrimaries > 5)
         return E_INVALIDARG;
-    if ((s.imageAnalysis != FALSE && s.imageAnalysis != TRUE) || s.statisticsTextScale < 50 ||
-        s.statisticsTextScale > 200)
+    if ((s.imageAnalysis != FALSE && s.imageAnalysis != TRUE) ||
+        (s.statisticsOverBottomBar != FALSE && s.statisticsOverBottomBar != TRUE))
         return E_INVALIDARG;
     if ((s.rtxSuperResolution != FALSE && s.rtxSuperResolution != TRUE) || (s.rtxHdr != FALSE && s.rtxHdr != TRUE))
         return E_INVALIDARG;
@@ -687,7 +683,7 @@ RenderSettings BackendSettings(const PlaceboSettings& s)
     out.useDolbyVision = !!s.useDolbyVision;
     out.useHdr10Plus = !!s.useHdr10Plus;
     out.imageAnalysis = !!s.imageAnalysis;
-    out.statisticsTextScale = s.statisticsTextScale;
+    out.statisticsOverBottomBar = !!s.statisticsOverBottomBar;
     out.sharpenStrength = s.sharpenStrength;
     out.peakDetect = !!s.peakDetect;
     out.allowDelayedPeak = !!s.allowDelayedPeak;
@@ -827,7 +823,7 @@ static HRESULT WriteSettings(const PlaceboSettings& s)
     save(L"UseDolbyVision", REG_DWORD, &s.useDolbyVision, 4);
     save(L"UseHdr10Plus", REG_DWORD, &s.useHdr10Plus, 4);
     save(L"ImageAnalysis", REG_DWORD, &s.imageAnalysis, 4);
-    save(L"StatisticsTextScale", REG_DWORD, &s.statisticsTextScale, 4);
+    save(L"StatisticsOverBottomBar", REG_DWORD, &s.statisticsOverBottomBar, 4);
     save(L"DisplayModeSwitch", REG_DWORD, &s.displayModeSwitch, 4);
     save(L"DisplayModes", REG_SZ, s.displayModes, static_cast<DWORD>((wcslen(s.displayModes) + 1) * 2));
     save(L"DisplayModeDelay", REG_BINARY, &s.displayModeDelay, 4);

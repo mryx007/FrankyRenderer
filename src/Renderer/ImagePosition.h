@@ -4,6 +4,45 @@
 #include <algorithm>
 #include <cmath>
 
+// Map detected content inside the sampled source to its final destination.
+// Intersect in source space first so the same mapping covers player crops and auto crop.
+inline pl_rect2df
+MapVideoContent(const pl_rect2df& source, const pl_rect2df& target, const RECT& content, int rotation, bool flip)
+{
+    const float w = source.x1 - source.x0, h = source.y1 - source.y0;
+    if (w <= 0.f || h <= 0.f)
+        return target;
+    float left = std::clamp((float(content.left) - source.x0) / w, 0.f, 1.f);
+    float right = std::clamp((float(content.right) - source.x0) / w, 0.f, 1.f);
+    const float top = std::clamp((float(content.top) - source.y0) / h, 0.f, 1.f);
+    const float bottom = std::clamp((float(content.bottom) - source.y0) / h, 0.f, 1.f);
+    if (right <= left || bottom <= top)
+        return target;
+    if (flip)
+    {
+        const float mirroredLeft = 1.f - right;
+        right = 1.f - left;
+        left = mirroredLeft;
+    }
+    pl_rect2df bounds = {left, top, right, bottom};
+    switch (rotation)
+    {
+    case 90:
+        bounds = {1.f - bottom, left, 1.f - top, right};
+        break;
+    case 180:
+        bounds = {1.f - right, 1.f - bottom, 1.f - left, 1.f - top};
+        break;
+    case 270:
+        bounds = {top, 1.f - right, bottom, 1.f - left};
+        break;
+    }
+    return {std::lerp(target.x0, target.x1, bounds.x0),
+            std::lerp(target.y0, target.y1, bounds.y0),
+            std::lerp(target.x0, target.x1, bounds.x1),
+            std::lerp(target.y0, target.y1, bounds.y1)};
+}
+
 // Move the picture, preserving its scale and the player's horizontal geometry.
 inline void AlignImageVertically(
     pl_rect2df& target, const pl_rect2df& source, const RECT& active, int rotation, int position, float outputHeight)

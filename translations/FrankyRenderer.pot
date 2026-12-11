@@ -165,11 +165,11 @@ msgstr ""
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
-msgid "Statistics Text Size (%)"
+msgid "Statistics Over Bottom Bar"
 msgstr ""
 
-#. Setting description (General > Image Analysis > Statistics Text Size (%))
-msgid "Size of the Ctrl+J statistics. 100 is the automatic size."
+#. Setting description (General > Image Analysis > Statistics Over Bottom Bar)
+msgid "Ctrl+J may reach down over the black bar below the picture."
 msgstr ""
 
 #. Section heading (General)
@@ -421,6 +421,10 @@ msgstr ""
 msgid "Light"
 msgstr ""
 
+#. Choice (General > Menu Appearance > Theme)
+msgid "Night Rose"
+msgstr ""
+
 #. Setting name (General > Menu Appearance)
 msgid "Accent Color"
 msgstr ""
@@ -453,6 +457,48 @@ msgstr ""
 msgid "Windows"
 msgstr ""
 
+#. Choice (General > Menu Appearance > Accent Color)
+msgid "Theme Accent"
+msgstr ""
+
+#. Setting name (General > Menu Appearance)
+msgid "Window Background"
+msgstr ""
+
+#. Setting description (General > Menu Appearance > Window Background)
+msgid "Background across the entire settings window."
+msgstr ""
+
+#. Button (General > Menu Appearance > Window Background)
+#. Button (General > Menu Appearance > Menu Text)
+#. Button (General > Menu Appearance > Menu Highlights)
+msgid "Choose Color…"
+msgstr ""
+
+#. Setting name (General > Menu Appearance)
+msgid "Menu Text"
+msgstr ""
+
+#. Setting description (General > Menu Appearance > Menu Text)
+msgid "Text color for the settings menu."
+msgstr ""
+
+#. Setting name (General > Menu Appearance)
+msgid "Menu Highlights"
+msgstr ""
+
+#. Setting description (General > Menu Appearance > Menu Highlights)
+msgid "Color of active icons, tabs, switches and focus."
+msgstr ""
+
+#. Setting name (General > Menu Appearance)
+msgid "Custom Colors"
+msgstr ""
+
+#. Button (General > Menu Appearance > Custom Colors)
+msgid "Use Theme Colors"
+msgstr ""
+
 #. Setting name (General > Menu Appearance)
 msgid "Language"
 msgstr ""
@@ -477,6 +523,14 @@ msgstr ""
 
 #. Setting description (General > Menu Appearance > Remember Last Page)
 msgid "Opens this window on the page you left."
+msgstr ""
+
+#. Setting name (General > Menu Appearance)
+msgid "Show Sidebar"
+msgstr ""
+
+#. Setting description (General > Menu Appearance > Show Sidebar)
+msgid "Show page shortcuts beside the settings. All pages are also available from the page menu."
 msgstr ""
 
 #. Category
@@ -627,7 +681,7 @@ msgid "Dithering"
 msgstr ""
 
 #. Setting description (Processing > Dithering > Algorithm)
-msgid "Error diffusion costs more GPU time. Large kernels fall back to Blue Noise at high resolutions."
+msgid "Error diffusion costs more GPU time."
 msgstr ""
 
 #. Choice (Processing > Dithering > Algorithm)
@@ -806,6 +860,15 @@ msgstr ""
 
 #. Tab (Scaling)
 msgid "Custom Filters"
+msgstr ""
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "RTX Video Super Resolution"
+msgstr ""
+
+#. Setting description (Scaling > Filters > RTX Video Super Resolution)
+msgid "Request AI upscaling through the NVIDIA driver. Requires Super Resolution enabled in the NVIDIA app."
 msgstr ""
 
 #. Setting name (Scaling > Filters)
@@ -1074,20 +1137,6 @@ msgstr ""
 
 #. Setting description (Scaling > Filters > Preserve Frame Mixer Cache)
 msgid "Reuses mixed frames after resizing or setting changes. Smoother transitions, but briefly older quality. Default: Off."
-msgstr ""
-
-#. Section heading (Scaling)
-#. Setting name (Scaling > RTX Video Super Resolution)
-#. Setting name (Shortcuts > )
-msgid "RTX Video Super Resolution"
-msgstr ""
-
-#. Section description (Scaling > RTX Video Super Resolution)
-msgid "Enable Super Resolution in the NVIDIA app first. Quality is set there."
-msgstr ""
-
-#. Setting description (Scaling > RTX Video Super Resolution > RTX Video Super Resolution)
-msgid "Request AI upscaling through the NVIDIA driver. Requires Super Resolution enabled in the NVIDIA app."
 msgstr ""
 
 #. Section heading (Scaling)
@@ -2260,11 +2309,13 @@ msgid "None"
 msgstr ""
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
+#. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10"
 msgstr ""
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
+#. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10+"
 msgstr ""
@@ -3101,6 +3152,7 @@ msgstr ""
 
 #. Category
 #. Category heading
+#. Setting name (Shortcuts > )
 msgid "Profiles"
 msgstr ""
 
@@ -3109,13 +3161,13 @@ msgid "Different settings for videos from chosen folders."
 msgstr ""
 
 #. Tab (Profiles)
+#. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Main"
 msgstr ""
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
-#. Menu text; keep %d and %s placeholders
 msgid "Profile"
 msgstr ""
 
@@ -3127,6 +3179,11 @@ msgstr ""
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Displays"
+msgstr ""
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
+msgid "Video"
 msgstr ""
 
 #. Setting name (Profiles > Display)
@@ -3148,6 +3205,15 @@ msgstr ""
 #. Input error (Profiles > Display > Display Name)
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a display name (1 to 80 characters)."
+msgstr ""
+
+#. Setting name (Profiles > Profile)
+msgid "Shortcut"
+msgstr ""
+
+#. Setting description (Profiles > Profile > Shortcut)
+#. Setting description (Shortcuts >  > Main)
+msgid "Switches the playing video to Main; pressed again, back to automatic."
 msgstr ""
 
 #. Section heading (Profiles)
@@ -3202,6 +3268,10 @@ msgstr ""
 msgid "Enter a profile name that is not in use (1 to 60 characters)."
 msgstr ""
 
+#. Setting description (Profiles > Profile > Shortcut)
+msgid "Switches the playing video to this profile; pressed again, back to automatic."
+msgstr ""
+
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
 msgstr ""
@@ -3220,6 +3290,48 @@ msgstr ""
 
 #. Setting description (Profiles > Displays > All Displays)
 msgid "Off: only on the displays switched on below."
+msgstr ""
+
+#. Section description (Profiles > Video)
+msgid "Applies only to videos that match. Without folders: to any such video."
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Lowest Resolution"
+msgstr ""
+
+#. Choice (Profiles > Video > Lowest Resolution)
+#. Choice (Profiles > Video > Highest Resolution)
+#. Choice (Profiles > Video > Lowest Frame Rate)
+msgid "Any"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Highest Resolution"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Lowest Frame Rate"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Highest Frame Rate"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "All Dynamic Ranges"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "SDR"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "HLG"
+msgstr ""
+
+#. Setting name (Profiles > Video)
+msgid "Dolby Vision"
 msgstr ""
 
 #. Section heading (Profiles)
@@ -3336,8 +3448,8 @@ msgid "Lowers the value by %s."
 msgstr ""
 
 #. Setting description (Shortcuts >  > Image Analysis)
+#. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 #. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
-#. Setting description (Shortcuts >  > Diagnostics)
 msgid "Switches on or off; each press changes it."
 msgstr ""
 
@@ -3430,11 +3542,47 @@ msgid "Custom"
 msgstr ""
 
 #. Menu text; keep %d and %s placeholders
+msgid "Color Adjustment"
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
+msgid "Shader Chain"
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
+msgid "Format & Buffering"
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
+msgid "Scaling & Motion"
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
 msgid "Reset"
 msgstr ""
 
 #. Menu text; keep %d and %s placeholders
+msgid "Show Analysis Tools"
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
 msgid "Smooth Motion"
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
+msgid "Enable Debanding"
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
+msgid "Image Enhancement"
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
+msgid "Filter to Edit"
 msgstr ""
 
 #. Menu text; keep %d and %s placeholders
@@ -3559,6 +3707,10 @@ msgstr ""
 
 #. Menu text; keep %d and %s placeholders
 msgid "Search settings"
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
+msgid "Could not open the wiki."
 msgstr ""
 
 #. Menu text; keep %d and %s placeholders

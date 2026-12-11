@@ -1,5 +1,6 @@
 #include "DolbyVision/Transport.h"
 #include "Renderer/SourceCodec.h"
+#include "Renderer/StreamInfo.h"
 // DirectShow pin and state management use the MPC-distributed BaseClasses.
 // The D3D11 decoder interface follows MPC Source/VideoRendererInputPin.cpp.
 #include "Renderer/Filter.h"
@@ -88,6 +89,7 @@ static void ApplyFileMetadata(const FileMetadata& metadata, VideoFrame& frame, b
     // own luminance values take precedence in libplacebo.
     if (!metadata.hdr10Plus.empty() && !(hdr.scene_avg > 0))
         ApplyHdr10PlusSideData(metadata.hdr10Plus, frame);
+    frame.hdr10Plus |= !metadata.hdr10Plus.empty();
     if (!pl_color_transfer_is_hdr(frame.color.transfer))
         return;
     const auto& container = metadata.container;
@@ -493,6 +495,7 @@ STDMETHODIMP DecoderPin::EndOfStream()
 {
     if (IsFlushing())
         return S_FALSE;
+    Trace("End of stream");
     // After the queued pictures.
     Renderer::Inbound item;
     item.kind = Renderer::Inbound::Kind::End;
@@ -686,6 +689,7 @@ HRESULT VideoWindow::SetHiddenStyle(long style, int index)
 
 STDMETHODIMP VideoWindow::put_WindowStyle(long style)
 {
+    Trace("Host WindowStyle %08lX", static_cast<unsigned long>(style));
     if (!m_pPin || !m_pPin->IsConnected())
         return VFW_E_NOT_CONNECTED;
     style = (style | WS_CHILD) & ~WS_POPUP;
@@ -697,11 +701,24 @@ STDMETHODIMP VideoWindow::put_WindowStyle(long style)
 
 STDMETHODIMP VideoWindow::put_WindowStyleEx(long style)
 {
+    Trace("Host WindowStyleEx %08lX", static_cast<unsigned long>(style));
     if (!m_pPin || !m_pPin->IsConnected())
         return VFW_E_NOT_CONNECTED;
     if (IsWindowVisible(GetWindowHWND()))
         return CBaseControlWindow::put_WindowStyleEx(style);
     return SetHiddenStyle(style, GWL_EXSTYLE);
+}
+
+STDMETHODIMP VideoWindow::put_Visible(long visible)
+{
+    Trace("Host Visible %d", visible ? 1 : 0);
+    return CBaseControlWindow::put_Visible(visible);
+}
+
+STDMETHODIMP VideoWindow::put_WindowState(long state)
+{
+    Trace("Host WindowState %ld", state);
+    return CBaseControlWindow::put_WindowState(state);
 }
 
 STDMETHODIMP VideoWindow::SetWindowPosition(long left, long top, long width, long height)
@@ -723,6 +740,7 @@ STDMETHODIMP VideoWindow::put_Owner(OAHWND next)
     if (!m_pPin)
         return E_UNEXPECTED;
     const HWND parent = reinterpret_cast<HWND>(next);
+    Trace("Host Owner %s", parent ? "window" : "none");
     if (parent && !IsWindow(parent))
         return HRESULT_FROM_WIN32(ERROR_INVALID_WINDOW_HANDLE);
     VideoBackground::Ensure(parent);
@@ -942,6 +960,7 @@ HRESULT VideoControl::IsDefaultTargetRect()
 
 HRESULT VideoControl::SetDefaultTargetRect()
 {
+    Trace("Host destination default");
     owner->target = {};
     owner->backend.SetGeometry(owner->source, owner->target);
     return S_OK;
@@ -974,6 +993,7 @@ HRESULT VideoControl::IsDefaultSourceRect()
 
 HRESULT VideoControl::SetDefaultSourceRect()
 {
+    Trace("Host source default");
     owner->source = owner->format.source;
     owner->backend.SetGeometry(owner->source, owner->target);
     return S_OK;
@@ -984,6 +1004,7 @@ HRESULT VideoControl::SetSourceRect(RECT* r)
     if (!r)
         return E_POINTER;
     owner->source = *r;
+    Trace("Host source %ld,%ld,%ld,%ld", r->left, r->top, r->right, r->bottom);
     owner->backend.SetGeometry(owner->source, owner->target);
     return S_OK;
 }
@@ -1001,8 +1022,13 @@ VIDEOINFOHEADER* VideoControl::GetVideoFormat()
     // MPC-HC sizes the video frame from IBasicVideo::GetVideoSize. A negative
     // height (top-down RGB such as screen recordings) made it skip every
     // destination rectangle after the first one (issue 54).
+    // The size is the visible picture: decoders with wider rows (our 64-byte
+    // row request, issue #70) put it in rcSource, like EVR reports it.
     reported = owner->format.basic;
-    reported.bmiHeader.biHeight = std::abs(reported.bmiHeader.biHeight);
+    const RECT& picture = owner->format.source;
+    reported.bmiHeader.biWidth = picture.right - picture.left;
+    reported.bmiHeader.biHeight = picture.bottom - picture.top;
+    reported.rcSource = {0, 0, reported.bmiHeader.biWidth, reported.bmiHeader.biHeight};
     return &reported;
 }
 
@@ -1029,6 +1055,8 @@ STDMETHODIMP VideoControl::GetCurrentImage(long* size, long* image)
         return VFW_E_NOT_CONNECTED;
     // Both calls describe our converted BGRA DIB, not the decoder's YUV
     // format. MPC-HC also requests images without pausing playback first.
+    if (image)
+        Trace("Host GetCurrentImage");
     return GetStaticImage(size, image);
 }
 
@@ -1036,7 +1064,9 @@ HRESULT VideoControl::GetStaticImage(long* size, long* image)
 {
     if (!size)
         return E_POINTER;
-    const int width = owner->format.frame.width, height = owner->format.frame.height;
+    // Only the visible picture, without the padding of wider decoder rows.
+    const RECT& picture = owner->format.source;
+    const int width = picture.right - picture.left, height = picture.bottom - picture.top;
     if (width <= 0 || height <= 0)
         return VFW_E_NOT_CONNECTED;
     const uint64_t bytes = sizeof(BITMAPINFOHEADER) + uint64_t(width) * height * 4;
@@ -1304,6 +1334,12 @@ STDMETHODIMP Renderer::SetProcAmpValues(DWORD flags, DXVA2_ProcAmpValues* values
         return E_POINTER;
     if (!flags || (flags & ~DXVA2_ProcAmp_Mask))
         return E_INVALIDARG;
+    Trace("Host ProcAmp flags=%lu brightness=%.3f contrast=%.3f hue=%.3f saturation=%.3f",
+          static_cast<unsigned long>(flags),
+          DXVA2FixedToFloat(values->Brightness),
+          DXVA2FixedToFloat(values->Contrast),
+          DXVA2FixedToFloat(values->Hue),
+          DXVA2FixedToFloat(values->Saturation));
     CAutoLock guard(&m_InterfaceLock);
     auto next = procAmp;
     for (const auto& c : procAmpControls)
@@ -1452,6 +1488,11 @@ HRESULT Renderer::BreakConnect()
     ClearInbound();
     dv.Cancel();
     dv.Disconnect();
+    profileDecided = false;
+    {
+        std::lock_guard first(firstPictureLock);
+        firstPictureSeen = false;
+    }
     SetPreviewed(nullptr);
     ClearFileMetadata();
     backend.SetSourceCodec({});
@@ -1802,6 +1843,16 @@ HRESULT Renderer::Receive(IMediaSample* sample)
     }
     REFERENCE_TIME start = 0, stop = 0;
     const bool timed = SUCCEEDED(sample->GetTime(&start, &stop)) && stop > start;
+    if (timed)
+    {
+        std::lock_guard first(firstPictureLock);
+        if (!firstPictureSeen)
+        {
+            firstPictureSeen = true;
+            firstPictureStart = start;
+            firstPictureHdr10Plus = HasHdr10PlusSideData(sample);
+        }
+    }
     if (!reconstructed && current.interlaced && fieldOverride)
     {
         interlaced = true;
@@ -2403,6 +2454,34 @@ void Renderer::ExcludeWait(int64_t begin)
 
 // Waits until a QPC moment; false when Stop or a flush releases the
 // streaming thread (the base class's thread signal) before it.
+// The base renderer holds its interface and sample locks around
+// DoRenderSample. A wait inside it gives both up: the host's window and video
+// calls (IVideoWindow, IBasicVideo) take the interface lock, and MPC-HC's
+// window thread waited up to a frame for it while showing its full screen
+// controls, which stayed black meanwhile (issue #82). Stop and flush wake the
+// wait; the locks are taken back in the base renderer's order.
+struct BaseLocksReleased
+{
+    CCritSec& interfaceLock;
+    CCritSec& rendererLock;
+
+    BaseLocksReleased(CCritSec& interfaceLock, CCritSec& rendererLock)
+        : interfaceLock(interfaceLock), rendererLock(rendererLock)
+    {
+        rendererLock.Unlock();
+        interfaceLock.Unlock();
+    }
+
+    ~BaseLocksReleased()
+    {
+        interfaceLock.Lock();
+        rendererLock.Lock();
+    }
+
+    BaseLocksReleased(const BaseLocksReleased&) = delete;
+    BaseLocksReleased& operator=(const BaseLocksReleased&) = delete;
+};
+
 bool Renderer::WaitForPresent(int64_t until)
 {
     LARGE_INTEGER now = {}, frequency = {};
@@ -2706,7 +2785,10 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
     {
         LARGE_INTEGER waitBegin = {};
         QueryPerformanceCounter(&waitBegin);
-        tickOnTime = WaitForQpc(field->presentQpc, field->deadlineQpc);
+        {
+            BaseLocksReleased released(m_InterfaceLock, m_RendererLock);
+            tickOnTime = WaitForQpc(field->presentQpc, field->deadlineQpc);
+        }
         ExcludeWait(waitBegin.QuadPart);
     }
     if (!tickOnTime)
@@ -2727,6 +2809,7 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
         hr = backend.Present(true);
         if (SUCCEEDED(hr))
         {
+            BaseLocksReleased released(m_InterfaceLock, m_RendererLock);
             LARGE_INTEGER waitBegin = {};
             QueryPerformanceCounter(&waitBegin);
             WaitForPresent(presentAt);
@@ -2859,8 +2942,9 @@ void Renderer::RunShortcut(int index)
     using Shortcuts::Action;
     if (index < 0)
         return;
-    // Custom entries follow the fixed actions.
-    const bool custom = index >= Shortcuts::Count;
+    // Custom entries follow the fixed actions; profile keys come last.
+    const bool profileKey = index >= Shortcuts::ProfileBase;
+    const bool custom = index >= Shortcuts::Count && !profileKey;
     Shortcuts::Custom entry;
     if (custom)
     {
@@ -2895,18 +2979,31 @@ void Renderer::RunShortcut(int index)
         backend.ResetStatistics();
         message = Tr(L"Statistics") + L": " + Tr(L"Reset");
     }
-    else if (action == Action::Profile)
+    else if (action == Action::Profile || action == Action::MainProfile || profileKey)
     {
-        // By folder -> Main -> each profile -> by folder, for this file only.
+        // Next Profile: by folder -> Main -> each profile -> by folder. A
+        // profile's own key (Main's too): that profile, pressed again by
+        // folder. For this file only.
         const auto profiles = ContentProfiles::Load();
         std::vector<std::wstring> order{L"", ContentProfiles::DefaultName};
         for (const auto& profile : profiles)
             order.push_back(profile.name);
+        std::wstring chosen = ContentProfiles::DefaultName;
+        if (profileKey)
+        {
+            const auto* profile = ContentProfiles::Find(profiles, Shortcuts::ProfileName(index));
+            if (!profile)
+                return;
+            chosen = profile->name;
+        }
         PlaceboSettings current;
         {
             CAutoLock guard(&m_InterfaceLock);
             const auto at = std::find(order.begin(), order.end(), forcedProfile);
-            forcedProfile = order[at == order.end() ? 0 : (at - order.begin() + 1) % order.size()];
+            if (action != Action::Profile)
+                forcedProfile = forcedProfile == chosen ? std::wstring() : chosen;
+            else
+                forcedProfile = order[at == order.end() ? 0 : (at - order.begin() + 1) % order.size()];
             SelectContentProfile(settings.displayProfile);
             current = settings;
         }
@@ -3044,6 +3141,10 @@ void Renderer::Repaint(const char* source)
     // pending even while paused, when no new video sample will repaint it.
     if (result == HRESULT_FROM_WIN32(ERROR_BUSY) && window && window->WindowExists())
         SetTimer(window->GetWindowHWND(), 0x46525950, 16, nullptr);
+    // A picture drawn plainly while its shaders compile in the background:
+    // draw it again shortly, as no new video sample may follow (paused).
+    if (result == S_OK && !running && backend.DrawnPlainly() && window && window->WindowExists())
+        SetTimer(window->GetWindowHWND(), 0x46525950, 100, nullptr);
     if (result != S_OK)
         Trace("Repaint not presented result=%08lX", static_cast<unsigned long>(result));
     else if (running)
@@ -3098,6 +3199,10 @@ HRESULT Renderer::EndFlush()
 STDMETHODIMP Renderer::Stop()
 {
     Trace("Renderer stop begin");
+    {
+        std::lock_guard first(firstPictureLock);
+        firstPictureSeen = false;
+    }
     if (ExternalStateChange())
         modeHoldUntil = 0;
     dv.Cancel();
@@ -3300,6 +3405,15 @@ HRESULT Renderer::OnStartStreaming()
         backend.SetSourceCodec(SourceCodecFromOutput(peer.Get()));
     dv.RefreshSource(m_pGraph, peer.Get());
     UpdateContentProfile(peer.Get());
+    // Ctrl+J audio and bitrate rows. A track change in the player seeks, which
+    // starts streaming again and reads them anew.
+    {
+        const auto audio = StreamInfo::ReadAudio(m_pGraph);
+        backend.SetStreamInfo(audio.input,
+                              audio.output,
+                              StreamInfo::ReadVideoBitrate(peer.Get()),
+                              StreamInfo::FileBitrate(contentPath, peer.Get()));
+    }
     dv.Resume();
     int rawDrops = 0;
     get_FramesDroppedInRenderer(&rawDrops);
@@ -3395,8 +3509,19 @@ STDMETHODIMP Renderer::SetCallback11(ISubRender11Callback* next)
         if (FAILED(hr))
             return hr;
         const RECT viewport = {0, 0, width, height};
-        hr = bridge->callback->Render11(
-            frameStart.load(), frameStop.load(), frameDuration.load(), video, video, viewport, 1., 0, 0);
+        // MPC-HC shows 1e7 / this duration as the frame rate in its status
+        // bar: the file's frame duration, not the single picture's, which
+        // millisecond time stamps make alternate (41/42 ms, issue #83).
+        const REFERENCE_TIME nominal = contentDuration.load();
+        hr = bridge->callback->Render11(frameStart.load(),
+                                        frameStop.load(),
+                                        nominal > 0 ? nominal : frameDuration.load(),
+                                        video,
+                                        video,
+                                        viewport,
+                                        1.,
+                                        0,
+                                        0);
         // MPC-BE uses E_FAIL for an empty subtitle queue. The overlay was
         // cleared before the callback; keep the video and its empty overlay.
         // Device initialization failures above remain actual errors.
@@ -4042,13 +4167,109 @@ void Renderer::UpdateMotionSettings()
     motionLookahead = std::max(2, static_cast<int>(std::ceil(motionRadius.load())) + 1);
 }
 
+ContentProfiles::Video Renderer::ContentVideo(const std::vector<ContentProfiles::Profile>& profiles, bool readFile)
+{
+    ContentProfiles::Video video;
+    MediaFormat current;
+    REFERENCE_TIME base = 0;
+    {
+        CAutoLock render(&m_RendererLock);
+        current = format;
+        base = segment;
+    }
+    const auto& r = current.source;
+    const int width = r.right > r.left ? int(r.right - r.left) : current.frame.width;
+    const int height = r.bottom > r.top ? int(r.bottom - r.top) : std::abs(current.frame.height);
+    video.lines = ContentProfiles::LineClass(width, height);
+    video.fps = ContentProfiles::FrameRateClass(current.averageDuration);
+    if (!video.lines)
+        return video;
+    // Dolby Vision may sit on a base layer of its own (Profile 7/8: HDR10,
+    // HDR10+, SDR or HLG), which counts as well. The range shown comes first.
+    const auto dvSource = dv.SourceInfo();
+    const auto transfer = current.frame.color.transfer;
+    std::wstring baseRange;
+    if (dvSource.present && !dvSource.hdr10Base && dvSource.compatibility == 2)
+        baseRange = L"SDR";
+    else if (dvSource.present && !dvSource.hdr10Base && dvSource.compatibility == 4)
+        baseRange = L"HLG";
+    else if (dvSource.present && !dvSource.hdr10Base)
+    {
+        // Profile 5: no picture without Dolby Vision.
+    }
+    else if (transfer == PL_COLOR_TRC_HLG)
+        baseRange = L"HLG";
+    else if (dvSource.present || transfer == PL_COLOR_TRC_PQ ||
+             (!pl_color_transfer_is_hdr(transfer) && dv.StaticHdrInfo().mastering))
+    {
+        baseRange = L"HDR10";
+        // HDR10+ travels with the pictures: read the first one from the file,
+        // only when a profile tells HDR10 and HDR10+ apart.
+        if (readFile && ContentProfiles::SeparatesHdr10Plus(profiles))
+        {
+            bool seen, attached;
+            REFERENCE_TIME first;
+            {
+                std::lock_guard guard(firstPictureLock);
+                seen = firstPictureSeen;
+                attached = firstPictureHdr10Plus;
+                first = firstPictureStart;
+            }
+            std::vector<BYTE> plus;
+            if (!attached)
+            {
+                ComPtr<IPin> upstream;
+                m_pInputPin->ConnectedTo(&upstream);
+                dv.FileMetadata(m_pGraph, upstream.Get(), seen ? first : 0, base, nullptr, &plus);
+            }
+            if (attached || !plus.empty())
+                baseRange = L"HDR10+";
+        }
+    }
+    else
+        baseRange = L"SDR";
+    if (dvSource.present && KeepDolbyVision(current.frame))
+        video.ranges.push_back(L"DV");
+    if (!baseRange.empty())
+        video.ranges.push_back(baseRange);
+    if (dvSource.present && (video.ranges.empty() || video.ranges.front() != L"DV"))
+        video.ranges.push_back(L"DV");
+    return video;
+}
+
 // Reads the profiles from disk and picks the one for the playing file on the
-// display: the profile the open menu previews, else by folder. Returns whether
-// it changed; the caller applies it.
-bool Renderer::SelectContentProfile(const wchar_t* display)
+// display: the profile the open menu previews, else the one the file got at
+// its start. Returns whether it changed; the caller applies it.
+bool Renderer::SelectContentProfile(const wchar_t* display, bool decide)
 {
     const auto profiles = ContentProfiles::Load();
-    const auto* automatic = ContentProfiles::Match(profiles, contentPath, display);
+    const ContentProfiles::Profile* automatic = nullptr;
+    if (profileDecided)
+    {
+        automatic = decidedProfile.empty() ? nullptr : ContentProfiles::Find(profiles, decidedProfile);
+        // Renamed or removed in the menu: decide again with what the start saw.
+        if (!decidedProfile.empty() && !automatic)
+        {
+            automatic = ContentProfiles::Match(profiles, contentPath, display, decidedVideo);
+            decidedProfile = automatic ? automatic->name : L"";
+        }
+    }
+    else
+    {
+        const auto video = ContentVideo(profiles, decide);
+        automatic = ContentProfiles::Match(profiles, contentPath, display, video);
+        if (decide)
+        {
+            profileDecided = true;
+            decidedProfile = automatic ? automatic->name : L"";
+            decidedVideo = video;
+            Trace("Content profile decided: %ls (%dp, %d fps, %ls)",
+                  automatic ? automatic->name.c_str() : L"Main",
+                  video.lines,
+                  video.fps,
+                  video.ranges.empty() ? L"unknown" : ContentProfiles::JoinList(video.ranges).c_str());
+        }
+    }
     // The menu shows the profile of the playing video and may preview another
     // one on it. A renderer the player creates only for the menu has no video
     // and stays out of both.
@@ -4062,11 +4283,11 @@ bool Renderer::SelectContentProfile(const wchar_t* display)
     const bool forced = preview.empty() && !forcedProfile.empty();
     if (forced)
         preview = forcedProfile;
-    const auto* match = ContentProfiles::Resolve(profiles, preview, contentPath, display);
+    const auto* match = ContentProfiles::Resolve(profiles, preview, automatic);
     auto next = match ? *match : ContentProfiles::Profile{};
     backend.SetContentProfile(!preview.empty() ? (match ? next.name : std::wstring(L"Main")) +
                                                      (forced ? L" (shortcut)" : L" (menu preview)")
-                              : match          ? next.name
+                              : match          ? next.name + L" (auto)"
                               : !profiles.empty() && contentPath.empty() ? L"Main (file path unknown)"
                                                                          : L"Main");
     if (next.name == contentProfile.name && next.overrides == contentProfile.overrides)
@@ -4090,6 +4311,7 @@ void Renderer::UpdateContentProfile(IPin* peer)
     {
         forcedProfile.clear();
         folderLutFailed.clear();
+        profileDecided = false;
     }
     contentPath = path;
     // The folder is looked at again each time, so a LUT copied there applies
@@ -4116,7 +4338,7 @@ void Renderer::UpdateContentProfile(IPin* peer)
                 filter.Reset();
             }
     }
-    const bool profileChanged = SelectContentProfile(settings.displayProfile);
+    const bool profileChanged = SelectContentProfile(settings.displayProfile, true);
     if (!profileChanged && !lutChanged)
     {
         if (newFile)
@@ -4211,6 +4433,20 @@ STDMETHODIMP Renderer::Flt_GetBin(LPCSTR field, LPVOID* value, unsigned* size)
         return E_POINTER;
     *value = nullptr;
     *size = 0;
+    if (!strcmp(field, "statsText"))
+    {
+        // The Ctrl+J text as plain UTF-16 (statsEnable switches it on), e.g.
+        // for Tests/test_file_playback.cpp. Released with LocalFree.
+        const auto text = Diagnostics::PlainStatistics(backend.StatisticsSnapshot());
+        const size_t bytes = (text.size() + 1) * sizeof(wchar_t);
+        const auto result = LocalAlloc(LMEM_FIXED, bytes);
+        if (!result)
+            return E_OUTOFMEMORY;
+        memcpy(result, text.c_str(), bytes);
+        *value = result;
+        *size = static_cast<unsigned>(bytes);
+        return S_OK;
+    }
     if (strcmp(field, "displayedImage"))
         return E_INVALIDARG;
     CAutoLock guard(&m_InterfaceLock);
@@ -4435,6 +4671,7 @@ STDMETHODIMP Renderer::Flt_SetBool(LPCSTR field, bool value)
 
 STDMETHODIMP Renderer::Flt_SetBin(LPCSTR field, LPVOID value, int size)
 {
+    Trace("Host Flt_SetBin %s size=%d", field ? field : "(none)", size);
     if (!field || strcmp(field, "cmd_setHostGlsl"))
         return E_NOTIMPL;
     return backend.SetHostShader(static_cast<const char*>(value), size);
@@ -4444,6 +4681,7 @@ STDMETHODIMP Renderer::Flt_SetInt(LPCSTR field, int value)
 {
     if (!field)
         return E_POINTER;
+    Trace("Host Flt_SetInt %s=%d", field, value);
     if (strcmp(field, "rotation"))
         return E_INVALIDARG;
     const HRESULT hr = backend.SetRotation(value);

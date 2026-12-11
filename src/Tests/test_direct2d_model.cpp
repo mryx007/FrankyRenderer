@@ -1,4 +1,5 @@
 #include "UI/Direct2DSettingsHost.cpp"
+#include "Settings/SettingsLayout.h"
 #include <stdexcept>
 
 static void Require(bool ok, const char* text)
@@ -362,9 +363,9 @@ int wmain()
         for (int i = 0; i < 60; ++i)
             popup.labels.push_back(L"Choice");
         popup.Move(37);
-        Require(popup.active == 37 && popup.first == 26, "selected choice remains visible");
+        Require(popup.active == 37 && popup.first == 37 - popup.rows + 1, "selected choice remains visible");
         popup.Scroll(100);
-        Require(popup.first == 48, "scroll stops at final choice");
+        Require(popup.first == 60 - popup.rows, "scroll stops at final choice");
         popup.Scroll(-100);
         Require(popup.first == 0, "scroll stops at first choice");
         HWND popupWindow = CreateWindowExW(0,
@@ -390,7 +391,7 @@ int wmain()
         SendMessageW(popupWindow, WM_MOUSEWHEEL, MAKEWPARAM(0, WHEEL_DELTA / 2), 0);
         Require(popup.first == 0, "accumulated wheel delta scrolls choices");
         SendMessageW(popupWindow, WM_KEYDOWN, VK_END, 0);
-        Require(popup.active == 59 && popup.first == 48, "keyboard reaches final choice");
+        Require(popup.active == 59 && popup.first == 60 - popup.rows, "keyboard reaches final choice");
         SendMessageW(popupWindow, WM_KEYDOWN, VK_RETURN, 0);
         Require(popup.done && popup.selected == 59, "keyboard confirms choice");
         popup.done = false;
@@ -402,9 +403,9 @@ int wmain()
         SendMessageW(popupWindow, WM_LBUTTONDOWN, 0, MAKELPARAM(thumb.left + 1, thumb.top + 1));
         SendMessageW(popupWindow, WM_MOUSEMOVE, MK_LBUTTON, MAKELPARAM(thumb.left + 1, 1000));
         SendMessageW(popupWindow, WM_LBUTTONUP, 0, 0);
-        Require(popup.first == 48 && popup.dragOffset == -1, "scrollbar dragging reaches last choice");
+        Require(popup.first == 60 - popup.rows && popup.dragOffset == -1, "scrollbar dragging reaches last choice");
         SendMessageW(popupWindow, WM_LBUTTONDOWN, 0, MAKELPARAM(40, 16));
-        Require(popup.done && popup.selected == 48, "mouse selects visible choice after scrolling");
+        Require(popup.done && popup.selected == 60 - popup.rows, "mouse selects visible choice after scrolling");
         popup.done = false;
         SendMessageW(popupWindow, WM_LBUTTONDOWN, 0, MAKELPARAM(-1, 16));
         Require(popup.done && popup.selected == -1, "outside click cancels selection");
@@ -511,41 +512,31 @@ int wmain()
                     processing = i;
             Require(processing >= 0, "processing navigation exists");
             const int savedPage = host->m_activePage, savedCard = host->m_activeCard;
-            host->m_navigationOpen = false;
-            host->m_navigationProgress = 0;
+            const auto railY = [](int page) { return IconRailTop + page * IconRailStep + IconRailButtonHeight / 2; };
+            g_menuShowSidebar = true;
             host->m_activePage = processing;
             host->m_activeCard = 1;
             host->m_scrollY = 24;
             host->m_contentStarted = 123;
             host->m_contentProgress = 1;
             for (int i = 0; i < 5; ++i)
-                host->OnLButtonDown(30, 62.f + processing * 36.f + 16.f);
+                host->OnLButtonDown(IconRailWidth / 2, railY(processing));
             Require(host->m_activeCard == 1 && host->m_scrollY == 24 && host->m_contentStarted == 123 &&
                         host->m_contentProgress == 1,
                     "repeated active rail clicks preserve tab, scroll and animation state");
-            host->m_navigationOpen = true;
-            host->m_navigationProgress = 1;
             host->Render();
-            Require(host->m_pRenderTarget != nullptr, "rounded sidebar renders without a device error");
-            HitRegion activeItem;
+            Require(host->m_pRenderTarget != nullptr, "icon rail renders without a device error");
+            bool pageMenu = false;
             for (const auto& hit : host->m_hitRegions)
-                if (hit.type == HitRegion::NavItem && hit.pageIndex == processing)
-                    activeItem = hit;
-            Require(activeItem.type == HitRegion::NavItem, "active expanded navigation item exists");
-            host->m_scrollY = 24;
-            host->OnLButtonDown((activeItem.rect.left + activeItem.rect.right) / 2,
-                                (activeItem.rect.top + activeItem.rect.bottom) / 2);
-            Require(!host->m_navigationOpen && host->m_activeCard == 1 && host->m_scrollY == 24 &&
-                        host->m_contentStarted == 123 && host->m_contentProgress == 1,
-                    "active drawer item closes navigation without restarting its page");
-            host->m_navigationProgress = 0;
+                pageMenu |= hit.type == HitRegion::PageSelect;
+            Require(pageMenu, "page title opens the page menu");
             const int nextPage = (processing + 1) % int(host->m_pages.size());
-            host->OnLButtonDown(30, 62.f + nextPage * 36.f + 16.f);
+            host->OnLButtonDown(IconRailWidth / 2, railY(nextPage));
             Require(host->m_activePage == nextPage && host->m_activeCard == 0 && host->m_scrollY == 0 &&
                         host->m_contentProgress == 0,
                     "different page still resets state and starts its transition");
             host->m_searchQuery = L"Threshold";
-            host->OnLButtonDown(30, 62.f + nextPage * 36.f + 16.f);
+            host->OnLButtonDown(IconRailWidth / 2, railY(nextPage));
             Require(host->m_searchQuery.empty(), "selecting a page still leaves search results");
             host->m_activePage = savedPage;
             host->m_activeCard = savedCard;
@@ -563,11 +554,11 @@ int wmain()
             host->m_activePage = 0;
             host->m_scrollY = 0;
             host->m_pRenderTarget->SetDpi(96.f, 96.f);
-            // The reset button has its own row, as high as a row of tabs, above cards without tabs.
-            Require(SUCCEEDED(host->m_pRenderTarget->Resize(D2D1::SizeU(960, 204))), "fitting layout target");
+            // One card without tabs fits exactly, with no extra trailing padding.
+            Require(SUCCEEDED(host->m_pRenderTarget->Resize(D2D1::SizeU(960, 206))), "fitting layout target");
             host->Render();
             Require(host->m_maxScrollY == 0, "last card fits without scrolling into trailing padding");
-            Require(SUCCEEDED(host->m_pRenderTarget->Resize(D2D1::SizeU(960, 194))), "overflow layout target");
+            Require(SUCCEEDED(host->m_pRenderTarget->Resize(D2D1::SizeU(960, 196))), "overflow layout target");
             host->Render();
             Require(host->m_maxScrollY > 0, "actual clipped content remains scrollable");
             host->m_scrollY = host->m_maxScrollY;
@@ -592,28 +583,18 @@ int wmain()
             {
                 host->m_activePage = page;
                 host->m_scrollY = 0;
-                // Settings beside the closed icon rail.
-                host->m_navigationOpen = false;
-                host->m_navigationProgress = 0;
+                // Settings beside the icon rail.
                 host->Render();
                 const auto size = host->m_pRenderTarget->GetSize();
                 // Controls scrolled out of view have empty (clipped) hit areas.
                 for (const auto& hit : host->m_hitRegions)
                     if ((hit.type == HitRegion::DropdownHeader || hit.type == HitRegion::Slider) &&
                         hit.rect.right > hit.rect.left)
-                        Require(hit.rect.left >= 60 && hit.rect.right <= size.width - 16,
+                        Require(hit.rect.left >= IconRailWidth && hit.rect.right <= size.width - 16,
                                 "Full HD controls remain inside content area");
-                // Navigation in the open drawer leaves room for the status text.
-                host->m_navigationOpen = true;
-                host->m_navigationProgress = 1;
-                host->Render();
-                float navBottom = 0;
-                for (const auto& hit : host->m_hitRegions)
-                    if (hit.type == HitRegion::NavItem)
-                        navBottom = std::max(navBottom, hit.rect.bottom);
-                Require(navBottom < size.height - 73.f, "Full HD navigation does not overlap the status text");
-                host->m_navigationOpen = false;
-                host->m_navigationProgress = 0;
+                const float railBottom =
+                    IconRailTop + float(host->m_pages.size() - 1) * IconRailStep + IconRailButtonHeight;
+                Require(railBottom <= size.height, "Full HD icon rail shows every page");
             }
         }
         Require(SUCCEEDED(host->m_pRenderTarget->Resize(D2D1::SizeU(1100, 850))), "restore model render target");
@@ -622,7 +603,6 @@ int wmain()
         host->Render();
         Require(host->m_fmtNav->GetTextAlignment() == DWRITE_TEXT_ALIGNMENT_LEADING,
                 "navigation remains left aligned after repeated paint");
-        Require(host->m_fmtDesc->GetFontWeight() >= DWRITE_FONT_WEIGHT_MEDIUM, "descriptions use stronger font weight");
         bool resetInContent = false;
         for (const auto& hit : host->m_hitRegions)
             if (hit.type == HitRegion::ResetBtn)
@@ -794,6 +774,39 @@ int wmain()
                 host->SelectProfile(ContentProfiles::DefaultName);
                 Require(host->m_editing.empty() && s.saturation == normal, "Default shows the normal settings");
                 Require(ContentProfiles::Preview(L"") == ContentProfiles::DefaultName, "video previews the choice");
+                // A profile's own key chooses it in the open menu, pressed again Main;
+                // the key arrives through the menu's message hook.
+                {
+                    Require(Shortcuts::AssignProfile(L"Anime", Shortcuts::Combo(VK_F7, false, false, false)) < 0,
+                            "profile key assigned");
+                    auto press = [&](WPARAM key = VK_F7)
+                    {
+                        PostMessageW(view, WM_KEYDOWN, key, 1);
+                        MSG msg;
+                        for (int i = 0; i < 4; ++i)
+                            while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+                            {
+                                TranslateMessage(&msg);
+                                DispatchMessageW(&msg);
+                            }
+                    };
+                    press();
+                    Require(host->m_editing == L"Anime" && ContentProfiles::Preview(L"") == L"Anime",
+                            "profile key in the menu chooses the profile");
+                    press();
+                    Require(host->m_editing.empty() && ContentProfiles::Preview(L"") == ContentProfiles::DefaultName,
+                            "pressed again, the menu shows Main");
+                    Require(Shortcuts::Assign(Shortcuts::Action::MainProfile,
+                                              Shortcuts::Combo(VK_F8, false, false, false)) < 0,
+                            "Main's key assigned");
+                    press();
+                    press(VK_F8);
+                    Require(host->m_editing.empty() && ContentProfiles::Preview(L"") == ContentProfiles::DefaultName,
+                            "Main's key in the menu shows Main");
+                    Require(Shortcuts::AssignProfile(L"Anime", 0) < 0 &&
+                                Shortcuts::Assign(Shortcuts::Action::MainProfile, 0) < 0,
+                            "profile keys removed");
+                }
                 // #45: a new profile starts with built-in values and keeps them
                 // when Main changes; its reset arrow returns to the built-in value.
                 {

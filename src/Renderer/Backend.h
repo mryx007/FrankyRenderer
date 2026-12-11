@@ -37,6 +37,8 @@ struct VideoFrame
     std::shared_ptr<const pl_dovi_metadata> dovi;
     DolbyVisionSource dvSource;
     bool dvLayered = false;
+    // The picture carries HDR10+, also where Dolby Vision's values replaced it.
+    bool hdr10Plus = false;
     pl_color_system matrix = PL_COLOR_SYSTEM_BT_709;
     pl_color_levels levels = PL_COLOR_LEVELS_LIMITED;
     pl_chroma_location chroma = PL_CHROMA_LEFT;
@@ -99,7 +101,7 @@ struct RenderSettings
     bool useDolbyVision = true; // statistics: Dolby Vision left out by the setting
     bool useHdr10Plus = true;
     bool imageAnalysis = false;
-    int statisticsTextScale = 100; // statistics text size in percent of the automatic size
+    bool statisticsOverBottomBar = true; // Ctrl+J may reach over the black bar below the picture
     std::optional<ScalingSettings> scaling;
     float motionRadius = 0;
     bool iccEnabled = false, lutEnabled = false;
@@ -167,6 +169,9 @@ class PlaceboBackend
     HRESULT Present(bool holdSwap = false);
     HRESULT Swap();
     void HoldForResize(bool hold);
+    // The last picture was drawn plainly while its shaders compile in the
+    // background; a paused picture is drawn again once they are ready.
+    bool DrawnPlainly() const;
     HRESULT TryPresent(bool blackWhenEmpty = false);
 #ifdef PLACEBO_TEST_PRESENT_PIXELS
     void SetPresentProbeForTest(std::function<void(ID3D11Texture2D*)>);
@@ -236,6 +241,11 @@ class PlaceboBackend
     void ResetClockMeasurement();
     int64_t ClockDeviationPpb() const;
     void SetSourceCodec(const std::string& codec);
+    // Ctrl+J audio rows (empty: no audio renderer) and bitrates in bit/s (0: unknown).
+    void SetStreamInfo(const std::wstring& audioInput,
+                       const std::wstring& audioOutput,
+                       double videoBitrate,
+                       double fileBitrate);
     // Statistics line for content profiles, e.g. "Anime" or "none (no file path)".
     void SetContentProfile(const std::wstring& label);
     // fps: the file's frame rate; rate: the player's playback rate.

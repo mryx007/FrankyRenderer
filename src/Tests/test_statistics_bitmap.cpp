@@ -1,5 +1,6 @@
 #define NOMINMAX
 #include "Renderer/StatisticsBitmap.h"
+#include "Renderer/ImagePosition.h"
 #include "Renderer/ClockStatistics.h"
 #include "Renderer/StatisticsGamma.h"
 #include <libplacebo/d3d11.h>
@@ -178,23 +179,30 @@ int main()
         while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
             DispatchMessageW(&msg);
         Check(notifications > 0, "completion wakes a paused window");
-        // Text size: 100 % is the automatic size (at most 24 pixels), the
-        // setting scales it, and it shrinks only when the view is too small.
+        // The automatic size is 1/45 of the view height, at most 24 pixels,
+        // and shrinks only when the view is too small.
         Check(raster.Submit(L"display 120 Hz\nwhite text", 3840, 2160), "automatic size");
         const auto automatic = Wait(raster, 3840);
         Check(automatic && automatic->fontHeight == 24, "automatic text size is at most 24 pixels");
-        Check(raster.Submit(L"display 120 Hz\nwhite text", 3841, 2160, nullptr, 150), "larger size");
-        const auto larger = Wait(raster, 3841);
-        Check(larger && larger->fontHeight == 36, "150 percent of the automatic size");
-        Check(raster.Submit(L"display 120 Hz\nwhite text", 3842, 2160, nullptr, 50), "smaller size");
-        const auto smaller = Wait(raster, 3842);
-        Check(smaller && smaller->fontHeight == 12, "50 percent of the automatic size");
         std::wstring tall;
         for (int i = 0; i < 20; i++)
             tall += L"line\n";
-        Check(raster.Submit(tall, 801, 600, nullptr, 200), "larger size in a small view");
+        Check(raster.Submit(tall, 801, 300), "tall text in a small view");
         const auto shrunk = Wait(raster, 801);
-        Check(shrunk && shrunk->fontHeight < 26 && shrunk->height <= 600, "the text shrinks to fit the view");
+        Check(shrunk && shrunk->fontHeight == 10 && shrunk->height <= 300, "the text shrinks to fit the view");
+        // Statistics Over Bottom Bar: the size follows the picture (900 px,
+        // 20 px), the view reaching over the bar gives the rows room. Inside
+        // the picture alone the same text has to shrink.
+        std::wstring rows;
+        for (int i = 0; i < 40; i++)
+            rows += L"row\tvalue\n";
+        Check(raster.Submit(rows, 802, 1200, nullptr, 900), "over the bottom bar");
+        const auto bar = Wait(raster, 802);
+        Check(bar && bar->fontHeight == 20 && bar->height > 900 && bar->height <= 1200,
+              "the text reaches over the black bar at its picture size");
+        Check(raster.Submit(rows, 803, 900), "inside the picture");
+        const auto inside = Wait(raster, 803);
+        Check(inside && inside->fontHeight < 20 && inside->height <= 900, "inside the picture the text shrinks");
         std::wstring large;
         for (int i = 0; i < 2000; i++)
             large += L"obsolete statistics\n";
@@ -236,6 +244,44 @@ int main()
         raster.Stop();
         Check(!raster.Submit(L"stopped", 1280, 1080), "no work after shutdown");
     }
+    {
+        const pl_rect2df source = {0, 0, 1920, 1080};
+        const pl_rect2df zoomed = {0, -60, 1920, 1020};
+        const RECT scope = {0, 140, 1920, 940};
+        const auto mapped = MapVideoContent(source, zoomed, scope, 0, false);
+        Check(std::abs(mapped.y0 - 80) < .01f && std::abs(mapped.y1 - 880) < .01f,
+              "OSD bounds exclude encoded bars in the player's zoomed destination");
+        const auto alreadyCropped = MapVideoContent({0, 140, 1920, 940}, {0, 0, 1920, 800}, scope, 0, false);
+        Check(alreadyCropped.y0 == 0 && alreadyCropped.y1 == 800, "the encoded bars are never removed twice");
+        const auto rotated = MapVideoContent({0, 0, 100, 100}, {0, 0, 100, 100}, {10, 20, 60, 70}, 90, true);
+        Check(std::abs(rotated.x0 - 30) < .01f && std::abs(rotated.x1 - 80) < .01f &&
+                  std::abs(rotated.y0 - 40) < .01f && std::abs(rotated.y1 - 90) < .01f,
+              "the overlay follows the same clockwise rotation and source mirroring as the video");
+
+        StatisticsRasterizer fitted{true};
+        std::wstring lines = L"\x01"
+                             L"First section";
+        for (int i = 0; i < 8; ++i)
+            lines += L"\n\x02rA longer bright row";
+        const int viewWidth = 100, viewHeight = 75;
+        Check(fitted.Submit(lines, viewWidth, viewHeight), "queue a full overlay for narrow scope bounds");
+        const auto image = Wait(fitted, viewWidth);
+        Check(image && image->width <= viewWidth - 16 && image->height <= viewHeight, "complete layout fits the area");
+        int redRows = 0;
+        bool inRed = false;
+        for (int y = 0; y < image->height; ++y)
+        {
+            bool red = false;
+            for (int x = 0; x < image->width; ++x)
+            {
+                const auto p = (size_t(y) * image->width + x) * 4;
+                red |= image->pixels[p] > 45 && image->pixels[p] > image->pixels[p + 1] + 15;
+            }
+            redRows += red && !inRed;
+            inRed = red;
+        }
+        Check(redRows == 8, "none of the eight rows are clipped when the regular font cannot fit");
+    }
     // Statistics in the video area: start at the top of the picture, move up
     // into the top bar only as far as needed, never above the window.
     Check(OverlayTop(140, 940, 500) == 140, "box starts at the top of the picture");
@@ -269,12 +315,12 @@ int main()
         {
             // Statistics while the window is resized (issue 54): the previous
             // image stays until the new one is ready, made smaller to fit.
-            Check(bitmap.Update(d3d->gpu, L"statistics", 1280, 720, nullptr, 100, true) && !bitmap.DrawnFor(1280, 720),
+            Check(bitmap.Update(d3d->gpu, L"statistics", 1280, 720, nullptr, true) && !bitmap.DrawnFor(1280, 720),
                   "previous statistics stay while a larger view is drawn");
             bitmap.Describe(overlay, part);
             Check(part.dst.x1 - part.dst.x0 == part.src.x1 && part.dst.y1 - part.dst.y0 == part.src.y1,
                   "previous statistics keep their size when they fit");
-            Check(bitmap.Update(d3d->gpu, L"statistics", 40, 20, nullptr, 100, true) && !bitmap.DrawnFor(40, 20),
+            Check(bitmap.Update(d3d->gpu, L"statistics", 40, 20, nullptr, true) && !bitmap.DrawnFor(40, 20),
                   "previous statistics stay while a smaller view is drawn");
             bitmap.Describe(overlay, part);
             const float shownW = part.dst.x1 - part.dst.x0, shownH = part.dst.y1 - part.dst.y0;
@@ -284,7 +330,7 @@ int main()
             const auto until = GetTickCount64() + 3000;
             while (!bitmap.DrawnFor(40, 20) && GetTickCount64() < until)
             {
-                bitmap.Update(d3d->gpu, L"statistics", 40, 20, nullptr, 100, true);
+                bitmap.Update(d3d->gpu, L"statistics", 40, 20, nullptr, true);
                 Sleep(1);
             }
             Check(bitmap.DrawnFor(40, 20), "statistics for the new view replace the previous ones");

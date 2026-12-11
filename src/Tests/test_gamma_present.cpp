@@ -3,6 +3,8 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <memory>
+#include <tuple>
 using Microsoft::WRL::ComPtr;
 
 // Display gamma and SDR gamma processing on an actual 10-bit swapchain:
@@ -208,6 +210,54 @@ int main()
                text.find(L"Output\tSDR") != text.npos ? "SDR" : "missing");
         Check(text.find(L"Output\tSDR") != text.npos,
               hdr ? "Ctrl+J shows HDR to SDR as SDR output" : "Ctrl+J shows SDR output");
+    }
+
+    // Ctrl+J follows the scene brightness Dolby Vision and HDR10+ bring with
+    // every picture (issue #74: it looked static for Dolby Vision).
+    const auto peakRow = [&](float plusScene, float doviScene)
+    {
+        VideoFrame f;
+        f.width = f.height = 64;
+        f.stride = 128;
+        f.format = PixelFormat::P010;
+        f.matrix = PL_COLOR_SYSTEM_BT_2020_NC;
+        f.color = pl_color_space_hdr10;
+        f.color.hdr.max_luma = 1000;
+        if (plusScene > 0)
+        {
+            f.color.hdr.scene_max[0] = f.color.hdr.scene_max[1] = f.color.hdr.scene_max[2] = plusScene;
+            f.color.hdr.scene_avg = plusScene / 4;
+        }
+        if (doviScene > 0)
+        {
+            auto dovi = std::make_shared<pl_dovi_metadata>();
+            for (int i = 0; i < 3; i++)
+            {
+                dovi->nonlinear.m[i][i] = dovi->linear.m[i][i] = 1;
+                dovi->comp[i].num_pivots = 2;
+                dovi->comp[i].pivots[1] = 1;
+                dovi->comp[i].poly_coeffs[0][1] = 1;
+            }
+            f.dovi = dovi;
+            f.color.hdr.max_pq_y = pl_hdr_rescale(PL_HDR_NITS, PL_HDR_PQ, doviScene);
+            f.color.hdr.avg_pq_y = f.color.hdr.max_pq_y / 2;
+        }
+        std::vector<uint16_t> data(64 * 64 * 3 / 2, 512 << 6);
+        Check(SUCCEEDED(b.Upload(f, reinterpret_cast<uint8_t*>(data.data()), data.size() * 2)), "scene source");
+        Sleep(300); // Ctrl+J refreshes four times a second.
+        measure(240, 0);
+        const auto text = b.StatisticsSnapshot();
+        const auto start = text.find(L"\nPeak\t");
+        return start == text.npos ? std::wstring() : text.substr(start + 6, text.find(L'\n', start + 1) - start - 6);
+    };
+    for (const auto& [plus, dovi, want] : {std::tuple{640.f, 0.f, L"1000 nits source · 640 nits scene (HDR10+)"},
+                                           std::tuple{300.f, 0.f, L"1000 nits source · 300 nits scene (HDR10+)"},
+                                           std::tuple{0.f, 412.f, L"1000 nits source · 412 nits scene (DV)"},
+                                           std::tuple{0.f, 180.f, L"1000 nits source · 180 nits scene (DV)"}})
+    {
+        const auto row = peakRow(plus, dovi);
+        printf("statistics peak: %ls\n", row.c_str());
+        Check(row == want, "Ctrl+J shows the scene brightness from Dolby Vision and HDR10+");
     }
 
     b.SetWindow(nullptr);
