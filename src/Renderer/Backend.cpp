@@ -3072,10 +3072,15 @@ struct PlaceboBackend::State
         statisticsShown = statistics;
         if (statistics)
         {
-            const auto statsArea =
+            const auto content =
                 blackBars.detector.measured && !blackBars.failed
                     ? clipToView(MapVideoContent(statisticsSource, target.crop, contentBounds, rotation, flip))
                     : picture;
+            // Top left in the picture. A text size above 100 % may grow down
+            // into the black bar below it, to the bottom of the window.
+            auto statsArea = content;
+            if (settings.statisticsTextScale > 100)
+                statsArea.y1 = viewH;
             UpdateStatistics(target);
             probe.Next(RenderProbe::StatisticsUpload);
             if (statisticsBitmap.Update(d3d->gpu,
@@ -3084,7 +3089,8 @@ struct PlaceboBackend::State
                                         int(statsArea.y1 - statsArea.y0),
                                         window,
                                         settings.statisticsTextScale,
-                                        true))
+                                        true,
+                                        int(content.y1 - content.y0)))
             {
                 const int index = target.num_overlays;
                 statisticsBitmap.Describe(overlays[index], parts[index], &statsArea);

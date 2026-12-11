@@ -196,6 +196,15 @@ int main()
         Check(raster.Submit(tall, 801, 600, nullptr, 200), "larger size in a small view");
         const auto shrunk = Wait(raster, 801);
         Check(shrunk && shrunk->fontHeight < 26 && shrunk->height <= 600, "the text shrinks to fit the view");
+        // CinemaScope: the size follows the picture (700 px, 15 px automatic),
+        // the view reaches down into the black bar, so 200 % keeps 30 px.
+        Check(raster.Submit(tall, 802, 1000, nullptr, 200, 700), "larger size above a black bar");
+        const auto bar = Wait(raster, 802);
+        Check(bar && bar->fontHeight == 30 && bar->height > 700 && bar->height <= 1000,
+              "a larger text grows into the black bar");
+        Check(raster.Submit(tall, 803, 1000, nullptr, 100, 700), "automatic size above a black bar");
+        const auto picture = Wait(raster, 803);
+        Check(picture && picture->fontHeight == 15, "100 percent follows the picture height");
         std::wstring large;
         for (int i = 0; i < 2000; i++)
             large += L"obsolete statistics\n";
