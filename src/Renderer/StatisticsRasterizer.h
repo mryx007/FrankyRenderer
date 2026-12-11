@@ -36,7 +36,6 @@ class StatisticsRasterizer
         int width, height;
         uint64_t generation;
         HWND window;
-        int textScale;  // percent of the automatic size
         int sizeHeight; // the height the automatic size follows (0: height)
     };
 
@@ -52,8 +51,7 @@ class StatisticsRasterizer
     // The box never shrinks and the font never grows while the view size
     // stays the same, so changing numbers and a row that comes and goes (Queue
     // while playing) do not make it jitter. Worker thread only.
-    int keptWidth = 0, keptHeight = 0, keptViewWidth = 0, keptViewHeight = 0, keptFont = 0, keptTextScale = 0,
-        keptSizeHeight = 0;
+    int keptWidth = 0, keptHeight = 0, keptViewWidth = 0, keptViewHeight = 0, keptFont = 0, keptSizeHeight = 0;
     uint64_t keptGeneration = 0;
 
     // Statistics text markup: a line "\x01Title" is a section heading, a line
@@ -138,11 +136,10 @@ class StatisticsRasterizer
         // Sections are separated by half a line.
         const auto contentHeight = [&](int lineHeight)
         { return int(lines.size()) * lineHeight + gaps * lineHeight / 2 + 16; };
-        // 1/45 of the picture height, at most 24 pixels, scaled by the
-        // setting. The view may be taller (the black bar below the picture),
-        // which only gives a larger setting room to grow.
-        const int automatic = std::clamp((request.sizeHeight > 0 ? request.sizeHeight : viewHeight) / 45, 10, 24);
-        int fontHeight = std::max(10, (automatic * std::clamp(request.textScale, 50, 200) + 50) / 100);
+        // 1/45 of the picture height, at most 24 pixels. The view may be
+        // taller (the black bar below the picture), which only gives the text
+        // room so it needs to shrink less.
+        int fontHeight = std::clamp((request.sizeHeight > 0 ? request.sizeHeight : viewHeight) / 45, 10, 24);
         if (maxFont > 0)
             fontHeight = std::min(fontHeight, maxFont);
         while (fontHeight > 10 && contentHeight(fontHeight + std::max(4, fontHeight / 3)) > viewHeight)
@@ -364,8 +361,7 @@ class StatisticsRasterizer
                 pending.reset();
             }
             const bool same = request->generation == keptGeneration && request->width == keptViewWidth &&
-                              request->height == keptViewHeight && request->textScale == keptTextScale &&
-                              request->sizeHeight == keptSizeHeight;
+                              request->height == keptViewHeight && request->sizeHeight == keptSizeHeight;
             std::optional<Image> image;
             try
             {
@@ -382,7 +378,6 @@ class StatisticsRasterizer
                 keptViewWidth = request->width;
                 keptViewHeight = request->height;
                 keptGeneration = request->generation;
-                keptTextScale = request->textScale;
                 keptSizeHeight = request->sizeHeight;
             }
             {
@@ -425,12 +420,7 @@ class StatisticsRasterizer
         ready.reset();
     }
 
-    bool Submit(const std::wstring& text,
-                int width,
-                int height,
-                HWND window = nullptr,
-                int textScale = 100,
-                int sizeHeight = 0) noexcept
+    bool Submit(const std::wstring& text, int width, int height, HWND window = nullptr, int sizeHeight = 0) noexcept
     {
         try
         {
@@ -439,7 +429,7 @@ class StatisticsRasterizer
                 return false;
             if (!worker.joinable())
                 worker = std::thread([this] { Run(); });
-            pending = Request{text, width, height, generation, window, textScale, sizeHeight};
+            pending = Request{text, width, height, generation, window, sizeHeight};
             wake.notify_one();
             return true;
         }

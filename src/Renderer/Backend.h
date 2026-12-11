@@ -101,7 +101,7 @@ struct RenderSettings
     bool useDolbyVision = true; // statistics: Dolby Vision left out by the setting
     bool useHdr10Plus = true;
     bool imageAnalysis = false;
-    int statisticsTextScale = 100; // statistics text size in percent of the automatic size
+    bool statisticsOverBottomBar = false; // Ctrl+J may reach over the black bar below the picture
     std::optional<ScalingSettings> scaling;
     float motionRadius = 0;
     bool iccEnabled = false, lutEnabled = false;

@@ -191,12 +191,12 @@ msgstr ""
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
-msgid "Statistics Text Size (%)"
-msgstr "Размер текста статистики (%)"
+msgid "Statistics Over Bottom Bar"
+msgstr "Статистика поверх нижней полосы"
 
-#. Setting description (General > Image Analysis > Statistics Text Size (%))
-msgid "Size of the Ctrl+J statistics. 100 is the automatic size."
-msgstr "Размер статистики по Ctrl+J. 100 — автоматический размер."
+#. Setting description (General > Image Analysis > Statistics Over Bottom Bar)
+msgid "Ctrl+J may reach down over the black bar below the picture."
+msgstr "Ctrl+J может опускаться на чёрную полосу под изображением."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )

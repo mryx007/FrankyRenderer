@@ -3076,10 +3076,10 @@ struct PlaceboBackend::State
                 blackBars.detector.measured && !blackBars.failed
                     ? clipToView(MapVideoContent(statisticsSource, target.crop, contentBounds, rotation, flip))
                     : picture;
-            // Top left in the picture. A text size above 100 % may grow down
-            // into the black bar below it, to the bottom of the window.
+            // Top left in the picture; with the setting it may reach down over
+            // the black bar below it, to the bottom of the window.
             auto statsArea = content;
-            if (settings.statisticsTextScale > 100)
+            if (settings.statisticsOverBottomBar)
                 statsArea.y1 = viewH;
             UpdateStatistics(target);
             probe.Next(RenderProbe::StatisticsUpload);
@@ -3088,7 +3088,6 @@ struct PlaceboBackend::State
                                         int(statsArea.x1 - statsArea.x0),
                                         int(statsArea.y1 - statsArea.y0),
                                         window,
-                                        settings.statisticsTextScale,
                                         true,
                                         int(content.y1 - content.y0)))
             {

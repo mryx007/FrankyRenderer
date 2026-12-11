@@ -24,7 +24,7 @@ class StatisticsBitmap
     int next = 0;
     std::wstring requested;
     int width = 0, height = 0, lastViewWidth = 0, lastViewHeight = 0, requestedWidth = 0, requestedHeight = 0,
-        requestedTextScale = 0, requestedSizeHeight = 0;
+        requestedSizeHeight = 0;
     // Size of the image shown, smaller than width x height while an image
     // drawn for a larger view waits for its replacement.
     float shownWidth = 0, shownHeight = 0;
@@ -48,8 +48,7 @@ class StatisticsBitmap
         next = 0;
         gpu = nullptr;
         requested.clear();
-        width = height = lastViewWidth = lastViewHeight = requestedWidth = requestedHeight = requestedTextScale =
-            requestedSizeHeight = 0;
+        width = height = lastViewWidth = lastViewHeight = requestedWidth = requestedHeight = requestedSizeHeight = 0;
         shownWidth = shownHeight = 0;
     }
 
@@ -67,7 +66,6 @@ class StatisticsBitmap
                 int viewWidth,
                 int viewHeight,
                 HWND window = nullptr,
-                int textScale = 100,
                 bool keepOnResize = false,
                 int sizeHeight = 0)
     {
@@ -109,14 +107,13 @@ class StatisticsBitmap
             }
         }
         if (text != requested || viewWidth != requestedWidth || viewHeight != requestedHeight ||
-            textScale != requestedTextScale || sizeHeight != requestedSizeHeight)
+            sizeHeight != requestedSizeHeight)
         {
-            if (rasterizer.Submit(text, viewWidth, viewHeight, window, textScale, sizeHeight))
+            if (rasterizer.Submit(text, viewWidth, viewHeight, window, sizeHeight))
             {
                 requested = text;
                 requestedWidth = viewWidth;
                 requestedHeight = viewHeight;
-                requestedTextScale = textScale;
                 requestedSizeHeight = sizeHeight;
             }
         }

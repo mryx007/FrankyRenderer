@@ -189,12 +189,12 @@ msgstr ""
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
-msgid "Statistics Text Size (%)"
-msgstr "統計情報テキストサイズ（%）"
+msgid "Statistics Over Bottom Bar"
+msgstr "統計を下の黒帯まで表示"
 
-#. Setting description (General > Image Analysis > Statistics Text Size (%))
-msgid "Size of the Ctrl+J statistics. 100 is the automatic size."
-msgstr "Ctrl+Jで表示される統計情報のテキストサイズです。100が自動サイズです。"
+#. Setting description (General > Image Analysis > Statistics Over Bottom Bar)
+msgid "Ctrl+J may reach down over the black bar below the picture."
+msgstr "Ctrl+J を映像の下の黒帯まで広げて表示できます。"
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )

@@ -81,8 +81,8 @@ struct PlaceboSettings
     BOOL useDolbyVision = TRUE;
     BOOL useHdr10Plus = TRUE;
     BOOL imageAnalysis = FALSE;
-    // Ctrl+J statistics text size in percent of the automatic size (50-200).
-    int statisticsTextScale = 100;
+    // Ctrl+J statistics may reach down over the black bar below the picture.
+    BOOL statisticsOverBottomBar = FALSE;
     // Display mode switching in fullscreen, e.g. L"2160p23, 2160p24, 2160p60".
     BOOL displayModeSwitch = FALSE;
     wchar_t displayModes[256] = {};

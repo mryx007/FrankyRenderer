@@ -188,12 +188,12 @@ msgstr ""
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
-msgid "Statistics Text Size (%)"
-msgstr "통계 글자 크기(%)"
+msgid "Statistics Over Bottom Bar"
+msgstr "통계를 아래 검은 띠까지 표시"
 
-#. Setting description (General > Image Analysis > Statistics Text Size (%))
-msgid "Size of the Ctrl+J statistics. 100 is the automatic size."
-msgstr "Ctrl+J 통계의 크기입니다. 100은 자동 크기입니다."
+#. Setting description (General > Image Analysis > Statistics Over Bottom Bar)
+msgid "Ctrl+J may reach down over the black bar below the picture."
+msgstr "Ctrl+J가 화면 아래의 검은 띠까지 내려와 표시될 수 있습니다."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )

@@ -345,13 +345,9 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
         scope.desc =
             L"Waveform, histogram, RGB parade, false color and gray ramp, before or after color mapping, without subtitles.";
         analysis.controls.push_back(std::move(scope));
-        analysis.controls.push_back(D2DNumber(s,
-                                              L"Statistics Text Size (%)",
-                                              &s.statisticsTextScale,
-                                              50,
-                                              200,
-                                              10,
-                                              L"Size of the Ctrl+J statistics. 100 is the automatic size."));
+        auto overBar = D2DBool(s, L"Statistics Over Bottom Bar", &s.statisticsOverBottomBar);
+        overBar.desc = L"Ctrl+J may reach down over the black bar below the picture.";
+        analysis.controls.push_back(std::move(overBar));
         auto& mode = card(p,
                           L"Display Mode",
                           L"Switches the display to a listed mode matching the video frame rate in fullscreen and "
