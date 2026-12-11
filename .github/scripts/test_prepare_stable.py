@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+import types
 import unittest
 
 import prepare_stable
@@ -18,6 +19,23 @@ class StablePromotionTest(unittest.TestCase):
                 prepare_stable.release_version("1.1", older)
         with self.assertRaises(ValueError):
             prepare_stable.release_version("1.1", "v1.2")
+
+    def test_sectioned_notes(self):
+        # src/Tools/changelog.py arrives with the first Nightly that uses sections.
+        path = prepare_stable.ROOT / "src/Tools/changelog.py"
+        if not path.is_file():
+            self.skipTest("no sectioned changelog yet")
+        changelog = types.ModuleType("changelog")
+        exec(compile(path.read_text(encoding="utf-8"), "changelog.py", "exec"), changelog.__dict__)
+        previous = "### Added\n\n### Changed\n\n### Fixed\n- Old crash.\n"
+        current = "### Added\n- New thing.\n\n### Changed\n\n### Fixed\n- Old crash.\n- New crash.\n"
+        self.assertEqual(prepare_stable.stable_notes(current, previous, changelog),
+                         "**Added**\n- New thing.\n\n**Fixed**\n- New crash.\n\n" + changelog.FOOTER)
+        # The Nightly released before the sections had a plain list.
+        self.assertEqual(prepare_stable.stable_notes(current, "- Old crash.\n", changelog),
+                         "**Added**\n- New thing.\n\n**Fixed**\n- New crash.\n\n" + changelog.FOOTER)
+        with self.assertRaisesRegex(ValueError, "No new changelog entries"):
+            prepare_stable.stable_notes(current, current, changelog)
 
     def test_exact_nightly_tree_with_stable_docs_and_release_notice(self):
         with tempfile.TemporaryDirectory(prefix="promotion-test-") as directory:

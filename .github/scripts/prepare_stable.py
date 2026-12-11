@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import types
 
 from validate_release import next_version, parts
 
@@ -19,7 +20,24 @@ def api(path):
     return json.loads(subprocess.check_output(["gh", "api", path], text=True, encoding="utf-8"))
 
 
-def stable_notes(current, previous=""):
+def changelog_module(nightly_sha):
+    """src/Tools/changelog.py of the Nightly being released: it knows how that
+    Nightly's changelog is laid out (Added, Changed, Fixed). None for older
+    Nightlies, whose changelog is a plain list."""
+    shown = git("show", f"{nightly_sha}:src/Tools/changelog.py", check=False)
+    if shown.returncode:
+        return None
+    module = types.ModuleType("changelog")
+    exec(compile(shown.stdout, "changelog.py", "exec"), module.__dict__)
+    return module
+
+
+def stable_notes(current, previous="", changelog=None):
+    if changelog:
+        notes = changelog.render(changelog.without(current, previous), footer=True)
+        if not notes:
+            raise ValueError("No new changelog entries since the last stable release")
+        return notes
     old = {line.strip() for line in previous.splitlines() if line.strip().startswith("- ")}
     entries = dict.fromkeys(line.strip() for line in current.splitlines()
                             if line.strip().startswith("- ") and line.strip() not in old)
@@ -48,7 +66,7 @@ def prepare(previous, nightly_sha, output, version=None):
     version = version or next_version(previous)
     current_notes = git("show", f"{nightly_sha}:docs/nightly-changelog.md").stdout
     previous_notes = git("show", f"{promoted}:docs/nightly-changelog.md").stdout if promoted else ""
-    notes = stable_notes(current_notes, previous_notes)
+    notes = stable_notes(current_notes, previous_notes, changelog_module(nightly_sha))
     notice = ROOT / ".github/release-notices" / f"{version}.md"
     if notice.is_file():
         notes = notice.read_text(encoding="utf-8").strip() + "\n\n## Changes\n\n" + notes
