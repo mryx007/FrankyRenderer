@@ -26,7 +26,7 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | Shadows disappear completely and bright clouds look blown out. | Check [RGB Output Levels](#general-output-rgb-output-levels) as well. | Display, GPU driver and FrankyRenderer must use the same range. |
 | Movies judder during camera pans on a 60 Hz TV. | [Switch Display Mode in Fullscreen](#general-display-mode-switch-display-mode-in-fullscreen) **On**, [Allowed Modes](#general-display-mode-allowed-modes) `23, 24, 50, 59, 60`. | Ctrl+J shows the new refresh rate. A 23.976 fps movie then plays at 23.976 Hz. |
 | After the switch, the first seconds are missing because the TV is still black. | Set [Pause After Switching](#general-display-mode-pause-after-switching-seconds) to 3 to 5 seconds. | Playback should start only once the picture is back. |
-| From the couch, the Ctrl+J statistics are too small. | Set [Statistics Text Size](#general-image-analysis-statistics-text-size) to 150. | 100 is the automatic size. |
+| With CinemaScope movies, the Ctrl+J statistics are small. | [Statistics Over Bottom Bar](#general-image-analysis-statistics-over-bottom-bar) **On**. | The statistics may then cover the black bar below the picture and need less shrinking. |
 | You want to see whether highlights or shadows are clipped. | [Image Analysis](#general-image-analysis-image-analysis) **On**, for example with the histogram or false color. | Turn it off again for normal viewing. |
 | Something goes wrong and you want to report it. | [Diagnostic Log](#general-diagnostics-diagnostic-log) **On**, restart the player, reproduce the problem, then [Save Report](#general-diagnostics-save-report). | The report is saved to the desktop. |
 
@@ -66,7 +66,7 @@ The Ctrl+J statistics and image analysis appear directly over the video.
 | Setting | What it does |
 | --- | --- |
 | <a id="general-image-analysis-image-analysis"></a>**Image Analysis** | **On** shows analysis overlays such as a waveform, histogram or false color over the video. **Off** hides the analysis overlay. |
-| <a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistics Text Size (%)** | Scales the Ctrl+J statistics text for this display. 100% uses the automatic size. |
+| <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistics Over Bottom Bar** | Ctrl+J may reach down over the black bar below the picture. Off keeps the statistics inside the picture; with many rows the text then gets smaller on wide movies. The text size is automatic. |
 
 <a id="general-background-transparency"></a>
 
