@@ -45,6 +45,7 @@ int main(int argc, char** argv)
         RenderSettings defaults;
         defaults.peakDetect = defaults.colorAdjustment = false;
         defaults.ditherMethod = 3;
+        defaults.statisticsOverBottomBar = false; // inside the picture: never over the encoded bars
         Require(SUCCEEDED(scope.SetSettings(defaults)), "scope playback with regular crop options disabled");
         constexpr int w = 640, h = 360, top = 48, bottom = h - top;
         VideoFrame frame;
