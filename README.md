@@ -14,7 +14,7 @@ After years of using madVR, I wanted to build my own renderer. I used libplacebo
   <tr>
     <td align="center"><a href="https://raw.githubusercontent.com/mryx007/FrankyRenderer/main/docs/screenshots/general.png"><img src="docs/screenshots/general.png" width="240" alt="General"></a><br><sub>General</sub></td>
     <td align="center"><a href="https://raw.githubusercontent.com/mryx007/FrankyRenderer/main/docs/screenshots/scaling.png"><img src="docs/screenshots/scaling.png" width="240" alt="Scaling"></a><br><sub>Scaling</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/mryx007/FrankyRenderer/main/docs/screenshots/color-calibration.png"><img src="docs/screenshots/color-calibration.png" width="240" alt="Color calibration (light theme)"></a><br><sub>Color calibration (light theme)</sub></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/mryx007/FrankyRenderer/main/docs/screenshots/color-calibration.png"><img src="docs/screenshots/color-calibration.png" width="240" alt="Color calibration"></a><br><sub>Color calibration</sub></td>
   </tr>
   <tr>
     <td align="center"><a href="https://raw.githubusercontent.com/mryx007/FrankyRenderer/main/docs/screenshots/hdr.png"><img src="docs/screenshots/hdr.png" width="240" alt="HDR"></a><br><sub>HDR</sub></td>
