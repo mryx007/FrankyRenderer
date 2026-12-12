@@ -3469,6 +3469,11 @@ msgstr "配置文件"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
+msgid "Blu-ray ISOs"
+msgstr ""
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
 msgid "Folders"
 msgstr "文件夹"
 
@@ -3570,6 +3575,18 @@ msgstr "请输入一个未被使用的配置文件名称 (1 到 60 个字符)。
 msgid ""
 "Switches the playing video to this profile; pressed again, back to automatic."
 msgstr "将正在播放的视频切换到此配置文件；再按一次则恢复自动。"
+
+#. Setting name (Profiles > Blu-ray ISOs)
+msgid "Add Playing Blu-ray ISO"
+msgstr ""
+
+#. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "It always uses this profile, whatever its folder or video format."
+msgstr ""
+
+#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "Add"
+msgstr ""
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -3953,6 +3970,16 @@ msgstr "配置文件已恢复为中性设置。"
 #. Menu text; keep %d and %s placeholders
 msgid "This folder already belongs to the profile \"%s\"."
 msgstr "此文件夹已属于配置文件“%s”。"
+
+#. Menu text; keep %d and %s placeholders
+#, fuzzy
+#| msgid "This folder already belongs to the profile \"%s\"."
+msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
+msgstr "此文件夹已属于配置文件“%s”。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "No Blu-ray ISO is playing."
+msgstr ""
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."

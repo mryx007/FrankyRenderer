@@ -3756,6 +3756,11 @@ msgstr "プロファイル"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
+msgid "Blu-ray ISOs"
+msgstr ""
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
 msgid "Folders"
 msgstr "フォルダー"
 
@@ -3862,6 +3867,18 @@ msgid ""
 "Switches the playing video to this profile; pressed again, back to automatic."
 msgstr ""
 "再生中の動画をこのプロファイルに切り替えます。もう一度押すと自動に戻ります。"
+
+#. Setting name (Profiles > Blu-ray ISOs)
+msgid "Add Playing Blu-ray ISO"
+msgstr ""
+
+#. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "It always uses this profile, whatever its folder or video format."
+msgstr ""
+
+#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "Add"
+msgstr ""
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -4253,6 +4270,16 @@ msgstr "プロファイルをニュートラル設定に戻しました。"
 #. Menu text; keep %d and %s placeholders
 msgid "This folder already belongs to the profile \"%s\"."
 msgstr "このフォルダーはすでにプロファイル「%s」に属しています。"
+
+#. Menu text; keep %d and %s placeholders
+#, fuzzy
+#| msgid "This folder already belongs to the profile \"%s\"."
+msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
+msgstr "このフォルダーはすでにプロファイル「%s」に属しています。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "No Blu-ray ISO is playing."
+msgstr ""
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."
