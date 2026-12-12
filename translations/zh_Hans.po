@@ -868,11 +868,11 @@ msgstr "在适配或缩放前，从当前画面中移除已检测到的黑边。
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Follow Changing Black Bars"
-msgstr ""
+msgstr "跟随黑边变化"
 
 #. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
 msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
-msgstr ""
+msgstr "播放过程中黑边再次出现时重新裁剪（IMAX 电影、过场动画）。"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -3470,7 +3470,7 @@ msgstr "配置文件"
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Blu-ray ISOs"
-msgstr ""
+msgstr "蓝光 ISO"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
@@ -3578,15 +3578,15 @@ msgstr "将正在播放的视频切换到此配置文件；再按一次则恢复
 
 #. Setting name (Profiles > Blu-ray ISOs)
 msgid "Add Playing Blu-ray ISO"
-msgstr ""
+msgstr "添加正在播放的蓝光 ISO"
 
 #. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "It always uses this profile, whatever its folder or video format."
-msgstr ""
+msgstr "无论位于哪个文件夹或采用何种视频格式，始终使用此配置文件。"
 
 #. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "Add"
-msgstr ""
+msgstr "添加"
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -3972,14 +3972,12 @@ msgid "This folder already belongs to the profile \"%s\"."
 msgstr "此文件夹已属于配置文件“%s”。"
 
 #. Menu text; keep %d and %s placeholders
-#, fuzzy
-#| msgid "This folder already belongs to the profile \"%s\"."
 msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
-msgstr "此文件夹已属于配置文件“%s”。"
+msgstr "此蓝光 ISO 已属于配置文件“%s”。"
 
 #. Menu text; keep %d and %s placeholders
 msgid "No Blu-ray ISO is playing."
-msgstr ""
+msgstr "当前没有播放蓝光 ISO。"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."

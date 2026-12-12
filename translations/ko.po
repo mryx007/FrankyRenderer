@@ -919,11 +919,11 @@ msgstr ""
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Follow Changing Black Bars"
-msgstr ""
+msgstr "검은 막대 변화 따라가기"
 
 #. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
 msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
-msgstr ""
+msgstr "영상 재생 중 검은 막대가 다시 나타나면 다시 잘라냅니다(IMAX 영화, 컷신)."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -3737,7 +3737,7 @@ msgstr "프로필"
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Blu-ray ISOs"
-msgstr ""
+msgstr "블루레이 ISO"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
@@ -3850,15 +3850,15 @@ msgstr ""
 
 #. Setting name (Profiles > Blu-ray ISOs)
 msgid "Add Playing Blu-ray ISO"
-msgstr ""
+msgstr "재생 중인 블루레이 ISO 추가"
 
 #. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "It always uses this profile, whatever its folder or video format."
-msgstr ""
+msgstr "폴더나 영상 형식에 관계없이 항상 이 프로필을 사용합니다."
 
 #. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "Add"
-msgstr ""
+msgstr "추가"
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -4253,14 +4253,12 @@ msgid "This folder already belongs to the profile \"%s\"."
 msgstr "이 폴더는 이미 “%s” 프로필에 속해 있습니다."
 
 #. Menu text; keep %d and %s placeholders
-#, fuzzy
-#| msgid "This folder already belongs to the profile \"%s\"."
 msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
-msgstr "이 폴더는 이미 “%s” 프로필에 속해 있습니다."
+msgstr "이 블루레이 ISO는 이미 “%s” 프로필에 속해 있습니다."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No Blu-ray ISO is playing."
-msgstr ""
+msgstr "재생 중인 블루레이 ISO가 없습니다."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."

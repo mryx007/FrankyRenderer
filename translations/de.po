@@ -938,11 +938,11 @@ msgstr ""
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Follow Changing Black Bars"
-msgstr ""
+msgstr "Wechselnden schwarzen Balken folgen"
 
 #. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
 msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
-msgstr ""
+msgstr "Schneidet erneut zu, wenn während des Videos wieder Balken erscheinen (IMAX-Filme, Zwischensequenzen)."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -3832,7 +3832,7 @@ msgstr "Profil"
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Blu-ray ISOs"
-msgstr ""
+msgstr "Blu-ray-ISOs"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
@@ -3947,15 +3947,15 @@ msgstr ""
 
 #. Setting name (Profiles > Blu-ray ISOs)
 msgid "Add Playing Blu-ray ISO"
-msgstr ""
+msgstr "Laufende Blu-ray-ISO hinzufügen"
 
 #. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "It always uses this profile, whatever its folder or video format."
-msgstr ""
+msgstr "Sie nutzt immer dieses Profil, egal in welchem Ordner sie liegt oder welches Videoformat sie hat."
 
 #. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "Add"
-msgstr ""
+msgstr "Hinzufügen"
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -4347,14 +4347,12 @@ msgid "This folder already belongs to the profile \"%s\"."
 msgstr "Dieser Ordner gehört schon zum Profil „%s“."
 
 #. Menu text; keep %d and %s placeholders
-#, fuzzy
-#| msgid "This folder already belongs to the profile \"%s\"."
 msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
-msgstr "Dieser Ordner gehört schon zum Profil „%s“."
+msgstr "Diese Blu-ray-ISO gehört schon zum Profil „%s“."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No Blu-ray ISO is playing."
-msgstr ""
+msgstr "Es läuft keine Blu-ray-ISO."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."
