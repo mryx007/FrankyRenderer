@@ -1,10 +1,8 @@
 """Pre-push check: a language that was complete once must stay complete.
 
-Reads the lines Git gives a pre-push hook from stdin. For every push to main:
-  - the template must hold every menu text of the source, and
-  - each language that was ever fully translated must have all of them.
-A language counts from the first commit in which it was complete, so a new one
-is checked without being listed anywhere.
+For pushes to main, read from the hook's stdin: the template holds every menu
+text, and each language ever fully translated has all of them. New languages
+count from their first complete commit, without being listed anywhere.
 
   check_push_translations.py --install   set up the hook for this clone
 """
