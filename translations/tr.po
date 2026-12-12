@@ -887,6 +887,15 @@ msgstr ""
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
+msgid "Follow Changing Black Bars"
+msgstr ""
+
+#. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
+msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
+msgstr ""
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
 msgid "Protect Burned-in Subtitles"
 msgstr ""
 
