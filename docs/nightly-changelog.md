@@ -1,6 +1,7 @@
 ### Added
 
 - **Follow Changing Black Bars:** crops again when black bars return during the video (IMAX films, cutscenes)
+- **Profiles for Blu-ray ISOs:** a profile can belong to single ISOs, recognized by their content
 
 ### Changed
 

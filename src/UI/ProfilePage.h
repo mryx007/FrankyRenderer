@@ -426,6 +426,49 @@ inline void VideoCard(D2DPage& page, size_t index, const std::wstring& tab)
 inline void
 DisplaysCard(D2DPage& page, size_t index, const std::wstring& tab, const std::vector<DisplayProfiles::Device>& devices);
 
+// Blu-rays that always use the profile, recognised by their content. Called
+// ISOs because players cannot open a bought disc without help.
+inline void BluraysCard(D2DPage& page, size_t index, const std::wstring& tab)
+{
+    D2DCard card{L"Blu-ray ISOs", L"", {}, tab};
+    for (const auto& bluray : Profiles()[index].blurays)
+        card.controls.push_back(D2DAction(bluray.name.c_str(),
+                                          L"Remove",
+                                          [index, id = bluray.id](HWND)
+                                          {
+                                              auto& profiles = Profiles();
+                                              if (index >= profiles.size())
+                                                  return;
+                                              std::erase_if(profiles[index].blurays,
+                                                            [&](const auto& entry) { return entry.id == id; });
+                                              Save(index);
+                                          }));
+    auto add = D2DAction(
+        L"Add Playing Blu-ray ISO",
+        L"Add",
+        [index](HWND)
+        {
+            const auto playing = ContentProfiles::PlayingBluray();
+            auto& profiles = Profiles();
+            if (index >= profiles.size() || playing.id.empty())
+                return;
+            if (const auto* holder = ContentProfiles::BlurayOwner(profiles, playing.id))
+            {
+                if (holder != &profiles[index])
+                    g_notice = Fill(Tr(L"This Blu-ray ISO already belongs to the profile \"%s\"."), holder->name);
+                return;
+            }
+            profiles[index].blurays.push_back(playing);
+            Save(index);
+        },
+        L"It always uses this profile, whatever its folder or video format.");
+    add.enabled = [] { return !ContentProfiles::PlayingBluray().id.empty(); };
+    add.detail = []
+    { return ContentProfiles::PlayingBluray().id.empty() ? std::wstring(L"No Blu-ray ISO is playing.") : L""; };
+    card.controls.push_back(std::move(add));
+    page.cards.push_back(std::move(card));
+}
+
 // The cards of one profile, all in the tab named after it.
 inline void ProfileCards(D2DPage& page, size_t index, const std::vector<DisplayProfiles::Device>& devices)
 {
@@ -439,6 +482,8 @@ inline void ProfileCards(D2DPage& page, size_t index, const std::vector<DisplayP
     about.controls.push_back(std::move(name));
     about.controls.push_back(ShortcutControl(tab));
     page.cards.push_back(std::move(about));
+
+    BluraysCard(page, index, tab);
 
     D2DCard folders{L"Folders", L"", {}, tab};
     for (size_t i = 0; i < profile.folders.size(); ++i)

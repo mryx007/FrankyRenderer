@@ -49,6 +49,59 @@ int wmain()
         Require(!Resolve(profiles, DefaultName, &profiles[0]), "Default still used a profile");
         Require(Resolve(profiles, L"", &profiles[0]) == &profiles[0], "Automatic profile was not used");
 
+        // A Blu-ray ISO is known by its content: same id under another path,
+        // another id once a stream or playlist differs.
+        {
+            wchar_t temp[MAX_PATH] = {};
+            GetTempPathW(MAX_PATH, temp);
+            const auto base = std::wstring(temp) + L"FrankyBlurayTest" + std::to_wstring(GetCurrentProcessId());
+            const auto make = [&](const wchar_t* name, const char* stream, const char* index = "INDX0200")
+            {
+                const auto bdmv = base + L"\\" + name + L"\\BDMV\\";
+                std::filesystem::create_directories(bdmv + L"PLAYLIST");
+                std::filesystem::create_directories(bdmv + L"STREAM");
+                std::ofstream(bdmv + L"index.bdmv", std::ios::binary) << index;
+                std::ofstream(bdmv + L"MovieObject.bdmv", std::ios::binary) << "MOBJ0200";
+                std::ofstream(bdmv + L"PLAYLIST\\00001.mpls", std::ios::binary) << "MPLS0200";
+                std::ofstream(bdmv + L"STREAM\\00001.m2ts", std::ios::binary) << stream;
+                return bdmv + L"PLAYLIST\\00001.mpls";
+            };
+            const auto film = make(L"FILM; 1", "stream");
+            const auto first = BlurayDisc::Identify(film);
+            Require(DisplayProfiles::ValidId(first.id) && first.name == L"FILM  1", "Blu-ray was not recognised");
+            const auto folder = base + L"\\FILM; 1\\bdmv/";
+            Require(BlurayDisc::Identify(folder + L"STREAM/00001.m2ts").id == first.id, "A stream gave another id");
+            const auto copy = BlurayDisc::Identify(make(L"Copy", "stream"));
+            Require(copy.id == first.id && copy.name == L"Copy", "A copy was not recognised");
+            const auto second = BlurayDisc::Identify(make(L"Volume 2", "stream of volume 2"));
+            Require(!second.id.empty() && second.id != first.id, "Two discs of a series were the same");
+            Require(BlurayDisc::Identify(make(L"Other", "stream", "INDX0300")).id != first.id, "Index was ignored");
+            Require(BlurayDisc::Identify(L"").id.empty() && BlurayDisc::Identify(L"D:\\Filme\\x.mkv").id.empty() &&
+                        BlurayDisc::Identify(base + L"\\None\\BDMV\\PLAYLIST\\1.mpls").id.empty(),
+                    "Something else was taken for a Blu-ray");
+            std::filesystem::remove(base + L"\\Other\\BDMV\\MovieObject.bdmv");
+            Require(BlurayDisc::Identify(base + L"\\Other\\BDMV\\PLAYLIST\\00001.mpls").id.empty(),
+                    "An incomplete Blu-ray was recognised");
+            std::filesystem::remove_all(base);
+
+            Profile cinema{L"Cinema"};
+            cinema.blurays = {first, second};
+            const std::vector<Profile> list{anime, cinema};
+            Require(BlurayOwner(list, second.id) == &list[1], "Blu-ray owner was not found");
+            Require(!BlurayOwner(list, L"") && !BlurayOwner(list, tv), "Unknown Blu-ray had an owner");
+            Require(!Match(list, L"D:\\Filme\\x.mkv", tv, {1080, 24, {L"SDR"}}), "Other videos used the ISO's profile");
+            const auto back = SplitBlurays(JoinBlurays(cinema.blurays));
+            Require(back.size() == 2 && back[0].id == first.id && back[0].name == first.name &&
+                        back[1].name == L"Volume 2",
+                    "Blu-ray list changed");
+            Require(SplitBlurays(L"broken|X;|;" + tv).size() == 1, "A broken entry was kept");
+            PublishPlaying(film, L"", first);
+            ForgetBluray(second.id);
+            Require(PlayingBluray().id == first.id, "Another video's end cleared the playing Blu-ray");
+            ForgetBluray(first.id);
+            Require(PlayingBluray().id.empty(), "The closed Blu-ray still played");
+        }
+
         // Video conditions: resolution class, rounded frame rate, dynamic range.
         Require(LineClass(1920, 800) == 1080 && LineClass(1440, 1080) == 1080 && LineClass(4096, 2160) == 2160 &&
                     LineClass(720, 576) == 576 && LineClass(854, 480) == 480 && LineClass(0, 0) == 0,
@@ -148,11 +201,13 @@ int wmain()
             video.minLines = 2160;
             video.maxFps = 30;
             video.ranges = {L"HDR10+", L"DV"};
+            video.blurays = {{tv, L"FILM"}};
             Require(Save(video), "Video profile was not saved");
             const auto back = Load();
             const auto* found = Find(back, L"Video");
             Require(found && found->minLines == 2160 && !found->maxLines && !found->minFps && found->maxFps == 30 &&
-                        found->ranges == video.ranges,
+                        found->ranges == video.ranges && found->blurays.size() == 1 && found->blurays[0].id == tv &&
+                        found->blurays[0].name == L"FILM",
                     "Video conditions were not kept");
             Require(Remove(L"Video"), "Video profile was not removed");
         }
@@ -195,7 +250,7 @@ int wmain()
         std::filesystem::remove_all(folder);
         puts(
             "PASS content profiles: folders, closest folder wins, sibling prefix, case, displays, folder owner, "
-            "video conditions, menu preview, differences, reset to Default, invalid profile ignored, empty profile, save and load in "
+            "Blu-ray ISOs, video conditions, menu preview, differences, reset to Default, invalid profile ignored, empty profile, save and load in "
             "Settings.ini, earlier files taken over, put back after Cancel, rename");
 
         // LUT from Video Folder: the video's name wins, else the only .cube file.

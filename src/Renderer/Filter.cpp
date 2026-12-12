@@ -1489,6 +1489,7 @@ HRESULT Renderer::BreakConnect()
     dv.Cancel();
     dv.Disconnect();
     profileDecided = false;
+    ContentProfiles::ForgetBluray(contentBluray.id);
     {
         std::lock_guard first(firstPictureLock);
         firstPictureSeen = false;
@@ -4270,13 +4271,17 @@ bool Renderer::SelectContentProfile(const wchar_t* display, bool decide)
                   video.ranges.empty() ? L"unknown" : ContentProfiles::JoinList(video.ranges).c_str());
         }
     }
+    // Not part of the decision: an ISO added in the menu applies at once.
+    if (const auto* owner = ContentProfiles::BlurayOwner(profiles, contentBluray.id);
+        owner && ContentProfiles::AllowsDisplay(*owner, display))
+        automatic = owner;
     // The menu shows the profile of the playing video and may preview another
     // one on it. A renderer the player creates only for the menu has no video
     // and stays out of both.
     std::wstring preview;
     if (m_pGraph)
     {
-        ContentProfiles::PublishPlaying(contentPath, automatic ? automatic->name : L"");
+        ContentProfiles::PublishPlaying(contentPath, automatic ? automatic->name : L"", contentBluray);
         preview = ContentProfiles::Preview(contentPath);
     }
     // A profile chosen with the shortcut, unless the menu previews one.
@@ -4306,7 +4311,12 @@ void Renderer::UpdateContentProfile(IPin* peer)
     if (path.empty())
         path = SourcePath(m_pGraph, nullptr);
     // A profile chosen by shortcut belongs to the file it was chosen for.
-    const bool newFile = path != contentPath;
+    // Another ISO mounted on the same drive can have the same path.
+    auto bluray = BlurayDisc::Identify(path);
+    if (!bluray.id.empty())
+        Trace("Blu-ray recognised: id %.12ls", bluray.id.c_str());
+    const bool newFile = path != contentPath || bluray.id != contentBluray.id;
+    contentBluray = std::move(bluray);
     if (newFile)
     {
         forcedProfile.clear();
