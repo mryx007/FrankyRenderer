@@ -5,3 +5,5 @@
 ### Changed
 
 ### Fixed
+
+- SDR videos carrying HDR metadata no longer look washed out

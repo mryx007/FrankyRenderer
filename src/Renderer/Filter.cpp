@@ -1999,6 +1999,7 @@ HRESULT Renderer::Receive(IMediaSample* sample)
             if (LookupFileMetadata(sample, input.frame, fromFile))
                 ApplyFileMetadata(fromFile, input.frame, dolbyVision);
         }
+        DropHdrMetadataOfSdr(input.frame);
         const auto source = dv.SourceInfo();
         if (source.present)
             input.frame.dvSource = source;
@@ -2661,6 +2662,7 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
               frame.color.hdr.max_cll,
               frame.color.hdr.max_fall);
     }
+    DropHdrMetadataOfSdr(frame);
     REFERENCE_TIME start = 0, stop = 0;
     if (SUCCEEDED(sample->GetTime(&start, &stop)))
     {

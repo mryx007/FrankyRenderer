@@ -107,6 +107,7 @@ static bool hiccupTest = false, smallQueues = false, queueChangeTest = false;
 // then one every SparseFrame.
 static bool sparseTest = false;
 static bool profileKeyTest = false;
+static bool hdrSourceTest = false; // the test video is HDR (PQ) instead of SDR
 constexpr REFERENCE_TIME SparseFrame = 80000000;
 static std::atomic<bool> blockSampleTime = false;
 static HANDLE sampleTimeEntered = nullptr, sampleTimeRelease = nullptr;
@@ -706,6 +707,8 @@ class PatternStream final : public CSourceStream
         info->AvgTimePerFrame = 333333;
         info->dwInterlaceFlags =
             interlacedTest ? (AMINTERLACE_IsInterlaced | (bottomFirst ? 0 : AMINTERLACE_Field1First)) : 0;
+        if (hdrSourceTest) // PQ, MFVideoTransFunc_2084
+            info->dwControlFlags = AMCONTROL_USED | AMCONTROL_COLORINFO_PRESENT | 15u << 27;
         info->dwPictAspectRatioX = 1;
         info->dwPictAspectRatioY = 1;
         info->bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
@@ -1133,6 +1136,8 @@ int wmain(int argc, wchar_t** argv)
             sparseTest = true;
         if (wcscmp(argv[i], L"--profile-key") == 0)
             profileKeyTest = true;
+        if (wcscmp(argv[i], L"--hdr-source") == 0)
+            hdrSourceTest = true;
         if (wcscmp(argv[i], L"--flush-race") == 0)
             flushRaceTest = true;
         if (wcscmp(argv[i], L"--sharpen") == 0)
@@ -1982,10 +1987,12 @@ int wmain(int argc, wchar_t** argv)
                yadifTest ? "Yadif" : "Bwdif");
         return 0;
     }
-    if (status.masteringMaxNits != 1000 || abs(status.masteringMinNits - .0001f) > .000001f || status.maxCLL != 1200 ||
-        status.maxFALL != 400)
+    // Every sample carries HDR values; an SDR video must ignore them (issue 90).
+    if (status.masteringMaxNits != (hdrSourceTest ? 1000 : 0) ||
+        abs(status.masteringMinNits - (hdrSourceTest ? .0001f : 0)) > .000001f ||
+        status.maxCLL != (hdrSourceTest ? 1200 : 0) || status.maxFALL != (hdrSourceTest ? 400 : 0))
     {
-        printf("FAIL allocated HDR side data did not reach renderer: %.1f %.6f %.1f %.1f\n",
+        printf("FAIL HDR side data, expected only for HDR video: %.1f %.6f %.1f %.1f\n",
                status.masteringMaxNits,
                status.masteringMinNits,
                status.maxCLL,
@@ -2039,15 +2046,20 @@ int wmain(int argc, wchar_t** argv)
     if (sharpenTest && actual.sharpenState != 1)
         exit(53);
     if (!actual.haveVideo || actual.width != 64 || actual.height != 64 || !!actual.directGpu != hardware ||
-        actual.frames == 0 || actual.sourcePeak != 1000)
+        actual.frames == 0 || actual.sourcePeak != (hdrSourceTest ? 1000 : 0))
         exit(30);
     actual.size = 0;
     if (SUCCEEDED(diagnosticConfig->GetDiagnostics(&actual)))
         exit(31);
     printf(
         "PASS diagnostics: actual input size, GPU/CPU path, source metadata, frame count and buffer size validation\n");
-    printf(
-        "PASS allocator HDR metadata write/read, recycled samples cleared, mastering 1000 nits and MaxCLL/MaxFALL\n");
+    printf("PASS allocator HDR metadata, recycled samples cleared: %s\n",
+           hdrSourceTest ? "mastering 1000 nits and MaxCLL/MaxFALL reach the renderer" : "ignored for an SDR video");
+    if (hdrSourceTest)
+    {
+        Check(control->Stop(), "stop HDR source test");
+        return 0;
+    }
     if (hardware)
         printf("PASS decoder device negotiation, array texture slice 1 (bind %u), GPU sample branch (%llu frames)\n",
                textureBind,

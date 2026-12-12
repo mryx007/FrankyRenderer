@@ -38,6 +38,7 @@ SCENARIOS = [
     ["--small-queues"],
     ["--queue-change"],
     ["--profile-key"],
+    ["--hdr-source"],
     ["--flush-race", "--gpu"],
 ]
 OTHER_CHECKS = ["--input-consistency", "--output-consistency"]

@@ -41,6 +41,16 @@ inline bool KeepsDolbyVision(const VideoFrame& base, bool preferred, int profile
            !(base.color.transfer == PL_COLOR_TRC_PQ || base.color.transfer == PL_COLOR_TRC_HLG);
 }
 
+// SDR has a fixed brightness. HDR values in such a file (e.g. MaxCLL 1000 in
+// YouTube downloads) would have it tone mapped as HDR (issue 90).
+inline void DropHdrMetadataOfSdr(VideoFrame& frame)
+{
+    if (frame.dovi || pl_color_transfer_is_hdr(frame.color.transfer))
+        return;
+    frame.color.hdr = {};
+    frame.hdr10Plus = false;
+}
+
 // True when the decoder attached Dolby Vision metadata to this sample.
 bool HasDoviSideData(IMediaSample*);
 // Applies decoder-layout (V2) Dolby Vision side data supplied by another source.
