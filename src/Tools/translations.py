@@ -18,6 +18,10 @@ MINIMUM = 1.0
 
 
 def read_po(path):
+    return parse_po(path.read_text(encoding="utf-8-sig"))
+
+
+def parse_po(text):
     """(msgid, msgstr, usable) per entry. Usable matches UI/Translation.h:
     singular, not fuzzy and translated."""
     entries, entry, field = [], {}, None
@@ -28,7 +32,7 @@ def read_po(path):
             entries.append((entry["msgid"], entry.get("msgstr", ""), usable))
         entry.clear()
 
-    for line in path.read_text(encoding="utf-8-sig").splitlines() + [""]:
+    for line in text.splitlines() + [""]:
         line = line.strip()
         if not line:
             finish()
@@ -85,7 +89,7 @@ def unescape(text):
     return "".join(out)
 
 
-def write_template():
+def write_template(target=TEMPLATE):
     work = Path(tempfile.mkdtemp())
     exe, listing = work / "menu_texts.exe", work / "menu_texts.txt"
     build = f"""@echo off
@@ -124,9 +128,9 @@ cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /DUNICODE /D_UNICODE /DNOMINMAX /I . 
         out.append("msgid " + po_string(text))
         out.append('msgstr ""')
         out.append("")
-    TRANSLATIONS.mkdir(exist_ok=True)
-    TEMPLATE.write_text("\n".join(out), encoding="utf-8", newline="\n")
-    print(f"{TEMPLATE.relative_to(ROOT.parent)}: {len(entries)} texts")
+    target.parent.mkdir(exist_ok=True)
+    target.write_text("\n".join(out), encoding="utf-8", newline="\n")
+    print(f"{target.name}: {len(entries)} texts")
 
 
 def main():
