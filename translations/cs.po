@@ -928,6 +928,15 @@ msgstr ""
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
+msgid "Follow Changing Black Bars"
+msgstr ""
+
+#. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
+msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
+msgstr ""
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
 msgid "Protect Burned-in Subtitles"
 msgstr "Zachovat titulky napevno v obraze"
 
@@ -3352,7 +3361,8 @@ msgstr "SI"
 #. Setting description (Shaders > hdeband > SI (SI))
 msgid ""
 "Adjust SI for this shader. The default preserves the shader author's setting."
-msgstr "Nastaví parametr SI. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr ""
+"Nastaví parametr SI. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
@@ -3362,7 +3372,8 @@ msgstr "SW"
 #. Setting description (Shaders > hdeband > SW (SW))
 msgid ""
 "Adjust SW for this shader. The default preserves the shader author's setting."
-msgstr "Nastaví parametr SW. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr ""
+"Nastaví parametr SW. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
@@ -3399,7 +3410,8 @@ msgstr "Počet směrů (DIRECTIONS)"
 msgid ""
 "Adjust DIRECTIONS for this shader. The default preserves the shader author's "
 "setting."
-msgstr "Nastaví počet směrů. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr ""
+"Nastaví počet směrů. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
@@ -3520,7 +3532,8 @@ msgstr "AB"
 #. Setting description (Shaders > neo-f3kdb > AB (AB))
 msgid ""
 "Adjust AB for this shader. The default preserves the shader author's setting."
-msgstr "Nastaví parametr AB. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr ""
+"Nastaví parametr AB. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
@@ -3530,7 +3543,8 @@ msgstr "AM"
 #. Setting description (Shaders > neo-f3kdb > AM (AM))
 msgid ""
 "Adjust AM for this shader. The default preserves the shader author's setting."
-msgstr "Nastaví parametr AM. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr ""
+"Nastaví parametr AM. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Section description (Shaders > Guided Detail Enhance)
 msgid "Enhance detail with guided filtering."
