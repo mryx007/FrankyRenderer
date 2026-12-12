@@ -7,4 +7,4 @@
 
 ### Fixed
 
-- **SDR videos carrying HDR metadata:** no longer look washed out
+- **SDR videos carrying HDR metadata:** no longer look washed out (e.g. some YouTube videos with incorrect tags)
