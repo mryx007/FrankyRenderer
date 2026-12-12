@@ -21,6 +21,11 @@ class NightlyNotesTest(unittest.TestCase):
                          "**Added**\n- Added four.\n\n**Fixed**\n- Fixed three.")
         self.assertEqual(nightly_notes.new_entries(current, current), "")
 
+    def test_bold_is_no_change(self):
+        previous = "### Added\n- **Topic:** does this.\n\n### Changed\n\n### Fixed\n- **Some videos:** no longer fail\n"
+        current = "### Added\n- Topic: does this.\n\n### Changed\n\n### Fixed\n- Some videos no longer fail\n- New.\n"
+        self.assertEqual(nightly_notes.new_entries(current, previous), "**Fixed**\n- New.")
+
     def test_previous_without_sections(self):
         # The Nightly before the sections existed: its entries are not new.
         current = "### Added\n\n### Changed\n- Old one.\n\n### Fixed\n- New one.\n"

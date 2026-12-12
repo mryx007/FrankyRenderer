@@ -13,8 +13,9 @@ FOOTER = "Plus various smaller improvements and fixes."
 
 
 def key(entry):
-    # An image attached after <br> may change without making the entry new.
-    return entry.split("<br>")[0].strip()
+    # An image attached after <br>, bold and colons may change without making
+    # the entry new.
+    return entry.split("<br>")[0].replace("**", "").replace(":", "").strip()
 
 
 def problems(text):
