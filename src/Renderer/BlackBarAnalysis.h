@@ -105,9 +105,10 @@ class BlackBarAnalysis
         }
         // Only the first three observations form a fast startup burst.
         // Ambiguous dark/title frames must not cause a full scan every frame.
-        const ULONGLONG interval = !detector.measured && detector.samples < 3
-                                       ? 0
-                                       : (settings.keepSubtitles || !detector.measured ? 200 : 1000);
+        const ULONGLONG interval =
+            !detector.measured && detector.samples < 3
+                ? 0
+                : (settings.keepSubtitles || settings.dynamic || !detector.measured ? 200 : 1000);
         if (last && now - last < interval)
             return;
         last = now;

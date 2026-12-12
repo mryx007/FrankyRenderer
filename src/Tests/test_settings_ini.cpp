@@ -60,6 +60,7 @@ int wmain()
         original.blackBars.enabled = TRUE;
         original.blackBars.delay = 3.25f;
         original.blackBars.zoom = 1;
+        original.blackBars.dynamic = TRUE;
         original.useDolbyVision = FALSE;
         original.useHdr10Plus = FALSE;
         original.extras.values[0] = .12345679f;
@@ -84,6 +85,8 @@ int wmain()
         Require(SettingsIni::Serialize(SettingsIni::Parse(retired)) == text, "Removed setting blocked an import");
         Require(restored.statisticsOverBottomBar == FALSE && PlaceboSettings{}.statisticsOverBottomBar,
                 "Statistics Over Bottom Bar was lost or is not on by default");
+        Require(restored.blackBars.dynamic == TRUE && !PlaceboSettings{}.blackBars.dynamic,
+                "Follow Changing Black Bars was lost or is on by default");
         Require(restored.useDolbyVision == FALSE && PlaceboSettings{}.useDolbyVision,
                 "Use Dolby Vision was lost or is not on by default");
         Require(restored.useHdr10Plus == FALSE && PlaceboSettings{}.useHdr10Plus,

@@ -726,7 +726,7 @@ int wmain(int argc, wchar_t** argv)
     std::vector<std::wstring> also;
     int soak = 0;
     double seconds = 3;
-    bool pauseRedraw = false, scenarios = false, stillOnly = false;
+    bool pauseRedraw = false, scenarios = false, stillOnly = false, followBars = false, startGiven = false;
     int slot = -1;
     std::wstring between, stillOut, stillIn;
     std::wstring script;
@@ -762,8 +762,11 @@ int wmain(int argc, wchar_t** argv)
             const std::wstring mode = argv[++i];
             accel = mode == L"none" ? HWAccel_None : mode == L"dxva2" ? HWAccel_DXVA2CopyBack : HWAccel_D3D11;
         }
+        else if (a == L"--follow-bars")
+            followBars = true;
         else if (a == L"--at" && more)
         {
+            startGiven = true;
             places.clear();
             for (wchar_t* next = argv[++i]; *next;)
             {
@@ -942,6 +945,42 @@ int wmain(int argc, wchar_t** argv)
                                     : "DXVA2 copy-back");
 
     bool failed = false;
+    if (followBars)
+    {
+        // Every change of the crop with its place in the file.
+        // From the start, or from the first place of --at.
+        LONGLONG position = startGiven ? static_cast<LONGLONG>(duration * places.front() / 100) : 0;
+        if (position)
+            seeking->SetPositions(&position, AM_SEEKING_AbsolutePositioning, nullptr, AM_SEEKING_NoPositioning);
+        Check(control->Run(), "run");
+        int top = -1, bottom = -1;
+        const DWORD start = GetTickCount();
+        while (GetTickCount() - start < seconds * 1000 && position < duration - 3000000)
+        {
+            Pump(50, events.Get());
+            seeking->GetCurrentPosition(&position);
+            const auto text = StatisticsText(config.Get());
+            int x0 = 0, y0 = 0, x1 = 0, y1 = 0, sourceW = 0, sourceH = 0;
+            const auto sizeRow = text.find(L"Size: "), cropRow = text.find(L"Crop: ");
+            if (sizeRow == std::wstring::npos || cropRow == std::wstring::npos ||
+                swscanf_s(text.c_str() + sizeRow, L"Size: %d×%d", &sourceW, &sourceH) != 2 ||
+                swscanf_s(text.c_str() + cropRow, L"Crop: %d,%d,%d,%d", &x0, &y0, &x1, &y1) != 4)
+                continue;
+            if (std::abs(y0 - top) <= sourceH / 100 && std::abs(sourceH - y1 - bottom) <= sourceH / 100)
+                continue;
+            top = y0;
+            bottom = sourceH - y1;
+            printf("%7.1f s  bars %d/%d, sides %d/%d\n", position / 1e7, top, bottom, x0, sourceW - x1);
+        }
+        PlaceboDiagnostics now;
+        diagnostics->GetDiagnostics(&now);
+        printf("%llu frames, result %08lX\n", now.frames, static_cast<unsigned long>(now.result));
+        control->Stop();
+        window->put_Visible(OAFALSE);
+        window->put_Owner(0);
+        DestroyWindow(host);
+        return FAILED(now.result) || !now.frames ? 1 : 0;
+    }
     if (scenarios || !script.empty())
     {
         std::vector<Step> steps;

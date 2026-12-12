@@ -84,6 +84,18 @@ int main()
         {
             SetEnvironmentVariableW(L"PLACEBO_RENDERER_TEST_INI", nullptr);
             Require(SUCCEEDED(SaveSettings(old)), "seed registry settings");
+            // Versions before Follow Changing Black Bars stored a shorter block.
+            const auto bars = [&](size_t size)
+            {
+                Require(SettingsStore::Put(
+                            DisplayProfiles::Key(display), L"BlackBarsV1", REG_BINARY, &old.blackBars, DWORD(size)) ==
+                            ERROR_SUCCESS,
+                        "seed black bar block");
+            };
+            bars(offsetof(BlackBarSettings, dynamic));
+            Require(LoadSettings(display).blackBars.enabled && !LoadSettings(display).blackBars.dynamic,
+                    "an older black bar block is read");
+            bars(sizeof(BlackBarSettings));
             Require(SUCCEEDED(DisplayProfiles::SetLinked(false)), "seed registry root value");
             const DWORD slot = 3;
             Require(SettingsStore::Put(root + L"\\CustomShaders", L"a=b [x].glsl", REG_DWORD, &slot, 4) ==

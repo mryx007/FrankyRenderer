@@ -112,6 +112,7 @@ template <class F> void Visit(PlaceboSettings& s, F field)
     INI_BAR(enabled);
     INI_BAR(crop);
     INI_BAR(keepSubtitles);
+    INI_BAR(dynamic);
     INI_BAR(zoom);
     INI_BAR(threshold);
     INI_BAR(delay);

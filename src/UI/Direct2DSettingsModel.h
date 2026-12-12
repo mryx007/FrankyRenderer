@@ -671,6 +671,10 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
         c.controls.push_back(D2DBool(s, L"Detect Hardcoded Black Bars", &s.blackBars.enabled));
         c.controls.push_back(D2DBool(s, L"Crop Black Bars", &s.blackBars.crop));
         c.controls.push_back(D2DBool(s,
+                                     L"Follow Changing Black Bars",
+                                     &s.blackBars.dynamic,
+                                     L"Crop again when bars return during the video (IMAX films, cutscenes)."));
+        c.controls.push_back(D2DBool(s,
                                      L"Protect Burned-in Subtitles",
                                      &s.blackBars.keepSubtitles,
                                      L"Temporarily restore bars if they contain visible content."));

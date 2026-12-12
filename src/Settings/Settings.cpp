@@ -328,7 +328,7 @@ PlaceboSettings LoadSettings(const std::wstring& display)
         DWORD t = 0, n = sizeof(BlackBarSettings);
         BlackBarSettings saved;
         if (key.Query(L"BlackBarsV1", &t, reinterpret_cast<BYTE*>(&saved), &n) == ERROR_SUCCESS && t == REG_BINARY &&
-            n == sizeof(saved) && ValidBlackBars(saved))
+            (n == sizeof(saved) || n == offsetof(BlackBarSettings, dynamic)) && ValidBlackBars(saved))
             settings.blackBars = saved;
     }
     Float(key, L"Hue", settings.hue);

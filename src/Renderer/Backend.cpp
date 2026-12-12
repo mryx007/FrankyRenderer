@@ -1163,7 +1163,8 @@ struct PlaceboBackend::State
             // Timing and presentation changes keep the measured movie bounds.
             // Throwing them away would briefly fit the encoded bars again.
             if (oldBars.enabled != settings.blackBars.enabled || oldBars.threshold != settings.blackBars.threshold ||
-                oldBars.keepSubtitles != settings.blackBars.keepSubtitles)
+                oldBars.keepSubtitles != settings.blackBars.keepSubtitles ||
+                oldBars.dynamic != settings.blackBars.dynamic)
                 blackBars.Reset();
             if (previous.outputFormat != settings.outputFormat)
             {
