@@ -1907,14 +1907,6 @@ msgstr "변환"
 msgid "HDR 3D LUT"
 msgstr "HDR 3D LUT"
 
-#. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
-msgid ""
-"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
-"above applies to SDR output."
-msgstr ""
-"Windows HDR 출력용: 최종 PQ BT.2020 신호에 적용됩니다. 위의 3D LUT는 SDR 출력"
-"에 적용됩니다."
-
 #. Setting name (Color > HDR 3D LUT)
 msgid "HDR LUT File"
 msgstr "HDR LUT 파일"
@@ -1922,6 +1914,14 @@ msgstr "HDR LUT 파일"
 #. Setting name (Color > HDR 3D LUT)
 msgid "Enable HDR 3D LUT"
 msgstr "HDR 3D LUT 활성화"
+
+#. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
+msgid ""
+"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
+"above applies to SDR output."
+msgstr ""
+"Windows HDR 출력용: 최종 PQ BT.2020 신호에 적용됩니다. 위의 3D LUT는 SDR 출력"
+"에 적용됩니다."
 
 #. Category
 #. Category heading

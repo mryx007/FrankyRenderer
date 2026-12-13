@@ -1948,12 +1948,6 @@ msgstr "Převod"
 msgid "HDR 3D LUT"
 msgstr "3D LUT"
 
-#. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
-msgid ""
-"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
-"above applies to SDR output."
-msgstr ""
-
 #. Setting name (Color > HDR 3D LUT)
 #, fuzzy
 #| msgid "LUT File"
@@ -1965,6 +1959,12 @@ msgstr "Soubor LUT"
 #| msgid "Enable 3D LUT"
 msgid "Enable HDR 3D LUT"
 msgstr "Zapnout 3D LUT"
+
+#. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
+msgid ""
+"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
+"above applies to SDR output."
+msgstr ""
 
 #. Category
 #. Category heading

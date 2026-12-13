@@ -1805,14 +1805,6 @@ msgstr "转换"
 msgid "HDR 3D LUT"
 msgstr "HDR 3D LUT"
 
-#. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
-msgid ""
-"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
-"above applies to SDR output."
-msgstr ""
-"用于 Windows HDR 输出：应用于最终的 PQ BT.2020 信号。上方的 3D LUT 用于 SDR "
-"输出。"
-
 #. Setting name (Color > HDR 3D LUT)
 msgid "HDR LUT File"
 msgstr "HDR LUT 文件"
@@ -1820,6 +1812,14 @@ msgstr "HDR LUT 文件"
 #. Setting name (Color > HDR 3D LUT)
 msgid "Enable HDR 3D LUT"
 msgstr "启用 HDR 3D LUT"
+
+#. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
+msgid ""
+"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
+"above applies to SDR output."
+msgstr ""
+"用于 Windows HDR 输出：应用于最终的 PQ BT.2020 信号。上方的 3D LUT 用于 SDR "
+"输出。"
 
 #. Category
 #. Category heading
