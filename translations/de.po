@@ -1955,7 +1955,7 @@ msgstr "Konvertierung"
 msgid "HDR 3D LUT"
 msgstr "HDR-3D-LUT"
 
-#. Section description (Color > HDR 3D LUT)
+#. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
 msgid "For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT above applies to SDR output."
 msgstr "Für Windows-HDR-Ausgabe: wird auf das fertige PQ-BT.2020-Signal angewendet. Die 3D-LUT oben gilt für SDR-Ausgabe."
 

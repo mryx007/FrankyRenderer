@@ -967,15 +967,16 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                                      L"Uses a .cube file next to the video: first one named like the video, else "
                                      L"the folder's only one. Otherwise the LUT above."));
         extra(l, 14);
-        auto& hl = card(p,
-                        L"HDR 3D LUT",
-                        L"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT above applies "
-                        L"to SDR output.");
+        auto& hl = card(p, L"HDR 3D LUT");
         n = D2DAction(L"HDR LUT File", L"Browse…", [browse, &s](HWND h) { browse(false, h, s.hdrLutPath); });
         n.detail = [&s] { return std::wstring(s.hdrLutPath); };
         n.reset = [&s] { s.hdrLutPath[0] = 0; };
         hl.controls.push_back(std::move(n));
-        hl.controls.push_back(D2DBool(s, L"Enable HDR 3D LUT", &s.hdrLutEnabled));
+        hl.controls.push_back(D2DBool(s,
+                                      L"Enable HDR 3D LUT",
+                                      &s.hdrLutEnabled,
+                                      L"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
+                                      L"above applies to SDR output."));
     }
     {
         auto& p = page(L"Shaders",
