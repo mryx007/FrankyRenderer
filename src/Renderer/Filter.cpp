@@ -1136,10 +1136,10 @@ Renderer::Renderer(IUnknown* outer, HRESULT* hr)
     UpdateMotionSettings();
     Trace("Renderer created; public DirectShow/libplacebo implementation");
     *hr = backend.SetSettings(BackendSettings(settings));
-    if (FAILED(*hr) && (settings.iccEnabled || settings.lutEnabled))
+    if (FAILED(*hr) && (settings.iccEnabled || settings.lutEnabled || settings.hdrLutEnabled))
     {
         Trace("Color files unavailable at startup: %08lX; using uncalibrated output", static_cast<unsigned long>(*hr));
-        settings.iccEnabled = settings.lutEnabled = FALSE;
+        settings.iccEnabled = settings.lutEnabled = settings.hdrLutEnabled = FALSE;
         *hr = backend.SetSettings(BackendSettings(settings));
     }
     if (FAILED(*hr))
@@ -4127,9 +4127,9 @@ HRESULT Renderer::UpdateDisplayProfile(bool refresh)
     // A profile may apply on some displays only.
     SelectContentProfile(selected.displayProfile);
     auto hr = backend.SetSettings(BackendSettings(Effective(selected)));
-    if (FAILED(hr) && (selected.iccEnabled || selected.lutEnabled))
+    if (FAILED(hr) && (selected.iccEnabled || selected.lutEnabled || selected.hdrLutEnabled))
     {
-        selected.iccEnabled = selected.lutEnabled = FALSE;
+        selected.iccEnabled = selected.lutEnabled = selected.hdrLutEnabled = FALSE;
         hr = backend.SetSettings(BackendSettings(Effective(selected)));
     }
     if (FAILED(hr))

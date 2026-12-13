@@ -468,6 +468,68 @@ int main()
                mixedPatches);
         failures += onCodes && mixed ? 0 : 1;
     }
+    // HDR 3D LUT (issue 92): it changes the Windows HDR output, 10-bit and
+    // 16-bit alike, and leaves SDR output alone. The test LUT inverts red.
+    {
+        wchar_t folder[MAX_PATH];
+        GetTempPathW(MAX_PATH, folder);
+        const std::wstring path = std::wstring(folder) + L"franky_hdr_lut_test.cube";
+        if (FILE* cube = nullptr; !_wfopen_s(&cube, path.c_str(), L"wb") && cube)
+        {
+            fputs("LUT_3D_SIZE 2\n", cube);
+            for (int b = 0; b < 2; ++b)
+                for (int g = 0; g < 2; ++g)
+                    for (int r = 0; r < 2; ++r)
+                        fprintf(cube, "%d %d %d\n", 1 - r, g, b);
+            fclose(cube);
+        }
+        const auto change = [](const Output& a, const Output& b)
+        {
+            double most = 0;
+            for (int p = 0; p < PatchCount; ++p)
+                for (int i = 0; i < 3; ++i)
+                    most = std::max(
+                        most, std::abs(a.light[p].c[i] - b.light[p].c[i]) / std::max(1.0, std::abs(a.light[p].c[i])));
+            return most;
+        };
+        for (const bool hdrOutput : {true, false})
+        {
+            Case plain;
+            plain.name = hdrOutput ? "HDR10 passthrough" : "SDR";
+            plain.hdrSource = hdrOutput;
+            plain.hdrMode = hdrOutput ? 1 : 2;
+            Case lut = plain;
+            lut.settings.hdrLutEnabled = true;
+            lut.settings.hdrLutPath = path;
+            for (const int format : {2, 3})
+            {
+                const auto without = Render(plain, format), with = Render(lut, format);
+                const char* depth = format == 2 ? "10-bit" : "16-bit";
+                if (!without.ok || !with.ok)
+                {
+                    printf("FAIL HDR 3D LUT, %s %s: could not render\n", plain.name.c_str(), depth);
+                    ++failures;
+                    continue;
+                }
+                if (hdrOutput && !without.hdrOn)
+                {
+                    printf("SKIP HDR 3D LUT on HDR output                needs Windows HDR on\n");
+                    ++skipped;
+                    break;
+                }
+                const double changed = change(without, with);
+                const bool expected = hdrOutput ? changed > .1 : changed < 1e-6;
+                printf("%s HDR 3D LUT, %s %s: %s (largest change %.3f)\n",
+                       expected ? "PASS" : "FAIL",
+                       plain.name.c_str(),
+                       depth,
+                       hdrOutput ? "applied" : "left alone",
+                       changed);
+                failures += expected ? 0 : 1;
+            }
+        }
+        DeleteFileW(path.c_str());
+    }
     DestroyWindow(g_window);
     printf(
         "%s output consistency: %d difference(s), %d case(s) skipped\n", failures ? "FAIL" : "PASS", failures, skipped);

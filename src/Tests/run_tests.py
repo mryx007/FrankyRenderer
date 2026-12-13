@@ -75,6 +75,9 @@ def main():
                         help="with --play: replay the player calls of a diagnostic report's log, with its settings")
     parser.add_argument('--script', metavar='STEPS',
                         help='with --play: player steps from this file (run, pause, seek S, window X Y W H, wait MS)')
+    parser.add_argument('--set', action='append', default=[], metavar='NAME=NUMBER',
+                        help='with --play: a number setting in the disposable test settings, e.g. '
+                             'StatisticsOverTopBar=1')
     parser.add_argument('--settings', metavar='INI',
                         help="with --play: a copy of this Settings.ini (e.g. the user's own) instead of test settings")
     parser.add_argument('--session', type=int, default=1,
@@ -203,6 +206,8 @@ def main():
                 # BlackBarSettings: enabled, crop, keepSubtitles, zoom, threshold, delay, stableZoom, dynamic.
                 winreg.SetValueEx(settings, 'BlackBarsV1', 0, winreg.REG_BINARY,
                                   struct.pack('<iiiiffii', 1, 1, 1, 0, 2.0, 2.0, 0, options.follow_bars))
+            for name, _, number in (item.partition('=') for item in options.set):
+                winreg.SetValueEx(settings, name, 0, winreg.REG_DWORD, int(number))
         if replay_settings and report_settings is not None:
             converter = ROOT / 'build' / 'bin' / 'report_settings.exe'
             if not converter.is_file():

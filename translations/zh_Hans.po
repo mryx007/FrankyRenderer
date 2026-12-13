@@ -180,6 +180,15 @@ msgstr ""
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
+msgid "Statistics Over Top Bar"
+msgstr "统计信息覆盖顶部黑边"
+
+#. Setting description (General > Image Analysis > Statistics Over Top Bar)
+msgid "Ctrl+J may start in the black bar above the picture, at the top of the window."
+msgstr "Ctrl+J 可以从画面上方的黑边、也就是窗口顶部开始显示。"
+
+#. Setting name (General > Image Analysis)
+#. Setting name (Shortcuts > )
 msgid "Statistics Over Bottom Bar"
 msgstr "统计信息覆盖底部黑边"
 
@@ -1787,6 +1796,23 @@ msgstr "归一化"
 #. Setting name (Shortcuts > )
 msgid "Conversion"
 msgstr "转换"
+
+#. Section heading (Color)
+#. Setting name (Shortcuts > )
+msgid "HDR 3D LUT"
+msgstr "HDR 3D LUT"
+
+#. Section description (Color > HDR 3D LUT)
+msgid "For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT above applies to SDR output."
+msgstr "用于 Windows HDR 输出：应用于最终的 PQ BT.2020 信号。上方的 3D LUT 用于 SDR 输出。"
+
+#. Setting name (Color > HDR 3D LUT)
+msgid "HDR LUT File"
+msgstr "HDR LUT 文件"
+
+#. Setting name (Color > HDR 3D LUT)
+msgid "Enable HDR 3D LUT"
+msgstr "启用 HDR 3D LUT"
 
 #. Category
 #. Category heading
@@ -3770,6 +3796,7 @@ msgid "Lowers the value by %s."
 msgstr "将数值降低 %s。"
 
 #. Setting description (Shortcuts >  > Image Analysis)
+#. Setting description (Shortcuts >  > Statistics Over Top Bar)
 #. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 #. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
 msgid "Switches on or off; each press changes it."
@@ -4070,6 +4097,10 @@ msgstr "请先选择 ICC 配置文件。"
 #. Menu text; keep %d and %s placeholders
 msgid "Select a 3D LUT file first."
 msgstr "请先选择 3D LUT 文件。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "Select an HDR 3D LUT file first."
+msgstr "请先选择 HDR 3D LUT 文件。"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Value or combination is outside the supported range."

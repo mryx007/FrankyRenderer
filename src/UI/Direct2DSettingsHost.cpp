@@ -141,6 +141,7 @@ static constexpr const wchar_t* MenuTexts[] = {L"Key name: Ctrl",
                                                L"Could not save settings.",
                                                L"Select an ICC profile file first.",
                                                L"Select a 3D LUT file first.",
+                                               L"Select an HDR 3D LUT file first.",
                                                L"Value or combination is outside the supported range.",
                                                L"Could not open the INI file dialog.",
                                                L"All settings exported.",
@@ -2936,9 +2937,10 @@ void Direct2DHostWindow::Changed()
         return;
     if (FAILED(ValidateSettings(*m_pSettings)))
     {
-        m_error = m_pSettings->iccEnabled && !m_pSettings->iccPath[0] ? L"Select an ICC profile file first."
-                  : m_pSettings->lutEnabled && !m_pSettings->lutPath[0]
-                      ? L"Select a 3D LUT file first."
+        m_error = m_pSettings->iccEnabled && !m_pSettings->iccPath[0]   ? L"Select an ICC profile file first."
+                  : m_pSettings->lutEnabled && !m_pSettings->lutPath[0] ? L"Select a 3D LUT file first."
+                  : m_pSettings->hdrLutEnabled && !m_pSettings->hdrLutPath[0]
+                      ? L"Select an HDR 3D LUT file first."
                       : L"Value or combination is outside the supported range.";
         *m_pSettings = m_accepted;
         InvalidateRect(m_hwnd, nullptr, FALSE);

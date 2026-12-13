@@ -188,6 +188,15 @@ msgstr ""
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
+msgid "Statistics Over Top Bar"
+msgstr "통계를 위 검은 띠부터 표시"
+
+#. Setting description (General > Image Analysis > Statistics Over Top Bar)
+msgid "Ctrl+J may start in the black bar above the picture, at the top of the window."
+msgstr "Ctrl+J가 화면 위의 검은 띠, 즉 창 위쪽 끝에서부터 표시될 수 있습니다."
+
+#. Setting name (General > Image Analysis)
+#. Setting name (Shortcuts > )
 msgid "Statistics Over Bottom Bar"
 msgstr "통계를 아래 검은 띠까지 표시"
 
@@ -1888,6 +1897,23 @@ msgstr "정규화"
 #. Setting name (Shortcuts > )
 msgid "Conversion"
 msgstr "변환"
+
+#. Section heading (Color)
+#. Setting name (Shortcuts > )
+msgid "HDR 3D LUT"
+msgstr "HDR 3D LUT"
+
+#. Section description (Color > HDR 3D LUT)
+msgid "For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT above applies to SDR output."
+msgstr "Windows HDR 출력용: 최종 PQ BT.2020 신호에 적용됩니다. 위의 3D LUT는 SDR 출력에 적용됩니다."
+
+#. Setting name (Color > HDR 3D LUT)
+msgid "HDR LUT File"
+msgstr "HDR LUT 파일"
+
+#. Setting name (Color > HDR 3D LUT)
+msgid "Enable HDR 3D LUT"
+msgstr "HDR 3D LUT 활성화"
 
 #. Category
 #. Category heading
@@ -4048,6 +4074,7 @@ msgid "Lowers the value by %s."
 msgstr "값을 %s만큼 낮춥니다."
 
 #. Setting description (Shortcuts >  > Image Analysis)
+#. Setting description (Shortcuts >  > Statistics Over Top Bar)
 #. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 #. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
 msgid "Switches on or off; each press changes it."
@@ -4351,6 +4378,10 @@ msgstr "먼저 ICC 프로파일 파일을 선택하세요."
 #. Menu text; keep %d and %s placeholders
 msgid "Select a 3D LUT file first."
 msgstr "먼저 3D LUT 파일을 선택하세요."
+
+#. Menu text; keep %d and %s placeholders
+msgid "Select an HDR 3D LUT file first."
+msgstr "먼저 HDR 3D LUT 파일을 선택하세요."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Value or combination is outside the supported range."

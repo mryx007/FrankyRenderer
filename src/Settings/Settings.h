@@ -35,6 +35,9 @@ struct PlaceboSettings
     BOOL iccEnabled = FALSE, lutEnabled = FALSE;
     int iccIntent = 0;
     wchar_t iccPath[1024] = {}, lutPath[1024] = {};
+    // 3D LUT for Windows HDR output, on the final PQ BT.2020 signal.
+    BOOL hdrLutEnabled = FALSE;
+    wchar_t hdrLutPath[1024] = {};
     BOOL adaptiveSharpen = FALSE;
     float sharpenStrength = .5f;
     BOOL smoothMotion = FALSE;
@@ -81,7 +84,9 @@ struct PlaceboSettings
     BOOL useDolbyVision = TRUE;
     BOOL useHdr10Plus = TRUE;
     BOOL imageAnalysis = FALSE;
-    // Ctrl+J statistics may reach down over the black bar below the picture.
+    // Ctrl+J statistics may start in the black bar above the picture and
+    // reach down over the black bar below it.
+    BOOL statisticsOverTopBar = FALSE;
     BOOL statisticsOverBottomBar = TRUE;
     // Display mode switching in fullscreen, e.g. L"2160p23, 2160p24, 2160p60".
     BOOL displayModeSwitch = FALSE;

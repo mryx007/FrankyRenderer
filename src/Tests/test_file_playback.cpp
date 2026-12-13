@@ -366,7 +366,7 @@ static std::vector<Step> ParseSteps(std::istream& in)
         Step step;
         if (!(words >> step.what))
             continue;
-        if (step.what == "bool" || step.what == "int")
+        if (step.what == "bool" || step.what == "int" || step.what == "screenshot")
             words >> step.name;
         for (std::string word; words >> word;)
             if (word == "default")
@@ -1236,8 +1236,36 @@ int wmain(int argc, wchar_t** argv)
                 procAmp->SetProcAmpValues(DWORD(v[0]), &values);
                 hasHeld = false;
             }
-            else if (step.what == "screenshot")
+            else if (step.what == "screenshot" && !step.name.empty())
             {
+                // The window's client area as composed on screen, as a BMP file.
+                RECT area = {};
+                GetClientRect(host, &area);
+                const int w = area.right, h = area.bottom;
+                HDC screen = GetDC(host), memory = CreateCompatibleDC(screen);
+                HBITMAP shot = CreateCompatibleBitmap(screen, w, h);
+                const auto old = SelectObject(memory, shot);
+                PrintWindow(host, memory, PW_CLIENTONLY | PW_RENDERFULLCONTENT);
+                BITMAPINFOHEADER info = {sizeof(info), w, -h, 1, 32, BI_RGB};
+                std::vector<BYTE> pixels(size_t(w) * h * 4);
+                GetDIBits(memory, shot, 0, h, pixels.data(), reinterpret_cast<BITMAPINFO*>(&info), DIB_RGB_COLORS);
+                SelectObject(memory, old);
+                DeleteObject(shot);
+                DeleteDC(memory);
+                ReleaseDC(host, screen);
+                FILE* out = nullptr;
+                if (!fopen_s(&out, step.name.c_str(), "wb") && out)
+                {
+                    BITMAPFILEHEADER file = {0x4D42,
+                                             DWORD(sizeof(BITMAPFILEHEADER) + sizeof(info) + pixels.size()),
+                                             0,
+                                             0,
+                                             DWORD(sizeof(BITMAPFILEHEADER) + sizeof(info))};
+                    fwrite(&file, sizeof(file), 1, out);
+                    fwrite(&info, sizeof(info), 1, out);
+                    fwrite(pixels.data(), 1, pixels.size(), out);
+                    fclose(out);
+                }
             }
             else
                 printf("  (step not understood: %s)\n", step.line.c_str());
