@@ -3061,6 +3061,17 @@ msgstr ""
 msgid "Adjust Subsampling for this shader. The default preserves the shader author's setting."
 msgstr ""
 
+#. Setting name (Shaders > Guided Detail Enhance)
+#. Setting name (Shaders > Clarity)
+#. Setting name (Shortcuts > )
+msgid "Halo Guard (HALO_GUARD)"
+msgstr ""
+
+#. Setting description (Shaders > Guided Detail Enhance > Halo Guard (HALO_GUARD))
+#. Setting description (Shaders > Clarity > Halo Guard (HALO_GUARD))
+msgid "Adjust Halo Guard for this shader. The default preserves the shader author's setting."
+msgstr ""
+
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
 msgstr ""
