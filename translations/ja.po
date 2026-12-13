@@ -3597,6 +3597,21 @@ msgstr ""
 "このシェーダーの「サブサンプリング」を調整します。既定値にするとシェーダー作"
 "者の設定が維持されます。"
 
+#. Setting name (Shaders > Guided Detail Enhance)
+#. Setting name (Shaders > Clarity)
+#. Setting name (Shortcuts > )
+msgid "Halo Guard (HALO_GUARD)"
+msgstr "ハロー抑制（HALO_GUARD）"
+
+#. Setting description (Shaders > Guided Detail Enhance > Halo Guard (HALO_GUARD))
+#. Setting description (Shaders > Clarity > Halo Guard (HALO_GUARD))
+msgid ""
+"Adjust Halo Guard for this shader. The default preserves the shader author's "
+"setting."
+msgstr ""
+"このシェーダーの「ハロー抑制」を調整します。既定値にするとシェーダー作者の設"
+"定が維持されます。"
+
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
 msgstr "暗部と明部の局所コントラストを調整します。"
@@ -4535,14 +4550,3 @@ msgstr "高画質"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "最も鮮明な映像です。専用GPU向けです。"
-
-#. Setting name (Shaders > Guided Detail Enhance)
-#. Setting name (Shaders > Clarity)
-#. Setting name (Shortcuts > )
-msgid "Halo Guard (HALO_GUARD)"
-msgstr "ハロー抑制（HALO_GUARD）"
-
-#. Setting description (Shaders > Guided Detail Enhance > Halo Guard (HALO_GUARD))
-#. Setting description (Shaders > Clarity > Halo Guard (HALO_GUARD))
-msgid "Adjust Halo Guard for this shader. The default preserves the shader author's setting."
-msgstr "このシェーダーの「ハロー抑制」を調整します。既定値にするとシェーダー作者の設定が維持されます。"
