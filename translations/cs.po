@@ -189,6 +189,24 @@ msgstr ""
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
+#, fuzzy
+#| msgid "Statistics Over Bottom Bar"
+msgid "Statistics Over Top Bar"
+msgstr "Statistiky přes spodní pruh"
+
+#. Setting description (General > Image Analysis > Statistics Over Top Bar)
+#, fuzzy
+#| msgid "Ctrl+J may reach down over the black bar below the picture."
+msgid ""
+"Ctrl+J may start in the black bar above the picture, at the top of the "
+"window."
+msgstr ""
+"Ctrl+J smí zasahovat dolů přes černý pruh pod obrazem.Velikost textu "
+"statistik zobrazovaných klávesami Ctrl+J. Hodnota 100 nastaví velikost "
+"automaticky."
+
+#. Setting name (General > Image Analysis)
+#. Setting name (Shortcuts > )
 msgid "Statistics Over Bottom Bar"
 msgstr "Statistiky přes spodní pruh"
 
@@ -1813,6 +1831,7 @@ msgstr ""
 
 #. Button (Color > ICC Profile > ICC Profile File)
 #. Button (Color > 3D LUT > LUT File)
+#. Button (Color > HDR 3D LUT > HDR LUT File)
 msgid "Browse…"
 msgstr "Procházet…"
 
@@ -1921,6 +1940,31 @@ msgstr "Normalizovaný"
 #. Setting name (Shortcuts > )
 msgid "Conversion"
 msgstr "Převod"
+
+#. Section heading (Color)
+#. Setting name (Shortcuts > )
+#, fuzzy
+#| msgid "3D LUT"
+msgid "HDR 3D LUT"
+msgstr "3D LUT"
+
+#. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
+msgid ""
+"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
+"above applies to SDR output."
+msgstr ""
+
+#. Setting name (Color > HDR 3D LUT)
+#, fuzzy
+#| msgid "LUT File"
+msgid "HDR LUT File"
+msgstr "Soubor LUT"
+
+#. Setting name (Color > HDR 3D LUT)
+#, fuzzy
+#| msgid "Enable 3D LUT"
+msgid "Enable HDR 3D LUT"
+msgstr "Zapnout 3D LUT"
 
 #. Category
 #. Category heading
@@ -4073,8 +4117,8 @@ msgid "Lowers the value by %s."
 msgstr ""
 
 #. Setting description (Shortcuts >  > Image Analysis)
+#. Setting description (Shortcuts >  > Statistics Over Top Bar)
 #. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
-#. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
 msgid "Switches on or off; each press changes it."
 msgstr ""
 
@@ -4372,6 +4416,10 @@ msgstr ""
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select a 3D LUT file first."
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
+msgid "Select an HDR 3D LUT file first."
 msgstr ""
 
 #. Menu text; keep %d and %s placeholders

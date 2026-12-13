@@ -192,8 +192,12 @@ msgid "Statistics Over Top Bar"
 msgstr "Statistik über oberem Balken"
 
 #. Setting description (General > Image Analysis > Statistics Over Top Bar)
-msgid "Ctrl+J may start in the black bar above the picture, at the top of the window."
-msgstr "Ctrl+J darf im schwarzen Balken über dem Bild beginnen, am oberen Fensterrand."
+msgid ""
+"Ctrl+J may start in the black bar above the picture, at the top of the "
+"window."
+msgstr ""
+"Ctrl+J darf im schwarzen Balken über dem Bild beginnen, am oberen "
+"Fensterrand."
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
@@ -951,7 +955,9 @@ msgstr "Wechselnden schwarzen Balken folgen"
 
 #. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
 msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
-msgstr "Schneidet erneut zu, wenn während des Videos wieder Balken erscheinen (IMAX-Filme, Zwischensequenzen)."
+msgstr ""
+"Schneidet erneut zu, wenn während des Videos wieder Balken erscheinen (IMAX-"
+"Filme, Zwischensequenzen)."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -1836,6 +1842,7 @@ msgstr ""
 
 #. Button (Color > ICC Profile > ICC Profile File)
 #. Button (Color > 3D LUT > LUT File)
+#. Button (Color > HDR 3D LUT > HDR LUT File)
 msgid "Browse…"
 msgstr "Durchsuchen…"
 
@@ -1956,8 +1963,12 @@ msgid "HDR 3D LUT"
 msgstr "HDR-3D-LUT"
 
 #. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
-msgid "For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT above applies to SDR output."
-msgstr "Für Windows-HDR-Ausgabe: wird auf das fertige PQ-BT.2020-Signal angewendet. Die 3D-LUT oben gilt für SDR-Ausgabe."
+msgid ""
+"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
+"above applies to SDR output."
+msgstr ""
+"Für Windows-HDR-Ausgabe: wird auf das fertige PQ-BT.2020-Signal angewendet. "
+"Die 3D-LUT oben gilt für SDR-Ausgabe."
 
 #. Setting name (Color > HDR 3D LUT)
 msgid "HDR LUT File"
@@ -3977,7 +3988,9 @@ msgstr "Laufende Blu-ray-ISO hinzufügen"
 
 #. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "It always uses this profile, whatever its folder or video format."
-msgstr "Sie nutzt immer dieses Profil, egal in welchem Ordner sie liegt oder welches Videoformat sie hat."
+msgstr ""
+"Sie nutzt immer dieses Profil, egal in welchem Ordner sie liegt oder welches "
+"Videoformat sie hat."
 
 #. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "Add"
@@ -4172,7 +4185,6 @@ msgstr "Verringert den Wert um %s."
 #. Setting description (Shortcuts >  > Image Analysis)
 #. Setting description (Shortcuts >  > Statistics Over Top Bar)
 #. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
-#. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
 msgid "Switches on or off; each press changes it."
 msgstr "Schaltet ein oder aus, jeder Druck wechselt."
 
