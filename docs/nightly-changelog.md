@@ -14,3 +14,4 @@
 - SDR videos carrying HDR metadata no longer look washed out (e.g. some YouTube videos with incorrect tags)
 - Ctrl+J text no longer looks blurred when the picture is centred in the window
 - Ctrl+J no longer lists the 3D LUT when it does not apply
+- Videos turned by 90 degrees in the file (e.g. phone videos) are no longer letterboxed in MPC-HC

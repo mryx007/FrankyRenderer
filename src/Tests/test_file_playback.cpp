@@ -1460,6 +1460,45 @@ int wmain(int argc, wchar_t** argv)
             }
         }
     }
+    {
+        // MPC-HC sizes the video frame from the original size and aspect
+        // ratio; turned by 90 degrees both swap, as MPC Video Renderer
+        // reports them, or the turned picture is letterboxed.
+        const auto ask = [&](long& x, long& y, SIZE& size)
+        {
+            __int64 packed = 0;
+            const bool ok = SUCCEEDED(picture->GetPreferredAspectRatio(&x, &y)) &&
+                            SUCCEEDED(config->Flt_GetInt64("originalVideoSize", &packed));
+            memcpy(&size, &packed, sizeof(size));
+            return ok;
+        };
+        long x = 0, y = 0, turnedX = 0, turnedY = 0;
+        SIZE size = {}, turned = {};
+        const bool asked = ask(x, y, size);
+        config->Flt_SetInt("rotation", 90);
+        const bool askedTurned = ask(turnedX, turnedY, turned);
+        config->Flt_SetInt("rotation", 0);
+        if (!asked || !askedTurned || !size.cx || turnedX != y || turnedY != x || turned.cx != size.cy ||
+            turned.cy != size.cx)
+        {
+            printf("FAIL turned 90 degrees: aspect %ld:%ld -> %ld:%ld, size %ldx%ld -> %ldx%ld\n",
+                   x,
+                   y,
+                   turnedX,
+                   turnedY,
+                   size.cx,
+                   size.cy,
+                   turned.cx,
+                   turned.cy);
+            failed = true;
+        }
+        else
+            printf("Turned 90 degrees: aspect %ld:%ld, size %ldx%ld for the player\n",
+                   turnedX,
+                   turnedY,
+                   turned.cx,
+                   turned.cy);
+    }
     control->Stop();
     window->put_Visible(OAFALSE);
     window->put_Owner(0);

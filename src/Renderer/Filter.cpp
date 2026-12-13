@@ -1043,6 +1043,10 @@ STDMETHODIMP VideoControl::GetPreferredAspectRatio(long* width, long* height)
     // input, and supplies the visible source dimensions when it is absent.
     *width = owner->format.frame.aspectX;
     *height = owner->format.frame.aspectY;
+    // Turned by 90 or 270 degrees, as MPC Video Renderer answers: MPC-HC
+    // sizes the video frame from this and the original size.
+    if (owner->backend.Rotation() % 180)
+        std::swap(*width, *height);
     return *width > 0 && *height > 0 ? S_OK : E_UNEXPECTED;
 }
 
@@ -4613,6 +4617,8 @@ STDMETHODIMP Renderer::Flt_GetInt64(LPCSTR field, __int64* value)
         PlaceboStatus current;
         GetStatus(&current);
         SIZE dimensions = {current.width, current.height};
+        if (backend.Rotation() % 180)
+            std::swap(dimensions.cx, dimensions.cy);
         memcpy(value, &dimensions, sizeof(dimensions));
         return S_OK;
     }
