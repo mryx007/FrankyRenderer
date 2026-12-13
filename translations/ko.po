@@ -192,7 +192,9 @@ msgid "Statistics Over Top Bar"
 msgstr "통계를 위 검은 띠부터 표시"
 
 #. Setting description (General > Image Analysis > Statistics Over Top Bar)
-msgid "Ctrl+J may start in the black bar above the picture, at the top of the window."
+msgid ""
+"Ctrl+J may start in the black bar above the picture, at the top of the "
+"window."
 msgstr "Ctrl+J가 화면 위의 검은 띠, 즉 창 위쪽 끝에서부터 표시될 수 있습니다."
 
 #. Setting name (General > Image Analysis)
@@ -932,7 +934,8 @@ msgstr "검은 막대 변화 따라가기"
 
 #. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
 msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
-msgstr "영상 재생 중 검은 막대가 다시 나타나면 다시 잘라냅니다(IMAX 영화, 컷신)."
+msgstr ""
+"영상 재생 중 검은 막대가 다시 나타나면 다시 잘라냅니다(IMAX 영화, 컷신)."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -1789,6 +1792,7 @@ msgstr ""
 
 #. Button (Color > ICC Profile > ICC Profile File)
 #. Button (Color > 3D LUT > LUT File)
+#. Button (Color > HDR 3D LUT > HDR LUT File)
 msgid "Browse…"
 msgstr "살펴보기…"
 
@@ -1904,8 +1908,12 @@ msgid "HDR 3D LUT"
 msgstr "HDR 3D LUT"
 
 #. Section description (Color > HDR 3D LUT)
-msgid "For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT above applies to SDR output."
-msgstr "Windows HDR 출력용: 최종 PQ BT.2020 신호에 적용됩니다. 위의 3D LUT는 SDR 출력에 적용됩니다."
+msgid ""
+"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
+"above applies to SDR output."
+msgstr ""
+"Windows HDR 출력용: 최종 PQ BT.2020 신호에 적용됩니다. 위의 3D LUT는 SDR 출력"
+"에 적용됩니다."
 
 #. Setting name (Color > HDR 3D LUT)
 msgid "HDR LUT File"
@@ -4076,7 +4084,6 @@ msgstr "값을 %s만큼 낮춥니다."
 #. Setting description (Shortcuts >  > Image Analysis)
 #. Setting description (Shortcuts >  > Statistics Over Top Bar)
 #. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
-#. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
 msgid "Switches on or off; each press changes it."
 msgstr "켜거나 끕니다. 누를 때마다 상태가 바뀝니다."
 
