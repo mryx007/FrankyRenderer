@@ -2027,7 +2027,7 @@ void Direct2DHostWindow::Render()
                                       UINT32(text.size()),
                                       m_fmtNav.Get(),
                                       label,
-                                      on ? m_brushSettingText.Get() : m_brushTextMuted.Get());
+                                      on ? m_brushAccent.Get() : m_brushTextMuted.Get());
             // Small switch: enables the shader without selecting it.
             const auto track = D2D1::RectF(r.right - 46, r.top + 7, r.right - 14, r.top + 25);
             // Where the shader runs; only switched-on shaders read their file.
@@ -4389,6 +4389,11 @@ void Direct2DHostWindow::OnMouseMove(float x, float y, WPARAM flags)
             if (hit.type == HitRegion::CardTab)
                 tab = hit.pageIndex;
             interactive = hit.type == HitRegion::CardTab ? D2D1_RECT_F{} : hit.rect;
+            // A shader's switch belongs to its row: the row stays marked.
+            if (hit.type == HitRegion::ShaderToggle)
+                for (const auto& row : m_hitRegions)
+                    if (row.type == HitRegion::ShaderItem && row.pageIndex == hit.pageIndex)
+                        interactive = row.rect;
             if (hit.type == HitRegion::Slider && hit.pControl)
             {
                 const float center = hit.trackRect.left + SliderFraction(*hit.pControl, hit.pControl->Value()) *
