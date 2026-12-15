@@ -17,3 +17,5 @@
 - Ctrl+J text no longer looks blurred when the picture is centred in the window
 - Ctrl+J no longer lists the 3D LUT when it does not apply
 - Videos turned by 90 degrees in the file (e.g. phone videos) are no longer letterboxed in MPC-HC
+- Dolby Vision Profile 7 no longer freezes with SVP; plays as HDR10
+- Ctrl+J shows the chroma scaler as skipped when a chroma shader does the work
