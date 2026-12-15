@@ -1,4 +1,5 @@
 #include "DolbyVision/Processor.h"
+#include "Renderer/UpstreamChange.h"
 extern "C"
 {
 #include <libavformat/avformat.h>
@@ -162,9 +163,10 @@ static void ChangedUpstream(const std::filesystem::path& path)
     format.frame.height = 2160;
     format.frame.format = PixelFormat::P010;
     format.basic.AvgTimePerFrame = 417083;
-    DvProcessor processor;
+    auto owned = std::make_unique<DvProcessor>();
+    auto& processor = *owned;
     Check(processor.CheckFormat(graph.Get(), nullptr, format), "decoder pictures");
-    if (!processor.Active())
+    if (!processor.Active() || UpstreamChanged())
         throw std::runtime_error("Profile 7 not processed with unchanged pictures");
     format.frame.width = 2560;
     format.frame.height = 1440;
@@ -172,6 +174,9 @@ static void ChangedUpstream(const std::filesystem::path& path)
     Check(processor.CheckFormat(graph.Get(), nullptr, format), "scaled 60 fps pictures");
     if (processor.Active() || processor.ShouldProcess())
         throw std::runtime_error("enhancement layer still used for changed pictures");
+    // The menu shows the Dolby Vision and HDR10+ switches disabled meanwhile.
+    if (!UpstreamChanged())
+        throw std::runtime_error("changed pictures not reported to the menu");
     format.frame.width = 3432;
     format.frame.format = PixelFormat::NV12;
     if (processor.CheckFormat(graph.Get(), nullptr, format) != S_OK)
@@ -180,6 +185,13 @@ static void ChangedUpstream(const std::filesystem::path& path)
     processor.FileMetadata(graph.Get(), nullptr, 20000000, 0, &dovi, &plus);
     if (!dovi.empty() || !plus.empty())
         throw std::runtime_error("per-picture metadata for changed pictures");
+    processor.Disconnect();
+    if (UpstreamChanged())
+        throw std::runtime_error("menu switches stay disabled after the video");
+    Check(processor.CheckFormat(graph.Get(), nullptr, format), "changed pictures again");
+    owned.reset();
+    if (UpstreamChanged())
+        throw std::runtime_error("menu switches stay disabled after the renderer");
     printf("PASS pictures changed upstream play as HDR10: %ls\n", path.filename().c_str());
 }
 

@@ -16,6 +16,7 @@ extern "C"
 using Microsoft::WRL::ComPtr;
 #include "Sample.h"
 #include "../Renderer/Trace.h"
+#include "../Renderer/UpstreamChange.h"
 
 static void LogDv(const char* event, LONGLONG time = 0, HRESULT result = S_OK)
 {
@@ -168,6 +169,7 @@ struct DvProcessor::State
 
     ~State()
     {
+        SetChanged(false);
         if (decoderMutex)
             CloseHandle(decoderMutex);
     }
@@ -189,7 +191,7 @@ struct DvProcessor::State
                 container = {};
                 baseWidth = baseHeight = 0;
                 baseDuration = 0;
-                changed = false;
+                SetChanged(false);
             }
             // A Blu-ray playlist plays its clips; inspect the first one.
             const auto clips = ReadBlurayPlaylist(path);
@@ -297,7 +299,7 @@ struct DvProcessor::State
         const bool rate = baseDuration > 0 && duration > 0 && std::abs(duration - baseDuration) * 100 > baseDuration;
         if (changed || (!size && !rate))
             return;
-        changed = true;
+        SetChanged(true);
         Trace("Pictures changed upstream (%dx%d, %lld instead of %dx%d, %lld): HDR10 without per-picture metadata%s",
               format.frame.width,
               format.frame.height,
@@ -311,6 +313,13 @@ struct DvProcessor::State
             layered = false;
             Reset();
         }
+    }
+
+    void SetChanged(bool value)
+    {
+        if (changed != value)
+            upstreamChangedRenderers += value ? 1 : -1;
+        changed = value;
     }
 
     void Open(ID3D11Device* fallback)
@@ -638,6 +647,7 @@ void DvProcessor::Disconnect()
     state->source = {};
     state->filename.clear();
     state->ForgetSource();
+    state->SetChanged(false);
     state->decoderDevice.Reset();
     state->nativeActive = false;
     if (state->decoderMutex)
