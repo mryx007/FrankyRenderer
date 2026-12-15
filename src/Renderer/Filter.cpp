@@ -16,6 +16,7 @@
 #include "Renderer/StatisticsRasterizer.h"
 #include "Renderer/VideoBackground.h"
 #include "Renderer/MonitorChange.h"
+#include "Renderer/NativeHdrDisplay.h"
 #include "Renderer/ResizeGesture.h"
 #include "Settings/SettingsJournal.h"
 #include <wrl/client.h>
@@ -1102,6 +1103,7 @@ static PlaceboSettings InitialSettings()
     SettingsJournal::Recover();
     DisplayModes::RecoverAbandoned();
     WindowsHdr::RecoverAbandoned();
+    NativeHdrDisplay::RecoverAbandoned();
     CustomShaders::Refresh();
     return LoadSettings();
 }

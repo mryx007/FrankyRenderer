@@ -806,6 +806,7 @@ struct PlaceboBackend::State
         overlayRasterizer.Reset();
         DestroySwapchain();
         nativeHdr.Restore();
+        nativeHdr.RestoreColorimetry();
         failedNativeMonitor = nullptr;
         pl_options_free(&options);
         if (d3d)
@@ -1324,6 +1325,8 @@ struct PlaceboBackend::State
                 else
                     value << L"DXGI color space " << display.ColorSpace;
             }
+            if (const auto colorimetry = nativeHdr.ColorimetryStatus())
+                value << dot << colorimetry;
         }
         {
             auto& value = row(L"Output");
@@ -4084,6 +4087,7 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
             return S_FALSE;
         if (s.swapchain)
             s.DestroySwapchain();
+        s.nativeHdr.SignalBt2020(monitor, false);
         HRESULT result = s.nativeSwapchain.Ensure(s.d3d, s.window, bounds.right, bounds.bottom, s.FramesInFlight());
         if (SUCCEEDED(result) && s.nativeHdr.Activate(monitor, s.image.color))
             return s.PresentNative(due, timed);
@@ -4128,6 +4132,9 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
                         !pl_color_space_is_hdr(&s.image.color) && s.rtx.HdrUsable() && s.image.num_planes;
     const bool hdr = rtxHdr || (s.settings.hdrMode != 2 && s.settings.hdrPassthrough && s.HdrActive() &&
                                 pl_color_space_is_hdr(&s.image.color));
+    // SDR mapped to a BT.2020 display gamut (see the render target below).
+    s.nativeHdr.SignalBt2020(monitor,
+                             !hdr && !s.HdrActive() && s.settings.displayPrimaries == 3 && !s.settings.iccEnabled);
     // The swapchain hint selects the signal format, not the tone-map peak.
     // libplacebo 7.360.1 treats SDR hints above 203 nits as HDR and may select
     // PQ on 10-bit buffers. Keep SDR signalling fixed; apply the user's peak
@@ -4428,6 +4435,9 @@ HRESULT PlaceboBackend::TryPresent(bool blackWhenEmpty)
     if (!guard.owns_lock() || s.swapPending)
         return HRESULT_FROM_WIN32(ERROR_BUSY);
     s.presentationTimed = false;
+    // Stopped: the desktop goes back to its own colorimetry.
+    if (blackWhenEmpty && !s.valid)
+        s.nativeHdr.SignalBt2020(nullptr, false);
     if (blackWhenEmpty && !s.valid && s.nativeHdr.Active())
     {
         s.DestroySwapchain();
