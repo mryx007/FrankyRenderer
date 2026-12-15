@@ -366,7 +366,9 @@ class BaseLayerMetadataReader
 
     // Returns the metadata carriers for the picture presented at target (100 ns
     // stream time); both null if the file has none for it.
-    Picture ForTime(LONGLONG target)
+    // hold: the latest picture at or before target, for pictures a filter
+    // added between the file's own (SVP); its metadata holds until the next.
+    Picture ForTime(LONGLONG target, bool hold = false)
     {
         check(target >= 0, "nonnegative video time");
         if (absent)
@@ -374,46 +376,57 @@ class BaseLayerMetadataReader
         if (!positioned || target < lastRequested - 10000 || target - lastRequested > 20000000)
             Seek(target);
         lastRequested = target;
+        const auto copy = [](const AVFrame* from) -> AVFrame*
+        {
+            if (!from)
+                return nullptr;
+            AVFrame* result = av_frame_alloc();
+            check(result != nullptr, "metadata carrier");
+            const int copied = av_frame_copy_props(result, from);
+            if (copied < 0)
+            {
+                av_frame_free(&result);
+                avcheck(copied, "retain picture metadata");
+            }
+            return result;
+        };
+        const auto front = [&]
+        {
+            Picture result;
+            result.dovi = copy(queue.front().dovi);
+            try
+            {
+                result.hdr10Plus = copy(queue.front().hdr10Plus);
+            }
+            catch (...)
+            {
+                av_frame_free(&result.dovi);
+                throw;
+            }
+            return result;
+        };
         for (int reads = 0;;)
         {
-            while (!queue.empty() && queue.front().time < target - 10000)
-            {
-                Free(queue.front());
-                queue.pop_front();
-            }
-            if (!queue.empty() && queue.front().time <= target + 10000)
-            {
-                const auto copy = [](const AVFrame* from) -> AVFrame*
+            if (hold)
+                while (queue.size() > 1 && queue[1].time <= target + 10000)
                 {
-                    if (!from)
-                        return nullptr;
-                    AVFrame* result = av_frame_alloc();
-                    check(result != nullptr, "metadata carrier");
-                    const int copied = av_frame_copy_props(result, from);
-                    if (copied < 0)
-                    {
-                        av_frame_free(&result);
-                        avcheck(copied, "retain picture metadata");
-                    }
-                    return result;
-                };
-                Picture result;
-                result.dovi = copy(queue.front().dovi);
-                try
-                {
-                    result.hdr10Plus = copy(queue.front().hdr10Plus);
+                    Free(queue.front());
+                    queue.pop_front();
                 }
-                catch (...)
+            else
+                while (!queue.empty() && queue.front().time < target - 10000)
                 {
-                    av_frame_free(&result.dovi);
-                    throw;
+                    Free(queue.front());
+                    queue.pop_front();
                 }
-                return result;
-            }
+            const bool usable = !queue.empty() && queue.front().time <= target + 10000;
+            // Held metadata waits until the pictures after it in decode order are read.
+            if (usable && (!hold || newest > target + 2000000 || ended))
+                return front();
             // Later pictures can precede this one in decode order: read half a
             // second ahead before concluding that this picture has no metadata.
             if (absent || newest > target + 5000000 || ++reads > 512 || !ReadOne())
-                return {};
+                return hold && usable ? front() : Picture{};
         }
     }
 };

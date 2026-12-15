@@ -1,4 +1,30 @@
 #include "DolbyVision/Processor.h"
+extern "C"
+{
+#include <libavformat/avformat.h>
+#include <libavutil/dovi_meta.h>
+}
+#include <libplacebo/colorspace.h>
+#include <algorithm>
+#include <atomic>
+
+// The reader's helpers from DolbyVision/Runtime.h; Processor.cpp defines its
+// libplacebo mapping.
+void pl_map_dovi_metadata(pl_dovi_metadata*, const AVDOVIMetadata*);
+
+static void check(bool good, const char* message)
+{
+    if (!good)
+        throw std::runtime_error(message);
+}
+
+static void avcheck(int code, const char* message)
+{
+    if (code < 0)
+        throw std::runtime_error(message);
+}
+
+#include "DolbyVision/BaseLayerMetadataReader.h"
 #include "DirectShow/external/BaseClasses/streams.h"
 #include <filesystem>
 #include <fstream>
@@ -124,6 +150,56 @@ static void ProbeEightBit(const std::filesystem::path& path)
     printf("PASS 8-bit SDR leaves the source alone: %ls\n", path.filename().c_str());
 }
 
+// A filter between decoder and renderer that scales and adds pictures (SVP)
+// delivers pictures that match none of the file: Profile 7 takes any format
+// without its enhancement layer, and they play as HDR10 without per-picture
+// metadata.
+static void ChangedUpstream(const std::filesystem::path& path)
+{
+    const auto graph = Graph(path);
+    MediaFormat format;
+    format.frame.width = 3840;
+    format.frame.height = 2160;
+    format.frame.format = PixelFormat::P010;
+    format.basic.AvgTimePerFrame = 417083;
+    DvProcessor processor;
+    Check(processor.CheckFormat(graph.Get(), nullptr, format), "decoder pictures");
+    if (!processor.Active())
+        throw std::runtime_error("Profile 7 not processed with unchanged pictures");
+    format.frame.width = 2560;
+    format.frame.height = 1440;
+    format.basic.AvgTimePerFrame = 166833;
+    Check(processor.CheckFormat(graph.Get(), nullptr, format), "scaled 60 fps pictures");
+    if (processor.Active() || processor.ShouldProcess())
+        throw std::runtime_error("enhancement layer still used for changed pictures");
+    format.frame.width = 3432;
+    format.frame.format = PixelFormat::NV12;
+    if (processor.CheckFormat(graph.Get(), nullptr, format) != S_OK)
+        throw std::runtime_error("8-bit pictures from the filter rejected");
+    std::vector<BYTE> dovi, plus;
+    processor.FileMetadata(graph.Get(), nullptr, 20000000, 0, &dovi, &plus);
+    if (!dovi.empty() || !plus.empty())
+        throw std::runtime_error("per-picture metadata for changed pictures");
+    printf("PASS pictures changed upstream play as HDR10: %ls\n", path.filename().c_str());
+}
+
+// Profile 5 keeps its RPU behind such a filter: a picture between two of the
+// file's gets the RPU of the earlier one.
+static void HeldMetadata(const std::filesystem::path& path)
+{
+    const auto utf8 = path.u8string();
+    std::atomic<bool> cancelled{false};
+    const auto free = [](AVFrame* f) { av_frame_free(&f); };
+    // 2.0 s lies between two pictures of a 23.976 fps file.
+    BaseLayerMetadataReader exact(reinterpret_cast<const char*>(utf8.c_str()), &cancelled);
+    std::unique_ptr<AVFrame, decltype(free)> none(exact.ForTime(20000000).dovi, free);
+    BaseLayerMetadataReader held(reinterpret_cast<const char*>(utf8.c_str()), &cancelled);
+    std::unique_ptr<AVFrame, decltype(free)> previous(held.ForTime(20000000, true).dovi, free);
+    if (none || !previous)
+        throw std::runtime_error("RPU not held for a picture between the file's");
+    printf("PASS RPU held between pictures: %ls\n", path.filename().c_str());
+}
+
 int wmain(int argc, wchar_t** argv)
 {
     try
@@ -146,6 +222,10 @@ int wmain(int argc, wchar_t** argv)
             Probe(argv[1]);
         if (argc > 2)
             Probe(argv[2], true);
+        if (argc > 1)
+            HeldMetadata(argv[1]);
+        for (int i = 2; i < argc; ++i)
+            ChangedUpstream(argv[i]);
         if (scriptExecuted)
             throw std::runtime_error("DV probe executed the AviSynth source script");
         av_log_set_callback(av_log_default_callback);

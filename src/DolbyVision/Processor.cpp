@@ -15,6 +15,7 @@ extern "C"
 }
 using Microsoft::WRL::ComPtr;
 #include "Sample.h"
+#include "../Renderer/Trace.h"
 
 static void LogDv(const char* event, LONGLONG time = 0, HRESULT result = S_OK)
 {
@@ -159,6 +160,11 @@ struct DvProcessor::State
     bool nativeActive = false;
     DolbyVisionSource source;
     REFERENCE_TIME segment = 0;
+    // The base layer as the file stores it. A filter that scales or adds
+    // pictures (SVP) delivers others, to which no enhancement layer belongs.
+    int baseWidth = 0, baseHeight = 0;
+    REFERENCE_TIME baseDuration = 0;
+    bool changed = false;
 
     ~State()
     {
@@ -181,6 +187,9 @@ struct DvProcessor::State
                 layered = false;
                 source = {};
                 container = {};
+                baseWidth = baseHeight = 0;
+                baseDuration = 0;
+                changed = false;
             }
             // A Blu-ray playlist plays its clips; inspect the first one.
             const auto clips = ReadBlurayPlaylist(path);
@@ -219,6 +228,10 @@ struct DvProcessor::State
                     {
                         videoInspected = true;
                         container = ReadStaticHdr(parameters);
+                        baseWidth = parameters->width;
+                        baseHeight = parameters->height;
+                        const auto rate = context->streams[i]->avg_frame_rate;
+                        baseDuration = rate.num > 0 && rate.den > 0 ? 10000000LL * rate.den / rate.num : 0;
                     }
                     auto data = av_packet_side_data_get(
                         parameters->coded_side_data, parameters->nb_coded_side_data, AV_PKT_DATA_DOVI_CONF);
@@ -272,6 +285,34 @@ struct DvProcessor::State
         }
     }
 
+    // Pictures changed upstream (another size or frame rate, e.g. SVP) match
+    // no picture of the file: no enhancement layer and no per-picture
+    // metadata for them. Stays so for this file.
+    void CheckChanged(const MediaFormat& format)
+    {
+        const bool size =
+            baseWidth > 0 && baseHeight > 0 &&
+            (std::abs(format.frame.width - baseWidth) > 16 || std::abs(format.frame.height - baseHeight) > 16);
+        const auto duration = format.basic.AvgTimePerFrame;
+        const bool rate = baseDuration > 0 && duration > 0 && std::abs(duration - baseDuration) * 100 > baseDuration;
+        if (changed || (!size && !rate))
+            return;
+        changed = true;
+        Trace("Pictures changed upstream (%dx%d, %lld instead of %dx%d, %lld): HDR10 without per-picture metadata%s",
+              format.frame.width,
+              format.frame.height,
+              static_cast<long long>(duration),
+              baseWidth,
+              baseHeight,
+              static_cast<long long>(baseDuration),
+              layered ? "; Dolby Vision Profile 7 enhancement layer off" : "");
+        if (layered)
+        {
+            layered = false;
+            Reset();
+        }
+    }
+
     void Open(ID3D11Device* fallback)
     {
         if (reader)
@@ -301,7 +342,7 @@ struct DvProcessor::State
     // Reads one picture's Dolby Vision RPU and HDR10+ from the local file in one
     // pass; null outputs are not wanted. A failure other than cancellation
     // leaves this source on its static metadata.
-    HRESULT ReadPicture(LONGLONG absolute, std::vector<BYTE>* dovi, std::vector<BYTE>* hdr10Plus)
+    HRESULT ReadPicture(LONGLONG absolute, std::vector<BYTE>* dovi, std::vector<BYTE>* hdr10Plus, bool hold = false)
     {
         if (metadataFailed || filename.empty() || absolute < 0 || (!dovi && !hdr10Plus))
             return S_FALSE;
@@ -317,7 +358,7 @@ struct DvProcessor::State
             }
             if (metadataReader->Absent())
                 return S_FALSE;
-            const auto found = metadataReader->ForTime(absolute);
+            const auto found = metadataReader->ForTime(absolute, hold);
             const auto free = [](AVFrame* f) { av_frame_free(&f); };
             std::unique_ptr<AVFrame, decltype(free)> doviCarrier(found.dovi, free), plusCarrier(found.hdr10Plus, free);
             bool any = false;
@@ -660,7 +701,16 @@ HRESULT DvProcessor::FileMetadata(IFilterGraph* graph,
         return S_FALSE;
     if (!s.source.present || (s.source.profile != 5 && s.source.profile != 8))
         dovi = nullptr;
-    return s.ReadPicture(start + segment, dovi, hdr10Plus);
+    // Pictures changed upstream match no picture of the file: they play as
+    // HDR10. Only Profile 5, unusable without its RPU, keeps the RPU of the
+    // file's previous picture.
+    if (s.changed)
+    {
+        hdr10Plus = nullptr;
+        if (s.source.profile != 5)
+            dovi = nullptr;
+    }
+    return s.ReadPicture(start + segment, dovi, hdr10Plus, s.changed);
 }
 
 StaticHdr DvProcessor::StaticHdrInfo() const
@@ -700,6 +750,7 @@ HRESULT DvProcessor::CheckFormat(IFilterGraph* graph, IPin* peer, const MediaFor
     auto hr = state->SelectMode(graph, peer);
     if (FAILED(hr))
         return hr;
+    state->CheckChanged(format);
     return state->layered &&
                    (format.frame.format != PixelFormat::P010 || format.frame.width <= 0 || format.frame.height <= 0)
                ? VFW_E_TYPE_NOT_ACCEPTED
@@ -724,6 +775,7 @@ HRESULT DvProcessor::Prepare(IFilterGraph* graph,
     auto hr = s.SelectMode(graph, peer);
     if (FAILED(hr))
         return hr;
+    s.CheckChanged(format);
     if (!s.layered)
         return S_FALSE;
     if (format.frame.format != PixelFormat::P010 || format.frame.width <= 0 || format.frame.height <= 0)
