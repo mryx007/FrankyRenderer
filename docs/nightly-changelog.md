@@ -4,6 +4,7 @@
 - Profiles for Blu-ray ISOs: a profile can belong to single ISOs, recognized by a fingerprint of the files inside, not by name or drive letter
 - Statistics Over Top Bar: Ctrl+J may start in the black bar above the picture
 - HDR 3D LUT: own 3D LUT for Windows HDR output, applied to the final PQ signal (also with RTX Video HDR)
+- HDMI signals BT.2020 when Display Gamut is BT.2020 (NVIDIA)
 
 ### Changed
 
