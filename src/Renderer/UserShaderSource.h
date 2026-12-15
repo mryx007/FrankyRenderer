@@ -62,6 +62,8 @@ struct ShaderFileTraits
     bool scales = false;
     // The //!DESC names of its passes; libplacebo reports a pass by this name.
     std::vector<std::string> passes;
+    // Passes that bring the chroma to luma size (no chroma scaler then).
+    std::vector<std::string> chromaPasses;
 };
 
 inline std::vector<std::string> ShaderPassNamesOfSource(std::string_view source)
@@ -99,8 +101,10 @@ inline ShaderFileTraits ShaderTraits(int id)
             return found->second;
     }
     const auto source = LoadUserShaderSource(id);
-    const ShaderFileTraits traits{
-        ShaderStageOfSource(source), ShaderScalesOfSource(source), ShaderPassNamesOfSource(source)};
+    const ShaderFileTraits traits{ShaderStageOfSource(source),
+                                  ShaderScalesOfSource(source),
+                                  ShaderPassNamesOfSource(source),
+                                  ShaderChromaPassesOfSource(source)};
     std::lock_guard guard(lock);
     known[key] = traits;
     return traits;

@@ -122,6 +122,7 @@ struct PlaceboBackend::State
     // Valid while user shaders run: -1 down, 0 skipped, 1 up.
     bool scaleKnown = false;
     int mainScale = 0;
+    bool chromaByShader = false;
     bool shaderIdle[ShaderCount] = {};
     ID3D11DeviceContext* flushContext = nullptr;
     pl_frame mixFrames[16] = {};
@@ -1576,6 +1577,8 @@ struct PlaceboBackend::State
         constexpr const char* plainScaling = "none (simple GPU scaling)";
         if (rtxDirect)
             row(L"Chroma") << L"Upscaler: NVIDIA driver (RTX)";
+        else if (scaleKnown && chromaByShader)
+            row(L"Chroma") << L"Upscaler: skipped (done by shader)";
         else
         {
             row(L"Chroma") << L"Upscaler: " << filterName(chromaFilter, plainScaling, chromaPlane ? 2 : 0);
@@ -2143,14 +2146,24 @@ struct PlaceboBackend::State
         const int x = axis(fromW, toW), y = axis(fromH, toH);
         mainScale = x < 0 || y < 0 ? -1 : x || y ? 1 : 0;
         std::fill(std::begin(shaderIdle), std::end(shaderIdle), false);
+        chromaByShader = false;
+        const auto ranPass = [&](const std::string& name)
+        {
+            for (const auto& pass : passNames)
+                if (pass.find(name) != std::string::npos)
+                    return true;
+            return false;
+        };
         for (int n = 0; n < users; n++)
         {
-            const auto names = ShaderTraits(hookIds[n]).passes;
+            const auto traits = ShaderTraits(hookIds[n]);
+            for (const auto& name : traits.chromaPasses)
+                chromaByShader |= ranPass(name);
+            const auto& names = traits.passes;
             // Without pass names it cannot be told apart; never call it idle.
             bool ran = names.empty();
             for (const auto& name : names)
-                for (const auto& pass : passNames)
-                    ran |= pass.find(name) != std::string::npos;
+                ran |= ranPass(name);
             shaderIdle[hookIds[n]] = !ran;
         }
         scaleKnown = true;

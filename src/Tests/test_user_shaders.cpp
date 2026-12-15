@@ -468,6 +468,15 @@ int main()
                     !ShaderScalesOfSource("//!WIDTH MAIN.w\n") && !ShaderScalesOfSource("//!WIDTH HOOKED.w 1 *\n") &&
                     !ShaderScalesOfSource("//!DESC 2x upscale\n"),
                 "scalers recognized only from enlarging or output-sized passes");
+        // Issue #99: a pass that brings CHROMA to luma size replaces the chroma
+        // scaler; helper passes saved elsewhere or hooking LUMA do not.
+        const auto chromaPasses = ShaderChromaPassesOfSource("//!HOOK CHROMA\n//!SAVE LOWRES_Y\n//!WIDTH LUMA.w\n"
+                                                             "//!DESC helper\nvoid hook(){}\n"
+                                                             "//!HOOK CHROMA\r\n//!WIDTH LUMA.w\r\n//!HEIGHT LUMA.h\r\n"
+                                                             "//!DESC [K] Upscaling UV\r\nvoid hook(){}\r\n"
+                                                             "//!HOOK LUMA\n//!WIDTH LUMA.w\n//!HEIGHT LUMA.h\n"
+                                                             "//!DESC luma\nvoid hook(){}\n");
+        Require(chromaPasses == std::vector<std::string>{"[K] Upscaling UV"}, "chroma scaling passes recognized");
         for (int id = 0; id < ShaderBuiltinCount; id++)
             Require(ShaderAutoSorted(id), "packaged shaders are placed automatically");
         // Hand-placed shaders (7, 8) keep their positions while the others sort
