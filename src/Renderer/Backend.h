@@ -222,6 +222,9 @@ class PlaceboBackend
     bool StatisticsVisible() const;
     // Latest Ctrl+J text with its on-screen markup; empty while Ctrl+J is off.
     std::wstring StatisticsSnapshot() const;
+    // Keeps the Ctrl+J text current for a few seconds while hidden, for the
+    // control channel's status.
+    void RequestStatistics();
 
     // What the window thread needs for the Windows HDR switch. The listener
     // runs on the render thread when it changes.

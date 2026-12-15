@@ -107,6 +107,8 @@ static bool hiccupTest = false, smallQueues = false, queueChangeTest = false;
 // then one every SparseFrame.
 static bool sparseTest = false;
 static bool profileKeyTest = false;
+static bool controlTest = false; // the control channel for remote apps
+static std::string controlReply;
 static bool hdrSourceTest = false; // the test video is HDR (PQ) instead of SDR
 constexpr REFERENCE_TIME SparseFrame = 80000000;
 static std::atomic<bool> blockSampleTime = false;
@@ -1136,6 +1138,8 @@ int wmain(int argc, wchar_t** argv)
             sparseTest = true;
         if (wcscmp(argv[i], L"--profile-key") == 0)
             profileKeyTest = true;
+        if (wcscmp(argv[i], L"--control") == 0)
+            controlTest = true;
         if (wcscmp(argv[i], L"--hdr-source") == 0)
             hdrSourceTest = true;
         if (wcscmp(argv[i], L"--flush-race") == 0)
@@ -1621,6 +1625,157 @@ int wmain(int argc, wchar_t** argv)
                automatic.c_str());
         control->Stop();
         return ok ? 0 : 68;
+    }
+    if (controlTest)
+    {
+        // A remote app finds the channel by class and process ID and talks to
+        // it with WM_COPYDATA, as MPC-HC's slave mode does.
+        WNDCLASSW type = {};
+        type.lpfnWndProc = [](HWND h, UINT msg, WPARAM w, LPARAM l) -> LRESULT
+        {
+            if (msg != WM_COPYDATA)
+                return DefWindowProcW(h, msg, w, l);
+            const auto* data = reinterpret_cast<const COPYDATASTRUCT*>(l);
+            controlReply.assign(static_cast<const char*>(data->lpData), data->cbData);
+            if (data->dwData != 7)
+                controlReply = "wrong dwData";
+            return TRUE;
+        };
+        type.hInstance = GetModuleHandleW(nullptr);
+        type.lpszClassName = L"FrankyControlTestClient";
+        RegisterClassW(&type);
+        const HWND client =
+            CreateWindowExW(0, type.lpszClassName, L"", 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, type.hInstance, nullptr);
+        const HWND channel = FindWindowExW(
+            HWND_MESSAGE, nullptr, L"FrankyRendererControl", std::to_wstring(GetCurrentProcessId()).c_str());
+        if (!client || !channel)
+        {
+            puts("FAIL control channel window not found");
+            return 69;
+        }
+        auto ask = [&](const std::string& command)
+        {
+            controlReply = "no reply";
+            COPYDATASTRUCT data = {7, DWORD(command.size()), const_cast<char*>(command.data())};
+            SendMessageW(channel, WM_COPYDATA, reinterpret_cast<WPARAM>(client), reinterpret_cast<LPARAM>(&data));
+            return controlReply;
+        };
+        auto has = [](const std::string& text, const char* part) { return text.find(part) != std::string::npos; };
+        auto saturation = [&]
+        {
+            PlaceboSettings now;
+            Check(config->GetSettings(&now), "read settings");
+            return now.saturation;
+        };
+        std::vector<std::string> failures;
+        auto expect = [&](bool ok, const std::string& what, const std::string& got)
+        {
+            if (!ok)
+                failures.push_back(what + ": \"" + got + "\"");
+        };
+        // Status with Ctrl+J hidden still carries its rows.
+        auto status = ask("status");
+        expect(has(status, "playing=1\n") && has(status, "state=running\n") && has(status, "editing=0\n") &&
+                   has(status, "profile=Main\n") && has(status, "profileChoice=automatic\n") &&
+                   has(status, "[Video]\n") && has(status, "\nSize="),
+               "status",
+               status);
+        const float original = saturation();
+        const auto value = ask("get Renderer.saturation");
+        expect(value == "Renderer.saturation=" + std::to_string(int(original)) + "\n", "get", value);
+        expect(has(ask("get"), "\nRenderer.saturation="), "get all", "");
+        // set applies at once; revert puts the opening value back.
+        auto reply = ask("set Renderer.saturation=0.5");
+        expect(reply == "ok" && saturation() == 0.5f && has(ask("status"), "editing=1\n"), "set", reply);
+        reply = ask("revert");
+        expect(reply == "ok" && saturation() == original && has(ask("status"), "editing=0\n"), "revert", reply);
+        // commit keeps it.
+        reply = ask("SET  Renderer.saturation = 0.75 ");
+        ask("commit");
+        expect(reply == "ok" && saturation() == 0.75f && has(ask("status"), "editing=0\n"), "commit", reply);
+        ask("revert");
+        expect(saturation() == 0.75f, "revert after commit", "");
+        // Wrong requests change nothing.
+        expect(ask("set Renderer.saturation=abc") == "error invalid value", "invalid value", controlReply);
+        expect(ask("set Renderer.deband=2") == "error value out of range", "out of range", controlReply);
+        expect(ask("set Renderer.nothing=1") == "error unknown setting", "unknown setting", controlReply);
+        expect(ask("set Renderer.saturation") == "error expected Section.key=value", "missing value", controlReply);
+        expect(ask("get Nothing.here") == "error unknown setting", "get unknown", controlReply);
+        expect(ask("dance") == "error unknown command", "unknown command", controlReply);
+        expect(ask("profile Nothing") == "error unknown profile", "unknown profile", controlReply);
+        expect(saturation() == 0.75f && has(ask("status"), "editing=0\n"), "unchanged after errors", "");
+        // A chosen profile takes the edits; revert restores the profile too.
+        ContentProfiles::Profile anime;
+        anime.name = L"Anime";
+        anime.folders = {L"Z:\\No Such Folder"};
+        Check(ContentProfiles::Save(anime) ? S_OK : E_FAIL, "profile");
+        reply = ask("profile anime");
+        status = ask("status");
+        expect(reply == "ok" && has(status, "profile=Anime\n") && has(status, "profileChoice=chosen\n"),
+               "profile",
+               status);
+        reply = ask("set Renderer.saturation=1.25");
+        auto stored = [&]
+        {
+            const auto profiles = ContentProfiles::Load();
+            const auto* found = ContentProfiles::Find(profiles, L"Anime");
+            const auto entry =
+                found ? found->overrides.find({"Renderer", "saturation"}) : SettingsIni::Entries::const_iterator{};
+            return found && entry != found->overrides.end() ? entry->second : std::string("none");
+        };
+        expect(reply == "ok" && stored() == "1.25" && saturation() == 0.75f &&
+                   ask("get Renderer.saturation") == "Renderer.saturation=1.25\n",
+               "set in profile",
+               stored());
+        ask("revert");
+        expect(stored() == "none", "revert profile", stored());
+        reply = ask("profile");
+        status = ask("status");
+        expect(reply == "ok" && has(status, "profile=Main\n") && has(status, "profileChoice=automatic\n"),
+               "automatic",
+               status);
+        // The profiles a remote app can offer, and the shortcut actions.
+        auto list = ask("profiles");
+        expect(list == "profile=Main\nprofile=Anime\n", "profiles", list);
+        list = ask("shortcut");
+        expect(has(list, "shortcut=Statistics\n") && has(list, "shortcut=ResetStatistics\n"), "shortcuts", list);
+        expect(ask("shortcut Nothing") == "error unknown shortcut", "unknown shortcut", controlReply);
+        reply = ask("shortcut statistics");
+        bool shown = false;
+        for (int i = 0; i < 50 && !shown; ++i)
+        {
+            MSG msg;
+            while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+                DispatchMessageW(&msg);
+            Sleep(20);
+            bool visible = false;
+            shown = SUCCEEDED(hostConfig->Flt_GetBool("statsEnable", &visible)) && visible;
+        }
+        expect(reply == "ok" && shown, "shortcut runs", reply);
+        // What a setting accepts, in Settings.ini form.
+        auto choices = ask("choices Scaling.upscaler.filter");
+        expect(has(choices, "type=choice\n") && has(choices, "option=\"ewa_lanczos\"\t") &&
+                   has(choices, "option=\"auto\"\t"),
+               "choices of a list",
+               choices);
+        choices = ask("choices Renderer.saturation");
+        expect(has(choices, "type=number\n") && has(choices, "minimum=") && has(choices, "maximum=") &&
+                   has(choices, "step="),
+               "choices of a number",
+               choices);
+        choices = ask("choices Renderer.deband");
+        expect(has(choices, "type=switch\n") && has(choices, "option=0\tOff\n") && has(choices, "option=1\tOn\n"),
+               "choices of a switch",
+               choices);
+        expect(has(ask("choices Renderer.iccPath"), "type=text\n"), "choices of a path", controlReply);
+        expect(ask("choices Nothing.here") == "error unknown setting", "choices unknown", controlReply);
+        for (const auto& failure : failures)
+            printf("FAIL control %s\n", failure.c_str());
+        if (failures.empty())
+            puts("PASS control channel: status, get, set, commit, revert, profile(s), choices, shortcut, errors");
+        DestroyWindow(client);
+        control->Stop();
+        return failures.empty() ? 0 : 69;
     }
     if (sparseTest)
     {

@@ -218,6 +218,7 @@ struct PlaceboBackend::State
     uint64_t messageUntil = 0;
     ImageAnalysis imageAnalysis;
     std::atomic<bool> showStatistics = false;
+    std::atomic<uint64_t> statisticsWantedUntil = 0;
     std::atomic<bool> sourceInterlaced = false;
     std::atomic<int> cpuQueued = 0, cpuQueueSize = 0, gpuQueued = 0, gpuQueueSize = 0;
     // Field of the picture being rendered, kept before RTX Video replaces the
@@ -3121,6 +3122,8 @@ struct PlaceboBackend::State
                 target.num_overlays = index + 1;
             }
         }
+        else if (GetTickCount64() < statisticsWantedUntil.load())
+            UpdateStatistics(target);
         {
             std::wstring note;
             {
@@ -4694,6 +4697,11 @@ void PlaceboBackend::ShowMessage(const std::wstring& text)
     std::lock_guard guard(state->messageLock);
     state->message = text;
     state->messageUntil = GetTickCount64() + 2000;
+}
+
+void PlaceboBackend::RequestStatistics()
+{
+    state->statisticsWantedUntil = GetTickCount64() + 5000;
 }
 
 bool PlaceboBackend::StatisticsVisible() const

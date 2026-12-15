@@ -5,6 +5,7 @@
 - Statistics Over Top Bar: Ctrl+J may start in the black bar above the picture
 - HDR 3D LUT: own 3D LUT for Windows HDR output, applied to the final PQ signal (also with RTX Video HDR)
 - HDMI signals BT.2020 when Display Gamut is BT.2020 (NVIDIA)
+- Control channel for remote apps: change settings, switch profiles and read status during playback
 
 ### Changed
 

@@ -172,6 +172,7 @@ class Renderer final : public CBaseVideoRenderer,
     friend class DecoderPin;
     friend class VideoWindow;
     friend class VideoControl;
+    friend struct ControlTarget;
     PlaceboBackend backend;
     DXVA2_ProcAmpValues procAmp = {{0, 0}, {0, 1}, {0, 0}, {0, 1}};
     DvProcessor dv;
