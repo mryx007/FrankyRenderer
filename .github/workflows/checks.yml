@@ -44,6 +44,6 @@ jobs:
           python -m pip install PyYAML==6.0.3
           python -c "import pathlib,yaml; [yaml.safe_load(p.read_text(encoding='utf-8')) for p in pathlib.Path('.github').rglob('*.yml')]"
   build:
-    # Nightly pushes are built once by the publishing workflow below.
-    if: github.event_name != 'push' || github.repository == 'mryx007/FrankyRenderer'
+    # Every push builds and runs the regression checks, so Publish Nightly
+    # only builds and packages.
     uses: ./.github/workflows/build.yml

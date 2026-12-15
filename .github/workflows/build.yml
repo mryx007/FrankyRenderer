@@ -12,6 +12,10 @@ on:
       candidate:
         type: boolean
         default: false
+      # Publish Nightly skips them when Code checks already passed this code.
+      checks:
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -71,6 +75,7 @@ jobs:
           FRANKY_BUILD_ID: ${{ inputs.build_id }}
         run: build.cmd
       - name: Run non-GPU regression checks
+        if: inputs.checks
         # Builds the checks at the same time, then runs them one after another.
         run: python src/Tools/run_ci_checks.py
       - name: Package and verify ZIP

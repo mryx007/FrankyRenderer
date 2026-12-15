@@ -64,9 +64,10 @@ def main():
             # Re-running a published build must not erase its release notes.
             Path("nightly-notes.md").write_text(body, encoding="utf-8")
             return
+        # Lines added to the previous notes by hand count as shown too.
         previous = subprocess.check_output(
             ["git", "show", f"{source[1]}:docs/nightly-changelog.md"],
-            text=True, encoding="utf-8")
+            text=True, encoding="utf-8") + "\n" + body
     changes = new_entries(current, previous) or "No additional renderer fixes in this build."
     body = (f"Build **{build}** — [source code](https://github.com/{repository}/commit/{sha}).\n\n"
             + changes + "\n\n[Report results](https://github.com/mryx007/FrankyRenderer/issues) "

@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: nightly-publication
@@ -17,17 +18,37 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       build_id: ${{ steps.id.outputs.value }}
+      checks: ${{ steps.checked.outputs.checks }}
     steps:
       - id: id
         # Date and UTC time first: GitHub lists releases by tag name, so several
         # Nightlies on one day must still sort newest first.
         run: echo "value=$(date -u +%Y%m%d-%H%M)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: checked
+        # The newest commit that changed code (later ones only touch docs).
+        # Code checks passed on it: build without running the checks again.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$(git log -1 --format=%H -- src .github '*requirements*.txt' '*.cmd' .clang-format)
+          passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/checks.yml/runs?head_sha=$code&status=success" --jq .total_count)
+          if [ "$passed" -gt 0 ]; then
+            echo "Code checks passed on $code"
+            echo "checks=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "No passed Code checks on $code: running the checks here"
+            echo "checks=true" >> "$GITHUB_OUTPUT"
+          fi
   build:
     needs: identify
     uses: ./.github/workflows/build.yml
     with:
       channel: nightly
       build_id: ${{ needs.identify.outputs.build_id }}
+      checks: ${{ needs.identify.outputs.checks == 'true' }}
   publish:
     needs: [identify, build]
     runs-on: ubuntu-latest

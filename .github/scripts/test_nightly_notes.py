@@ -21,6 +21,13 @@ class NightlyNotesTest(unittest.TestCase):
                          "**Added**\n- Added four.\n\n**Fixed**\n- Fixed three.")
         self.assertEqual(nightly_notes.new_entries(current, current), "")
 
+    def test_lines_added_to_previous_notes(self):
+        # A line written into the previous release notes by hand is not new.
+        previous = "### Added\n\n### Changed\n\n### Fixed\n- Fixed one.\n"
+        body = "Build **1**.\n\n**Fixed**\n- Fixed late.\n\n[Report results](x) with the build ID."
+        current = "### Added\n\n### Changed\n\n### Fixed\n- Fixed one.\n- Fixed late.\n- Fixed new.\n"
+        self.assertEqual(nightly_notes.new_entries(current, previous + "\n" + body), "**Fixed**\n- Fixed new.")
+
     def test_bold_is_no_change(self):
         previous = "### Added\n- **Topic:** does this.\n\n### Changed\n\n### Fixed\n- **Some videos:** no longer fail\n"
         current = "### Added\n- Topic: does this.\n\n### Changed\n\n### Fixed\n- Some videos no longer fail\n- New.\n"
