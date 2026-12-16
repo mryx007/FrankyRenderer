@@ -3883,6 +3883,11 @@ msgstr "Profil"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
+msgid "Files"
+msgstr "Dateien"
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
 msgid "Blu-ray ISOs"
 msgstr "Blu-ray-ISOs"
 
@@ -3997,6 +4002,19 @@ msgstr ""
 "Schaltet das laufende Video auf dieses Profil; erneut gedrückt, zurück auf "
 "Automatisch."
 
+#. Setting name (Profiles > Files)
+msgid "Add Playing File"
+msgstr "Laufende Datei hinzufügen"
+
+#. Setting description (Profiles > Files > Add Playing File)
+msgid "It always uses this profile, also when moved; found by its name."
+msgstr "Sie nutzt immer dieses Profil, auch verschoben; erkannt am Namen."
+
+#. Button (Profiles > Files > Add Playing File)
+#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "Add"
+msgstr "Hinzufügen"
+
 #. Setting name (Profiles > Blu-ray ISOs)
 msgid "Add Playing Blu-ray ISO"
 msgstr "Laufende Blu-ray-ISO hinzufügen"
@@ -4006,10 +4024,6 @@ msgid "It always uses this profile, whatever its folder or video format."
 msgstr ""
 "Sie nutzt immer dieses Profil, egal in welchem Ordner sie liegt oder welches "
 "Videoformat sie hat."
-
-#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
-msgid "Add"
-msgstr "Hinzufügen"
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -4409,6 +4423,14 @@ msgid "No Blu-ray ISO is playing."
 msgstr "Es läuft keine Blu-ray-ISO."
 
 #. Menu text; keep %d and %s placeholders
+msgid "This file already belongs to the profile \"%s\"."
+msgstr "Diese Datei gehört schon zum Profil „%s“."
+
+#. Menu text; keep %d and %s placeholders
+msgid "No file is playing."
+msgstr "Es läuft keine Datei."
+
+#. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."
 msgstr "Das Profil konnte nicht gespeichert werden."
 
@@ -4658,23 +4680,3 @@ msgstr "Schärfstes Bild. Für dedizierte GPUs."
 
 #~ msgid "INI backup exported."
 #~ msgstr "INI-Sicherung exportiert."
-
-#. Section heading (Profiles)
-msgid "Files"
-msgstr "Dateien"
-
-#. Setting name (Profiles > Files)
-msgid "Add Playing File"
-msgstr "Laufende Datei hinzufügen"
-
-#. Setting description (Profiles > Files > Add Playing File)
-msgid "It always uses this profile, also when moved; found by its name."
-msgstr "Sie nutzt immer dieses Profil, auch verschoben; erkannt am Namen."
-
-#. Menu text; keep %d and %s placeholders
-msgid "This file already belongs to the profile \"%s\"."
-msgstr "Diese Datei gehört schon zum Profil „%s“."
-
-#. Menu text; keep %d and %s placeholders
-msgid "No file is playing."
-msgstr "Es läuft keine Datei."

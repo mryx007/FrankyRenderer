@@ -3515,6 +3515,11 @@ msgstr "配置文件"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
+msgid "Files"
+msgstr "文件"
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
 msgid "Blu-ray ISOs"
 msgstr "蓝光 ISO"
 
@@ -3622,6 +3627,19 @@ msgid ""
 "Switches the playing video to this profile; pressed again, back to automatic."
 msgstr "将正在播放的视频切换到此配置文件；再按一次则恢复自动。"
 
+#. Setting name (Profiles > Files)
+msgid "Add Playing File"
+msgstr "添加正在播放的文件"
+
+#. Setting description (Profiles > Files > Add Playing File)
+msgid "It always uses this profile, also when moved; found by its name."
+msgstr "始终使用此配置文件，移动后也是如此；按文件名识别。"
+
+#. Button (Profiles > Files > Add Playing File)
+#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "Add"
+msgstr "添加"
+
 #. Setting name (Profiles > Blu-ray ISOs)
 msgid "Add Playing Blu-ray ISO"
 msgstr "添加正在播放的蓝光 ISO"
@@ -3629,10 +3647,6 @@ msgstr "添加正在播放的蓝光 ISO"
 #. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "It always uses this profile, whatever its folder or video format."
 msgstr "无论位于哪个文件夹或采用何种视频格式，始终使用此配置文件。"
-
-#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
-msgid "Add"
-msgstr "添加"
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -4026,6 +4040,14 @@ msgid "No Blu-ray ISO is playing."
 msgstr "当前没有播放蓝光 ISO。"
 
 #. Menu text; keep %d and %s placeholders
+msgid "This file already belongs to the profile \"%s\"."
+msgstr "此文件已属于配置文件“%s”。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "No file is playing."
+msgstr "没有正在播放的文件。"
+
+#. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."
 msgstr "无法保存配置文件。"
 
@@ -4266,23 +4288,3 @@ msgstr "画面最锐利。适用于独立显卡。"
 
 #~ msgid "INI backup exported."
 #~ msgstr "INI 备份已导出。"
-
-#. Section heading (Profiles)
-msgid "Files"
-msgstr "文件"
-
-#. Setting name (Profiles > Files)
-msgid "Add Playing File"
-msgstr "添加正在播放的文件"
-
-#. Setting description (Profiles > Files > Add Playing File)
-msgid "It always uses this profile, also when moved; found by its name."
-msgstr "始终使用此配置文件，移动后也是如此；按文件名识别。"
-
-#. Menu text; keep %d and %s placeholders
-msgid "This file already belongs to the profile \"%s\"."
-msgstr "此文件已属于配置文件“%s”。"
-
-#. Menu text; keep %d and %s placeholders
-msgid "No file is playing."
-msgstr "没有正在播放的文件。"
