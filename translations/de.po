@@ -4658,3 +4658,23 @@ msgstr "Schärfstes Bild. Für dedizierte GPUs."
 
 #~ msgid "INI backup exported."
 #~ msgstr "INI-Sicherung exportiert."
+
+#. Section heading (Profiles)
+msgid "Files"
+msgstr "Dateien"
+
+#. Setting name (Profiles > Files)
+msgid "Add Playing File"
+msgstr "Laufende Datei hinzufügen"
+
+#. Setting description (Profiles > Files > Add Playing File)
+msgid "It always uses this profile, also when moved; found by its name."
+msgstr "Sie nutzt immer dieses Profil, auch verschoben; erkannt am Namen."
+
+#. Menu text; keep %d and %s placeholders
+msgid "This file already belongs to the profile \"%s\"."
+msgstr "Diese Datei gehört schon zum Profil „%s“."
+
+#. Menu text; keep %d and %s placeholders
+msgid "No file is playing."
+msgstr "Es läuft keine Datei."

@@ -4683,7 +4683,10 @@ bool Renderer::SelectContentProfile(const wchar_t* display, bool decide)
                   video.ranges.empty() ? L"unknown" : ContentProfiles::JoinList(video.ranges).c_str());
         }
     }
-    // Not part of the decision: an ISO added in the menu applies at once.
+    // Not part of the decision: a file or ISO added in the menu applies at once.
+    if (const auto* owner = contentBluray.id.empty() ? ContentProfiles::FileOwner(profiles, contentPath) : nullptr;
+        owner && ContentProfiles::AllowsDisplay(*owner, display))
+        automatic = owner;
     if (const auto* owner = ContentProfiles::BlurayOwner(profiles, contentBluray.id);
         owner && ContentProfiles::AllowsDisplay(*owner, display))
         automatic = owner;

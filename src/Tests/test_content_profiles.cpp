@@ -102,6 +102,27 @@ int wmain()
             Require(PlayingBluray().id.empty(), "The closed Blu-ray still played");
         }
 
+        // A file added to a profile is found by its name wherever it is, and
+        // wins over folders; a Blu-ray playlist never counts as such a file.
+        {
+            Profile raised{L"Raised blacks"};
+            raised.files = {L"Film (2020).mkv"};
+            const std::vector<Profile> list{anime, raised};
+            Require(FileOwner(list, L"D:\\Anime\\FILM (2020).MKV") == &list[1] &&
+                        FileOwner(list, L"E:/Neu/Film (2020).mkv") == &list[1],
+                    "File owner was not found by its name");
+            Require(!FileOwner(list, L"D:\\Anime\\Film (2021).mkv") && !FileOwner(list, L"") &&
+                        !FileOwner(list, L"D:\\Anime\\"),
+                    "Another file had an owner");
+            Require(!Match(list, L"E:\\Neu\\Film (2020).mkv"), "A listed file alone made a match by folder");
+            Require(FileName(L"D:\\a\\b.mkv") == L"b.mkv" && FileName(L"b.mkv") == L"b.mkv", "File name is wrong");
+            PublishPlaying(L"D:\\Anime\\x.mkv", L"");
+            Require(PlayingFile() == L"D:\\Anime\\x.mkv", "The playing file was not known");
+            PublishPlaying(L"D:\\Disc\\BDMV\\PLAYLIST\\00001.mpls", L"", {std::wstring(64, L'b'), L"Disc"});
+            Require(PlayingFile().empty(), "A Blu-ray playlist counted as a file");
+            PublishPlaying(L"", L"");
+        }
+
         // Video conditions: resolution class, rounded frame rate, dynamic range.
         Require(LineClass(1920, 800) == 1080 && LineClass(1440, 1080) == 1080 && LineClass(4096, 2160) == 2160 &&
                     LineClass(720, 576) == 576 && LineClass(854, 480) == 480 && LineClass(0, 0) == 0,
@@ -202,12 +223,13 @@ int wmain()
             video.maxFps = 30;
             video.ranges = {L"HDR10+", L"DV"};
             video.blurays = {{tv, L"FILM"}};
+            video.files = {L"Film (2020).mkv", L"Other.mp4"};
             Require(Save(video), "Video profile was not saved");
             const auto back = Load();
             const auto* found = Find(back, L"Video");
             Require(found && found->minLines == 2160 && !found->maxLines && !found->minFps && found->maxFps == 30 &&
                         found->ranges == video.ranges && found->blurays.size() == 1 && found->blurays[0].id == tv &&
-                        found->blurays[0].name == L"FILM",
+                        found->blurays[0].name == L"FILM" && found->files == video.files,
                     "Video conditions were not kept");
             Require(Remove(L"Video"), "Video profile was not removed");
         }
@@ -250,7 +272,7 @@ int wmain()
         std::filesystem::remove_all(folder);
         puts(
             "PASS content profiles: folders, closest folder wins, sibling prefix, case, displays, folder owner, "
-            "Blu-ray ISOs, video conditions, menu preview, differences, reset to Default, invalid profile ignored, empty profile, save and load in "
+            "files, Blu-ray ISOs, video conditions, menu preview, differences, reset to Default, invalid profile ignored, empty profile, save and load in "
             "Settings.ini, earlier files taken over, put back after Cancel, rename");
 
         // LUT from Video Folder: the video's name wins, else the only .cube file.

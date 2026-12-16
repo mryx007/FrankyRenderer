@@ -1,11 +1,11 @@
 #pragma once
-// Content profiles: [Settings\Profiles\<name>] with Folders, Blurays, Monitors,
+// Content profiles: [Settings\Profiles\<name>] with Folders, Files, Blurays, Monitors,
 // Resolution ("1080-2160", 0 = open), FrameRate, Ranges, Shortcut and the
 // "Section.key" values that differ from Main. A profile applies when all its
 // conditions hold (none: nowhere); the closest folder wins, then more
 // conditions, then the first tab. Decided once per file, before the first
-// picture; the menu previews the profile it shows. A Blu-ray ISO added to a
-// profile always gets that one.
+// picture; the menu previews the profile it shows. A file or Blu-ray ISO added
+// to a profile always gets that one.
 #include "Settings/BlurayDisc.h"
 #include "Settings/SettingsIni.h"
 #include "Settings/QualityPresets.h"
@@ -27,6 +27,8 @@ struct Profile
 {
     std::wstring name;
     std::vector<std::wstring> folders, monitors;
+    // File names without their folder, so a moved file keeps its profile.
+    std::vector<std::wstring> files;
     std::vector<BlurayDisc::Disc> blurays;
     // Video conditions; 0 and empty mean any.
     int minLines = 0, maxLines = 0, minFps = 0, maxFps = 0;
@@ -258,6 +260,8 @@ inline bool Store(const Profile& profile)
     SettingsStore::Node node;
     node.values[L"Folders"] = Text(JoinList(profile.folders));
     node.values[L"Monitors"] = Text(JoinList(profile.monitors));
+    if (!profile.files.empty())
+        node.values[L"Files"] = Text(JoinList(profile.files));
     if (!profile.blurays.empty())
         node.values[L"Blurays"] = Text(JoinBlurays(profile.blurays));
     if (const auto lines = JoinRange(profile.minLines, profile.maxLines); !lines.empty())
@@ -337,6 +341,8 @@ inline std::vector<Profile> Load()
                 profile.overrides = SettingsIni::SplitEntries(std::string(data.data.begin(), data.data.end()));
             else if (!_wcsicmp(value.c_str(), L"Folders") && SettingsStore::PlainString(data, text))
                 profile.folders = SplitList(text);
+            else if (!_wcsicmp(value.c_str(), L"Files") && SettingsStore::PlainString(data, text))
+                profile.files = SplitList(text);
             else if (!_wcsicmp(value.c_str(), L"Blurays") && SettingsStore::PlainString(data, text))
                 profile.blurays = SplitBlurays(text);
             else if (!_wcsicmp(value.c_str(), L"Monitors") && SettingsStore::PlainString(data, text))
@@ -498,6 +504,26 @@ inline const Profile* FolderOwner(const std::vector<Profile>& profiles, const st
     return nullptr;
 }
 
+// The name of a file without its folder; empty for a folder or nothing.
+inline std::wstring FileName(const std::wstring& path)
+{
+    const auto slash = path.find_last_of(L"\\/");
+    return slash == std::wstring::npos ? path : path.substr(slash + 1);
+}
+
+// The profile a file was added to, if any (it belongs to one), found by its
+// name. Like a Blu-ray it wins over folders and video conditions.
+inline const Profile* FileOwner(const std::vector<Profile>& profiles, const std::wstring& file)
+{
+    const auto name = FileName(file);
+    if (!name.empty())
+        for (const auto& profile : profiles)
+            for (const auto& entry : profile.files)
+                if (!_wcsicmp(entry.c_str(), name.c_str()))
+                    return &profile;
+    return nullptr;
+}
+
 // The profile a Blu-ray was added to, if any (it belongs to one). It wins over
 // folders and video conditions; only the display can rule it out.
 inline const Profile* BlurayOwner(const std::vector<Profile>& profiles, const std::wstring& id)
@@ -565,6 +591,15 @@ inline void PublishPlaying(const std::wstring& file, const std::wstring& automat
     state.file = file;
     state.automatic = automatic;
     state.bluray = bluray;
+}
+
+// The playing file, empty when nothing plays, its path is unknown or it is a
+// Blu-ray (its playlists have the same names on every disc).
+inline std::wstring PlayingFile()
+{
+    auto& state = Shared();
+    std::lock_guard guard(state.lock);
+    return state.bluray.id.empty() ? state.file : std::wstring();
 }
 
 inline BlurayDisc::Disc PlayingBluray()

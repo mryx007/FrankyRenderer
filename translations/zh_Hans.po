@@ -4266,3 +4266,23 @@ msgstr "画面最锐利。适用于独立显卡。"
 
 #~ msgid "INI backup exported."
 #~ msgstr "INI 备份已导出。"
+
+#. Section heading (Profiles)
+msgid "Files"
+msgstr "文件"
+
+#. Setting name (Profiles > Files)
+msgid "Add Playing File"
+msgstr "添加正在播放的文件"
+
+#. Setting description (Profiles > Files > Add Playing File)
+msgid "It always uses this profile, also when moved; found by its name."
+msgstr "始终使用此配置文件，移动后也是如此；按文件名识别。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "This file already belongs to the profile \"%s\"."
+msgstr "此文件已属于配置文件“%s”。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "No file is playing."
+msgstr "没有正在播放的文件。"

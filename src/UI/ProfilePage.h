@@ -469,6 +469,47 @@ inline void BluraysCard(D2DPage& page, size_t index, const std::wstring& tab)
     page.cards.push_back(std::move(card));
 }
 
+// Files that always use the profile, found by their name wherever they are.
+inline void FilesCard(D2DPage& page, size_t index, const std::wstring& tab)
+{
+    D2DCard card{L"Files", L"", {}, tab};
+    for (const auto& file : Profiles()[index].files)
+        card.controls.push_back(D2DAction(file.c_str(),
+                                          L"Remove",
+                                          [index, file](HWND)
+                                          {
+                                              auto& profiles = Profiles();
+                                              if (index >= profiles.size())
+                                                  return;
+                                              std::erase(profiles[index].files, file);
+                                              Save(index);
+                                          }));
+    const auto playing = [] { return ContentProfiles::FileName(ContentProfiles::PlayingFile()); };
+    auto add = D2DAction(
+        L"Add Playing File",
+        L"Add",
+        [index, playing](HWND)
+        {
+            const auto name = playing();
+            auto& profiles = Profiles();
+            if (index >= profiles.size() || name.empty())
+                return;
+            if (const auto* holder = ContentProfiles::FileOwner(profiles, name))
+            {
+                if (holder != &profiles[index])
+                    g_notice = Fill(Tr(L"This file already belongs to the profile \"%s\"."), holder->name);
+                return;
+            }
+            profiles[index].files.push_back(name);
+            Save(index);
+        },
+        L"It always uses this profile, also when moved; found by its name.");
+    add.enabled = [playing] { return !playing().empty(); };
+    add.detail = [playing] { return playing().empty() ? std::wstring(L"No file is playing.") : L""; };
+    card.controls.push_back(std::move(add));
+    page.cards.push_back(std::move(card));
+}
+
 // The cards of one profile, all in the tab named after it.
 inline void ProfileCards(D2DPage& page, size_t index, const std::vector<DisplayProfiles::Device>& devices)
 {
@@ -483,6 +524,7 @@ inline void ProfileCards(D2DPage& page, size_t index, const std::vector<DisplayP
     about.controls.push_back(ShortcutControl(tab));
     page.cards.push_back(std::move(about));
 
+    FilesCard(page, index, tab);
     BluraysCard(page, index, tab);
 
     D2DCard folders{L"Folders", L"", {}, tab};

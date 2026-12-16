@@ -4534,3 +4534,23 @@ msgstr "가장 화질이 선명합니다. 외장 그래픽용입니다."
 #~ msgstr ""
 #~ "먼저 엔비디아 앱에서 초고해상도 기능을 활성화하세요. 화질 설정은 해당 항목"
 #~ "에서 조정할 수 있습니다."
+
+#. Section heading (Profiles)
+msgid "Files"
+msgstr "파일"
+
+#. Setting name (Profiles > Files)
+msgid "Add Playing File"
+msgstr "재생 중인 파일 추가"
+
+#. Setting description (Profiles > Files > Add Playing File)
+msgid "It always uses this profile, also when moved; found by its name."
+msgstr "이동해도 항상 이 프로필을 사용합니다. 파일 이름으로 찾습니다."
+
+#. Menu text; keep %d and %s placeholders
+msgid "This file already belongs to the profile \"%s\"."
+msgstr "이 파일은 이미 \"%s\" 프로필에 속해 있습니다."
+
+#. Menu text; keep %d and %s placeholders
+msgid "No file is playing."
+msgstr "재생 중인 파일이 없습니다."

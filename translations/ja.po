@@ -4550,3 +4550,23 @@ msgstr "高画質"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "最も鮮明な映像です。専用GPU向けです。"
+
+#. Section heading (Profiles)
+msgid "Files"
+msgstr "ファイル"
+
+#. Setting name (Profiles > Files)
+msgid "Add Playing File"
+msgstr "再生中のファイルを追加"
+
+#. Setting description (Profiles > Files > Add Playing File)
+msgid "It always uses this profile, also when moved; found by its name."
+msgstr "移動してもこのプロファイルを常に使用します。ファイル名で識別します。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "This file already belongs to the profile \"%s\"."
+msgstr "このファイルはすでにプロファイル「%s」に含まれています。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "No file is playing."
+msgstr "再生中のファイルはありません。"
