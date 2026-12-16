@@ -12,6 +12,7 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | --- | --- | --- |
 | You want a different upscaler for anime than for movies. | A folder profile for the anime folder that overrides the upscaler or shaders. | Ctrl+J shows which profile is active. |
 | Old DVD rips need deinterlacing and debanding, new movies do not. | A folder profile for the DVD folder with **Bwdif** and **Debanding**. | All other values still come from the default profile. |
+| A few films have raised blacks and need Brightness -3. | A profile with that brightness; while each film plays, **Add Playing File** in it. | Only those films use it, even after moving them. |
 | A PC monitor and a TV are connected to the same PC. | On **Profiles**, set up each display on its own, such as **TV Levels (16–235)** and display mode switching for the TV. | **Same Settings on All Displays** must be off for this. |
 | The laptop cannot handle the desktop PC's settings. | Choose **Quality** **Fast** on the laptop. | Check with Ctrl+J whether the drops disappear. |
 | You are moving to a new PC. | **Export** on the old PC, **Import** on the new one. | Bring ICC profiles, LUTs and your own shaders separately. |
@@ -30,7 +31,16 @@ With **Same Settings on All Displays** enabled, the selected display's baseline 
 4. Change the settings that should differ from Default. Enable the relevant overrides; values without overrides continue to inherit Default.
 5. Play a file from a matching folder and check **Profile** in Ctrl+J.
 
-Files without a matching rule use Default. A profile needs a folder rule to apply automatically. For an anime folder, you can override its upscaler or shaders and inherit HDR settings from Default. Use a display restriction if a costly shader should apply on only one screen.
+Files without a matching rule use Default. A profile applies automatically only with a folder, file, Blu-ray ISO or video condition. For an anime folder, you can override its upscaler or shaders and inherit HDR settings from Default. Use a display restriction if a costly shader should apply on only one screen.
+
+<a id="profiles-files"></a>
+
+## Single files and Blu-ray ISOs
+
+- **Files:** while a film plays, open its profile and click **Add Playing File**. The film always uses this profile, whatever its folder. It is found by its name, so moving it keeps the profile; renaming it does not.
+- **Blu-ray ISOs:** **Add Playing Blu-ray ISO** does the same for a playing ISO, recognised by its content, not by its name or drive letter.
+
+A file or ISO belongs to one profile only and wins over folders and video conditions. It applies at once, also to the playing video. The button next to the entry takes it out again.
 
 ## Editing and backups
 

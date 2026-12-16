@@ -12,6 +12,7 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | --- | --- | --- |
 | Für Anime willst du einen anderen Hochskalierer als für Filme. | Ordnerprofil für den Anime-Ordner, darin Hochskalierer oder Shader überschreiben. | Strg+J zeigt, welches Profil gerade gilt. |
 | Alte DVD-Rips brauchen Deinterlacing und Debanding, neue Filme nicht. | Ordnerprofil für den DVD-Ordner mit **Bwdif** und **Debanding**. | Alle anderen Werte kommen weiter aus dem Standardprofil. |
+| Einige Filme haben angehobene Schwarzwerte und brauchen Helligkeit -3. | Ein Profil mit dieser Helligkeit; während der jeweilige Film läuft, darin **Laufende Datei hinzufügen**. | Nur diese Filme nutzen es, auch nach dem Verschieben. |
 | PC-Monitor und Fernseher hängen am selben PC. | Auf **Profile** jede Anzeige einzeln einstellen, etwa beim Fernseher **Begrenzt (TV, 16-235)** und den Wechsel des Anzeigemodus. | **Gleiche Einstellungen auf allen Displays** muss dafür aus sein. |
 | Der Laptop schafft die Einstellungen des Desktop-PCs nicht. | Auf dem Laptop **Qualität** **Schnell** wählen. | Prüfe mit Strg+J, ob die Drops verschwinden. |
 | Du ziehst auf einen neuen PC um. | Auf dem alten PC **Exportieren**, auf dem neuen **Importieren**. | ICC-Profile, LUTs und eigene Shader separat mitnehmen. |
@@ -30,7 +31,16 @@ Wähle auf der Seite **Profile** die Anzeige, deren Standardwerte du bearbeiten 
 4. Aktiviere die gewünschten Überschreibungen. Alle übrigen Werte stammen aus dem Standardprofil.
 5. Spiele eine Datei aus dem Ordner ab und prüfe unter **Strg+J**, welches Profil angewendet wird.
 
-Eine Datei ohne passende Regel verwendet das Standardprofil. Ein Ordnerprofil ohne Ordnerregel wird nicht automatisch angewendet. Für einen Anime-Ordner kannst du beispielsweise einen anderen Hochskalierer oder bestimmte Shader auswählen und die HDR-Ausgabe vom Standardprofil übernehmen.
+Eine Datei ohne passende Regel verwendet das Standardprofil. Ein Profil gilt nur dann automatisch, wenn es einen Ordner, eine Datei, eine Blu-ray-ISO oder eine Videobedingung hat. Für einen Anime-Ordner kannst du beispielsweise einen anderen Hochskalierer oder bestimmte Shader auswählen und die HDR-Ausgabe vom Standardprofil übernehmen.
+
+<a id="profiles-files"></a>
+
+## Einzelne Dateien und Blu-ray-ISOs
+
+- **Dateien:** Während ein Film läuft, im Profil **Laufende Datei hinzufügen** klicken. Der Film nutzt dann immer dieses Profil, egal in welchem Ordner er liegt. Er wird am Namen erkannt: Verschieben behält das Profil, Umbenennen nicht.
+- **Blu-ray-ISOs:** **Laufende Blu-ray-ISO hinzufügen** macht dasselbe für eine laufende ISO. Sie wird an ihrem Inhalt erkannt, nicht an Name oder Laufwerksbuchstabe.
+
+Eine Datei oder ISO gehört zu genau einem Profil und hat Vorrang vor Ordnern und Videobedingungen. Sie wirkt sofort, auch beim laufenden Video. Der Knopf neben dem Eintrag nimmt sie wieder heraus.
 
 ## Profile bearbeiten und sichern
 
