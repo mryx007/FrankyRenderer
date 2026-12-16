@@ -2018,12 +2018,12 @@ msgstr "Transmettre le HDR à l'écran"
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
 msgid "Tone Map HDR to Display Peak"
-msgstr "Tone mapping HDR vers le pic de l'écran"
+msgstr "Limiter le HDR au pic de l'écran"
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
 msgid "Tone Map HDR to SDR"
-msgstr "Tone mapping HDR vers SDR"
+msgstr "Convertir le HDR en SDR"
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
@@ -2070,9 +2070,8 @@ msgid ""
 "Peak for Tone Map HDR to Display Peak, in nits. 0 uses the value Windows "
 "reports; on some laptops it follows brightness."
 msgstr ""
-"Pic pour « Tone mapping HDR vers le pic de l'écran », en nits. 0 utilise la "
-"valeur indiquée par Windows ; sur certains portables, elle suit la "
-"luminosité."
+"Pic pour « Limiter le HDR au pic de l'écran », en nits. 0 utilise la valeur "
+"indiquée par Windows ; sur certains portables, elle suit la luminosité."
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
@@ -2957,7 +2956,7 @@ msgstr ""
 #. Button (Shaders > Chain Controls > Disable All Shaders)
 #. Menu text; keep %d and %s placeholders
 msgid "All Off"
-msgstr "Tout désactiver"
+msgstr "Tout couper"
 
 #. Section description (Shaders > AMD CAS)
 msgid "Contrast-adaptive sharpening after scaling."
