@@ -10,6 +10,7 @@
 - [Laptop with two GPUs](#troubleshooting-hybrid-laptop)
 - [Stutter and drops](#troubleshooting-stutter)
 - [Black picture](#troubleshooting-black-picture)
+- [Short black flash when the player bar or playlist appears](#troubleshooting-mpo)
 - [Jumps when seeking, or problems with other filters](#troubleshooting-filters)
 - [Tearing](#troubleshooting-tearing)
 - [Picture looks wrong](#troubleshooting-picture)
@@ -35,6 +36,7 @@ Change one setting at a time and compare the same scene.
 | An HDR movie looks pale and gray. | Check [HDR Mode](HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-hdr-mode) and Windows HDR. | Ctrl+J shows the active HDR path. |
 | RTX VSR has no effect and Ctrl+J shows **Image: native size**. | Change nothing. | The video already has the size of the screen. |
 | The picture stays black after seeking. | Test the same seek without other filters. See [Black picture](#troubleshooting-black-picture). | This shows whether the renderer or a filter is the cause. |
+| The screen flashes black when the playlist or seek bar appears or hides in fullscreen. | Turn off [MPO](#troubleshooting-mpo). | The flash should be gone after a restart. |
 
 <a id="troubleshooting-first-checks"></a>
 
@@ -90,6 +92,26 @@ The laptop screen is often connected to the integrated GPU. Every picture is the
 2. **Black only in fullscreen or after switching modes:** set **Switch Windows HDR** to **Do Not Change**, turn **Switch Display Mode in Fullscreen** off and test again.
 3. **Black after seeking:** test the same seek without other filters (see the next section).
 4. If nothing helps, save a [diagnostic report](#troubleshooting-report).
+
+<a id="troubleshooting-mpo"></a>
+
+## Short black flash when the player bar or playlist appears
+
+In fullscreen the screen goes black for a moment, like a signal resync, when the playlist or seek bar appears or hides, or when the mouse moves to another monitor. madVR shows the same.
+
+The cause is **MPO** (Multiplane Overlay) in Windows. With MPO the GPU shows the video as its own layer and puts the player's controls on top. When a control appears or hides, Windows switches between this layer and a normally composed picture. With some NVIDIA drivers and displays this switch makes the display lose the signal briefly. It is not caused by the renderer and no renderer setting changes it.
+
+Turn MPO off: open PowerShell as administrator, run this command and restart Windows.
+
+```
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOverlays /t REG_DWORD /d 1 /f
+```
+
+Everything keeps working without MPO. Windows then always composes the picture, which costs a little more GPU power. To undo it, run this command and restart:
+
+```
+reg delete "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOverlays /f
+```
 
 <a id="troubleshooting-filters"></a>
 

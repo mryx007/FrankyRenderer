@@ -10,6 +10,7 @@
 - [Laptop mit zwei GPUs](#troubleshooting-hybrid-laptop)
 - [Ruckeln und Bildaussetzer](#troubleshooting-stutter)
 - [Schwarzes Bild](#troubleshooting-black-picture)
+- [Kurzes Schwarzbild, wenn Player-Leiste oder Playlist erscheint](#troubleshooting-mpo)
 - [Sprünge beim Spulen oder Probleme mit anderen Filtern](#troubleshooting-filters)
 - [Tearing](#troubleshooting-tearing)
 - [Bild sieht falsch aus](#troubleshooting-picture)
@@ -35,6 +36,7 @@
 | Ein HDR-Film wirkt blass und grau. | [Modus für HDR](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-hdr-mode) und Windows HDR prüfen. | Strg+J zeigt den aktiven HDR-Weg. |
 | RTX VSR wirkt nicht und Strg+J zeigt **Image: native size**. | Nichts ändern. | Das Video hat schon die Größe des Bildschirms. |
 | Nach dem Spulen bleibt das Bild schwarz. | Dasselbe Spulen ohne andere Filter testen. Siehe [Schwarzes Bild](#troubleshooting-black-picture). | So siehst du, ob der Renderer oder ein Filter die Ursache ist. |
+| Im Vollbild wird der Bildschirm kurz schwarz, wenn Playlist oder Suchleiste erscheint oder verschwindet. | Schalte [MPO](#troubleshooting-mpo) aus. | Nach einem Neustart sollte das Schwarzbild weg sein. |
 
 <a id="troubleshooting-first-checks"></a>
 
@@ -90,6 +92,26 @@ Der Laptop-Bildschirm hängt oft an der Onboard-GPU. Jedes Bild wird dann hinüb
 2. **Schwarz nur im Vollbild oder nach einem Moduswechsel:** Stelle **Windows-HDR umschalten** auf **Nicht ändern**, schalte **Anzeigemodus im Vollbild wechseln** aus und teste erneut.
 3. **Schwarz nach dem Spulen:** Teste dasselbe Spulen ohne andere Filter (siehe nächster Abschnitt).
 4. Hilft nichts, speichere einen [Diagnosebericht](#troubleshooting-report).
+
+<a id="troubleshooting-mpo"></a>
+
+## Kurzes Schwarzbild, wenn Player-Leiste oder Playlist erscheint
+
+Im Vollbild wird der Bildschirm kurz schwarz, wie bei einer Signal-Neusynchronisierung, wenn die Playlist oder Suchleiste erscheint oder verschwindet oder die Maus auf einen anderen Bildschirm wechselt. Mit madVR passiert dasselbe.
+
+Die Ursache ist **MPO** (Multiplane Overlay) in Windows. Mit MPO zeigt die GPU das Video als eigene Ebene und legt die Bedienelemente des Players darüber. Erscheint oder verschwindet ein Bedienelement, schaltet Windows zwischen dieser Ebene und einem normal zusammengesetzten Bild um. Mit manchen NVIDIA-Treibern und Bildschirmen verliert der Bildschirm dabei kurz das Signal. Das liegt nicht am Renderer, und keine Renderer-Einstellung ändert es.
+
+MPO ausschalten: Öffne PowerShell als Administrator, führe diesen Befehl aus und starte Windows neu.
+
+```
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOverlays /t REG_DWORD /d 1 /f
+```
+
+Ohne MPO funktioniert alles weiter. Windows setzt das Bild dann immer selbst zusammen, das kostet etwas mehr GPU-Leistung. Rückgängig machen: diesen Befehl ausführen und neu starten:
+
+```
+reg delete "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOverlays /f
+```
 
 <a id="troubleshooting-filters"></a>
 
