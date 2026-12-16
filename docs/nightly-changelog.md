@@ -7,6 +7,7 @@
 - HDMI signals BT.2020 when Display Gamut is BT.2020 (NVIDIA)
 - Control channel for remote apps: change settings, switch profiles and read status during playback
 - Profiles can include single files, found by their name
+- Czech menu translation
 
 ### Changed
 

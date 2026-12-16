@@ -35,11 +35,11 @@ msgstr "Výstup"
 
 #. Tab (General)
 msgid "Background"
-msgstr ""
+msgstr "Pozadí"
 
 #. Tab (General)
 msgid "Appearance"
-msgstr ""
+msgstr "Vzhled"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
@@ -189,21 +189,14 @@ msgstr ""
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
-#, fuzzy
-#| msgid "Statistics Over Bottom Bar"
 msgid "Statistics Over Top Bar"
-msgstr "Statistiky přes spodní pruh"
+msgstr "Statistiky přes horní pruh"
 
 #. Setting description (General > Image Analysis > Statistics Over Top Bar)
-#, fuzzy
-#| msgid "Ctrl+J may reach down over the black bar below the picture."
 msgid ""
 "Ctrl+J may start in the black bar above the picture, at the top of the "
 "window."
-msgstr ""
-"Ctrl+J smí zasahovat dolů přes černý pruh pod obrazem.Velikost textu "
-"statistik zobrazovaných klávesami Ctrl+J. Hodnota 100 nastaví velikost "
-"automaticky."
+msgstr "Ctrl+J smí začínat v černém pruhu nad obrazem, u horního okraje okna."
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
@@ -212,10 +205,7 @@ msgstr "Statistiky přes spodní pruh"
 
 #. Setting description (General > Image Analysis > Statistics Over Bottom Bar)
 msgid "Ctrl+J may reach down over the black bar below the picture."
-msgstr ""
-"Ctrl+J smí zasahovat dolů přes černý pruh pod obrazem.Velikost textu "
-"statistik zobrazovaných klávesami Ctrl+J. Hodnota 100 nastaví velikost "
-"automaticky."
+msgstr "Ctrl+J smí zasahovat dolů přes černý pruh pod obrazem."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )
@@ -534,7 +524,7 @@ msgstr "Světlý"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Night Rose"
-msgstr ""
+msgstr "Noční růže"
 
 #. Setting name (General > Menu Appearance)
 msgid "Accent Color"
@@ -570,45 +560,45 @@ msgstr "Windows"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Theme Accent"
-msgstr ""
+msgstr "Barva motivu"
 
 #. Setting name (General > Menu Appearance)
 msgid "Window Background"
-msgstr ""
+msgstr "Pozadí okna"
 
 #. Setting description (General > Menu Appearance > Window Background)
 msgid "Background across the entire settings window."
-msgstr ""
+msgstr "Pozadí celého okna nastavení."
 
 #. Button (General > Menu Appearance > Window Background)
 #. Button (General > Menu Appearance > Menu Text)
 #. Button (General > Menu Appearance > Menu Highlights)
 msgid "Choose Color…"
-msgstr ""
+msgstr "Vybrat barvu…"
 
 #. Setting name (General > Menu Appearance)
 msgid "Menu Text"
-msgstr ""
+msgstr "Text nabídky"
 
 #. Setting description (General > Menu Appearance > Menu Text)
 msgid "Text color for the settings menu."
-msgstr ""
+msgstr "Barva textu v nabídce nastavení."
 
 #. Setting name (General > Menu Appearance)
 msgid "Menu Highlights"
-msgstr ""
+msgstr "Zvýraznění nabídky"
 
 #. Setting description (General > Menu Appearance > Menu Highlights)
 msgid "Color of active icons, tabs, switches and focus."
-msgstr ""
+msgstr "Barva aktivních ikon, karet, přepínačů a fokusu."
 
 #. Setting name (General > Menu Appearance)
 msgid "Custom Colors"
-msgstr ""
+msgstr "Vlastní barvy"
 
 #. Button (General > Menu Appearance > Custom Colors)
 msgid "Use Theme Colors"
-msgstr ""
+msgstr "Použít barvy motivu"
 
 #. Setting name (General > Menu Appearance)
 msgid "Language"
@@ -642,13 +632,13 @@ msgstr "Okno se znovu otevře na stránce, kterou jste měli naposledy otevřeno
 
 #. Setting name (General > Menu Appearance)
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Zobrazit boční panel"
 
 #. Setting description (General > Menu Appearance > Show Sidebar)
 msgid ""
 "Show page shortcuts beside the settings. All pages are also available from "
 "the page menu."
-msgstr ""
+msgstr "Zobrazí odkazy na stránky vedle nastavení. Všechny stránky jsou dostupné i z nabídky stránek."
 
 #. Category
 #. Category heading
@@ -947,11 +937,11 @@ msgstr ""
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Follow Changing Black Bars"
-msgstr ""
+msgstr "Sledovat měnící se černé pruhy"
 
 #. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
 msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
-msgstr ""
+msgstr "Znovu ořízne, když se pruhy během videa vrátí (filmy IMAX, herní scény)."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -1943,28 +1933,22 @@ msgstr "Převod"
 
 #. Section heading (Color)
 #. Setting name (Shortcuts > )
-#, fuzzy
-#| msgid "3D LUT"
 msgid "HDR 3D LUT"
-msgstr "3D LUT"
+msgstr "HDR 3D LUT"
 
 #. Setting name (Color > HDR 3D LUT)
-#, fuzzy
-#| msgid "LUT File"
 msgid "HDR LUT File"
-msgstr "Soubor LUT"
+msgstr "Soubor HDR LUT"
 
 #. Setting name (Color > HDR 3D LUT)
-#, fuzzy
-#| msgid "Enable 3D LUT"
 msgid "Enable HDR 3D LUT"
-msgstr "Zapnout 3D LUT"
+msgstr "Zapnout HDR 3D LUT"
 
 #. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
 msgid ""
 "For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
 "above applies to SDR output."
-msgstr ""
+msgstr "Pro výstup Windows HDR: použije se na výsledný signál PQ BT.2020. 3D LUT výše platí pro výstup SDR."
 
 #. Category
 #. Category heading
@@ -2830,7 +2814,7 @@ msgstr "AMD CAS"
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "FineDehalo"
-msgstr ""
+msgstr "FineDehalo"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
@@ -3630,19 +3614,14 @@ msgstr ""
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Halo Guard (HALO_GUARD)"
-msgstr ""
+msgstr "Ochrana proti halo (HALO_GUARD)"
 
 #. Setting description (Shaders > Guided Detail Enhance > Halo Guard (HALO_GUARD))
 #. Setting description (Shaders > Clarity > Halo Guard (HALO_GUARD))
-#, fuzzy
-#| msgid ""
-#| "Adjust Grain for this shader. The default preserves the shader author's "
-#| "setting."
 msgid ""
 "Adjust Halo Guard for this shader. The default preserves the shader author's "
 "setting."
-msgstr ""
-"Nastaví množství zrna. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr "Nastaví ochranu proti halo pro tento shader. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
@@ -3817,771 +3796,769 @@ msgstr ""
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "Profiles"
-msgstr ""
+msgstr "Profily"
 
 #. Category description
 msgid "Different settings for videos from chosen folders."
-msgstr ""
+msgstr "Jiná nastavení pro videa z vybraných složek."
 
 #. Tab (Profiles)
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Main"
-msgstr ""
+msgstr "Hlavní"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
-#, fuzzy
-#| msgid "LUT File"
 msgid "Files"
-msgstr "Soubor LUT"
+msgstr "Soubory"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Blu-ray ISOs"
-msgstr ""
+msgstr "Blu-ray ISO"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Folders"
-msgstr ""
+msgstr "Složky"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Displays"
-msgstr ""
+msgstr "Displeje"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #. Setting name (Profiles > Display)
 msgid "Same Settings on All Displays"
-msgstr ""
+msgstr "Stejná nastavení na všech displejích"
 
 #. Setting description (Profiles > Display > Same Settings on All Displays)
 msgid ""
 "Changes apply to every display. Off: each keeps them and can be changed "
 "alone."
-msgstr ""
+msgstr "Změny platí pro každý displej. Vypnuto: každý si je ponechá a lze ho měnit samostatně."
 
 #. Setting description (Profiles > Display > Display)
 msgid "Normal settings for videos without a profile. Each display has its own."
-msgstr ""
+msgstr "Běžná nastavení pro videa bez profilu. Každý displej má vlastní."
 
 #. Setting name (Profiles > Display)
 msgid "Display Name"
-msgstr ""
+msgstr "Název displeje"
 
 #. Input error (Profiles > Display > Display Name)
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a display name (1 to 80 characters)."
-msgstr ""
+msgstr "Zadejte název displeje (1 až 80 znaků)."
 
 #. Setting name (Profiles > Profile)
 msgid "Shortcut"
-msgstr ""
+msgstr "Klávesová zkratka"
 
 #. Setting description (Profiles > Profile > Shortcut)
 #. Setting description (Shortcuts >  > Main)
 msgid "Switches the playing video to Main; pressed again, back to automatic."
-msgstr ""
+msgstr "Přepne přehrávané video na Hlavní; dalším stiskem zpět na automatiku."
 
 #. Section heading (Profiles)
 msgid "Settings File"
-msgstr ""
+msgstr "Soubor nastavení"
 
 #. Setting name (Profiles > Settings File)
 msgid "Settings Folder"
-msgstr ""
+msgstr "Složka nastavení"
 
 #. Setting description (Profiles > Settings File > Settings Folder)
 msgid "Opens the folder with Settings.ini."
-msgstr ""
+msgstr "Otevře složku se souborem Settings.ini."
 
 #. Button (Profiles > Settings File > Settings Folder)
 msgid "Open"
-msgstr ""
+msgstr "Otevřít"
 
 #. Setting name (Profiles > Settings File)
 msgid "Import Settings"
-msgstr ""
+msgstr "Importovat nastavení"
 
 #. Setting description (Profiles > Settings File > Import Settings)
 msgid "Loads settings from an INI file."
-msgstr ""
+msgstr "Načte nastavení ze souboru INI."
 
 #. Button (Profiles > Settings File > Import Settings)
 msgid "Import"
-msgstr ""
+msgstr "Importovat"
 
 #. Setting name (Profiles > Settings File)
 msgid "Export Settings"
-msgstr ""
+msgstr "Exportovat nastavení"
 
 #. Setting description (Profiles > Settings File > Export Settings)
 msgid "Saves settings to an INI file."
-msgstr ""
+msgstr "Uloží nastavení do souboru INI."
 
 #. Button (Profiles > Settings File > Export Settings)
 msgid "Export"
-msgstr ""
+msgstr "Exportovat"
 
 #. Setting name (Profiles > Profile)
 msgid "Name"
-msgstr ""
+msgstr "Název"
 
 #. Setting description (Profiles > Profile > Name)
 msgid "Up to 60 characters."
-msgstr ""
+msgstr "Nejvýše 60 znaků."
 
 #. Input error (Profiles > Profile > Name)
 msgid "Enter a profile name that is not in use (1 to 60 characters)."
-msgstr ""
+msgstr "Zadejte název profilu, který se ještě nepoužívá (1 až 60 znaků)."
 
 #. Setting description (Profiles > Profile > Shortcut)
 msgid ""
 "Switches the playing video to this profile; pressed again, back to automatic."
-msgstr ""
+msgstr "Přepne přehrávané video na tento profil; dalším stiskem zpět na automatiku."
 
 #. Setting name (Profiles > Files)
 msgid "Add Playing File"
-msgstr ""
+msgstr "Přidat přehrávaný soubor"
 
 #. Setting description (Profiles > Files > Add Playing File)
 msgid "It always uses this profile, also when moved; found by its name."
-msgstr ""
+msgstr "Vždy použije tento profil, i po přesunutí; rozpozná se podle názvu."
 
 #. Button (Profiles > Files > Add Playing File)
 #. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "Add"
-msgstr ""
+msgstr "Přidat"
 
 #. Setting name (Profiles > Blu-ray ISOs)
 msgid "Add Playing Blu-ray ISO"
-msgstr ""
+msgstr "Přidat přehrávané Blu-ray ISO"
 
 #. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "It always uses this profile, whatever its folder or video format."
-msgstr ""
+msgstr "Vždy použije tento profil bez ohledu na složku nebo formát videa."
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
-msgstr ""
+msgstr "Přidat složku"
 
 #. Setting description (Profiles > Folders > Add Folder)
 msgid ""
 "Videos in these folders and their subfolders use this profile; when folders "
 "are nested, the closest one wins."
-msgstr ""
+msgstr "Videa v těchto složkách a jejich podsložkách používají tento profil; u vnořených složek platí ta nejbližší."
 
 #. Button (Profiles > Folders > Add Folder)
 msgid "Choose…"
-msgstr ""
+msgstr "Vybrat…"
 
 #. Setting name (Profiles > Displays)
 msgid "All Displays"
-msgstr ""
+msgstr "Všechny displeje"
 
 #. Setting description (Profiles > Displays > All Displays)
 msgid "Off: only on the displays switched on below."
-msgstr ""
+msgstr "Vypnuto: jen na displejích zapnutých níže."
 
 #. Section description (Profiles > Video)
 msgid "Applies only to videos that match. Without folders: to any such video."
-msgstr ""
+msgstr "Platí jen pro odpovídající videa. Bez složek: pro každé takové video."
 
 #. Setting name (Profiles > Video)
 msgid "Lowest Resolution"
-msgstr ""
+msgstr "Nejnižší rozlišení"
 
 #. Choice (Profiles > Video > Lowest Resolution)
 #. Choice (Profiles > Video > Highest Resolution)
 #. Choice (Profiles > Video > Lowest Frame Rate)
 msgid "Any"
-msgstr ""
+msgstr "Libovolné"
 
 #. Setting name (Profiles > Video)
 msgid "Highest Resolution"
-msgstr ""
+msgstr "Nejvyšší rozlišení"
 
 #. Setting name (Profiles > Video)
 msgid "Lowest Frame Rate"
-msgstr ""
+msgstr "Nejnižší snímková frekvence"
 
 #. Setting name (Profiles > Video)
 msgid "Highest Frame Rate"
-msgstr ""
+msgstr "Nejvyšší snímková frekvence"
 
 #. Setting name (Profiles > Video)
 msgid "All Dynamic Ranges"
-msgstr ""
+msgstr "Všechny dynamické rozsahy"
 
 #. Setting name (Profiles > Video)
 msgid "SDR"
-msgstr ""
+msgstr "SDR"
 
 #. Setting name (Profiles > Video)
 msgid "HLG"
-msgstr ""
+msgstr "HLG"
 
 #. Setting name (Profiles > Video)
 msgid "Dolby Vision"
-msgstr ""
+msgstr "Dolby Vision"
 
 #. Section heading (Profiles)
 #. Setting name (Profiles > New Profile)
 msgid "New Profile"
-msgstr ""
+msgstr "Nový profil"
 
 #. Section description (Profiles > New Profile)
 msgid ""
 "Own settings for videos from chosen folders, e.g. other scaling for anime."
-msgstr ""
+msgstr "Vlastní nastavení pro videa z vybraných složek, např. jiná změna měřítka pro anime."
 
 #. Setting description (Profiles > New Profile > New Profile)
 msgid "Adds a profile with neutral settings in its own tab."
-msgstr ""
+msgstr "Přidá profil s neutrálním nastavením na vlastní kartě."
 
 #. Button (Profiles > New Profile > New Profile)
 msgid "Create"
-msgstr ""
+msgstr "Vytvořit"
 
 #. Category
 #. Category heading
 msgid "Shortcuts"
-msgstr ""
+msgstr "Klávesové zkratky"
 
 #. Category description
 msgid ""
 "Keys for the playing video. Open a group, click a field and press the keys."
-msgstr ""
+msgstr "Klávesy pro přehrávané video. Otevřete skupinu, klikněte na pole a stiskněte klávesy."
 
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Reset Shortcuts"
-msgstr ""
+msgstr "Obnovit klávesové zkratky"
 
 #. Setting name (Shortcuts > )
 msgid "Renderer"
-msgstr ""
+msgstr "Renderer"
 
 #. Setting name (Shortcuts > )
 msgid "Statistics"
-msgstr ""
+msgstr "Statistiky"
 
 #. Setting description (Shortcuts >  > Statistics)
 msgid "Shows or hides the statistics."
-msgstr ""
+msgstr "Zobrazí nebo skryje statistiky."
 
 #. Setting name (Shortcuts > )
 msgid "All Shaders Off / Back On"
-msgstr ""
+msgstr "Všechny shadery vypnout / zapnout"
 
 #. Setting description (Shortcuts >  > All Shaders Off / Back On)
 msgid "Turns all shaders off; pressed again, back on."
-msgstr ""
+msgstr "Vypne všechny shadery; dalším stiskem je znovu zapne."
 
 #. Setting name (Shortcuts > )
 msgid "Next Quality Preset"
-msgstr ""
+msgstr "Další předvolba kvality"
 
 #. Setting description (Shortcuts >  > Next Quality Preset)
 msgid "Switches to the next quality preset."
-msgstr ""
+msgstr "Přepne na další předvolbu kvality."
 
 #. Setting name (Shortcuts > )
 msgid "Next Profile"
-msgstr ""
+msgstr "Další profil"
 
 #. Setting description (Shortcuts >  > Next Profile)
 msgid "Switches this file to the next profile."
-msgstr ""
+msgstr "Přepne tento soubor na další profil."
 
 #. Setting name (Shortcuts > )
 msgid "Reset Picture Controls"
-msgstr ""
+msgstr "Obnovit úpravy obrazu"
 
 #. Setting description (Shortcuts >  > Reset Picture Controls)
 msgid "Sets brightness, contrast, saturation and gamma back to neutral."
-msgstr ""
+msgstr "Vrátí jas, kontrast, sytost a gamu na neutrální hodnoty."
 
 #. Setting name (Shortcuts > )
 msgid "Reset Statistics"
-msgstr ""
+msgstr "Vynulovat statistiky"
 
 #. Setting description (Shortcuts >  > Reset Statistics)
 msgid "Counters, averages and peaks start from zero."
-msgstr ""
+msgstr "Počítadla, průměry a špičky začnou znovu od nuly."
 
 #. Setting name (Shortcuts > )
 msgid "Next"
-msgstr ""
+msgstr "Další"
 
 #. Setting description (Shortcuts >  > Next)
 msgid "Next value; after the last one, the first again."
-msgstr ""
+msgstr "Další hodnota; po poslední znovu první."
 
 #. Setting description (Shortcuts >  > Auto (Display))
 #. Setting description (Shortcuts >  > 8-bit Integer (SDR))
 #. Setting description (Shortcuts >  > Prefer 10-bit Integer)
 msgid "Sets exactly this value."
-msgstr ""
+msgstr "Nastaví přesně tuto hodnotu."
 
 #. Setting name (Shortcuts > )
 msgid "Increase"
-msgstr ""
+msgstr "Zvýšit"
 
 #. Setting description (Shortcuts >  > Increase)
 msgid "Raises the value by %s."
-msgstr ""
+msgstr "Zvýší hodnotu o %s."
 
 #. Setting name (Shortcuts > )
 msgid "Decrease"
-msgstr ""
+msgstr "Snížit"
 
 #. Setting description (Shortcuts >  > Decrease)
 msgid "Lowers the value by %s."
-msgstr ""
+msgstr "Sníží hodnotu o %s."
 
 #. Setting description (Shortcuts >  > Image Analysis)
 #. Setting description (Shortcuts >  > Statistics Over Top Bar)
 #. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 msgid "Switches on or off; each press changes it."
-msgstr ""
+msgstr "Zapne nebo vypne; každý stisk stav změní."
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Ctrl"
-msgstr ""
+msgstr "Ctrl"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Alt"
-msgstr ""
+msgstr "Alt"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Shift"
-msgstr ""
+msgstr "Shift"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Space"
-msgstr ""
+msgstr "Mezerník"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Enter"
-msgstr ""
+msgstr "Enter"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Tab"
-msgstr ""
+msgstr "Tab"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Backspace"
-msgstr ""
+msgstr "Backspace"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Left"
-msgstr ""
+msgstr "Šipka vlevo"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Right"
-msgstr ""
+msgstr "Šipka vpravo"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Up"
-msgstr ""
+msgstr "Šipka nahoru"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Down"
-msgstr ""
+msgstr "Šipka dolů"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Page Up"
-msgstr ""
+msgstr "Page Up"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Page Down"
-msgstr ""
+msgstr "Page Down"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Home"
-msgstr ""
+msgstr "Home"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: End"
-msgstr ""
+msgstr "End"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Insert"
-msgstr ""
+msgstr "Insert"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Delete"
-msgstr ""
+msgstr "Delete"
 
 #. Menu text; keep %d and %s placeholders
 msgid "not available"
-msgstr ""
+msgstr "není k dispozici"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Press the keys…"
-msgstr ""
+msgstr "Stiskněte klávesy…"
 
 #. Menu text; keep %d and %s placeholders
 msgid "%s is already used by \"%s\"."
-msgstr ""
+msgstr "%s už používá „%s“."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Quality"
-msgstr ""
+msgstr "Kvalita"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Custom"
-msgstr ""
+msgstr "Vlastní"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Color Adjustment"
-msgstr ""
+msgstr "Úpravy barev"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Klávesové zkratky"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Shader Chain"
-msgstr ""
+msgstr "Řetězec shaderů"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Format & Buffering"
-msgstr ""
+msgstr "Formát a vyrovnávání"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Scaling & Motion"
-msgstr ""
+msgstr "Změna měřítka a pohyb"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset"
-msgstr ""
+msgstr "Obnovit"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Show Analysis Tools"
-msgstr ""
+msgstr "Zobrazit analytické nástroje"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Smooth Motion"
-msgstr ""
+msgstr "Plynulý pohyb"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Enable Debanding"
-msgstr ""
+msgstr "Zapnout potlačení pruhování"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Image Enhancement"
-msgstr ""
+msgstr "Vylepšení obrazu"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Filter to Edit"
-msgstr ""
+msgstr "Filtr k úpravě"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Black Bar Detection"
-msgstr ""
+msgstr "Detekce černých pruhů"
 
 #. Menu text; keep %d and %s placeholders
 msgid "LUT"
-msgstr ""
+msgstr "LUT"
 
 #. Menu text; keep %d and %s placeholders
 msgid "No LUT in the video folder"
-msgstr ""
+msgstr "Ve složce videa není žádná LUT"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Several LUTs in the video folder"
-msgstr ""
+msgstr "Ve složce videa je více LUT"
 
 #. Menu text; keep %d and %s placeholders
 msgid "LUT in the video folder unreadable"
-msgstr ""
+msgstr "LUT ve složce videa nelze přečíst"
 
 #. Menu text; keep %d and %s placeholders
 msgid "At %sp this display offers %s Hz."
-msgstr ""
+msgstr "Při %sp tento displej nabízí %s Hz."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No 23 or 24 Hz mode, so films cannot switch here."
-msgstr ""
+msgstr "Chybí režim 23 nebo 24 Hz, filmy se zde proto nemohou přepnout."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Other resolutions: %s."
-msgstr ""
+msgstr "Jiná rozlišení: %s."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Delete profile?"
-msgstr ""
+msgstr "Smazat profil?"
 
 #. Menu text; keep %d and %s placeholders
 msgid "\"%s\" and its settings will be removed."
-msgstr ""
+msgstr "„%s“ a jeho nastavení budou odstraněny."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Cancel"
-msgstr ""
+msgstr "Zrušit"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Delete"
-msgstr ""
+msgstr "Smazat"
 
 #. Menu text; keep %d and %s placeholders
 msgid "The menu now shows \"%s\". Changes on all pages go into the profile."
-msgstr ""
+msgstr "Nabídka nyní zobrazuje „%s“. Změny na všech stránkách se ukládají do profilu."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset all settings of the profile \"%s\" to neutral values?"
-msgstr ""
+msgstr "Obnovit všechna nastavení profilu „%s“ na neutrální hodnoty?"
 
 #. Menu text; keep %d and %s placeholders
 msgid "The profile has neutral settings again."
-msgstr ""
+msgstr "Profil má opět neutrální nastavení."
 
 #. Menu text; keep %d and %s placeholders
 msgid "This folder already belongs to the profile \"%s\"."
-msgstr ""
+msgstr "Tato složka už patří k profilu „%s“."
 
 #. Menu text; keep %d and %s placeholders
 msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
-msgstr ""
+msgstr "Toto Blu-ray ISO už patří k profilu „%s“."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No Blu-ray ISO is playing."
-msgstr ""
+msgstr "Nepřehrává se žádné Blu-ray ISO."
 
 #. Menu text; keep %d and %s placeholders
 msgid "This file already belongs to the profile \"%s\"."
-msgstr ""
+msgstr "Tento soubor už patří k profilu „%s“."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No file is playing."
-msgstr ""
+msgstr "Nepřehrává se žádný soubor."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."
-msgstr ""
+msgstr "Profil se nepodařilo uložit."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Your own settings."
-msgstr ""
+msgstr "Vaše vlastní nastavení."
 
 #. Menu text; keep %d and %s placeholders
 msgid "None saved yet."
-msgstr ""
+msgstr "Zatím nic uloženo."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Rename"
-msgstr ""
+msgstr "Přejmenovat"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset Page"
-msgstr ""
+msgstr "Obnovit stránku"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset Shader"
-msgstr ""
+msgstr "Obnovit shader"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Input"
-msgstr ""
+msgstr "Vstup"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Luma"
-msgstr ""
+msgstr "Jas (luma)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Chroma"
-msgstr ""
+msgstr "Barva (chroma)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Image"
-msgstr ""
+msgstr "Obraz"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Before Scaling"
-msgstr ""
+msgstr "Před změnou měřítka"
 
 #. Menu text; keep %d and %s placeholders
 msgid "After Scaling"
-msgstr ""
+msgstr "Po změně měřítka"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Saved"
-msgstr ""
+msgstr "Uloženo"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Save (%d)"
-msgstr ""
+msgstr "Uložit (%d)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Search settings"
-msgstr ""
+msgstr "Hledat nastavení"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not open the wiki."
-msgstr ""
+msgstr "Wiki se nepodařilo otevřít."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Search Results"
-msgstr ""
+msgstr "Výsledky hledání"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Matching settings for: \"%s\""
-msgstr ""
+msgstr "Odpovídající nastavení pro: „%s“"
 
 #. Menu text; keep %d and %s placeholders
 msgid "No settings matching this term found."
-msgstr ""
+msgstr "Pro tento výraz nebylo nalezeno žádné nastavení."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Settings saved."
-msgstr ""
+msgstr "Nastavení uloženo."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save settings."
-msgstr ""
+msgstr "Nastavení se nepodařilo uložit."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select an ICC profile file first."
-msgstr ""
+msgstr "Nejprve vyberte soubor profilu ICC."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select a 3D LUT file first."
-msgstr ""
+msgstr "Nejprve vyberte soubor 3D LUT."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select an HDR 3D LUT file first."
-msgstr ""
+msgstr "Nejprve vyberte soubor HDR 3D LUT."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Value or combination is outside the supported range."
-msgstr ""
+msgstr "Hodnota nebo kombinace je mimo podporovaný rozsah."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not open the INI file dialog."
-msgstr ""
+msgstr "Dialog souboru INI se nepodařilo otevřít."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings exported."
-msgstr ""
+msgstr "Všechna nastavení exportována."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings imported."
-msgstr ""
+msgstr "Všechna nastavení importována."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Replace all settings with the ones in this file?"
-msgstr ""
+msgstr "Nahradit všechna nastavení nastaveními z tohoto souboru?"
 
 #. Menu text; keep %d and %s placeholders
 msgid "All display profiles imported."
-msgstr ""
+msgstr "Všechny profily displejů importovány."
 
 #. Menu text; keep %d and %s placeholders
 msgid "INI imported. Select Save to keep it."
-msgstr ""
+msgstr "INI importováno. Pro zachování zvolte Uložit."
 
 #. Menu text; keep %d and %s placeholders
 msgid "INI settings imported."
-msgstr ""
+msgstr "Nastavení INI importována."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not apply INI settings. Check external ICC and LUT files."
-msgstr ""
+msgstr "Nastavení INI se nepodařilo použít. Zkontrolujte externí soubory ICC a LUT."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not read display profiles."
-msgstr ""
+msgstr "Profily displejů se nepodařilo načíst."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a number within the supported range."
-msgstr ""
+msgstr "Zadejte číslo v podporovaném rozsahu."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured"
-msgstr ""
+msgstr "Změřeno"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measuring…"
-msgstr ""
+msgstr "Měření…"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measure this PC"
-msgstr ""
+msgstr "Změřit tento počítač"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Picks the best settings for this PC."
-msgstr ""
+msgstr "Vybere nejlepší nastavení pro tento počítač."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured: %s (%.1f of %.1f ms)"
-msgstr ""
+msgstr "Změřeno: %s (%.1f z %.1f ms)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured: same as %s (%.1f of %.1f ms)"
-msgstr ""
+msgstr "Změřeno: stejné jako %s (%.1f z %.1f ms)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not measure this display."
-msgstr ""
+msgstr "Tento displej se nepodařilo změřit."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measurement failed."
-msgstr ""
+msgstr "Měření selhalo."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset All"
-msgstr ""
+msgstr "Obnovit vše"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Range"
-msgstr ""
+msgstr "Rozsah"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Remove all shortcuts? Ctrl+J stays for the statistics."
-msgstr ""
+msgstr "Odstranit všechny klávesové zkratky? Ctrl+J zůstane pro statistiky."
 
 #. Menu text; keep %d and %s placeholders
 msgid ""
 "Reset all settings for this display to their defaults? Theme and language "
 "stay."
-msgstr ""
+msgstr "Obnovit všechna nastavení tohoto displeje na výchozí? Motiv a jazyk zůstanou."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings reset to defaults."
-msgstr ""
+msgstr "Všechna nastavení obnovena na výchozí."
 
 #. Quality preset (header)
 msgid "Fast"
-msgstr ""
+msgstr "Rychlá"
 
 #. Quality preset description (header)
 msgid "For weak integrated GPUs."
-msgstr ""
+msgstr "Pro slabé integrované GPU."
 
 #. Quality preset (header)
 msgid "Default"
-msgstr ""
+msgstr "Výchozí"
 
 #. Quality preset description (header)
 msgid "Balanced. Fine for most PCs."
-msgstr ""
+msgstr "Vyvážená. Vhodná pro většinu počítačů."
 
 #. Quality preset (header)
 msgid "High Quality"
-msgstr ""
+msgstr "Vysoká kvalita"
 
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
-msgstr ""
+msgstr "Nejostřejší obraz. Pro samostatné GPU."
