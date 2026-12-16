@@ -2332,7 +2332,7 @@ msgstr ""
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Black Cutoff"
-msgstr "Seuil de noir"
+msgstr "Limite du noir"
 
 #. Setting description (HDR > HDR Peak Detection > Black Cutoff)
 msgid "Exclude very dark pixels from HDR peak-detection statistics."

@@ -4389,7 +4389,7 @@ msgstr "Вход"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Luma"
-msgstr "Яркость"
+msgstr "Luma"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Chroma"
