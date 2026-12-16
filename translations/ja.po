@@ -3805,6 +3805,11 @@ msgstr "プロファイル"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
+msgid "Files"
+msgstr "ファイル"
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
 msgid "Blu-ray ISOs"
 msgstr "Blu-ray ISO"
 
@@ -3917,6 +3922,19 @@ msgid ""
 msgstr ""
 "再生中の動画をこのプロファイルに切り替えます。もう一度押すと自動に戻ります。"
 
+#. Setting name (Profiles > Files)
+msgid "Add Playing File"
+msgstr "再生中のファイルを追加"
+
+#. Setting description (Profiles > Files > Add Playing File)
+msgid "It always uses this profile, also when moved; found by its name."
+msgstr "移動してもこのプロファイルを常に使用します。ファイル名で識別します。"
+
+#. Button (Profiles > Files > Add Playing File)
+#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "Add"
+msgstr "追加"
+
 #. Setting name (Profiles > Blu-ray ISOs)
 msgid "Add Playing Blu-ray ISO"
 msgstr "再生中の Blu-ray ISO を追加"
@@ -3924,10 +3942,6 @@ msgstr "再生中の Blu-ray ISO を追加"
 #. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "It always uses this profile, whatever its folder or video format."
 msgstr "フォルダーや動画形式に関係なく、常にこのプロファイルが適用されます。"
-
-#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
-msgid "Add"
-msgstr "追加"
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -4329,6 +4343,14 @@ msgid "No Blu-ray ISO is playing."
 msgstr "Blu-ray ISO は再生されていません。"
 
 #. Menu text; keep %d and %s placeholders
+msgid "This file already belongs to the profile \"%s\"."
+msgstr "このファイルはすでにプロファイル「%s」に含まれています。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "No file is playing."
+msgstr "再生中のファイルはありません。"
+
+#. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."
 msgstr "プロファイルを保存できませんでした。"
 
@@ -4550,23 +4572,3 @@ msgstr "高画質"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "最も鮮明な映像です。専用GPU向けです。"
-
-#. Section heading (Profiles)
-msgid "Files"
-msgstr "ファイル"
-
-#. Setting name (Profiles > Files)
-msgid "Add Playing File"
-msgstr "再生中のファイルを追加"
-
-#. Setting description (Profiles > Files > Add Playing File)
-msgid "It always uses this profile, also when moved; found by its name."
-msgstr "移動してもこのプロファイルを常に使用します。ファイル名で識別します。"
-
-#. Menu text; keep %d and %s placeholders
-msgid "This file already belongs to the profile \"%s\"."
-msgstr "このファイルはすでにプロファイル「%s」に含まれています。"
-
-#. Menu text; keep %d and %s placeholders
-msgid "No file is playing."
-msgstr "再生中のファイルはありません。"

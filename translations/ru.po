@@ -3551,6 +3551,11 @@ msgstr ""
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
+msgid "Files"
+msgstr ""
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
 msgid "Blu-ray ISOs"
 msgstr ""
 
@@ -3658,16 +3663,25 @@ msgid ""
 "Switches the playing video to this profile; pressed again, back to automatic."
 msgstr ""
 
+#. Setting name (Profiles > Files)
+msgid "Add Playing File"
+msgstr ""
+
+#. Setting description (Profiles > Files > Add Playing File)
+msgid "It always uses this profile, also when moved; found by its name."
+msgstr ""
+
+#. Button (Profiles > Files > Add Playing File)
+#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "Add"
+msgstr ""
+
 #. Setting name (Profiles > Blu-ray ISOs)
 msgid "Add Playing Blu-ray ISO"
 msgstr ""
 
 #. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "It always uses this profile, whatever its folder or video format."
-msgstr ""
-
-#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
-msgid "Add"
 msgstr ""
 
 #. Setting name (Profiles > Folders)
@@ -4059,6 +4073,14 @@ msgstr ""
 
 #. Menu text; keep %d and %s placeholders
 msgid "No Blu-ray ISO is playing."
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
+msgid "This file already belongs to the profile \"%s\"."
+msgstr ""
+
+#. Menu text; keep %d and %s placeholders
+msgid "No file is playing."
 msgstr ""
 
 #. Menu text; keep %d and %s placeholders
