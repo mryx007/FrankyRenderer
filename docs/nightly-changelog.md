@@ -22,3 +22,4 @@
 - Videos turned by 90 degrees in the file (e.g. phone videos) are no longer letterboxed in MPC-HC
 - Dolby Vision Profile 7 no longer freezes with SVP
 - Ctrl+J shows the chroma scaler as skipped when a chroma shader does the work
+- Profile tabs keep their order when they wrap to a second row

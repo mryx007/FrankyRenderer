@@ -1770,19 +1770,7 @@ void Direct2DHostWindow::Render()
                         tabRows.back().right = rect.right;
                     tabX += width + 3.f;
                 }
-                // With wrapped registers the selected row stays beside the content.
-                const float selectedY = tabRects[size_t(activeRegister)].top;
-                const float lastY = tabRows.back().top;
-                if (selectedY != lastY)
-                    for (auto& rect : tabRects)
-                    {
-                        const float height = rect.bottom - rect.top;
-                        if (rect.top == selectedY)
-                            rect.top = lastY;
-                        else if (rect.top > selectedY)
-                            rect.top -= 44.f;
-                        rect.bottom = rect.top + height;
-                    }
+                // Wrapped registers keep their order; new profiles end up in the last row.
                 for (const auto& row : tabRows)
                     m_pRenderTarget->DrawLine(D2D1::Point2F(contentX, row.bottom),
                                               D2D1::Point2F(contentX + contentW, row.bottom),
@@ -1871,7 +1859,7 @@ void Direct2DHostWindow::Render()
                         m_hitRegions.push_back(hit);
                     }
                 }
-                currentY = lastY + 46.f;
+                currentY = tabRows.back().top + 46.f;
             }
             else
                 currentY += 42.f; // the reset button's row, like a row of tabs
