@@ -1,5 +1,4 @@
 #include "DolbyVision/Processor.h"
-#include "Renderer/UpstreamChange.h"
 extern "C"
 {
 #include <libavformat/avformat.h>
@@ -27,6 +26,8 @@ static void avcheck(int code, const char* message)
 
 #include "DolbyVision/BaseLayerMetadataReader.h"
 #include "DirectShow/external/BaseClasses/streams.h"
+#include "DirectShow/Include/IMediaSideData.h"
+#include "Renderer/MediaFormat.h"
 #include <filesystem>
 #include <fstream>
 #include <cstdio>
@@ -153,20 +154,31 @@ static void ProbeEightBit(const std::filesystem::path& path)
 
 // A filter between decoder and renderer that scales and adds pictures (SVP)
 // delivers pictures that match none of the file: Profile 7 takes any format
-// without its enhancement layer, and they play as HDR10 without per-picture
-// metadata.
+// without its enhancement layer, with the RPU of the nearest original picture
+// converted for the base layer alone; HDR10+ keeps its values too.
 static void ChangedUpstream(const std::filesystem::path& path)
 {
     const auto graph = Graph(path);
     MediaFormat format;
-    format.frame.width = 3840;
-    format.frame.height = 2160;
     format.frame.format = PixelFormat::P010;
-    format.basic.AvgTimePerFrame = 417083;
-    auto owned = std::make_unique<DvProcessor>();
-    auto& processor = *owned;
+    {
+        // The file's own size and rate first.
+        AVFormatContext* context = nullptr;
+        avcheck(avformat_open_input(&context, reinterpret_cast<const char*>(path.u8string().c_str()), nullptr, nullptr),
+                "open file");
+        avcheck(avformat_find_stream_info(context, nullptr), "file streams");
+        const int video = av_find_best_stream(context, AVMEDIA_TYPE_VIDEO, -1, -1, nullptr, 0);
+        avcheck(video, "video stream");
+        format.frame.width = context->streams[video]->codecpar->width;
+        format.frame.height = context->streams[video]->codecpar->height;
+        const auto rate = context->streams[video]->avg_frame_rate;
+        format.basic.AvgTimePerFrame = 10000000LL * rate.den / rate.num;
+        avformat_close_input(&context);
+    }
+    DvProcessor processor;
     Check(processor.CheckFormat(graph.Get(), nullptr, format), "decoder pictures");
-    if (!processor.Active() || UpstreamChanged())
+    const bool profile7 = processor.SourceInfo().profile == 7;
+    if (profile7 && !processor.Active())
         throw std::runtime_error("Profile 7 not processed with unchanged pictures");
     format.frame.width = 2560;
     format.frame.height = 1440;
@@ -174,25 +186,39 @@ static void ChangedUpstream(const std::filesystem::path& path)
     Check(processor.CheckFormat(graph.Get(), nullptr, format), "scaled 60 fps pictures");
     if (processor.Active() || processor.ShouldProcess())
         throw std::runtime_error("enhancement layer still used for changed pictures");
-    // The menu shows the Dolby Vision and HDR10+ switches disabled meanwhile.
-    if (!UpstreamChanged())
-        throw std::runtime_error("changed pictures not reported to the menu");
     format.frame.width = 3432;
     format.frame.format = PixelFormat::NV12;
     if (processor.CheckFormat(graph.Get(), nullptr, format) != S_OK)
         throw std::runtime_error("8-bit pictures from the filter rejected");
+    // 2.0 s lies between two of the file's pictures.
     std::vector<BYTE> dovi, plus;
     processor.FileMetadata(graph.Get(), nullptr, 20000000, 0, &dovi, &plus);
-    if (!dovi.empty() || !plus.empty())
-        throw std::runtime_error("per-picture metadata for changed pictures");
+    if (profile7)
+    {
+        if (dovi.size() != sizeof(MediaSideDataDOVIMetadata) || !processor.SourceInfo().baseOnly)
+            throw std::runtime_error("no base-layer RPU for changed Profile 7 pictures");
+        const auto& rpu = *reinterpret_cast<const MediaSideDataDOVIMetadata*>(dovi.data());
+        for (const auto& curve : rpu.Mapping.curves)
+            if (curve.num_pivots != 2 || curve.pivots[1] != (1 << rpu.Header.bl_bit_depth) - 1 ||
+                curve.poly_coef[0][0] != 0 || curve.poly_coef[0][1] != int64_t(1) << rpu.Header.coef_log2_denom)
+                throw std::runtime_error("Profile 7 curves not unchanged for the base layer");
+        if (!rpu.Header.disable_residual_flag || !rpu.Extensions[0].level)
+            throw std::runtime_error("residual kept or scene values lost");
+        VideoFrame frame = {};
+        frame.format = PixelFormat::P010;
+        if (!ApplyDoviSideData(dovi, frame) || !frame.dovi)
+            throw std::runtime_error("renderer refuses the converted RPU");
+        printf("PASS changed Profile 7 pictures: base-layer RPU, scene max %u: %ls\n",
+               unsigned(rpu.Extensions[0].Level1.max_pq),
+               path.filename().c_str());
+    }
+    else if (plus.empty())
+        throw std::runtime_error("no HDR10+ for changed pictures");
+    else
+        printf("PASS changed pictures keep HDR10+: %ls\n", path.filename().c_str());
     processor.Disconnect();
-    if (UpstreamChanged())
-        throw std::runtime_error("menu switches stay disabled after the video");
-    Check(processor.CheckFormat(graph.Get(), nullptr, format), "changed pictures again");
-    owned.reset();
-    if (UpstreamChanged())
-        throw std::runtime_error("menu switches stay disabled after the renderer");
-    printf("PASS pictures changed upstream play as HDR10: %ls\n", path.filename().c_str());
+    if (processor.SourceInfo().baseOnly)
+        throw std::runtime_error("base-layer state kept after the video");
 }
 
 // Profile 5 keeps its RPU behind such a filter: a picture between two of the

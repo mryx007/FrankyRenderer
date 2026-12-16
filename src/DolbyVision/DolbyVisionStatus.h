@@ -14,6 +14,9 @@ struct DolbyVisionSource
     int profile = 0;
     Layer layer = Layer::Unknown;
     int compatibility = -1; // base layer signal compatibility ID: 8.1 HDR10, 8.2 SDR, 8.4 HLG
+    // Profile 7 behind a filter that changes the pictures (SVP): base layer
+    // with the RPU of the nearest original picture, no enhancement layer.
+    bool baseOnly = false;
 };
 
 // hdr10Plus: the base layer carries HDR10+ metadata.
@@ -42,7 +45,9 @@ inline void AppendDolbyVisionStatus(std::wostream& text,
     if (source.hdr10Base)
         text << L" / " << base;
     text << L"\nDolby Vision: ";
-    if (metadataActive && layeredActive && source.layer == DolbyVisionSource::Layer::FEL)
+    if (metadataActive && source.baseOnly)
+        text << L"metadata processing active; enhancement layer off (SVP)";
+    else if (metadataActive && layeredActive && source.layer == DolbyVisionSource::Layer::FEL)
         text << L"FEL processing active";
     else if (metadataActive && source.layer == DolbyVisionSource::Layer::FEL)
         text << L"metadata processing active; FEL not processed";

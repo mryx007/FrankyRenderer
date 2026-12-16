@@ -36,6 +36,11 @@ int main()
         source.layer = Layer::MEL;
         Require(Status(source, true, false, false).find(L"MEL processing active") != std::wstring::npos,
                 "MEL needs no residual layer");
+        // Behind SVP: the converted RPU on the base layer, no enhancement layer.
+        source.baseOnly = true;
+        Require(Status(source, true, false, false).find(L"enhancement layer off (SVP)") != std::wstring::npos,
+                "Profile 7 behind SVP");
+        source.baseOnly = false;
         for (int profile : {5, 8})
         {
             source = {true, profile == 8, profile, Layer::Unknown};

@@ -16,7 +16,6 @@ extern "C"
 using Microsoft::WRL::ComPtr;
 #include "Sample.h"
 #include "../Renderer/Trace.h"
-#include "../Renderer/UpstreamChange.h"
 
 static void LogDv(const char* event, LONGLONG time = 0, HRESULT result = S_OK)
 {
@@ -169,7 +168,6 @@ struct DvProcessor::State
 
     ~State()
     {
-        SetChanged(false);
         if (decoderMutex)
             CloseHandle(decoderMutex);
     }
@@ -191,7 +189,7 @@ struct DvProcessor::State
                 container = {};
                 baseWidth = baseHeight = 0;
                 baseDuration = 0;
-                SetChanged(false);
+                changed = false;
             }
             // A Blu-ray playlist plays its clips; inspect the first one.
             const auto clips = ReadBlurayPlaylist(path);
@@ -288,8 +286,8 @@ struct DvProcessor::State
     }
 
     // Pictures changed upstream (another size or frame rate, e.g. SVP) match
-    // no picture of the file: no enhancement layer and no per-picture
-    // metadata for them. Stays so for this file.
+    // no picture of the file: no enhancement layer, and the metadata of the
+    // nearest original picture. Stays so for this file.
     void CheckChanged(const MediaFormat& format)
     {
         const bool size =
@@ -299,8 +297,9 @@ struct DvProcessor::State
         const bool rate = baseDuration > 0 && duration > 0 && std::abs(duration - baseDuration) * 100 > baseDuration;
         if (changed || (!size && !rate))
             return;
-        SetChanged(true);
-        Trace("Pictures changed upstream (%dx%d, %lld instead of %dx%d, %lld): HDR10 without per-picture metadata%s",
+        changed = true;
+        source.baseOnly = source.profile == 7;
+        Trace("Pictures changed upstream (%dx%d, %lld instead of %dx%d, %lld): metadata of the nearest picture%s",
               format.frame.width,
               format.frame.height,
               static_cast<long long>(duration),
@@ -313,13 +312,6 @@ struct DvProcessor::State
             layered = false;
             Reset();
         }
-    }
-
-    void SetChanged(bool value)
-    {
-        if (changed != value)
-            upstreamChangedRenderers += value ? 1 : -1;
-        changed = value;
     }
 
     void Open(ID3D11Device* fallback)
@@ -647,7 +639,7 @@ void DvProcessor::Disconnect()
     state->source = {};
     state->filename.clear();
     state->ForgetSource();
-    state->SetChanged(false);
+    state->changed = false;
     state->decoderDevice.Reset();
     state->nativeActive = false;
     if (state->decoderMutex)
@@ -709,17 +701,12 @@ HRESULT DvProcessor::FileMetadata(IFilterGraph* graph,
     // Profile 7 reads its enhancement layer elsewhere.
     if (s.layered)
         return S_FALSE;
-    if (!s.source.present || (s.source.profile != 5 && s.source.profile != 8))
+    // Pictures changed upstream match no picture of the file: they take the
+    // metadata of the file's previous picture, Profile 7 converted for its
+    // base layer alone (MetadataParser.h).
+    const int profile = s.source.profile;
+    if (!s.source.present || !(profile == 5 || profile == 8 || (profile == 7 && s.changed)))
         dovi = nullptr;
-    // Pictures changed upstream match no picture of the file: they play as
-    // HDR10. Only Profile 5, unusable without its RPU, keeps the RPU of the
-    // file's previous picture.
-    if (s.changed)
-    {
-        hdr10Plus = nullptr;
-        if (s.source.profile != 5)
-            dovi = nullptr;
-    }
     return s.ReadPicture(start + segment, dovi, hdr10Plus, s.changed);
 }
 

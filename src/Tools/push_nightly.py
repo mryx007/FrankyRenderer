@@ -20,7 +20,6 @@ BRANCH = "nightly-main"
 REPOSITORY = "mryx007/FrankyRenderer-Nightly"
 # What Code checks react to (.github/workflows/checks.yml).
 CODE = ["src", ".github", "*requirements*.txt", "*.cmd", ".clang-format"]
-STAMP = ROOT / ".git" / "franky-checked"
 PYTHON = sys.executable
 CHECKS = [
     ("build", ["cmd", "/c", str(ROOT / "build.cmd")]),
@@ -51,8 +50,13 @@ def code_key():
     return hashlib.sha1(git("ls-tree", "-r", "HEAD", "--", *CODE).encode()).hexdigest()
 
 
+def stamp():
+    # In a worktree .git is a file; ask git for its folder.
+    return Path(git("rev-parse", "--absolute-git-dir")) / "franky-checked"
+
+
 def checked():
-    return STAMP.exists() and STAMP.read_text().strip() == code_key()
+    return stamp().exists() and stamp().read_text().strip() == code_key()
 
 
 def run_checks():
@@ -70,7 +74,7 @@ def run_checks():
             print(result.stdout[-6000:] + result.stderr[-3000:])
             sys.exit(f"FAILED: {name} ({result.returncode})")
         print(f"   passed in {time.monotonic() - at:.0f} s", flush=True)
-    STAMP.write_text(code_key())
+    stamp().write_text(code_key())
     print(f"All checks passed in {time.monotonic() - started:.0f} s.")
 
 
@@ -122,6 +126,9 @@ def main():
     if args - {"--check", "--no-wait"}:
         print(__doc__)
         return 2
+    if "--check" in args:
+        run_checks()
+        return 0
     if git("rev-parse", "--abbrev-ref", "HEAD") != BRANCH:
         sys.exit(f"Not on {BRANCH}.")
     git("fetch", "-q", REMOTE)
@@ -130,8 +137,6 @@ def main():
         print(f"Merging new commits from {remote}.")
         git("merge", "--no-edit", remote)
     run_checks()
-    if "--check" in args:
-        return 0
     pending = git("rev-list", "--count", f"{remote}..HEAD")
     if pending == "0":
         print("Nothing to push.")

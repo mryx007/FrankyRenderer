@@ -2958,7 +2958,9 @@ bool Renderer::LookupFileMetadata(IMediaSample* sample, const VideoFrame& frame,
         return false;
     // Dolby Vision only where it is used; HDR10+ also beside it, read in the
     // same pass, so switching Dolby Vision off finds it at once.
-    const bool dovi = !HasDoviSideData(sample) && KeepDolbyVision(frame);
+    // Behind SVP a Profile 7 picture may still carry its own RPU, which needs
+    // the enhancement layer; the file's converted one replaces it.
+    const bool dovi = (!HasDoviSideData(sample) || dv.SourceInfo().baseOnly) && KeepDolbyVision(frame);
     const bool hdr10Plus = hdr && !HasHdr10PlusSideData(sample);
     if (dovi || hdr10Plus)
         dv.FileMetadata(

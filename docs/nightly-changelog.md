@@ -10,6 +10,7 @@
 ### Changed
 
 - Ctrl+J of portrait videos sits in the black bar left of the picture and slides into it as the window narrows
+- Dolby Vision and HDR10+ stay active with SVP; Profile 7 without the enhancement layer
 
 ### Fixed
 
@@ -17,5 +18,5 @@
 - Ctrl+J text no longer looks blurred when the picture is centred in the window
 - Ctrl+J no longer lists the 3D LUT when it does not apply
 - Videos turned by 90 degrees in the file (e.g. phone videos) are no longer letterboxed in MPC-HC
-- Dolby Vision Profile 7 no longer freezes with SVP; plays as HDR10
+- Dolby Vision Profile 7 no longer freezes with SVP
 - Ctrl+J shows the chroma scaler as skipped when a chroma shader does the work

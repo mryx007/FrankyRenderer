@@ -10,7 +10,6 @@
 #include "Settings/SettingsIni.h"
 #include "Settings/ShaderParameterLabels.h"
 #include "Renderer/DisplayModes.h"
-#include "Renderer/UpstreamChange.h"
 #include "UI/Translation.h"
 
 // The view edits a private draft. Every mutation is validated before preview.
@@ -754,19 +753,15 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             L"RTX Video HDR",
             &s.rtxHdr,
             L"AI conversion of SDR to HDR by the NVIDIA driver. Needs Windows HDR, an RTX GPU and RTX Video HDR in the NVIDIA app."));
-        auto dolbyVision =
+        c.controls.push_back(
             D2DBool(s,
                     L"Use Dolby Vision",
                     &s.useDolbyVision,
-                    L"Off plays Dolby Vision Profile 7 and 8 as HDR10 or HLG. Profile 5 always uses Dolby Vision.");
-        auto hdr10Plus = D2DBool(s,
-                                 L"Use HDR10+",
-                                 &s.useHdr10Plus,
-                                 L"Off ignores dynamic HDR10+ metadata and keeps the selected HDR output mode.");
-        // Pictures changed upstream (SVP) play as HDR10 whatever these say.
-        dolbyVision.enabled = hdr10Plus.enabled = [] { return !UpstreamChanged(); };
-        c.controls.push_back(dolbyVision);
-        c.controls.push_back(hdr10Plus);
+                    L"Off plays Dolby Vision Profile 7 and 8 as HDR10 or HLG. Profile 5 always uses Dolby Vision."));
+        c.controls.push_back(D2DBool(s,
+                                     L"Use HDR10+",
+                                     &s.useHdr10Plus,
+                                     L"Off ignores dynamic HDR10+ metadata and keeps the selected HDR output mode."));
         auto& d = card(p, L"HDR Peak Detection");
         d.controls.push_back(D2DBool(s, L"Enable Peak Detection", &s.peakDetect));
         d.controls.push_back(D2DBool(s, L"Allow Delayed Peak Detection", &s.allowDelayedPeak));
