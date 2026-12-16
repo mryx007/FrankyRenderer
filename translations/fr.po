@@ -53,8 +53,8 @@ msgid ""
 "Precision of the final output texture. Auto: 8-bit when the display receives "
 "8 bits, otherwise 10-bit."
 msgstr ""
-"Précision de la texture finale de sortie. Auto: 8-bit lorsque l'écran reçoit "
-"8 bits, sinon 10-bit."
+"Précision de la texture finale de sortie. Auto : 8 bits lorsque l'écran "
+"reçoit 8 bits, sinon 10 bits."
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
@@ -83,7 +83,7 @@ msgstr "Niveaux de sortie RVB"
 
 #. Setting description (General > Output > RGB Output Levels)
 msgid "Match the RGB range used by the display and GPU driver."
-msgstr "Appliquer la gamme RGB utilisée par l'écran et le pilote GPU."
+msgstr "Faire correspondre la plage RVB utilisée par l'écran et le pilote GPU."
 
 #. Choice (General > Output > RGB Output Levels)
 #. Setting name (Shortcuts > )
@@ -154,22 +154,26 @@ msgstr "16 bits"
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "CPU Queue"
-msgstr ""
+msgstr "File d'attente CPU"
 
 #. Setting description (General > Output > CPU Queue)
 msgid ""
 "Decoded pictures kept ready. More smooths over decoder hiccups but uses more "
 "memory."
 msgstr ""
+"Images décodées tenues prêtes. Une valeur plus élevée absorbe les à-coups du "
+"décodeur, mais utilise plus de mémoire."
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "GPU Queue"
-msgstr ""
+msgstr "File d'attente GPU"
 
 #. Setting description (General > Output > GPU Queue)
 msgid "Pictures Smooth Motion uploads ahead. More uses more video memory."
 msgstr ""
+"Images que Mouvement fluide envoie à l'avance. Une valeur plus élevée "
+"utilise plus de mémoire vidéo."
 
 #. Section heading (General)
 #. Setting name (General > Image Analysis)
@@ -178,32 +182,25 @@ msgid "Image Analysis"
 msgstr "Analyse d'image"
 
 #. Setting description (General > Image Analysis > Image Analysis)
-#, fuzzy
-#| msgid ""
-#| "Waveform, histogram, RGB parade, false color and a gray ramp. Samples "
-#| "before/after color mapping; excludes subtitles. SDR nits are nominal."
 msgid ""
 "Waveform, histogram, RGB parade, false color and gray ramp, before or after "
 "color mapping, without subtitles."
 msgstr ""
-"Oscilloscope, histogramme, parade RGB, fausses couleurs et mire de gris. "
-"Échantillonne avant/après le mapping des couleurs ; exclut les sous-titres. "
-"Les nits en SDR sont nominaux."
+"Forme d'onde, histogramme, parade RVB, fausses couleurs et rampe de gris, "
+"avant ou après la conversion des couleurs, sans sous-titres."
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
-#, fuzzy
-#| msgid "Statistics Over Bottom Bar"
 msgid "Statistics Over Top Bar"
-msgstr "Statistiques sur la bande inférieure"
+msgstr "Statistiques sur la bande supérieure"
 
 #. Setting description (General > Image Analysis > Statistics Over Top Bar)
-#, fuzzy
-#| msgid "Ctrl+J may reach down over the black bar below the picture."
 msgid ""
 "Ctrl+J may start in the black bar above the picture, at the top of the "
 "window."
-msgstr "Ctrl+J peut descendre sur la bande noire sous l'image."
+msgstr ""
+"Ctrl+J peut commencer dans la bande noire au-dessus de l'image, en haut de "
+"la fenêtre."
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
@@ -234,17 +231,12 @@ msgid "Switch Display Mode in Fullscreen"
 msgstr "Changer de mode d'affichage en plein écran"
 
 #. Setting description (General > Display Mode > Switch Display Mode in Fullscreen)
-#, fuzzy
-#| msgid ""
-#| "Uses the listed mode with the lowest refresh rate that is a whole "
-#| "multiple of the video frame rate. Applies to this display profile only."
 msgid ""
 "Uses the listed mode whose refresh rate is the lowest whole multiple of the "
 "frame rate. Only for this display."
 msgstr ""
-"Utilise le mode listé ayant le taux de rafraîchissement le plus bas qui soit "
-"un multiple entier de la fréquence d'images vidéo. S'applique uniquement à "
-"ce profil d'affichage."
+"Utilise le mode listé dont la fréquence de rafraîchissement est le plus "
+"petit multiple entier de la fréquence d'images. Uniquement pour cet écran."
 
 #. Setting name (General > Display Mode)
 msgid "Allowed Modes"
@@ -296,7 +288,7 @@ msgid ""
 "Red channel for uncovered borders and transparent pixels. RGB range: 0 to 1."
 msgstr ""
 "Canal rouge pour les bordures non couvertes et les pixels transparents. "
-"Plage RGB : 0 à 1."
+"Plage RVB : 0 à 1."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
@@ -309,7 +301,7 @@ msgid ""
 "1."
 msgstr ""
 "Canal vert pour les bordures non couvertes et les pixels transparents. Plage "
-"RGB : 0 à 1."
+"RVB : 0 à 1."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
@@ -321,7 +313,7 @@ msgid ""
 "Blue channel for uncovered borders and transparent pixels. RGB range: 0 to 1."
 msgstr ""
 "Canal bleu pour les bordures non couvertes et les pixels transparents. Plage "
-"RGB : 0 à 1."
+"RVB : 0 à 1."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
@@ -359,6 +351,8 @@ msgid ""
 "Skips clearing the borders around the picture. Old pixels may remain there. "
 "Default: Off."
 msgstr ""
+"Ne vide pas les bordures autour de l'image. D'anciens pixels peuvent y "
+"rester. Par défaut : désactivé."
 
 #. Choice (General > Background & Transparency > Skip Target Clearing)
 #. Choice (General > Background & Transparency > Blend Against Tiles)
@@ -479,38 +473,40 @@ msgstr ""
 #. Section heading (General)
 #. Setting name (Shortcuts > )
 msgid "Diagnostics"
-msgstr ""
+msgstr "Diagnostic"
 
 #. Setting name (General > Diagnostics)
 msgid "Diagnostic Log"
-msgstr ""
+msgstr "Journal de diagnostic"
 
 #. Setting description (General > Diagnostics > Diagnostic Log)
 msgid ""
 "Records the next start of the player for a bug report, then turns itself off."
 msgstr ""
+"Enregistre le prochain démarrage du lecteur pour un rapport de bug, puis se "
+"désactive."
 
 #. Setting name (General > Diagnostics)
 msgid "Save Report"
-msgstr ""
+msgstr "Enregistrer le rapport"
 
 #. Setting description (General > Diagnostics > Save Report)
 msgid "Saves a report for a bug report on the desktop."
-msgstr ""
+msgstr "Enregistre un rapport de bug sur le bureau."
 
 #. Button (General > Diagnostics > Save Report)
 msgid "Save"
-msgstr ""
+msgstr "Enregistrer"
 
 #. Section heading (General)
 msgid "Menu Appearance"
 msgstr "Apparence des menus"
 
 #. Section description (General > Menu Appearance)
-#, fuzzy
-#| msgid "Colours of this settings window. Applies immediately."
 msgid "Look and behaviour of this settings window. Applies immediately."
-msgstr "Couleurs de cette fenêtre de paramètres. S'applique immédiatement."
+msgstr ""
+"Apparence et comportement de cette fenêtre de paramètres. S'applique "
+"immédiatement."
 
 #. Setting name (General > Menu Appearance)
 msgid "Theme"
@@ -538,7 +534,7 @@ msgstr "Clair"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Night Rose"
-msgstr ""
+msgstr "Rose de nuit"
 
 #. Setting name (General > Menu Appearance)
 msgid "Accent Color"
@@ -574,49 +570,45 @@ msgstr "Windows"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Theme Accent"
-msgstr ""
+msgstr "Accent du thème"
 
 #. Setting name (General > Menu Appearance)
-#, fuzzy
-#| msgid "Background"
 msgid "Window Background"
-msgstr "Arrière-plan"
+msgstr "Fond de la fenêtre"
 
 #. Setting description (General > Menu Appearance > Window Background)
 msgid "Background across the entire settings window."
-msgstr ""
+msgstr "Fond de toute la fenêtre de paramètres."
 
 #. Button (General > Menu Appearance > Window Background)
 #. Button (General > Menu Appearance > Menu Text)
 #. Button (General > Menu Appearance > Menu Highlights)
 msgid "Choose Color…"
-msgstr ""
+msgstr "Choisir une couleur…"
 
 #. Setting name (General > Menu Appearance)
 msgid "Menu Text"
-msgstr ""
+msgstr "Texte du menu"
 
 #. Setting description (General > Menu Appearance > Menu Text)
 msgid "Text color for the settings menu."
-msgstr ""
+msgstr "Couleur du texte du menu de paramètres."
 
 #. Setting name (General > Menu Appearance)
 msgid "Menu Highlights"
-msgstr ""
+msgstr "Surbrillance du menu"
 
 #. Setting description (General > Menu Appearance > Menu Highlights)
 msgid "Color of active icons, tabs, switches and focus."
-msgstr ""
+msgstr "Couleur des icônes, onglets, interrupteurs et du focus actifs."
 
 #. Setting name (General > Menu Appearance)
-#, fuzzy
-#| msgid "Custom Filters"
 msgid "Custom Colors"
-msgstr "Filtres personnalisés"
+msgstr "Couleurs personnalisées"
 
 #. Button (General > Menu Appearance > Custom Colors)
 msgid "Use Theme Colors"
-msgstr ""
+msgstr "Utiliser les couleurs du thème"
 
 #. Setting name (General > Menu Appearance)
 msgid "Language"
@@ -642,21 +634,23 @@ msgstr "Anglais"
 
 #. Setting name (General > Menu Appearance)
 msgid "Remember Last Page"
-msgstr ""
+msgstr "Mémoriser la dernière page"
 
 #. Setting description (General > Menu Appearance > Remember Last Page)
 msgid "Opens this window on the page you left."
-msgstr ""
+msgstr "Ouvre cette fenêtre sur la page que vous avez quittée."
 
 #. Setting name (General > Menu Appearance)
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Afficher la barre latérale"
 
 #. Setting description (General > Menu Appearance > Show Sidebar)
 msgid ""
 "Show page shortcuts beside the settings. All pages are also available from "
 "the page menu."
 msgstr ""
+"Affiche des raccourcis vers les pages à côté des paramètres. Toutes les "
+"pages sont aussi accessibles depuis le menu des pages."
 
 #. Category
 #. Category heading
@@ -821,7 +815,7 @@ msgstr "Dithering"
 
 #. Setting description (Processing > Dithering > Algorithm)
 msgid "Error diffusion costs more GPU time."
-msgstr ""
+msgstr "La diffusion d'erreur demande plus de temps GPU."
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
@@ -841,52 +835,52 @@ msgstr "Dithering aléatoire"
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Simple"
-msgstr ""
+msgstr "Diffusion d'erreur : simple"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: False Floyd-Steinberg"
-msgstr ""
+msgstr "Diffusion d'erreur : faux Floyd-Steinberg"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Sierra Lite"
-msgstr ""
+msgstr "Diffusion d'erreur : Sierra Lite"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Floyd-Steinberg"
-msgstr ""
+msgstr "Diffusion d'erreur : Floyd-Steinberg"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Atkinson"
-msgstr ""
+msgstr "Diffusion d'erreur : Atkinson"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Jarvis-Judice-Ninke"
-msgstr ""
+msgstr "Diffusion d'erreur : Jarvis-Judice-Ninke"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Stucki"
-msgstr ""
+msgstr "Diffusion d'erreur : Stucki"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Burkes"
-msgstr ""
+msgstr "Diffusion d'erreur : Burkes"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Sierra 2"
-msgstr ""
+msgstr "Diffusion d'erreur : Sierra 2"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Sierra 3"
-msgstr ""
+msgstr "Diffusion d'erreur : Sierra 3"
 
 #. Setting name (Processing > Dithering)
 #. Setting name (Shortcuts > )
@@ -907,28 +901,30 @@ msgstr "Détection et zoom"
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Vertical Image Position"
-msgstr ""
+msgstr "Position verticale de l'image"
 
 #. Setting description (Processing > Detection & Zoom > Vertical Image Position)
 msgid ""
 "Aligns the image to the top or bottom. With Protect Burned-in Subtitles, "
 "subtitles in the bars stay visible."
 msgstr ""
+"Aligne l'image en haut ou en bas. Avec « Protéger les sous-titres incrustés "
+"», les sous-titres dans les bandes restent visibles."
 
 #. Choice (Processing > Detection & Zoom > Vertical Image Position)
 #. Setting name (Shortcuts > )
 msgid "Center"
-msgstr ""
+msgstr "Centre"
 
 #. Choice (Processing > Detection & Zoom > Vertical Image Position)
 #. Setting name (Shortcuts > )
 msgid "Bottom"
-msgstr ""
+msgstr "Bas"
 
 #. Choice (Processing > Detection & Zoom > Vertical Image Position)
 #. Setting name (Shortcuts > )
 msgid "Top"
-msgstr ""
+msgstr "Haut"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -955,11 +951,13 @@ msgstr ""
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Follow Changing Black Bars"
-msgstr ""
+msgstr "Suivre les bandes noires changeantes"
 
 #. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
 msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
 msgstr ""
+"Rogne à nouveau quand les bandes reviennent pendant la vidéo (films IMAX, "
+"cinématiques)."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -1030,19 +1028,21 @@ msgstr "Filtres personnalisés"
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "RTX Video Super Resolution"
-msgstr ""
+msgstr "RTX Video Super Resolution"
 
 #. Setting description (Scaling > Filters > RTX Video Super Resolution)
 msgid ""
 "Request AI upscaling through the NVIDIA driver. Requires Super Resolution "
 "enabled in the NVIDIA app."
 msgstr ""
+"Demande une mise à l'échelle par IA via le pilote NVIDIA. Nécessite Super "
+"Resolution activé dans l'application NVIDIA."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Image Upscaler"
-msgstr "Mise à l'échelle de l'image (agrandissement)"
+msgstr "Agrandissement de l'image"
 
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
@@ -1135,7 +1135,7 @@ msgstr "Version très nette d'ewa_lanczos, avec anti-ringing (très lent)"
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Image Downscaler"
-msgstr "Mise à l'échelle de l'image (réduction)"
+msgstr "Réduction de l'image"
 
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
@@ -1177,7 +1177,7 @@ msgstr "Spline cubique de Mitchell-Netravali"
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Plane Upscaler (Chroma / Alpha)"
-msgstr "Mise à l'échelle de plan (Chroma / Alpha)"
+msgstr "Agrandissement de plan (Chroma / Alpha)"
 
 #. Setting description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Reconstruct subsampled chroma or alpha planes before image scaling."
@@ -1194,7 +1194,7 @@ msgstr "Utiliser le filtre de mise à l'échelle d'image correspondant."
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Plane Downscaler (Chroma / Alpha)"
-msgstr "Réduction d'échelle de plan (Chroma / Alpha)"
+msgstr "Réduction de plan (Chroma / Alpha)"
 
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
@@ -1205,171 +1205,192 @@ msgstr ""
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Frame Mixer"
-msgstr ""
+msgstr "Mélangeur d'images"
 
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
 "Temporal filter used by Smooth Motion. It combines frames rather than adding "
 "image detail."
 msgstr ""
+"Filtre temporel utilisé par Mouvement fluide. Il combine des images au lieu "
+"d'ajouter des détails."
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 msgid "Disable frame mixing, show nearest frame to target PTS"
 msgstr ""
+"Désactive le mélange d'images, affiche l'image la plus proche du PTS cible"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr ""
+"Suréchantillonnage, mélange uniquement les images de transition en "
+"conservant les FPS"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Hermite-weighted frame mixing"
-msgstr ""
+msgstr "Mélange d'images pondéré par Hermite"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Linear frame mixing"
-msgstr ""
+msgstr "Mélange d'images linéaire"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Cubic B-spline frame mixing"
-msgstr ""
+msgstr "Mélange d'images par B-spline cubique"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Clamped Mitchell spline frame mixing"
-msgstr ""
+msgstr "Mélange d'images par spline de Mitchell bornée"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "Global Anti-Ringing"
-msgstr ""
+msgstr "Anti-ringing global"
 
 #. Setting description (Scaling > Filters > Global Anti-Ringing)
 msgid "Suppress overshoot around edges."
-msgstr ""
+msgstr "Supprime le dépassement autour des contours."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "Enable Smooth Motion"
-msgstr ""
+msgstr "Activer Mouvement fluide"
 
 #. Setting description (Scaling > Filters > Enable Smooth Motion)
 msgid ""
 "Blend video frames to reduce judder when video and display refresh rates "
 "differ."
 msgstr ""
+"Mélange les images vidéo pour réduire les saccades quand les fréquences de "
+"la vidéo et de l'écran diffèrent."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "Present in Advance"
-msgstr ""
+msgstr "Présenter à l'avance"
 
 #. Setting description (Scaling > Filters > Present in Advance)
 msgid ""
 "Pictures handed to the display ahead of time. More absorbs render peaks but "
 "adds latency. Automatic adds more only after late pictures."
 msgstr ""
+"Images transmises à l'écran à l'avance. Une valeur plus élevée absorbe les "
+"pics de rendu, mais ajoute de la latence. Automatique n'en ajoute qu'après "
+"des images en retard."
 
 #. Choice (Scaling > Filters > Present in Advance)
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Automatic"
-msgstr ""
+msgstr "Automatique"
 
 #. Choice (Scaling > Filters > Present in Advance)
 #. Setting name (Shortcuts > )
 msgid "1 Refresh"
-msgstr ""
+msgstr "1 rafraîchissement"
 
 #. Choice (Scaling > Filters > Present in Advance)
 #. Setting name (Shortcuts > )
 msgid "2 Refreshes"
-msgstr ""
+msgstr "2 rafraîchissements"
 
 #. Choice (Scaling > Filters > Present in Advance)
 #. Setting name (Shortcuts > )
 msgid "3 Refreshes"
-msgstr ""
+msgstr "3 rafraîchissements"
 
 #. Choice (Scaling > Filters > Present in Advance)
 #. Setting name (Shortcuts > )
 msgid "4 Refreshes"
-msgstr ""
+msgstr "4 rafraîchissements"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "Oversample Threshold"
-msgstr ""
+msgstr "Seuil de suréchantillonnage"
 
 #. Setting description (Scaling > Filters > Oversample Threshold)
 msgid ""
 "Shows a whole picture instead of a blend when the other would cover less "
 "than this share of a refresh. Fewer double edges; 0 always blends."
 msgstr ""
+"Affiche une image entière au lieu d'un mélange quand l'autre couvrirait "
+"moins que cette part d'un rafraîchissement. Moins de doubles contours ; 0 "
+"mélange toujours."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "Skip Downscale Anti-Aliasing"
-msgstr ""
+msgstr "Ignorer l'anticrénelage à la réduction"
 
 #. Setting description (Scaling > Filters > Skip Downscale Anti-Aliasing)
 msgid ""
 "Faster downscaling without anti-aliasing. Can cause moire and jagged edges. "
 "Default: Off."
 msgstr ""
+"Réduction plus rapide sans anticrénelage. Peut causer du moiré et des "
+"contours crénelés. Par défaut : désactivé."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "Preserve Frame Mixer Cache"
-msgstr ""
+msgstr "Conserver le cache du mélangeur"
 
 #. Setting description (Scaling > Filters > Preserve Frame Mixer Cache)
 msgid ""
 "Reuses mixed frames after resizing or setting changes. Smoother transitions, "
 "but briefly older quality. Default: Off."
 msgstr ""
+"Réutilise les images mélangées après un redimensionnement ou un changement "
+"de réglage. Transitions plus douces, mais qualité brièvement plus ancienne. "
+"Par défaut : désactivé."
 
 #. Section heading (Scaling)
 msgid "Custom Filter Role"
-msgstr ""
+msgstr "Rôle du filtre personnalisé"
 
 #. Section description (Scaling > Custom Filter Role)
 msgid "The custom filter settings below apply to the selected scaler role."
 msgstr ""
+"Les réglages du filtre personnalisé ci-dessous s'appliquent au rôle de mise "
+"à l'échelle sélectionné."
 
 #. Setting name (Scaling > Custom Filter Role)
 msgid "Role"
-msgstr ""
+msgstr "Rôle"
 
 #. Setting description (Scaling > Custom Filter Role > Role)
 msgid "Scaler role whose custom filter is edited."
-msgstr ""
+msgstr "Rôle de mise à l'échelle dont le filtre personnalisé est modifié."
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Custom: Image Upscaler"
-msgstr ""
+msgstr "Personnalisé : agrandissement de l'image"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Enable Custom Settings"
-msgstr ""
+msgstr "Activer les réglages personnalisés"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Enable Custom Settings)
 #. Setting description (Scaling > Custom: Image Downscaler > Enable Custom Settings)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Enable Custom Settings)
 msgid "Use custom filter settings based on the starting filter."
 msgstr ""
+"Utilise des réglages de filtre personnalisés basés sur le filtre de départ."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Starting Filter"
-msgstr ""
+msgstr "Filtre de départ"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Starting Filter)
 #. Setting description (Scaling > Custom: Image Downscaler > Starting Filter)
@@ -1378,30 +1399,33 @@ msgid ""
 "Base preset for this custom filter. Its values are inherited until you "
 "change a parameter."
 msgstr ""
+"Préréglage de base pour ce filtre personnalisé. Ses valeurs sont reprises "
+"jusqu'à ce que vous modifiiez un paramètre."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Kernel"
-msgstr ""
+msgstr "Noyau"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Kernel)
 #. Setting description (Scaling > Custom: Image Downscaler > Kernel)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Kernel)
 msgid "Reconstruction function. Auto inherits the starting filter's kernel."
-msgstr ""
+msgstr "Fonction de reconstruction. Auto reprend le noyau du filtre de départ."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Window"
-msgstr ""
+msgstr "Fenêtre"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Window)
 #. Setting description (Scaling > Custom: Image Downscaler > Window)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Window)
 msgid "Window applied to the kernel. Auto inherits it; None removes windowing."
 msgstr ""
+"Fenêtre appliquée au noyau. Auto la reprend ; Aucune supprime le fenêtrage."
 
 #. Setting description (Scaling > Custom: Image Upscaler > Radius)
 #. Setting description (Scaling > Custom: Image Downscaler > Radius)
@@ -1410,12 +1434,14 @@ msgid ""
 "Kernel support radius. Available only for resizable kernels; larger radii "
 "sample more pixels."
 msgstr ""
+"Rayon de support du noyau. Disponible uniquement pour les noyaux "
+"redimensionnables ; un rayon plus grand échantillonne plus de pixels."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Clamp"
-msgstr ""
+msgstr "Bornage"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Clamp)
 #. Setting description (Scaling > Custom: Image Downscaler > Clamp)
@@ -1424,12 +1450,14 @@ msgid ""
 "Suppress negative filter weights to reduce ringing. Higher values soften the "
 "result."
 msgstr ""
+"Supprime les poids de filtre négatifs pour réduire le ringing. Des valeurs "
+"plus élevées adoucissent le résultat."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Blur"
-msgstr ""
+msgstr "Flou"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Blur)
 #. Setting description (Scaling > Custom: Image Downscaler > Blur)
@@ -1438,24 +1466,26 @@ msgid ""
 "Filter width multiplier. Below 1 sharpens, above 1 softens; 0 uses the "
 "filter default."
 msgstr ""
+"Multiplicateur de largeur du filtre. En dessous de 1, plus net ; au-dessus "
+"de 1, plus doux ; 0 utilise la valeur par défaut du filtre."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Taper"
-msgstr ""
+msgstr "Aplatissement"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Taper)
 #. Setting description (Scaling > Custom: Image Downscaler > Taper)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Taper)
 msgid "Flatten the center of the reconstruction kernel."
-msgstr ""
+msgstr "Aplatit le centre du noyau de reconstruction."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Anti-Ringing"
-msgstr ""
+msgstr "Anti-ringing"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Anti-Ringing)
 #. Setting description (Scaling > Custom: Image Downscaler > Anti-Ringing)
@@ -1464,12 +1494,14 @@ msgid ""
 "Suppress overshoot for this filter. Zero inherits the global anti-ringing "
 "strength."
 msgstr ""
+"Supprime le dépassement pour ce filtre. Zéro reprend l'intensité "
+"anti-ringing globale."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Kernel Parameter 1"
-msgstr ""
+msgstr "Paramètre de noyau 1"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Kernel Parameter 1)
 #. Setting description (Scaling > Custom: Image Downscaler > Kernel Parameter 1)
@@ -1478,12 +1510,14 @@ msgid ""
 "First kernel-specific parameter. Available only when the selected kernel "
 "supports it."
 msgstr ""
+"Premier paramètre propre au noyau. Disponible uniquement si le noyau "
+"sélectionné le prend en charge."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Kernel Parameter 2"
-msgstr ""
+msgstr "Paramètre de noyau 2"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Kernel Parameter 2)
 #. Setting description (Scaling > Custom: Image Downscaler > Kernel Parameter 2)
@@ -1492,12 +1526,14 @@ msgid ""
 "Second kernel-specific parameter. Available only when the selected kernel "
 "supports it."
 msgstr ""
+"Second paramètre propre au noyau. Disponible uniquement si le noyau "
+"sélectionné le prend en charge."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Window Parameter 1"
-msgstr ""
+msgstr "Paramètre de fenêtre 1"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Window Parameter 1)
 #. Setting description (Scaling > Custom: Image Downscaler > Window Parameter 1)
@@ -1506,12 +1542,14 @@ msgid ""
 "First window-specific parameter. Available only when the selected window "
 "supports it."
 msgstr ""
+"Premier paramètre propre à la fenêtre. Disponible uniquement si la fenêtre "
+"sélectionnée le prend en charge."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Window Parameter 2"
-msgstr ""
+msgstr "Paramètre de fenêtre 2"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Window Parameter 2)
 #. Setting description (Scaling > Custom: Image Downscaler > Window Parameter 2)
@@ -1520,12 +1558,14 @@ msgid ""
 "Second window-specific parameter. Available only when the selected window "
 "supports it."
 msgstr ""
+"Second paramètre propre à la fenêtre. Disponible uniquement si la fenêtre "
+"sélectionnée le prend en charge."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Polar (EWA)"
-msgstr ""
+msgstr "Polaire (EWA)"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Polar (EWA))
 #. Setting description (Scaling > Custom: Image Downscaler > Polar (EWA))
@@ -1533,328 +1573,341 @@ msgstr ""
 msgid ""
 "Use a two-dimensional EWA filter. Frame mixers always remain one-dimensional."
 msgstr ""
+"Utilise un filtre EWA bidimensionnel. Les mélangeurs d'images restent "
+"toujours unidimensionnels."
 
 #. Choice (Scaling > Custom: Image Upscaler > Polar (EWA))
 #. Choice (Scaling > Custom: Image Downscaler > Polar (EWA))
 #. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Polar (EWA))
 msgid "Inherit Starting Filter"
-msgstr ""
+msgstr "Reprendre le filtre de départ"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Custom: Image Downscaler"
-msgstr ""
+msgstr "Personnalisé : réduction de l'image"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Custom: Plane Upscaler (Chroma / Alpha)"
-msgstr ""
+msgstr "Personnalisé : agrandissement de plan (Chroma / Alpha)"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Custom: Plane Downscaler (Chroma / Alpha)"
-msgstr ""
+msgstr "Personnalisé : réduction de plan (Chroma / Alpha)"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Custom: Frame Mixer"
-msgstr ""
+msgstr "Personnalisé : mélangeur d'images"
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "Color"
-msgstr ""
+msgstr "Couleur"
 
 #. Category description
 msgid "Picture controls and display calibration."
-msgstr ""
+msgstr "Réglages de l'image et calibration de l'écran."
 
 #. Tab (Color)
 #. Section heading (Color)
 #. Setting name (Shortcuts > )
 msgid "Picture Controls"
-msgstr ""
+msgstr "Réglages de l'image"
 
 #. Tab (Color)
 msgid "Calibration"
-msgstr ""
+msgstr "Calibration"
 
 #. Setting name (Color > Picture Controls)
 #. Setting name (Shortcuts > )
 msgid "Enable Color Adjustment"
-msgstr ""
+msgstr "Activer le réglage des couleurs"
 
 #. Setting description (Color > Picture Controls > Enable Color Adjustment)
 msgid ""
 "Enable the picture controls in this section. Neutral values preserve the "
 "original image."
 msgstr ""
+"Active les réglages d'image de cette section. Les valeurs neutres conservent "
+"l'image d'origine."
 
 #. Setting name (Color > Picture Controls)
 #. Setting name (Shortcuts > )
 msgid "Brightness"
-msgstr ""
+msgstr "Luminosité"
 
 #. Setting description (Color > Picture Controls > Brightness)
 msgid "Offset the picture's brightness. 0 preserves the original level."
-msgstr ""
+msgstr "Décale la luminosité de l'image. 0 conserve le niveau d'origine."
 
 #. Setting name (Color > Picture Controls)
 #. Setting name (HDR > Shadows)
 #. Setting name (HDR > Midtones)
 msgid "Contrast"
-msgstr ""
+msgstr "Contraste"
 
 #. Setting description (Color > Picture Controls > Contrast)
 msgid "Scale the spread between dark and bright values. 1 is unchanged."
 msgstr ""
+"Modifie l'écart entre les valeurs sombres et claires. 1 ne change rien."
 
 #. Setting name (Color > Picture Controls)
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (HDR > Shadows)
 msgid "Saturation"
-msgstr ""
+msgstr "Saturation"
 
 #. Setting description (Color > Picture Controls > Saturation)
 msgid ""
 "Scale color intensity. 0 removes color; 1 preserves the original saturation."
 msgstr ""
+"Modifie l'intensité des couleurs. 0 supprime la couleur ; 1 conserve la "
+"saturation d'origine."
 
 #. Setting name (Color > Picture Controls)
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Gamma"
-msgstr ""
+msgstr "Gamma"
 
 #. Setting description (Color > Picture Controls > Gamma)
 msgid "Change the picture's tonal response. 1 preserves the original gamma."
-msgstr ""
+msgstr "Modifie la réponse tonale de l'image. 1 conserve le gamma d'origine."
 
 #. Setting name (Color > Picture Controls)
 #. Setting name (Shortcuts > )
 msgid "Hue (degrees)"
-msgstr ""
+msgstr "Teinte (degrés)"
 
 #. Setting description (Color > Picture Controls > Hue (degrees))
 msgid "Rotate chroma hue. 0 preserves the original colors."
-msgstr ""
+msgstr "Fait tourner la teinte. 0 conserve les couleurs d'origine."
 
 #. Setting name (Color > Picture Controls)
 #. Setting name (Shortcuts > )
 msgid "Temperature (K)"
-msgstr ""
+msgstr "Température (K)"
 
 #. Setting description (Color > Picture Controls > Temperature (K))
 msgid ""
 "Adjust white balance from warm to neutral. 6500 K preserves the original "
 "white balance."
 msgstr ""
+"Règle la balance des blancs de chaud à neutre. 6500 K conserve la balance "
+"des blancs d'origine."
 
 #. Section heading (Color)
 #. Section heading (Profiles)
 #. Setting name (Profiles > Display)
 msgid "Display"
-msgstr ""
+msgstr "Écran"
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
-#, fuzzy
-#| msgid "Display Mode"
 msgid "Display Gamut"
-msgstr "Mode d'affichage"
+msgstr "Gamut de l'écran"
 
 #. Setting description (Color > Display > Display Gamut)
 msgid ""
 "For a wide-gamut display in its native mode, e.g. P3-D65. Keeps colours from "
 "looking oversaturated."
 msgstr ""
+"Pour un écran à large gamut dans son mode natif, ex. P3-D65. Évite des "
+"couleurs sursaturées."
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
 msgid "BT.709"
-msgstr ""
+msgstr "BT.709"
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
 msgid "SMPTE C"
-msgstr ""
+msgstr "SMPTE C"
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
 msgid "EBU / PAL"
-msgstr ""
+msgstr "EBU / PAL"
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
 msgid "BT.2020"
-msgstr ""
+msgstr "BT.2020"
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
 msgid "DCI-P3 (DCI white)"
-msgstr ""
+msgstr "DCI-P3 (blanc DCI)"
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
-#, fuzzy
-#| msgid "Display Mode"
 msgid "P3-D65 (Display P3)"
-msgstr "Mode d'affichage"
+msgstr "P3-D65 (Display P3)"
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
-#, fuzzy
-#| msgid "Display Mode"
 msgid "Display Gamma"
-msgstr "Mode d'affichage"
+msgstr "Gamma de l'écran"
 
 #. Setting description (Color > Display > Display Gamma)
 msgid ""
 "How the display decodes the signal, e.g. 2.4 for many TVs. Used when HDR is "
 "tone mapped to SDR and by SDR Gamma Processing."
 msgstr ""
+"Comment l'écran décode le signal, ex. 2,4 pour beaucoup de téléviseurs. "
+"Utilisé quand le HDR est converti en SDR et par le traitement gamma SDR."
 
 #. Choice (Color > Display > Display Gamma)
 #. Setting name (Shortcuts > )
 msgid "Auto"
-msgstr ""
+msgstr "Auto"
 
 #. Choice (Color > Display > Display Gamma)
 #. Setting name (Shortcuts > )
 msgid "BT.1886"
-msgstr ""
+msgstr "BT.1886"
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
-#, fuzzy
-#| msgid "Display Mode"
 msgid "Display Contrast"
-msgstr "Mode d'affichage"
+msgstr "Contraste de l'écran"
 
 #. Setting description (Color > Display > Display Contrast)
 msgid ""
 "For BT.1886: the display's measured contrast, e.g. 1000 for 1000:1. 0 means "
 "infinite (OLED), where BT.1886 equals 2.40."
 msgstr ""
+"Pour BT.1886 : le contraste mesuré de l'écran, ex. 1000 pour 1000:1. 0 "
+"signifie infini (OLED), BT.1886 vaut alors 2,40."
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
-#, fuzzy
-#| msgid "Processing"
 msgid "SDR Gamma Processing"
-msgstr "Traitement"
+msgstr "Traitement gamma SDR"
 
 #. Setting description (Color > Display > SDR Gamma Processing)
 msgid ""
 "Off leaves SDR as it is. Otherwise SDR looks like this gamma on the display."
 msgstr ""
+"Désactivé laisse le SDR tel quel. Sinon, le SDR apparaît comme avec ce gamma "
+"sur l'écran."
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
-#, fuzzy
-#| msgid "Processing"
 msgid "HDR to SDR Gamma Processing"
-msgstr "Traitement"
+msgstr "Traitement gamma HDR vers SDR"
 
 #. Setting description (Color > Display > HDR to SDR Gamma Processing)
 msgid ""
 "HDR on an SDR display: Off leaves it as tone mapped, otherwise it looks like "
 "this gamma."
 msgstr ""
+"HDR sur un écran SDR : Désactivé le laisse tel que converti, sinon il "
+"apparaît comme avec ce gamma."
 
 #. Choice (Color > Display > HDR to SDR Gamma Processing)
 #. Setting name (Shortcuts > )
 msgid "Like SDR"
-msgstr ""
+msgstr "Comme le SDR"
 
 #. Section heading (Color)
 #. Setting name (Shortcuts > )
 msgid "ICC Profile"
-msgstr ""
+msgstr "Profil ICC"
 
 #. Setting name (Color > ICC Profile)
 msgid "ICC Profile File"
-msgstr ""
+msgstr "Fichier de profil ICC"
 
 #. Setting description (Color > ICC Profile > ICC Profile File)
 msgid ""
 "Select the display's ICC or ICM color profile before enabling ICC correction."
 msgstr ""
+"Sélectionnez le profil couleur ICC ou ICM de l'écran avant d'activer la "
+"correction ICC."
 
 #. Button (Color > ICC Profile > ICC Profile File)
 #. Button (Color > 3D LUT > LUT File)
 #. Button (Color > HDR 3D LUT > HDR LUT File)
 msgid "Browse…"
-msgstr ""
+msgstr "Parcourir…"
 
 #. Setting name (Color > ICC Profile)
 #. Setting name (Shortcuts > )
 msgid "Enable ICC Profile"
-msgstr ""
+msgstr "Activer le profil ICC"
 
 #. Setting description (Color > ICC Profile > Enable ICC Profile)
 msgid "Apply color correction from the selected display profile."
-msgstr ""
+msgstr "Applique la correction des couleurs du profil d'écran sélectionné."
 
 #. Setting name (Color > ICC Profile)
 #. Setting name (Shortcuts > )
 msgid "ICC Rendering Intent"
-msgstr ""
+msgstr "Intention de rendu ICC"
 
 #. Setting description (Color > ICC Profile > ICC Rendering Intent)
 msgid "Choose how the ICC profile maps colors into the display's gamut."
 msgstr ""
+"Choisit comment le profil ICC convertit les couleurs dans le gamut de "
+"l'écran."
 
 #. Choice (Color > ICC Profile > ICC Rendering Intent)
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Relative Colorimetric"
-msgstr ""
+msgstr "Colorimétrique relative"
 
 #. Choice (Color > ICC Profile > ICC Rendering Intent)
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Perceptual"
-msgstr ""
+msgstr "Perceptuelle"
 
 #. Section heading (Color)
 #. Setting name (Shortcuts > )
 msgid "3D LUT"
-msgstr ""
+msgstr "LUT 3D"
 
 #. Setting name (Color > 3D LUT)
 msgid "LUT File"
-msgstr ""
+msgstr "Fichier LUT"
 
 #. Setting description (Color > 3D LUT > LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
-msgstr ""
+msgstr "Sélectionnez une LUT 3D .cube avant d'activer le traitement LUT."
 
 #. Setting name (Color > 3D LUT)
 #. Setting name (Shortcuts > )
 msgid "Enable 3D LUT"
-msgstr ""
+msgstr "Activer la LUT 3D"
 
 #. Setting description (Color > 3D LUT > Enable 3D LUT)
 msgid "Apply the selected 3D LUT at the stage selected by LUT Type."
-msgstr ""
+msgstr "Applique la LUT 3D sélectionnée à l'étape choisie par Type de LUT."
 
 #. Setting name (Color > 3D LUT)
 #. Setting name (Shortcuts > )
 msgid "LUT from Video Folder"
-msgstr ""
+msgstr "LUT du dossier de la vidéo"
 
 #. Setting description (Color > 3D LUT > LUT from Video Folder)
 msgid ""
 "Uses a .cube file next to the video: first one named like the video, else "
 "the folder's only one. Otherwise the LUT above."
 msgstr ""
+"Utilise un fichier .cube à côté de la vidéo : d'abord celui nommé comme la "
+"vidéo, sinon le seul du dossier. Sinon la LUT ci-dessus."
 
 #. Setting name (Color > 3D LUT)
 #. Setting name (Shortcuts > )
 msgid "LUT Type"
-msgstr ""
+msgstr "Type de LUT"
 
 #. Setting description (Color > 3D LUT > LUT Type)
 msgid ""
@@ -1862,788 +1915,866 @@ msgid ""
 "Conversion replaces color conversion, tone mapping and ICC. Must match the "
 "LUT."
 msgstr ""
+"Par défaut conserve la LUT de calibration SDR. Normalisé utilise du RVB en "
+"lumière linéaire ; Conversion remplace la conversion des couleurs, le tone "
+"mapping et l'ICC. Doit correspondre à la LUT."
 
 #. Choice (Color > 3D LUT > LUT Type)
 #. Setting name (Shortcuts > )
 msgid "Default (SDR Calibration)"
-msgstr ""
+msgstr "Par défaut (calibration SDR)"
 
 #. Choice (Color > 3D LUT > LUT Type)
 #. Setting name (Shortcuts > )
 msgid "Unknown"
-msgstr ""
+msgstr "Inconnu"
 
 #. Choice (Color > 3D LUT > LUT Type)
 #. Setting name (Shortcuts > )
 msgid "Native"
-msgstr ""
+msgstr "Natif"
 
 #. Choice (Color > 3D LUT > LUT Type)
 #. Setting name (Shortcuts > )
 msgid "Normalized"
-msgstr ""
+msgstr "Normalisé"
 
 #. Choice (Color > 3D LUT > LUT Type)
 #. Setting name (Shortcuts > )
 msgid "Conversion"
-msgstr ""
+msgstr "Conversion"
 
 #. Section heading (Color)
 #. Setting name (Shortcuts > )
 msgid "HDR 3D LUT"
-msgstr ""
+msgstr "LUT 3D HDR"
 
 #. Setting name (Color > HDR 3D LUT)
 msgid "HDR LUT File"
-msgstr ""
+msgstr "Fichier LUT HDR"
 
 #. Setting name (Color > HDR 3D LUT)
 msgid "Enable HDR 3D LUT"
-msgstr ""
+msgstr "Activer la LUT 3D HDR"
 
 #. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
 msgid ""
 "For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
 "above applies to SDR output."
 msgstr ""
+"Pour la sortie HDR de Windows : appliquée au signal final PQ BT.2020. La LUT "
+"3D ci-dessus s'applique à la sortie SDR."
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "HDR"
-msgstr ""
+msgstr "HDR"
 
 #. Category description
 msgid "HDR output, tone mapping, gamut mapping and tonal zones."
-msgstr ""
+msgstr "Sortie HDR, tone mapping, gamut mapping et zones tonales."
 
 #. Tab (HDR)
 msgid "Output & Peak Detection"
-msgstr ""
+msgstr "Sortie et détection du pic"
 
 #. Tab (HDR)
 msgid "Tone Mapping"
-msgstr ""
+msgstr "Tone mapping"
 
 #. Tab (HDR)
 msgid "Gamut Mapping"
-msgstr ""
+msgstr "Gamut mapping"
 
 #. Tab (HDR)
 msgid "Tone Controls"
-msgstr ""
+msgstr "Réglages tonals"
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "HDR Output"
-msgstr ""
+msgstr "Sortie HDR"
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "HDR Mode"
-msgstr ""
+msgstr "Mode HDR"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
 "Pass HDR to the display; keep HDR but roll off highlights above the "
 "display's peak, for screens without own tone mapping; or tone map to SDR."
 msgstr ""
+"Transmet le HDR à l'écran ; garde le HDR mais adoucit les hautes lumières "
+"au-delà du pic de l'écran, pour les écrans sans tone mapping propre ; ou "
+"convertit en SDR."
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
 msgid "Passthrough HDR to Display"
-msgstr ""
+msgstr "Transmettre le HDR à l'écran"
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
 msgid "Tone Map HDR to Display Peak"
-msgstr ""
+msgstr "Tone mapping HDR vers le pic de l'écran"
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
 msgid "Tone Map HDR to SDR"
-msgstr ""
+msgstr "Tone mapping HDR vers SDR"
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "Switch Windows HDR"
-msgstr ""
+msgstr "Basculer le HDR de Windows"
 
 #. Setting description (HDR > HDR Output > Switch Windows HDR)
 msgid "Turns Windows HDR on or off for playback and restores it afterwards."
 msgstr ""
+"Active ou désactive le HDR de Windows pour la lecture et le rétablit ensuite."
 
 #. Choice (HDR > HDR Output > Switch Windows HDR)
 #. Setting name (Shortcuts > )
 msgid "Do Not Change"
-msgstr ""
+msgstr "Ne pas modifier"
 
 #. Choice (HDR > HDR Output > Switch Windows HDR)
 #. Setting name (Shortcuts > )
 msgid "Turn On in Fullscreen"
-msgstr ""
+msgstr "Activer en plein écran"
 
 #. Choice (HDR > HDR Output > Switch Windows HDR)
 #. Setting name (Shortcuts > )
 msgid "Turn On"
-msgstr ""
+msgstr "Activer"
 
 #. Choice (HDR > HDR Output > Switch Windows HDR)
 #. Setting name (Shortcuts > )
 msgid "Turn On/Off in Fullscreen"
-msgstr ""
+msgstr "Activer/désactiver en plein écran"
 
 #. Choice (HDR > HDR Output > Switch Windows HDR)
 #. Setting name (Shortcuts > )
 msgid "Turn On/Off"
-msgstr ""
+msgstr "Activer/désactiver"
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "HDR Target Peak (0 = Auto)"
-msgstr ""
+msgstr "Pic HDR cible (0 = Auto)"
 
 #. Setting description (HDR > HDR Output > HDR Target Peak (0 = Auto))
 msgid ""
 "Peak for Tone Map HDR to Display Peak, in nits. 0 uses the value Windows "
 "reports; on some laptops it follows brightness."
 msgstr ""
+"Pic pour « Tone mapping HDR vers le pic de l'écran », en nits. 0 utilise la "
+"valeur indiquée par Windows ; sur certains portables, elle suit la "
+"luminosité."
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "SDR Target Brightness (nits)"
-msgstr ""
+msgstr "Luminosité cible SDR (nits)"
 
 #. Setting description (HDR > HDR Output > SDR Target Brightness (nits))
 msgid ""
 "Target luminance for HDR-to-SDR tone mapping and the SDR reference white in "
 "HDR output."
 msgstr ""
+"Luminance cible pour le tone mapping HDR vers SDR et blanc de référence SDR "
+"en sortie HDR."
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "Tone Mapping Function"
-msgstr ""
+msgstr "Fonction de tone mapping"
 
 #. Setting description (HDR > HDR Output > Tone Mapping Function)
 msgid ""
 "Compress source luminance into the output range. Algorithm-specific controls "
 "appear below."
 msgstr ""
+"Compresse la luminance source dans la plage de sortie. Les réglages propres "
+"à l'algorithme apparaissent ci-dessous."
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
 #. Setting name (Shortcuts > )
 msgid "Auto (Metadata)"
-msgstr ""
+msgstr "Auto (métadonnées)"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Spline"
-msgstr ""
+msgstr "Spline"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "BT.2390"
-msgstr ""
+msgstr "BT.2390"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "BT.2446A"
-msgstr ""
+msgstr "BT.2446A"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Reinhard"
-msgstr ""
+msgstr "Reinhard"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Mobius"
-msgstr ""
+msgstr "Mobius"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Hable"
-msgstr ""
+msgstr "Hable"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "ST 2094-40 (HDR10+)"
-msgstr ""
+msgstr "ST 2094-40 (HDR10+)"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "ST 2094-10"
-msgstr ""
+msgstr "ST 2094-10"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Clip"
-msgstr ""
+msgstr "Écrêtage"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Linear"
-msgstr ""
+msgstr "Linéaire"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Linear Light"
-msgstr ""
+msgstr "Lumière linéaire"
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "Gamut Mapping Function"
-msgstr ""
+msgstr "Fonction de gamut mapping"
 
 #. Setting description (HDR > HDR Output > Gamut Mapping Function)
 msgid "Map source colors into the output display's supported color gamut."
 msgstr ""
+"Convertit les couleurs source dans le gamut pris en charge par l'écran de "
+"sortie."
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Default (libplacebo)"
-msgstr ""
+msgstr "Par défaut (libplacebo)"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Softclip"
-msgstr ""
+msgstr "Écrêtage doux"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Desaturate"
-msgstr ""
+msgstr "Désaturer"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Darken"
-msgstr ""
+msgstr "Assombrir"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Absolute Colorimetric"
-msgstr ""
+msgstr "Colorimétrique absolue"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Highlight Out-of-Gamut"
-msgstr ""
+msgstr "Signaler les couleurs hors gamut"
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "RTX Video HDR"
-msgstr ""
+msgstr "RTX Video HDR"
 
 #. Setting description (HDR > HDR Output > RTX Video HDR)
 msgid ""
 "AI conversion of SDR to HDR by the NVIDIA driver. Needs Windows HDR, an RTX "
 "GPU and RTX Video HDR in the NVIDIA app."
 msgstr ""
+"Conversion SDR vers HDR par IA via le pilote NVIDIA. Nécessite le HDR de "
+"Windows, un GPU RTX et RTX Video HDR dans l'application NVIDIA."
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "Use Dolby Vision"
-msgstr ""
+msgstr "Utiliser Dolby Vision"
 
 #. Setting description (HDR > HDR Output > Use Dolby Vision)
 msgid ""
 "Off plays Dolby Vision Profile 7 and 8 as HDR10 or HLG. Profile 5 always "
 "uses Dolby Vision."
 msgstr ""
+"Désactivé lit Dolby Vision profil 7 et 8 en HDR10 ou HLG. Le profil 5 "
+"utilise toujours Dolby Vision."
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "Use HDR10+"
-msgstr ""
+msgstr "Utiliser HDR10+"
 
 #. Setting description (HDR > HDR Output > Use HDR10+)
 msgid ""
 "Off ignores dynamic HDR10+ metadata and keeps the selected HDR output mode."
 msgstr ""
+"Désactivé ignore les métadonnées dynamiques HDR10+ et conserve le mode de "
+"sortie HDR choisi."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "HDR Peak Detection"
-msgstr ""
+msgstr "Détection du pic HDR"
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Enable Peak Detection"
-msgstr ""
+msgstr "Activer la détection du pic"
 
 #. Setting description (HDR > HDR Peak Detection > Enable Peak Detection)
 msgid "Measure scene brightness to adapt HDR tone mapping to the video."
 msgstr ""
+"Mesure la luminosité de la scène pour adapter le tone mapping HDR à la vidéo."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Allow Delayed Peak Detection"
-msgstr ""
+msgstr "Autoriser la détection du pic différée"
 
 #. Setting description (HDR > HDR Peak Detection > Allow Delayed Peak Detection)
 msgid ""
 "Use a delayed brightness measurement to reduce synchronization overhead."
 msgstr ""
+"Utilise une mesure de luminosité différée pour réduire le coût de "
+"synchronisation."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Show Clipping"
-msgstr ""
+msgstr "Afficher l'écrêtage"
 
 #. Setting description (HDR > HDR Peak Detection > Show Clipping)
 msgid ""
 "Highlight values outside the target range to help evaluate mapping settings."
 msgstr ""
+"Met en évidence les valeurs hors de la plage cible pour aider à évaluer les "
+"réglages de conversion."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Smoothing Period"
-msgstr ""
+msgstr "Période de lissage"
 
 #. Setting description (HDR > HDR Peak Detection > Smoothing Period)
 msgid ""
 "Smooth peak measurements over time. Higher values make adaptation slower."
 msgstr ""
+"Lisse les mesures du pic dans le temps. Des valeurs plus élevées "
+"ralentissent l'adaptation."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Scene Threshold Low"
-msgstr ""
+msgstr "Seuil de scène bas"
 
 #. Setting description (HDR > HDR Peak Detection > Scene Threshold Low)
 msgid ""
 "Lower scene-change threshold. Together with High, controls how quickly peak "
 "detection reacts."
 msgstr ""
+"Seuil inférieur de changement de scène. Avec le seuil haut, règle la vitesse "
+"de réaction de la détection du pic."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Scene Threshold High"
-msgstr ""
+msgstr "Seuil de scène haut"
 
 #. Setting description (HDR > HDR Peak Detection > Scene Threshold High)
 msgid "Upper scene-change threshold. Must not be below the Low threshold."
 msgstr ""
+"Seuil supérieur de changement de scène. Ne doit pas être inférieur au seuil "
+"bas."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Percentile"
-msgstr ""
+msgstr "Centile"
 
 #. Setting description (HDR > HDR Peak Detection > Percentile)
 msgid ""
 "Use a brightness percentile instead of the brightest individual pixel. 100 "
 "uses the maximum."
 msgstr ""
+"Utilise un centile de luminosité au lieu du pixel le plus lumineux. 100 "
+"utilise le maximum."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Black Cutoff"
-msgstr ""
+msgstr "Seuil de noir"
 
 #. Setting description (HDR > HDR Peak Detection > Black Cutoff)
 msgid "Exclude very dark pixels from HDR peak-detection statistics."
 msgstr ""
+"Exclut les pixels très sombres des statistiques de détection du pic HDR."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Tone Mapping Knee"
-msgstr ""
+msgstr "Genou du tone mapping"
 
 #. Setting name (HDR > Tone Mapping Knee)
 #. Setting name (Shortcuts > )
 msgid "Knee Adaptation"
-msgstr ""
+msgstr "Adaptation du genou"
 
 #. Setting description (HDR > Tone Mapping Knee > Knee Adaptation)
 msgid "Adapt the knee to scene brightness. Used by ST 2094 and Spline."
 msgstr ""
+"Adapte le genou à la luminosité de la scène. Utilisé par ST 2094 et Spline."
 
 #. Setting name (HDR > Tone Mapping Knee)
 #. Setting name (Shortcuts > )
 msgid "Knee Minimum"
-msgstr ""
+msgstr "Genou minimum"
 
 #. Setting description (HDR > Tone Mapping Knee > Knee Minimum)
 msgid "Lower bound for the adaptive knee, in PQ-normalized space."
-msgstr ""
+msgstr "Limite inférieure du genou adaptatif, dans l'espace normalisé PQ."
 
 #. Setting name (HDR > Tone Mapping Knee)
 #. Setting name (Shortcuts > )
 msgid "Knee Maximum"
-msgstr ""
+msgstr "Genou maximum"
 
 #. Setting description (HDR > Tone Mapping Knee > Knee Maximum)
 msgid "Upper bound for the adaptive knee, in PQ-normalized space."
-msgstr ""
+msgstr "Limite supérieure du genou adaptatif, dans l'espace normalisé PQ."
 
 #. Setting name (HDR > Tone Mapping Knee)
 #. Setting name (Shortcuts > )
 msgid "Knee Default"
-msgstr ""
+msgstr "Genou par défaut"
 
 #. Setting description (HDR > Tone Mapping Knee > Knee Default)
 msgid ""
 "Knee used when average scene brightness is unavailable. Keep within "
 "Minimum / Maximum."
 msgstr ""
+"Genou utilisé quand la luminosité moyenne de la scène n'est pas disponible. "
+"À garder entre minimum et maximum."
 
 #. Setting name (HDR > Tone Mapping Knee)
 #. Setting name (Shortcuts > )
 msgid "BT.2390 Knee Offset"
-msgstr ""
+msgstr "Décalage du genou BT.2390"
 
 #. Setting description (HDR > Tone Mapping Knee > BT.2390 Knee Offset)
 msgid ""
 "BT.2390 shoulder offset. The specification uses 0.5; libplacebo defaults to "
 "1."
 msgstr ""
+"Décalage de l'épaule BT.2390. La spécification utilise 0,5 ; libplacebo "
+"utilise 1 par défaut."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Tone Mapping Constants"
-msgstr ""
+msgstr "Constantes du tone mapping"
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Spline Slope Tuning"
-msgstr ""
+msgstr "Ajustement de pente Spline"
 
 #. Setting description (HDR > Tone Mapping Constants > Spline Slope Tuning)
 msgid "Strength of scene-dependent Spline slope adjustment."
-msgstr ""
+msgstr "Intensité de l'ajustement de pente Spline selon la scène."
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Spline Slope Offset"
-msgstr ""
+msgstr "Décalage de pente Spline"
 
 #. Setting description (HDR > Tone Mapping Constants > Spline Slope Offset)
 msgid "Offset for Spline slope adjustment."
-msgstr ""
+msgstr "Décalage pour l'ajustement de pente Spline."
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Spline Contrast"
-msgstr ""
+msgstr "Contraste Spline"
 
 #. Setting description (HDR > Tone Mapping Constants > Spline Contrast)
 msgid "Spline contrast around the knee. Only affects the Spline function."
-msgstr ""
+msgstr "Contraste Spline autour du genou. N'affecte que la fonction Spline."
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Reinhard Contrast"
-msgstr ""
+msgstr "Contraste Reinhard"
 
 #. Setting description (HDR > Tone Mapping Constants > Reinhard Contrast)
 msgid "Contrast for Reinhard. Larger values increase contrast."
 msgstr ""
+"Contraste pour Reinhard. Des valeurs plus élevées augmentent le contraste."
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Mobius / Gamma Knee"
-msgstr ""
+msgstr "Genou Mobius / Gamma"
 
 #. Setting description (HDR > Tone Mapping Constants > Mobius / Gamma Knee)
 msgid "Transition point for Mobius and Gamma tone mapping."
-msgstr ""
+msgstr "Point de transition pour le tone mapping Mobius et Gamma."
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Linear Exposure"
-msgstr ""
+msgstr "Exposition linéaire"
 
 #. Setting description (HDR > Tone Mapping Constants > Linear Exposure)
 msgid ""
 "Exposure multiplier for Linear and Linear Light tone mapping. 1 is unchanged."
 msgstr ""
+"Multiplicateur d'exposition pour le tone mapping Linéaire et Lumière "
+"linéaire. 1 ne change rien."
 
 #. Section heading (HDR)
 #. Setting name (HDR > Contrast Recovery)
 #. Setting name (Shortcuts > )
 msgid "Contrast Recovery"
-msgstr ""
+msgstr "Récupération du contraste"
 
 #. Setting description (HDR > Contrast Recovery > Contrast Recovery)
 msgid "Recover local contrast lost in tone mapping. 0 disables recovery."
 msgstr ""
+"Récupère le contraste local perdu lors du tone mapping. 0 désactive la "
+"récupération."
 
 #. Setting name (HDR > Contrast Recovery)
 #. Setting name (Shortcuts > )
 msgid "Contrast Smoothness"
-msgstr ""
+msgstr "Douceur du contraste"
 
 #. Setting description (HDR > Contrast Recovery > Contrast Smoothness)
 msgid ""
 "Spatial scale for contrast recovery. Used only when recovery is above 0."
 msgstr ""
+"Échelle spatiale de la récupération du contraste. Utilisée uniquement si la "
+"récupération est supérieure à 0."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Gamut Mapping Constants"
-msgstr ""
+msgstr "Constantes du gamut mapping"
 
 #. Setting name (HDR > Gamut Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Perceptual Deadzone"
-msgstr ""
+msgstr "Zone morte perceptuelle"
 
 #. Setting description (HDR > Gamut Mapping Constants > Perceptual Deadzone)
 msgid ""
 "Protect colors already inside the target gamut from perceptual remapping."
 msgstr ""
+"Protège les couleurs déjà dans le gamut cible de la conversion perceptuelle."
 
 #. Setting name (HDR > Gamut Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Perceptual Strength"
-msgstr ""
+msgstr "Intensité perceptuelle"
 
 #. Setting description (HDR > Gamut Mapping Constants > Perceptual Strength)
 msgid "Balance perceptual gamut compression and colorimetric mapping."
 msgstr ""
+"Équilibre entre compression perceptuelle du gamut et conversion "
+"colorimétrique."
 
 #. Setting name (HDR > Gamut Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Colorimetric Gamma"
-msgstr ""
+msgstr "Gamma colorimétrique"
 
 #. Setting description (HDR > Gamut Mapping Constants > Colorimetric Gamma)
 msgid ""
 "Gamma used for colorimetric clipping; affects Relative and related mapping."
 msgstr ""
+"Gamma utilisé pour l'écrêtage colorimétrique ; affecte la conversion "
+"relative et apparentée."
 
 #. Setting name (HDR > Gamut Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Softclip Knee"
-msgstr ""
+msgstr "Genou de l'écrêtage doux"
 
 #. Setting description (HDR > Gamut Mapping Constants > Softclip Knee)
 msgid "Saturation threshold where soft clipping starts."
-msgstr ""
+msgstr "Seuil de saturation à partir duquel l'écrêtage doux commence."
 
 #. Setting name (HDR > Gamut Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Softclip Desaturation"
-msgstr ""
+msgstr "Désaturation de l'écrêtage doux"
 
 #. Setting description (HDR > Gamut Mapping Constants > Softclip Desaturation)
 msgid "Desaturation near the gamut boundary when using Softclip."
-msgstr ""
+msgstr "Désaturation près de la limite du gamut avec l'écrêtage doux."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Mapping LUT Quality"
-msgstr ""
+msgstr "Qualité des LUT de conversion"
 
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Gamut LUT Intensity Size"
-msgstr ""
+msgstr "Taille d'intensité de la LUT de gamut"
 
 #. Setting description (HDR > Mapping LUT Quality > Gamut LUT Intensity Size)
 msgid ""
 "Internal gamut LUT resolution along intensity. 0 selects the library size."
 msgstr ""
+"Résolution interne de la LUT de gamut selon l'intensité. 0 choisit la taille "
+"de la bibliothèque."
 
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Gamut LUT Chroma Size"
-msgstr ""
+msgstr "Taille de chroma de la LUT de gamut"
 
 #. Setting description (HDR > Mapping LUT Quality > Gamut LUT Chroma Size)
 msgid "Internal gamut LUT resolution along chroma. 0 selects the library size."
 msgstr ""
+"Résolution interne de la LUT de gamut selon la chroma. 0 choisit la taille "
+"de la bibliothèque."
 
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Gamut LUT Hue Size"
-msgstr ""
+msgstr "Taille de teinte de la LUT de gamut"
 
 #. Setting description (HDR > Mapping LUT Quality > Gamut LUT Hue Size)
 msgid "Internal gamut LUT resolution along hue. 0 selects the library size."
 msgstr ""
+"Résolution interne de la LUT de gamut selon la teinte. 0 choisit la taille "
+"de la bibliothèque."
 
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Tricubic Gamut Interpolation"
-msgstr ""
+msgstr "Interpolation tricubique du gamut"
 
 #. Setting description (HDR > Mapping LUT Quality > Tricubic Gamut Interpolation)
 msgid ""
 "Use tricubic interpolation for the internal gamut LUT; costs additional GPU "
 "work."
 msgstr ""
+"Utilise une interpolation tricubique pour la LUT de gamut interne ; demande "
+"plus de travail au GPU."
 
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Tone Mapping LUT Size"
-msgstr ""
+msgstr "Taille de la LUT de tone mapping"
 
 #. Setting description (HDR > Mapping LUT Quality > Tone Mapping LUT Size)
 msgid "Internal tone curve lookup resolution. 0 selects the library size."
 msgstr ""
+"Résolution interne de la courbe tonale. 0 choisit la taille de la "
+"bibliothèque."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Mapping Visualization"
-msgstr ""
+msgstr "Visualisation de la conversion"
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Force Tone Mapping LUT"
-msgstr ""
+msgstr "Forcer la LUT de tone mapping"
 
 #. Setting description (HDR > Mapping Visualization > Force Tone Mapping LUT)
 msgid ""
 "Use a lookup table even for tone curves that could be evaluated directly."
 msgstr ""
+"Utilise une table de correspondance même pour les courbes tonales "
+"calculables directement."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualize Mapping LUT"
-msgstr ""
+msgstr "Visualiser la LUT de conversion"
 
 #. Setting description (HDR > Mapping Visualization > Visualize Mapping LUT)
 msgid "Draw a diagnostic visualization over the video."
-msgstr ""
+msgstr "Dessine une visualisation de diagnostic sur la vidéo."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualization Left"
-msgstr ""
+msgstr "Visualisation gauche"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Left)
 msgid ""
 "Left edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
+"Bord gauche de la visualisation en coordonnées de sortie normalisées (0 à 1)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualization Top"
-msgstr ""
+msgstr "Visualisation haut"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Top)
 msgid ""
 "Top edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
+"Bord supérieur de la visualisation en coordonnées de sortie normalisées (0 à "
+"1)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualization Right"
-msgstr ""
+msgstr "Visualisation droite"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Right)
 msgid ""
 "Right edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
+"Bord droit de la visualisation en coordonnées de sortie normalisées (0 à 1)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualization Bottom"
-msgstr ""
+msgstr "Visualisation bas"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Bottom)
 msgid ""
 "Bottom edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
+"Bord inférieur de la visualisation en coordonnées de sortie normalisées (0 à "
+"1)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualization Hue (radians)"
-msgstr ""
+msgstr "Teinte de visualisation (radians)"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Hue (radians))
 msgid "Gamut visualization hue slice, from -pi to pi."
-msgstr ""
+msgstr "Tranche de teinte de la visualisation du gamut, de -pi à pi."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualization Rotation (radians)"
-msgstr ""
+msgstr "Rotation de visualisation (radians)"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Rotation (radians))
 msgid "Gamut visualization angle, from 0 to pi/2."
-msgstr ""
+msgstr "Angle de la visualisation du gamut, de 0 à pi/2."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Expansion & Metadata"
-msgstr ""
+msgstr "Expansion et métadonnées"
 
 #. Setting name (HDR > Expansion & Metadata)
 #. Setting name (Shortcuts > )
 msgid "Inverse Tone Mapping"
-msgstr ""
+msgstr "Tone mapping inverse"
 
 #. Setting description (HDR > Expansion & Metadata > Inverse Tone Mapping)
 msgid ""
 "Allow expansion of SDR brightness into HDR. Requires a supporting tone curve."
 msgstr ""
+"Autorise l'expansion de la luminosité SDR vers le HDR. Nécessite une courbe "
+"tonale compatible."
 
 #. Setting name (HDR > Expansion & Metadata)
 #. Setting name (Shortcuts > )
 msgid "Gamut Expansion"
-msgstr ""
+msgstr "Expansion du gamut"
 
 #. Setting description (HDR > Expansion & Metadata > Gamut Expansion)
 msgid "Allow expansion into a wider display gamut."
-msgstr ""
+msgstr "Autorise l'expansion vers un gamut d'écran plus large."
 
 #. Setting name (HDR > Expansion & Metadata)
 #. Setting name (Shortcuts > )
 msgid "Tone Mapping Metadata"
-msgstr ""
+msgstr "Métadonnées de tone mapping"
 
 #. Setting description (HDR > Expansion & Metadata > Tone Mapping Metadata)
 msgid ""
 "Default retains automatic Dolby Vision / HDR10+ metadata selection. A manual "
 "choice overrides it."
 msgstr ""
+"Par défaut conserve le choix automatique des métadonnées Dolby Vision / "
+"HDR10+. Un choix manuel le remplace."
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "None"
-msgstr ""
+msgstr "Aucun"
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
 #. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10"
-msgstr ""
+msgstr "HDR10"
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
 #. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10+"
-msgstr ""
+msgstr "HDR10+"
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
 #. Setting name (Shortcuts > )
 msgid "CIE Y"
-msgstr ""
+msgstr "CIE Y"
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Shadows"
-msgstr ""
+msgstr "Ombres"
 
 #. Section description (HDR > Shadows)
 #. Section description (HDR > Midtones)
 #. Section description (HDR > Highlights)
 msgid "HDR tonal adjustment; 0 is neutral. Exposure is measured in stops."
 msgstr ""
+"Réglage tonal HDR ; 0 est neutre. L'exposition se mesure en diaphragmes."
 
 #. Setting name (HDR > Shadows)
 #. Setting name (HDR > Midtones)
 #. Setting name (HDR > Highlights)
 msgid "Exposure"
-msgstr ""
+msgstr "Exposition"
 
 #. Setting description (HDR > Shadows > Exposure)
 #. Setting description (HDR > Midtones > Exposure)
@@ -2652,199 +2783,203 @@ msgid ""
 "Adjust brightness within this HDR zone in stops. Positive values brighten; "
 "negative values darken."
 msgstr ""
+"Règle la luminosité dans cette zone HDR en diaphragmes. Les valeurs "
+"positives éclaircissent, les négatives assombrissent."
 
 #. Setting description (HDR > Shadows > Contrast)
 #. Setting description (HDR > Midtones > Contrast)
 #. Setting description (HDR > Highlights > Contrast)
 msgid "Change contrast within this HDR zone. 0 is neutral."
-msgstr ""
+msgstr "Modifie le contraste dans cette zone HDR. 0 est neutre."
 
 #. Setting description (HDR > Shadows > Saturation)
 #. Setting description (HDR > Midtones > Saturation)
 #. Setting description (HDR > Highlights > Saturation)
 msgid "Change color intensity within this HDR zone. 0 is neutral."
-msgstr ""
+msgstr "Modifie l'intensité des couleurs dans cette zone HDR. 0 est neutre."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Midtones"
-msgstr ""
+msgstr "Tons moyens"
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Highlights"
-msgstr ""
+msgstr "Hautes lumières"
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "Shaders"
-msgstr ""
+msgstr "Shaders"
 
 #. Category description
 msgid "User shader chain."
-msgstr ""
+msgstr "Chaîne de shaders utilisateur."
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 msgid "Chain Controls"
-msgstr ""
+msgstr "Chaîne de shaders"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "AMD CAS"
-msgstr ""
+msgstr "AMD CAS"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "FineDehalo"
-msgstr ""
+msgstr "FineDehalo"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "PixelClipper"
-msgstr ""
+msgstr "PixelClipper"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "KrigBilateral"
-msgstr ""
+msgstr "KrigBilateral"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "CfL Prediction"
-msgstr ""
+msgstr "CfL Prediction"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "NLMeans"
-msgstr ""
+msgstr "NLMeans"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Bilateral Denoise"
-msgstr ""
+msgstr "Bilateral Denoise"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Chroma Denoise"
-msgstr ""
+msgstr "Chroma Denoise"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Guided Detail Enhance"
-msgstr ""
+msgstr "Guided Detail Enhance"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Clarity"
-msgstr ""
+msgstr "Clarity"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "FSRCNNX 2x"
-msgstr ""
+msgstr "FSRCNNX 2x"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "AiUpscale Photo 2x"
-msgstr ""
+msgstr "AiUpscale Photo 2x"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "RAVU Zoom AR R2"
-msgstr ""
+msgstr "RAVU Zoom AR R2"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "RAVU Zoom R3"
-msgstr ""
+msgstr "RAVU Zoom R3"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "RAVU Zoom AR R3"
-msgstr ""
+msgstr "RAVU Zoom AR R3"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Anime4K CNN 2x M"
-msgstr ""
+msgstr "Anime4K CNN 2x M"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "ArtCNN C4F16"
-msgstr ""
+msgstr "ArtCNN C4F16"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "CuNNy 2x12 DS"
-msgstr ""
+msgstr "CuNNy 2x12 DS"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "SSimDownscaler"
-msgstr ""
+msgstr "SSimDownscaler"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "DPID"
-msgstr ""
+msgstr "DPID"
 
 #. Setting name (Shaders > Chain Controls)
 msgid "Disable All Shaders"
-msgstr ""
+msgstr "Désactiver tous les shaders"
 
 #. Setting description (Shaders > Chain Controls > Disable All Shaders)
 msgid ""
 "Turn off the shader chain while retaining its parameter values and order."
 msgstr ""
+"Désactive la chaîne de shaders en conservant les valeurs des paramètres et "
+"l'ordre."
 
 #. Button (Shaders > Chain Controls > Disable All Shaders)
 #. Menu text; keep %d and %s placeholders
 msgid "All Off"
-msgstr ""
+msgstr "Tout désactiver"
 
 #. Section description (Shaders > AMD CAS)
 msgid "Contrast-adaptive sharpening after scaling."
-msgstr ""
+msgstr "Netteté adaptative au contraste après la mise à l'échelle."
 
 #. Setting name (Shaders > AMD CAS)
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shaders > Anti-Ringing)
 msgid "On/Off"
-msgstr ""
+msgstr "Activé/Désactivé"
 
 #. Setting description (Shaders > AMD CAS > On/Off)
 #. Setting description (Shaders > FineDehalo > On/Off)
 #. Setting description (Shaders > Anti-Ringing > On/Off)
 msgid "Switches this shader on or off."
-msgstr ""
+msgstr "Active ou désactive ce shader."
 
 #. Setting name (Shaders > AMD CAS)
 #. Setting name (Shaders > Anti-Ringing)
 #. Setting name (Shaders > Guided Detail Enhance)
 msgid "Strength (STR)"
-msgstr ""
+msgstr "Intensité (STR)"
 
 #. Setting description (Shaders > AMD CAS > Strength (STR))
 #. Setting description (Shaders > Anti-Ringing > Strength (STR))
@@ -2853,12 +2988,14 @@ msgid ""
 "Adjust Strength for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « Intensité » pour ce shader. La valeur par défaut conserve le réglage "
+"de l'auteur du shader."
 
 #. Setting name (Shaders > AMD CAS)
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shaders > Anti-Ringing)
 msgid "Automatic Order"
-msgstr ""
+msgstr "Ordre automatique"
 
 #. Setting description (Shaders > AMD CAS > Automatic Order)
 #. Setting description (Shaders > FineDehalo > Automatic Order)
@@ -2866,12 +3003,14 @@ msgstr ""
 msgid ""
 "Runs cleanup first, then scaling, then sharpening. Turn off to set positions."
 msgstr ""
+"Exécute d'abord le nettoyage, puis la mise à l'échelle, puis la netteté. "
+"Désactivez pour choisir les positions."
 
 #. Setting name (Shaders > AMD CAS)
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shaders > Anti-Ringing)
 msgid "Chain Position"
-msgstr ""
+msgstr "Position dans la chaîne"
 
 #. Setting description (Shaders > AMD CAS > Chain Position)
 #. Setting description (Shaders > FineDehalo > Chain Position)
@@ -2880,126 +3019,148 @@ msgid ""
 "Processing order within the shader chain. Moving a shader shifts the "
 "intervening entries."
 msgstr ""
+"Ordre de traitement dans la chaîne de shaders. Déplacer un shader décale les "
+"entrées intermédiaires."
 
 #. Section description (Shaders > FineDehalo)
 msgid "Reduce bright and dark halos around edges."
-msgstr ""
+msgstr "Réduit les halos clairs et sombres autour des contours."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Horizontal Radius (RX)"
-msgstr ""
+msgstr "Rayon horizontal (RX)"
 
 #. Setting description (Shaders > FineDehalo > Horizontal Radius (RX))
 msgid ""
 "Adjust Horizontal Radius for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Rayon horizontal » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Vertical Radius (RY)"
-msgstr ""
+msgstr "Rayon vertical (RY)"
 
 #. Setting description (Shaders > FineDehalo > Vertical Radius (RY))
 msgid ""
 "Adjust Vertical Radius for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Rayon vertical » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Strong Edge Low (THMI)"
-msgstr ""
+msgstr "Contour fort bas (THMI)"
 
 #. Setting description (Shaders > FineDehalo > Strong Edge Low (THMI))
 msgid ""
 "Adjust Strong Edge Low for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Contour fort bas » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Strong Edge High (THMA)"
-msgstr ""
+msgstr "Contour fort haut (THMA)"
 
 #. Setting description (Shaders > FineDehalo > Strong Edge High (THMA))
 msgid ""
 "Adjust Strong Edge High for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Contour fort haut » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Light Edge Low (THLIMI)"
-msgstr ""
+msgstr "Contour léger bas (THLIMI)"
 
 #. Setting description (Shaders > FineDehalo > Light Edge Low (THLIMI))
 msgid ""
 "Adjust Light Edge Low for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Contour léger bas » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Light Edge High (THLIMA)"
-msgstr ""
+msgstr "Contour léger haut (THLIMA)"
 
 #. Setting description (Shaders > FineDehalo > Light Edge High (THLIMA))
 msgid ""
 "Adjust Light Edge High for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Contour léger haut » pour ce shader. La valeur par défaut conserve "
+"le réglage de l'auteur du shader."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Dark Halo Strength (STR_D)"
-msgstr ""
+msgstr "Intensité du halo sombre (STR_D)"
 
 #. Setting description (Shaders > FineDehalo > Dark Halo Strength (STR_D))
 msgid ""
 "Adjust Dark Halo Strength for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Intensité du halo sombre » pour ce shader. La valeur par défaut "
+"conserve le réglage de l'auteur du shader."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Bright Halo Strength (STR_B)"
-msgstr ""
+msgstr "Intensité du halo clair (STR_B)"
 
 #. Setting description (Shaders > FineDehalo > Bright Halo Strength (STR_B))
 msgid ""
 "Adjust Bright Halo Strength for this shader. The default preserves the "
 "shader author's setting."
 msgstr ""
+"Règle « Intensité du halo clair » pour ce shader. La valeur par défaut "
+"conserve le réglage de l'auteur du shader."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Low Sensitivity (SENS_L)"
-msgstr ""
+msgstr "Sensibilité basse (SENS_L)"
 
 #. Setting description (Shaders > FineDehalo > Low Sensitivity (SENS_L))
 msgid ""
 "Adjust Low Sensitivity for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Sensibilité basse » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "High Sensitivity (SENS_H)"
-msgstr ""
+msgstr "Sensibilité haute (SENS_H)"
 
 #. Setting description (Shaders > FineDehalo > High Sensitivity (SENS_H))
 msgid ""
 "Adjust High Sensitivity for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Sensibilité haute » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shaders > SSimDownscaler)
 msgid "Debug View (DEBUG)"
-msgstr ""
+msgstr "Vue de débogage (DEBUG)"
 
 #. Setting description (Shaders > FineDehalo > Debug View (DEBUG))
 #. Setting description (Shaders > Clarity > Debug View (DEBUG))
@@ -3008,16 +3169,18 @@ msgid ""
 "Adjust Debug View for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « Vue de débogage » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Section description (Shaders > Anti-Ringing)
 msgid "Limit ringing introduced by image upscaling."
-msgstr ""
+msgstr "Limite le ringing introduit par l'agrandissement de l'image."
 
 #. Setting name (Shaders > Anti-Ringing)
 #. Setting name (Shaders > Bilateral Denoise)
 #. Setting name (Shortcuts > )
 msgid "Sample Taps (TAP)"
-msgstr ""
+msgstr "Échantillons (TAP)"
 
 #. Setting description (Shaders > Anti-Ringing > Sample Taps (TAP))
 #. Setting description (Shaders > Bilateral Denoise > Sample Taps (TAP))
@@ -3025,212 +3188,251 @@ msgid ""
 "Adjust Sample Taps for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Échantillons » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Section description (Shaders > PixelClipper)
 msgid "Limit overshoot during image and chroma scaling."
 msgstr ""
+"Limite le dépassement lors de la mise à l'échelle de l'image et de la chroma."
 
 #. Setting name (Shaders > PixelClipper)
 #. Setting name (Shortcuts > )
 msgid "Image Sampling Mode (TAPS_scale)"
-msgstr ""
+msgstr "Mode d'échantillonnage de l'image (TAPS_scale)"
 
 #. Setting description (Shaders > PixelClipper > Image Sampling Mode (TAPS_scale))
 msgid ""
 "Adjust Image Sampling Mode for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Mode d'échantillonnage de l'image » pour ce shader. La valeur par "
+"défaut conserve le réglage de l'auteur du shader."
 
 #. Setting name (Shaders > PixelClipper)
 #. Setting name (Shortcuts > )
 msgid "Chroma Sampling Mode (TAPS_cscale)"
-msgstr ""
+msgstr "Mode d'échantillonnage chroma (TAPS_cscale)"
 
 #. Setting description (Shaders > PixelClipper > Chroma Sampling Mode (TAPS_cscale))
 msgid ""
 "Adjust Chroma Sampling Mode for this shader. The default preserves the "
 "shader author's setting."
 msgstr ""
+"Règle « Mode d'échantillonnage chroma » pour ce shader. La valeur par défaut "
+"conserve le réglage de l'auteur du shader."
 
 #. Setting name (Shaders > PixelClipper)
 #. Setting name (Shortcuts > )
 msgid "Upscaling Limit (CLIP_scale)"
-msgstr ""
+msgstr "Limite d'agrandissement (CLIP_scale)"
 
 #. Setting description (Shaders > PixelClipper > Upscaling Limit (CLIP_scale))
 msgid ""
 "Adjust Upscaling Limit for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Limite d'agrandissement » pour ce shader. La valeur par défaut "
+"conserve le réglage de l'auteur du shader."
 
 #. Setting name (Shaders > PixelClipper)
 #. Setting name (Shortcuts > )
 msgid "Chroma Limit (CLIP_cscale)"
-msgstr ""
+msgstr "Limite chroma (CLIP_cscale)"
 
 #. Setting description (Shaders > PixelClipper > Chroma Limit (CLIP_cscale))
 msgid ""
 "Adjust Chroma Limit for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Limite chroma » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > PixelClipper)
 #. Setting name (Shortcuts > )
 msgid "Downscaling Limit (CLIP_dscale)"
-msgstr ""
+msgstr "Limite de réduction (CLIP_dscale)"
 
 #. Setting description (Shaders > PixelClipper > Downscaling Limit (CLIP_dscale))
 msgid ""
 "Adjust Downscaling Limit for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Limite de réduction » pour ce shader. La valeur par défaut conserve "
+"le réglage de l'auteur du shader."
 
 #. Section description (Shaders > KrigBilateral)
 msgid "Reconstruct chroma guided by luma. Requires subsampled YUV input."
 msgstr ""
+"Reconstruit la chroma guidée par la luma. Nécessite une entrée YUV "
+"sous-échantillonnée."
 
 #. Section description (Shaders > CfL Prediction)
 msgid "Predict chroma from luma. Requires subsampled YUV input."
 msgstr ""
+"Prédit la chroma à partir de la luma. Nécessite une entrée YUV "
+"sous-échantillonnée."
 
 #. Setting name (Shaders > CfL Prediction)
 #. Setting name (Shortcuts > )
 msgid "chroma offset x (chroma_offset_x)"
-msgstr ""
+msgstr "décalage chroma x (chroma_offset_x)"
 
 #. Setting description (Shaders > CfL Prediction > chroma offset x (chroma_offset_x))
 msgid ""
 "Adjust chroma offset x for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « décalage chroma x » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > CfL Prediction)
 #. Setting name (Shortcuts > )
 msgid "chroma offset y (chroma_offset_y)"
-msgstr ""
+msgstr "décalage chroma y (chroma_offset_y)"
 
 #. Setting description (Shaders > CfL Prediction > chroma offset y (chroma_offset_y))
 msgid ""
 "Adjust chroma offset y for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « décalage chroma y » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > CfL Prediction)
 #. Setting name (Shortcuts > )
 msgid "distance coeff (distance_coeff)"
-msgstr ""
+msgstr "coeff. de distance (distance_coeff)"
 
 #. Setting description (Shaders > CfL Prediction > distance coeff (distance_coeff))
 msgid ""
 "Adjust distance coeff for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « coeff. de distance » pour ce shader. La valeur par défaut conserve "
+"le réglage de l'auteur du shader."
 
 #. Setting name (Shaders > CfL Prediction)
 #. Setting name (Shortcuts > )
 msgid "intensity coeff (intensity_coeff)"
-msgstr ""
+msgstr "coeff. d'intensité (intensity_coeff)"
 
 #. Setting description (Shaders > CfL Prediction > intensity coeff (intensity_coeff))
 msgid ""
 "Adjust intensity coeff for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « coeff. d'intensité » pour ce shader. La valeur par défaut conserve "
+"le réglage de l'auteur du shader."
 
 #. Section description (Shaders > NLMeans)
 msgid "Reduce luma noise using similar image patches."
-msgstr ""
+msgstr "Réduit le bruit de luma à l'aide de zones d'image similaires."
 
 #. Setting name (Shaders > NLMeans)
 #. Setting name (Shortcuts > )
 msgid "Reference Mode (REF)"
-msgstr ""
+msgstr "Mode de référence (REF)"
 
 #. Setting description (Shaders > NLMeans > Reference Mode (REF))
 msgid ""
 "Adjust Reference Mode for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Mode de référence » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Section description (Shaders > Bilateral Denoise)
 msgid "Edge-aware luma noise reduction."
-msgstr ""
+msgstr "Réduction du bruit de luma préservant les contours."
 
 #. Setting name (Shaders > Bilateral Denoise)
 #. Setting name (Shortcuts > )
 msgid "SS (SS)"
-msgstr ""
+msgstr "SS (SS)"
 
 #. Setting description (Shaders > Bilateral Denoise > SS (SS))
 msgid ""
 "Adjust SS for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Règle « SS » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Setting name (Shaders > Bilateral Denoise)
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SR (SR)"
-msgstr ""
+msgstr "SR (SR)"
 
 #. Setting description (Shaders > Bilateral Denoise > SR (SR))
 #. Setting description (Shaders > hdeband > SR (SR))
 msgid ""
 "Adjust SR for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Règle « SR » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Section description (Shaders > Chroma Denoise)
 msgid "Reduce color noise."
-msgstr ""
+msgstr "Réduit le bruit de couleur."
 
 #. Setting name (Shaders > Chroma Denoise)
 #. Setting name (Shortcuts > )
 msgid "Threshold (THR)"
-msgstr ""
+msgstr "Seuil (THR)"
 
 #. Setting description (Shaders > Chroma Denoise > Threshold (THR))
 msgid ""
 "Adjust Threshold for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « Seuil » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Section description (Shaders > hdeband)
 msgid "Reduce banding in smooth gradients."
-msgstr ""
+msgstr "Réduit le banding dans les dégradés réguliers."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "S (S)"
-msgstr ""
+msgstr "S (S)"
 
 #. Setting description (Shaders > hdeband > S (S))
 msgid ""
 "Adjust S for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Règle « S » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SI (SI)"
-msgstr ""
+msgstr "SI (SI)"
 
 #. Setting description (Shaders > hdeband > SI (SI))
 msgid ""
 "Adjust SI for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Règle « SI » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SW (SW)"
-msgstr ""
+msgstr "SW (SW)"
 
 #. Setting description (Shaders > hdeband > SW (SW))
 msgid ""
 "Adjust SW for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Règle « SW » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "Radius (RADIUS)"
-msgstr ""
+msgstr "Rayon (RADIUS)"
 
 #. Setting description (Shaders > hdeband > Radius (RADIUS))
 #. Setting description (Shaders > Guided Detail Enhance > Radius (RAD))
@@ -3239,189 +3441,221 @@ msgid ""
 "Adjust Radius for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « Rayon » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SPARSITY (SPARSITY)"
-msgstr ""
+msgstr "SPARSITY (SPARSITY)"
 
 #. Setting description (Shaders > hdeband > SPARSITY (SPARSITY))
 msgid ""
 "Adjust SPARSITY for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « SPARSITY » pour ce shader. La valeur par défaut conserve le réglage "
+"de l'auteur du shader."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "DIRECTIONS (DIRECTIONS)"
-msgstr ""
+msgstr "DIRECTIONS (DIRECTIONS)"
 
 #. Setting description (Shaders > hdeband > DIRECTIONS (DIRECTIONS))
 msgid ""
 "Adjust DIRECTIONS for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « DIRECTIONS » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "RUN START (RUN_START)"
-msgstr ""
+msgstr "RUN START (RUN_START)"
 
 #. Setting description (Shaders > hdeband > RUN START (RUN_START))
 msgid ""
 "Adjust RUN START for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « RUN START » pour ce shader. La valeur par défaut conserve le réglage "
+"de l'auteur du shader."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "TOLERANCE (TOLERANCE)"
-msgstr ""
+msgstr "TOLERANCE (TOLERANCE)"
 
 #. Setting description (Shaders > hdeband > TOLERANCE (TOLERANCE))
 msgid ""
 "Adjust TOLERANCE for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « TOLERANCE » pour ce shader. La valeur par défaut conserve le réglage "
+"de l'auteur du shader."
 
 #. Section description (Shaders > neo-f3kdb)
 msgid "Reduce gradient banding with adjustable thresholds and grain."
-msgstr ""
+msgstr "Réduit le banding des dégradés avec des seuils et un grain réglables."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "RANGE (RANGE)"
-msgstr ""
+msgstr "RANGE (RANGE)"
 
 #. Setting description (Shaders > neo-f3kdb > RANGE (RANGE))
 msgid ""
 "Adjust RANGE for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « RANGE » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Grain (GRAIN)"
-msgstr ""
+msgstr "Grain (GRAIN)"
 
 #. Setting description (Shaders > neo-f3kdb > Grain (GRAIN))
 msgid ""
 "Adjust Grain for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « Grain » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "GRAD (GRAD)"
-msgstr ""
+msgstr "GRAD (GRAD)"
 
 #. Setting description (Shaders > neo-f3kdb > GRAD (GRAD))
 msgid ""
 "Adjust GRAD for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « GRAD » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Average Threshold (THR_AVG)"
-msgstr ""
+msgstr "Seuil moyen (THR_AVG)"
 
 #. Setting description (Shaders > neo-f3kdb > Average Threshold (THR_AVG))
 msgid ""
 "Adjust Average Threshold for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Seuil moyen » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Maximum Threshold (THR_MAX)"
-msgstr ""
+msgstr "Seuil maximal (THR_MAX)"
 
 #. Setting description (Shaders > neo-f3kdb > Maximum Threshold (THR_MAX))
 msgid ""
 "Adjust Maximum Threshold for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Seuil maximal » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Middle Threshold (THR_MID)"
-msgstr ""
+msgstr "Seuil médian (THR_MID)"
 
 #. Setting description (Shaders > neo-f3kdb > Middle Threshold (THR_MID))
 msgid ""
 "Adjust Middle Threshold for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Seuil médian » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Combined Threshold (THR_ALL)"
-msgstr ""
+msgstr "Seuil combiné (THR_ALL)"
 
 #. Setting description (Shaders > neo-f3kdb > Combined Threshold (THR_ALL))
 msgid ""
 "Adjust Combined Threshold for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Seuil combiné » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "AB (AB)"
-msgstr ""
+msgstr "AB (AB)"
 
 #. Setting description (Shaders > neo-f3kdb > AB (AB))
 msgid ""
 "Adjust AB for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Règle « AB » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "AM (AM)"
-msgstr ""
+msgstr "AM (AM)"
 
 #. Setting description (Shaders > neo-f3kdb > AM (AM))
 msgid ""
 "Adjust AM for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Règle « AM » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Section description (Shaders > Guided Detail Enhance)
 msgid "Enhance detail with guided filtering."
-msgstr ""
+msgstr "Améliore les détails par filtrage guidé."
 
 #. Setting name (Shaders > Guided Detail Enhance)
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Radius (RAD)"
-msgstr ""
+msgstr "Rayon (RAD)"
 
 #. Setting name (Shaders > Guided Detail Enhance)
 #. Setting name (Shortcuts > )
 msgid "Regularization (EPS)"
-msgstr ""
+msgstr "Régularisation (EPS)"
 
 #. Setting description (Shaders > Guided Detail Enhance > Regularization (EPS))
 msgid ""
 "Adjust Regularization for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Régularisation » pour ce shader. La valeur par défaut conserve le "
+"réglage de l'auteur du shader."
 
 #. Setting name (Shaders > Guided Detail Enhance)
 #. Setting name (Shortcuts > )
 msgid "Subsampling (SUBSAM)"
-msgstr ""
+msgstr "Sous-échantillonnage (SUBSAM)"
 
 #. Setting description (Shaders > Guided Detail Enhance > Subsampling (SUBSAM))
 msgid ""
 "Adjust Subsampling for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Sous-échantillonnage » pour ce shader. La valeur par défaut conserve "
+"le réglage de l'auteur du shader."
 
 #. Setting name (Shaders > Guided Detail Enhance)
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Halo Guard (HALO_GUARD)"
-msgstr ""
+msgstr "Protection anti-halo (HALO_GUARD)"
 
 #. Setting description (Shaders > Guided Detail Enhance > Halo Guard (HALO_GUARD))
 #. Setting description (Shaders > Clarity > Halo Guard (HALO_GUARD))
@@ -3429,929 +3663,970 @@ msgid ""
 "Adjust Halo Guard for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « Protection anti-halo » pour ce shader. La valeur par défaut conserve "
+"le réglage de l'auteur du shader."
 
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
-msgstr ""
+msgstr "Règle le contraste local dans les zones sombres et claires."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "SHIFT (SHIFT)"
-msgstr ""
+msgstr "SHIFT (SHIFT)"
 
 #. Setting description (Shaders > Clarity > SHIFT (SHIFT))
 msgid ""
 "Adjust SHIFT for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « SHIFT » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Shadow Strength (STRD)"
-msgstr ""
+msgstr "Intensité dans les ombres (STRD)"
 
 #. Setting description (Shaders > Clarity > Shadow Strength (STRD))
 msgid ""
 "Adjust Shadow Strength for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Intensité dans les ombres » pour ce shader. La valeur par défaut "
+"conserve le réglage de l'auteur du shader."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Highlight Strength (STRL)"
-msgstr ""
+msgstr "Intensité dans les hautes lumières (STRL)"
 
 #. Setting description (Shaders > Clarity > Highlight Strength (STRL))
 msgid ""
 "Adjust Highlight Strength for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Règle « Intensité dans les hautes lumières » pour ce shader. La valeur par "
+"défaut conserve le réglage de l'auteur du shader."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "BM (BM)"
-msgstr ""
+msgstr "BM (BM)"
 
 #. Setting description (Shaders > Clarity > BM (BM))
 msgid ""
 "Adjust BM for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Règle « BM » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "CD (CD)"
-msgstr ""
+msgstr "CD (CD)"
 
 #. Setting description (Shaders > Clarity > CD (CD))
 msgid ""
 "Adjust CD for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Règle « CD » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "CL (CL)"
-msgstr ""
+msgstr "CL (CL)"
 
 #. Setting description (Shaders > Clarity > CL (CL))
 msgid ""
 "Adjust CL for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Règle « CL » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Section description (Shaders > FSRCNNX 2x)
 msgid "Neural 2x upscaling. Activates only when enlargement is sufficient."
 msgstr ""
+"Agrandissement neuronal 2x. S'active uniquement si l'agrandissement est "
+"suffisant."
 
 #. Section description (Shaders > AiUpscale Photo 2x)
 msgid "Photo-oriented neural 2x upscaling."
-msgstr ""
+msgstr "Agrandissement neuronal 2x orienté photo."
 
 #. Setting name (Shaders > AiUpscale Photo 2x)
 #. Setting name (Shortcuts > )
 msgid "Sharpen (SHARP)"
-msgstr ""
+msgstr "Netteté (SHARP)"
 
 #. Setting description (Shaders > AiUpscale Photo 2x > Sharpen (SHARP))
 msgid ""
 "Adjust Sharpen for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « Netteté » pour ce shader. La valeur par défaut conserve le réglage "
+"de l'auteur du shader."
 
 #. Section description (Shaders > RAVU Zoom AR R2)
 msgid "Adaptive upscaling with anti-ringing. Radius 2, the fastest RAVU Zoom."
 msgstr ""
+"Agrandissement adaptatif avec anti-ringing. Rayon 2, le RAVU Zoom le plus "
+"rapide."
 
 #. Section description (Shaders > RAVU Zoom R3)
 msgid "Adaptive upscaling with radius 3. More detail than R2, slower."
 msgstr ""
+"Agrandissement adaptatif de rayon 3. Plus de détails que R2, plus lent."
 
 #. Section description (Shaders > RAVU Zoom AR R3)
 msgid "Radius 3 with anti-ringing. Highest RAVU quality, slowest."
-msgstr ""
+msgstr "Rayon 3 avec anti-ringing. La meilleure qualité RAVU, le plus lent."
 
 #. Section description (Shaders > Anime4K CNN 2x M)
 msgid "For 2D animation. Neural 2x upscaling."
-msgstr ""
+msgstr "Pour l'animation 2D. Agrandissement neuronal 2x."
 
 #. Section description (Shaders > ArtCNN C4F16)
 msgid "For 2D animation. Initial shader compilation can take several seconds."
 msgstr ""
+"Pour l'animation 2D. La première compilation du shader peut prendre "
+"plusieurs secondes."
 
 #. Section description (Shaders > CuNNy 2x12 DS)
 msgid "For 2D animation. Neural 2x upscaling with denoising."
-msgstr ""
+msgstr "Pour l'animation 2D. Agrandissement neuronal 2x avec débruitage."
 
 #. Section description (Shaders > SSimDownscaler)
 msgid ""
 "Refine image downscaling. Requires a smaller output size; works best with "
 "Mitchell as downscaler."
 msgstr ""
+"Affine la réduction de l'image. Nécessite une taille de sortie plus petite ; "
+"fonctionne au mieux avec Mitchell comme réduction."
 
 #. Setting name (Shaders > SSimDownscaler)
 #. Setting name (Shortcuts > )
 msgid "Oversharp (THR)"
-msgstr ""
+msgstr "Surnetteté (THR)"
 
 #. Setting description (Shaders > SSimDownscaler > Oversharp (THR))
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr ""
+"Netteté supplémentaire en plus de SSIM. 0 est la valeur par défaut de "
+"l'auteur."
 
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr ""
+"Réduction préservant les détails. Nécessite une taille de sortie plus petite."
 
 #. Setting name (Shaders > DPID)
 #. Setting name (Shortcuts > )
 msgid "LBD (LBD)"
-msgstr ""
+msgstr "LBD (LBD)"
 
 #. Setting description (Shaders > DPID > LBD (LBD))
 msgid ""
 "Adjust LBD for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Règle « LBD » pour ce shader. La valeur par défaut conserve le réglage de "
+"l'auteur du shader."
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "Profiles"
-msgstr ""
+msgstr "Profils"
 
 #. Category description
 msgid "Different settings for videos from chosen folders."
-msgstr ""
+msgstr "Réglages différents pour les vidéos de dossiers choisis."
 
 #. Tab (Profiles)
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Main"
-msgstr ""
+msgstr "Principal"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Files"
-msgstr ""
+msgstr "Fichiers"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Blu-ray ISOs"
-msgstr ""
+msgstr "ISO Blu-ray"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Folders"
-msgstr ""
+msgstr "Dossiers"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
-#, fuzzy
-#| msgid "Display Mode"
 msgid "Displays"
-msgstr "Mode d'affichage"
+msgstr "Écrans"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Video"
-msgstr ""
+msgstr "Vidéo"
 
 #. Setting name (Profiles > Display)
 msgid "Same Settings on All Displays"
-msgstr ""
+msgstr "Mêmes réglages sur tous les écrans"
 
 #. Setting description (Profiles > Display > Same Settings on All Displays)
 msgid ""
 "Changes apply to every display. Off: each keeps them and can be changed "
 "alone."
 msgstr ""
+"Les modifications s'appliquent à chaque écran. Désactivé : chacun les "
+"conserve et peut être modifié séparément."
 
 #. Setting description (Profiles > Display > Display)
 msgid "Normal settings for videos without a profile. Each display has its own."
 msgstr ""
+"Réglages normaux pour les vidéos sans profil. Chaque écran a les siens."
 
 #. Setting name (Profiles > Display)
-#, fuzzy
-#| msgid "Display Mode"
 msgid "Display Name"
-msgstr "Mode d'affichage"
+msgstr "Nom de l'écran"
 
 #. Input error (Profiles > Display > Display Name)
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a display name (1 to 80 characters)."
-msgstr ""
+msgstr "Entrez un nom d'écran (1 à 80 caractères)."
 
 #. Setting name (Profiles > Profile)
 msgid "Shortcut"
-msgstr ""
+msgstr "Raccourci"
 
 #. Setting description (Profiles > Profile > Shortcut)
 #. Setting description (Shortcuts >  > Main)
 msgid "Switches the playing video to Main; pressed again, back to automatic."
 msgstr ""
+"Bascule la vidéo en cours sur Principal ; un nouvel appui revient à "
+"l'automatique."
 
 #. Section heading (Profiles)
 msgid "Settings File"
-msgstr ""
+msgstr "Fichier de paramètres"
 
 #. Setting name (Profiles > Settings File)
 msgid "Settings Folder"
-msgstr ""
+msgstr "Dossier des paramètres"
 
 #. Setting description (Profiles > Settings File > Settings Folder)
 msgid "Opens the folder with Settings.ini."
-msgstr ""
+msgstr "Ouvre le dossier contenant Settings.ini."
 
 #. Button (Profiles > Settings File > Settings Folder)
 msgid "Open"
-msgstr ""
+msgstr "Ouvrir"
 
 #. Setting name (Profiles > Settings File)
 msgid "Import Settings"
-msgstr ""
+msgstr "Importer les paramètres"
 
 #. Setting description (Profiles > Settings File > Import Settings)
 msgid "Loads settings from an INI file."
-msgstr ""
+msgstr "Charge les paramètres depuis un fichier INI."
 
 #. Button (Profiles > Settings File > Import Settings)
 msgid "Import"
-msgstr ""
+msgstr "Importer"
 
 #. Setting name (Profiles > Settings File)
 msgid "Export Settings"
-msgstr ""
+msgstr "Exporter les paramètres"
 
 #. Setting description (Profiles > Settings File > Export Settings)
 msgid "Saves settings to an INI file."
-msgstr ""
+msgstr "Enregistre les paramètres dans un fichier INI."
 
 #. Button (Profiles > Settings File > Export Settings)
 msgid "Export"
-msgstr ""
+msgstr "Exporter"
 
 #. Setting name (Profiles > Profile)
 msgid "Name"
-msgstr ""
+msgstr "Nom"
 
 #. Setting description (Profiles > Profile > Name)
 msgid "Up to 60 characters."
-msgstr ""
+msgstr "60 caractères maximum."
 
 #. Input error (Profiles > Profile > Name)
 msgid "Enter a profile name that is not in use (1 to 60 characters)."
-msgstr ""
+msgstr "Entrez un nom de profil inutilisé (1 à 60 caractères)."
 
 #. Setting description (Profiles > Profile > Shortcut)
 msgid ""
 "Switches the playing video to this profile; pressed again, back to automatic."
 msgstr ""
+"Bascule la vidéo en cours sur ce profil ; un nouvel appui revient à "
+"l'automatique."
 
 #. Setting name (Profiles > Files)
 msgid "Add Playing File"
-msgstr ""
+msgstr "Ajouter le fichier en cours"
 
 #. Setting description (Profiles > Files > Add Playing File)
 msgid "It always uses this profile, also when moved; found by its name."
-msgstr ""
+msgstr "Il utilise toujours ce profil, même déplacé ; reconnu par son nom."
 
 #. Button (Profiles > Files > Add Playing File)
 #. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "Add"
-msgstr ""
+msgstr "Ajouter"
 
 #. Setting name (Profiles > Blu-ray ISOs)
 msgid "Add Playing Blu-ray ISO"
-msgstr ""
+msgstr "Ajouter l'ISO Blu-ray en cours"
 
 #. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "It always uses this profile, whatever its folder or video format."
 msgstr ""
+"Il utilise toujours ce profil, quels que soient son dossier ou son format "
+"vidéo."
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
-msgstr ""
+msgstr "Ajouter un dossier"
 
 #. Setting description (Profiles > Folders > Add Folder)
 msgid ""
 "Videos in these folders and their subfolders use this profile; when folders "
 "are nested, the closest one wins."
 msgstr ""
+"Les vidéos de ces dossiers et de leurs sous-dossiers utilisent ce profil ; "
+"pour des dossiers imbriqués, le plus proche l'emporte."
 
 #. Button (Profiles > Folders > Add Folder)
 msgid "Choose…"
-msgstr ""
+msgstr "Choisir…"
 
 #. Setting name (Profiles > Displays)
 msgid "All Displays"
-msgstr ""
+msgstr "Tous les écrans"
 
 #. Setting description (Profiles > Displays > All Displays)
 msgid "Off: only on the displays switched on below."
-msgstr ""
+msgstr "Désactivé : uniquement sur les écrans activés ci-dessous."
 
 #. Section description (Profiles > Video)
 msgid "Applies only to videos that match. Without folders: to any such video."
 msgstr ""
+"S'applique uniquement aux vidéos correspondantes. Sans dossiers : à toute "
+"vidéo de ce type."
 
 #. Setting name (Profiles > Video)
 msgid "Lowest Resolution"
-msgstr ""
+msgstr "Résolution minimale"
 
 #. Choice (Profiles > Video > Lowest Resolution)
 #. Choice (Profiles > Video > Highest Resolution)
 #. Choice (Profiles > Video > Lowest Frame Rate)
 msgid "Any"
-msgstr ""
+msgstr "Toutes"
 
 #. Setting name (Profiles > Video)
 msgid "Highest Resolution"
-msgstr ""
+msgstr "Résolution maximale"
 
 #. Setting name (Profiles > Video)
 msgid "Lowest Frame Rate"
-msgstr ""
+msgstr "Fréquence d'images minimale"
 
 #. Setting name (Profiles > Video)
 msgid "Highest Frame Rate"
-msgstr ""
+msgstr "Fréquence d'images maximale"
 
 #. Setting name (Profiles > Video)
 msgid "All Dynamic Ranges"
-msgstr ""
+msgstr "Toutes les plages dynamiques"
 
 #. Setting name (Profiles > Video)
 msgid "SDR"
-msgstr ""
+msgstr "SDR"
 
 #. Setting name (Profiles > Video)
 msgid "HLG"
-msgstr ""
+msgstr "HLG"
 
 #. Setting name (Profiles > Video)
 msgid "Dolby Vision"
-msgstr ""
+msgstr "Dolby Vision"
 
 #. Section heading (Profiles)
 #. Setting name (Profiles > New Profile)
 msgid "New Profile"
-msgstr ""
+msgstr "Nouveau profil"
 
 #. Section description (Profiles > New Profile)
 msgid ""
 "Own settings for videos from chosen folders, e.g. other scaling for anime."
 msgstr ""
+"Réglages propres pour les vidéos de dossiers choisis, ex. une autre mise à "
+"l'échelle pour l'anime."
 
 #. Setting description (Profiles > New Profile > New Profile)
 msgid "Adds a profile with neutral settings in its own tab."
-msgstr ""
+msgstr "Ajoute un profil avec des réglages neutres dans son propre onglet."
 
 #. Button (Profiles > New Profile > New Profile)
 msgid "Create"
-msgstr ""
+msgstr "Créer"
 
 #. Category
 #. Category heading
 msgid "Shortcuts"
-msgstr ""
+msgstr "Raccourcis"
 
 #. Category description
 msgid ""
 "Keys for the playing video. Open a group, click a field and press the keys."
 msgstr ""
+"Touches pour la vidéo en cours. Ouvrez un groupe, cliquez sur un champ et "
+"appuyez sur les touches."
 
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Reset Shortcuts"
-msgstr ""
+msgstr "Réinitialiser les raccourcis"
 
 #. Setting name (Shortcuts > )
 msgid "Renderer"
-msgstr ""
+msgstr "Moteur de rendu"
 
 #. Setting name (Shortcuts > )
 msgid "Statistics"
-msgstr ""
+msgstr "Statistiques"
 
 #. Setting description (Shortcuts >  > Statistics)
 msgid "Shows or hides the statistics."
-msgstr ""
+msgstr "Affiche ou masque les statistiques."
 
 #. Setting name (Shortcuts > )
 msgid "All Shaders Off / Back On"
-msgstr ""
+msgstr "Tous les shaders désactivés / réactivés"
 
 #. Setting description (Shortcuts >  > All Shaders Off / Back On)
 msgid "Turns all shaders off; pressed again, back on."
-msgstr ""
+msgstr "Désactive tous les shaders ; un nouvel appui les réactive."
 
 #. Setting name (Shortcuts > )
 msgid "Next Quality Preset"
-msgstr ""
+msgstr "Préréglage de qualité suivant"
 
 #. Setting description (Shortcuts >  > Next Quality Preset)
 msgid "Switches to the next quality preset."
-msgstr ""
+msgstr "Passe au préréglage de qualité suivant."
 
 #. Setting name (Shortcuts > )
 msgid "Next Profile"
-msgstr ""
+msgstr "Profil suivant"
 
 #. Setting description (Shortcuts >  > Next Profile)
 msgid "Switches this file to the next profile."
-msgstr ""
+msgstr "Passe ce fichier au profil suivant."
 
 #. Setting name (Shortcuts > )
 msgid "Reset Picture Controls"
-msgstr ""
+msgstr "Réinitialiser les réglages de l'image"
 
 #. Setting description (Shortcuts >  > Reset Picture Controls)
 msgid "Sets brightness, contrast, saturation and gamma back to neutral."
-msgstr ""
+msgstr "Remet luminosité, contraste, saturation et gamma au neutre."
 
 #. Setting name (Shortcuts > )
 msgid "Reset Statistics"
-msgstr ""
+msgstr "Réinitialiser les statistiques"
 
 #. Setting description (Shortcuts >  > Reset Statistics)
 msgid "Counters, averages and peaks start from zero."
-msgstr ""
+msgstr "Les compteurs, moyennes et pics repartent de zéro."
 
 #. Setting name (Shortcuts > )
 msgid "Next"
-msgstr ""
+msgstr "Suivant"
 
 #. Setting description (Shortcuts >  > Next)
 msgid "Next value; after the last one, the first again."
-msgstr ""
+msgstr "Valeur suivante ; après la dernière, à nouveau la première."
 
 #. Setting description (Shortcuts >  > Auto (Display))
 #. Setting description (Shortcuts >  > 8-bit Integer (SDR))
 #. Setting description (Shortcuts >  > Prefer 10-bit Integer)
 msgid "Sets exactly this value."
-msgstr ""
+msgstr "Règle exactement cette valeur."
 
 #. Setting name (Shortcuts > )
 msgid "Increase"
-msgstr ""
+msgstr "Augmenter"
 
 #. Setting description (Shortcuts >  > Increase)
 msgid "Raises the value by %s."
-msgstr ""
+msgstr "Augmente la valeur de %s."
 
 #. Setting name (Shortcuts > )
 msgid "Decrease"
-msgstr ""
+msgstr "Diminuer"
 
 #. Setting description (Shortcuts >  > Decrease)
 msgid "Lowers the value by %s."
-msgstr ""
+msgstr "Diminue la valeur de %s."
 
 #. Setting description (Shortcuts >  > Image Analysis)
 #. Setting description (Shortcuts >  > Statistics Over Top Bar)
 #. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 msgid "Switches on or off; each press changes it."
-msgstr ""
+msgstr "Active ou désactive ; chaque appui change l'état."
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Ctrl"
-msgstr ""
+msgstr "Ctrl"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Alt"
-msgstr ""
+msgstr "Alt"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Shift"
-msgstr ""
+msgstr "Maj"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Space"
-msgstr ""
+msgstr "Espace"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Enter"
-msgstr ""
+msgstr "Entrée"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Tab"
-msgstr ""
+msgstr "Tab"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Backspace"
-msgstr ""
+msgstr "Retour arrière"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Left"
-msgstr ""
+msgstr "Gauche"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Right"
-msgstr ""
+msgstr "Droite"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Up"
-msgstr ""
+msgstr "Haut"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Down"
-msgstr ""
+msgstr "Bas"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Page Up"
-msgstr ""
+msgstr "Page préc."
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Page Down"
-msgstr ""
+msgstr "Page suiv."
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Home"
-msgstr ""
+msgstr "Origine"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: End"
-msgstr ""
+msgstr "Fin"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Insert"
-msgstr ""
+msgstr "Inser"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Delete"
-msgstr ""
+msgstr "Suppr"
 
 #. Menu text; keep %d and %s placeholders
 msgid "not available"
-msgstr ""
+msgstr "non disponible"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Press the keys…"
-msgstr ""
+msgstr "Appuyez sur les touches…"
 
 #. Menu text; keep %d and %s placeholders
 msgid "%s is already used by \"%s\"."
-msgstr ""
+msgstr "%s est déjà utilisé par « %s »."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Quality"
-msgstr ""
+msgstr "Qualité"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Custom"
-msgstr ""
+msgstr "Personnalisé"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Color Adjustment"
-msgstr ""
+msgstr "Réglage des couleurs"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Raccourcis clavier"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Shader Chain"
-msgstr ""
+msgstr "Chaîne de shaders"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Format & Buffering"
-msgstr ""
+msgstr "Format et mise en mémoire tampon"
 
 #. Menu text; keep %d and %s placeholders
-#, fuzzy
-#| msgid "Scaling"
 msgid "Scaling & Motion"
-msgstr "Mise à l'échelle"
+msgstr "Mise à l'échelle et mouvement"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset"
-msgstr ""
+msgstr "Réinitialiser"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Show Analysis Tools"
-msgstr ""
+msgstr "Afficher les outils d'analyse"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Smooth Motion"
-msgstr ""
+msgstr "Mouvement fluide"
 
 #. Menu text; keep %d and %s placeholders
-#, fuzzy
-#| msgid "Debanding"
 msgid "Enable Debanding"
-msgstr "Debanding"
+msgstr "Activer le debanding"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Image Enhancement"
-msgstr ""
+msgstr "Amélioration de l'image"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Filter to Edit"
-msgstr ""
+msgstr "Filtre à modifier"
 
 #. Menu text; keep %d and %s placeholders
-#, fuzzy
-#| msgid "Black Bars / Zoom"
 msgid "Black Bar Detection"
-msgstr "Bandes noires / Zoom"
+msgstr "Détection des bandes noires"
 
 #. Menu text; keep %d and %s placeholders
 msgid "LUT"
-msgstr ""
+msgstr "LUT"
 
 #. Menu text; keep %d and %s placeholders
 msgid "No LUT in the video folder"
-msgstr ""
+msgstr "Aucune LUT dans le dossier de la vidéo"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Several LUTs in the video folder"
-msgstr ""
+msgstr "Plusieurs LUT dans le dossier de la vidéo"
 
 #. Menu text; keep %d and %s placeholders
 msgid "LUT in the video folder unreadable"
-msgstr ""
+msgstr "LUT illisible dans le dossier de la vidéo"
 
 #. Menu text; keep %d and %s placeholders
 msgid "At %sp this display offers %s Hz."
-msgstr ""
+msgstr "En %sp, cet écran propose %s Hz."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No 23 or 24 Hz mode, so films cannot switch here."
-msgstr ""
+msgstr "Aucun mode 23 ou 24 Hz, les films ne peuvent donc pas basculer ici."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Other resolutions: %s."
-msgstr ""
+msgstr "Autres résolutions : %s."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Delete profile?"
-msgstr ""
+msgstr "Supprimer le profil ?"
 
 #. Menu text; keep %d and %s placeholders
 msgid "\"%s\" and its settings will be removed."
-msgstr ""
+msgstr "« %s » et ses réglages seront supprimés."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Cancel"
-msgstr ""
+msgstr "Annuler"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Delete"
-msgstr ""
+msgstr "Supprimer"
 
 #. Menu text; keep %d and %s placeholders
 msgid "The menu now shows \"%s\". Changes on all pages go into the profile."
 msgstr ""
+"Le menu affiche maintenant « %s ». Les modifications sur toutes les pages "
+"vont dans le profil."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset all settings of the profile \"%s\" to neutral values?"
-msgstr ""
+msgstr "Remettre tous les réglages du profil « %s » à des valeurs neutres ?"
 
 #. Menu text; keep %d and %s placeholders
 msgid "The profile has neutral settings again."
-msgstr ""
+msgstr "Le profil a de nouveau des réglages neutres."
 
 #. Menu text; keep %d and %s placeholders
 msgid "This folder already belongs to the profile \"%s\"."
-msgstr ""
+msgstr "Ce dossier appartient déjà au profil « %s »."
 
 #. Menu text; keep %d and %s placeholders
 msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
-msgstr ""
+msgstr "Cet ISO Blu-ray appartient déjà au profil « %s »."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No Blu-ray ISO is playing."
-msgstr ""
+msgstr "Aucun ISO Blu-ray en lecture."
 
 #. Menu text; keep %d and %s placeholders
 msgid "This file already belongs to the profile \"%s\"."
-msgstr ""
+msgstr "Ce fichier appartient déjà au profil « %s »."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No file is playing."
-msgstr ""
+msgstr "Aucun fichier en lecture."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."
-msgstr ""
+msgstr "Impossible d'enregistrer le profil."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Your own settings."
-msgstr ""
+msgstr "Vos propres réglages."
 
 #. Menu text; keep %d and %s placeholders
 msgid "None saved yet."
-msgstr ""
+msgstr "Aucun enregistré pour l'instant."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Rename"
-msgstr ""
+msgstr "Renommer"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset Page"
-msgstr ""
+msgstr "Réinitialiser la page"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset Shader"
-msgstr ""
+msgstr "Réinitialiser le shader"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Input"
-msgstr ""
+msgstr "Entrée"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Luma"
-msgstr ""
+msgstr "Luma"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Chroma"
-msgstr ""
+msgstr "Chroma"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Image"
-msgstr ""
+msgstr "Image"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Before Scaling"
-msgstr ""
+msgstr "Avant la mise à l'échelle"
 
 #. Menu text; keep %d and %s placeholders
 msgid "After Scaling"
-msgstr ""
+msgstr "Après la mise à l'échelle"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Saved"
-msgstr ""
+msgstr "Enregistré"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Save (%d)"
-msgstr ""
+msgstr "Enregistrer (%d)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Search settings"
-msgstr ""
+msgstr "Rechercher dans les paramètres"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not open the wiki."
-msgstr ""
+msgstr "Impossible d'ouvrir le wiki."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Search Results"
-msgstr ""
+msgstr "Résultats de recherche"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Matching settings for: \"%s\""
-msgstr ""
+msgstr "Paramètres correspondant à : « %s »"
 
 #. Menu text; keep %d and %s placeholders
 msgid "No settings matching this term found."
-msgstr ""
+msgstr "Aucun paramètre ne correspond à ce terme."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Settings saved."
-msgstr ""
+msgstr "Paramètres enregistrés."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save settings."
-msgstr ""
+msgstr "Impossible d'enregistrer les paramètres."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select an ICC profile file first."
-msgstr ""
+msgstr "Sélectionnez d'abord un fichier de profil ICC."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select a 3D LUT file first."
-msgstr ""
+msgstr "Sélectionnez d'abord un fichier LUT 3D."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select an HDR 3D LUT file first."
-msgstr ""
+msgstr "Sélectionnez d'abord un fichier LUT 3D HDR."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Value or combination is outside the supported range."
-msgstr ""
+msgstr "Valeur ou combinaison hors de la plage prise en charge."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not open the INI file dialog."
-msgstr ""
+msgstr "Impossible d'ouvrir la boîte de dialogue du fichier INI."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings exported."
-msgstr ""
+msgstr "Tous les paramètres ont été exportés."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings imported."
-msgstr ""
+msgstr "Tous les paramètres ont été importés."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Replace all settings with the ones in this file?"
-msgstr ""
+msgstr "Remplacer tous les paramètres par ceux de ce fichier ?"
 
 #. Menu text; keep %d and %s placeholders
 msgid "All display profiles imported."
-msgstr ""
+msgstr "Tous les profils d'écran ont été importés."
 
 #. Menu text; keep %d and %s placeholders
 msgid "INI imported. Select Save to keep it."
-msgstr ""
+msgstr "INI importé. Choisissez Enregistrer pour le conserver."
 
 #. Menu text; keep %d and %s placeholders
 msgid "INI settings imported."
-msgstr ""
+msgstr "Paramètres INI importés."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not apply INI settings. Check external ICC and LUT files."
 msgstr ""
+"Impossible d'appliquer les paramètres INI. Vérifiez les fichiers ICC et LUT "
+"externes."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not read display profiles."
-msgstr ""
+msgstr "Impossible de lire les profils d'écran."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a number within the supported range."
-msgstr ""
+msgstr "Entrez un nombre dans la plage prise en charge."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured"
-msgstr ""
+msgstr "Mesuré"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measuring…"
-msgstr ""
+msgstr "Mesure en cours…"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measure this PC"
-msgstr ""
+msgstr "Mesurer ce PC"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Picks the best settings for this PC."
-msgstr ""
+msgstr "Choisit les meilleurs réglages pour ce PC."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured: %s (%.1f of %.1f ms)"
-msgstr ""
+msgstr "Mesuré : %s (%.1f sur %.1f ms)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured: same as %s (%.1f of %.1f ms)"
-msgstr ""
+msgstr "Mesuré : identique à %s (%.1f sur %.1f ms)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not measure this display."
-msgstr ""
+msgstr "Impossible de mesurer cet écran."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measurement failed."
-msgstr ""
+msgstr "La mesure a échoué."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset All"
-msgstr ""
+msgstr "Tout réinitialiser"
 
 #. Menu text; keep %d and %s placeholders
-#, fuzzy
-#| msgid "Orange"
 msgid "Range"
-msgstr "Orange"
+msgstr "Plage"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Remove all shortcuts? Ctrl+J stays for the statistics."
-msgstr ""
+msgstr "Supprimer tous les raccourcis ? Ctrl+J reste pour les statistiques."
 
 #. Menu text; keep %d and %s placeholders
 msgid ""
 "Reset all settings for this display to their defaults? Theme and language "
 "stay."
 msgstr ""
+"Remettre tous les réglages de cet écran par défaut ? Le thème et la langue "
+"sont conservés."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings reset to defaults."
-msgstr ""
+msgstr "Tous les réglages ont été remis par défaut."
 
 #. Quality preset (header)
 msgid "Fast"
-msgstr ""
+msgstr "Rapide"
 
 #. Quality preset description (header)
 msgid "For weak integrated GPUs."
-msgstr ""
+msgstr "Pour les GPU intégrés peu puissants."
 
 #. Quality preset (header)
 msgid "Default"
-msgstr ""
+msgstr "Par défaut"
 
 #. Quality preset description (header)
 msgid "Balanced. Fine for most PCs."
-msgstr ""
+msgstr "Équilibré. Convient à la plupart des PC."
 
 #. Quality preset (header)
 msgid "High Quality"
-msgstr ""
+msgstr "Haute qualité"
 
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
-msgstr ""
+msgstr "L'image la plus nette. Pour les GPU dédiés."
 
 #~ msgid "Detection Stability (seconds)"
 #~ msgstr "Stabilité de détection (secondes)"
