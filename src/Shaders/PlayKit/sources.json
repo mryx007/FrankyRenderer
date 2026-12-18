@@ -8,12 +8,6 @@
       "size": 3303
     },
     {
-      "path": "portable_config/shaders/Adaptive_sharpen/Adaptive_sharpen_RT.glsl",
-      "file": "Adaptive_sharpen_RT.glsl",
-      "sha256": "d28213793416ca29959417fbf016561f1cb3d510abc55eaedeeedca81cfe5b55",
-      "size": 15202
-    },
-    {
       "path": "portable_config/shaders/AiUpscale/AiUpscale_Fast_2x_Photo_RT.glsl",
       "file": "AiUpscale_Fast_2x_Photo_RT.glsl",
       "sha256": "2bb58de5cc76fa3e53e014213808fafcd0d7b93fd02495a1c3bc78069933d9ed",

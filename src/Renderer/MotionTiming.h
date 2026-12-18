@@ -175,15 +175,11 @@ inline bool MotionUsesOriginalFrame(LONGLONG nominalDuration, LONGLONG start, LO
            std::abs(double(stop) - double(start) - period) <= 10000;
 }
 
-// Display-synchronous Smooth Motion: every tick is bound to one display
-// refresh (absolute DXGI refresh count) and at most one tick per refresh is
-// presented, scheduled one refresh ahead of it. The reference clock and the
-// display drift apart; a tick landing on an occupied refresh is surplus (fast
-// clock) and an unclaimed refresh simply repeats (slow clock), so no picture
-// ever queues up. A single clock reading can be off by refreshes (audio clock
-// to QPC conversion), so ticks stay on consecutive refreshes and only the
-// smoothed phase decides: once it is three quarters of a refresh off, one
-// tick is left out or one refresh repeats, which leaves it a quarter off.
+// Display-synchronous Smooth Motion: each tick is bound to one DXGI refresh,
+// at most one per refresh, scheduled one refresh ahead. Clock drift leaves a
+// tick out (fast clock) or repeats a refresh (slow clock), so nothing queues.
+// Single clock readings are noisy, so only the smoothed phase decides: at
+// three quarters of a refresh off, one tick is dropped or one refresh repeats.
 class VsyncSlots
 {
     LONGLONG last = 0;

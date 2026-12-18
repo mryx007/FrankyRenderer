@@ -29,9 +29,9 @@ static HRESULT ReadColorFile(const std::wstring& path, size_t maximum, std::vect
 // LUT while their files and the inputs that shape them are unchanged.
 struct ColorAssetKey
 {
-    bool icc = false, lut = false;
-    std::wstring iccPath, lutPath;
-    WIN32_FILE_ATTRIBUTE_DATA iccFile = {}, lutFile = {};
+    bool icc = false, lut = false, hdrLut = false;
+    std::wstring iccPath, lutPath, hdrLutPath;
+    WIN32_FILE_ATTRIBUTE_DATA iccFile = {}, lutFile = {}, hdrLutFile = {};
     int iccIntent = 0;
     float sdrNits = 0;
 
@@ -42,7 +42,8 @@ struct ColorAssetKey
             return a.nFileSizeHigh == b.nFileSizeHigh && a.nFileSizeLow == b.nFileSizeLow &&
                    CompareFileTime(&a.ftLastWriteTime, &b.ftLastWriteTime) == 0;
         };
-        return icc == o.icc && lut == o.lut &&
+        return icc == o.icc && lut == o.lut && hdrLut == o.hdrLut &&
+               (!hdrLut || (hdrLutPath == o.hdrLutPath && same(hdrLutFile, o.hdrLutFile))) &&
                (!icc || (iccPath == o.iccPath && same(iccFile, o.iccFile) && iccIntent == o.iccIntent &&
                          sdrNits == o.sdrNits)) &&
                (!lut || (lutPath == o.lutPath && same(lutFile, o.lutFile)));
@@ -53,6 +54,7 @@ static bool ColorAssetKeyFor(const RenderSettings& settings, ColorAssetKey& key)
 {
     key.icc = settings.iccEnabled;
     key.lut = settings.lutEnabled;
+    key.hdrLut = settings.hdrLutEnabled;
     if (key.icc)
     {
         key.iccPath = settings.iccPath;
@@ -67,6 +69,12 @@ static bool ColorAssetKeyFor(const RenderSettings& settings, ColorAssetKey& key)
         if (!GetFileAttributesExW(key.lutPath.c_str(), GetFileExInfoStandard, &key.lutFile))
             return false;
     }
+    if (key.hdrLut)
+    {
+        key.hdrLutPath = settings.hdrLutPath;
+        if (!GetFileAttributesExW(key.hdrLutPath.c_str(), GetFileExInfoStandard, &key.hdrLutFile))
+            return false;
+    }
     return true;
 }
 
@@ -75,7 +83,7 @@ static HRESULT LoadColorAssets(const RenderSettings& settings, std::shared_ptr<C
 HRESULT PrepareColorAssets(const RenderSettings& settings, std::shared_ptr<ColorAssets>& out)
 {
     out.reset();
-    if (!settings.iccEnabled && !settings.lutEnabled)
+    if (!settings.iccEnabled && !settings.lutEnabled && !settings.hdrLutEnabled)
         return S_OK;
     static std::mutex lock;
     static ColorAssetKey cachedKey;
@@ -98,6 +106,32 @@ HRESULT PrepareColorAssets(const RenderSettings& settings, std::shared_ptr<Color
         cached = out;
     }
     return hr;
+}
+
+// A .cube file with 2 to 65 points per side and finite values.
+static HRESULT ParseLut(const std::wstring& path, pl_custom_lut*& out)
+{
+    std::vector<char> data;
+    HRESULT hr = ReadColorFile(path, 64 * 1024 * 1024, data);
+    if (FAILED(hr))
+        return hr;
+    out = pl_lut_parse_cube(nullptr, data.data(), data.size());
+    if (!out)
+        return E_INVALIDARG;
+    const auto& lut = *out;
+    size_t cells = 1;
+    for (int size : lut.size)
+    {
+        if (size < 2 || size > 65)
+            return E_INVALIDARG;
+        cells *= size;
+    }
+    if (!lut.data)
+        return E_INVALIDARG;
+    for (size_t i = 0; i < cells * 3; i++)
+        if (!std::isfinite(lut.data[i]) || std::abs(lut.data[i]) > 16)
+            return E_INVALIDARG;
+    return S_OK;
 }
 
 static HRESULT LoadColorAssets(const RenderSettings& settings, std::shared_ptr<ColorAssets>& out)
@@ -125,27 +159,11 @@ static HRESULT LoadColorAssets(const RenderSettings& settings, std::shared_ptr<C
             return E_INVALIDARG;
     }
     if (settings.lutEnabled)
-    {
-        HRESULT hr = ReadColorFile(settings.lutPath, 64 * 1024 * 1024, data);
-        if (FAILED(hr))
+        if (const HRESULT hr = ParseLut(settings.lutPath, prepared->lut); FAILED(hr))
             return hr;
-        prepared->lut = pl_lut_parse_cube(nullptr, data.data(), data.size());
-        if (!prepared->lut)
-            return E_INVALIDARG;
-        const auto& lut = *prepared->lut;
-        size_t cells = 1;
-        for (int size : lut.size)
-        {
-            if (size < 2 || size > 65)
-                return E_INVALIDARG;
-            cells *= size;
-        }
-        if (!lut.data)
-            return E_INVALIDARG;
-        for (size_t i = 0; i < cells * 3; i++)
-            if (!std::isfinite(lut.data[i]) || std::abs(lut.data[i]) > 16)
-                return E_INVALIDARG;
-    }
+    if (settings.hdrLutEnabled)
+        if (const HRESULT hr = ParseLut(settings.hdrLutPath, prepared->hdrLut); FAILED(hr))
+            return hr;
     out = std::move(prepared);
     return S_OK;
 }

@@ -1,21 +1,24 @@
-- Ctrl+J statistics stay inside the visible picture, also on CinemaScope screens ([#84](https://github.com/mryx007/FrankyRenderer/issues/84)).
-- HDR tone controls no longer crash with SSimDownscaler ([#85](https://github.com/mryx007/FrankyRenderer/issues/85)).
-- Shaders that scale to the window size no longer need the image scaler after them when black bars are cropped.
-- MPC-HC's status bar shows a steady frame rate ([#83](https://github.com/mryx007/FrankyRenderer/issues/83)).
-- MPC-HC's full screen controls no longer flicker on first appearance during playback ([#82](https://github.com/mryx007/FrankyRenderer/issues/82)).
-- Shaders that scale to the window size no longer need the image scaler after them with software decoding (1.2.5) ([#79](https://github.com/mryx007/FrankyRenderer/issues/79)).
-- Upscaling shaders like AiUpscale work with RTX Video HDR ([#78](https://github.com/mryx007/FrankyRenderer/issues/78)).
-- Shaders compile in the background: no more freezes when turning on shaders, going full screen or switching HDR.
-- Profiles and Main can have their own shortcut, set in the profile; works in the menu too.
-- Ctrl+J rows in a clearer order.
-- Japanese menu translation.
-- Profiles can switch automatically by video resolution, frame rate and dynamic range (SDR, HDR10, HDR10+, HLG, Dolby Vision), alone or together with folders and displays; chosen once when a file starts ([#77](https://github.com/mryx007/FrankyRenderer/issues/77)).
-- Error diffusion dithering needs far less GPU time and works with every kernel at 4K ([#75](https://github.com/mryx007/FrankyRenderer/issues/75)).
-- The menu sidebar can be hidden (Appearance > Show Sidebar).
-- Settings menu UI improvements.
-- You can now choose any UI colors you want.
-- Ctrl+J shows the audio format and the video and file bitrate.
-- Less stutter on the first start after an update.
-- Dolby Vision Profile 7: no green picture when paused in fullscreen ([#76](https://github.com/mryx007/FrankyRenderer/issues/76)).
-- Ctrl+J shows the scene brightness from Dolby Vision and HDR10+ ([#74](https://github.com/mryx007/FrankyRenderer/issues/74)).
-- Odd-width videos with software decoding: correct aspect ratio with black bar cropping, video size and screenshots (1.2.5).
+### Added
+
+- Follow Changing Black Bars: crops again when black bars return during the video (IMAX films, cutscenes)
+- Profiles for Blu-ray ISOs: a profile can belong to single ISOs, recognized by a fingerprint of the files inside, not by name or drive letter
+- Statistics Over Top Bar: Ctrl+J may start in the black bar above the picture
+- HDR 3D LUT: own 3D LUT for Windows HDR output, applied to the final PQ signal (also with RTX Video HDR)
+- HDMI signals BT.2020 when Display Gamut is BT.2020 (NVIDIA)
+- Control channel for remote apps: change settings, switch profiles and read status during playback
+- Profiles can include single files, found by their name
+- Czech, French and Russian menu translations
+
+### Changed
+
+- Ctrl+J of portrait videos sits in the black bar left of the picture and slides into it as the window narrows
+- Dolby Vision and HDR10+ stay active with SVP; Profile 7 without the enhancement layer
+
+### Fixed
+
+- SDR videos carrying HDR metadata no longer look washed out (e.g. some YouTube videos with incorrect tags)
+- Ctrl+J text no longer looks blurred when the picture is centred in the window
+- Ctrl+J no longer lists the 3D LUT when it does not apply
+- Videos turned by 90 degrees in the file (e.g. phone videos) are no longer letterboxed in MPC-HC
+- Dolby Vision Profile 7 no longer freezes with SVP
+- Ctrl+J shows the chroma scaler as skipped when a chroma shader does the work

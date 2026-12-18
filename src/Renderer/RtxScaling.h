@@ -479,21 +479,12 @@ class RtxScaling
         status = L"off";
     }
 
-    // superResolution upscales to outW x outH; trueHdr turns an SDR source
-    // into HDR10 (PQ, BT.2020) at that size or the source size.
-    //
-    // whole is the full picture (source.crop before black bars are cut) and
-    // targetW x targetH the largest picture size: the driver's processor and
-    // input are made for these, and source.crop and outW x outH only set its
-    // rectangles. A crop that follows black bars or a zoom then costs one new
-    // evaluation of the frame, not a new processor and new textures.
-    //
-    // hooks run in the conversion pass before the driver, on the source
-    // picture at its own size: user shaders that work before scaling, which
-    // the driver's RGB result no longer offers (issue #51). With hooks the
-    // picture always goes through that pass; hookKey names them and their
-    // settings, so a change evaluates cached frames again. With scaleFirst
-    // and RTX Video HDR alone, that pass also scales to outW x outH.
+    // superResolution upscales to outW x outH; trueHdr makes HDR10 from SDR.
+    // Processor and textures are sized for whole and targetW x targetH, so a
+    // new crop or zoom only re-evaluates the frame. hooks (pre-scale shaders,
+    // issue #51) run in the conversion pass before the driver; hookKey names
+    // them so a change re-evaluates cached frames. With scaleFirst and RTX
+    // Video HDR alone, that pass also scales to outW x outH.
     std::shared_ptr<Frame> Get(pl_d3d11 d3d,
                                ID3D11DeviceContext* context,
                                const pl_frame& source,

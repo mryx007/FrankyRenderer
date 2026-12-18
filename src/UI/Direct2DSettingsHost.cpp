@@ -113,6 +113,10 @@ static constexpr const wchar_t* MenuTexts[] = {L"Key name: Ctrl",
                                                L"Reset all settings of the profile \"%s\" to neutral values?",
                                                L"The profile has neutral settings again.",
                                                L"This folder already belongs to the profile \"%s\".",
+                                               L"This Blu-ray ISO already belongs to the profile \"%s\".",
+                                               L"No Blu-ray ISO is playing.",
+                                               L"This file already belongs to the profile \"%s\".",
+                                               L"No file is playing.",
                                                L"Could not save the profile.",
                                                L"Your own settings.",
                                                L"None saved yet.",
@@ -139,6 +143,7 @@ static constexpr const wchar_t* MenuTexts[] = {L"Key name: Ctrl",
                                                L"Could not save settings.",
                                                L"Select an ICC profile file first.",
                                                L"Select a 3D LUT file first.",
+                                               L"Select an HDR 3D LUT file first.",
                                                L"Value or combination is outside the supported range.",
                                                L"Could not open the INI file dialog.",
                                                L"All settings exported.",
@@ -1765,19 +1770,7 @@ void Direct2DHostWindow::Render()
                         tabRows.back().right = rect.right;
                     tabX += width + 3.f;
                 }
-                // With wrapped registers the selected row stays beside the content.
-                const float selectedY = tabRects[size_t(activeRegister)].top;
-                const float lastY = tabRows.back().top;
-                if (selectedY != lastY)
-                    for (auto& rect : tabRects)
-                    {
-                        const float height = rect.bottom - rect.top;
-                        if (rect.top == selectedY)
-                            rect.top = lastY;
-                        else if (rect.top > selectedY)
-                            rect.top -= 44.f;
-                        rect.bottom = rect.top + height;
-                    }
+                // Wrapped registers keep their order; new profiles end up in the last row.
                 for (const auto& row : tabRows)
                     m_pRenderTarget->DrawLine(D2D1::Point2F(contentX, row.bottom),
                                               D2D1::Point2F(contentX + contentW, row.bottom),
@@ -1866,7 +1859,7 @@ void Direct2DHostWindow::Render()
                         m_hitRegions.push_back(hit);
                     }
                 }
-                currentY = lastY + 46.f;
+                currentY = tabRows.back().top + 46.f;
             }
             else
                 currentY += 42.f; // the reset button's row, like a row of tabs
@@ -2024,7 +2017,7 @@ void Direct2DHostWindow::Render()
                                       UINT32(text.size()),
                                       m_fmtNav.Get(),
                                       label,
-                                      on ? m_brushSettingText.Get() : m_brushTextMuted.Get());
+                                      on ? m_brushAccent.Get() : m_brushTextMuted.Get());
             // Small switch: enables the shader without selecting it.
             const auto track = D2D1::RectF(r.right - 46, r.top + 7, r.right - 14, r.top + 25);
             // Where the shader runs; only switched-on shaders read their file.
@@ -2934,9 +2927,10 @@ void Direct2DHostWindow::Changed()
         return;
     if (FAILED(ValidateSettings(*m_pSettings)))
     {
-        m_error = m_pSettings->iccEnabled && !m_pSettings->iccPath[0] ? L"Select an ICC profile file first."
-                  : m_pSettings->lutEnabled && !m_pSettings->lutPath[0]
-                      ? L"Select a 3D LUT file first."
+        m_error = m_pSettings->iccEnabled && !m_pSettings->iccPath[0]   ? L"Select an ICC profile file first."
+                  : m_pSettings->lutEnabled && !m_pSettings->lutPath[0] ? L"Select a 3D LUT file first."
+                  : m_pSettings->hdrLutEnabled && !m_pSettings->hdrLutPath[0]
+                      ? L"Select an HDR 3D LUT file first."
                       : L"Value or combination is outside the supported range.";
         *m_pSettings = m_accepted;
         InvalidateRect(m_hwnd, nullptr, FALSE);
@@ -4385,6 +4379,11 @@ void Direct2DHostWindow::OnMouseMove(float x, float y, WPARAM flags)
             if (hit.type == HitRegion::CardTab)
                 tab = hit.pageIndex;
             interactive = hit.type == HitRegion::CardTab ? D2D1_RECT_F{} : hit.rect;
+            // A shader's switch belongs to its row: the row stays marked.
+            if (hit.type == HitRegion::ShaderToggle)
+                for (const auto& row : m_hitRegions)
+                    if (row.type == HitRegion::ShaderItem && row.pageIndex == hit.pageIndex)
+                        interactive = row.rect;
             if (hit.type == HitRegion::Slider && hit.pControl)
             {
                 const float center = hit.trackRect.left + SliderFraction(*hit.pControl, hit.pControl->Value()) *

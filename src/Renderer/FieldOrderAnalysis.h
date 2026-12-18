@@ -1,14 +1,9 @@
 #pragma once
-// Field order measured from the picture (GitHub issue 53). Some broadcast
-// streams mark every picture bottom field first although their fields are
-// top first; deinterlacing in the flagged order then moves the picture
-// back and forth (a news ticker judders).
-//
-// Two consecutive frames n and n+1 tell the order apart: for top field first
-// the bottom field of n and the top field of n+1 are neighbours in time, so
-// weaving them combs less than the top field of n with the bottom field of
-// n+1, which lie three fields apart. For bottom field first it is the other
-// way round. A still picture combs the same both ways and does not vote.
+// Field order measured from the picture (issue #53): some broadcasts flag
+// bottom field first for top-first fields, which makes motion judder.
+// For top field first, weaving bottom(n) with top(n+1) combs less than
+// top(n) with bottom(n+1); bottom first is the reverse. Still pictures
+// comb the same both ways and do not vote.
 #include <libplacebo/renderer.h>
 #include <libplacebo/d3d11.h>
 #include <wrl/client.h>

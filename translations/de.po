@@ -188,12 +188,26 @@ msgstr ""
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
+msgid "Statistics Over Top Bar"
+msgstr "Statistik über oberem Balken"
+
+#. Setting description (General > Image Analysis > Statistics Over Top Bar)
+msgid ""
+"Ctrl+J may start in the black bar above the picture, at the top of the "
+"window."
+msgstr ""
+"Ctrl+J darf im schwarzen Balken über dem Bild beginnen, am oberen "
+"Fensterrand."
+
+#. Setting name (General > Image Analysis)
+#. Setting name (Shortcuts > )
 msgid "Statistics Over Bottom Bar"
 msgstr "Statistik über unterem Balken"
 
 #. Setting description (General > Image Analysis > Statistics Over Bottom Bar)
 msgid "Ctrl+J may reach down over the black bar below the picture."
-msgstr "Ctrl+J darf nach unten über den schwarzen Balken unter dem Bild reichen."
+msgstr ""
+"Ctrl+J darf nach unten über den schwarzen Balken unter dem Bild reichen."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )
@@ -933,6 +947,17 @@ msgid ""
 msgstr ""
 "Entfernt erkannte Balken aus dem aktiven Bild, bevor es eingepasst oder "
 "vergrößert wird."
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Follow Changing Black Bars"
+msgstr "Wechselnden schwarzen Balken folgen"
+
+#. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
+msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
+msgstr ""
+"Schneidet erneut zu, wenn während des Videos wieder Balken erscheinen (IMAX-"
+"Filme, Zwischensequenzen)."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -1817,6 +1842,7 @@ msgstr ""
 
 #. Button (Color > ICC Profile > ICC Profile File)
 #. Button (Color > 3D LUT > LUT File)
+#. Button (Color > HDR 3D LUT > HDR LUT File)
 msgid "Browse…"
 msgstr "Durchsuchen…"
 
@@ -1930,6 +1956,27 @@ msgstr "Normalisiert"
 #. Setting name (Shortcuts > )
 msgid "Conversion"
 msgstr "Konvertierung"
+
+#. Section heading (Color)
+#. Setting name (Shortcuts > )
+msgid "HDR 3D LUT"
+msgstr "HDR-3D-LUT"
+
+#. Setting name (Color > HDR 3D LUT)
+msgid "HDR LUT File"
+msgstr "HDR-LUT-Datei"
+
+#. Setting name (Color > HDR 3D LUT)
+msgid "Enable HDR 3D LUT"
+msgstr "HDR-3D-LUT aktivieren"
+
+#. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
+msgid ""
+"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
+"above applies to SDR output."
+msgstr ""
+"Für Windows-HDR-Ausgabe: wird auf das fertige PQ-BT.2020-Signal angewendet. "
+"Die 3D-LUT oben gilt für SDR-Ausgabe."
 
 #. Category
 #. Category heading
@@ -3628,6 +3675,21 @@ msgstr ""
 "Unterabtastung für diesen Shader anpassen. Der Standardwert entspricht der "
 "Vorgabe des Shaderautors."
 
+#. Setting name (Shaders > Guided Detail Enhance)
+#. Setting name (Shaders > Clarity)
+#. Setting name (Shortcuts > )
+msgid "Halo Guard (HALO_GUARD)"
+msgstr "Säumeschutz (HALO_GUARD)"
+
+#. Setting description (Shaders > Guided Detail Enhance > Halo Guard (HALO_GUARD))
+#. Setting description (Shaders > Clarity > Halo Guard (HALO_GUARD))
+msgid ""
+"Adjust Halo Guard for this shader. The default preserves the shader author's "
+"setting."
+msgstr ""
+"Säumeschutz für diesen Shader anpassen. Der Standardwert entspricht der "
+"Vorgabe des Shaderautors."
+
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
 msgstr "Passt den lokalen Kontrast in dunklen und hellen Bereichen an."
@@ -3821,6 +3883,16 @@ msgstr "Profil"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
+msgid "Files"
+msgstr "Dateien"
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
+msgid "Blu-ray ISOs"
+msgstr "Blu-ray-ISOs"
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
 msgid "Folders"
 msgstr "Ordner"
 
@@ -3929,6 +4001,29 @@ msgid ""
 msgstr ""
 "Schaltet das laufende Video auf dieses Profil; erneut gedrückt, zurück auf "
 "Automatisch."
+
+#. Setting name (Profiles > Files)
+msgid "Add Playing File"
+msgstr "Laufende Datei hinzufügen"
+
+#. Setting description (Profiles > Files > Add Playing File)
+msgid "It always uses this profile, also when moved; found by its name."
+msgstr "Sie nutzt immer dieses Profil, auch verschoben; erkannt am Namen."
+
+#. Button (Profiles > Files > Add Playing File)
+#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "Add"
+msgstr "Hinzufügen"
+
+#. Setting name (Profiles > Blu-ray ISOs)
+msgid "Add Playing Blu-ray ISO"
+msgstr "Laufende Blu-ray-ISO hinzufügen"
+
+#. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "It always uses this profile, whatever its folder or video format."
+msgstr ""
+"Sie nutzt immer dieses Profil, egal in welchem Ordner sie liegt oder welches "
+"Videoformat sie hat."
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -4117,8 +4212,8 @@ msgid "Lowers the value by %s."
 msgstr "Verringert den Wert um %s."
 
 #. Setting description (Shortcuts >  > Image Analysis)
-#. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
-#. Setting description (Shortcuts >  > Diagnostics)
+#. Setting description (Shortcuts >  > Statistics Over Top Bar)
+#. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 msgid "Switches on or off; each press changes it."
 msgstr "Schaltet ein oder aus, jeder Druck wechselt."
 
@@ -4320,6 +4415,22 @@ msgid "This folder already belongs to the profile \"%s\"."
 msgstr "Dieser Ordner gehört schon zum Profil „%s“."
 
 #. Menu text; keep %d and %s placeholders
+msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
+msgstr "Diese Blu-ray-ISO gehört schon zum Profil „%s“."
+
+#. Menu text; keep %d and %s placeholders
+msgid "No Blu-ray ISO is playing."
+msgstr "Es läuft keine Blu-ray-ISO."
+
+#. Menu text; keep %d and %s placeholders
+msgid "This file already belongs to the profile \"%s\"."
+msgstr "Diese Datei gehört schon zum Profil „%s“."
+
+#. Menu text; keep %d and %s placeholders
+msgid "No file is playing."
+msgstr "Es läuft keine Datei."
+
+#. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."
 msgstr "Das Profil konnte nicht gespeichert werden."
 
@@ -4410,6 +4521,10 @@ msgstr "Zuerst eine ICC-Profildatei auswählen."
 #. Menu text; keep %d and %s placeholders
 msgid "Select a 3D LUT file first."
 msgstr "Zuerst eine 3D-LUT-Datei auswählen."
+
+#. Menu text; keep %d and %s placeholders
+msgid "Select an HDR 3D LUT file first."
+msgstr "Zuerst eine HDR-3D-LUT-Datei auswählen."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Value or combination is outside the supported range."

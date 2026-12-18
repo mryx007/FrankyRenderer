@@ -1,20 +1,10 @@
-// Plays a real video file through LAV Splitter and LAV Video into the renderer,
-// without a player, and reports at several places in the file what Ctrl+J
-// shows and what the picture looks like. LAV Filters comes from
-// src/deps/lavfilters (Tools/fetch_test_filters.py), loaded without
-// registration, so it works whether LAV Filters is installed or not.
-//
-// Run it through Tests/run_tests.py --play FILE, which gives it disposable
-// settings; on its own it refuses to start, as it would use the real ones.
-//
+// Plays a file through unregistered LAV Filters (src/deps/lavfilters) into the
+// renderer and reports Ctrl+J and the picture at several places. Only via
+// Tests/run_tests.py --play FILE, which gives it disposable settings.
 //   test_file_playback FILE [--at 10,50,90] [--seconds 3] [--hw d3d11|dxva2|none]
-//                      [--dll FrankyRenderer.ax] [--lav DIR] [--pause-redraw]
-//                      [--scenarios | --script STEPS]
-//
-// --scenarios plays fixed player sequences (fullscreen controls while paused,
-// window size, zoom and pan, frame step, paused seek, Ctrl+J, stop and start)
-// and checks the picture after every step. --script runs the steps
-// run_tests.py --replay takes from a reporter's log, in the player's order.
+//     [--dll FrankyRenderer.ax] [--lav DIR] [--pause-redraw] [--scenarios | --script STEPS]
+// --scenarios checks the picture after fixed player steps; --script replays
+// the steps run_tests.py --replay takes from a reporter's log.
 #include <windows.h>
 #include <dshow.h>
 #include <dvdmedia.h>
@@ -376,7 +366,7 @@ static std::vector<Step> ParseSteps(std::istream& in)
         Step step;
         if (!(words >> step.what))
             continue;
-        if (step.what == "bool" || step.what == "int")
+        if (step.what == "bool" || step.what == "int" || step.what == "screenshot")
             words >> step.name;
         for (std::string word; words >> word;)
             if (word == "default")
@@ -736,7 +726,7 @@ int wmain(int argc, wchar_t** argv)
     std::vector<std::wstring> also;
     int soak = 0;
     double seconds = 3;
-    bool pauseRedraw = false, scenarios = false, stillOnly = false;
+    bool pauseRedraw = false, scenarios = false, stillOnly = false, followBars = false, startGiven = false;
     int slot = -1;
     std::wstring between, stillOut, stillIn;
     std::wstring script;
@@ -772,8 +762,11 @@ int wmain(int argc, wchar_t** argv)
             const std::wstring mode = argv[++i];
             accel = mode == L"none" ? HWAccel_None : mode == L"dxva2" ? HWAccel_DXVA2CopyBack : HWAccel_D3D11;
         }
+        else if (a == L"--follow-bars")
+            followBars = true;
         else if (a == L"--at" && more)
         {
+            startGiven = true;
             places.clear();
             for (wchar_t* next = argv[++i]; *next;)
             {
@@ -952,6 +945,42 @@ int wmain(int argc, wchar_t** argv)
                                     : "DXVA2 copy-back");
 
     bool failed = false;
+    if (followBars)
+    {
+        // Every change of the crop with its place in the file.
+        // From the start, or from the first place of --at.
+        LONGLONG position = startGiven ? static_cast<LONGLONG>(duration * places.front() / 100) : 0;
+        if (position)
+            seeking->SetPositions(&position, AM_SEEKING_AbsolutePositioning, nullptr, AM_SEEKING_NoPositioning);
+        Check(control->Run(), "run");
+        int top = -1, bottom = -1;
+        const DWORD start = GetTickCount();
+        while (GetTickCount() - start < seconds * 1000 && position < duration - 3000000)
+        {
+            Pump(50, events.Get());
+            seeking->GetCurrentPosition(&position);
+            const auto text = StatisticsText(config.Get());
+            int x0 = 0, y0 = 0, x1 = 0, y1 = 0, sourceW = 0, sourceH = 0;
+            const auto sizeRow = text.find(L"Size: "), cropRow = text.find(L"Crop: ");
+            if (sizeRow == std::wstring::npos || cropRow == std::wstring::npos ||
+                swscanf_s(text.c_str() + sizeRow, L"Size: %d×%d", &sourceW, &sourceH) != 2 ||
+                swscanf_s(text.c_str() + cropRow, L"Crop: %d,%d,%d,%d", &x0, &y0, &x1, &y1) != 4)
+                continue;
+            if (std::abs(y0 - top) <= sourceH / 100 && std::abs(sourceH - y1 - bottom) <= sourceH / 100)
+                continue;
+            top = y0;
+            bottom = sourceH - y1;
+            printf("%7.1f s  bars %d/%d, sides %d/%d\n", position / 1e7, top, bottom, x0, sourceW - x1);
+        }
+        PlaceboDiagnostics now;
+        diagnostics->GetDiagnostics(&now);
+        printf("%llu frames, result %08lX\n", now.frames, static_cast<unsigned long>(now.result));
+        control->Stop();
+        window->put_Visible(OAFALSE);
+        window->put_Owner(0);
+        DestroyWindow(host);
+        return FAILED(now.result) || !now.frames ? 1 : 0;
+    }
     if (scenarios || !script.empty())
     {
         std::vector<Step> steps;
@@ -1207,8 +1236,36 @@ int wmain(int argc, wchar_t** argv)
                 procAmp->SetProcAmpValues(DWORD(v[0]), &values);
                 hasHeld = false;
             }
-            else if (step.what == "screenshot")
+            else if (step.what == "screenshot" && !step.name.empty())
             {
+                // The window's client area as composed on screen, as a BMP file.
+                RECT area = {};
+                GetClientRect(host, &area);
+                const int w = area.right, h = area.bottom;
+                HDC screen = GetDC(host), memory = CreateCompatibleDC(screen);
+                HBITMAP shot = CreateCompatibleBitmap(screen, w, h);
+                const auto old = SelectObject(memory, shot);
+                PrintWindow(host, memory, PW_CLIENTONLY | PW_RENDERFULLCONTENT);
+                BITMAPINFOHEADER info = {sizeof(info), w, -h, 1, 32, BI_RGB};
+                std::vector<BYTE> pixels(size_t(w) * h * 4);
+                GetDIBits(memory, shot, 0, h, pixels.data(), reinterpret_cast<BITMAPINFO*>(&info), DIB_RGB_COLORS);
+                SelectObject(memory, old);
+                DeleteObject(shot);
+                DeleteDC(memory);
+                ReleaseDC(host, screen);
+                FILE* out = nullptr;
+                if (!fopen_s(&out, step.name.c_str(), "wb") && out)
+                {
+                    BITMAPFILEHEADER file = {0x4D42,
+                                             DWORD(sizeof(BITMAPFILEHEADER) + sizeof(info) + pixels.size()),
+                                             0,
+                                             0,
+                                             DWORD(sizeof(BITMAPFILEHEADER) + sizeof(info))};
+                    fwrite(&file, sizeof(file), 1, out);
+                    fwrite(&info, sizeof(info), 1, out);
+                    fwrite(pixels.data(), 1, pixels.size(), out);
+                    fclose(out);
+                }
             }
             else
                 printf("  (step not understood: %s)\n", step.line.c_str());
@@ -1402,6 +1459,45 @@ int wmain(int argc, wchar_t** argv)
                 failed = true;
             }
         }
+    }
+    {
+        // MPC-HC sizes the video frame from the original size and aspect
+        // ratio; turned by 90 degrees both swap, as MPC Video Renderer
+        // reports them, or the turned picture is letterboxed.
+        const auto ask = [&](long& x, long& y, SIZE& size)
+        {
+            __int64 packed = 0;
+            const bool ok = SUCCEEDED(picture->GetPreferredAspectRatio(&x, &y)) &&
+                            SUCCEEDED(config->Flt_GetInt64("originalVideoSize", &packed));
+            memcpy(&size, &packed, sizeof(size));
+            return ok;
+        };
+        long x = 0, y = 0, turnedX = 0, turnedY = 0;
+        SIZE size = {}, turned = {};
+        const bool asked = ask(x, y, size);
+        config->Flt_SetInt("rotation", 90);
+        const bool askedTurned = ask(turnedX, turnedY, turned);
+        config->Flt_SetInt("rotation", 0);
+        if (!asked || !askedTurned || !size.cx || turnedX != y || turnedY != x || turned.cx != size.cy ||
+            turned.cy != size.cx)
+        {
+            printf("FAIL turned 90 degrees: aspect %ld:%ld -> %ld:%ld, size %ldx%ld -> %ldx%ld\n",
+                   x,
+                   y,
+                   turnedX,
+                   turnedY,
+                   size.cx,
+                   size.cy,
+                   turned.cx,
+                   turned.cy);
+            failed = true;
+        }
+        else
+            printf("Turned 90 degrees: aspect %ld:%ld, size %ldx%ld for the player\n",
+                   turnedX,
+                   turnedY,
+                   turned.cx,
+                   turned.cy);
     }
     control->Stop();
     window->put_Visible(OAFALSE);

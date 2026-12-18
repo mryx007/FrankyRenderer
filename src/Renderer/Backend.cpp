@@ -122,6 +122,7 @@ struct PlaceboBackend::State
     // Valid while user shaders run: -1 down, 0 skipped, 1 up.
     bool scaleKnown = false;
     int mainScale = 0;
+    bool chromaByShader = false;
     bool shaderIdle[ShaderCount] = {};
     ID3D11DeviceContext* flushContext = nullptr;
     pl_frame mixFrames[16] = {};
@@ -218,6 +219,7 @@ struct PlaceboBackend::State
     uint64_t messageUntil = 0;
     ImageAnalysis imageAnalysis;
     std::atomic<bool> showStatistics = false;
+    std::atomic<uint64_t> statisticsWantedUntil = 0;
     std::atomic<bool> sourceInterlaced = false;
     std::atomic<int> cpuQueued = 0, cpuQueueSize = 0, gpuQueued = 0, gpuQueueSize = 0;
     // Field of the picture being rendered, kept before RTX Video replaces the
@@ -806,6 +808,7 @@ struct PlaceboBackend::State
         overlayRasterizer.Reset();
         DestroySwapchain();
         nativeHdr.Restore();
+        nativeHdr.RestoreColorimetry();
         failedNativeMonitor = nullptr;
         pl_options_free(&options);
         if (d3d)
@@ -1163,7 +1166,8 @@ struct PlaceboBackend::State
             // Timing and presentation changes keep the measured movie bounds.
             // Throwing them away would briefly fit the encoded bars again.
             if (oldBars.enabled != settings.blackBars.enabled || oldBars.threshold != settings.blackBars.threshold ||
-                oldBars.keepSubtitles != settings.blackBars.keepSubtitles)
+                oldBars.keepSubtitles != settings.blackBars.keepSubtitles ||
+                oldBars.dynamic != settings.blackBars.dynamic)
                 blackBars.Reset();
             if (previous.outputFormat != settings.outputFormat)
             {
@@ -1323,6 +1327,8 @@ struct PlaceboBackend::State
                 else
                     value << L"DXGI color space " << display.ColorSpace;
             }
+            if (const auto colorimetry = nativeHdr.ColorimetryStatus())
+                value << dot << colorimetry;
         }
         {
             auto& value = row(L"Output");
@@ -1571,6 +1577,8 @@ struct PlaceboBackend::State
         constexpr const char* plainScaling = "none (simple GPU scaling)";
         if (rtxDirect)
             row(L"Chroma") << L"Upscaler: NVIDIA driver (RTX)";
+        else if (scaleKnown && chromaByShader)
+            row(L"Chroma") << L"Upscaler: skipped (done by shader)";
         else
         {
             row(L"Chroma") << L"Upscaler: " << filterName(chromaFilter, plainScaling, chromaPlane ? 2 : 0);
@@ -1679,9 +1687,15 @@ struct PlaceboBackend::State
                                                    : L"crop on");
         }
         row(L"Profile") << (contentProfile.empty() ? L"Main" : contentProfile);
-        // Which 3D LUT applies: the configured one or the one from the video's folder.
-        if (settings.lutEnabled && colors && colors->lut)
-            row(L"3D LUT") << std::filesystem::path(settings.lutPath).filename().wstring();
+        // The 3D LUT that applies to this output: the SDR one (configured or
+        // from the video's folder) or the HDR one.
+        if (pl_color_space_is_hdr(&output.color) ? settings.hdrLutEnabled && colors && colors->hdrLut
+                                                 : settings.lutEnabled && colors && colors->lut)
+            row(L"3D LUT") << std::filesystem::path(pl_color_space_is_hdr(&output.color) ? settings.hdrLutPath
+                                                                                         : settings.lutPath)
+                                  .filename()
+                                  .wstring()
+                           << (pl_color_space_is_hdr(&output.color) ? L" (HDR)" : L" (SDR)");
         row(L"Transfer") << (statisticsDirect ? L"D3D11 texture (GPU direct)" : L"CPU memory → GPU upload");
 
         heading(L"Performance");
@@ -2132,14 +2146,24 @@ struct PlaceboBackend::State
         const int x = axis(fromW, toW), y = axis(fromH, toH);
         mainScale = x < 0 || y < 0 ? -1 : x || y ? 1 : 0;
         std::fill(std::begin(shaderIdle), std::end(shaderIdle), false);
+        chromaByShader = false;
+        const auto ranPass = [&](const std::string& name)
+        {
+            for (const auto& pass : passNames)
+                if (pass.find(name) != std::string::npos)
+                    return true;
+            return false;
+        };
         for (int n = 0; n < users; n++)
         {
-            const auto names = ShaderTraits(hookIds[n]).passes;
+            const auto traits = ShaderTraits(hookIds[n]);
+            for (const auto& name : traits.chromaPasses)
+                chromaByShader |= ranPass(name);
+            const auto& names = traits.passes;
             // Without pass names it cannot be told apart; never call it idle.
             bool ran = names.empty();
             for (const auto& name : names)
-                for (const auto& pass : passNames)
-                    ran |= pass.find(name) != std::string::npos;
+                ran |= ranPass(name);
             shaderIdle[hookIds[n]] = !ran;
         }
         scaleKnown = true;
@@ -2361,6 +2385,13 @@ struct PlaceboBackend::State
         {
             target.icc = colors->icc;
             target.lut = colors->lut;
+            target.lut_type = PL_LUT_NATIVE;
+        }
+        // Windows HDR output: its own LUT on the final PQ BT.2020 signal, like
+        // mpv's --target-lut. A 16-bit output renders that signal first too.
+        if (hdrOutput && colors && colors->hdrLut)
+        {
+            target.lut = colors->hdrLut;
             target.lut_type = PL_LUT_NATIVE;
         }
         if (windowGeometry && !IsRectEmpty(&targetRect))
@@ -3076,11 +3107,17 @@ struct PlaceboBackend::State
                 blackBars.detector.measured && !blackBars.failed
                     ? clipToView(MapVideoContent(statisticsSource, target.crop, contentBounds, rotation, flip))
                     : picture;
-            // Top left in the picture; with the setting it may reach down over
-            // the black bar below it, to the bottom of the window.
+            // Top left in the picture; with the settings it may start in the
+            // black bar above it and reach down over the black bar below it.
             auto statsArea = content;
+            if (settings.statisticsOverTopBar)
+                statsArea.y0 = 0;
             if (settings.statisticsOverBottomBar)
                 statsArea.y1 = viewH;
+            // The box may use the whole window width. With a black bar left of
+            // the picture (portrait video) it sits in the bar, right against
+            // the picture; as the bar narrows it slides into the picture.
+            statsArea.x0 = 0, statsArea.x1 = viewW;
             UpdateStatistics(target);
             probe.Next(RenderProbe::StatisticsUpload);
             if (statisticsBitmap.Update(d3d->gpu,
@@ -3092,11 +3129,14 @@ struct PlaceboBackend::State
                                         int(content.y1 - content.y0)))
             {
                 const int index = target.num_overlays;
+                statsArea.x0 = std::max(0.f, content.x0 - statisticsBitmap.ShownWidth());
                 statisticsBitmap.Describe(overlays[index], parts[index], &statsArea);
                 target.overlays = overlays;
                 target.num_overlays = index + 1;
             }
         }
+        else if (GetTickCount64() < statisticsWantedUntil.load())
+            UpdateStatistics(target);
         {
             std::wstring note;
             {
@@ -4063,6 +4103,7 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
             return S_FALSE;
         if (s.swapchain)
             s.DestroySwapchain();
+        s.nativeHdr.SignalBt2020(monitor, false);
         HRESULT result = s.nativeSwapchain.Ensure(s.d3d, s.window, bounds.right, bounds.bottom, s.FramesInFlight());
         if (SUCCEEDED(result) && s.nativeHdr.Activate(monitor, s.image.color))
             return s.PresentNative(due, timed);
@@ -4107,6 +4148,9 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
                         !pl_color_space_is_hdr(&s.image.color) && s.rtx.HdrUsable() && s.image.num_planes;
     const bool hdr = rtxHdr || (s.settings.hdrMode != 2 && s.settings.hdrPassthrough && s.HdrActive() &&
                                 pl_color_space_is_hdr(&s.image.color));
+    // SDR mapped to a BT.2020 display gamut (see the render target below).
+    s.nativeHdr.SignalBt2020(monitor,
+                             !hdr && !s.HdrActive() && s.settings.displayPrimaries == 3 && !s.settings.iccEnabled);
     // The swapchain hint selects the signal format, not the tone-map peak.
     // libplacebo 7.360.1 treats SDR hints above 203 nits as HDR and may select
     // PQ on 10-bit buffers. Keep SDR signalling fixed; apply the user's peak
@@ -4407,6 +4451,9 @@ HRESULT PlaceboBackend::TryPresent(bool blackWhenEmpty)
     if (!guard.owns_lock() || s.swapPending)
         return HRESULT_FROM_WIN32(ERROR_BUSY);
     s.presentationTimed = false;
+    // Stopped: the desktop goes back to its own colorimetry.
+    if (blackWhenEmpty && !s.valid)
+        s.nativeHdr.SignalBt2020(nullptr, false);
     if (blackWhenEmpty && !s.valid && s.nativeHdr.Active())
     {
         s.DestroySwapchain();
@@ -4663,6 +4710,11 @@ void PlaceboBackend::ShowMessage(const std::wstring& text)
     std::lock_guard guard(state->messageLock);
     state->message = text;
     state->messageUntil = GetTickCount64() + 2000;
+}
+
+void PlaceboBackend::RequestStatistics()
+{
+    state->statisticsWantedUntil = GetTickCount64() + 5000;
 }
 
 bool PlaceboBackend::StatisticsVisible() const

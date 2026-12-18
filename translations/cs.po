@@ -5,16 +5,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FrankyRenderer\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Language: cs\n"
+"PO-Revision-Date: 2026-12-12 10:51+0000\n"
 "Last-Translator: Michal Várady <majkl82@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/frankyrenderer/"
 "settings-menu/cs/>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"PO-Revision-Date: 2026-12-11 01:47+0000\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #. Category
 #. Category heading
@@ -23,7 +23,8 @@ msgid "General"
 msgstr "Obecné"
 
 #. Category description
-msgid "Output precision, display mode switching, background and image analysis."
+msgid ""
+"Output precision, display mode switching, background and image analysis."
 msgstr "Přesnost výstupu, přepínání režimu displeje, pozadí a analýza obrazu."
 
 #. Tab (General)
@@ -34,11 +35,11 @@ msgstr "Výstup"
 
 #. Tab (General)
 msgid "Background"
-msgstr ""
+msgstr "Pozadí"
 
 #. Tab (General)
 msgid "Appearance"
-msgstr ""
+msgstr "Vzhled"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
@@ -46,7 +47,9 @@ msgid "Output Texture Format"
 msgstr "Formát výstupní textury"
 
 #. Setting description (General > Output > Output Texture Format)
-msgid "Precision of the final output texture. Auto: 8-bit when the display receives 8 bits, otherwise 10-bit."
+msgid ""
+"Precision of the final output texture. Auto: 8-bit when the display receives "
+"8 bits, otherwise 10-bit."
 msgstr ""
 "Přesnost výsledné výstupní textury. Automaticky: 8 bitů, pokud displej "
 "přijímá 8 bitů, jinak 10 bitů."
@@ -152,7 +155,9 @@ msgid "CPU Queue"
 msgstr "Fronta CPU"
 
 #. Setting description (General > Output > CPU Queue)
-msgid "Decoded pictures kept ready. More smooths over decoder hiccups but uses more memory."
+msgid ""
+"Decoded pictures kept ready. More smooths over decoder hiccups but uses more "
+"memory."
 msgstr ""
 "Připravené dekódované snímky. Větší počet pomáhá překlenout nepravidelnosti "
 "v dekódování, ale zabírá více paměti."
@@ -175,10 +180,23 @@ msgid "Image Analysis"
 msgstr "Analýza obrazu"
 
 #. Setting description (General > Image Analysis > Image Analysis)
-msgid "Waveform, histogram, RGB parade, false color and gray ramp, before or after color mapping, without subtitles."
+msgid ""
+"Waveform, histogram, RGB parade, false color and gray ramp, before or after "
+"color mapping, without subtitles."
 msgstr ""
 "Průběh signálu, histogram, oddělené průběhy RGB, nepravé barvy a přechod ve "
 "stupních šedi před mapováním barev nebo po něm, bez titulků."
+
+#. Setting name (General > Image Analysis)
+#. Setting name (Shortcuts > )
+msgid "Statistics Over Top Bar"
+msgstr "Statistiky přes horní pruh"
+
+#. Setting description (General > Image Analysis > Statistics Over Top Bar)
+msgid ""
+"Ctrl+J may start in the black bar above the picture, at the top of the "
+"window."
+msgstr "Ctrl+J smí začínat v černém pruhu nad obrazem, u horního okraje okna."
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
@@ -188,8 +206,6 @@ msgstr "Statistiky přes spodní pruh"
 #. Setting description (General > Image Analysis > Statistics Over Bottom Bar)
 msgid "Ctrl+J may reach down over the black bar below the picture."
 msgstr "Ctrl+J smí zasahovat dolů přes černý pruh pod obrazem."
-"Velikost textu statistik zobrazovaných klávesami Ctrl+J. Hodnota 100 nastaví "
-"velikost automaticky."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )
@@ -197,7 +213,9 @@ msgid "Display Mode"
 msgstr "Režim displeje"
 
 #. Section description (General > Display Mode)
-msgid "Switches the display to a listed mode matching the video frame rate in fullscreen and restores it when leaving fullscreen or stopping."
+msgid ""
+"Switches the display to a listed mode matching the video frame rate in "
+"fullscreen and restores it when leaving fullscreen or stopping."
 msgstr ""
 "Při přehrávání na celé obrazovce přepne displej do režimu ze seznamu, který "
 "odpovídá snímkové frekvenci videa. Při ukončení zobrazení na celé obrazovce "
@@ -209,7 +227,9 @@ msgid "Switch Display Mode in Fullscreen"
 msgstr "Přepínat režim displeje při přehrávání na celé obrazovce"
 
 #. Setting description (General > Display Mode > Switch Display Mode in Fullscreen)
-msgid "Uses the listed mode whose refresh rate is the lowest whole multiple of the frame rate. Only for this display."
+msgid ""
+"Uses the listed mode whose refresh rate is the lowest whole multiple of the "
+"frame rate. Only for this display."
 msgstr ""
 "Použije režim ze seznamu, jehož obnovovací frekvence je nejnižším "
 "celočíselným násobkem snímkové frekvence. Platí pouze pro tento displej."
@@ -219,7 +239,9 @@ msgid "Allowed Modes"
 msgstr "Povolené režimy"
 
 #. Setting description (General > Display Mode > Allowed Modes)
-msgid "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and 59 mean 23.976, 29.97 and 59.94 Hz."
+msgid ""
+"Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
+"59 mean 23.976, 29.97 and 59.94 Hz."
 msgstr ""
 "Režimy oddělujte čárkami, např. 2160p23. Pokud chcete zachovat rozlišení, "
 "zadejte jen 23. Hodnoty 23, 29 a 59 znamenají 23,976, 29,97 a 59,94 Hz."
@@ -229,7 +251,9 @@ msgid "e.g. 2160p23, 2160p24, 2160p60"
 msgstr "např. 2160p23, 2160p24, 2160p60"
 
 #. Input error (General > Display Mode > Allowed Modes)
-msgid "Enter display modes like 2160p23, 2160p24, 2160p50, 2160p60 or just 23, 24, 60."
+msgid ""
+"Enter display modes like 2160p23, 2160p24, 2160p50, 2160p60 or just 23, 24, "
+"60."
 msgstr ""
 "Zadejte režimy displeje jako 2160p23, 2160p24, 2160p50, 2160p60 nebo jen 23, "
 "24, 60."
@@ -255,7 +279,8 @@ msgid "Background Red"
 msgstr "Červená složka pozadí"
 
 #. Setting description (General > Background & Transparency > Background Red)
-msgid "Red channel for uncovered borders and transparent pixels. RGB range: 0 to 1."
+msgid ""
+"Red channel for uncovered borders and transparent pixels. RGB range: 0 to 1."
 msgstr ""
 "Červený kanál pro okraje mimo obraz a průhledné pixely. Rozsah RGB je 0 až 1."
 
@@ -265,7 +290,9 @@ msgid "Background Green"
 msgstr "Zelená složka pozadí"
 
 #. Setting description (General > Background & Transparency > Background Green)
-msgid "Green channel for uncovered borders and transparent pixels. RGB range: 0 to 1."
+msgid ""
+"Green channel for uncovered borders and transparent pixels. RGB range: 0 to "
+"1."
 msgstr ""
 "Zelený kanál pro okraje mimo obraz a průhledné pixely. Rozsah RGB je 0 až 1."
 
@@ -275,7 +302,8 @@ msgid "Background Blue"
 msgstr "Modrá složka pozadí"
 
 #. Setting description (General > Background & Transparency > Background Blue)
-msgid "Blue channel for uncovered borders and transparent pixels. RGB range: 0 to 1."
+msgid ""
+"Blue channel for uncovered borders and transparent pixels. RGB range: 0 to 1."
 msgstr ""
 "Modrý kanál pro okraje mimo obraz a průhledné pixely. Rozsah RGB je 0 až 1."
 
@@ -285,7 +313,9 @@ msgid "Background Transparency"
 msgstr "Průhlednost pozadí"
 
 #. Setting description (General > Background & Transparency > Background Transparency)
-msgid "0 is opaque; 1 is transparent. Changes rendered alpha, not Windows desktop/window transparency."
+msgid ""
+"0 is opaque; 1 is transparent. Changes rendered alpha, not Windows desktop/"
+"window transparency."
 msgstr ""
 "0 znamená neprůhledné pozadí, 1 průhledné. Mění hodnotu alfa vykresleného "
 "obrazu bez vlivu na průhlednost plochy a oken Windows."
@@ -296,7 +326,9 @@ msgid "Corner Rounding"
 msgstr "Zaoblení rohů"
 
 #. Setting description (General > Background & Transparency > Corner Rounding)
-msgid "Relative amount of rounded video corners. 0 keeps square corners; 1 applies the maximum rounding."
+msgid ""
+"Relative amount of rounded video corners. 0 keeps square corners; 1 applies "
+"the maximum rounding."
 msgstr ""
 "Relativní míra zaoblení rohů videa. Při hodnotě 0 jsou rohy hranaté. Hodnota "
 "1 nastaví největší zaoblení."
@@ -307,7 +339,9 @@ msgid "Skip Target Clearing"
 msgstr "Vynechat vymazání vykreslovacího cíle"
 
 #. Setting description (General > Background & Transparency > Skip Target Clearing)
-msgid "Skips clearing the borders around the picture. Old pixels may remain there. Default: Off."
+msgid ""
+"Skips clearing the borders around the picture. Old pixels may remain there. "
+"Default: Off."
 msgstr ""
 "Přeskočí vymazání okrajů kolem obrazu. Mohou v nich zůstat pixely z "
 "předchozího vykreslení. Ve výchozím nastavení vypnuto."
@@ -336,7 +370,9 @@ msgid "Blend Against Tiles"
 msgstr "Podložit průhledné oblasti šachovnicí"
 
 #. Setting description (General > Background & Transparency > Blend Against Tiles)
-msgid "Composite transparent image regions onto a checkerboard. Default is Off. Tile colors do not recolor opaque video."
+msgid ""
+"Composite transparent image regions onto a checkerboard. Default is Off. "
+"Tile colors do not recolor opaque video."
 msgstr ""
 "Zobrazí průhledné části obrazu na šachovnici. Ve výchozím nastavení vypnuto. "
 "Barvy políček nemění barvy neprůhledných částí videa."
@@ -347,7 +383,8 @@ msgid "Light Tile Red"
 msgstr "Červená složka světlých políček"
 
 #. Setting description (General > Background & Transparency > Light Tile Red)
-msgid "Red channel of the light checkerboard tiles. Used with Blend Against Tiles."
+msgid ""
+"Red channel of the light checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
 "Červený kanál světlých políček šachovnice. Používá se s volbou „Podložit "
 "průhledné oblasti šachovnicí“."
@@ -358,7 +395,8 @@ msgid "Light Tile Green"
 msgstr "Zelená složka světlých políček"
 
 #. Setting description (General > Background & Transparency > Light Tile Green)
-msgid "Green channel of the light checkerboard tiles. Used with Blend Against Tiles."
+msgid ""
+"Green channel of the light checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
 "Zelený kanál světlých políček šachovnice. Používá se s volbou „Podložit "
 "průhledné oblasti šachovnicí“."
@@ -369,7 +407,8 @@ msgid "Light Tile Blue"
 msgstr "Modrá složka světlých políček"
 
 #. Setting description (General > Background & Transparency > Light Tile Blue)
-msgid "Blue channel of the light checkerboard tiles. Used with Blend Against Tiles."
+msgid ""
+"Blue channel of the light checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
 "Modrý kanál světlých políček šachovnice. Používá se s volbou „Podložit "
 "průhledné oblasti šachovnicí“."
@@ -380,7 +419,8 @@ msgid "Dark Tile Red"
 msgstr "Červená složka tmavých políček"
 
 #. Setting description (General > Background & Transparency > Dark Tile Red)
-msgid "Red channel of the dark checkerboard tiles. Used with Blend Against Tiles."
+msgid ""
+"Red channel of the dark checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
 "Červený kanál tmavých políček šachovnice. Používá se s volbou „Podložit "
 "průhledné oblasti šachovnicí“."
@@ -391,7 +431,8 @@ msgid "Dark Tile Green"
 msgstr "Zelená složka tmavých políček"
 
 #. Setting description (General > Background & Transparency > Dark Tile Green)
-msgid "Green channel of the dark checkerboard tiles. Used with Blend Against Tiles."
+msgid ""
+"Green channel of the dark checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
 "Zelený kanál tmavých políček šachovnice. Používá se s volbou „Podložit "
 "průhledné oblasti šachovnicí“."
@@ -402,7 +443,8 @@ msgid "Dark Tile Blue"
 msgstr "Modrá složka tmavých políček"
 
 #. Setting description (General > Background & Transparency > Dark Tile Blue)
-msgid "Blue channel of the dark checkerboard tiles. Used with Blend Against Tiles."
+msgid ""
+"Blue channel of the dark checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
 "Modrý kanál tmavých políček šachovnice. Používá se s volbou „Podložit "
 "průhledné oblasti šachovnicí“."
@@ -413,7 +455,9 @@ msgid "Tile Size (pixels)"
 msgstr "Velikost políčka (px)"
 
 #. Setting description (General > Background & Transparency > Tile Size (pixels))
-msgid "Checkerboard repeat size in output pixels. Default: 32; manual range: 2 to 256."
+msgid ""
+"Checkerboard repeat size in output pixels. Default: 32; manual range: 2 to "
+"256."
 msgstr ""
 "Velikost opakujícího se vzoru šachovnice ve výstupních pixelech. Výchozí "
 "hodnota je 32, ručně lze nastavit 2 až 256."
@@ -428,7 +472,8 @@ msgid "Diagnostic Log"
 msgstr "Diagnostický protokol"
 
 #. Setting description (General > Diagnostics > Diagnostic Log)
-msgid "Records the next start of the player for a bug report, then turns itself off."
+msgid ""
+"Records the next start of the player for a bug report, then turns itself off."
 msgstr ""
 "Pořídí záznam z příštího spuštění přehrávače pro hlášení chyby. Po pořízení "
 "záznamu se protokolování vypne."
@@ -479,7 +524,7 @@ msgstr "Světlý"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Night Rose"
-msgstr ""
+msgstr "Noční růže"
 
 #. Setting name (General > Menu Appearance)
 msgid "Accent Color"
@@ -515,52 +560,54 @@ msgstr "Windows"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Theme Accent"
-msgstr ""
+msgstr "Barva motivu"
 
 #. Setting name (General > Menu Appearance)
 msgid "Window Background"
-msgstr ""
+msgstr "Pozadí okna"
 
 #. Setting description (General > Menu Appearance > Window Background)
 msgid "Background across the entire settings window."
-msgstr ""
+msgstr "Pozadí celého okna nastavení."
 
 #. Button (General > Menu Appearance > Window Background)
 #. Button (General > Menu Appearance > Menu Text)
 #. Button (General > Menu Appearance > Menu Highlights)
 msgid "Choose Color…"
-msgstr ""
+msgstr "Vybrat barvu…"
 
 #. Setting name (General > Menu Appearance)
 msgid "Menu Text"
-msgstr ""
+msgstr "Text nabídky"
 
 #. Setting description (General > Menu Appearance > Menu Text)
 msgid "Text color for the settings menu."
-msgstr ""
+msgstr "Barva textu v nabídce nastavení."
 
 #. Setting name (General > Menu Appearance)
 msgid "Menu Highlights"
-msgstr ""
+msgstr "Zvýraznění nabídky"
 
 #. Setting description (General > Menu Appearance > Menu Highlights)
 msgid "Color of active icons, tabs, switches and focus."
-msgstr ""
+msgstr "Barva aktivních ikon, karet, přepínačů a fokusu."
 
 #. Setting name (General > Menu Appearance)
 msgid "Custom Colors"
-msgstr ""
+msgstr "Vlastní barvy"
 
 #. Button (General > Menu Appearance > Custom Colors)
 msgid "Use Theme Colors"
-msgstr ""
+msgstr "Použít barvy motivu"
 
 #. Setting name (General > Menu Appearance)
 msgid "Language"
 msgstr "Jazyk"
 
 #. Setting description (General > Menu Appearance > Language)
-msgid "Language of this settings window. Automatic follows Windows; missing translations show English."
+msgid ""
+"Language of this settings window. Automatic follows Windows; missing "
+"translations show English."
 msgstr ""
 "Jazyk tohoto okna nastavení. Automatická volba se řídí jazykem zobrazení "
 "Windows. Texty bez překladu se zobrazí anglicky."
@@ -585,11 +632,13 @@ msgstr "Okno se znovu otevře na stránce, kterou jste měli naposledy otevřeno
 
 #. Setting name (General > Menu Appearance)
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Zobrazit boční panel"
 
 #. Setting description (General > Menu Appearance > Show Sidebar)
-msgid "Show page shortcuts beside the settings. All pages are also available from the page menu."
-msgstr ""
+msgid ""
+"Show page shortcuts beside the settings. All pages are also available from "
+"the page menu."
+msgstr "Zobrazí odkazy na stránky vedle nastavení. Všechny stránky jsou dostupné i z nabídky stránek."
 
 #. Category
 #. Category heading
@@ -621,7 +670,9 @@ msgid "Debanding"
 msgstr "Potlačení pruhování"
 
 #. Setting description (Processing > Debanding > Debanding)
-msgid "Reduce visible steps in smooth gradients. Excessive settings can remove fine detail."
+msgid ""
+"Reduce visible steps in smooth gradients. Excessive settings can remove fine "
+"detail."
 msgstr ""
 "Omezuje viditelné schody v plynulých přechodech. Příliš silné nastavení může "
 "potlačit jemné detaily."
@@ -678,7 +729,8 @@ msgstr "Zvýraznit hrany a detaily"
 
 #. Setting description (Processing > Adaptive Sharpen > Enhance Edges and Details)
 msgid "Apply adaptive sharpening with built-in anti-ringing."
-msgstr "Použije adaptivní doostření s vestavěným potlačením zvlnění kolem hran."
+msgstr ""
+"Použije adaptivní doostření s vestavěným potlačením zvlnění kolem hran."
 
 #. Setting name (Processing > Adaptive Sharpen)
 #. Setting name (Shortcuts > )
@@ -720,7 +772,9 @@ msgid "Field Order"
 msgstr "Pořadí půlsnímků"
 
 #. Setting description (Processing > Deinterlacing > Field Order)
-msgid "Auto follows source flags. Override only if interlaced motion has the wrong field order."
+msgid ""
+"Auto follows source flags. Override only if interlaced motion has the wrong "
+"field order."
 msgstr ""
 "Automatická volba se řídí příznaky zdrojového videa. Ručně ji změňte jen "
 "tehdy, když se při pohybu v prokládaném videu projeví chybné pořadí "
@@ -837,7 +891,9 @@ msgid "Vertical Image Position"
 msgstr "Svislá poloha obrazu"
 
 #. Setting description (Processing > Detection & Zoom > Vertical Image Position)
-msgid "Aligns the image to the top or bottom. With Protect Burned-in Subtitles, subtitles in the bars stay visible."
+msgid ""
+"Aligns the image to the top or bottom. With Protect Burned-in Subtitles, "
+"subtitles in the bars stay visible."
 msgstr ""
 "Zarovná obraz k hornímu nebo dolnímu okraji. Při zapnuté volbě „Zachovat "
 "titulky napevno v obraze“ zůstanou titulky v pruzích viditelné."
@@ -872,10 +928,20 @@ msgid "Crop Black Bars"
 msgstr "Oříznout černé pruhy"
 
 #. Setting description (Processing > Detection & Zoom > Crop Black Bars)
-msgid "Remove detected bars from the active image before fitting or zooming it."
+msgid ""
+"Remove detected bars from the active image before fitting or zooming it."
 msgstr ""
 "Odstraní nalezené pruhy z aktivního obrazu před jeho přizpůsobením nebo "
 "přiblížením."
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Follow Changing Black Bars"
+msgstr "Sledovat měnící se černé pruhy"
+
+#. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
+msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
+msgstr "Znovu ořízne, když se pruhy během videa vrátí (filmy IMAX, herní scény)."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -892,7 +958,9 @@ msgid "Zoom Mode"
 msgstr "Režim přiblížení"
 
 #. Setting description (Processing > Detection & Zoom > Zoom Mode)
-msgid "Fit keeps all active content. Fill covers the output and can crop image content."
+msgid ""
+"Fit keeps all active content. Fill covers the output and can crop image "
+"content."
 msgstr ""
 "Přizpůsobení zachová celý aktivní obraz. Vyplnění pokryje celou výstupní "
 "plochu a může část obrazu oříznout."
@@ -925,7 +993,8 @@ msgid "Scaling"
 msgstr "Změna měřítka"
 
 #. Category description
-msgid "Built-in scaling filters, RTX Video Super Resolution and custom filters."
+msgid ""
+"Built-in scaling filters, RTX Video Super Resolution and custom filters."
 msgstr ""
 "Vestavěné filtry pro změnu měřítka, RTX Video Super Resolution a vlastní "
 "filtry."
@@ -946,7 +1015,9 @@ msgid "RTX Video Super Resolution"
 msgstr "RTX Video Super Resolution"
 
 #. Setting description (Scaling > Filters > RTX Video Super Resolution)
-msgid "Request AI upscaling through the NVIDIA driver. Requires Super Resolution enabled in the NVIDIA app."
+msgid ""
+"Request AI upscaling through the NVIDIA driver. Requires Super Resolution "
+"enabled in the NVIDIA app."
 msgstr ""
 "Požádá ovladač NVIDIA o zvětšení obrazu pomocí AI. Vyžaduje zapnutou funkci "
 "Super Resolution v aplikaci NVIDIA."
@@ -958,7 +1029,9 @@ msgid "Image Upscaler"
 msgstr "Filtr pro zvětšování obrazu"
 
 #. Setting description (Scaling > Filters > Image Upscaler)
-msgid "Reconstruct image detail when enlarging video. Custom copies the selected filter for editing."
+msgid ""
+"Reconstruct image detail when enlarging video. Custom copies the selected "
+"filter for editing."
 msgstr ""
 "Rekonstruuje detaily obrazu při zvětšování videa. Volba „Vlastní“ zkopíruje "
 "vybraný filtr k úpravám."
@@ -1051,7 +1124,9 @@ msgid "Image Downscaler"
 msgstr "Filtr pro zmenšování obrazu"
 
 #. Setting description (Scaling > Filters > Image Downscaler)
-msgid "Filter the image when reducing video size. Custom copies the selected filter for editing."
+msgid ""
+"Filter the image when reducing video size. Custom copies the selected filter "
+"for editing."
 msgstr ""
 "Filtruje obraz při zmenšování videa. Volba „Vlastní“ zkopíruje vybraný filtr "
 "k úpravám."
@@ -1120,7 +1195,9 @@ msgid "Frame Mixer"
 msgstr "Filtr pro míchání snímků"
 
 #. Setting description (Scaling > Filters > Frame Mixer)
-msgid "Temporal filter used by Smooth Motion. It combines frames rather than adding image detail."
+msgid ""
+"Temporal filter used by Smooth Motion. It combines frames rather than adding "
+"image detail."
 msgstr ""
 "Časový filtr funkce Plynulý pohyb. Míchá snímky bez přidávání obrazových "
 "detailů."
@@ -1173,7 +1250,9 @@ msgid "Enable Smooth Motion"
 msgstr "Zapnout plynulý pohyb"
 
 #. Setting description (Scaling > Filters > Enable Smooth Motion)
-msgid "Blend video frames to reduce judder when video and display refresh rates differ."
+msgid ""
+"Blend video frames to reduce judder when video and display refresh rates "
+"differ."
 msgstr ""
 "Míchá snímky videa a omezuje trhavý pohyb při rozdílné snímkové frekvenci "
 "videa a obnovovací frekvenci displeje."
@@ -1184,7 +1263,9 @@ msgid "Present in Advance"
 msgstr "Předstih při předávání snímků"
 
 #. Setting description (Scaling > Filters > Present in Advance)
-msgid "Pictures handed to the display ahead of time. More absorbs render peaks but adds latency. Automatic adds more only after late pictures."
+msgid ""
+"Pictures handed to the display ahead of time. More absorbs render peaks but "
+"adds latency. Automatic adds more only after late pictures."
 msgstr ""
 "Snímky předávané displeji předem. Vyšší hodnota pomáhá překlenout špičky při "
 "vykreslování, ale zvyšuje latenci. Automatická volba počet zvýší až po "
@@ -1222,7 +1303,9 @@ msgid "Oversample Threshold"
 msgstr "Prahová hodnota nadvzorkování"
 
 #. Setting description (Scaling > Filters > Oversample Threshold)
-msgid "Shows a whole picture instead of a blend when the other would cover less than this share of a refresh. Fewer double edges; 0 always blends."
+msgid ""
+"Shows a whole picture instead of a blend when the other would cover less "
+"than this share of a refresh. Fewer double edges; 0 always blends."
 msgstr ""
 "Pokud by druhý snímek zabral menší část obnovovacího intervalu, než určuje "
 "tato hodnota, zobrazí se jeden celý snímek. Dvojitých hran tak ubude. Při "
@@ -1234,7 +1317,9 @@ msgid "Skip Downscale Anti-Aliasing"
 msgstr "Vynechat vyhlazování při zmenšování"
 
 #. Setting description (Scaling > Filters > Skip Downscale Anti-Aliasing)
-msgid "Faster downscaling without anti-aliasing. Can cause moire and jagged edges. Default: Off."
+msgid ""
+"Faster downscaling without anti-aliasing. Can cause moire and jagged edges. "
+"Default: Off."
 msgstr ""
 "Zrychlí zmenšování vynecháním vyhlazování. Může vzniknout moaré a zubaté "
 "hrany. Ve výchozím nastavení vypnuto."
@@ -1245,7 +1330,9 @@ msgid "Preserve Frame Mixer Cache"
 msgstr "Zachovat mezipaměť filtru pro míchání snímků"
 
 #. Setting description (Scaling > Filters > Preserve Frame Mixer Cache)
-msgid "Reuses mixed frames after resizing or setting changes. Smoother transitions, but briefly older quality. Default: Off."
+msgid ""
+"Reuses mixed frames after resizing or setting changes. Smoother transitions, "
+"but briefly older quality. Default: Off."
 msgstr ""
 "Znovu použije smíchané snímky po změně velikosti nebo nastavení. Přechody "
 "jsou plynulejší, krátce se však zachová předchozí kvalita obrazu. Ve "
@@ -1293,7 +1380,9 @@ msgstr "Základní filtr"
 #. Setting description (Scaling > Custom: Image Upscaler > Starting Filter)
 #. Setting description (Scaling > Custom: Image Downscaler > Starting Filter)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
-msgid "Base preset for this custom filter. Its values are inherited until you change a parameter."
+msgid ""
+"Base preset for this custom filter. Its values are inherited until you "
+"change a parameter."
 msgstr ""
 "Předvolba, ze které vychází tento vlastní filtr. Hodnoty se přebírají, dokud "
 "některý parametr nezměníte."
@@ -1328,7 +1417,9 @@ msgstr ""
 #. Setting description (Scaling > Custom: Image Upscaler > Radius)
 #. Setting description (Scaling > Custom: Image Downscaler > Radius)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Radius)
-msgid "Kernel support radius. Available only for resizable kernels; larger radii sample more pixels."
+msgid ""
+"Kernel support radius. Available only for resizable kernels; larger radii "
+"sample more pixels."
 msgstr ""
 "Poloměr oblasti působnosti jádra. Dostupný pouze u jader s nastavitelnou "
 "velikostí. Větší poloměr zahrne při vzorkování více pixelů."
@@ -1342,7 +1433,9 @@ msgstr "Omezení záporných vah"
 #. Setting description (Scaling > Custom: Image Upscaler > Clamp)
 #. Setting description (Scaling > Custom: Image Downscaler > Clamp)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Clamp)
-msgid "Suppress negative filter weights to reduce ringing. Higher values soften the result."
+msgid ""
+"Suppress negative filter weights to reduce ringing. Higher values soften the "
+"result."
 msgstr ""
 "Tlumí záporné váhy filtru, a tím potlačuje zvlnění kolem hran. Vyšší hodnoty "
 "obraz více změkčí."
@@ -1356,7 +1449,9 @@ msgstr "Rozostření"
 #. Setting description (Scaling > Custom: Image Upscaler > Blur)
 #. Setting description (Scaling > Custom: Image Downscaler > Blur)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Blur)
-msgid "Filter width multiplier. Below 1 sharpens, above 1 softens; 0 uses the filter default."
+msgid ""
+"Filter width multiplier. Below 1 sharpens, above 1 softens; 0 uses the "
+"filter default."
 msgstr ""
 "Násobitel šířky filtru. Hodnota pod 1 obraz zostří, hodnota nad 1 jej "
 "změkčí. Hodnota 0 použije výchozí nastavení filtru."
@@ -1382,7 +1477,9 @@ msgstr "Potlačení zvlnění kolem hran"
 #. Setting description (Scaling > Custom: Image Upscaler > Anti-Ringing)
 #. Setting description (Scaling > Custom: Image Downscaler > Anti-Ringing)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Anti-Ringing)
-msgid "Suppress overshoot for this filter. Zero inherits the global anti-ringing strength."
+msgid ""
+"Suppress overshoot for this filter. Zero inherits the global anti-ringing "
+"strength."
 msgstr ""
 "Potlačuje překmity tohoto filtru. Při nulové hodnotě se použije globální "
 "síla potlačení zvlnění kolem hran."
@@ -1396,7 +1493,9 @@ msgstr "Parametr jádra 1"
 #. Setting description (Scaling > Custom: Image Upscaler > Kernel Parameter 1)
 #. Setting description (Scaling > Custom: Image Downscaler > Kernel Parameter 1)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Kernel Parameter 1)
-msgid "First kernel-specific parameter. Available only when the selected kernel supports it."
+msgid ""
+"First kernel-specific parameter. Available only when the selected kernel "
+"supports it."
 msgstr ""
 "První parametr specifický pro dané jádro. Je dostupný pouze u jader, která "
 "jej podporují."
@@ -1410,7 +1509,9 @@ msgstr "Parametr jádra 2"
 #. Setting description (Scaling > Custom: Image Upscaler > Kernel Parameter 2)
 #. Setting description (Scaling > Custom: Image Downscaler > Kernel Parameter 2)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Kernel Parameter 2)
-msgid "Second kernel-specific parameter. Available only when the selected kernel supports it."
+msgid ""
+"Second kernel-specific parameter. Available only when the selected kernel "
+"supports it."
 msgstr ""
 "Druhý parametr specifický pro dané jádro. Je dostupný pouze u jader, která "
 "jej podporují."
@@ -1424,7 +1525,9 @@ msgstr "Parametr okna 1"
 #. Setting description (Scaling > Custom: Image Upscaler > Window Parameter 1)
 #. Setting description (Scaling > Custom: Image Downscaler > Window Parameter 1)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Window Parameter 1)
-msgid "First window-specific parameter. Available only when the selected window supports it."
+msgid ""
+"First window-specific parameter. Available only when the selected window "
+"supports it."
 msgstr ""
 "První parametr specifický pro dané okno. Je dostupný pouze u oken, která jej "
 "podporují."
@@ -1438,7 +1541,9 @@ msgstr "Parametr okna 2"
 #. Setting description (Scaling > Custom: Image Upscaler > Window Parameter 2)
 #. Setting description (Scaling > Custom: Image Downscaler > Window Parameter 2)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Window Parameter 2)
-msgid "Second window-specific parameter. Available only when the selected window supports it."
+msgid ""
+"Second window-specific parameter. Available only when the selected window "
+"supports it."
 msgstr ""
 "Druhý parametr specifický pro dané okno. Je dostupný pouze u oken, která jej "
 "podporují."
@@ -1452,7 +1557,8 @@ msgstr "Polární filtr (EWA)"
 #. Setting description (Scaling > Custom: Image Upscaler > Polar (EWA))
 #. Setting description (Scaling > Custom: Image Downscaler > Polar (EWA))
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Polar (EWA))
-msgid "Use a two-dimensional EWA filter. Frame mixers always remain one-dimensional."
+msgid ""
+"Use a two-dimensional EWA filter. Frame mixers always remain one-dimensional."
 msgstr ""
 "Použije dvourozměrný filtr EWA. Filtry pro míchání snímků jsou vždy "
 "jednorozměrné."
@@ -1509,7 +1615,9 @@ msgid "Enable Color Adjustment"
 msgstr "Zapnout úpravy barev"
 
 #. Setting description (Color > Picture Controls > Enable Color Adjustment)
-msgid "Enable the picture controls in this section. Neutral values preserve the original image."
+msgid ""
+"Enable the picture controls in this section. Neutral values preserve the "
+"original image."
 msgstr ""
 "Zapne úpravy obrazu v této části. Neutrální hodnoty zachovají původní obraz."
 
@@ -1541,7 +1649,8 @@ msgid "Saturation"
 msgstr "Sytost"
 
 #. Setting description (Color > Picture Controls > Saturation)
-msgid "Scale color intensity. 0 removes color; 1 preserves the original saturation."
+msgid ""
+"Scale color intensity. 0 removes color; 1 preserves the original saturation."
 msgstr ""
 "Mění intenzitu barev. Hodnota 0 barvy odstraní, hodnota 1 zachová původní "
 "sytost."
@@ -1571,7 +1680,9 @@ msgid "Temperature (K)"
 msgstr "Teplota barev (K)"
 
 #. Setting description (Color > Picture Controls > Temperature (K))
-msgid "Adjust white balance from warm to neutral. 6500 K preserves the original white balance."
+msgid ""
+"Adjust white balance from warm to neutral. 6500 K preserves the original "
+"white balance."
 msgstr ""
 "Upraví vyvážení bílé od teplého po neutrální. Hodnota 6500 K zachová původní "
 "vyvážení bílé."
@@ -1588,7 +1699,9 @@ msgid "Display Gamut"
 msgstr "Gamut displeje"
 
 #. Setting description (Color > Display > Display Gamut)
-msgid "For a wide-gamut display in its native mode, e.g. P3-D65. Keeps colours from looking oversaturated."
+msgid ""
+"For a wide-gamut display in its native mode, e.g. P3-D65. Keeps colours from "
+"looking oversaturated."
 msgstr ""
 "Pro širokogamutový displej v nativním režimu, např. P3-D65. Zabraňuje tomu, "
 "aby barvy působily přesyceně."
@@ -1629,7 +1742,9 @@ msgid "Display Gamma"
 msgstr "Gama displeje"
 
 #. Setting description (Color > Display > Display Gamma)
-msgid "How the display decodes the signal, e.g. 2.4 for many TVs. Used when HDR is tone mapped to SDR and by SDR Gamma Processing."
+msgid ""
+"How the display decodes the signal, e.g. 2.4 for many TVs. Used when HDR is "
+"tone mapped to SDR and by SDR Gamma Processing."
 msgstr ""
 "Určuje, jak displej dekóduje signál. U mnoha televizorů je to například 2,4. "
 "Používá se při mapování tónů HDR na SDR a při úpravě gamy SDR."
@@ -1650,7 +1765,9 @@ msgid "Display Contrast"
 msgstr "Kontrast displeje"
 
 #. Setting description (Color > Display > Display Contrast)
-msgid "For BT.1886: the display's measured contrast, e.g. 1000 for 1000:1. 0 means infinite (OLED), where BT.1886 equals 2.40."
+msgid ""
+"For BT.1886: the display's measured contrast, e.g. 1000 for 1000:1. 0 means "
+"infinite (OLED), where BT.1886 equals 2.40."
 msgstr ""
 "Pro BT.1886 zadejte naměřený kontrast displeje, například 1000 pro poměr "
 "1000 : 1. Hodnota 0 označuje nekonečný kontrast (OLED). Při něm BT.1886 "
@@ -1662,7 +1779,8 @@ msgid "SDR Gamma Processing"
 msgstr "Úprava gamy SDR"
 
 #. Setting description (Color > Display > SDR Gamma Processing)
-msgid "Off leaves SDR as it is. Otherwise SDR looks like this gamma on the display."
+msgid ""
+"Off leaves SDR as it is. Otherwise SDR looks like this gamma on the display."
 msgstr ""
 "Při volbě „Vypnuto“ se SDR zobrazuje beze změny. Při výběru hodnoty se SDR "
 "na displeji zobrazí s odpovídající gamou."
@@ -1673,7 +1791,9 @@ msgid "HDR to SDR Gamma Processing"
 msgstr "Úprava gamy pro HDR převedené na SDR"
 
 #. Setting description (Color > Display > HDR to SDR Gamma Processing)
-msgid "HDR on an SDR display: Off leaves it as tone mapped, otherwise it looks like this gamma."
+msgid ""
+"HDR on an SDR display: Off leaves it as tone mapped, otherwise it looks like "
+"this gamma."
 msgstr ""
 "Při zobrazení HDR na displeji SDR ponechá volba „Vypnuto“ výsledek mapování "
 "tónů beze změny. Při výběru hodnoty se obraz zobrazí s odpovídající gamou."
@@ -1693,13 +1813,15 @@ msgid "ICC Profile File"
 msgstr "Soubor profilu ICC"
 
 #. Setting description (Color > ICC Profile > ICC Profile File)
-msgid "Select the display's ICC or ICM color profile before enabling ICC correction."
+msgid ""
+"Select the display's ICC or ICM color profile before enabling ICC correction."
 msgstr ""
 "Před zapnutím korekce ICC vyberte barevný profil displeje ve formátu ICC "
 "nebo ICM."
 
 #. Button (Color > ICC Profile > ICC Profile File)
 #. Button (Color > 3D LUT > LUT File)
+#. Button (Color > HDR 3D LUT > HDR LUT File)
 msgid "Browse…"
 msgstr "Procházet…"
 
@@ -1761,7 +1883,9 @@ msgid "LUT from Video Folder"
 msgstr "LUT ze složky s videem"
 
 #. Setting description (Color > 3D LUT > LUT from Video Folder)
-msgid "Uses a .cube file next to the video: first one named like the video, else the folder's only one. Otherwise the LUT above."
+msgid ""
+"Uses a .cube file next to the video: first one named like the video, else "
+"the folder's only one. Otherwise the LUT above."
 msgstr ""
 "Ve složce s videem hledá soubor .cube. Přednost má soubor se stejným názvem "
 "jako video. Jiný soubor použije, jen pokud je v této složce jediný soubor "
@@ -1773,7 +1897,10 @@ msgid "LUT Type"
 msgstr "Typ LUT"
 
 #. Setting description (Color > 3D LUT > LUT Type)
-msgid "Default keeps the SDR calibration LUT. Normalized uses linear-light RGB; Conversion replaces color conversion, tone mapping and ICC. Must match the LUT."
+msgid ""
+"Default keeps the SDR calibration LUT. Normalized uses linear-light RGB; "
+"Conversion replaces color conversion, tone mapping and ICC. Must match the "
+"LUT."
 msgstr ""
 "Výchozí volba zachová kalibrační LUT pro SDR. Volba „Normalizovaný“ pracuje "
 "s lineárními hodnotami RGB. Volba „Převod“ nahrazuje převod barev, mapování "
@@ -1803,6 +1930,25 @@ msgstr "Normalizovaný"
 #. Setting name (Shortcuts > )
 msgid "Conversion"
 msgstr "Převod"
+
+#. Section heading (Color)
+#. Setting name (Shortcuts > )
+msgid "HDR 3D LUT"
+msgstr "HDR 3D LUT"
+
+#. Setting name (Color > HDR 3D LUT)
+msgid "HDR LUT File"
+msgstr "Soubor HDR LUT"
+
+#. Setting name (Color > HDR 3D LUT)
+msgid "Enable HDR 3D LUT"
+msgstr "Zapnout HDR 3D LUT"
+
+#. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
+msgid ""
+"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
+"above applies to SDR output."
+msgstr "Pro výstup Windows HDR: použije se na výsledný signál PQ BT.2020. 3D LUT výše platí pro výstup SDR."
 
 #. Category
 #. Category heading
@@ -1841,7 +1987,9 @@ msgid "HDR Mode"
 msgstr "Režim HDR"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
-msgid "Pass HDR to the display; keep HDR but roll off highlights above the display's peak, for screens without own tone mapping; or tone map to SDR."
+msgid ""
+"Pass HDR to the display; keep HDR but roll off highlights above the "
+"display's peak, for screens without own tone mapping; or tone map to SDR."
 msgstr ""
 "HDR můžete předat přímo displeji nebo mapovat tóny na SDR. Pro displeje bez "
 "vlastního mapování tónů lze zachovat výstup HDR a plynule stlačit jas "
@@ -1903,7 +2051,9 @@ msgid "HDR Target Peak (0 = Auto)"
 msgstr "Cílový špičkový jas HDR (0 = automaticky)"
 
 #. Setting description (HDR > HDR Output > HDR Target Peak (0 = Auto))
-msgid "Peak for Tone Map HDR to Display Peak, in nits. 0 uses the value Windows reports; on some laptops it follows brightness."
+msgid ""
+"Peak for Tone Map HDR to Display Peak, in nits. 0 uses the value Windows "
+"reports; on some laptops it follows brightness."
 msgstr ""
 "Cílový jas v nitech pro volbu „Mapovat tóny HDR podle maximálního jasu "
 "displeje“. Hodnota 0 použije údaj z Windows, který u některých notebooků "
@@ -1915,7 +2065,9 @@ msgid "SDR Target Brightness (nits)"
 msgstr "Cílový jas SDR (nity)"
 
 #. Setting description (HDR > HDR Output > SDR Target Brightness (nits))
-msgid "Target luminance for HDR-to-SDR tone mapping and the SDR reference white in HDR output."
+msgid ""
+"Target luminance for HDR-to-SDR tone mapping and the SDR reference white in "
+"HDR output."
 msgstr ""
 "Cílový jas při mapování tónů HDR na SDR a jas referenční bílé SDR na výstupu "
 "HDR."
@@ -1926,7 +2078,9 @@ msgid "Tone Mapping Function"
 msgstr "Funkce mapování tónů"
 
 #. Setting description (HDR > HDR Output > Tone Mapping Function)
-msgid "Compress source luminance into the output range. Algorithm-specific controls appear below."
+msgid ""
+"Compress source luminance into the output range. Algorithm-specific controls "
+"appear below."
 msgstr ""
 "Stlačí rozsah jasu zdroje do výstupního rozsahu. Níže se zobrazí nastavení "
 "pro zvolený algoritmus."
@@ -2039,7 +2193,9 @@ msgid "RTX Video HDR"
 msgstr "RTX Video HDR"
 
 #. Setting description (HDR > HDR Output > RTX Video HDR)
-msgid "AI conversion of SDR to HDR by the NVIDIA driver. Needs Windows HDR, an RTX GPU and RTX Video HDR in the NVIDIA app."
+msgid ""
+"AI conversion of SDR to HDR by the NVIDIA driver. Needs Windows HDR, an RTX "
+"GPU and RTX Video HDR in the NVIDIA app."
 msgstr ""
 "Ovladač NVIDIA převádí SDR na HDR pomocí AI. Vyžaduje zapnuté HDR ve "
 "Windows, grafický procesor RTX a zapnutou funkci RTX Video HDR v aplikaci "
@@ -2051,7 +2207,9 @@ msgid "Use Dolby Vision"
 msgstr "Použít Dolby Vision"
 
 #. Setting description (HDR > HDR Output > Use Dolby Vision)
-msgid "Off plays Dolby Vision Profile 7 and 8 as HDR10 or HLG. Profile 5 always uses Dolby Vision."
+msgid ""
+"Off plays Dolby Vision Profile 7 and 8 as HDR10 or HLG. Profile 5 always "
+"uses Dolby Vision."
 msgstr ""
 "Při volbě „Vypnuto“ se profily Dolby Vision 7 a 8 přehrávají jako HDR10 nebo "
 "HLG. Profil 5 vždy používá Dolby Vision."
@@ -2062,7 +2220,8 @@ msgid "Use HDR10+"
 msgstr "Použít HDR10+"
 
 #. Setting description (HDR > HDR Output > Use HDR10+)
-msgid "Off ignores dynamic HDR10+ metadata and keeps the selected HDR output mode."
+msgid ""
+"Off ignores dynamic HDR10+ metadata and keeps the selected HDR output mode."
 msgstr ""
 "Volba „Vypnuto“ vynechá dynamická metadata HDR10+ a zachová zvolený výstupní "
 "režim HDR."
@@ -2087,7 +2246,8 @@ msgid "Allow Delayed Peak Detection"
 msgstr "Povolit zpožděnou detekci špičkového jasu"
 
 #. Setting description (HDR > HDR Peak Detection > Allow Delayed Peak Detection)
-msgid "Use a delayed brightness measurement to reduce synchronization overhead."
+msgid ""
+"Use a delayed brightness measurement to reduce synchronization overhead."
 msgstr "Použije měření jasu se zpožděním, aby snížil režii synchronizace."
 
 #. Setting name (HDR > HDR Peak Detection)
@@ -2096,7 +2256,8 @@ msgid "Show Clipping"
 msgstr "Zobrazit ořez hodnot"
 
 #. Setting description (HDR > HDR Peak Detection > Show Clipping)
-msgid "Highlight values outside the target range to help evaluate mapping settings."
+msgid ""
+"Highlight values outside the target range to help evaluate mapping settings."
 msgstr ""
 "Zvýrazní hodnoty mimo cílový rozsah a usnadní posouzení nastavení mapování."
 
@@ -2106,7 +2267,8 @@ msgid "Smoothing Period"
 msgstr "Doba vyhlazování"
 
 #. Setting description (HDR > HDR Peak Detection > Smoothing Period)
-msgid "Smooth peak measurements over time. Higher values make adaptation slower."
+msgid ""
+"Smooth peak measurements over time. Higher values make adaptation slower."
 msgstr ""
 "Vyhlazuje naměřené hodnoty špičkového jasu v čase. Vyšší hodnoty zpomalují "
 "přizpůsobení."
@@ -2117,7 +2279,9 @@ msgid "Scene Threshold Low"
 msgstr "Dolní práh změny scény"
 
 #. Setting description (HDR > HDR Peak Detection > Scene Threshold Low)
-msgid "Lower scene-change threshold. Together with High, controls how quickly peak detection reacts."
+msgid ""
+"Lower scene-change threshold. Together with High, controls how quickly peak "
+"detection reacts."
 msgstr ""
 "Dolní práh pro rozpoznání změny scény. Spolu s horním prahem určuje, jak "
 "rychle detekce špičkového jasu reaguje."
@@ -2139,7 +2303,9 @@ msgid "Percentile"
 msgstr "Percentil"
 
 #. Setting description (HDR > HDR Peak Detection > Percentile)
-msgid "Use a brightness percentile instead of the brightest individual pixel. 100 uses the maximum."
+msgid ""
+"Use a brightness percentile instead of the brightest individual pixel. 100 "
+"uses the maximum."
 msgstr ""
 "Použije percentil jasu. Hodnota 100 odpovídá maximu, tedy jasu nejjasnějšího "
 "pixelu."
@@ -2194,7 +2360,9 @@ msgid "Knee Default"
 msgstr "Výchozí bod zlomu"
 
 #. Setting description (HDR > Tone Mapping Knee > Knee Default)
-msgid "Knee used when average scene brightness is unavailable. Keep within Minimum / Maximum."
+msgid ""
+"Knee used when average scene brightness is unavailable. Keep within "
+"Minimum / Maximum."
 msgstr ""
 "Bod zlomu pro případ, kdy není znám průměrný jas scény. Hodnotu nastavte v "
 "rozmezí daném dolní a horní mezí."
@@ -2205,7 +2373,9 @@ msgid "BT.2390 Knee Offset"
 msgstr "Posun bodu zlomu BT.2390"
 
 #. Setting description (HDR > Tone Mapping Knee > BT.2390 Knee Offset)
-msgid "BT.2390 shoulder offset. The specification uses 0.5; libplacebo defaults to 1."
+msgid ""
+"BT.2390 shoulder offset. The specification uses 0.5; libplacebo defaults to "
+"1."
 msgstr ""
 "Posun přechodu ke kompresi světel u BT.2390. Specifikace používá hodnotu "
 "0,5, libplacebo má výchozí hodnotu 1."
@@ -2266,10 +2436,11 @@ msgid "Linear Exposure"
 msgstr "Lineární expozice"
 
 #. Setting description (HDR > Tone Mapping Constants > Linear Exposure)
-msgid "Exposure multiplier for Linear and Linear Light tone mapping. 1 is unchanged."
+msgid ""
+"Exposure multiplier for Linear and Linear Light tone mapping. 1 is unchanged."
 msgstr ""
-"Násobitel expozice pro mapování tónů funkcemi „Lineární“ a „Lineární světlo"
-"“. Hodnota 1 expozici nemění."
+"Násobitel expozice pro mapování tónů funkcemi „Lineární“ a „Lineární "
+"světlo“. Hodnota 1 expozici nemění."
 
 #. Section heading (HDR)
 #. Setting name (HDR > Contrast Recovery)
@@ -2288,7 +2459,8 @@ msgid "Contrast Smoothness"
 msgstr "Vyhlazení při obnově kontrastu"
 
 #. Setting description (HDR > Contrast Recovery > Contrast Smoothness)
-msgid "Spatial scale for contrast recovery. Used only when recovery is above 0."
+msgid ""
+"Spatial scale for contrast recovery. Used only when recovery is above 0."
 msgstr ""
 "Prostorové měřítko obnovy kontrastu. Použije se pouze při hodnotě obnovy "
 "vyšší než 0."
@@ -2304,7 +2476,8 @@ msgid "Perceptual Deadzone"
 msgstr "Ochranná zóna perceptuálního mapování"
 
 #. Setting description (HDR > Gamut Mapping Constants > Perceptual Deadzone)
-msgid "Protect colors already inside the target gamut from perceptual remapping."
+msgid ""
+"Protect colors already inside the target gamut from perceptual remapping."
 msgstr ""
 "Chrání barvy uvnitř cílového gamutu před změnou při perceptuálním mapování."
 
@@ -2325,7 +2498,8 @@ msgid "Colorimetric Gamma"
 msgstr "Kolorimetrická gama"
 
 #. Setting description (HDR > Gamut Mapping Constants > Colorimetric Gamma)
-msgid "Gamma used for colorimetric clipping; affects Relative and related mapping."
+msgid ""
+"Gamma used for colorimetric clipping; affects Relative and related mapping."
 msgstr ""
 "Hodnota gama pro kolorimetrický ořez. Ovlivňuje relativní kolorimetrické "
 "mapování a příbuzné metody."
@@ -2359,7 +2533,8 @@ msgid "Gamut LUT Intensity Size"
 msgstr "Rozlišení LUT gamutu v ose intenzity"
 
 #. Setting description (HDR > Mapping LUT Quality > Gamut LUT Intensity Size)
-msgid "Internal gamut LUT resolution along intensity. 0 selects the library size."
+msgid ""
+"Internal gamut LUT resolution along intensity. 0 selects the library size."
 msgstr ""
 "Rozlišení interní LUT gamutu v ose intenzity. Hodnota 0 použije velikost "
 "určenou knihovnou."
@@ -2392,7 +2567,9 @@ msgid "Tricubic Gamut Interpolation"
 msgstr "Trikubická interpolace gamutu"
 
 #. Setting description (HDR > Mapping LUT Quality > Tricubic Gamut Interpolation)
-msgid "Use tricubic interpolation for the internal gamut LUT; costs additional GPU work."
+msgid ""
+"Use tricubic interpolation for the internal gamut LUT; costs additional GPU "
+"work."
 msgstr ""
 "Použije trikubickou interpolaci interní LUT gamutu. Zvýší výpočetní zátěž "
 "GPU."
@@ -2419,7 +2596,8 @@ msgid "Force Tone Mapping LUT"
 msgstr "Vynutit LUT pro mapování tónů"
 
 #. Setting description (HDR > Mapping Visualization > Force Tone Mapping LUT)
-msgid "Use a lookup table even for tone curves that could be evaluated directly."
+msgid ""
+"Use a lookup table even for tone curves that could be evaluated directly."
 msgstr ""
 "Použije vyhledávací tabulku i pro tonální křivky, které lze vypočítat přímo."
 
@@ -2438,7 +2616,8 @@ msgid "Visualization Left"
 msgstr "Levý okraj vizualizace"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Left)
-msgid "Left edge of the visualization in normalized output coordinates (0 to 1)."
+msgid ""
+"Left edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
 "Poloha levého okraje vizualizace v normalizovaných souřadnicích výstupu (0 "
 "až 1)."
@@ -2449,7 +2628,8 @@ msgid "Visualization Top"
 msgstr "Horní okraj vizualizace"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Top)
-msgid "Top edge of the visualization in normalized output coordinates (0 to 1)."
+msgid ""
+"Top edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
 "Poloha horního okraje vizualizace v normalizovaných souřadnicích výstupu (0 "
 "až 1)."
@@ -2460,7 +2640,8 @@ msgid "Visualization Right"
 msgstr "Pravý okraj vizualizace"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Right)
-msgid "Right edge of the visualization in normalized output coordinates (0 to 1)."
+msgid ""
+"Right edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
 "Poloha pravého okraje vizualizace v normalizovaných souřadnicích výstupu (0 "
 "až 1)."
@@ -2471,7 +2652,8 @@ msgid "Visualization Bottom"
 msgstr "Dolní okraj vizualizace"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Bottom)
-msgid "Bottom edge of the visualization in normalized output coordinates (0 to 1)."
+msgid ""
+"Bottom edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
 "Poloha dolního okraje vizualizace v normalizovaných souřadnicích výstupu (0 "
 "až 1)."
@@ -2505,7 +2687,8 @@ msgid "Inverse Tone Mapping"
 msgstr "Inverzní mapování tónů"
 
 #. Setting description (HDR > Expansion & Metadata > Inverse Tone Mapping)
-msgid "Allow expansion of SDR brightness into HDR. Requires a supporting tone curve."
+msgid ""
+"Allow expansion of SDR brightness into HDR. Requires a supporting tone curve."
 msgstr ""
 "Umožní rozšířit rozsah jasu SDR na HDR. Vyžaduje křivku mapování tónů, která "
 "tuto funkci podporuje."
@@ -2525,7 +2708,9 @@ msgid "Tone Mapping Metadata"
 msgstr "Metadata pro mapování tónů"
 
 #. Setting description (HDR > Expansion & Metadata > Tone Mapping Metadata)
-msgid "Default retains automatic Dolby Vision / HDR10+ metadata selection. A manual choice overrides it."
+msgid ""
+"Default retains automatic Dolby Vision / HDR10+ metadata selection. A manual "
+"choice overrides it."
 msgstr ""
 "Výchozí volba vybírá metadata Dolby Vision nebo HDR10+ automaticky. Ruční "
 "výběr má přednost."
@@ -2575,7 +2760,9 @@ msgstr "Expozice"
 #. Setting description (HDR > Shadows > Exposure)
 #. Setting description (HDR > Midtones > Exposure)
 #. Setting description (HDR > Highlights > Exposure)
-msgid "Adjust brightness within this HDR zone in stops. Positive values brighten; negative values darken."
+msgid ""
+"Adjust brightness within this HDR zone in stops. Positive values brighten; "
+"negative values darken."
 msgstr ""
 "Upraví jas v tomto pásmu HDR v expozičních stupních. Kladné hodnoty "
 "zesvětlují, záporné ztmavují."
@@ -2627,7 +2814,7 @@ msgstr "AMD CAS"
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "FineDehalo"
-msgstr ""
+msgstr "FineDehalo"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
@@ -2675,74 +2862,75 @@ msgstr "Guided Detail Enhance"
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Clarity"
-msgstr ""
+msgstr "Clarity"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "FSRCNNX 2x"
-msgstr ""
+msgstr "FSRCNNX 2x"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "AiUpscale Photo 2x"
-msgstr ""
+msgstr "AiUpscale Photo 2x"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "RAVU Zoom AR R2"
-msgstr ""
+msgstr "RAVU Zoom AR R2"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "RAVU Zoom R3"
-msgstr ""
+msgstr "RAVU Zoom R3"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "RAVU Zoom AR R3"
-msgstr ""
+msgstr "RAVU Zoom AR R3"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Anime4K CNN 2x M"
-msgstr ""
+msgstr "Anime4K CNN 2x M"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "ArtCNN C4F16"
-msgstr ""
+msgstr "ArtCNN C4F16"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "CuNNy 2x12 DS"
-msgstr ""
+msgstr "CuNNy 2x12 DS"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "SSimDownscaler"
-msgstr ""
+msgstr "SSimDownscaler"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "DPID"
-msgstr ""
+msgstr "DPID"
 
 #. Setting name (Shaders > Chain Controls)
 msgid "Disable All Shaders"
 msgstr "Vypnout všechny shadery"
 
 #. Setting description (Shaders > Chain Controls > Disable All Shaders)
-msgid "Turn off the shader chain while retaining its parameter values and order."
+msgid ""
+"Turn off the shader chain while retaining its parameter values and order."
 msgstr "Vypne řetězec shaderů a zachová jejich pořadí i hodnoty parametrů."
 
 #. Button (Shaders > Chain Controls > Disable All Shaders)
@@ -2775,7 +2963,9 @@ msgstr "Síla (STR)"
 #. Setting description (Shaders > AMD CAS > Strength (STR))
 #. Setting description (Shaders > Anti-Ringing > Strength (STR))
 #. Setting description (Shaders > Guided Detail Enhance > Strength (STR))
-msgid "Adjust Strength for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Strength for this shader. The default preserves the shader author's "
+"setting."
 msgstr ""
 "Nastaví sílu účinku tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
@@ -2789,7 +2979,8 @@ msgstr "Automatické pořadí"
 #. Setting description (Shaders > AMD CAS > Automatic Order)
 #. Setting description (Shaders > FineDehalo > Automatic Order)
 #. Setting description (Shaders > Anti-Ringing > Automatic Order)
-msgid "Runs cleanup first, then scaling, then sharpening. Turn off to set positions."
+msgid ""
+"Runs cleanup first, then scaling, then sharpening. Turn off to set positions."
 msgstr ""
 "Nejdřív provede čištění obrazu, poté změnu měřítka a nakonec doostření. Po "
 "vypnutí této volby lze pozice nastavit ručně."
@@ -2803,7 +2994,9 @@ msgstr "Pozice v řetězci"
 #. Setting description (Shaders > AMD CAS > Chain Position)
 #. Setting description (Shaders > FineDehalo > Chain Position)
 #. Setting description (Shaders > Anti-Ringing > Chain Position)
-msgid "Processing order within the shader chain. Moving a shader shifts the intervening entries."
+msgid ""
+"Processing order within the shader chain. Moving a shader shifts the "
+"intervening entries."
 msgstr ""
 "Pořadí zpracování v řetězci shaderů. Přesunutím shaderu se posunou položky "
 "mezi jeho původní a novou pozicí."
@@ -2818,7 +3011,9 @@ msgid "Horizontal Radius (RX)"
 msgstr "Vodorovný poloměr (RX)"
 
 #. Setting description (Shaders > FineDehalo > Horizontal Radius (RX))
-msgid "Adjust Horizontal Radius for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Horizontal Radius for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví vodorovný poloměr tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
@@ -2829,7 +3024,9 @@ msgid "Vertical Radius (RY)"
 msgstr "Svislý poloměr (RY)"
 
 #. Setting description (Shaders > FineDehalo > Vertical Radius (RY))
-msgid "Adjust Vertical Radius for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Vertical Radius for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví svislý poloměr tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
@@ -2840,7 +3037,9 @@ msgid "Strong Edge Low (THMI)"
 msgstr "Dolní práh pro výrazné hrany (THMI)"
 
 #. Setting description (Shaders > FineDehalo > Strong Edge Low (THMI))
-msgid "Adjust Strong Edge Low for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Strong Edge Low for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví dolní práh pro výrazné hrany v tomto shaderu. Výchozí hodnota "
 "odpovídá nastavení autora shaderu."
@@ -2851,7 +3050,9 @@ msgid "Strong Edge High (THMA)"
 msgstr "Horní práh pro výrazné hrany (THMA)"
 
 #. Setting description (Shaders > FineDehalo > Strong Edge High (THMA))
-msgid "Adjust Strong Edge High for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Strong Edge High for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví horní práh pro výrazné hrany v tomto shaderu. Výchozí hodnota "
 "odpovídá nastavení autora shaderu."
@@ -2862,7 +3063,9 @@ msgid "Light Edge Low (THLIMI)"
 msgstr "Dolní práh pro slabší hrany (THLIMI)"
 
 #. Setting description (Shaders > FineDehalo > Light Edge Low (THLIMI))
-msgid "Adjust Light Edge Low for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Light Edge Low for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví dolní práh pro slabší hrany v tomto shaderu. Výchozí hodnota "
 "odpovídá nastavení autora shaderu."
@@ -2873,7 +3076,9 @@ msgid "Light Edge High (THLIMA)"
 msgstr "Horní práh pro slabší hrany (THLIMA)"
 
 #. Setting description (Shaders > FineDehalo > Light Edge High (THLIMA))
-msgid "Adjust Light Edge High for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Light Edge High for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví horní práh pro slabší hrany v tomto shaderu. Výchozí hodnota "
 "odpovídá nastavení autora shaderu."
@@ -2884,7 +3089,9 @@ msgid "Dark Halo Strength (STR_D)"
 msgstr "Síla potlačení tmavých lemů (STR_D)"
 
 #. Setting description (Shaders > FineDehalo > Dark Halo Strength (STR_D))
-msgid "Adjust Dark Halo Strength for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Dark Halo Strength for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví sílu potlačení tmavých lemů v tomto shaderu. Výchozí hodnota "
 "odpovídá nastavení autora shaderu."
@@ -2895,7 +3102,9 @@ msgid "Bright Halo Strength (STR_B)"
 msgstr "Síla potlačení světlých lemů (STR_B)"
 
 #. Setting description (Shaders > FineDehalo > Bright Halo Strength (STR_B))
-msgid "Adjust Bright Halo Strength for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Bright Halo Strength for this shader. The default preserves the "
+"shader author's setting."
 msgstr ""
 "Nastaví sílu potlačení světlých lemů v tomto shaderu. Výchozí hodnota "
 "odpovídá nastavení autora shaderu."
@@ -2906,7 +3115,9 @@ msgid "Low Sensitivity (SENS_L)"
 msgstr "Dolní citlivost (SENS_L)"
 
 #. Setting description (Shaders > FineDehalo > Low Sensitivity (SENS_L))
-msgid "Adjust Low Sensitivity for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Low Sensitivity for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví dolní citlivost tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
@@ -2917,7 +3128,9 @@ msgid "High Sensitivity (SENS_H)"
 msgstr "Horní citlivost (SENS_H)"
 
 #. Setting description (Shaders > FineDehalo > High Sensitivity (SENS_H))
-msgid "Adjust High Sensitivity for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust High Sensitivity for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví horní citlivost tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
@@ -2931,7 +3144,9 @@ msgstr "Ladicí zobrazení (DEBUG)"
 #. Setting description (Shaders > FineDehalo > Debug View (DEBUG))
 #. Setting description (Shaders > Clarity > Debug View (DEBUG))
 #. Setting description (Shaders > SSimDownscaler > Debug View (DEBUG))
-msgid "Adjust Debug View for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Debug View for this shader. The default preserves the shader author's "
+"setting."
 msgstr ""
 "Nastaví ladicí zobrazení tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
@@ -2948,7 +3163,9 @@ msgstr "Dosah vzorkování (TAP)"
 
 #. Setting description (Shaders > Anti-Ringing > Sample Taps (TAP))
 #. Setting description (Shaders > Bilateral Denoise > Sample Taps (TAP))
-msgid "Adjust Sample Taps for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Sample Taps for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví dosah vzorkování tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
@@ -2963,7 +3180,9 @@ msgid "Image Sampling Mode (TAPS_scale)"
 msgstr "Režim vzorkování obrazu (TAPS_scale)"
 
 #. Setting description (Shaders > PixelClipper > Image Sampling Mode (TAPS_scale))
-msgid "Adjust Image Sampling Mode for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Image Sampling Mode for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví režim vzorkování obrazu pro tento shader. Výchozí hodnota odpovídá "
 "nastavení autora shaderu."
@@ -2974,7 +3193,9 @@ msgid "Chroma Sampling Mode (TAPS_cscale)"
 msgstr "Režim vzorkování barvonosných složek (TAPS_cscale)"
 
 #. Setting description (Shaders > PixelClipper > Chroma Sampling Mode (TAPS_cscale))
-msgid "Adjust Chroma Sampling Mode for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Chroma Sampling Mode for this shader. The default preserves the "
+"shader author's setting."
 msgstr ""
 "Nastaví režim vzorkování barvonosných složek pro tento shader. Výchozí "
 "hodnota odpovídá nastavení autora shaderu."
@@ -2985,7 +3206,9 @@ msgid "Upscaling Limit (CLIP_scale)"
 msgstr "Omezení překmitů při zvětšování (CLIP_scale)"
 
 #. Setting description (Shaders > PixelClipper > Upscaling Limit (CLIP_scale))
-msgid "Adjust Upscaling Limit for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Upscaling Limit for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví míru omezení překmitů při zvětšování obrazu. Výchozí hodnota "
 "odpovídá nastavení autora shaderu."
@@ -2996,7 +3219,9 @@ msgid "Chroma Limit (CLIP_cscale)"
 msgstr "Omezení překmitů barvonosných složek (CLIP_cscale)"
 
 #. Setting description (Shaders > PixelClipper > Chroma Limit (CLIP_cscale))
-msgid "Adjust Chroma Limit for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Chroma Limit for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví míru omezení překmitů barvonosných složek. Výchozí hodnota odpovídá "
 "nastavení autora shaderu."
@@ -3007,7 +3232,9 @@ msgid "Downscaling Limit (CLIP_dscale)"
 msgstr "Omezení překmitů při zmenšování (CLIP_dscale)"
 
 #. Setting description (Shaders > PixelClipper > Downscaling Limit (CLIP_dscale))
-msgid "Adjust Downscaling Limit for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Downscaling Limit for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví míru omezení překmitů při zmenšování obrazu. Výchozí hodnota "
 "odpovídá nastavení autora shaderu."
@@ -3030,7 +3257,9 @@ msgid "chroma offset x (chroma_offset_x)"
 msgstr "Vodorovný posun barvonosných složek (chroma_offset_x)"
 
 #. Setting description (Shaders > CfL Prediction > chroma offset x (chroma_offset_x))
-msgid "Adjust chroma offset x for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust chroma offset x for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví vodorovný posun barvonosných složek pro tento shader. Výchozí "
 "hodnota odpovídá nastavení autora shaderu."
@@ -3041,7 +3270,9 @@ msgid "chroma offset y (chroma_offset_y)"
 msgstr "Svislý posun barvonosných složek (chroma_offset_y)"
 
 #. Setting description (Shaders > CfL Prediction > chroma offset y (chroma_offset_y))
-msgid "Adjust chroma offset y for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust chroma offset y for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví svislý posun barvonosných složek pro tento shader. Výchozí hodnota "
 "odpovídá nastavení autora shaderu."
@@ -3052,7 +3283,9 @@ msgid "distance coeff (distance_coeff)"
 msgstr "Koeficient vzdálenosti (distance_coeff)"
 
 #. Setting description (Shaders > CfL Prediction > distance coeff (distance_coeff))
-msgid "Adjust distance coeff for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust distance coeff for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví koeficient vzdálenosti pro tento shader. Výchozí hodnota odpovídá "
 "nastavení autora shaderu."
@@ -3063,7 +3296,9 @@ msgid "intensity coeff (intensity_coeff)"
 msgstr "Koeficient rozdílu intenzity (intensity_coeff)"
 
 #. Setting description (Shaders > CfL Prediction > intensity coeff (intensity_coeff))
-msgid "Adjust intensity coeff for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust intensity coeff for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví koeficient rozdílu intenzity pro tento shader. Výchozí hodnota "
 "odpovídá nastavení autora shaderu."
@@ -3078,7 +3313,9 @@ msgid "Reference Mode (REF)"
 msgstr "Referenční režim (REF)"
 
 #. Setting description (Shaders > NLMeans > Reference Mode (REF))
-msgid "Adjust Reference Mode for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Reference Mode for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví referenční režim tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
@@ -3093,7 +3330,8 @@ msgid "SS (SS)"
 msgstr "Prostorová sigma (SS)"
 
 #. Setting description (Shaders > Bilateral Denoise > SS (SS))
-msgid "Adjust SS for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust SS for this shader. The default preserves the shader author's setting."
 msgstr ""
 "Nastaví prostorovou sigmu tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
@@ -3106,7 +3344,8 @@ msgstr "Parametr rozsahu (SR)"
 
 #. Setting description (Shaders > Bilateral Denoise > SR (SR))
 #. Setting description (Shaders > hdeband > SR (SR))
-msgid "Adjust SR for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust SR for this shader. The default preserves the shader author's setting."
 msgstr ""
 "Nastaví parametr rozsahu tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
@@ -3121,51 +3360,60 @@ msgid "Threshold (THR)"
 msgstr "Prahová hodnota (THR)"
 
 #. Setting description (Shaders > Chroma Denoise > Threshold (THR))
-msgid "Adjust Threshold for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Threshold for this shader. The default preserves the shader author's "
+"setting."
 msgstr ""
 "Nastaví prahovou hodnotu tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
 
 #. Section description (Shaders > hdeband)
 msgid "Reduce banding in smooth gradients."
-msgstr ""
+msgstr "Omezuje pruhování v plynulých přechodech."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "S (S)"
-msgstr ""
+msgstr "S"
 
 #. Setting description (Shaders > hdeband > S (S))
-msgid "Adjust S for this shader. The default preserves the shader author's setting."
-msgstr ""
+msgid ""
+"Adjust S for this shader. The default preserves the shader author's setting."
+msgstr "Nastaví parametr S. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SI (SI)"
-msgstr ""
+msgstr "SI"
 
 #. Setting description (Shaders > hdeband > SI (SI))
-msgid "Adjust SI for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust SI for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Nastaví parametr SI. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SW (SW)"
-msgstr ""
+msgstr "SW"
 
 #. Setting description (Shaders > hdeband > SW (SW))
-msgid "Adjust SW for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust SW for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Nastaví parametr SW. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "Radius (RADIUS)"
-msgstr ""
+msgstr "Poloměr (RADIUS)"
 
 #. Setting description (Shaders > hdeband > Radius (RADIUS))
 #. Setting description (Shaders > Guided Detail Enhance > Radius (RAD))
 #. Setting description (Shaders > Clarity > Radius (RAD))
-msgid "Adjust Radius for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Radius for this shader. The default preserves the shader author's "
+"setting."
 msgstr ""
 "Nastaví poloměr tohoto shaderu. Výchozí hodnota odpovídá nastavení autora "
 "shaderu."
@@ -3173,123 +3421,158 @@ msgstr ""
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SPARSITY (SPARSITY)"
-msgstr ""
+msgstr "Rozestup (SPARSITY)"
 
 #. Setting description (Shaders > hdeband > SPARSITY (SPARSITY))
-msgid "Adjust SPARSITY for this shader. The default preserves the shader author's setting."
-msgstr ""
+msgid ""
+"Adjust SPARSITY for this shader. The default preserves the shader author's "
+"setting."
+msgstr "Nastaví rozestup. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "DIRECTIONS (DIRECTIONS)"
-msgstr ""
+msgstr "Počet směrů (DIRECTIONS)"
 
 #. Setting description (Shaders > hdeband > DIRECTIONS (DIRECTIONS))
-msgid "Adjust DIRECTIONS for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust DIRECTIONS for this shader. The default preserves the shader author's "
+"setting."
 msgstr ""
+"Nastaví počet směrů. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "RUN START (RUN_START)"
-msgstr ""
+msgstr "Začátek řady (RUN_START)"
 
 #. Setting description (Shaders > hdeband > RUN START (RUN_START))
-msgid "Adjust RUN START for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust RUN START for this shader. The default preserves the shader author's "
+"setting."
 msgstr ""
+"Nastaví začátek řady. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "TOLERANCE (TOLERANCE)"
-msgstr ""
+msgstr "Tolerance (TOLERANCE)"
 
 #. Setting description (Shaders > hdeband > TOLERANCE (TOLERANCE))
-msgid "Adjust TOLERANCE for this shader. The default preserves the shader author's setting."
-msgstr ""
+msgid ""
+"Adjust TOLERANCE for this shader. The default preserves the shader author's "
+"setting."
+msgstr "Nastaví toleranci. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Section description (Shaders > neo-f3kdb)
 msgid "Reduce gradient banding with adjustable thresholds and grain."
-msgstr ""
+msgstr "Potlačuje pruhování v přechodech. Prahy a zrno lze nastavit."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "RANGE (RANGE)"
-msgstr ""
+msgstr "Rozsah (RANGE)"
 
 #. Setting description (Shaders > neo-f3kdb > RANGE (RANGE))
-msgid "Adjust RANGE for this shader. The default preserves the shader author's setting."
-msgstr ""
+msgid ""
+"Adjust RANGE for this shader. The default preserves the shader author's "
+"setting."
+msgstr "Nastaví rozsah. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Grain (GRAIN)"
-msgstr ""
+msgstr "Zrno (GRAIN)"
 
 #. Setting description (Shaders > neo-f3kdb > Grain (GRAIN))
-msgid "Adjust Grain for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Grain for this shader. The default preserves the shader author's "
+"setting."
 msgstr ""
+"Nastaví množství zrna. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "GRAD (GRAD)"
-msgstr ""
+msgstr "GRAD"
 
 #. Setting description (Shaders > neo-f3kdb > GRAD (GRAD))
-msgid "Adjust GRAD for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust GRAD for this shader. The default preserves the shader author's "
+"setting."
 msgstr ""
+"Nastaví parametr GRAD. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Average Threshold (THR_AVG)"
-msgstr ""
+msgstr "Práh pro průměr (THR_AVG)"
 
 #. Setting description (Shaders > neo-f3kdb > Average Threshold (THR_AVG))
-msgid "Adjust Average Threshold for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Average Threshold for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
+"Nastaví práh pro průměr. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Maximum Threshold (THR_MAX)"
-msgstr ""
+msgstr "Práh pro maximum (THR_MAX)"
 
 #. Setting description (Shaders > neo-f3kdb > Maximum Threshold (THR_MAX))
-msgid "Adjust Maximum Threshold for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Maximum Threshold for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
+"Nastaví práh pro maximum. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Middle Threshold (THR_MID)"
-msgstr ""
+msgstr "Práh pro střed (THR_MID)"
 
 #. Setting description (Shaders > neo-f3kdb > Middle Threshold (THR_MID))
-msgid "Adjust Middle Threshold for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Middle Threshold for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
+"Nastaví práh pro střed. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Combined Threshold (THR_ALL)"
-msgstr ""
+msgstr "Společný práh (THR_ALL)"
 
 #. Setting description (Shaders > neo-f3kdb > Combined Threshold (THR_ALL))
-msgid "Adjust Combined Threshold for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Combined Threshold for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
+"Určuje, zda se použije společný práh. Výchozí hodnota odpovídá nastavení "
+"autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "AB (AB)"
-msgstr ""
+msgstr "AB"
 
 #. Setting description (Shaders > neo-f3kdb > AB (AB))
-msgid "Adjust AB for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust AB for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Nastaví parametr AB. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "AM (AM)"
-msgstr ""
+msgstr "AM"
 
 #. Setting description (Shaders > neo-f3kdb > AM (AM))
-msgid "Adjust AM for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust AM for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Nastaví parametr AM. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Section description (Shaders > Guided Detail Enhance)
 msgid "Enhance detail with guided filtering."
@@ -3307,7 +3590,9 @@ msgid "Regularization (EPS)"
 msgstr "Regularizace (EPS)"
 
 #. Setting description (Shaders > Guided Detail Enhance > Regularization (EPS))
-msgid "Adjust Regularization for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Regularization for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví regularizaci tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
@@ -3318,843 +3603,962 @@ msgid "Subsampling (SUBSAM)"
 msgstr "Podvzorkování (SUBSAM)"
 
 #. Setting description (Shaders > Guided Detail Enhance > Subsampling (SUBSAM))
-msgid "Adjust Subsampling for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Subsampling for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
 "Nastaví podvzorkování tohoto shaderu. Výchozí hodnota odpovídá nastavení "
 "autora shaderu."
 
+#. Setting name (Shaders > Guided Detail Enhance)
+#. Setting name (Shaders > Clarity)
+#. Setting name (Shortcuts > )
+msgid "Halo Guard (HALO_GUARD)"
+msgstr "Ochrana proti halo (HALO_GUARD)"
+
+#. Setting description (Shaders > Guided Detail Enhance > Halo Guard (HALO_GUARD))
+#. Setting description (Shaders > Clarity > Halo Guard (HALO_GUARD))
+msgid ""
+"Adjust Halo Guard for this shader. The default preserves the shader author's "
+"setting."
+msgstr "Nastaví ochranu proti halo pro tento shader. Výchozí hodnota odpovídá nastavení autora shaderu."
+
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
-msgstr ""
+msgstr "Upravuje místní kontrast v tmavých a světlých oblastech."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "SHIFT (SHIFT)"
-msgstr ""
+msgstr "Násobitel rozestupu vzorků (SHIFT)"
 
 #. Setting description (Shaders > Clarity > SHIFT (SHIFT))
-msgid "Adjust SHIFT for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust SHIFT for this shader. The default preserves the shader author's "
+"setting."
 msgstr ""
+"Nastaví, jak daleko od středu filtr odebírá vzorky při rozostření. Výchozí "
+"hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Shadow Strength (STRD)"
-msgstr ""
+msgstr "Síla účinku ve stínech (STRD)"
 
 #. Setting description (Shaders > Clarity > Shadow Strength (STRD))
-msgid "Adjust Shadow Strength for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Shadow Strength for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
+"Nastaví sílu úpravy místního kontrastu ve stínech. Výchozí hodnota odpovídá "
+"nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Highlight Strength (STRL)"
-msgstr ""
+msgstr "Síla účinku ve světlech (STRL)"
 
 #. Setting description (Shaders > Clarity > Highlight Strength (STRL))
-msgid "Adjust Highlight Strength for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Highlight Strength for this shader. The default preserves the shader "
+"author's setting."
 msgstr ""
+"Nastaví sílu úpravy místního kontrastu ve světlech. Výchozí hodnota odpovídá "
+"nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "BM (BM)"
-msgstr ""
+msgstr "Režim prolnutí (BM)"
 
 #. Setting description (Shaders > Clarity > BM (BM))
-msgid "Adjust BM for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust BM for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Určuje, jak se úprava kontrastu prolne s původním obrazem. Výchozí hodnota "
+"odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "CD (CD)"
-msgstr ""
+msgstr "Práh zeslabení ve stínech (CD)"
 
 #. Setting description (Shaders > Clarity > CD (CD))
-msgid "Adjust CD for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust CD for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Nastaví prahovou hodnotu, kolem které se účinek postupně zeslabuje směrem k "
+"tmavším tónům. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "CL (CL)"
-msgstr ""
+msgstr "Práh zeslabení ve světlech (CL)"
 
 #. Setting description (Shaders > Clarity > CL (CL))
-msgid "Adjust CL for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust CL for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Nastaví prahovou hodnotu, kolem které se účinek postupně zeslabuje směrem ke "
+"světlejším tónům. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Section description (Shaders > FSRCNNX 2x)
 msgid "Neural 2x upscaling. Activates only when enlargement is sufficient."
 msgstr ""
+"Dvojnásobné zvětšení pomocí neuronové sítě. Aktivuje se pouze při "
+"dostatečném zvětšení."
 
 #. Section description (Shaders > AiUpscale Photo 2x)
 msgid "Photo-oriented neural 2x upscaling."
-msgstr ""
+msgstr "Dvojnásobné zvětšení fotografií pomocí neuronové sítě."
 
 #. Setting name (Shaders > AiUpscale Photo 2x)
 #. Setting name (Shortcuts > )
 msgid "Sharpen (SHARP)"
-msgstr ""
+msgstr "Doostření (SHARP)"
 
 #. Setting description (Shaders > AiUpscale Photo 2x > Sharpen (SHARP))
-msgid "Adjust Sharpen for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust Sharpen for this shader. The default preserves the shader author's "
+"setting."
 msgstr ""
+"Přepíná mezi běžnou a ostřejší variantou zvětšení. Výchozí hodnota odpovídá "
+"nastavení autora shaderu."
 
 #. Section description (Shaders > RAVU Zoom AR R2)
 msgid "Adaptive upscaling with anti-ringing. Radius 2, the fastest RAVU Zoom."
 msgstr ""
+"Adaptivní zvětšování s potlačením zvlnění kolem hran. Poloměr 2. "
+"Nejrychlejší varianta RAVU Zoom."
 
 #. Section description (Shaders > RAVU Zoom R3)
 msgid "Adaptive upscaling with radius 3. More detail than R2, slower."
 msgstr ""
+"Adaptivní zvětšování s poloměrem 3. Zachovává více detailů než R2 a pracuje "
+"pomaleji."
 
 #. Section description (Shaders > RAVU Zoom AR R3)
 msgid "Radius 3 with anti-ringing. Highest RAVU quality, slowest."
 msgstr ""
+"Poloměr 3 s potlačením zvlnění kolem hran. Nabízí nejvyšší kvalitu z variant "
+"RAVU a pracuje nejpomaleji."
 
 #. Section description (Shaders > Anime4K CNN 2x M)
 msgid "For 2D animation. Neural 2x upscaling."
-msgstr ""
+msgstr "Pro 2D animaci. Dvojnásobné zvětšení pomocí neuronové sítě."
 
 #. Section description (Shaders > ArtCNN C4F16)
 msgid "For 2D animation. Initial shader compilation can take several seconds."
-msgstr ""
+msgstr "Pro 2D animaci. První kompilace shaderu může trvat několik sekund."
 
 #. Section description (Shaders > CuNNy 2x12 DS)
 msgid "For 2D animation. Neural 2x upscaling with denoising."
 msgstr ""
+"Pro 2D animaci. Dvojnásobné zvětšení pomocí neuronové sítě s potlačením šumu."
 
 #. Section description (Shaders > SSimDownscaler)
-msgid "Refine image downscaling. Requires a smaller output size; works best with Mitchell as downscaler."
+msgid ""
+"Refine image downscaling. Requires a smaller output size; works best with "
+"Mitchell as downscaler."
 msgstr ""
+"Vylepšuje výsledek zmenšování obrazu. Vyžaduje menší rozměry výstupu a "
+"nejlépe funguje s filtrem Mitchell."
 
 #. Setting name (Shaders > SSimDownscaler)
 #. Setting name (Shortcuts > )
 msgid "Oversharp (THR)"
-msgstr ""
+msgstr "Dodatečné doostření (THR)"
 
 #. Setting description (Shaders > SSimDownscaler > Oversharp (THR))
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr ""
+"Přidává doostření k úpravě pomocí SSIM. Výchozí hodnota podle autora je 0."
 
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
-msgstr ""
+msgstr "Zmenšuje obraz se zachováním detailů. Vyžaduje menší rozměry výstupu."
 
 #. Setting name (Shaders > DPID)
 #. Setting name (Shortcuts > )
 msgid "LBD (LBD)"
-msgstr ""
+msgstr "Zvýraznění detailů (LBD)"
 
 #. Setting description (Shaders > DPID > LBD (LBD))
-msgid "Adjust LBD for this shader. The default preserves the shader author's setting."
+msgid ""
+"Adjust LBD for this shader. The default preserves the shader author's "
+"setting."
 msgstr ""
+"Nastaví, jak výrazně se při zmenšování upřednostní vzorky, které se více "
+"liší od místní referenční barvy. Výchozí hodnota odpovídá nastavení autora "
+"shaderu."
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "Profiles"
-msgstr ""
+msgstr "Profily"
 
 #. Category description
 msgid "Different settings for videos from chosen folders."
-msgstr ""
+msgstr "Jiná nastavení pro videa z vybraných složek."
 
 #. Tab (Profiles)
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Main"
-msgstr ""
+msgstr "Hlavní"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
+msgid "Files"
+msgstr "Soubory"
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
+msgid "Blu-ray ISOs"
+msgstr "Blu-ray ISO"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Folders"
-msgstr ""
+msgstr "Složky"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Displays"
-msgstr ""
+msgstr "Displeje"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #. Setting name (Profiles > Display)
 msgid "Same Settings on All Displays"
-msgstr ""
+msgstr "Stejná nastavení na všech displejích"
 
 #. Setting description (Profiles > Display > Same Settings on All Displays)
-msgid "Changes apply to every display. Off: each keeps them and can be changed alone."
-msgstr ""
+msgid ""
+"Changes apply to every display. Off: each keeps them and can be changed "
+"alone."
+msgstr "Změny platí pro každý displej. Vypnuto: každý si je ponechá a lze ho měnit samostatně."
 
 #. Setting description (Profiles > Display > Display)
 msgid "Normal settings for videos without a profile. Each display has its own."
-msgstr ""
+msgstr "Běžná nastavení pro videa bez profilu. Každý displej má vlastní."
 
 #. Setting name (Profiles > Display)
 msgid "Display Name"
-msgstr ""
+msgstr "Název displeje"
 
 #. Input error (Profiles > Display > Display Name)
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a display name (1 to 80 characters)."
-msgstr ""
+msgstr "Zadejte název displeje (1 až 80 znaků)."
 
 #. Setting name (Profiles > Profile)
 msgid "Shortcut"
-msgstr ""
+msgstr "Klávesová zkratka"
 
 #. Setting description (Profiles > Profile > Shortcut)
 #. Setting description (Shortcuts >  > Main)
 msgid "Switches the playing video to Main; pressed again, back to automatic."
-msgstr ""
+msgstr "Přepne přehrávané video na Hlavní; dalším stiskem zpět na automatiku."
 
 #. Section heading (Profiles)
 msgid "Settings File"
-msgstr ""
+msgstr "Soubor nastavení"
 
 #. Setting name (Profiles > Settings File)
 msgid "Settings Folder"
-msgstr ""
+msgstr "Složka nastavení"
 
 #. Setting description (Profiles > Settings File > Settings Folder)
 msgid "Opens the folder with Settings.ini."
-msgstr ""
+msgstr "Otevře složku se souborem Settings.ini."
 
 #. Button (Profiles > Settings File > Settings Folder)
 msgid "Open"
-msgstr ""
+msgstr "Otevřít"
 
 #. Setting name (Profiles > Settings File)
 msgid "Import Settings"
-msgstr ""
+msgstr "Importovat nastavení"
 
 #. Setting description (Profiles > Settings File > Import Settings)
 msgid "Loads settings from an INI file."
-msgstr ""
+msgstr "Načte nastavení ze souboru INI."
 
 #. Button (Profiles > Settings File > Import Settings)
 msgid "Import"
-msgstr ""
+msgstr "Importovat"
 
 #. Setting name (Profiles > Settings File)
 msgid "Export Settings"
-msgstr ""
+msgstr "Exportovat nastavení"
 
 #. Setting description (Profiles > Settings File > Export Settings)
 msgid "Saves settings to an INI file."
-msgstr ""
+msgstr "Uloží nastavení do souboru INI."
 
 #. Button (Profiles > Settings File > Export Settings)
 msgid "Export"
-msgstr ""
+msgstr "Exportovat"
 
 #. Setting name (Profiles > Profile)
 msgid "Name"
-msgstr ""
+msgstr "Název"
 
 #. Setting description (Profiles > Profile > Name)
 msgid "Up to 60 characters."
-msgstr ""
+msgstr "Nejvýše 60 znaků."
 
 #. Input error (Profiles > Profile > Name)
 msgid "Enter a profile name that is not in use (1 to 60 characters)."
-msgstr ""
+msgstr "Zadejte název profilu, který se ještě nepoužívá (1 až 60 znaků)."
 
 #. Setting description (Profiles > Profile > Shortcut)
-msgid "Switches the playing video to this profile; pressed again, back to automatic."
-msgstr ""
+msgid ""
+"Switches the playing video to this profile; pressed again, back to automatic."
+msgstr "Přepne přehrávané video na tento profil; dalším stiskem zpět na automatiku."
+
+#. Setting name (Profiles > Files)
+msgid "Add Playing File"
+msgstr "Přidat přehrávaný soubor"
+
+#. Setting description (Profiles > Files > Add Playing File)
+msgid "It always uses this profile, also when moved; found by its name."
+msgstr "Vždy použije tento profil, i po přesunutí; rozpozná se podle názvu."
+
+#. Button (Profiles > Files > Add Playing File)
+#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "Add"
+msgstr "Přidat"
+
+#. Setting name (Profiles > Blu-ray ISOs)
+msgid "Add Playing Blu-ray ISO"
+msgstr "Přidat přehrávané Blu-ray ISO"
+
+#. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "It always uses this profile, whatever its folder or video format."
+msgstr "Vždy použije tento profil bez ohledu na složku nebo formát videa."
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
-msgstr ""
+msgstr "Přidat složku"
 
 #. Setting description (Profiles > Folders > Add Folder)
-msgid "Videos in these folders and their subfolders use this profile; when folders are nested, the closest one wins."
-msgstr ""
+msgid ""
+"Videos in these folders and their subfolders use this profile; when folders "
+"are nested, the closest one wins."
+msgstr "Videa v těchto složkách a jejich podsložkách používají tento profil; u vnořených složek platí ta nejbližší."
 
 #. Button (Profiles > Folders > Add Folder)
 msgid "Choose…"
-msgstr ""
+msgstr "Vybrat…"
 
 #. Setting name (Profiles > Displays)
 msgid "All Displays"
-msgstr ""
+msgstr "Všechny displeje"
 
 #. Setting description (Profiles > Displays > All Displays)
 msgid "Off: only on the displays switched on below."
-msgstr ""
+msgstr "Vypnuto: jen na displejích zapnutých níže."
 
 #. Section description (Profiles > Video)
 msgid "Applies only to videos that match. Without folders: to any such video."
-msgstr ""
+msgstr "Platí jen pro odpovídající videa. Bez složek: pro každé takové video."
 
 #. Setting name (Profiles > Video)
 msgid "Lowest Resolution"
-msgstr ""
+msgstr "Nejnižší rozlišení"
 
 #. Choice (Profiles > Video > Lowest Resolution)
 #. Choice (Profiles > Video > Highest Resolution)
 #. Choice (Profiles > Video > Lowest Frame Rate)
 msgid "Any"
-msgstr ""
+msgstr "Libovolné"
 
 #. Setting name (Profiles > Video)
 msgid "Highest Resolution"
-msgstr ""
+msgstr "Nejvyšší rozlišení"
 
 #. Setting name (Profiles > Video)
 msgid "Lowest Frame Rate"
-msgstr ""
+msgstr "Nejnižší snímková frekvence"
 
 #. Setting name (Profiles > Video)
 msgid "Highest Frame Rate"
-msgstr ""
+msgstr "Nejvyšší snímková frekvence"
 
 #. Setting name (Profiles > Video)
 msgid "All Dynamic Ranges"
-msgstr ""
+msgstr "Všechny dynamické rozsahy"
 
 #. Setting name (Profiles > Video)
 msgid "SDR"
-msgstr ""
+msgstr "SDR"
 
 #. Setting name (Profiles > Video)
 msgid "HLG"
-msgstr ""
+msgstr "HLG"
 
 #. Setting name (Profiles > Video)
 msgid "Dolby Vision"
-msgstr ""
+msgstr "Dolby Vision"
 
 #. Section heading (Profiles)
 #. Setting name (Profiles > New Profile)
 msgid "New Profile"
-msgstr ""
+msgstr "Nový profil"
 
 #. Section description (Profiles > New Profile)
-msgid "Own settings for videos from chosen folders, e.g. other scaling for anime."
-msgstr ""
+msgid ""
+"Own settings for videos from chosen folders, e.g. other scaling for anime."
+msgstr "Vlastní nastavení pro videa z vybraných složek, např. jiná změna měřítka pro anime."
 
 #. Setting description (Profiles > New Profile > New Profile)
 msgid "Adds a profile with neutral settings in its own tab."
-msgstr ""
+msgstr "Přidá profil s neutrálním nastavením na vlastní kartě."
 
 #. Button (Profiles > New Profile > New Profile)
 msgid "Create"
-msgstr ""
+msgstr "Vytvořit"
 
 #. Category
 #. Category heading
 msgid "Shortcuts"
-msgstr ""
+msgstr "Klávesové zkratky"
 
 #. Category description
-msgid "Keys for the playing video. Open a group, click a field and press the keys."
-msgstr ""
+msgid ""
+"Keys for the playing video. Open a group, click a field and press the keys."
+msgstr "Klávesy pro přehrávané video. Otevřete skupinu, klikněte na pole a stiskněte klávesy."
 
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Reset Shortcuts"
-msgstr ""
+msgstr "Obnovit klávesové zkratky"
 
 #. Setting name (Shortcuts > )
 msgid "Renderer"
-msgstr ""
+msgstr "Renderer"
 
 #. Setting name (Shortcuts > )
 msgid "Statistics"
-msgstr ""
+msgstr "Statistiky"
 
 #. Setting description (Shortcuts >  > Statistics)
 msgid "Shows or hides the statistics."
-msgstr ""
+msgstr "Zobrazí nebo skryje statistiky."
 
 #. Setting name (Shortcuts > )
 msgid "All Shaders Off / Back On"
-msgstr ""
+msgstr "Všechny shadery vypnout / zapnout"
 
 #. Setting description (Shortcuts >  > All Shaders Off / Back On)
 msgid "Turns all shaders off; pressed again, back on."
-msgstr ""
+msgstr "Vypne všechny shadery; dalším stiskem je znovu zapne."
 
 #. Setting name (Shortcuts > )
 msgid "Next Quality Preset"
-msgstr ""
+msgstr "Další předvolba kvality"
 
 #. Setting description (Shortcuts >  > Next Quality Preset)
 msgid "Switches to the next quality preset."
-msgstr ""
+msgstr "Přepne na další předvolbu kvality."
 
 #. Setting name (Shortcuts > )
 msgid "Next Profile"
-msgstr ""
+msgstr "Další profil"
 
 #. Setting description (Shortcuts >  > Next Profile)
 msgid "Switches this file to the next profile."
-msgstr ""
+msgstr "Přepne tento soubor na další profil."
 
 #. Setting name (Shortcuts > )
 msgid "Reset Picture Controls"
-msgstr ""
+msgstr "Obnovit úpravy obrazu"
 
 #. Setting description (Shortcuts >  > Reset Picture Controls)
 msgid "Sets brightness, contrast, saturation and gamma back to neutral."
-msgstr ""
+msgstr "Vrátí jas, kontrast, sytost a gamu na neutrální hodnoty."
 
 #. Setting name (Shortcuts > )
 msgid "Reset Statistics"
-msgstr ""
+msgstr "Vynulovat statistiky"
 
 #. Setting description (Shortcuts >  > Reset Statistics)
 msgid "Counters, averages and peaks start from zero."
-msgstr ""
+msgstr "Počítadla, průměry a špičky začnou znovu od nuly."
 
 #. Setting name (Shortcuts > )
 msgid "Next"
-msgstr ""
+msgstr "Další"
 
 #. Setting description (Shortcuts >  > Next)
 msgid "Next value; after the last one, the first again."
-msgstr ""
+msgstr "Další hodnota; po poslední znovu první."
 
 #. Setting description (Shortcuts >  > Auto (Display))
 #. Setting description (Shortcuts >  > 8-bit Integer (SDR))
 #. Setting description (Shortcuts >  > Prefer 10-bit Integer)
 msgid "Sets exactly this value."
-msgstr ""
+msgstr "Nastaví přesně tuto hodnotu."
 
 #. Setting name (Shortcuts > )
 msgid "Increase"
-msgstr ""
+msgstr "Zvýšit"
 
 #. Setting description (Shortcuts >  > Increase)
 msgid "Raises the value by %s."
-msgstr ""
+msgstr "Zvýší hodnotu o %s."
 
 #. Setting name (Shortcuts > )
 msgid "Decrease"
-msgstr ""
+msgstr "Snížit"
 
 #. Setting description (Shortcuts >  > Decrease)
 msgid "Lowers the value by %s."
-msgstr ""
+msgstr "Sníží hodnotu o %s."
 
 #. Setting description (Shortcuts >  > Image Analysis)
-#. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
-#. Setting description (Shortcuts >  > Diagnostics)
+#. Setting description (Shortcuts >  > Statistics Over Top Bar)
+#. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 msgid "Switches on or off; each press changes it."
-msgstr ""
+msgstr "Zapne nebo vypne; každý stisk stav změní."
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Ctrl"
-msgstr ""
+msgstr "Ctrl"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Alt"
-msgstr ""
+msgstr "Alt"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Shift"
-msgstr ""
+msgstr "Shift"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Space"
-msgstr ""
+msgstr "Mezerník"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Enter"
-msgstr ""
+msgstr "Enter"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Tab"
-msgstr ""
+msgstr "Tab"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Backspace"
-msgstr ""
+msgstr "Backspace"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Left"
-msgstr ""
+msgstr "Šipka vlevo"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Right"
-msgstr ""
+msgstr "Šipka vpravo"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Up"
-msgstr ""
+msgstr "Šipka nahoru"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Down"
-msgstr ""
+msgstr "Šipka dolů"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Page Up"
-msgstr ""
+msgstr "Page Up"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Page Down"
-msgstr ""
+msgstr "Page Down"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Home"
-msgstr ""
+msgstr "Home"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: End"
-msgstr ""
+msgstr "End"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Insert"
-msgstr ""
+msgstr "Insert"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Delete"
-msgstr ""
+msgstr "Delete"
 
 #. Menu text; keep %d and %s placeholders
 msgid "not available"
-msgstr ""
+msgstr "není k dispozici"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Press the keys…"
-msgstr ""
+msgstr "Stiskněte klávesy…"
 
 #. Menu text; keep %d and %s placeholders
 msgid "%s is already used by \"%s\"."
-msgstr ""
+msgstr "%s už používá „%s“."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Quality"
-msgstr ""
+msgstr "Kvalita"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Custom"
-msgstr ""
+msgstr "Vlastní"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Color Adjustment"
-msgstr ""
+msgstr "Úpravy barev"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Klávesové zkratky"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Shader Chain"
-msgstr ""
+msgstr "Řetězec shaderů"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Format & Buffering"
-msgstr ""
+msgstr "Formát a vyrovnávání"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Scaling & Motion"
-msgstr ""
+msgstr "Změna měřítka a pohyb"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset"
-msgstr ""
+msgstr "Obnovit"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Show Analysis Tools"
-msgstr ""
+msgstr "Zobrazit analytické nástroje"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Smooth Motion"
-msgstr ""
+msgstr "Plynulý pohyb"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Enable Debanding"
-msgstr ""
+msgstr "Zapnout potlačení pruhování"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Image Enhancement"
-msgstr ""
+msgstr "Vylepšení obrazu"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Filter to Edit"
-msgstr ""
+msgstr "Filtr k úpravě"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Black Bar Detection"
-msgstr ""
+msgstr "Detekce černých pruhů"
 
 #. Menu text; keep %d and %s placeholders
 msgid "LUT"
-msgstr ""
+msgstr "LUT"
 
 #. Menu text; keep %d and %s placeholders
 msgid "No LUT in the video folder"
-msgstr ""
+msgstr "Ve složce videa není žádná LUT"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Several LUTs in the video folder"
-msgstr ""
+msgstr "Ve složce videa je více LUT"
 
 #. Menu text; keep %d and %s placeholders
 msgid "LUT in the video folder unreadable"
-msgstr ""
+msgstr "LUT ve složce videa nelze přečíst"
 
 #. Menu text; keep %d and %s placeholders
 msgid "At %sp this display offers %s Hz."
-msgstr ""
+msgstr "Při %sp tento displej nabízí %s Hz."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No 23 or 24 Hz mode, so films cannot switch here."
-msgstr ""
+msgstr "Chybí režim 23 nebo 24 Hz, filmy se zde proto nemohou přepnout."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Other resolutions: %s."
-msgstr ""
+msgstr "Jiná rozlišení: %s."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Delete profile?"
-msgstr ""
+msgstr "Smazat profil?"
 
 #. Menu text; keep %d and %s placeholders
 msgid "\"%s\" and its settings will be removed."
-msgstr ""
+msgstr "„%s“ a jeho nastavení budou odstraněny."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Cancel"
-msgstr ""
+msgstr "Zrušit"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Delete"
-msgstr ""
+msgstr "Smazat"
 
 #. Menu text; keep %d and %s placeholders
 msgid "The menu now shows \"%s\". Changes on all pages go into the profile."
-msgstr ""
+msgstr "Nabídka nyní zobrazuje „%s“. Změny na všech stránkách se ukládají do profilu."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset all settings of the profile \"%s\" to neutral values?"
-msgstr ""
+msgstr "Obnovit všechna nastavení profilu „%s“ na neutrální hodnoty?"
 
 #. Menu text; keep %d and %s placeholders
 msgid "The profile has neutral settings again."
-msgstr ""
+msgstr "Profil má opět neutrální nastavení."
 
 #. Menu text; keep %d and %s placeholders
 msgid "This folder already belongs to the profile \"%s\"."
-msgstr ""
+msgstr "Tato složka už patří k profilu „%s“."
+
+#. Menu text; keep %d and %s placeholders
+msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
+msgstr "Toto Blu-ray ISO už patří k profilu „%s“."
+
+#. Menu text; keep %d and %s placeholders
+msgid "No Blu-ray ISO is playing."
+msgstr "Nepřehrává se žádné Blu-ray ISO."
+
+#. Menu text; keep %d and %s placeholders
+msgid "This file already belongs to the profile \"%s\"."
+msgstr "Tento soubor už patří k profilu „%s“."
+
+#. Menu text; keep %d and %s placeholders
+msgid "No file is playing."
+msgstr "Nepřehrává se žádný soubor."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."
-msgstr ""
+msgstr "Profil se nepodařilo uložit."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Your own settings."
-msgstr ""
+msgstr "Vaše vlastní nastavení."
 
 #. Menu text; keep %d and %s placeholders
 msgid "None saved yet."
-msgstr ""
+msgstr "Zatím nic uloženo."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Rename"
-msgstr ""
+msgstr "Přejmenovat"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset Page"
-msgstr ""
+msgstr "Obnovit stránku"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset Shader"
-msgstr ""
+msgstr "Obnovit shader"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Input"
-msgstr ""
+msgstr "Vstup"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Luma"
-msgstr ""
+msgstr "Jas (luma)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Chroma"
-msgstr ""
+msgstr "Barva (chroma)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Image"
-msgstr ""
+msgstr "Obraz"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Before Scaling"
-msgstr ""
+msgstr "Před změnou měřítka"
 
 #. Menu text; keep %d and %s placeholders
 msgid "After Scaling"
-msgstr ""
+msgstr "Po změně měřítka"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Saved"
-msgstr ""
+msgstr "Uloženo"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Save (%d)"
-msgstr ""
+msgstr "Uložit (%d)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Search settings"
-msgstr ""
+msgstr "Hledat nastavení"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not open the wiki."
-msgstr ""
+msgstr "Wiki se nepodařilo otevřít."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Search Results"
-msgstr ""
+msgstr "Výsledky hledání"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Matching settings for: \"%s\""
-msgstr ""
+msgstr "Odpovídající nastavení pro: „%s“"
 
 #. Menu text; keep %d and %s placeholders
 msgid "No settings matching this term found."
-msgstr ""
+msgstr "Pro tento výraz nebylo nalezeno žádné nastavení."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Settings saved."
-msgstr ""
+msgstr "Nastavení uloženo."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save settings."
-msgstr ""
+msgstr "Nastavení se nepodařilo uložit."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select an ICC profile file first."
-msgstr ""
+msgstr "Nejprve vyberte soubor profilu ICC."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select a 3D LUT file first."
-msgstr ""
+msgstr "Nejprve vyberte soubor 3D LUT."
+
+#. Menu text; keep %d and %s placeholders
+msgid "Select an HDR 3D LUT file first."
+msgstr "Nejprve vyberte soubor HDR 3D LUT."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Value or combination is outside the supported range."
-msgstr ""
+msgstr "Hodnota nebo kombinace je mimo podporovaný rozsah."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not open the INI file dialog."
-msgstr ""
+msgstr "Dialog souboru INI se nepodařilo otevřít."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings exported."
-msgstr ""
+msgstr "Všechna nastavení exportována."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings imported."
-msgstr ""
+msgstr "Všechna nastavení importována."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Replace all settings with the ones in this file?"
-msgstr ""
+msgstr "Nahradit všechna nastavení nastaveními z tohoto souboru?"
 
 #. Menu text; keep %d and %s placeholders
 msgid "All display profiles imported."
-msgstr ""
+msgstr "Všechny profily displejů importovány."
 
 #. Menu text; keep %d and %s placeholders
 msgid "INI imported. Select Save to keep it."
-msgstr ""
+msgstr "INI importováno. Pro zachování zvolte Uložit."
 
 #. Menu text; keep %d and %s placeholders
 msgid "INI settings imported."
-msgstr ""
+msgstr "Nastavení INI importována."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not apply INI settings. Check external ICC and LUT files."
-msgstr ""
+msgstr "Nastavení INI se nepodařilo použít. Zkontrolujte externí soubory ICC a LUT."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not read display profiles."
-msgstr ""
+msgstr "Profily displejů se nepodařilo načíst."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a number within the supported range."
-msgstr ""
+msgstr "Zadejte číslo v podporovaném rozsahu."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured"
-msgstr ""
+msgstr "Změřeno"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measuring…"
-msgstr ""
+msgstr "Měření…"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measure this PC"
-msgstr ""
+msgstr "Změřit tento počítač"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Picks the best settings for this PC."
-msgstr ""
+msgstr "Vybere nejlepší nastavení pro tento počítač."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured: %s (%.1f of %.1f ms)"
-msgstr ""
+msgstr "Změřeno: %s (%.1f z %.1f ms)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured: same as %s (%.1f of %.1f ms)"
-msgstr ""
+msgstr "Změřeno: stejné jako %s (%.1f z %.1f ms)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not measure this display."
-msgstr ""
+msgstr "Tento displej se nepodařilo změřit."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measurement failed."
-msgstr ""
+msgstr "Měření selhalo."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset All"
-msgstr ""
+msgstr "Obnovit vše"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Range"
-msgstr ""
+msgstr "Rozsah"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Remove all shortcuts? Ctrl+J stays for the statistics."
-msgstr ""
+msgstr "Odstranit všechny klávesové zkratky? Ctrl+J zůstane pro statistiky."
 
 #. Menu text; keep %d and %s placeholders
-msgid "Reset all settings for this display to their defaults? Theme and language stay."
-msgstr ""
+msgid ""
+"Reset all settings for this display to their defaults? Theme and language "
+"stay."
+msgstr "Obnovit všechna nastavení tohoto displeje na výchozí? Motiv a jazyk zůstanou."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings reset to defaults."
-msgstr ""
+msgstr "Všechna nastavení obnovena na výchozí."
 
 #. Quality preset (header)
 msgid "Fast"
-msgstr ""
+msgstr "Rychlá"
 
 #. Quality preset description (header)
 msgid "For weak integrated GPUs."
-msgstr ""
+msgstr "Pro slabé integrované GPU."
 
 #. Quality preset (header)
 msgid "Default"
-msgstr ""
+msgstr "Výchozí"
 
 #. Quality preset description (header)
 msgid "Balanced. Fine for most PCs."
-msgstr ""
+msgstr "Vyvážená. Vhodná pro většinu počítačů."
 
 #. Quality preset (header)
 msgid "High Quality"
-msgstr ""
+msgstr "Vysoká kvalita"
 
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
-msgstr ""
+msgstr "Nejostřejší obraz. Pro samostatné GPU."

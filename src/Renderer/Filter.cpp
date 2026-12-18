@@ -16,8 +16,10 @@
 #include "Renderer/StatisticsRasterizer.h"
 #include "Renderer/VideoBackground.h"
 #include "Renderer/MonitorChange.h"
+#include "Renderer/NativeHdrDisplay.h"
 #include "Renderer/ResizeGesture.h"
 #include "Settings/SettingsJournal.h"
+#include "Renderer/ControlChannel.h"
 #include <wrl/client.h>
 #include <process.h>
 #include <dxgi1_2.h>
@@ -1043,6 +1045,10 @@ STDMETHODIMP VideoControl::GetPreferredAspectRatio(long* width, long* height)
     // input, and supplies the visible source dimensions when it is absent.
     *width = owner->format.frame.aspectX;
     *height = owner->format.frame.aspectY;
+    // Turned by 90 or 270 degrees, as MPC Video Renderer answers: MPC-HC
+    // sizes the video frame from this and the original size.
+    if (owner->backend.Rotation() % 180)
+        std::swap(*width, *height);
     return *width > 0 && *height > 0 ? S_OK : E_UNEXPECTED;
 }
 
@@ -1098,6 +1104,7 @@ static PlaceboSettings InitialSettings()
     SettingsJournal::Recover();
     DisplayModes::RecoverAbandoned();
     WindowsHdr::RecoverAbandoned();
+    NativeHdrDisplay::RecoverAbandoned();
     CustomShaders::Refresh();
     return LoadSettings();
 }
@@ -1110,6 +1117,404 @@ namespace LiveRenderers
 std::recursive_mutex lock;
 std::vector<Renderer*> all;
 } // namespace LiveRenderers
+
+// Commands of the control channel (Renderer/ControlChannel.h), on its thread
+// with LiveRenderers::lock held, which keeps the renderer alive.
+struct ControlTarget
+{
+    // Like the menu's OK/Cancel: set applies and saves at once, commit keeps
+    // it, revert or the player closing puts back the opening state. The
+    // settings journal restores it after a crash.
+    struct Session
+    {
+        bool open = false;
+        std::map<std::wstring, PlaceboSettings> openings;
+        SettingsStore::Node profiles;
+    };
+
+    static Session& Edits()
+    {
+        static Session session;
+        return session;
+    }
+
+    static std::wstring Wide(const std::string& text)
+    {
+        const int count = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, text.data(), int(text.size()), nullptr, 0);
+        std::wstring out(size_t(std::max(count, 0)), L'\0');
+        if (count)
+            MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, text.data(), int(text.size()), out.data(), count);
+        return out;
+    }
+
+    static std::string Trim(const std::string& text)
+    {
+        const auto first = text.find_first_not_of(" \t");
+        return first == std::string::npos ? std::string()
+                                          : text.substr(first, text.find_last_not_of(" \t") - first + 1);
+    }
+
+    // What the video uses: the display's settings with the profile on top.
+    static void Current(Renderer& r, PlaceboSettings& base, ContentProfiles::Profile& profile)
+    {
+        r.UpdateDisplayProfile();
+        CAutoLock guard(&r.m_InterfaceLock);
+        base = r.settings;
+        profile = r.contentProfile;
+    }
+
+    static std::string Get(Renderer& r, const std::string& name)
+    {
+        PlaceboSettings base;
+        ContentProfiles::Profile profile;
+        Current(r, base, profile);
+        std::string out;
+        for (const auto& [key, value] : ContentProfiles::Snapshot(ContentProfiles::Apply(base, profile)))
+            if (name.empty() || key.first + "." + key.second == name)
+                out += key.first + "." + key.second + "=" + value + "\n";
+        return out.empty() ? "error unknown setting" : out;
+    }
+
+    static void Begin(const PlaceboSettings& opening)
+    {
+        auto& edits = Edits();
+        if (!edits.open)
+        {
+            edits.open = true;
+            edits.profiles = ContentProfiles::Capture();
+            SettingsJournal::Begin();
+        }
+        edits.openings.emplace(opening.displayProfile, opening);
+    }
+
+    static void Commit()
+    {
+        auto& edits = Edits();
+        if (edits.open)
+            SettingsJournal::End();
+        edits = Session{};
+    }
+
+    static void Revert(Renderer* r)
+    {
+        auto& edits = Edits();
+        if (edits.open)
+        {
+            // Profiles first: restoring the settings makes the renderer read them.
+            ContentProfiles::Restore(edits.profiles);
+            for (const auto& [display, opening] : edits.openings)
+                if (!r || FAILED(r->SetSettings(&opening)))
+                    SaveSettings(opening);
+            SettingsJournal::End();
+        }
+        edits = Session{};
+    }
+
+    // As a shortcut does: into the profile that applies, otherwise into the
+    // display's settings.
+    static std::string Set(Renderer& r, const std::string& name, const std::string& value)
+    {
+        std::string section, key;
+        if (!ControlChannel::SplitName(name, section, key))
+            return "error unknown setting";
+        PlaceboSettings base;
+        ContentProfiles::Profile profile;
+        Current(r, base, profile);
+        auto edit = ContentProfiles::Apply(base, profile);
+        bool found = false;
+        try
+        {
+            SettingsIni::Visit(edit,
+                               [&](const std::string& s, const std::string& k, auto& field)
+                               {
+                                   if (s == section && k == key)
+                                   {
+                                       SettingsIni::Decode(value, field);
+                                       found = true;
+                                   }
+                               });
+        }
+        catch (const std::exception&)
+        {
+            return "error invalid value";
+        }
+        if (!found)
+            return "error unknown setting";
+        // The same checks as loading Settings.ini.
+        PlaceboSettings checked;
+        try
+        {
+            checked = SettingsIni::Parse(SettingsIni::Serialize(edit));
+        }
+        catch (const std::exception&)
+        {
+            return "error value out of range";
+        }
+        wcscpy_s(checked.displayProfile, base.displayProfile);
+        Begin(base);
+        if (!profile.name.empty())
+        {
+            profile.overrides = ContentProfiles::Differences(base, checked);
+            if (!ContentProfiles::Save(profile))
+                return "error profile not saved";
+            checked = base;
+        }
+        return SUCCEEDED(r.SetSettings(&checked)) ? "ok" : "error not applied";
+    }
+
+    // For the playing file, like the profile shortcuts; empty = automatic.
+    static std::string Profile(Renderer& r, const std::string& name)
+    {
+        if (!r.Playing())
+            return "error no video";
+        std::wstring chosen;
+        if (!name.empty())
+        {
+            const auto wide = Wide(name);
+            const auto profiles = ContentProfiles::Load();
+            if (!_wcsicmp(wide.c_str(), ContentProfiles::DefaultName))
+                chosen = ContentProfiles::DefaultName;
+            else if (const auto* found = ContentProfiles::Find(profiles, wide))
+                chosen = found->name;
+            else
+                return "error unknown profile";
+        }
+        PlaceboSettings current;
+        {
+            CAutoLock guard(&r.m_InterfaceLock);
+            r.forcedProfile = chosen;
+            current = r.settings;
+        }
+        return SUCCEEDED(r.SetSettings(&current)) ? "ok" : "error not applied";
+    }
+
+    static std::string Status(Renderer& r)
+    {
+        r.backend.RequestStatistics();
+        const auto state = r.windowState.load();
+        std::wstring path, profile;
+        bool chosen = false;
+        {
+            CAutoLock guard(&r.m_InterfaceLock);
+            path = r.contentPath;
+            profile = r.contentProfile.name.empty() ? ContentProfiles::DefaultName : r.contentProfile.name;
+            chosen = !r.forcedProfile.empty();
+        }
+        std::string out = "[Control]\nversion=1\n";
+        out += std::string("playing=") + (r.Playing() ? "1" : "0") + "\n";
+        out += std::string("state=") +
+               (state == State_Running  ? "running"
+                : state == State_Paused ? "paused"
+                                        : "stopped") +
+               "\n";
+        out += "file=" + SettingsIni::Utf8(path.c_str()) + "\n";
+        out += "profile=" + SettingsIni::Utf8(profile.c_str()) + "\n";
+        out += std::string("profileChoice=") + (chosen ? "chosen" : "automatic") + "\n";
+        out += std::string("editing=") + (Edits().open ? "1" : "0") + "\n";
+        // Hidden Ctrl+J is filled in with the next pictures.
+        auto text = r.backend.StatisticsSnapshot();
+        for (int i = 0; text.empty() && r.Playing() && state == State_Running && i < 20; ++i)
+        {
+            Sleep(20);
+            text = r.backend.StatisticsSnapshot();
+        }
+        return out + ControlChannel::StatisticsLines(text, SettingsIni::Utf8);
+    }
+
+    static std::string Profiles()
+    {
+        std::string out = "profile=" + SettingsIni::Utf8(ContentProfiles::DefaultName) + "\n";
+        for (const auto& profile : ContentProfiles::Load())
+            out += "profile=" + SettingsIni::Utf8(profile.name.c_str()) + "\n";
+        return out;
+    }
+
+    // The fixed keyboard shortcut actions, by their registry name.
+    static std::string Shortcut(Renderer& r, const std::string& name)
+    {
+        if (name.empty())
+        {
+            std::string out;
+            for (const auto& action : Shortcuts::Actions)
+                out += "shortcut=" + SettingsIni::Utf8(action.id) + "\n";
+            return out;
+        }
+        const auto wide = Wide(name);
+        for (int i = 0; i < Shortcuts::Count; ++i)
+            if (!_wcsicmp(wide.c_str(), Shortcuts::Actions[i].id))
+            {
+                if (!r.Playing() || !r.window || !r.window->WindowExists())
+                    return "error no video";
+                PostMessageW(r.window->GetWindowHWND(), StatisticsKey::ActionMessage, WPARAM(i), 0);
+                return "ok";
+            }
+        return "error unknown shortcut";
+    }
+
+    static std::string Encoded(PlaceboSettings& settings, const std::string& section, const std::string& key)
+    {
+        std::string out;
+        SettingsIni::Visit(settings,
+                           [&](const std::string& s, const std::string& k, auto& field)
+                           {
+                               if (s == section && k == key)
+                                   out = SettingsIni::Encode(field);
+                           });
+        return out;
+    }
+
+    // What a setting accepts, read from the menu control that changes it: the
+    // one that changes it with the fewest other settings. Values in INI form.
+    static std::string Choices(Renderer& r, const std::string& name)
+    {
+        std::string section, key;
+        if (!ControlChannel::SplitName(name, section, key))
+            return "error unknown setting";
+        PlaceboSettings base;
+        ContentProfiles::Profile profile;
+        Current(r, base, profile);
+        const auto original = ContentProfiles::Apply(base, profile);
+        auto edit = original;
+        const auto current = Encoded(edit, section, key);
+        if (current.empty())
+            return "error unknown setting";
+        auto pages = BuildD2DPages(edit);
+        // The value the setting gets from the control set to v.
+        auto probe = [&](const D2DControl& control, float v)
+        {
+            edit = original;
+            control.set(v);
+            auto result = Encoded(edit, section, key);
+            edit = original;
+            return result;
+        };
+        auto items = [](const D2DControl& control)
+        { return control.refreshChoices ? control.refreshChoices() : control.choices; };
+        const D2DControl* best = nullptr;
+        size_t fewest = SIZE_MAX;
+        const auto before = ContentProfiles::Snapshot(original);
+        for (const auto& page : pages)
+            for (const auto& card : page.cards)
+                for (const auto& control : card.controls)
+                {
+                    const bool choice = control.kind == ControlKind::Choice || control.kind == ControlKind::Tabs;
+                    if (!control.set ||
+                        (!choice && control.kind != ControlKind::Toggle && control.kind != ControlKind::SliderInt &&
+                         control.kind != ControlKind::SliderFloat))
+                        continue;
+                    std::vector<float> tries{control.minVal, control.maxVal};
+                    if (choice)
+                    {
+                        tries.clear();
+                        for (const auto& item : items(control))
+                            tries.push_back(float(item.value));
+                    }
+                    else if (control.kind == ControlKind::Toggle)
+                        tries = {0, 1};
+                    for (const float v : tries)
+                    {
+                        edit = original;
+                        control.set(v);
+                        if (Encoded(edit, section, key) == current)
+                            continue;
+                        size_t changed = 0;
+                        for (const auto& [entry, value] : ContentProfiles::Snapshot(edit))
+                            changed += before.at(entry) != value;
+                        if (changed < fewest)
+                            fewest = changed, best = &control;
+                        break;
+                    }
+                    edit = original;
+                }
+        std::string out = name + "=" + current + "\n";
+        if (!best)
+        {
+            const bool text = current.front() == '"';
+            return out + (text ? "type=text\n" : "type=number\n");
+        }
+        out += "label=" + SettingsIni::Utf8(best->id.empty() ? best->name.c_str() : best->id.c_str()) + "\n";
+        if (best->kind == ControlKind::Toggle)
+            return out + "type=switch\noption=" + probe(*best, 0) + "\tOff\noption=" + probe(*best, 1) + "\tOn\n";
+        if (best->kind == ControlKind::Choice || best->kind == ControlKind::Tabs)
+        {
+            out += "type=choice\n";
+            std::vector<std::string> seen;
+            for (const auto& item : items(*best))
+            {
+                const auto value = probe(*best, float(item.value));
+                if (std::find(seen.begin(), seen.end(), value) != seen.end())
+                    continue;
+                seen.push_back(value);
+                out += "option=" + value + "\t" + SettingsIni::Utf8(item.label.c_str()) + "\n";
+            }
+            return out;
+        }
+        const auto low = probe(*best, best->minVal), high = probe(*best, best->maxVal);
+        const auto next = probe(*best, std::min(best->maxVal, best->minVal + best->stepVal));
+        double step = 0;
+        try
+        {
+            step = std::abs(std::stod(next) - std::stod(low));
+        }
+        catch (const std::exception&)
+        {
+        }
+        char text[32];
+        snprintf(text, sizeof(text), "%g", step);
+        return out + "type=number\nminimum=" + low + "\nmaximum=" + high + "\nstep=" + text + "\n";
+    }
+
+    static std::string Handle(const std::string& request)
+    {
+        const auto space = request.find_first_of(" \t");
+        auto verb = request.substr(0, space);
+        std::transform(verb.begin(), verb.end(), verb.begin(), [](char c) { return char(tolower((unsigned char)c)); });
+        const auto argument = space == std::string::npos ? std::string() : Trim(request.substr(space));
+        std::lock_guard live(LiveRenderers::lock);
+        Renderer* target = nullptr;
+        for (auto* renderer : LiveRenderers::all)
+            if (renderer->Playing())
+            {
+                target = renderer;
+                break;
+            }
+        if (!target && !LiveRenderers::all.empty())
+            target = LiveRenderers::all.front();
+        Trace("Control request: %.40s", verb.c_str());
+        if (verb == "commit")
+        {
+            Commit();
+            return "ok";
+        }
+        if (verb == "revert")
+        {
+            Revert(target);
+            return "ok";
+        }
+        if (!target)
+            return "error no renderer";
+        if (verb == "get")
+            return Get(*target, argument);
+        if (verb == "set")
+        {
+            const auto equals = argument.find('=');
+            if (equals == std::string::npos)
+                return "error expected Section.key=value";
+            return Set(*target, Trim(argument.substr(0, equals)), Trim(argument.substr(equals + 1)));
+        }
+        if (verb == "profile")
+            return Profile(*target, argument);
+        if (verb == "status")
+            return Status(*target);
+        if (verb == "profiles")
+            return Profiles();
+        if (verb == "choices")
+            return Choices(*target, argument);
+        if (verb == "shortcut")
+            return Shortcut(*target, argument);
+        return "error unknown command";
+    }
+};
 
 bool Renderer::Playing()
 {
@@ -1133,13 +1538,14 @@ Renderer::Renderer(IUnknown* outer, HRESULT* hr)
         std::lock_guard guard(LiveRenderers::lock);
         LiveRenderers::all.push_back(this);
     }
+    ControlChannel::Retain(ControlTarget::Handle);
     UpdateMotionSettings();
     Trace("Renderer created; public DirectShow/libplacebo implementation");
     *hr = backend.SetSettings(BackendSettings(settings));
-    if (FAILED(*hr) && (settings.iccEnabled || settings.lutEnabled))
+    if (FAILED(*hr) && (settings.iccEnabled || settings.lutEnabled || settings.hdrLutEnabled))
     {
         Trace("Color files unavailable at startup: %08lX; using uncalibrated output", static_cast<unsigned long>(*hr));
-        settings.iccEnabled = settings.lutEnabled = FALSE;
+        settings.iccEnabled = settings.lutEnabled = settings.hdrLutEnabled = FALSE;
         *hr = backend.SetSettings(BackendSettings(settings));
     }
     if (FAILED(*hr))
@@ -1174,7 +1580,11 @@ Renderer::~Renderer()
         std::lock_guard guard(LiveRenderers::lock);
         LiveRenderers::all.erase(std::remove(LiveRenderers::all.begin(), LiveRenderers::all.end(), this),
                                  LiveRenderers::all.end());
+        // Remote edits not committed when the player closes are cancelled.
+        if (LiveRenderers::all.empty())
+            ControlTarget::Revert(nullptr);
     }
+    ControlChannel::Release();
     {
         std::lock_guard lock(modeLock);
         if (modePause)
@@ -1489,6 +1899,7 @@ HRESULT Renderer::BreakConnect()
     dv.Cancel();
     dv.Disconnect();
     profileDecided = false;
+    ContentProfiles::ForgetBluray(contentBluray.id);
     {
         std::lock_guard first(firstPictureLock);
         firstPictureSeen = false;
@@ -1999,6 +2410,7 @@ HRESULT Renderer::Receive(IMediaSample* sample)
             if (LookupFileMetadata(sample, input.frame, fromFile))
                 ApplyFileMetadata(fromFile, input.frame, dolbyVision);
         }
+        DropHdrMetadataOfSdr(input.frame);
         const auto source = dv.SourceInfo();
         if (source.present)
             input.frame.dvSource = source;
@@ -2134,13 +2546,11 @@ BOOL Renderer::ScheduleSample(IMediaSample* sample)
 
 HRESULT Renderer::ShouldDrawSampleNow(IMediaSample* sample, REFERENCE_TIME* start, REFERENCE_TIME* stop)
 {
-    // The base heuristic times DoRenderSample, which includes waiting for the
-    // DXGI queue, as render cost. It then drops samples half a duration late:
-    // about 4 ms for Smooth Motion's display-rate outputs, which ordinary clock
-    // jitter reaches. Present such samples; drop only when clearly behind.
-    //
-    // A video faster than the display chooses its frames first, so the
-    // frames between them count as skipped, not as late drops.
+    // The base class counts the DXGI queue wait as render cost and drops
+    // samples half a duration late, which clock jitter reaches with Smooth
+    // Motion; drop only when clearly behind. Frames a faster-than-display
+    // video leaves out count as skipped, not as late drops.
+
     // A step is complete and the graph is about to pause: the next picture
     // waits; Pause cancels its wait and Run schedules it again.
     if (stepHeld && m_State == State_Running)
@@ -2548,7 +2958,9 @@ bool Renderer::LookupFileMetadata(IMediaSample* sample, const VideoFrame& frame,
         return false;
     // Dolby Vision only where it is used; HDR10+ also beside it, read in the
     // same pass, so switching Dolby Vision off finds it at once.
-    const bool dovi = !HasDoviSideData(sample) && KeepDolbyVision(frame);
+    // Behind SVP a Profile 7 picture may still carry its own RPU, which needs
+    // the enhancement layer; the file's converted one replaces it.
+    const bool dovi = (!HasDoviSideData(sample) || dv.SourceInfo().baseOnly) && KeepDolbyVision(frame);
     const bool hdr10Plus = hdr && !HasHdr10PlusSideData(sample);
     if (dovi || hdr10Plus)
         dv.FileMetadata(
@@ -2663,6 +3075,7 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
               frame.color.hdr.max_cll,
               frame.color.hdr.max_fall);
     }
+    DropHdrMetadataOfSdr(frame);
     REFERENCE_TIME start = 0, stop = 0;
     if (SUCCEEDED(sample->GetTime(&start, &stop)))
     {
@@ -4126,9 +4539,9 @@ HRESULT Renderer::UpdateDisplayProfile(bool refresh)
     // A profile may apply on some displays only.
     SelectContentProfile(selected.displayProfile);
     auto hr = backend.SetSettings(BackendSettings(Effective(selected)));
-    if (FAILED(hr) && (selected.iccEnabled || selected.lutEnabled))
+    if (FAILED(hr) && (selected.iccEnabled || selected.lutEnabled || selected.hdrLutEnabled))
     {
-        selected.iccEnabled = selected.lutEnabled = FALSE;
+        selected.iccEnabled = selected.lutEnabled = selected.hdrLutEnabled = FALSE;
         hr = backend.SetSettings(BackendSettings(Effective(selected)));
     }
     if (FAILED(hr))
@@ -4270,13 +4683,20 @@ bool Renderer::SelectContentProfile(const wchar_t* display, bool decide)
                   video.ranges.empty() ? L"unknown" : ContentProfiles::JoinList(video.ranges).c_str());
         }
     }
+    // Not part of the decision: a file or ISO added in the menu applies at once.
+    if (const auto* owner = contentBluray.id.empty() ? ContentProfiles::FileOwner(profiles, contentPath) : nullptr;
+        owner && ContentProfiles::AllowsDisplay(*owner, display))
+        automatic = owner;
+    if (const auto* owner = ContentProfiles::BlurayOwner(profiles, contentBluray.id);
+        owner && ContentProfiles::AllowsDisplay(*owner, display))
+        automatic = owner;
     // The menu shows the profile of the playing video and may preview another
     // one on it. A renderer the player creates only for the menu has no video
     // and stays out of both.
     std::wstring preview;
     if (m_pGraph)
     {
-        ContentProfiles::PublishPlaying(contentPath, automatic ? automatic->name : L"");
+        ContentProfiles::PublishPlaying(contentPath, automatic ? automatic->name : L"", contentBluray);
         preview = ContentProfiles::Preview(contentPath);
     }
     // A profile chosen with the shortcut, unless the menu previews one.
@@ -4306,7 +4726,12 @@ void Renderer::UpdateContentProfile(IPin* peer)
     if (path.empty())
         path = SourcePath(m_pGraph, nullptr);
     // A profile chosen by shortcut belongs to the file it was chosen for.
-    const bool newFile = path != contentPath;
+    // Another ISO mounted on the same drive can have the same path.
+    auto bluray = BlurayDisc::Identify(path);
+    if (!bluray.id.empty())
+        Trace("Blu-ray recognised: id %.12ls", bluray.id.c_str());
+    const bool newFile = path != contentPath || bluray.id != contentBluray.id;
+    contentBluray = std::move(bluray);
     if (newFile)
     {
         forcedProfile.clear();
@@ -4603,6 +5028,8 @@ STDMETHODIMP Renderer::Flt_GetInt64(LPCSTR field, __int64* value)
         PlaceboStatus current;
         GetStatus(&current);
         SIZE dimensions = {current.width, current.height};
+        if (backend.Rotation() % 180)
+            std::swap(dimensions.cx, dimensions.cy);
         memcpy(value, &dimensions, sizeof(dimensions));
         return S_OK;
     }

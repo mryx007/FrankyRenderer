@@ -145,16 +145,17 @@ inline constexpr ShaderInfo BuiltinShaderCatalog[] = {
      L"Guided Detail Enhance",
      L"Detail / Contrast",
      L"Enhance detail with guided filtering.",
-     4,
-     {{"RAD", 2.0f, 1.0f, 8.0f, true},
+     5,
+     {{"RAD", 1.5f, 1.0f, 8.0f, false},
       {"EPS", 0.004f, 0.001f, 0.1f, false},
       {"SUBSAM", 2.0f, 1.0f, 4.0f, true},
-      {"STR", 0.5f, 0.0f, 5.0f, false}}},
+      {"STR", 0.5f, 0.0f, 5.0f, false},
+      {"HALO_GUARD", 1.0f, 0.0f, 1.0f, false}}},
     {"eq_clarity_RT.glsl",
      L"Clarity",
      L"Detail / Contrast",
      L"Adjust local contrast in dark and bright areas.",
-     9,
+     10,
      {{"RAD", 4.0f, 1.0f, 5.0f, true},
       {"SHIFT", 2.0f, 1.0f, 5.0f, false},
       {"STR", 0.4f, 0.0f, 1.0f, false},
@@ -163,7 +164,8 @@ inline constexpr ShaderInfo BuiltinShaderCatalog[] = {
       {"BM", 3.0f, 1.0f, 7.0f, true},
       {"CD", 50.0f, 0.0f, 255.0f, true},
       {"CL", 205.0f, 0.0f, 255.0f, true},
-      {"DEBUG", 0.0f, 0.0f, 2.0f, true}}},
+      {"DEBUG", 0.0f, 0.0f, 2.0f, true},
+      {"HALO_GUARD", 1.0f, 0.0f, 1.0f, false}}},
     {"FSRCNNX_x2_8_0_4_1.glsl",
      L"FSRCNNX 2x",
      L"Image Upscaling",
@@ -361,6 +363,62 @@ inline bool ShaderScalesOfSource(std::string_view source)
         }
     }
     return false;
+}
+
+// The //!DESC names of passes that bring CHROMA to luma size (//!WIDTH LUMA.w
+// and //!HEIGHT LUMA.h, kept as CHROMA): then libplacebo scales no chroma.
+inline std::vector<std::string> ShaderChromaPassesOfSource(std::string_view source)
+{
+    std::vector<std::string> names;
+    bool chroma = false, kept = true, width = false, height = false, header = false;
+    std::string desc;
+    const auto finish = [&]
+    {
+        if (chroma && kept && width && height && !desc.empty() &&
+            std::find(names.begin(), names.end(), desc) == names.end())
+            names.push_back(desc);
+        chroma = width = height = header = false;
+        kept = true;
+        desc.clear();
+    };
+    const auto value = [](std::string_view line)
+    {
+        const size_t space = line.find_first_of(" \t");
+        line.remove_prefix(space == std::string_view::npos ? line.size() : space);
+        const size_t first = line.find_first_not_of(" \t");
+        if (first == std::string_view::npos)
+            return std::string_view{};
+        line.remove_prefix(first);
+        return line.substr(0, line.find_last_not_of(" \t\r") + 1);
+    };
+    for (size_t at = 0; at < source.size();)
+    {
+        size_t end = source.find('\n', at);
+        if (end == std::string_view::npos)
+            end = source.size();
+        const auto line = source.substr(at, end - at);
+        at = end + 1;
+        if (line.substr(0, 3) != "//!")
+        {
+            if (header)
+                finish();
+            continue;
+        }
+        header = true;
+        const auto text = value(line);
+        if (line.substr(0, 7) == "//!HOOK")
+            chroma |= text.substr(0, 6) == "CHROMA" && (text.size() == 6 || text[6] == ' ' || text[6] == '\t');
+        else if (line.substr(0, 7) == "//!SAVE")
+            kept = text == "CHROMA" || text == "HOOKED";
+        else if (line.substr(0, 8) == "//!WIDTH")
+            width = text.find("LUMA.w") != std::string_view::npos;
+        else if (line.substr(0, 9) == "//!HEIGHT")
+            height = text.find("LUMA.h") != std::string_view::npos;
+        else if (line.substr(0, 7) == "//!DESC")
+            desc = text;
+    }
+    finish();
+    return names;
 }
 
 // Short name of a stage for the shader list.

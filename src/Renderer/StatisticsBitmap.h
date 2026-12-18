@@ -3,6 +3,7 @@
 #include <libplacebo/renderer.h>
 #include "Renderer/StatisticsRasterizer.h"
 #include <algorithm>
+#include <cmath>
 
 // Top edge of an overlay box placed at the top of the picture (top..bottom):
 // a box taller than the picture moves up into the top bar so it does not
@@ -139,19 +140,28 @@ class StatisticsBitmap
         return texture ? height : 0;
     }
 
+    // Width as drawn, smaller while a resized view waits for its image.
+    float ShownWidth() const
+    {
+        return texture ? shownWidth : 0;
+    }
+
     // At a position in the window, e.g. a centred shortcut message.
     void DescribeAt(pl_overlay& overlay, pl_overlay_part& part, float x, float y)
     {
         const pl_rect2df whole = {0, 0, 0, 0};
         Describe(overlay, part, &whole);
+        x = std::round(x), y = std::round(y);
         part.dst = {x, y, x + float(width), y + float(height)};
     }
 
     // Top left of the window, or of the picture (x0, y0, x1, y1) when given.
+    // On whole pixels: a picture centred in the window can start at 93.7, and
+    // text drawn there spreads over two pixel rows and looks blurred.
     void Describe(pl_overlay& overlay, pl_overlay_part& part, const pl_rect2df* picture = nullptr)
     {
-        const float x = picture ? std::max(0.f, picture->x0) : 0,
-                    y = picture ? OverlayTop(picture->y0, picture->y1, shownHeight) : 0;
+        const float x = picture ? std::round(std::max(0.f, picture->x0)) : 0,
+                    y = picture ? std::round(OverlayTop(picture->y0, picture->y1, shownHeight)) : 0;
         part.src = {0, 0, float(width), float(height)};
         part.dst = {x, y, x + shownWidth, y + shownHeight};
         overlay = {};

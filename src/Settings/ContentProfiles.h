@@ -1,27 +1,12 @@
 #pragma once
-// Content profiles: settings that differ for videos from chosen folders, e.g.
-// other scalers for anime. Each profile is a key in the settings file
-// (Settings.ini), named like the profile:
-//
-//   [Settings\Profiles\Anime]
-//   Folders="D:\Anime;E:\Serien\Anime"
-//   Monitors="<display profile id>;<display profile id>"
-//   Resolution="1080-2160"   (lines; 0 = open end)
-//   FrameRate="0-30"
-//   Ranges="SDR;HDR10+"
-//   Shortcut=<key combination, see Settings/Shortcuts.h>
-//   Renderer.smoothMotion=0
-//
-// A profile only stores what differs from the display's normal settings
-// ("Main"), as "Section.key" lines of the settings backup. A profile applies
-// to videos that meet all its conditions: in one of its folders (subfolders
-// included), in its resolution and frame rate range and of one of its dynamic
-// ranges. Without folders it applies wherever the other conditions hold; with
-// no condition at all it applies nowhere. Among matching profiles the closest
-// folder wins, then the one with more conditions, then the first tab. Without
-// monitors the profile applies on every display, otherwise only on the listed
-// ones. The renderer decides once per file, before the first picture. While
-// the menu shows another profile, the playing video previews it.
+// Content profiles: [Settings\Profiles\<name>] with Folders, Files, Blurays, Monitors,
+// Resolution ("1080-2160", 0 = open), FrameRate, Ranges, Shortcut and the
+// "Section.key" values that differ from Main. A profile applies when all its
+// conditions hold (none: nowhere); the closest folder wins, then more
+// conditions, then the first tab. Decided once per file, before the first
+// picture; the menu previews the profile it shows. A file or Blu-ray ISO added
+// to a profile always gets that one.
+#include "Settings/BlurayDisc.h"
 #include "Settings/SettingsIni.h"
 #include "Settings/QualityPresets.h"
 #include "Settings/SettingsStore.h"
@@ -42,6 +27,9 @@ struct Profile
 {
     std::wstring name;
     std::vector<std::wstring> folders, monitors;
+    // File names without their folder, so a moved file keeps its profile.
+    std::vector<std::wstring> files;
+    std::vector<BlurayDisc::Disc> blurays;
     // Video conditions; 0 and empty mean any.
     int minLines = 0, maxLines = 0, minFps = 0, maxFps = 0;
     std::vector<std::wstring> ranges;
@@ -217,6 +205,28 @@ inline std::wstring JoinList(const std::vector<std::wstring>& items)
     return list;
 }
 
+// Stored as "id|name;id|name".
+inline std::wstring JoinBlurays(const std::vector<BlurayDisc::Disc>& blurays)
+{
+    std::vector<std::wstring> items;
+    for (const auto& bluray : blurays)
+        items.push_back(bluray.id + L"|" + bluray.name);
+    return JoinList(items);
+}
+
+inline std::vector<BlurayDisc::Disc> SplitBlurays(const std::wstring& list)
+{
+    std::vector<BlurayDisc::Disc> blurays;
+    for (const auto& item : SplitList(list))
+    {
+        const auto bar = item.find(L'|');
+        const auto id = item.substr(0, bar);
+        if (DisplayProfiles::ValidId(id))
+            blurays.push_back({id, bar == std::wstring::npos ? L"Blu-ray" : item.substr(bar + 1)});
+    }
+    return blurays;
+}
+
 // A profile file of earlier versions; throws on malformed files. A profile without folders is
 // valid (just created in the menu) and matches nothing.
 inline Profile Parse(const std::wstring& name, const std::string& text)
@@ -250,6 +260,10 @@ inline bool Store(const Profile& profile)
     SettingsStore::Node node;
     node.values[L"Folders"] = Text(JoinList(profile.folders));
     node.values[L"Monitors"] = Text(JoinList(profile.monitors));
+    if (!profile.files.empty())
+        node.values[L"Files"] = Text(JoinList(profile.files));
+    if (!profile.blurays.empty())
+        node.values[L"Blurays"] = Text(JoinBlurays(profile.blurays));
     if (const auto lines = JoinRange(profile.minLines, profile.maxLines); !lines.empty())
         node.values[L"Resolution"] = Text(lines);
     if (const auto fps = JoinRange(profile.minFps, profile.maxFps); !fps.empty())
@@ -327,6 +341,10 @@ inline std::vector<Profile> Load()
                 profile.overrides = SettingsIni::SplitEntries(std::string(data.data.begin(), data.data.end()));
             else if (!_wcsicmp(value.c_str(), L"Folders") && SettingsStore::PlainString(data, text))
                 profile.folders = SplitList(text);
+            else if (!_wcsicmp(value.c_str(), L"Files") && SettingsStore::PlainString(data, text))
+                profile.files = SplitList(text);
+            else if (!_wcsicmp(value.c_str(), L"Blurays") && SettingsStore::PlainString(data, text))
+                profile.blurays = SplitBlurays(text);
             else if (!_wcsicmp(value.c_str(), L"Monitors") && SettingsStore::PlainString(data, text))
                 profile.monitors = SplitList(text);
             else if (!_wcsicmp(value.c_str(), L"Resolution") && SettingsStore::PlainString(data, text))
@@ -486,6 +504,38 @@ inline const Profile* FolderOwner(const std::vector<Profile>& profiles, const st
     return nullptr;
 }
 
+// The name of a file without its folder; empty for a folder or nothing.
+inline std::wstring FileName(const std::wstring& path)
+{
+    const auto slash = path.find_last_of(L"\\/");
+    return slash == std::wstring::npos ? path : path.substr(slash + 1);
+}
+
+// The profile a file was added to, if any (it belongs to one), found by its
+// name. Like a Blu-ray it wins over folders and video conditions.
+inline const Profile* FileOwner(const std::vector<Profile>& profiles, const std::wstring& file)
+{
+    const auto name = FileName(file);
+    if (!name.empty())
+        for (const auto& profile : profiles)
+            for (const auto& entry : profile.files)
+                if (!_wcsicmp(entry.c_str(), name.c_str()))
+                    return &profile;
+    return nullptr;
+}
+
+// The profile a Blu-ray was added to, if any (it belongs to one). It wins over
+// folders and video conditions; only the display can rule it out.
+inline const Profile* BlurayOwner(const std::vector<Profile>& profiles, const std::wstring& id)
+{
+    if (!id.empty())
+        for (const auto& profile : profiles)
+            for (const auto& bluray : profile.blurays)
+                if (bluray.id == id)
+                    return &profile;
+    return nullptr;
+}
+
 // Every profile as stored, so a cancelled menu can put them back as they were.
 inline SettingsStore::Node Capture()
 {
@@ -524,6 +574,7 @@ struct SharedState
 {
     std::mutex lock;
     std::wstring file, automatic, preview, previewFile;
+    BlurayDisc::Disc bluray; // the one playing, for the menu to add
     bool previewing = false;
 };
 
@@ -533,12 +584,38 @@ inline SharedState& Shared()
     return state;
 }
 
-inline void PublishPlaying(const std::wstring& file, const std::wstring& automatic)
+inline void PublishPlaying(const std::wstring& file, const std::wstring& automatic, const BlurayDisc::Disc& bluray = {})
 {
     auto& state = Shared();
     std::lock_guard guard(state.lock);
     state.file = file;
     state.automatic = automatic;
+    state.bluray = bluray;
+}
+
+// The playing file, empty when nothing plays, its path is unknown or it is a
+// Blu-ray (its playlists have the same names on every disc).
+inline std::wstring PlayingFile()
+{
+    auto& state = Shared();
+    std::lock_guard guard(state.lock);
+    return state.bluray.id.empty() ? state.file : std::wstring();
+}
+
+inline BlurayDisc::Disc PlayingBluray()
+{
+    auto& state = Shared();
+    std::lock_guard guard(state.lock);
+    return state.bluray;
+}
+
+// The video closed; another renderer may already play the next one.
+inline void ForgetBluray(const std::wstring& id)
+{
+    auto& state = Shared();
+    std::lock_guard guard(state.lock);
+    if (state.bluray.id == id)
+        state.bluray = {};
 }
 
 // The profile the playing video gets by its folder; empty for Main.

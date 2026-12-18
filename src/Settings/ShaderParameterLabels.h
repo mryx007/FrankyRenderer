@@ -19,6 +19,7 @@ inline std::wstring ShaderParameterLabel(const char* key)
                           Label{"STR_B", L"Bright Halo Strength"},
                           Label{"STRD", L"Shadow Strength"},
                           Label{"STRL", L"Highlight Strength"},
+                          Label{"HALO_GUARD", L"Halo Guard"},
                           Label{"DEBUG", L"Debug View"},
                           Label{"GRAIN", L"Grain"},
                           Label{"THR", L"Threshold"},

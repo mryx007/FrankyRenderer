@@ -1,3 +1,5 @@
+// Fractional radius in all separable averaging passes.
+// Derived variant: limit contrast changes beside isolated edges.
 // 文档 https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL
 
 /*
@@ -10,10 +12,10 @@ LICENSE:
 
 
 //!PARAM RAD
-//!TYPE int
+//!TYPE float
 //!MINIMUM 1
 //!MAXIMUM 8
-2
+1.5
 
 //!PARAM EPS
 //!TYPE float
@@ -32,6 +34,13 @@ LICENSE:
 //!MINIMUM 0.0
 //!MAXIMUM 5.0
 0.5
+
+//!PARAM HALO_GUARD
+//!TYPE float
+//!MINIMUM 0.0
+//!MAXIMUM 1.0
+1.0
+
 
 //!HOOK MAIN
 //!BIND HOOKED
@@ -121,18 +130,24 @@ vec4 hook() {
 //!HEIGHT FGF_DOWN_RGB.h
 //!WHEN STR
 
-#define R (SUBSAM > 1 ? RAD / SUBSAM : RAD)
+// Keep the low and high endpoints of the first radius step and
+// give fractional weight to the next pair of samples in between.
+#define R (RAD < float(SUBSAM) ? (RAD - 1.0) / max(float(SUBSAM) - 1.0, 1.0) : RAD / float(SUBSAM))
 
 vec4 hook() {
 
 	vec4 sum = vec4(0.0);
-	int r = int(R);
-	float count = 0.0;
-	for (int x = -r; x <= r; x++) {
-		sum += FGF_DOWN_RGB_texOff(vec2(float(x), 0.0));
-		count += 1.0;
-	}
-	return sum / count;
+    float radius = R;
+    int r = int(floor(radius));
+    float fraction = radius - float(r);
+    for (int x = -r; x <= r; ++x)
+        sum += FGF_DOWN_RGB_texOff(vec2(float(x), 0.0));
+    if (fraction > 0.0) {
+        float edge = float(r + 1);
+        sum += fraction * (FGF_DOWN_RGB_texOff(vec2(edge, 0.0)) + FGF_DOWN_RGB_texOff(vec2(-edge, 0.0)));
+    }
+    float count = float(2 * r + 1) + 2.0 * fraction;
+    return sum / count;
 
 }
 
@@ -144,18 +159,24 @@ vec4 hook() {
 //!HEIGHT FGF_PROD1.h
 //!WHEN STR
 
-#define R (SUBSAM > 1 ? RAD / SUBSAM : RAD)
+// Keep the low and high endpoints of the first radius step and
+// give fractional weight to the next pair of samples in between.
+#define R (RAD < float(SUBSAM) ? (RAD - 1.0) / max(float(SUBSAM) - 1.0, 1.0) : RAD / float(SUBSAM))
 
 vec4 hook() {
 
 	vec4 sum = vec4(0.0);
-	int r = int(R);
-	float count = 0.0;
-	for (int x = -r; x <= r; x++) {
-		sum += FGF_PROD1_texOff(vec2(float(x), 0.0));
-		count += 1.0;
-	}
-	return sum / count;
+    float radius = R;
+    int r = int(floor(radius));
+    float fraction = radius - float(r);
+    for (int x = -r; x <= r; ++x)
+        sum += FGF_PROD1_texOff(vec2(float(x), 0.0));
+    if (fraction > 0.0) {
+        float edge = float(r + 1);
+        sum += fraction * (FGF_PROD1_texOff(vec2(edge, 0.0)) + FGF_PROD1_texOff(vec2(-edge, 0.0)));
+    }
+    float count = float(2 * r + 1) + 2.0 * fraction;
+    return sum / count;
 
 }
 
@@ -167,18 +188,24 @@ vec4 hook() {
 //!HEIGHT FGF_PROD2.h
 //!WHEN STR
 
-#define R (SUBSAM > 1 ? RAD / SUBSAM : RAD)
+// Keep the low and high endpoints of the first radius step and
+// give fractional weight to the next pair of samples in between.
+#define R (RAD < float(SUBSAM) ? (RAD - 1.0) / max(float(SUBSAM) - 1.0, 1.0) : RAD / float(SUBSAM))
 
 vec4 hook() {
 
 	vec4 sum = vec4(0.0);
-	int r = int(R);
-	float count = 0.0;
-	for (int x = -r; x <= r; x++) {
-		sum += FGF_PROD2_texOff(vec2(float(x), 0.0));
-		count += 1.0;
-	}
-	return sum / count;
+    float radius = R;
+    int r = int(floor(radius));
+    float fraction = radius - float(r);
+    for (int x = -r; x <= r; ++x)
+        sum += FGF_PROD2_texOff(vec2(float(x), 0.0));
+    if (fraction > 0.0) {
+        float edge = float(r + 1);
+        sum += fraction * (FGF_PROD2_texOff(vec2(edge, 0.0)) + FGF_PROD2_texOff(vec2(-edge, 0.0)));
+    }
+    float count = float(2 * r + 1) + 2.0 * fraction;
+    return sum / count;
 
 }
 
@@ -191,18 +218,24 @@ vec4 hook() {
 //!COMPONENTS 1
 //!WHEN STR
 
-#define R (SUBSAM > 1 ? RAD / SUBSAM : RAD)
+// Keep the low and high endpoints of the first radius step and
+// give fractional weight to the next pair of samples in between.
+#define R (RAD < float(SUBSAM) ? (RAD - 1.0) / max(float(SUBSAM) - 1.0, 1.0) : RAD / float(SUBSAM))
 
 vec4 hook() {
 
 	float sum = 0.0;
-	int r = int(R);
-	float count = 0.0;
-	for (int x = -r; x <= r; x++) {
-		sum += FGF_PROD3_texOff(vec2(float(x), 0.0)).x;
-		count += 1.0;
-	}
-	return vec4(sum / count);
+    float radius = R;
+    int r = int(floor(radius));
+    float fraction = radius - float(r);
+    for (int x = -r; x <= r; ++x)
+        sum += FGF_PROD3_texOff(vec2(float(x), 0.0)).x;
+    if (fraction > 0.0) {
+        float edge = float(r + 1);
+        sum += fraction * (FGF_PROD3_texOff(vec2(edge, 0.0)).x + FGF_PROD3_texOff(vec2(-edge, 0.0)).x);
+    }
+    float count = float(2 * r + 1) + 2.0 * fraction;
+    return vec4(sum / count);
 
 }
 
@@ -214,18 +247,24 @@ vec4 hook() {
 //!HEIGHT FGF_RGB_H.h
 //!WHEN STR
 
-#define R (SUBSAM > 1 ? RAD / SUBSAM : RAD)
+// Keep the low and high endpoints of the first radius step and
+// give fractional weight to the next pair of samples in between.
+#define R (RAD < float(SUBSAM) ? (RAD - 1.0) / max(float(SUBSAM) - 1.0, 1.0) : RAD / float(SUBSAM))
 
 vec4 hook() {
 
 	vec4 sum = vec4(0.0);
-	int r = int(R);
-	float count = 0.0;
-	for (int y = -r; y <= r; y++) {
-		sum += FGF_RGB_H_texOff(vec2(0.0, float(y)));
-		count += 1.0;
-	}
-	return sum / count;
+    float radius = R;
+    int r = int(floor(radius));
+    float fraction = radius - float(r);
+    for (int y = -r; y <= r; ++y)
+        sum += FGF_RGB_H_texOff(vec2(0.0, float(y)));
+    if (fraction > 0.0) {
+        float edge = float(r + 1);
+        sum += fraction * (FGF_RGB_H_texOff(vec2(0.0, edge)) + FGF_RGB_H_texOff(vec2(0.0, -edge)));
+    }
+    float count = float(2 * r + 1) + 2.0 * fraction;
+    return sum / count;
 
 }
 
@@ -237,18 +276,24 @@ vec4 hook() {
 //!HEIGHT FGF_PROD1_H.h
 //!WHEN STR
 
-#define R (SUBSAM > 1 ? RAD / SUBSAM : RAD)
+// Keep the low and high endpoints of the first radius step and
+// give fractional weight to the next pair of samples in between.
+#define R (RAD < float(SUBSAM) ? (RAD - 1.0) / max(float(SUBSAM) - 1.0, 1.0) : RAD / float(SUBSAM))
 
 vec4 hook() {
 
 	vec4 sum = vec4(0.0);
-	int r = int(R);
-	float count = 0.0;
-	for (int y = -r; y <= r; y++) {
-		sum += FGF_PROD1_H_texOff(vec2(0.0, float(y)));
-		count += 1.0;
-	}
-	return sum / count;
+    float radius = R;
+    int r = int(floor(radius));
+    float fraction = radius - float(r);
+    for (int y = -r; y <= r; ++y)
+        sum += FGF_PROD1_H_texOff(vec2(0.0, float(y)));
+    if (fraction > 0.0) {
+        float edge = float(r + 1);
+        sum += fraction * (FGF_PROD1_H_texOff(vec2(0.0, edge)) + FGF_PROD1_H_texOff(vec2(0.0, -edge)));
+    }
+    float count = float(2 * r + 1) + 2.0 * fraction;
+    return sum / count;
 
 }
 
@@ -260,18 +305,24 @@ vec4 hook() {
 //!HEIGHT FGF_PROD2_H.h
 //!WHEN STR
 
-#define R (SUBSAM > 1 ? RAD / SUBSAM : RAD)
+// Keep the low and high endpoints of the first radius step and
+// give fractional weight to the next pair of samples in between.
+#define R (RAD < float(SUBSAM) ? (RAD - 1.0) / max(float(SUBSAM) - 1.0, 1.0) : RAD / float(SUBSAM))
 
 vec4 hook() {
 
 	vec4 sum = vec4(0.0);
-	int r = int(R);
-	float count = 0.0;
-	for (int y = -r; y <= r; y++) {
-		sum += FGF_PROD2_H_texOff(vec2(0.0, float(y)));
-		count += 1.0;
-	}
-	return sum / count;
+    float radius = R;
+    int r = int(floor(radius));
+    float fraction = radius - float(r);
+    for (int y = -r; y <= r; ++y)
+        sum += FGF_PROD2_H_texOff(vec2(0.0, float(y)));
+    if (fraction > 0.0) {
+        float edge = float(r + 1);
+        sum += fraction * (FGF_PROD2_H_texOff(vec2(0.0, edge)) + FGF_PROD2_H_texOff(vec2(0.0, -edge)));
+    }
+    float count = float(2 * r + 1) + 2.0 * fraction;
+    return sum / count;
 
 }
 
@@ -284,18 +335,24 @@ vec4 hook() {
 //!COMPONENTS 1
 //!WHEN STR
 
-#define R (SUBSAM > 1 ? RAD / SUBSAM : RAD)
+// Keep the low and high endpoints of the first radius step and
+// give fractional weight to the next pair of samples in between.
+#define R (RAD < float(SUBSAM) ? (RAD - 1.0) / max(float(SUBSAM) - 1.0, 1.0) : RAD / float(SUBSAM))
 
 vec4 hook() {
 
 	float sum = 0.0;
-	int r = int(R);
-	float count = 0.0;
-	for (int y = -r; y <= r; y++) {
-		sum += FGF_PROD3_H_texOff(vec2(0.0, float(y))).x;
-		count += 1.0;
-	}
-	return vec4(sum / count);
+    float radius = R;
+    int r = int(floor(radius));
+    float fraction = radius - float(r);
+    for (int y = -r; y <= r; ++y)
+        sum += FGF_PROD3_H_texOff(vec2(0.0, float(y))).x;
+    if (fraction > 0.0) {
+        float edge = float(r + 1);
+        sum += fraction * (FGF_PROD3_H_texOff(vec2(0.0, edge)).x + FGF_PROD3_H_texOff(vec2(0.0, -edge)).x);
+    }
+    float count = float(2 * r + 1) + 2.0 * fraction;
+    return vec4(sum / count);
 
 }
 
@@ -362,18 +419,24 @@ vec4 hook() {
 //!HEIGHT FGF_COEF.h
 //!WHEN STR
 
-#define R (SUBSAM > 1 ? RAD / SUBSAM : RAD)
+// Keep the low and high endpoints of the first radius step and
+// give fractional weight to the next pair of samples in between.
+#define R (RAD < float(SUBSAM) ? (RAD - 1.0) / max(float(SUBSAM) - 1.0, 1.0) : RAD / float(SUBSAM))
 
 vec4 hook() {
 
 	vec4 sum = vec4(0.0);
-	int r = int(R);
-	float count = 0.0;
-	for (int x = -r; x <= r; x++) {
-		sum += FGF_COEF_texOff(vec2(float(x), 0.0));
-		count += 1.0;
-	}
-	return sum / count;
+    float radius = R;
+    int r = int(floor(radius));
+    float fraction = radius - float(r);
+    for (int x = -r; x <= r; ++x)
+        sum += FGF_COEF_texOff(vec2(float(x), 0.0));
+    if (fraction > 0.0) {
+        float edge = float(r + 1);
+        sum += fraction * (FGF_COEF_texOff(vec2(edge, 0.0)) + FGF_COEF_texOff(vec2(-edge, 0.0)));
+    }
+    float count = float(2 * r + 1) + 2.0 * fraction;
+    return sum / count;
 
 }
 
@@ -385,25 +448,31 @@ vec4 hook() {
 //!HEIGHT FGF_COEF_H.h
 //!WHEN STR
 
-#define R (SUBSAM > 1 ? RAD / SUBSAM : RAD)
+// Keep the low and high endpoints of the first radius step and
+// give fractional weight to the next pair of samples in between.
+#define R (RAD < float(SUBSAM) ? (RAD - 1.0) / max(float(SUBSAM) - 1.0, 1.0) : RAD / float(SUBSAM))
 
 vec4 hook() {
 
 	vec4 sum = vec4(0.0);
-	int r = int(R);
-	float count = 0.0;
-	for (int y = -r; y <= r; y++) {
-		sum += FGF_COEF_H_texOff(vec2(0.0, float(y)));
-		count += 1.0;
-	}
-	return sum / count;
+    float radius = R;
+    int r = int(floor(radius));
+    float fraction = radius - float(r);
+    for (int y = -r; y <= r; ++y)
+        sum += FGF_COEF_H_texOff(vec2(0.0, float(y)));
+    if (fraction > 0.0) {
+        float edge = float(r + 1);
+        sum += fraction * (FGF_COEF_H_texOff(vec2(0.0, edge)) + FGF_COEF_H_texOff(vec2(0.0, -edge)));
+    }
+    float count = float(2 * r + 1) + 2.0 * fraction;
+    return sum / count;
 
 }
 
 //!HOOK MAIN
 //!BIND HOOKED
 //!BIND FGF_MEAN_COEF
-//!DESC [Fast_Guided_enh_rgb_RT] Fin
+//!DESC Guided Detail Enhance Anti-Halo Fine Radius
 //!WHEN STR
 
 vec4 hook() {
@@ -416,8 +485,21 @@ vec4 hook() {
 	float p = dot(I, vec3(0.2126, 0.7152, 0.0722));
 	float q = dot(mean_a, I) + mean_b;
 
-	float detail = p - q;
-	float enhanced_luma = p + STR * detail;
+    // Keep detail where there is variation on both sides of the pixel.
+    // A one-sided jump is an edge, not support for a contrast boost on
+    // the otherwise flat surface beside it.
+    const vec3 lumaWeights = vec3(0.2126, 0.7152, 0.0722);
+    float left  = dot(HOOKED_texOff(vec2(-2.0, 0.0)).rgb, lumaWeights);
+    float right = dot(HOOKED_texOff(vec2( 2.0, 0.0)).rgb, lumaWeights);
+    float up    = dot(HOOKED_texOff(vec2(0.0, -2.0)).rgb, lumaWeights);
+    float down  = dot(HOOKED_texOff(vec2(0.0,  2.0)).rgb, lumaWeights);
+    float horizontal = min(abs(left - p), abs(right - p));
+    float vertical = min(abs(up - p), abs(down - p));
+    float limit = 1.5 * (horizontal + vertical);
+
+    float detail = STR * (p - q);
+    detail = mix(detail, clamp(detail, -limit, limit), HALO_GUARD);
+    float enhanced_luma = p + detail;
 	float ratio = (p > 0.001) ? (enhanced_luma / p) : 1.0;
 	vec3 result = I * ratio;
 	return vec4(clamp(result, 0.0, 1.0), orig.a);

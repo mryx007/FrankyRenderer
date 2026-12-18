@@ -40,8 +40,45 @@ static bool BottomUp(const GUID& subtype, DWORD compression, LONG height, WORD b
     return format.frame.bottomUp;
 }
 
+static void SdrIgnoresHdrMetadata()
+{
+    const auto tagged = [](pl_color_transfer transfer)
+    {
+        VideoFrame frame;
+        frame.color = {.primaries = PL_COLOR_PRIM_BT_709, .transfer = transfer};
+        frame.color.hdr.max_cll = 1000;
+        frame.color.hdr.max_fall = 400;
+        frame.color.hdr.max_luma = 1000;
+        frame.color.hdr.min_luma = .005f;
+        frame.color.hdr.scene_avg = 100;
+        frame.hdr10Plus = true;
+        return frame;
+    };
+    for (auto transfer : {PL_COLOR_TRC_BT_1886, PL_COLOR_TRC_SRGB, PL_COLOR_TRC_GAMMA22})
+    {
+        auto frame = tagged(transfer);
+        DropHdrMetadataOfSdr(frame);
+        const pl_hdr_metadata none = {};
+        Require(pl_hdr_metadata_equal(&frame.color.hdr, &none) && !frame.hdr10Plus, "SDR ignores HDR metadata");
+        Require(frame.color.transfer == transfer && frame.color.primaries == PL_COLOR_PRIM_BT_709,
+                "SDR keeps its own colour tags");
+    }
+    for (auto transfer : {PL_COLOR_TRC_PQ, PL_COLOR_TRC_HLG})
+    {
+        auto frame = tagged(transfer);
+        DropHdrMetadataOfSdr(frame);
+        Require(frame.color.hdr.max_cll == 1000 && frame.color.hdr.max_luma == 1000 && frame.hdr10Plus,
+                "HDR keeps its metadata");
+    }
+    auto dolby = tagged(PL_COLOR_TRC_BT_1886);
+    dolby.dovi = std::make_shared<pl_dovi_metadata>();
+    DropHdrMetadataOfSdr(dolby);
+    Require(dolby.color.hdr.max_luma == 1000, "Dolby Vision keeps its metadata");
+}
+
 int main()
 {
+    SdrIgnoresHdrMetadata();
     Require(BottomUp(MEDIASUBTYPE_RGB32, BI_RGB, 64, 32), "RGB32 BI_RGB positive height is bottom-up");
     Require(!BottomUp(MEDIASUBTYPE_RGB32, BI_RGB, -64, 32), "RGB32 BI_RGB negative height is top-down");
     Require(BottomUp(MEDIASUBTYPE_RGB32, BI_BITFIELDS, 64, 32), "RGB32 BI_BITFIELDS positive height is bottom-up");

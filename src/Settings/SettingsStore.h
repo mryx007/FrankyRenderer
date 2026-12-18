@@ -12,15 +12,10 @@
 #include <vector>
 #pragma comment(lib, "advapi32.lib")
 
-// Settings are kept in %APPDATA%\FrankyRenderer\Settings.ini
-// once anything has been saved. Until then they are read from the registry as in
-// earlier versions. The first change copies the registry settings into the
-// file and moves the registry key to <root>.Backup, so deleting the file
-// restores the defaults. The crash notes of running players (Pending*,
-// DiagnosticLogNextStart) stay in the registry.
-//
-// Paths are the registry paths below HKEY_CURRENT_USER, starting with Root().
-// Names compare without case, as in the registry.
+// Settings live in %APPDATA%\FrankyRenderer\Settings.ini once saved; until
+// then the old registry key is read, and the first save moves it to
+// <root>.Backup. Crash notes (Pending*, DiagnosticLogNextStart) stay in the
+// registry. Paths are registry paths below HKCU from Root(), names ignore case.
 namespace SettingsStore
 {
 inline std::wstring Root()

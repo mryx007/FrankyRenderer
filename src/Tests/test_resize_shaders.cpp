@@ -207,6 +207,59 @@ int main()
     }
     puts("PASS Ctrl+J names the scaler that runs after a scaling shader");
 
+    // Issue #99: a chroma shader (CfL Prediction) brings the chroma to luma
+    // size, so libplacebo's chroma upscaler does not run.
+    {
+        HWND window = CreateWindowExW(
+            0, wc.lpszClassName, L"Chroma shader", WS_POPUP, 0, 0, 1920, 1080, nullptr, nullptr, wc.hInstance, nullptr);
+        Check(window != nullptr, "hidden test window");
+        int cfl = 0;
+        while (cfl < ShaderCount && strcmp(ShaderCatalog[cfl].file, "CfL_Prediction_RT.glsl"))
+            ++cfl;
+        Check(cfl < ShaderCount, "CfL Prediction listed");
+        VideoFrame f;
+        f.width = 1920;
+        f.height = 1080;
+        f.stride = 1920;
+        f.format = PixelFormat::NV12;
+        f.color = pl_color_space_bt709;
+        std::vector<uint8_t> data(1920 * 1080 * 3 / 2, 128);
+        for (size_t i = 0; i < 1920 * 1080; i++)
+            data[i] = uint8_t(16 + i * 13 % 219);
+        const auto chroma = [&](bool shader)
+        {
+            PlaceboBackend b;
+            RenderSettings s;
+            s.userShaders.shaders[cfl].enabled = shader;
+            Check(SUCCEEDED(b.SetSettings(s)), "settings");
+            Check(SUCCEEDED(b.SetWindow(window)), "window");
+            Check(b.EnsureDevice() != nullptr, "device");
+            b.ShowStatistics(true);
+            std::wstring text;
+            for (int i = 0; i < 300; i++)
+            {
+                Check(SUCCEEDED(b.Upload(f, data.data(), data.size())), "upload");
+                Check(SUCCEEDED(b.Present()), "present");
+                text = b.StatisticsSnapshot();
+                if (i > 30 && text.find(L"(preparing)") == text.npos && (!shader || text.find(L"CfL") != text.npos))
+                    break;
+                Sleep(20);
+            }
+            b.SetWindow(nullptr);
+            const auto at = text.find(L"Chroma\t");
+            const auto line = at == text.npos ? std::wstring() : text.substr(at, text.find(L'\n', at) - at);
+            printf("1080p NV12, CfL Prediction %s: %ls\n", shader ? "on" : "off", line.c_str());
+            return line;
+        };
+        const auto with = chroma(true);
+        Check(with.find(L"Upscaler: skipped (done by shader)") != with.npos, "chroma shader: chroma scaler skipped");
+        const auto without = chroma(false);
+        Check(without.find(L"Upscaler: ") != without.npos && without.find(L"skipped") == without.npos,
+              "without the shader the chroma scaler runs");
+        DestroyWindow(window);
+    }
+    puts("PASS Ctrl+J shows the chroma scaler skipped behind a chroma shader (issue #99)");
+
     // Issue #79: 1440x1080 from LAV in rows of 1472 (our 64-byte row
     // request), pillarboxed in 4K. RAVU Zoom writes the output size; with the
     // padding in the picture its output was too narrow and the main scaler

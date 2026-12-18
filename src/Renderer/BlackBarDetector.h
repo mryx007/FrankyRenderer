@@ -22,6 +22,228 @@ class BlackBarDetector
     uint64_t since = 0, growSince = 0, lastGood = 0, settled = 0;
     unsigned confirmations = 0, growSeen = 0;
 
+    // settings.dynamic: follow every change of format. Bars count only once
+    // proven: straight edges, equally high, standing still. A format new to this
+    // video also needs a cut of the film, which real bars survive; formats
+    // proven before return quickly.
+    static constexpr uint64_t NewBarsMs = 5000, StillBarsMs = 15000, KnownBarsMs = 600, ProofGapMs = 3000,
+                              SlideMs = 1500;
+    static constexpr unsigned FineSamples = 5;
+    RECT proof = {}, opening = {};
+    uint64_t proofSince = 0, proofLast = 0;
+    unsigned proofs = 0, cuts = 0, fineSeen = 0;
+    std::vector<RECT> known;
+    std::vector<uint8_t> scene; // coarse picture of the last sample
+
+    // Whether the picture differs from the last sample like after a cut.
+    bool SceneCut(const uint8_t* pixels, int w, int h, size_t pitch)
+    {
+        constexpr int Columns = 32, Rows = 18;
+        const bool first = scene.empty();
+        scene.resize(Columns * Rows);
+        int change = 0, sum = 1;
+        for (int i = 0; i < Columns * Rows; ++i)
+        {
+            const int x = (i % Columns * 2 + 1) * w / (Columns * 2), y = (i / Columns * 2 + 1) * h / (Rows * 2);
+            const uint8_t* p = pixels + size_t(y) * pitch + size_t(x) * 4;
+            const int value = std::max({p[0], p[1], p[2]});
+            change += std::abs(value - scene[i]);
+            sum += std::max(value, int(scene[i]));
+            scene[i] = uint8_t(value);
+        }
+        return !first && change > sum * .35;
+    }
+
+    struct Edges
+    {
+        const std::vector<int>&rows, &rr; // lit pixels per row from the top and from the bottom
+        int top, bottom;                  // where the picture starts, text and logos left out
+        int litTop, litBottom;            // the first light of any kind
+        bool solid;                       // enough picture to prove bars; a sparse one only opens the crop
+        bool text;                        // light in both bars opens the crop, even when it is narrow
+    };
+
+    void Follow(const Edges& e, int w, int sourceW, int sourceH, uint64_t now)
+    {
+        const auto& [rows, rr, top, bottom, litTop, litBottom, solid, anyLight] = e;
+        const int h = int(rows.size()), slack = std::max(3, h / 100);
+        const int still = std::max(2, sourceH * 3 / (2 * h)), same = std::max(still, sourceH / 200);
+        const auto rect = [&](int t, int b)
+        {
+            return RECT{0,
+                        LONG(std::max(0, t - 1) * sourceH / h) & ~1L,
+                        sourceW,
+                        std::min<LONG>(sourceH, ((std::min(h, h - b + 1) * sourceH + h - 1) / h + 1) & ~1)};
+        };
+        const auto widest = [](const std::vector<int>& counts, int from, int to)
+        { return from < to ? *std::max_element(counts.begin() + from, counts.begin() + to) : 0; };
+        const auto broad = [&](const std::vector<int>& counts)
+        {
+            return int(std::find_if(counts.begin(), counts.end(), [&](int n) { return n >= w * .6; }) - counts.begin());
+        };
+        // Text over the picture edge may hide one of the two edges.
+        int edgeTop = broad(rows), edgeBottom = broad(rr);
+        const bool cleanTop = top >= edgeTop - 3, cleanBottom = bottom >= edgeBottom - 3;
+        bool straight = solid && edgeTop && edgeBottom && edgeTop < h * .35 && edgeBottom < h * .35 &&
+                        std::abs(edgeTop - edgeBottom) <= slack && (cleanTop || cleanBottom) &&
+                        (cleanTop || widest(rows, top, edgeTop - 3) < w * .45) &&
+                        (cleanBottom || widest(rr, bottom, edgeBottom - 3) < w * .45);
+        // A dark scene in a format known from before: a sudden start of the
+        // picture in the same rows is enough.
+        for (const auto& k : known)
+        {
+            const int t = int(k.top * h / sourceH) + 1, b = int((sourceH - k.bottom) * h / sourceH) + 1;
+            if (straight || !solid || std::abs(top - t) > 2 || std::abs(bottom - b) > 2 ||
+                widest(rows, t, std::min(h, t + 4)) < w * .25 || widest(rr, b, std::min(h, b + 4)) < w * .25)
+                continue;
+            straight = true;
+            edgeTop = t;
+            edgeBottom = b;
+        }
+        // Picture beyond the bars: on both sides, or wide on one. Anything else
+        // there is text. 2: without doubt.
+        const auto beyond = [&](const RECT& bars, int margin)
+        {
+            const int t = int(bars.top * h / sourceH) - margin, b = int((sourceH - bars.bottom) * h / sourceH) - margin;
+            const bool wideTop = widest(rows, top, t) >= w * .5, wideBottom = widest(rr, bottom, b) >= w * .5;
+            return wideTop && wideBottom                                                                           ? 2
+                   : wideTop || wideBottom || (top < t && bottom < b) || (anyLight && litTop < t && litBottom < b) ? 1
+                                                                                                                   : 0;
+        };
+
+        if (!measured && solid)
+        {
+            confirmations = top <= slack || bottom <= slack ? confirmations + 1 : 0;
+            if (confirmations >= 3)
+            {
+                crop = {0, 0, sourceW, sourceH};
+                measured = true;
+            }
+        }
+        if (proofs && beyond(proof, slack))
+            proofs = 0;
+        bool proven = false;
+        if (straight)
+        {
+            const RECT bars = rect(edgeTop, edgeBottom);
+            const bool unmoved = proofs && Near(proof, bars, still);
+            if (!proofs || (!unmoved && now - proofLast > ProofGapMs))
+            {
+                proof = bars;
+                proofSince = now;
+                proofs = cuts = 0;
+            }
+            if (!proofs || unmoved)
+            {
+                ++proofs;
+                proofLast = now;
+                const bool seen =
+                    std::any_of(known.begin(), known.end(), [&](const RECT& k) { return Near(k, proof, same); });
+                const uint64_t needed = seen || !measured ? KnownBarsMs : cuts ? NewBarsMs : StillBarsMs;
+                proven = proofs >= (needed == KnownBarsMs ? 3u : 10u) && now - proofSince >= needed;
+                if (proven && !seen && known.size() < 8)
+                    known.push_back(proof);
+            }
+        }
+        // A dark edge row now and then: no jump for less than one percent.
+        const bool trifle = measured && proof.top >= crop.top && proof.bottom <= crop.bottom &&
+                            Near(crop, proof, std::max(same, sourceH / 100));
+        if (proven && !trifle && (!measured || !Near(crop, proof, same) || fineSeen >= FineSamples))
+        {
+            crop = proof;
+            measured = true;
+            growSeen = fineSeen = 0;
+            return;
+        }
+        // A few rows too much cut off: two formats that are almost the same.
+        fineSeen = measured && beyond(crop, 0) == 2 ? fineSeen + 1 : 0;
+        const int more = !measured ? 0 : fineSeen >= FineSamples ? 2 : beyond(crop, slack);
+        if (!more)
+        {
+            growSeen = 0;
+            return;
+        }
+        // Open to the new edges, or without clear ones to a known format; end
+        // credits always open completely.
+        RECT wanted = {0, 0, sourceW, sourceH};
+        if (straight)
+            wanted = rect(edgeTop, edgeBottom);
+        else if (solid)
+            for (const auto& k : known)
+                if (k.top > wanted.top && k.top * h / sourceH <= std::min(litTop, litBottom) + slack)
+                    wanted = k;
+        const bool settledEdge = growSeen && Near(opening, wanted, same);
+        // Bars sliding out: open completely at once instead of cutting picture
+        // off until they stand still.
+        const bool sliding = growSeen && !settledEdge && more == 2 && wanted.top <= opening.top;
+        if (sliding)
+            wanted = {0, 0, sourceW, sourceH};
+        opening = wanted;
+        if (!growSeen++)
+            growSince = now;
+        if (sliding || (settledEdge && (more == 2 || now - growSince >= PersistMs)) || now - growSince >= SlideMs)
+        {
+            crop = wanted;
+            growSeen = fineSeen = 0;
+        }
+    }
+
+    // The crop without settings.dynamic. False until the bars are confirmed.
+    bool Measure(const RECT& next, int tolerance, uint64_t now)
+    {
+        if (!Near(candidate, next, tolerance))
+        {
+            candidate = next;
+            since = now;
+            confirmations = 1;
+        }
+        else
+            ++confirmations;
+        if (!measured)
+        {
+            if (confirmations < 3)
+                return false;
+            crop = candidate;
+            measured = true;
+            settled = 0;
+        }
+        else
+        {
+            // Playback time since the first measurement; pauses do not count.
+            settled += std::min<uint64_t>(now - lastGood, 1000);
+            const bool corrected = settled < CorrectionMs && confirmations >= 3 && now - since >= StableMs &&
+                                   !Near(crop, candidate, tolerance);
+            if (corrected)
+            {
+                crop = candidate;
+                growSeen = 0;
+            }
+            else
+            {
+                // More picture than the crop shows: follow it once it stays.
+                const RECT expanded = Union(crop, next);
+                if (Near(crop, expanded, tolerance))
+                    growSeen = 0;
+                else
+                {
+                    if (!growSeen)
+                    {
+                        grow = expanded;
+                        growSince = now;
+                    }
+                    else
+                        grow = Union(grow, expanded);
+                    if (++growSeen >= 2 && now - growSince >= PersistMs)
+                    {
+                        crop = grow;
+                        growSeen = 0;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
     static RECT Union(const RECT& a, const RECT& b)
     {
         return {
@@ -46,6 +268,9 @@ class BlackBarDetector
         confirmations = growSeen = 0;
         measured = subtitleProtection = false;
         samples = 0;
+        proofs = cuts = fineSeen = 0;
+        known.clear();
+        scene.clear();
     }
 
     // A seek keeps the crop; only observations in flight are dropped.
@@ -53,7 +278,7 @@ class BlackBarDetector
     {
         candidate = {};
         since = 0;
-        confirmations = growSeen = 0;
+        confirmations = growSeen = proofs = 0;
         subtitleProtection = false;
     }
 
@@ -85,6 +310,8 @@ class BlackBarDetector
         // Edges a few pixels apart (compression noise, soft bar edges) are the
         // same crop: half a percent of the height, 5 pixels at 1080p.
         const int tolerance = std::max(2, sourceH / 200);
+        if (settings.dynamic && SceneCut(pixels, w, h, pitch))
+            ++cuts;
         std::vector<int> rows(h), cols(w);
         const int bright = CountBlackBarPixels(pixels, w, h, pitch, limit, rows.data(), cols.data());
         const auto report = [&](const char* verdict, const RECT& found)
@@ -128,12 +355,6 @@ class BlackBarDetector
                 sourceH,
                 int(settings.keepSubtitles));
         };
-        if (bright < std::max(16, w * h / 100))
-        {
-            report("too little picture", RECT{});
-            confirmations = growSeen = 0;
-            return false;
-        }
         // Skip short isolated bands only when separated by black space from
         // the main picture. Never ignore a continuous picture reaching an edge.
         auto edge = [](const std::vector<int>& counts)
@@ -212,13 +433,61 @@ class BlackBarDetector
                         std::min<LONG>(sourceH, ((std::min(h, h - bottom + 1) * sourceH + h - 1) / h + 1) & ~1)};
         };
         RECT next = bounds(true), visible = bounds(false);
+        const RECT old = Bounds(sourceW, sourceH), oldCrop = crop;
+        const bool wasMeasured = measured;
+        const auto changed = [&]
+        {
+            return wasMeasured != measured || !Near(old, Bounds(sourceW, sourceH), tolerance) ||
+                   !Near(oldCrop, crop, tolerance);
+        };
+        const auto edges = [&](bool solid)
+        {
+            return Edges{rows,
+                         rr,
+                         edge(rows),
+                         edge(rr),
+                         int(visible.top * h / sourceH) + 1, // without the safety margin
+                         int((sourceH - visible.bottom) * h / sourceH) + 1,
+                         solid,
+                         !solid || settings.keepSubtitles};
+        };
+        // Text in a bar never changes the crop; the bar is shown over it.
+        // Light reaching only a few rows into a bar is compression noise at
+        // the picture edge, not text. Each bar is decided on its own.
+        const auto protect = [&]
+        {
+            const int reach = std::max(tolerance, sourceH / 50);
+            RECT seen = crop;
+            if (settings.keepSubtitles && crop.top - visible.top > reach)
+                seen.top = visible.top;
+            if (settings.keepSubtitles && visible.bottom - crop.bottom > reach)
+                seen.bottom = visible.bottom;
+            const bool shown = seen.top != crop.top || seen.bottom != crop.bottom;
+            if (shown && (!subtitleProtection || !Near(text, seen, tolerance)))
+                text = seen;
+            subtitleProtection = shown;
+        };
+        // Too little picture to measure bars, but maybe outside the crop.
+        const auto sparse = [&](const char* verdict)
+        {
+            report(verdict, next);
+            confirmations = 0;
+            if (settings.dynamic)
+            {
+                Follow(edges(false), w, sourceW, sourceH, now);
+                protect();
+            }
+            else
+                growSeen = 0;
+            return changed();
+        };
+        if (bright < std::max(16, w * h / 100))
+            return sparse("too little picture");
         if (next.left > sourceW * .35 || sourceW - next.right > sourceW * .35 || next.top > sourceH * .35 ||
             sourceH - next.bottom > sourceH * .35 || next.right - next.left < sourceW / 3 ||
             next.bottom - next.top < sourceH / 3)
         {
-            report("implausible bounds", next);
-            confirmations = growSeen = 0;
-            return false;
+            return sparse("implausible bounds");
         }
         // Sparse title cards and small illuminated objects do not establish
         // movie boundaries. Require substantial picture coverage on both axes.
@@ -228,9 +497,7 @@ class BlackBarDetector
         if (*std::max_element(rows.begin(), rows.end()) < contentW * .65 ||
             *std::max_element(cols.begin(), cols.end()) < contentH * .65)
         {
-            report("sparse picture", next);
-            confirmations = growSeen = 0;
-            return false;
+            return sparse("sparse picture");
         }
         // A picture fills its bounds; text on black (end credits, title cards)
         // spans a wide box but lights only part of it, even when the probe
@@ -246,81 +513,20 @@ class BlackBarDetector
             // bounds; end credits 0.15-0.25.
             if (lit < area * .4)
             {
-                report("low fill", next);
-                confirmations = growSeen = 0;
-                return false;
+                return sparse("low fill");
             }
         }
-        const RECT old = Bounds(sourceW, sourceH), oldCrop = crop;
-        const bool wasMeasured = measured;
-        if (!Near(candidate, next, tolerance))
+        if (settings.dynamic)
+            Follow(edges(true), w, sourceW, sourceH, now);
+        else if (!Measure(next, tolerance, now))
         {
-            candidate = next;
-            since = now;
-            confirmations = 1;
-        }
-        else
-            ++confirmations;
-        if (!measured)
-        {
-            if (confirmations < 3)
-            {
-                lastGood = now;
-                report("waiting for confirmation", next);
-                return false;
-            }
-            crop = candidate;
-            measured = true;
-            settled = 0;
-        }
-        else
-        {
-            // Playback time since the first measurement; pauses do not count.
-            settled += std::min<uint64_t>(now - lastGood, 1000);
-            if (settled < CorrectionMs && confirmations >= 3 && now - since >= StableMs &&
-                !Near(crop, candidate, tolerance))
-            {
-                crop = candidate;
-                growSeen = 0;
-            }
-            else
-            {
-                // More picture than the crop shows: follow it once it stays.
-                const RECT expanded = Union(crop, next);
-                if (Near(crop, expanded, tolerance))
-                    growSeen = 0;
-                else
-                {
-                    if (!growSeen)
-                    {
-                        grow = expanded;
-                        growSince = now;
-                    }
-                    else
-                        grow = Union(grow, expanded);
-                    if (++growSeen >= 2 && now - growSince >= PersistMs)
-                    {
-                        crop = grow;
-                        growSeen = 0;
-                    }
-                }
-            }
+            lastGood = now;
+            report("waiting for confirmation", next);
+            return false;
         }
         lastGood = now;
-        // Text in a bar never changes the crop; the bar is shown over it.
-        // Light reaching only a few rows into a bar is compression noise at
-        // the picture edge, not text. Each bar is decided on its own.
-        const int reach = std::max(tolerance, sourceH / 50);
-        RECT seen = crop;
-        if (settings.keepSubtitles && crop.top - visible.top > reach)
-            seen.top = visible.top;
-        if (settings.keepSubtitles && visible.bottom - crop.bottom > reach)
-            seen.bottom = visible.bottom;
-        const bool shown = seen.top != crop.top || seen.bottom != crop.bottom;
-        if (shown && (!subtitleProtection || !Near(text, seen, tolerance)))
-            text = seen;
-        subtitleProtection = shown;
+        protect();
         report(subtitleProtection ? "subtitle protection" : "bars", Bounds(sourceW, sourceH));
-        return !wasMeasured || !Near(old, Bounds(sourceW, sourceH), tolerance) || !Near(oldCrop, crop, tolerance);
+        return changed();
     }
 };

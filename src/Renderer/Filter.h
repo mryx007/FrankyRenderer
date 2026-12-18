@@ -172,6 +172,7 @@ class Renderer final : public CBaseVideoRenderer,
     friend class DecoderPin;
     friend class VideoWindow;
     friend class VideoControl;
+    friend struct ControlTarget;
     PlaceboBackend backend;
     DXVA2_ProcAmpValues procAmp = {{0, 0}, {0, 1}, {0, 0}, {0, 1}};
     DvProcessor dv;
@@ -338,6 +339,7 @@ class Renderer final : public CBaseVideoRenderer,
     std::wstring forcedProfile;
 
     std::wstring contentPath;
+    BlurayDisc::Disc contentBluray; // empty unless a Blu-ray plays
     // The LUT found next to contentPath (Settings/FolderLut.h); its path is
     // cleared when the renderer could not use the file.
     FolderLut::Found folderLut;

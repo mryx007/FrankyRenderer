@@ -52,6 +52,8 @@ template <class F> void Visit(PlaceboSettings& s, F field)
     INI_FIELD(iccPath);
     INI_FIELD(lutPath);
     INI_FIELD(lutFromFolder);
+    INI_FIELD(hdrLutEnabled);
+    INI_FIELD(hdrLutPath);
     INI_FIELD(imagePosition);
     INI_FIELD(adaptiveSharpen);
     INI_FIELD(rtxSuperResolution);
@@ -59,6 +61,7 @@ template <class F> void Visit(PlaceboSettings& s, F field)
     INI_FIELD(useDolbyVision);
     INI_FIELD(useHdr10Plus);
     INI_FIELD(imageAnalysis);
+    INI_FIELD(statisticsOverTopBar);
     INI_FIELD(statisticsOverBottomBar);
     INI_FIELD(sharpenStrength);
     INI_FIELD(smoothMotion);
@@ -112,6 +115,7 @@ template <class F> void Visit(PlaceboSettings& s, F field)
     INI_BAR(enabled);
     INI_BAR(crop);
     INI_BAR(keepSubtitles);
+    INI_BAR(dynamic);
     INI_BAR(zoom);
     INI_BAR(threshold);
     INI_BAR(delay);
@@ -395,11 +399,13 @@ inline PlaceboSettings Parse(const std::string& text)
                       candidate.iccEnabled,
                       candidate.lutEnabled,
                       candidate.lutFromFolder,
+                      candidate.hdrLutEnabled,
                       candidate.adaptiveSharpen,
                       candidate.smoothMotion,
                       candidate.peakDetect,
                       candidate.showClipping,
                       candidate.imageAnalysis,
+                      candidate.statisticsOverTopBar,
                       candidate.statisticsOverBottomBar,
                       candidate.colorAdjustment,
                       candidate.allowDelayedPeak,

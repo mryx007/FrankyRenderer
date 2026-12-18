@@ -1,3 +1,6 @@
+// Anti-Halo variant preserves the original blur and blend modes.
+// Local activity limits the final contrast change near smooth edges.
+
 // 文档 https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL
 
 /*
@@ -62,6 +65,13 @@ LICENSE:
 //!MINIMUM 0
 //!MAXIMUM 2
 0
+
+
+//!PARAM HALO_GUARD
+//!TYPE float
+//!MINIMUM 0.0
+//!MAXIMUM 1.0
+1.0
 
 
 //!HOOK MAIN
@@ -275,7 +285,7 @@ vec4 hook() {
 //!HOOK MAIN
 //!BIND HOOKED
 //!BIND CLARITY3
-//!DESC [eq_clarity_RT] merge
+//!DESC Clarity Anti-Halo v2 merge
 //!WHEN STR
 
 vec4 hook()
@@ -337,7 +347,6 @@ vec4 hook()
 
 	vec3 orig = HOOKED_tex(HOOKED_pos).rgb;
 	float luma = dot(orig.rgb, vec3(0.32786885, 0.655737705, 0.0163934436));
-	vec3 chroma = orig.rgb / luma;
 
 	float sharp = 1.0 - color;
 	sharp = (luma + sharp) * 0.5;
@@ -392,9 +401,22 @@ vec4 hook()
 		sharp = mix(luma, sharp, mask);
 	}
 
-	orig.rgb = mix(vec3(luma), vec3(sharp), STR);
-	orig.rgb *= chroma;
-	return vec4(clamp(orig.rgb, 0.0, 1.0), 1.0);
+    // Limit contrast changes in smooth areas. A broad blur can cross a
+    // strong edge even when the immediate neighbourhood is completely flat.
+    const vec3 lumaWeights = vec3(0.32786885, 0.655737705, 0.0163934436);
+    float left  = dot(HOOKED_texOff(vec2(-2.0, 0.0)).rgb, lumaWeights);
+    float right = dot(HOOKED_texOff(vec2( 2.0, 0.0)).rgb, lumaWeights);
+    float up    = dot(HOOKED_texOff(vec2(0.0, -2.0)).rgb, lumaWeights);
+    float down  = dot(HOOKED_texOff(vec2(0.0,  2.0)).rgb, lumaWeights);
+    // An isolated edge creates a large change on just one side of the
+    // pixel. Require evidence on both sides before allowing a boost.
+    float horizontal = min(abs(left - luma), abs(right - luma));
+    float vertical = min(abs(up - luma), abs(down - luma));
+    float allowance = 1.5 * (horizontal + vertical);
+    float delta = (sharp - luma) * STR;
+    delta = mix(delta, clamp(delta, -allowance, allowance), HALO_GUARD);
+    float brightness = luma > 1e-6 ? 1.0 + delta / luma : 1.0;
+    return vec4(clamp(orig.rgb * brightness, 0.0, 1.0), 1.0);
 
 }
 

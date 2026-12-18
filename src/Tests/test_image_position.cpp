@@ -3,6 +3,7 @@
 #include "Settings/SettingsIni.h"
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <thread>
 #include <chrono>
@@ -40,12 +41,14 @@ int main(int argc, char** argv)
         AlignImageVertically(bottom, source, active, angle, 2, 160);
         Require(bottom.y0 == 0 && bottom.y1 == 108, "top alignment does not resize");
     }
+    for (const bool overTop : {false, true})
     {
         PlaceboBackend scope;
         RenderSettings defaults;
         defaults.peakDetect = defaults.colorAdjustment = false;
         defaults.ditherMethod = 3;
         defaults.statisticsOverBottomBar = false; // inside the picture: never over the encoded bars
+        defaults.statisticsOverTopBar = overTop;  // or from the top of the window
         Require(SUCCEEDED(scope.SetSettings(defaults)), "scope playback with regular crop options disabled");
         constexpr int w = 640, h = 360, top = 48, bottom = h - top;
         VideoFrame frame;
@@ -79,17 +82,74 @@ int main(int argc, char** argv)
                         last = y;
                     }
                 }
-                // The detector uses a small safety margin around the content.
-                visible = first >= top - 4 && first < top + 8 && last > top && last < bottom + 4;
+                // The detector uses a small safety margin around the content. Over
+                // the black top bar only the text changes pixels.
+                visible = (overTop ? first < top / 2 : first >= top - 4 && first < top + 8) && last > top &&
+                          last < bottom + 4;
             }
             if (!visible)
                 std::this_thread::sleep_for(std::chrono::milliseconds(15));
         } while (!visible && GetTickCount64() < until);
-        Require(visible, "Ctrl+J follows the detected bounds without zooming or drawing over the encoded bars");
+        Require(visible,
+                overTop ? "Statistics Over Top Bar: Ctrl+J starts at the top of the window"
+                        : "Ctrl+J follows the detected bounds without zooming or drawing over the encoded bars");
         scope.ShowStatistics(false);
         Require(SUCCEEDED(scope.RenderOffscreen(w, h, pixels)) && pixels == baseline,
                 "disabling Ctrl+J restores the identical video frame");
         puts("PASS active picture scope statistics");
+    }
+    {
+        // A portrait video: in a wide view Ctrl+J sits in the black bar left
+        // of the picture, right against it; in a narrower one it slides in.
+        PlaceboBackend portrait;
+        RenderSettings defaults;
+        defaults.peakDetect = defaults.colorAdjustment = false;
+        defaults.ditherMethod = 3;
+        Require(SUCCEEDED(portrait.SetSettings(defaults)), "portrait settings");
+        constexpr int h = 360;
+        VideoFrame frame;
+        frame.width = frame.stride = 108;
+        frame.height = 192;
+        frame.aspectX = 9;
+        frame.aspectY = 16;
+        frame.color = pl_color_space_bt709;
+        std::vector<uint8_t> source(108 * 192 * 3 / 2, 128);
+        std::fill(source.begin(), source.begin() + 108 * 192, uint8_t(110));
+        Require(SUCCEEDED(portrait.Upload(frame, source.data(), source.size())), "upload portrait video");
+        // The picture's left edge and the columns Ctrl+J changes at width w.
+        const auto measure = [&](int w, int& left, int& first, int& last)
+        {
+            std::vector<uint8_t> baseline, pixels;
+            portrait.ShowStatistics(false);
+            Require(SUCCEEDED(portrait.RenderOffscreen(w, h, baseline)), "portrait without statistics");
+            left = w;
+            for (int x = 0; x < w && left == w; ++x)
+                if (baseline[(size_t(h / 2) * w + x) * 4 + 1] > 20)
+                    left = x;
+            portrait.ShowStatistics(true);
+            first = w, last = -1;
+            for (const auto until = GetTickCount64() + 5000; GetTickCount64() < until;)
+            {
+                Require(SUCCEEDED(portrait.RenderOffscreen(w, h, pixels)), "portrait with statistics");
+                first = w, last = -1;
+                for (int y = 0; y < h; ++y)
+                    for (int x = 0; x < w; ++x)
+                        if (memcmp(&pixels[(size_t(y) * w + x) * 4], &baseline[(size_t(y) * w + x) * 4], 4))
+                            first = std::min(first, x), last = std::max(last, x);
+                if (last >= 0)
+                    break;
+                std::this_thread::sleep_for(std::chrono::milliseconds(15));
+            }
+        };
+        int left = 0, first = 0, last = 0;
+        measure(1400, left, first, last);
+        Require(last >= 0 && last < left && left - last < 24,
+                "Ctrl+J of a portrait video sits in the black bar left of the picture");
+        const int wideLeft = left, wideWidth = last - first;
+        measure(500, left, first, last);
+        Require(last > left && first < 24 && std::abs((last - first) - wideWidth) < 24 && left < wideLeft,
+                "Ctrl+J slides into the picture at its size as the black bar narrows");
+        puts("PASS portrait statistics in the left black bar, sliding into the picture");
     }
     PlaceboBackend backend;
     RenderSettings settings;

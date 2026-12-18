@@ -1,11 +1,6 @@
-"""GPU checks with AddressSanitizer: run locally before every Nightly push.
-
-The CI has no GPU, so the renderer's playback paths are checked here. The
-renderer and the two consistency checks are built with AddressSanitizer into
-build/asan (the normal build stays as it is), then test_filter plays every
-scenario with that renderer through Tests/run_tests.py, which gives each run
-disposable settings. Any use after free or overflow stops the run with the
-exact place. Nothing here goes into a package.
+"""GPU checks with AddressSanitizer, run locally before a Nightly push (CI has
+no GPU). Builds the renderer and both consistency checks into build/asan and
+plays every test_filter scenario through run_tests.py. Nothing is packaged.
 """
 
 import os
@@ -43,6 +38,7 @@ SCENARIOS = [
     ["--small-queues"],
     ["--queue-change"],
     ["--profile-key"],
+    ["--hdr-source"],
     ["--flush-race", "--gpu"],
 ]
 OTHER_CHECKS = ["--input-consistency", "--output-consistency"]

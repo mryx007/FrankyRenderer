@@ -101,6 +101,7 @@ inline void VisitFields(BlackBarSettings& s, auto&& field)
     field("enabled", s.enabled);
     field("crop", s.crop);
     field("keepSubtitles", s.keepSubtitles);
+    field("dynamic", s.dynamic);
     field("zoom", s.zoom);
     field("threshold", s.threshold);
     field("delay", s.delay);

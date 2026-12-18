@@ -1,13 +1,7 @@
-"""Writes BuildLabel.h: what the settings window shows instead of the version.
-
-  build_label.py OUT
-
-Stable releases show the version alone (an empty label), Nightlies
-"Nightly <build id>" and every other build "Test <UTC time> <commit>", with
-"+" when the commit has uncommitted changes. The release workflows set
-FRANKY_CHANNEL and FRANKY_BUILD_ID; a build on GitHub in the stable repository
-is stable without them, so its workflow cannot get this wrong.
-"""
+"""Writes BuildLabel.h (usage: build_label.py OUT): empty for stable,
+"Nightly <build id>" or "Test <UTC time> <commit>[+]" otherwise. Set by
+FRANKY_CHANNEL and FRANKY_BUILD_ID; GitHub builds in the stable repository
+are always stable."""
 import datetime
 import os
 import pathlib

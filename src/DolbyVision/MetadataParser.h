@@ -110,10 +110,17 @@ class DoviMetadataParser
     }
 
     // Profiles 5 and 8 carry a single layer; their RPU travels in the base-layer stream.
+    // Profile 7 is converted as dovi_tool converts it to 8.1 (only asked for
+    // behind a filter that changes the pictures): curves no-op, scene values kept.
     AVFrame* ParseSingleLayer(const uint8_t* nal, size_t size)
     {
         auto rpu = Parse(nal, size);
         Header header(dovi_rpu_get_header(rpu.get()), dovi_rpu_free_header);
+        if (header && header->guessed_profile == 7)
+        {
+            check(dovi_convert_rpu_with_mode(rpu.get(), 2) == 0, "Profile 7 RPU conversion");
+            header.reset(dovi_rpu_get_header(rpu.get()));
+        }
         check(header && (header->guessed_profile == 5 || header->guessed_profile == 8) && header->disable_residual_flag,
               "single-layer Profile 5/8 RPU header");
         return Convert(rpu.get(), *header);

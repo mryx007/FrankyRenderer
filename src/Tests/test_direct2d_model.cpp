@@ -848,6 +848,65 @@ int wmain()
                     Require(s.brightness == fresh.brightness, "reset in a profile returns to the built-in value");
                     host->SelectProfile(ContentProfiles::DefaultName);
                     Require(s.brightness == .3f, "Main keeps its own value");
+                    // The playing Blu-ray ISO goes into one profile only.
+                    auto add = [&](size_t index) -> D2DControl*
+                    {
+                        for (auto& page : host->m_pages)
+                            for (auto& card : page.cards)
+                                for (auto& c : card.controls)
+                                    if (c.id == L"Add Playing Blu-ray ISO" &&
+                                        card.tab == ProfilePage::Profiles()[index].name)
+                                        return &c;
+                        return nullptr;
+                    };
+                    const BlurayDisc::Disc film{std::wstring(64, L'a'), L"FILM"};
+                    Require(ProfilePage::Profiles().size() == 2 && add(0) && !add(0)->Enabled(),
+                            "nothing to add without a Blu-ray ISO");
+                    ContentProfiles::PublishPlaying(L"", L"", film);
+                    Require(add(0)->Enabled(), "a playing Blu-ray ISO can be added");
+                    auto first = add(0)->action, second = add(1)->action;
+                    first(nullptr);
+                    host->Changed();
+                    second(nullptr);
+                    const auto notice = std::exchange(ProfilePage::g_notice, {});
+                    const auto kept = ContentProfiles::Load();
+                    Require(!notice.empty() && kept[0].blurays.size() == 1 && kept[0].blurays[0].name == L"FILM" &&
+                                kept[1].blurays.empty(),
+                            "a Blu-ray ISO belongs to one profile");
+                    Require(control(L"FILM"), "the added ISO is listed");
+                    auto remove = control(L"FILM")->action;
+                    remove(nullptr);
+                    host->Changed();
+                    Require(!control(L"FILM") && ContentProfiles::Load()[0].blurays.empty(), "the ISO is removed");
+                    // The playing file too, by its name.
+                    auto addFile = [&](size_t index) -> D2DControl*
+                    {
+                        for (auto& page : host->m_pages)
+                            for (auto& card : page.cards)
+                                for (auto& c : card.controls)
+                                    if (c.id == L"Add Playing File" && card.tab == ProfilePage::Profiles()[index].name)
+                                        return &c;
+                        return nullptr;
+                    };
+                    ContentProfiles::PublishPlaying(L"", L"");
+                    Require(addFile(0) && !addFile(0)->Enabled(), "nothing to add without a file");
+                    ContentProfiles::PublishPlaying(L"D:\\Filme\\Dunkel.mkv", L"");
+                    Require(addFile(0)->Enabled(), "a playing file can be added");
+                    auto firstFile = addFile(0)->action, secondFile = addFile(1)->action;
+                    firstFile(nullptr);
+                    host->Changed();
+                    secondFile(nullptr);
+                    const auto fileNotice = std::exchange(ProfilePage::g_notice, {});
+                    const auto withFile = ContentProfiles::Load();
+                    Require(!fileNotice.empty() && withFile[0].files == std::vector<std::wstring>{L"Dunkel.mkv"} &&
+                                withFile[1].files.empty(),
+                            "a file belongs to one profile");
+                    Require(control(L"Dunkel.mkv"), "the added file is listed");
+                    auto removeFile = control(L"Dunkel.mkv")->action;
+                    removeFile(nullptr);
+                    host->Changed();
+                    Require(!control(L"Dunkel.mkv") && ContentProfiles::Load()[0].files.empty(), "the file is removed");
+                    ContentProfiles::PublishPlaying(L"", L"");
                     puts("PASS new profile starts neutral and stays apart from Main (#45)");
                 }
                 SetEnvironmentVariableW(L"APPDATA", appData);

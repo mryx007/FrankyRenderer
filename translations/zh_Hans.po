@@ -180,6 +180,17 @@ msgstr ""
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
+msgid "Statistics Over Top Bar"
+msgstr "统计信息覆盖顶部黑边"
+
+#. Setting description (General > Image Analysis > Statistics Over Top Bar)
+msgid ""
+"Ctrl+J may start in the black bar above the picture, at the top of the "
+"window."
+msgstr "Ctrl+J 可以从画面上方的黑边、也就是窗口顶部开始显示。"
+
+#. Setting name (General > Image Analysis)
+#. Setting name (Shortcuts > )
 msgid "Statistics Over Bottom Bar"
 msgstr "统计信息覆盖底部黑边"
 
@@ -864,6 +875,15 @@ msgstr "裁剪黑边"
 msgid ""
 "Remove detected bars from the active image before fitting or zooming it."
 msgstr "在适配或缩放前，从当前画面中移除已检测到的黑边。"
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Follow Changing Black Bars"
+msgstr "跟随黑边变化"
+
+#. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
+msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
+msgstr "播放过程中黑边再次出现时重新裁剪（IMAX 电影、过场动画）。"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -1672,6 +1692,7 @@ msgstr "启用 ICC 校正前，选择显示器的 ICC 或 ICM 颜色配置文件
 
 #. Button (Color > ICC Profile > ICC Profile File)
 #. Button (Color > 3D LUT > LUT File)
+#. Button (Color > HDR 3D LUT > HDR LUT File)
 msgid "Browse…"
 msgstr "浏览…"
 
@@ -1778,6 +1799,27 @@ msgstr "归一化"
 #. Setting name (Shortcuts > )
 msgid "Conversion"
 msgstr "转换"
+
+#. Section heading (Color)
+#. Setting name (Shortcuts > )
+msgid "HDR 3D LUT"
+msgstr "HDR 3D LUT"
+
+#. Setting name (Color > HDR 3D LUT)
+msgid "HDR LUT File"
+msgstr "HDR LUT 文件"
+
+#. Setting name (Color > HDR 3D LUT)
+msgid "Enable HDR 3D LUT"
+msgstr "启用 HDR 3D LUT"
+
+#. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
+msgid ""
+"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
+"above applies to SDR output."
+msgstr ""
+"用于 Windows HDR 输出：应用于最终的 PQ BT.2020 信号。上方的 3D LUT 用于 SDR "
+"输出。"
 
 #. Category
 #. Category heading
@@ -3297,6 +3339,19 @@ msgid ""
 "author's setting."
 msgstr "调整此着色器的子采样。默认保留着色器作者的设定。"
 
+#. Setting name (Shaders > Guided Detail Enhance)
+#. Setting name (Shaders > Clarity)
+#. Setting name (Shortcuts > )
+msgid "Halo Guard (HALO_GUARD)"
+msgstr "光晕抑制 (HALO_GUARD)"
+
+#. Setting description (Shaders > Guided Detail Enhance > Halo Guard (HALO_GUARD))
+#. Setting description (Shaders > Clarity > Halo Guard (HALO_GUARD))
+msgid ""
+"Adjust Halo Guard for this shader. The default preserves the shader author's "
+"setting."
+msgstr "调整此着色器的光晕抑制。默认保留着色器作者的设定。"
+
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
 msgstr "调整暗部和亮部的局部对比度。"
@@ -3460,6 +3515,16 @@ msgstr "配置文件"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
+msgid "Files"
+msgstr "文件"
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
+msgid "Blu-ray ISOs"
+msgstr "蓝光 ISO"
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
 msgid "Folders"
 msgstr "文件夹"
 
@@ -3561,6 +3626,27 @@ msgstr "请输入一个未被使用的配置文件名称 (1 到 60 个字符)。
 msgid ""
 "Switches the playing video to this profile; pressed again, back to automatic."
 msgstr "将正在播放的视频切换到此配置文件；再按一次则恢复自动。"
+
+#. Setting name (Profiles > Files)
+msgid "Add Playing File"
+msgstr "添加正在播放的文件"
+
+#. Setting description (Profiles > Files > Add Playing File)
+msgid "It always uses this profile, also when moved; found by its name."
+msgstr "始终使用此配置文件，移动后也是如此；按文件名识别。"
+
+#. Button (Profiles > Files > Add Playing File)
+#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "Add"
+msgstr "添加"
+
+#. Setting name (Profiles > Blu-ray ISOs)
+msgid "Add Playing Blu-ray ISO"
+msgstr "添加正在播放的蓝光 ISO"
+
+#. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "It always uses this profile, whatever its folder or video format."
+msgstr "无论位于哪个文件夹或采用何种视频格式，始终使用此配置文件。"
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -3744,8 +3830,8 @@ msgid "Lowers the value by %s."
 msgstr "将数值降低 %s。"
 
 #. Setting description (Shortcuts >  > Image Analysis)
-#. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
-#. Setting description (Shortcuts >  > Diagnostics)
+#. Setting description (Shortcuts >  > Statistics Over Top Bar)
+#. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 msgid "Switches on or off; each press changes it."
 msgstr "开启或关闭，每按一次切换一次。"
 
@@ -3946,6 +4032,22 @@ msgid "This folder already belongs to the profile \"%s\"."
 msgstr "此文件夹已属于配置文件“%s”。"
 
 #. Menu text; keep %d and %s placeholders
+msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
+msgstr "此蓝光 ISO 已属于配置文件“%s”。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "No Blu-ray ISO is playing."
+msgstr "当前没有播放蓝光 ISO。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "This file already belongs to the profile \"%s\"."
+msgstr "此文件已属于配置文件“%s”。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "No file is playing."
+msgstr "没有正在播放的文件。"
+
+#. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."
 msgstr "无法保存配置文件。"
 
@@ -4036,6 +4138,10 @@ msgstr "请先选择 ICC 配置文件。"
 #. Menu text; keep %d and %s placeholders
 msgid "Select a 3D LUT file first."
 msgstr "请先选择 3D LUT 文件。"
+
+#. Menu text; keep %d and %s placeholders
+msgid "Select an HDR 3D LUT file first."
+msgstr "请先选择 HDR 3D LUT 文件。"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Value or combination is outside the supported range."

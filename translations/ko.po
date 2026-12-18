@@ -188,6 +188,17 @@ msgstr ""
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
+msgid "Statistics Over Top Bar"
+msgstr "통계를 위 검은 띠부터 표시"
+
+#. Setting description (General > Image Analysis > Statistics Over Top Bar)
+msgid ""
+"Ctrl+J may start in the black bar above the picture, at the top of the "
+"window."
+msgstr "Ctrl+J가 화면 위의 검은 띠, 즉 창 위쪽 끝에서부터 표시될 수 있습니다."
+
+#. Setting name (General > Image Analysis)
+#. Setting name (Shortcuts > )
 msgid "Statistics Over Bottom Bar"
 msgstr "통계를 아래 검은 띠까지 표시"
 
@@ -915,6 +926,16 @@ msgid ""
 "Remove detected bars from the active image before fitting or zooming it."
 msgstr ""
 "이미지를 맞추거나 확대하기 전에 활성 이미지에서 감지된 막대를 제거하십시오."
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Follow Changing Black Bars"
+msgstr "검은 막대 변화 따라가기"
+
+#. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
+msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
+msgstr ""
+"영상 재생 중 검은 막대가 다시 나타나면 다시 잘라냅니다(IMAX 영화, 컷신)."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -1771,6 +1792,7 @@ msgstr ""
 
 #. Button (Color > ICC Profile > ICC Profile File)
 #. Button (Color > 3D LUT > LUT File)
+#. Button (Color > HDR 3D LUT > HDR LUT File)
 msgid "Browse…"
 msgstr "살펴보기…"
 
@@ -1879,6 +1901,27 @@ msgstr "정규화"
 #. Setting name (Shortcuts > )
 msgid "Conversion"
 msgstr "변환"
+
+#. Section heading (Color)
+#. Setting name (Shortcuts > )
+msgid "HDR 3D LUT"
+msgstr "HDR 3D LUT"
+
+#. Setting name (Color > HDR 3D LUT)
+msgid "HDR LUT File"
+msgstr "HDR LUT 파일"
+
+#. Setting name (Color > HDR 3D LUT)
+msgid "Enable HDR 3D LUT"
+msgstr "HDR 3D LUT 활성화"
+
+#. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
+msgid ""
+"For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
+"above applies to SDR output."
+msgstr ""
+"Windows HDR 출력용: 최종 PQ BT.2020 신호에 적용됩니다. 위의 3D LUT는 SDR 출력"
+"에 적용됩니다."
 
 #. Category
 #. Category heading
@@ -3536,6 +3579,21 @@ msgstr ""
 "이 셰이더에 대한 하위 표본 추출을 조정합니다. 기본값은 셰이더 작성자가 설정"
 "한 값을 그대로 유지합니다."
 
+#. Setting name (Shaders > Guided Detail Enhance)
+#. Setting name (Shaders > Clarity)
+#. Setting name (Shortcuts > )
+msgid "Halo Guard (HALO_GUARD)"
+msgstr "후광 억제(HALO_GUARD)"
+
+#. Setting description (Shaders > Guided Detail Enhance > Halo Guard (HALO_GUARD))
+#. Setting description (Shaders > Clarity > Halo Guard (HALO_GUARD))
+msgid ""
+"Adjust Halo Guard for this shader. The default preserves the shader author's "
+"setting."
+msgstr ""
+"이 셰이더의 후광 억제를 조절합니다. 기본값은 셰이더 제작자가 설정한 값을 그대"
+"로 유지합니다."
+
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
 msgstr "어두운 영역과 밝은 영역의 국부 대비를 조정합니다."
@@ -3727,6 +3785,16 @@ msgstr "프로필"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
+msgid "Files"
+msgstr "파일"
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
+msgid "Blu-ray ISOs"
+msgstr "블루레이 ISO"
+
+#. Tab (Profiles)
+#. Section heading (Profiles)
 msgid "Folders"
 msgstr "폴더"
 
@@ -3833,6 +3901,27 @@ msgid ""
 "Switches the playing video to this profile; pressed again, back to automatic."
 msgstr ""
 "재생 중인 영상을 이 프로필로 전환합니다. 다시 누르면 자동으로 돌아갑니다."
+
+#. Setting name (Profiles > Files)
+msgid "Add Playing File"
+msgstr "재생 중인 파일 추가"
+
+#. Setting description (Profiles > Files > Add Playing File)
+msgid "It always uses this profile, also when moved; found by its name."
+msgstr "이동해도 항상 이 프로필을 사용합니다. 파일 이름으로 찾습니다."
+
+#. Button (Profiles > Files > Add Playing File)
+#. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "Add"
+msgstr "추가"
+
+#. Setting name (Profiles > Blu-ray ISOs)
+msgid "Add Playing Blu-ray ISO"
+msgstr "재생 중인 블루레이 ISO 추가"
+
+#. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
+msgid "It always uses this profile, whatever its folder or video format."
+msgstr "폴더나 영상 형식에 관계없이 항상 이 프로필을 사용합니다."
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
@@ -4022,8 +4111,8 @@ msgid "Lowers the value by %s."
 msgstr "값을 %s만큼 낮춥니다."
 
 #. Setting description (Shortcuts >  > Image Analysis)
-#. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
-#. Setting description (Shortcuts >  > Diagnostics)
+#. Setting description (Shortcuts >  > Statistics Over Top Bar)
+#. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 msgid "Switches on or off; each press changes it."
 msgstr "켜거나 끕니다. 누를 때마다 상태가 바뀝니다."
 
@@ -4227,6 +4316,22 @@ msgid "This folder already belongs to the profile \"%s\"."
 msgstr "이 폴더는 이미 “%s” 프로필에 속해 있습니다."
 
 #. Menu text; keep %d and %s placeholders
+msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
+msgstr "이 블루레이 ISO는 이미 “%s” 프로필에 속해 있습니다."
+
+#. Menu text; keep %d and %s placeholders
+msgid "No Blu-ray ISO is playing."
+msgstr "재생 중인 블루레이 ISO가 없습니다."
+
+#. Menu text; keep %d and %s placeholders
+msgid "This file already belongs to the profile \"%s\"."
+msgstr "이 파일은 이미 \"%s\" 프로필에 속해 있습니다."
+
+#. Menu text; keep %d and %s placeholders
+msgid "No file is playing."
+msgstr "재생 중인 파일이 없습니다."
+
+#. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."
 msgstr "프로필을 저장할 수 없습니다."
 
@@ -4317,6 +4422,10 @@ msgstr "먼저 ICC 프로파일 파일을 선택하세요."
 #. Menu text; keep %d and %s placeholders
 msgid "Select a 3D LUT file first."
 msgstr "먼저 3D LUT 파일을 선택하세요."
+
+#. Menu text; keep %d and %s placeholders
+msgid "Select an HDR 3D LUT file first."
+msgstr "먼저 HDR 3D LUT 파일을 선택하세요."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Value or combination is outside the supported range."

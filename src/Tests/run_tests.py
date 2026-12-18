@@ -34,7 +34,7 @@ FILTER_FLAGS = (
     'flush-race', 'gpu', 'nv12', 'p016', 'srv', 'interlaced', 'bff', 'weave',
     'eos', 'yadif', 'force-bff', 'motion', 'sharpen', 'measure', 'startup',
     'mpcbe-owner', 'rtx', 'rtx-hdr', 'focus', 'mixed-weave', 'mixed-order', 'field-duration', 'frame-step', 'sparse',
-    'hiccup', 'small-queues', 'queue-change', 'profile-key',
+    'hiccup', 'small-queues', 'queue-change', 'profile-key', 'control', 'hdr-source',
 )
 
 
@@ -66,6 +66,8 @@ def main():
                         help='with --play: pause and redraw like a player showing its controls (issue 76)')
     parser.add_argument('--crop', action='store_true',
                         help='with --play: black bars on and cropped (in the disposable test settings only)')
+    parser.add_argument('--follow-bars', action='store_true',
+                        help='with --play: Follow Changing Black Bars on; plays --seconds and prints every crop change')
     parser.add_argument('--scenarios', action='store_true',
                         help='with --play: player sequences (controls, window, zoom, step, seek, stop), picture checked '
                              'after every step')
@@ -73,6 +75,9 @@ def main():
                         help="with --play: replay the player calls of a diagnostic report's log, with its settings")
     parser.add_argument('--script', metavar='STEPS',
                         help='with --play: player steps from this file (run, pause, seek S, window X Y W H, wait MS)')
+    parser.add_argument('--set', action='append', default=[], metavar='NAME=NUMBER',
+                        help='with --play: a number setting in the disposable test settings, e.g. '
+                             'StatisticsOverTopBar=1')
     parser.add_argument('--settings', metavar='INI',
                         help="with --play: a copy of this Settings.ini (e.g. the user's own) instead of test settings")
     parser.add_argument('--session', type=int, default=1,
@@ -111,6 +116,7 @@ def main():
         playing += ['--hw', options.hw] if options.hw else []
         playing += ['--pause-redraw'] if options.pause_redraw else []
         playing += ['--scenarios'] if options.scenarios else []
+        playing += ['--follow-bars'] if options.follow_bars else []
         playing += ['--script', str(pathlib.Path(options.script).resolve())] if options.script else []
         playing += ['--slot', str(options.slot)] if options.slot is not None else []
         playing += ['--soak', str(options.soak)] if options.soak else []
@@ -196,10 +202,12 @@ def main():
     try:
         with winreg.CreateKey(winreg.HKEY_CURRENT_USER, key) as settings:
             winreg.SetValueEx(settings, 'AutoHDR', 0, winreg.REG_DWORD, 0)
-            if options.crop:
-                # BlackBarSettings: enabled, crop, keepSubtitles, zoom, threshold, delay, stableZoom.
+            if options.crop or options.follow_bars:
+                # BlackBarSettings: enabled, crop, keepSubtitles, zoom, threshold, delay, stableZoom, dynamic.
                 winreg.SetValueEx(settings, 'BlackBarsV1', 0, winreg.REG_BINARY,
-                                  struct.pack('<iiiiffi', 1, 1, 1, 0, 2.0, 2.0, 0))
+                                  struct.pack('<iiiiffii', 1, 1, 1, 0, 2.0, 2.0, 0, options.follow_bars))
+            for name, _, number in (item.partition('=') for item in options.set):
+                winreg.SetValueEx(settings, name, 0, winreg.REG_DWORD, int(number))
         if replay_settings and report_settings is not None:
             converter = ROOT / 'build' / 'bin' / 'report_settings.exe'
             if not converter.is_file():

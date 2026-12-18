@@ -1,17 +1,7 @@
-// The same picture through every input path must look the same. The
-// reference is RGB input (GBRP16): it needs no YUV matrix and no range
-// expansion. Every other path renders the same grey steps and colours and is
-// compared with it on the 10-bit output:
-//   - every pixel format the renderer accepts (CPU upload), 8 to 16 bit,
-//     4:2:0 / 4:2:2 / 4:4:4, semi-planar, planar and packed
-//   - limited and full range, BT.601 / BT.709 / BT.2020 matrices
-//   - the hardware decoder path (D3D11 NV12 and P010 textures)
-//   - Smooth Motion (a blend of two identical frames)
-//   - deinterlacing of a picture whose two fields are the same
-//   - RTX Video Super Resolution against the renderer's own upscaling
-//   - with Windows HDR on: native HDR10 passthrough against libplacebo's HDR
-//     output with a peak high enough not to roll off
-// Run through Tests/run_tests.py --input-consistency (it uses test settings).
+// Every input path must look like the RGB (GBRP16) reference on the 10-bit
+// output: all accepted pixel formats, ranges and matrices, D3D11 NV12/P010,
+// Smooth Motion, deinterlacing, RTX Super Resolution and, with Windows HDR,
+// HDR10 passthrough. Run via Tests/run_tests.py --input-consistency.
 #include "Renderer/Backend.h"
 #include "Renderer/PixelLayout.h"
 #include <DirectXPackedVector.h>

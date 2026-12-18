@@ -1,15 +1,7 @@
-"""Build the non-GPU regression checks at the same time, then run them one after another.
-
-Used by the CI build. The builds are independent and dominate the time; the
-checks themselves run in seconds and stay sequential, so their output is not
-interleaved and no two touch settings at once.
-
-test_settings_ini writes the real settings outside CI, so a local run takes it
-through src/Tests/run_tests.py, which gives it disposable settings.
-
-The checks are built with AddressSanitizer, so any use after free or overflow
-in the code they run stops them. The lifetime check (check_lifetimes.py) runs
-alongside the builds and covers the whole renderer, tested or not.
+"""Build the non-GPU checks in parallel with AddressSanitizer, then run them
+one by one (no interleaved output, no shared settings). The lifetime check
+runs alongside the builds. Locally test_settings_ini goes through
+run_tests.py, which gives it disposable settings.
 """
 
 from concurrent.futures import ThreadPoolExecutor
@@ -75,6 +67,9 @@ def copy_sanitizer_runtime():
 def main():
     in_ci = os.environ.get("GITHUB_ACTIONS") == "true"
     started = time.monotonic()
+    # Comments longer than 8 lines fail before anything is built.
+    if subprocess.run([sys.executable, str(SRC / "Tools" / "check_comments.py"), "--all"]).returncode:
+        return 1
     with ThreadPoolExecutor(max_workers=len(CHECKS) + 1) as pool:
         checked = pool.submit(lifetimes)
         builds = list(pool.map(build, [name for name, _ in CHECKS]))
