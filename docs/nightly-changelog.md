@@ -6,4 +6,4 @@
 
 ### Fixed
 
-- Smooth Motion display queue slowly filling up, shown as high Render GPU time
+- Smooth Motion display queue filling up over time, shown as high Render GPU time

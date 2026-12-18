@@ -328,7 +328,7 @@ struct PlaceboBackend::State
     }
 
     int64_t presentationDue = 0;
-    int64_t presentationMediaTime = -1;
+    int64_t presentationMediaTime = -1, presentationRefresh = 0;
     bool presentationTimed = false;
     int presentationLead = 0;
     ULONGLONG periodUpdated = 0;
@@ -369,11 +369,20 @@ struct PlaceboBackend::State
     {
         // Drift is noticed from scanout latency before the queue deepens; the
         // queue depth remains the safety net when latency feedback is missing.
-        // Refresh-locked ticks too: their scanout delay crept up over minutes
-        // until every present waited a refresh. Their reported depth counts
-        // what the compositor and late frame statistics hold (3 to 6 at a lead
-        // of one), so leaving ticks out by depth dropped one per second.
-        if (presentation.drift.TakeSurplus())
+        // Refresh-locked ticks are measured against their own refresh. Their
+        // reported depth also counts what the compositor and late frame
+        // statistics hold (3 to 6 at a lead of one), so leaving ticks out by
+        // it dropped one per second and caused repeats.
+        if (refreshLead && presentation.delay.TakeSurplus())
+        {
+            ++driftSkips;
+            Trace("Smooth Motion tick left out: pictures %.2f refreshes behind their own, %.2f accepted (total %llu)",
+                  presentation.delay.Level(),
+                  presentation.delay.Accepted(),
+                  static_cast<unsigned long long>(driftSkips));
+            return true;
+        }
+        if (presentation.drift.TakeSurplus() && !refreshLead)
         {
             backlog.Reset();
             ++driftSkips;
@@ -1241,7 +1250,7 @@ struct PlaceboBackend::State
             presentationMediaTime >= 0
                 ? static_cast<int64_t>(std::llround(double(presentationMediaTime) * frequency.QuadPart / 1e7))
                 : due;
-        presentation.Submit(submitted, due, timed, timeline);
+        presentation.Submit(submitted, due, timed, timeline, presentationRefresh);
         DXGI_FRAME_STATISTICS result = {};
         auto hr = native->GetFrameStatistics(&result);
         if (hr == DXGI_ERROR_FRAME_STATISTICS_DISJOINT)
@@ -4812,12 +4821,14 @@ void PlaceboBackend::RestartDropMeasurement(int rawBeforeReset)
     s.drops.RestartSource();
 }
 
-void PlaceboBackend::SetPresentationTiming(int64_t due, bool running, int64_t mediaTime, int refreshLead)
+void PlaceboBackend::SetPresentationTiming(
+    int64_t due, bool running, int64_t mediaTime, int refreshLead, int64_t refreshQpc)
 {
     auto& s = *state;
     std::lock_guard guard(s.lock);
     s.presentationDue = due;
     s.presentationMediaTime = mediaTime;
+    s.presentationRefresh = refreshLead ? refreshQpc : 0;
     s.presentationTimed = running && due > 0;
     s.presentationLead = refreshLead;
 }

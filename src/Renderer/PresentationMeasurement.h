@@ -17,19 +17,15 @@
 class ClockDrift
 {
     double reference = 0, smoothed = 0;
-    unsigned seeded = 0, outliers = 0, sinceSurplus = 0;
+    unsigned seeded = 0, outliers = 0;
     bool surplus = false;
 
   public:
     static constexpr unsigned Seed = 60;
-    // A real drift needs minutes for a refresh. A second surplus this soon
-    // means leaving out a tick did not shorten the delay: a new level.
-    static constexpr unsigned Settle = 600;
 
     void Reset()
     {
         seeded = outliers = 0;
-        sinceSurplus = Settle;
         surplus = false;
     }
 
@@ -56,24 +52,89 @@ class ClockDrift
         outliers = 0;
         smoothed += (latency - smoothed) * .02;
         reference = std::min(reference, smoothed);
-        if (sinceSurplus < Settle)
-            ++sinceSurplus;
         if (smoothed > reference + period * 1.25)
         {
-            if (sinceSurplus < Settle)
-                reference = smoothed;
-            else
-            {
-                surplus = true;
-                smoothed -= period;
-            }
-            sinceSurplus = 0;
+            surplus = true;
+            smoothed -= period;
         }
     }
 
     bool TakeSurplus()
     {
         return std::exchange(surplus, false);
+    }
+};
+
+// Refresh-locked ticks name the refresh they belong on. When the display holds
+// a picture one refresh longer, every later one waits in the queue for good,
+// until presents block. The lowest delay of a window is that standing delay;
+// single late pictures do not count. One tick left out takes one refresh away.
+// If two in a row do not help, the output path itself is that much longer.
+class ScanoutDelay
+{
+    double lowest = 0, level = 0, before = 0, accepted = 0;
+    unsigned samples = 0, ignore = 0, failed = 0;
+    bool surplus = false, checking = false;
+
+  public:
+    static constexpr unsigned Window = 60, InFlight = 30;
+
+    // A new stream or queue; the accepted length of the output path stays.
+    void Reset()
+    {
+        samples = ignore = failed = 0;
+        surplus = checking = false;
+        level = 0;
+    }
+
+    // refreshes: how many refreshes after its own a picture was scanned out.
+    void Observe(double refreshes)
+    {
+        if (!std::isfinite(refreshes) || surplus)
+            return;
+        if (ignore)
+        {
+            --ignore;
+            return;
+        }
+        lowest = samples ? std::min(lowest, refreshes) : refreshes;
+        if (++samples < Window)
+            return;
+        samples = 0;
+        level = lowest;
+        if (std::exchange(checking, false))
+        {
+            failed = level > before - .5 ? failed + 1 : 0;
+            if (failed >= 2)
+            {
+                accepted = level;
+                failed = 0;
+            }
+        }
+        // Earlier than planned (a lead still filling the queue) is no level.
+        accepted = std::max(0., std::min(accepted, level));
+        surplus = level > accepted + .6;
+    }
+
+    bool TakeSurplus()
+    {
+        if (!surplus)
+            return false;
+        surplus = false;
+        checking = true;
+        before = level;
+        ignore = InFlight;
+        return true;
+    }
+
+    double Level() const
+    {
+        return level;
+    }
+
+    double Accepted() const
+    {
+        return accepted;
     }
 };
 
@@ -87,6 +148,7 @@ class PresentationMeasurement
         int64_t due;
         int64_t timeline;
         bool timed;
+        int64_t planned; // the refresh of a refresh-locked tick, or 0
     };
 
     std::deque<Ticket> tickets;
@@ -101,11 +163,13 @@ class PresentationMeasurement
     bool feedback = false, timing = false, haveCounters = false;
     uint32_t pending = 0;
     ClockDrift drift;
+    ScanoutDelay delay;
 
     void Reset(bool counters = true, bool keepLatency = false)
     {
         tickets.clear();
         drift.Reset();
+        delay.Reset();
         submitted = observed = 0;
         anchored = feedback = timing = false;
         pending = 0;
@@ -122,6 +186,7 @@ class PresentationMeasurement
     {
         tickets.clear();
         drift.Reset();
+        delay.Reset();
         anchored = feedback = timing = haveLatency = false;
         pending = 0;
         observed = 0;
@@ -151,7 +216,7 @@ class PresentationMeasurement
         Submit(id, due, timed, due);
     }
 
-    void Submit(uint32_t id, int64_t due, bool timed, int64_t timeline)
+    void Submit(uint32_t id, int64_t due, bool timed, int64_t timeline, int64_t planned = 0)
     {
         if (!id || id == submitted)
             return;
@@ -159,7 +224,7 @@ class PresentationMeasurement
             Disjoint();
         submitted = id;
         ++submissions;
-        tickets.push_back({id, due, timeline, timed && due > 0});
+        tickets.push_back({id, due, timeline, timed && due > 0, planned});
         if (tickets.size() > 512)
         {
             tickets.pop_front();
@@ -224,8 +289,13 @@ class PresentationMeasurement
         }
         const bool clocked = actualQpc > 0;
         const double latency = static_cast<double>(actualQpc) - current.due;
-        if (clocked)
+        if (clocked && current.planned)
+            delay.Observe(double(actualQpc - current.planned) / period);
+        else if (clocked)
+        {
+            delay.Reset();
             drift.Observe(latency, period);
+        }
         // After seek/flush retain the established output latency, not the old
         // media timestamp/refresh anchor. This can assess the first returning
         // frame instead of blindly accepting any restart delay as a new normal.

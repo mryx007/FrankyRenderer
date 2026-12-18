@@ -335,29 +335,66 @@ int main()
            resynced.worst,
            static_cast<unsigned long long>(resynced.skipped));
 
-    // The output path adds one and a half refreshes for good (composition):
-    // leaving out a tick cannot shorten that, so one try, then the new level.
+    // Refresh-locked ticks, one per refresh, with feedback five pictures late.
+    // Now and then the display holds a picture one refresh longer.
+    struct Locked
+    {
+        unsigned leftOut = 0, holds = 0;
+        int64_t last = 0, worst = 0;
+    };
+
+    auto locked = [&](int seconds, int holdEvery, int initial, int pathFrom, bool spikes, bool drain)
     {
         PresentationMeasurement measurement;
         measurement.Period(period);
-        uint64_t leftOut = 0;
-        int64_t slot = 0;
+        Locked out;
+        std::deque<std::pair<uint32_t, int64_t>> feedback;
+        int64_t shown = initial;
         uint32_t id = 0;
-        for (int64_t tick = 1; tick <= 120 * 600; ++tick)
+        for (int64_t tick = 1; tick <= 120LL * seconds; ++tick)
         {
-            if (measurement.drift.TakeSurplus())
+            if (holdEvery && tick % (120LL * holdEvery) == 0)
             {
-                ++leftOut;
+                ++shown;
+                ++out.holds;
+            }
+            if (drain && measurement.delay.TakeSurplus())
+            {
+                ++out.leftOut;
                 continue;
             }
-            const int64_t due = tick * period;
-            slot = std::max(slot + 1, (due + period - 1) / period);
-            const int64_t actual = slot * period + (tick > 120 * 60 ? 3 * period / 2 : 0);
-            measurement.Submit(++id, epoch + due, true, due);
-            measurement.Observe(id, static_cast<uint32_t>(slot + 100), true, true, epoch + actual);
+            shown = std::max(shown + 1, tick);
+            out.last = shown - tick;
+            out.worst = std::max(out.worst, out.last);
+            const int64_t path = pathFrom && tick > 120LL * pathFrom ? 1 : 0;
+            const int64_t spike = spikes && tick % 5 == 0 ? 1 : 0;
+            const int64_t due = epoch + tick * period;
+            measurement.Submit(++id, due, true, tick * period, due);
+            feedback.push_back({id, shown + path + spike});
+            if (feedback.size() > 5)
+            {
+                const auto [seen, refresh] = feedback.front();
+                feedback.pop_front();
+                measurement.Observe(
+                    seen, static_cast<uint32_t>(refresh + 100), true, true, epoch + refresh * period + period / 20);
+            }
         }
-        Require(leftOut == 1, "a lasting longer output path leaves out one tick, not one every few seconds");
-        printf("PASS lasting longer output path: %llu tick left out in ten minutes\n",
-               static_cast<unsigned long long>(leftOut));
-    }
+        return out;
+    };
+    const auto stuck = locked(610, 60, 0, 0, false, false), drained = locked(610, 60, 0, 0, false, true);
+    Require(stuck.last == 10, "every picture held longer deepens an undrained queue for good");
+    Require(drained.leftOut == drained.holds && drained.worst == 1 && drained.last == 0,
+            "one tick left out takes back each picture held longer");
+    const auto quick = locked(64, 2, 0, 0, false, true);
+    Require(quick.leftOut >= quick.holds - 1 && quick.worst <= 1, "a hold right after a drain is taken back too");
+    const auto deep = locked(60, 0, 4, 0, false, true);
+    Require(deep.leftOut == 4 && deep.last == 0, "a queue already deep at the start is emptied");
+    const auto longer = locked(600, 0, 0, 60, false, true);
+    Require(longer.leftOut == 2, "a lasting longer output path costs two ticks, then is accepted");
+    const auto noisy = locked(600, 0, 0, 0, true, true);
+    Require(!noisy.leftOut, "single late pictures leave every tick in place");
+    printf("PASS pictures held longer by the display: %lld refreshes behind undrained, %lld with %u ticks left out\n",
+           static_cast<long long>(stuck.last),
+           static_cast<long long>(drained.last),
+           drained.leftOut);
 }

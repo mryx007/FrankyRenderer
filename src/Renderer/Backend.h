@@ -256,7 +256,9 @@ class PlaceboBackend
     void SetStatisticsInput(double fps, double rate, bool directGpu, int dropped = -1);
     // refreshLead: Smooth Motion scheduled this present on its own display
     // refresh, this many refreshes ahead, so it cannot drift ahead of scanout.
-    void SetPresentationTiming(int64_t dueQpc, bool running, int64_t mediaTime = -1, int refreshLead = 0);
+    // refreshQpc: the refresh a tick presented refreshLead ahead belongs on.
+    void SetPresentationTiming(
+        int64_t dueQpc, bool running, int64_t mediaTime = -1, int refreshLead = 0, int64_t refreshQpc = 0);
     void ResetPresentationMeasurement(bool counters = false);
     void RestartPresentationAfterPause(double displayPeriod);
     // Ctrl+J from zero: lost pictures, DXGI counters, averages and peaks.

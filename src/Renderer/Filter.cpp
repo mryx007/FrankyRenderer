@@ -3183,7 +3183,8 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
     backend.SetPresentationTiming(dueQpc,
                                   m_State == State_Running,
                                   std::llround(double(start) / clockRate),
-                                  field && field->refreshLocked ? field->lead : 0);
+                                  field && field->refreshLocked ? field->lead : 0,
+                                  field && field->refreshLocked ? field->deadlineQpc : 0);
     int dropped = 0;
     get_FramesDroppedInRenderer(&dropped);
     dropped = std::max(0, dropped - displaySkips); // skipped frames are counted apart
