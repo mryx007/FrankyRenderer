@@ -3477,6 +3477,15 @@ msgstr ""
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr ""
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr ""
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr ""
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr ""

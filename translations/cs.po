@@ -638,7 +638,9 @@ msgstr "Zobrazit boční panel"
 msgid ""
 "Show page shortcuts beside the settings. All pages are also available from "
 "the page menu."
-msgstr "Zobrazí odkazy na stránky vedle nastavení. Všechny stránky jsou dostupné i z nabídky stránek."
+msgstr ""
+"Zobrazí odkazy na stránky vedle nastavení. Všechny stránky jsou dostupné i z "
+"nabídky stránek."
 
 #. Category
 #. Category heading
@@ -941,7 +943,8 @@ msgstr "Sledovat měnící se černé pruhy"
 
 #. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
 msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
-msgstr "Znovu ořízne, když se pruhy během videa vrátí (filmy IMAX, herní scény)."
+msgstr ""
+"Znovu ořízne, když se pruhy během videa vrátí (filmy IMAX, herní scény)."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -1948,7 +1951,9 @@ msgstr "Zapnout HDR 3D LUT"
 msgid ""
 "For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
 "above applies to SDR output."
-msgstr "Pro výstup Windows HDR: použije se na výsledný signál PQ BT.2020. 3D LUT výše platí pro výstup SDR."
+msgstr ""
+"Pro výstup Windows HDR: použije se na výsledný signál PQ BT.2020. 3D LUT "
+"výše platí pro výstup SDR."
 
 #. Category
 #. Category heading
@@ -3621,7 +3626,9 @@ msgstr "Ochrana proti halo (HALO_GUARD)"
 msgid ""
 "Adjust Halo Guard for this shader. The default preserves the shader author's "
 "setting."
-msgstr "Nastaví ochranu proti halo pro tento shader. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr ""
+"Nastaví ochranu proti halo pro tento shader. Výchozí hodnota odpovídá "
+"nastavení autora shaderu."
 
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
@@ -3857,7 +3864,9 @@ msgstr "Stejná nastavení na všech displejích"
 msgid ""
 "Changes apply to every display. Off: each keeps them and can be changed "
 "alone."
-msgstr "Změny platí pro každý displej. Vypnuto: každý si je ponechá a lze ho měnit samostatně."
+msgstr ""
+"Změny platí pro každý displej. Vypnuto: každý si je ponechá a lze ho měnit "
+"samostatně."
 
 #. Setting description (Profiles > Display > Display)
 msgid "Normal settings for videos without a profile. Each display has its own."
@@ -3936,7 +3945,8 @@ msgstr "Zadejte název profilu, který se ještě nepoužívá (1 až 60 znaků)
 #. Setting description (Profiles > Profile > Shortcut)
 msgid ""
 "Switches the playing video to this profile; pressed again, back to automatic."
-msgstr "Přepne přehrávané video na tento profil; dalším stiskem zpět na automatiku."
+msgstr ""
+"Přepne přehrávané video na tento profil; dalším stiskem zpět na automatiku."
 
 #. Setting name (Profiles > Files)
 msgid "Add Playing File"
@@ -3967,7 +3977,9 @@ msgstr "Přidat složku"
 msgid ""
 "Videos in these folders and their subfolders use this profile; when folders "
 "are nested, the closest one wins."
-msgstr "Videa v těchto složkách a jejich podsložkách používají tento profil; u vnořených složek platí ta nejbližší."
+msgstr ""
+"Videa v těchto složkách a jejich podsložkách používají tento profil; u "
+"vnořených složek platí ta nejbližší."
 
 #. Button (Profiles > Folders > Add Folder)
 msgid "Choose…"
@@ -4031,7 +4043,9 @@ msgstr "Nový profil"
 #. Section description (Profiles > New Profile)
 msgid ""
 "Own settings for videos from chosen folders, e.g. other scaling for anime."
-msgstr "Vlastní nastavení pro videa z vybraných složek, např. jiná změna měřítka pro anime."
+msgstr ""
+"Vlastní nastavení pro videa z vybraných složek, např. jiná změna měřítka pro "
+"anime."
 
 #. Setting description (Profiles > New Profile > New Profile)
 msgid "Adds a profile with neutral settings in its own tab."
@@ -4049,7 +4063,9 @@ msgstr "Klávesové zkratky"
 #. Category description
 msgid ""
 "Keys for the playing video. Open a group, click a field and press the keys."
-msgstr "Klávesy pro přehrávané video. Otevřete skupinu, klikněte na pole a stiskněte klávesy."
+msgstr ""
+"Klávesy pro přehrávané video. Otevřete skupinu, klikněte na pole a stiskněte "
+"klávesy."
 
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
@@ -4326,7 +4342,8 @@ msgstr "Smazat"
 
 #. Menu text; keep %d and %s placeholders
 msgid "The menu now shows \"%s\". Changes on all pages go into the profile."
-msgstr "Nabídka nyní zobrazuje „%s“. Změny na všech stránkách se ukládají do profilu."
+msgstr ""
+"Nabídka nyní zobrazuje „%s“. Změny na všech stránkách se ukládají do profilu."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset all settings of the profile \"%s\" to neutral values?"
@@ -4486,7 +4503,8 @@ msgstr "Nastavení INI importována."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not apply INI settings. Check external ICC and LUT files."
-msgstr "Nastavení INI se nepodařilo použít. Zkontrolujte externí soubory ICC a LUT."
+msgstr ""
+"Nastavení INI se nepodařilo použít. Zkontrolujte externí soubory ICC a LUT."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not read display profiles."
@@ -4544,7 +4562,8 @@ msgstr "Odstranit všechny klávesové zkratky? Ctrl+J zůstane pro statistiky."
 msgid ""
 "Reset all settings for this display to their defaults? Theme and language "
 "stay."
-msgstr "Obnovit všechna nastavení tohoto displeje na výchozí? Motiv a jazyk zůstanou."
+msgstr ""
+"Obnovit všechna nastavení tohoto displeje na výchozí? Motiv a jazyk zůstanou."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings reset to defaults."
