@@ -3,6 +3,7 @@
 #include "Settings/HdrTuning.h"
 #include "Renderer/DisplayModes.h"
 #include "Settings/SettingsFileFields.h"
+#include "Settings/CustomShaders.h"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -305,6 +306,11 @@ PlaceboSettings LoadSettings(const std::wstring& display)
                     settings.userShaders = migrated;
             }
         }
+    }
+    if (const int old = CustomShaders::OldSsimAntiringId(); old >= 0)
+    {
+        const ShaderConfig was = settings.userShaders.shaders[old];
+        FoldSsimAntiringVariant(settings.userShaders, old, was);
     }
     {
         DWORD t = 0, n = sizeof(TonalSettings);

@@ -3772,6 +3772,17 @@ msgstr "Перерезкость (THR)"
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr "Дополнительная резкость поверх SSIM. 0 — значение автора по умолчанию."
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr "Подавление ореолов (AR)"
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr ""
+"Ограничивает ореолы на резких краях. Сила задаётся глобальным подавлением "
+"ореолов."
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr "Уменьшение с сохранением деталей. Требуется меньший выходной размер."

@@ -7,6 +7,7 @@
 // picture; the menu previews the profile it shows. A file or Blu-ray ISO added
 // to a profile always gets that one.
 #include "Settings/BlurayDisc.h"
+#include "Settings/CustomShaders.h"
 #include "Settings/SettingsIni.h"
 #include "Settings/QualityPresets.h"
 #include "Settings/SettingsStore.h"
@@ -652,18 +653,46 @@ inline std::wstring Preview(const std::wstring& file)
 
 // The normal settings with the profile's values on top. A profile that would
 // produce invalid settings is ignored.
+// Profiles saved with shaders\Custom\SSimDownscaler_AR.glsl, now the AR switch
+// of SSimDownscaler: its on/off, THR and DEBUG go to SSimDownscaler.
+inline SettingsIni::Entries FoldOldSsimAntiring(SettingsIni::Entries overrides)
+{
+    const std::string from = "CustomShader." + CustomShaders::Utf8(CustomShaders::OldSsimAntiringFile),
+                      to = std::string("Shader.") + BuiltinShaderCatalog[SsimDownscalerId].file;
+    const auto enabled = overrides.find({from, "enabled"});
+    if (enabled == overrides.end() || overrides.count({to, "enabled"}))
+        return overrides;
+    overrides[{to, "enabled"}] = enabled->second;
+    uint32_t bits = 0, moved = 0;
+    if (const auto found = overrides.find({from, "overrides"}); found != overrides.end())
+        SettingsIni::Decode(found->second, bits);
+    // The old file's parameters: ANTIRING, THR, DEBUG.
+    for (int p = 1; p <= 2; ++p)
+        if (const auto value = overrides.find({from, "parameter" + std::to_string(p)});
+            bits & (1u << p) && value != overrides.end())
+        {
+            overrides[{to, "parameter" + std::to_string(p - 1)}] = value->second;
+            moved |= 1u << (p - 1);
+        }
+    if (moved)
+        overrides[{to, "overrides"}] = std::to_string(moved);
+    return overrides;
+}
+
 inline PlaceboSettings Apply(const PlaceboSettings& base, const Profile& profile)
 {
     if (profile.overrides.empty())
         return base;
     PlaceboSettings result = base;
+    SettingsIni::Entries overrides;
     try
     {
+        overrides = FoldOldSsimAntiring(profile.overrides);
         SettingsIni::Visit(result,
                            [&](const std::string& section, const std::string& key, auto& value)
                            {
-                               const auto found = profile.overrides.find({section, key});
-                               if (found != profile.overrides.end())
+                               const auto found = overrides.find({section, key});
+                               if (found != overrides.end())
                                    SettingsIni::Decode(found->second, value);
                            });
     }

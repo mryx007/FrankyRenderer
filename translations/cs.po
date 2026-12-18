@@ -3774,6 +3774,17 @@ msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr ""
 "Přidává doostření k úpravě pomocí SSIM. Výchozí hodnota podle autora je 0."
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr "Potlačení zvlnění kolem hran (AR)"
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr ""
+"Omezuje halo efekty na ostrých hranách. Síla se řídí globálním potlačením "
+"zvlnění kolem hran."
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr "Zmenšuje obraz se zachováním detailů. Vyžaduje menší rozměry výstupu."

@@ -3745,6 +3745,15 @@ msgstr ""
 "SSIM에 더해 추가적인 선명도 향상을 적용합니다. 0은 제작자가 설정한 기본값입니"
 "다."
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr "링잉 방지(AR)"
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr "뚜렷한 가장자리의 헤일로를 줄입니다. 강도는 전역 링잉 방지를 따릅니다."
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr "세부 정보를 보존하는 축소입니다. 더 작은 출력 크기가 필요합니다."

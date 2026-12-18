@@ -3477,6 +3477,15 @@ msgstr "过度锐化 (THR)"
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr "在 SSIM 基础上额外锐化。0 为作者默认值。"
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr "抗振铃 (AR)"
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr "限制硬边缘处的光晕。强度跟随全局抗振铃。"
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr "保细节缩小。需要较小的输出尺寸。"

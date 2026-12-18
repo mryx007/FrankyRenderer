@@ -191,6 +191,19 @@ inline std::map<std::wstring, int> LoadAssignments()
     return saved;
 }
 
+// Earlier versions shipped SSimDownscaler with anti-ringing as this custom file;
+// it is now SSimDownscaler's AR switch, so the file is left off the list.
+inline constexpr const wchar_t* OldSsimAntiringFile = L"SSimDownscaler_AR.glsl";
+
+// The shader id the old file had, or -1.
+inline int OldSsimAntiringId()
+{
+    for (const auto& [name, slot] : LoadAssignments())
+        if (!_wcsicmp(name.c_str(), OldSsimAntiringFile))
+            return ShaderBuiltinCount + slot;
+    return -1;
+}
+
 // Slots of deleted files stay reserved, because settings still point at them.
 // They are given to new files only when no slot has been left unused.
 inline std::map<std::wstring, int> Assign(const std::vector<std::wstring>& files)
@@ -356,7 +369,8 @@ inline std::vector<Entry> FindEntries(const std::filesystem::path& folder)
         const bool inPackage = std::any_of(packageFolders.begin(),
                                            packageFolders.end(),
                                            [&](const std::wstring& dir) { return lower.rfind(dir, 0) == 0; });
-        if (!inPackage && !members.count(lower))
+        if (!inPackage && !members.count(lower) &&
+            _wcsicmp(shader.lexically_relative(folder).c_str(), OldSsimAntiringFile))
             entries.push_back(
                 {shader.lexically_relative(folder).wstring(), shader.stem().wstring(), {shader.wstring()}});
     }

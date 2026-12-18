@@ -184,6 +184,21 @@ int main()
             const pl_hook* unchanged = ParseUserShader(gpu, variant, {});
             Require(unchanged && unchanged->parameters[0].data->f == 1.f, "without a strength the file's value stays");
             pl_mpv_user_shader_destroy(&unchanged);
+            // SSimDownscaler's AR switch: on by default, strength from global anti-ringing.
+            for (const float ar : {1.f, 0.f})
+            {
+                ShaderConfig ssim;
+                ssim.enabled = 1;
+                ssim.overrides = ar ? 0u : 4u;
+                ssim.values[2] = ar;
+                const pl_hook* built = ParseUserShader(gpu, SsimDownscalerId, ssim, .25f);
+                float strength = -1;
+                for (int n = 0; built && n < built->num_parameters; ++n)
+                    if (!strcmp(built->parameters[n].name, GlobalAntiringParameter))
+                        strength = built->parameters[n].data->f;
+                Require(built && strength == .25f, "SSimDownscaler parses with its AR switch on and off");
+                pl_mpv_user_shader_destroy(&built);
+            }
             id = ShaderBuiltinCount;
             while (id < ShaderCount && strcmp(ShaderCatalog[id].file, "tint.glsl"))
                 ++id;

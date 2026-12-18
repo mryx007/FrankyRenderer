@@ -3842,6 +3842,17 @@ msgstr "Überschärfung (THR)"
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr "Zusätzliche Schärfe zu SSIM. 0 ist die Vorgabe des Autors."
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr "Unterdrückung von Ringing (AR)"
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr ""
+"Begrenzt Halos an harten Kanten. Die Stärke folgt der globalen Unterdrückung "
+"von Ringing."
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr ""

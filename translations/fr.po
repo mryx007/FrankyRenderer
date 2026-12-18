@@ -3815,6 +3815,16 @@ msgstr ""
 "Netteté supplémentaire en plus de SSIM. 0 est la valeur par défaut de "
 "l'auteur."
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr "Anti-ringing (AR)"
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr ""
+"Limite les halos sur les bords nets. L'intensité suit l'anti-ringing global."
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr ""

@@ -206,8 +206,8 @@ inline constexpr ShaderInfo BuiltinShaderCatalog[] = {
      L"SSimDownscaler",
      L"Image Downscaling",
      L"Refine image downscaling. Requires a smaller output size; works best with Mitchell as downscaler.",
-     2,
-     {{"THR", 0.0f, 0.0f, 1.0f, false}, {"DEBUG", 0.0f, 0.0f, 1.0f, true}}},
+     3,
+     {{"THR", 0.0f, 0.0f, 1.0f, false}, {"DEBUG", 0.0f, 0.0f, 1.0f, true}, {"AR", 1.0f, 0.0f, 1.0f, true}}},
     {"DPID_RT.glsl",
      L"DPID",
      L"Image Downscaling",
@@ -568,4 +568,25 @@ inline bool ValidUserShaders(const UserShaderSettings& s)
         }
     }
     return true;
+}
+
+inline constexpr int SsimDownscalerId = 19;
+static_assert(std::string_view(BuiltinShaderCatalog[SsimDownscalerId].file) == "SSimDownscaler_RT.glsl");
+
+// shaders\Custom\SSimDownscaler_AR.glsl of earlier versions is now the AR switch
+// of SSimDownscaler. When that file (custom shader `oldId`) was on, SSimDownscaler
+// is switched on with its THR and DEBUG values.
+inline void FoldSsimAntiringVariant(UserShaderSettings& s, int oldId, const ShaderConfig& old)
+{
+    if (oldId < ShaderBuiltinCount || oldId >= ShaderCount || !old.enabled)
+        return;
+    // The old file's parameters: ANTIRING, THR, DEBUG.
+    ShaderConfig merged;
+    merged.enabled = 1;
+    if (old.overrides & 2u)
+        merged.overrides |= 1u, merged.values[0] = std::clamp(old.values[1], 0.f, 1.f);
+    if (old.overrides & 4u)
+        merged.overrides |= 2u, merged.values[1] = old.values[2] != 0 ? 1.f : 0.f;
+    s.shaders[SsimDownscalerId] = merged;
+    s.shaders[oldId] = {};
 }

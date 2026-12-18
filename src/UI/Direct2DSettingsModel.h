@@ -1034,6 +1034,11 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                     n.name = L"Oversharp (THR)";
                     n.desc = L"Extra sharpening on top of SSIM. 0 is the author's default.";
                 }
+                if (IsSsimDownscaler(info.file) && !strcmp(param.name, "AR"))
+                {
+                    n.name = L"Anti-Ringing (AR)";
+                    n.desc = L"Limits halos at hard edges. Strength follows Global Anti-Ringing.";
+                }
                 // A whole number that is only 0 or 1 switches a shader variant on or off.
                 const bool onOff = param.integer && param.minimum == 0 && param.maximum == 1;
                 n.kind = onOff           ? ControlKind::Toggle

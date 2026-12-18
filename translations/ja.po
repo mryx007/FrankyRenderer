@@ -3763,6 +3763,15 @@ msgstr "オーバーシャープ（THR）"
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr "SSIMに上乗せするシャープネスです。0が作者の既定値です。"
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr "アンチリンギング（AR）"
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr "強いエッジのハローを抑えます。強さはグローバルアンチリンギングに従います。"
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr ""
