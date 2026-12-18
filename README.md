@@ -115,8 +115,11 @@ Click a preview to open the full-size image. The screenshots show example settin
 ### ![Black bars and zoom](https://img.shields.io/badge/Black%20bars%20and%20zoom-5B7290?style=for-the-badge)
 
 - Detects hardcoded black bars, ignores end credits.
+- Follows bars that change during the film, e.g. IMAX scenes.
 - Crop and zoom to fit or fill.
-- Adjustable threshold; subtitles in the bars stay visible.
+- Picture can sit at the top or bottom, e.g. for a 2.35:1 screen.
+- Burned-in subtitles in the bars stay visible.
+- Adjustable threshold.
 
 ---
 
