@@ -908,8 +908,8 @@ msgid ""
 "Aligns the image to the top or bottom. With Protect Burned-in Subtitles, "
 "subtitles in the bars stay visible."
 msgstr ""
-"Aligne l'image en haut ou en bas. Avec « Protéger les sous-titres incrustés "
-"», les sous-titres dans les bandes restent visibles."
+"Aligne l'image en haut ou en bas. Avec « Protéger les sous-titres "
+"incrustés », les sous-titres dans les bandes restent visibles."
 
 #. Choice (Processing > Detection & Zoom > Vertical Image Position)
 #. Setting name (Shortcuts > )
@@ -1494,8 +1494,8 @@ msgid ""
 "Suppress overshoot for this filter. Zero inherits the global anti-ringing "
 "strength."
 msgstr ""
-"Supprime le dépassement pour ce filtre. Zéro reprend l'intensité "
-"anti-ringing globale."
+"Supprime le dépassement pour ce filtre. Zéro reprend l'intensité anti-"
+"ringing globale."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
@@ -2006,8 +2006,8 @@ msgid ""
 "Pass HDR to the display; keep HDR but roll off highlights above the "
 "display's peak, for screens without own tone mapping; or tone map to SDR."
 msgstr ""
-"Transmet le HDR à l'écran ; garde le HDR mais adoucit les hautes lumières "
-"au-delà du pic de l'écran, pour les écrans sans tone mapping propre ; ou "
+"Transmet le HDR à l'écran ; garde le HDR mais adoucit les hautes lumières au-"
+"delà du pic de l'écran, pour les écrans sans tone mapping propre ; ou "
 "convertit en SDR."
 
 #. Choice (HDR > HDR Output > HDR Mode)
@@ -3263,14 +3263,14 @@ msgstr ""
 #. Section description (Shaders > KrigBilateral)
 msgid "Reconstruct chroma guided by luma. Requires subsampled YUV input."
 msgstr ""
-"Reconstruit la chroma guidée par la luma. Nécessite une entrée YUV "
-"sous-échantillonnée."
+"Reconstruit la chroma guidée par la luma. Nécessite une entrée YUV sous-"
+"échantillonnée."
 
 #. Section description (Shaders > CfL Prediction)
 msgid "Predict chroma from luma. Requires subsampled YUV input."
 msgstr ""
-"Prédit la chroma à partir de la luma. Nécessite une entrée YUV "
-"sous-échantillonnée."
+"Prédit la chroma à partir de la luma. Nécessite une entrée YUV sous-"
+"échantillonnée."
 
 #. Setting name (Shaders > CfL Prediction)
 #. Setting name (Shortcuts > )

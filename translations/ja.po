@@ -3770,7 +3770,8 @@ msgstr "アンチリンギング（AR）"
 
 #. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
 msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
-msgstr "強いエッジのハローを抑えます。強さはグローバルアンチリンギングに従います。"
+msgstr ""
+"強いエッジのハローを抑えます。強さはグローバルアンチリンギングに従います。"
 
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
