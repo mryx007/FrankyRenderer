@@ -134,10 +134,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 - Settings menu with themes and own colours, in English, Czech, French, German, Japanese, Korean, Russian and Chinese; more on Weblate.
 - Quality presets, "Measure this PC" and Custom.
-- Search, descriptions, defaults, ranges and reset.
 - A shortcut for any setting.
-- Menu reopens on the last page; sidebar can be hidden.
-- Background colour and quality/performance options.
 - Ctrl+J statistics: display, video, audio, bitrate, processing, performance and HDR scene brightness, on the picture or in the black bars.
 - Remote control channel: change settings, switch profiles, read status.
 - Diagnostic log and report for bug reports.
