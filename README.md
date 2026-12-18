@@ -123,7 +123,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ### ![Profiles and displays](https://img.shields.io/badge/Profiles%20and%20displays-5B7290?style=for-the-badge)
 
-- Profiles switch by video folder, display, resolution, frame rate or dynamic range (SDR, HDR10, HDR10+, HLG, Dolby Vision) and only store what differs.
+- Profiles switch by video folder, single file, Blu-ray ISO, display, resolution, frame rate or dynamic range (SDR, HDR10, HDR10+, HLG, Dolby Vision) and only store what differs.
 - Each profile can have its own shortcut.
 - Separate settings per display, or the same on all.
 - Export and import everything in one INI file.
@@ -132,13 +132,14 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ### ![Settings and diagnostics](https://img.shields.io/badge/Settings%20and%20diagnostics-5B7290?style=for-the-badge)
 
-- Settings menu with themes and your own colours, in English, German, Japanese, Korean and Chinese (Simplified); more on Weblate.
+- Settings menu with themes and your own colours, in English, Czech, French, German, Japanese, Korean, Russian and Chinese (Simplified); more on Weblate.
 - Quality presets, "Measure this PC" and Custom.
 - Search, descriptions, defaults and ranges, Reset Page and Reset All.
 - A shortcut for any setting.
 - The menu reopens on the last page; the sidebar can be hidden.
 - Background colour and quality/performance options.
 - Ctrl+J statistics: display, video, audio, bitrate, processing and performance, Dolby Vision and HDR10+ scene brightness; on the picture or in the black bars.
+- Control channel for remote apps: change settings, switch profiles and read status during playback.
 - Diagnostic log and report for bug reports.
 
 ## Installation
