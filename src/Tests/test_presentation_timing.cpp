@@ -334,4 +334,30 @@ int main()
            ahead.worst,
            resynced.worst,
            static_cast<unsigned long long>(resynced.skipped));
+
+    // The output path adds one and a half refreshes for good (composition):
+    // leaving out a tick cannot shorten that, so one try, then the new level.
+    {
+        PresentationMeasurement measurement;
+        measurement.Period(period);
+        uint64_t leftOut = 0;
+        int64_t slot = 0;
+        uint32_t id = 0;
+        for (int64_t tick = 1; tick <= 120 * 600; ++tick)
+        {
+            if (measurement.drift.TakeSurplus())
+            {
+                ++leftOut;
+                continue;
+            }
+            const int64_t due = tick * period;
+            slot = std::max(slot + 1, (due + period - 1) / period);
+            const int64_t actual = slot * period + (tick > 120 * 60 ? 3 * period / 2 : 0);
+            measurement.Submit(++id, epoch + due, true, due);
+            measurement.Observe(id, static_cast<uint32_t>(slot + 100), true, true, epoch + actual);
+        }
+        Require(leftOut == 1, "a lasting longer output path leaves out one tick, not one every few seconds");
+        printf("PASS lasting longer output path: %llu tick left out in ten minutes\n",
+               static_cast<unsigned long long>(leftOut));
+    }
 }

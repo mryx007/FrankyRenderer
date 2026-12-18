@@ -17,15 +17,19 @@
 class ClockDrift
 {
     double reference = 0, smoothed = 0;
-    unsigned seeded = 0, outliers = 0;
+    unsigned seeded = 0, outliers = 0, sinceSurplus = 0;
     bool surplus = false;
 
   public:
     static constexpr unsigned Seed = 60;
+    // A real drift needs minutes for a refresh. A second surplus this soon
+    // means leaving out a tick did not shorten the delay: a new level.
+    static constexpr unsigned Settle = 600;
 
     void Reset()
     {
         seeded = outliers = 0;
+        sinceSurplus = Settle;
         surplus = false;
     }
 
@@ -52,10 +56,18 @@ class ClockDrift
         outliers = 0;
         smoothed += (latency - smoothed) * .02;
         reference = std::min(reference, smoothed);
+        if (sinceSurplus < Settle)
+            ++sinceSurplus;
         if (smoothed > reference + period * 1.25)
         {
-            surplus = true;
-            smoothed -= period;
+            if (sinceSurplus < Settle)
+                reference = smoothed;
+            else
+            {
+                surplus = true;
+                smoothed -= period;
+            }
+            sinceSurplus = 0;
         }
     }
 

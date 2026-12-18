@@ -369,12 +369,11 @@ struct PlaceboBackend::State
     {
         // Drift is noticed from scanout latency before the queue deepens; the
         // queue depth remains the safety net when latency feedback is missing.
-        // Refresh-locked ticks cannot build a queue: each has its own refresh,
-        // a surplus tick and a tick after its refresh are left out before they
-        // are presented. Their reported depth also counts what the compositor
-        // and late frame statistics hold (3 to 6 at a lead of one), so leaving
-        // ticks out by it dropped one per second and caused repeats.
-        if (presentation.drift.TakeSurplus() && !refreshLead)
+        // Refresh-locked ticks too: their scanout delay crept up over minutes
+        // until every present waited a refresh. Their reported depth counts
+        // what the compositor and late frame statistics hold (3 to 6 at a lead
+        // of one), so leaving ticks out by depth dropped one per second.
+        if (presentation.drift.TakeSurplus())
         {
             backlog.Reset();
             ++driftSkips;
