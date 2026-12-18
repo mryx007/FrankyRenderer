@@ -108,7 +108,6 @@ Click a preview to open the full-size image. The screenshots show example settin
   - Downscaling: SSimDownscaler, DPID
 - Your own mpv shaders and packs from `shaders\Custom`.
 - Parameters per shader, automatic or manual order.
-- Background compiling, no playback freeze.
 - Shaders also work with RTX Video HDR.
 
 ---
