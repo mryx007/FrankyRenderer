@@ -14,6 +14,7 @@
 - [Sprünge beim Spulen oder Probleme mit anderen Filtern](#troubleshooting-filters)
 - [Tearing](#troubleshooting-tearing)
 - [Bild sieht falsch aus](#troubleshooting-picture)
+- [Weitere bekannte Probleme](#troubleshooting-more)
 - [Renderer fehlt oder startet nicht](#troubleshooting-install)
 - [Kurzes Ruckeln beim ersten Start nach einem Update](#troubleshooting-first-start)
 - [Einstellungen weg oder kaputt](#troubleshooting-settings)
@@ -146,7 +147,7 @@ Filter zwischen Decoder und Renderer können Größe, Format oder Timing ändern
 Der Renderer wartet immer auf die Bildwiederholung des Bildschirms. Tearing kommt deshalb von außen.
 
 1. Stelle in der NVIDIA App oder Systemsteuerung **Vertikale Synchronisierung** für den Player auf **3D-Anwendungseinstellung verwenden**, nicht auf **Aus** oder **Schnell**.
-2. Bei einem Laptop mit zwei GPUs siehe [Laptop mit zwei GPUs](#troubleshooting-hybrid-laptop).
+2. Bei einem Laptop mit zwei GPUs siehe [Laptop mit zwei GPUs](#troubleshooting-hybrid-laptop). Schalte testweise auch den **Spielmodus** in Windows aus.
 3. Teste Vollbild und Fenster. Tritt es nur in einem davon auf, schreib das in den Fehlerbericht.
 4. Eine feste Linie, die sich nicht bewegt, ist kein Tearing. Schick dann einen Screenshot oder ein kurzes Handyvideo.
 
@@ -162,6 +163,18 @@ Der Renderer wartet immer auf die Bildwiederholung des Bildschirms. Tearing komm
 | Gesichter zu rot, Gras neongrün | [Display-Farbraum](DE-Color-Management.md#color-management-display-display-gamut) an einen Bildschirm mit großem Farbraum anpassen. |
 | Ringe oder Stufen im Himmel | [Debanding](DE-Processing.md#processing-debanding-debanding) einschalten. Stufen durch die Ausgabe übernimmt das [Dithering](DE-Processing.md#processing-dithering). |
 | Bild schräg, verzerrt oder falsche Größe | Auflösung der Datei und Decoder notieren und einen [Diagnosebericht](#troubleshooting-report) speichern. |
+
+<a id="troubleshooting-more"></a>
+
+## Weitere bekannte Probleme
+
+| Problem | Was du tun kannst |
+| --- | --- |
+| HDR10+ wird nicht genutzt | [HDR10+ verwenden](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-use-hdr10plus) einschalten. **Automatisch (Metadaten)** nimmt ST 2094-40 nur, wenn die Datei eine Tonkurve enthält, sonst Spline. Das ist normal. |
+| Das Bild ist in PotPlayer gedreht | Rechtsklick > **Video > Drehen**: automatisches Drehen ausschalten. |
+| XySubFilter schneidet Untertitel links ab | XySubFilter auf eine Version vom 17. Dezember 2026 oder neuer aktualisieren. |
+| Shader des Players (HLSL) wirken nicht | Der Renderer unterstützt sie nicht. Nutze die Seite [Shader](DE-Shaders.md) in seinen Einstellungen. |
+| Hardware-Dekodierung funktioniert nicht | Im Decoder **D3D11** wählen. DXVA2 (nativ) wird nicht unterstützt. |
 
 <a id="troubleshooting-install"></a>
 

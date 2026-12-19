@@ -14,6 +14,7 @@
 - [Jumps when seeking, or problems with other filters](#troubleshooting-filters)
 - [Tearing](#troubleshooting-tearing)
 - [Picture looks wrong](#troubleshooting-picture)
+- [More known problems](#troubleshooting-more)
 - [Renderer missing or not starting](#troubleshooting-install)
 - [Short stutter on the first start after an update](#troubleshooting-first-start)
 - [Settings lost or broken](#troubleshooting-settings)
@@ -146,7 +147,7 @@ Filters between the decoder and the renderer can change size, format or timing: 
 The renderer always waits for the display refresh. Tearing therefore comes from outside.
 
 1. In the NVIDIA app or Control Panel, set **Vertical sync** for the player to **Use the 3D application setting**, not **Off** or **Fast**.
-2. On a laptop with two GPUs, see [Laptop with two GPUs](#troubleshooting-hybrid-laptop).
+2. On a laptop with two GPUs, see [Laptop with two GPUs](#troubleshooting-hybrid-laptop). Also try turning off **Game Mode** in Windows.
 3. Test fullscreen and window. If it only happens in one of them, mention that in a bug report.
 4. A fixed line that does not move is not tearing. Then send a screenshot or a short phone video.
 
@@ -162,6 +163,18 @@ The renderer always waits for the display refresh. Tearing therefore comes from 
 | Faces too red, grass neon green | Set [Display Gamut](Color-Management.md#color-management-display-display-gamut) to match a wide-gamut display. |
 | Rings or steps in the sky | Turn on [Debanding](Processing.md#processing-debanding-debanding). Steps from the output are handled by [dithering](Processing.md#processing-dithering). |
 | Picture slanted, stretched or wrong size | Note the file's resolution and the decoder, then save a [diagnostic report](#troubleshooting-report). |
+
+<a id="troubleshooting-more"></a>
+
+## More known problems
+
+| Problem | What to do |
+| --- | --- |
+| HDR10+ is not used | Turn on [Use HDR10+](HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-use-hdr10plus). **Auto (Metadata)** picks ST 2094-40 only if the file contains a tone curve. Otherwise it uses Spline. This is normal. |
+| The picture is rotated in PotPlayer | Right-click > **Video > Rotate**: turn off automatic rotation. |
+| XySubFilter cuts off subtitles on the left | Update XySubFilter to a build from 17 December 2026 or newer. |
+| The player's own shaders (HLSL) do nothing | The renderer does not support them. Use the [Shaders](Shaders.md) page in its settings. |
+| Hardware decoding does not work | Choose **D3D11** in the decoder. DXVA2 (native) is not supported. |
 
 <a id="troubleshooting-install"></a>
 
