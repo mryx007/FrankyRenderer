@@ -36,7 +36,7 @@
 | Ein HDR-Film wirkt blass und grau. | [Modus für HDR](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-hdr-mode) und Windows HDR prüfen. | Strg+J zeigt den aktiven HDR-Weg. |
 | RTX VSR wirkt nicht und Strg+J zeigt **Image: native size**. | Nichts ändern. | Das Video hat schon die Größe des Bildschirms. |
 | Nach dem Spulen bleibt das Bild schwarz. | Dasselbe Spulen ohne andere Filter testen. Siehe [Schwarzes Bild](#troubleshooting-black-picture). | So siehst du, ob der Renderer oder ein Filter die Ursache ist. |
-| Im Vollbild wird der Bildschirm kurz schwarz, wenn Playlist oder Suchleiste erscheint oder verschwindet. | Schalte [MPO](#troubleshooting-mpo) aus. | Nach einem Neustart sollte das Schwarzbild weg sein. |
+| Im Vollbild wird der Bildschirm kurz schwarz, wenn Playlist oder Suchleiste erscheint oder verschwindet. | NVIDIA: Stelle [G-SYNC im Treiber auf **Force Off**](#troubleshooting-mpo). | Nach einem Neustart des Players sollte das Schwarzbild weg sein. |
 
 <a id="troubleshooting-first-checks"></a>
 
@@ -99,15 +99,30 @@ Der Laptop-Bildschirm hängt oft an der Onboard-GPU. Jedes Bild wird dann hinüb
 
 Im Vollbild wird der Bildschirm kurz schwarz, wie bei einer Signal-Neusynchronisierung, wenn die Playlist oder Suchleiste erscheint oder verschwindet oder die Maus auf einen anderen Bildschirm wechselt. Mit madVR passiert dasselbe.
 
-Die Ursache ist **MPO** (Multiplane Overlay) in Windows. Mit MPO zeigt die GPU das Video als eigene Ebene und legt die Bedienelemente des Players darüber. Erscheint oder verschwindet ein Bedienelement, schaltet Windows zwischen dieser Ebene und einem normal zusammengesetzten Bild um. Mit manchen NVIDIA-Treibern und Bildschirmen verliert der Bildschirm dabei kurz das Signal. Das liegt nicht am Renderer, und keine Renderer-Einstellung ändert es.
+Windows gibt das Video im Vollbild direkt aus. Erscheint ein Bedienelement, setzt Windows das Bild stattdessen selbst zusammen. Steht G-SYNC im NVIDIA-Treiber auf **Fixed Refresh Rate** (feste Aktualisierungsrate), kann der Bildschirm bei diesem Wechsel kurz schwarz werden. Das kann mit jedem Player passieren. Keine Renderer-Einstellung ändert es.
 
-MPO ausschalten: Öffne PowerShell als Administrator, führe diesen Befehl aus und starte Windows neu.
+**Lösung für NVIDIA:** Stelle G-SYNC auf **Force Off**. Dafür brauchst du den [NVIDIA Profile Inspector](https://github.com/Orbmu2k/nvidiaProfileInspector/releases).
+
+1. Wähle oben das globale Profil **_GLOBAL_DRIVER_PROFILE (Base Profile)**. Es gilt für alle Player ohne eigenen Wert.
+2. Geh zu **Sync and Refresh > GSYNC - Application State**.
+3. Ändere **Fixed Refresh Rate** auf **Force Off** (`0x00000001`).
+4. Klicke auf **Apply Changes** und starte den Player neu.
+
+Das globale Profil gilt auch für Spiele. Nutzt du dort G-SYNC, ändere den Wert nur im Profil deines Players. Hat dein Player ein eigenes Profil mit einem anderen Wert, ändere ihn ebenfalls dort.
+
+Nach einer Neuinstallation des Treibers kann der Wert wieder weg sein. Mit **Export** sicherst du das Profil, mit **Import** holst du es zurück.
+
+### Wenn das nicht hilft: MPO ausschalten
+
+Ohne **MPO** (Multiplane Overlay) setzt Windows das Bild immer selbst zusammen, der Wechsel entfällt.
+
+Öffne PowerShell als Administrator, führe diesen Befehl aus und starte Windows neu.
 
 ```
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOverlays /t REG_DWORD /d 1 /f
 ```
 
-Ohne MPO funktioniert alles weiter. Windows setzt das Bild dann immer selbst zusammen, das kostet etwas mehr GPU-Leistung. Rückgängig machen: diesen Befehl ausführen und neu starten:
+Alles funktioniert weiter, es kostet etwas mehr GPU-Leistung. Rückgängig machen: diesen Befehl ausführen und neu starten:
 
 ```
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOverlays /f

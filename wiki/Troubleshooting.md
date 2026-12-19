@@ -36,7 +36,7 @@ Change one setting at a time and compare the same scene.
 | An HDR movie looks pale and gray. | Check [HDR Mode](HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-hdr-mode) and Windows HDR. | Ctrl+J shows the active HDR path. |
 | RTX VSR has no effect and Ctrl+J shows **Image: native size**. | Change nothing. | The video already has the size of the screen. |
 | The picture stays black after seeking. | Test the same seek without other filters. See [Black picture](#troubleshooting-black-picture). | This shows whether the renderer or a filter is the cause. |
-| The screen flashes black when the playlist or seek bar appears or hides in fullscreen. | Turn off [MPO](#troubleshooting-mpo). | The flash should be gone after a restart. |
+| The screen flashes black when the playlist or seek bar appears or hides in fullscreen. | NVIDIA: set [G-SYNC in the driver to **Force Off**](#troubleshooting-mpo). | The flash should be gone after restarting the player. |
 
 <a id="troubleshooting-first-checks"></a>
 
@@ -99,15 +99,30 @@ The laptop screen is often connected to the integrated GPU. Every picture is the
 
 In fullscreen the screen goes black for a moment, like a signal resync, when the playlist or seek bar appears or hides, or when the mouse moves to another monitor. madVR shows the same.
 
-The cause is **MPO** (Multiplane Overlay) in Windows. With MPO the GPU shows the video as its own layer and puts the player's controls on top. When a control appears or hides, Windows switches between this layer and a normally composed picture. With some NVIDIA drivers and displays this switch makes the display lose the signal briefly. It is not caused by the renderer and no renderer setting changes it.
+In fullscreen, Windows sends the video directly to the display. When a control appears, Windows composes the picture itself instead. If G-SYNC is set to **Fixed Refresh Rate** in the NVIDIA driver, the screen can go black for a moment during this switch. This can happen with any player. No renderer setting changes it.
 
-Turn MPO off: open PowerShell as administrator, run this command and restart Windows.
+**Fix for NVIDIA:** set G-SYNC to **Force Off**. You need [NVIDIA Profile Inspector](https://github.com/Orbmu2k/nvidiaProfileInspector/releases) for this.
+
+1. At the top, select the global profile **_GLOBAL_DRIVER_PROFILE (Base Profile)**. It applies to all players without their own value.
+2. Go to **Sync and Refresh > GSYNC - Application State**.
+3. Change **Fixed Refresh Rate** to **Force Off** (`0x00000001`).
+4. Click **Apply Changes** and restart the player.
+
+The global profile also applies to games. If you use G-SYNC there, change the value only in your player's profile. If your player has its own profile with a different value, change it there too.
+
+A clean driver installation can remove the value. Use **Export** to save the profile and **Import** to bring it back.
+
+### If that does not help: turn off MPO
+
+Without **MPO** (Multiplane Overlay), Windows always composes the picture itself, so the switch does not happen.
+
+Open PowerShell as administrator, run this command and restart Windows.
 
 ```
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOverlays /t REG_DWORD /d 1 /f
 ```
 
-Everything keeps working without MPO. Windows then always composes the picture, which costs a little more GPU power. To undo it, run this command and restart:
+Everything keeps working, it costs a little more GPU power. To undo it, run this command and restart:
 
 ```
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOverlays /f
