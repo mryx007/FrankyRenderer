@@ -1,0 +1,26 @@
+Leave dynamic HDR metadata out of the conversions that mix frames. The cached
+frames are already tone mapped, but when the target carries the scene's
+metadata (HDR passed on unchanged) and the scene peak is above the static
+peak, converting to linear light and back tone mapped mixed frames again.
+They came out darker than unmixed ones, and Smooth Motion flickered.
+
+--- a/src/renderer.c
++++ b/src/renderer.c
+@@ -4291,8 +4291,16 @@
+     bool mixing = fidx > 1;
+     bool linear_xyz = target_encodes_linear_xyz(target);
+     struct pl_color_space mix_csp = target->color;
+-    if (mixing || linear_xyz)
++    if (mixing || linear_xyz) {
+         mix_csp.transfer = PL_COLOR_TRC_LINEAR;
++        // The cached frames are already tone mapped. Dynamic metadata would
++        // make the conversions below see a scene peak above the target's
++        // static peak and tone map the mixed frame again.
++        mix_csp.hdr.scene_max[0] = mix_csp.hdr.scene_max[1] = mix_csp.hdr.scene_max[2] = 0;
++        mix_csp.hdr.scene_avg = 0;
++        mix_csp.hdr.max_pq_y = mix_csp.hdr.avg_pq_y = 0;
++        mix_csp.hdr.ootf = (struct pl_hdr_bezier) {0};
++    }
+     if (mixing)
+         GLSL("vec4 mix_color = vec4(0.0); \n");
+ 

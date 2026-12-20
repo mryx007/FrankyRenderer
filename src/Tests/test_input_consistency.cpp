@@ -491,6 +491,56 @@ bool RenderMixed(const Source& s, const RenderSettings& settings, Result& out)
     return Read(b, out, pq, [&] { return b.Present(); });
 }
 
+enum class SceneData
+{
+    None,
+    Hdr10Plus,
+    DolbyVision
+};
+
+// HDR output without a display: a picture alone and blended with an identical
+// one. The scene's peak is above the peak the file states for the whole film.
+bool RenderHdrScene(const Source& s, const RenderSettings& settings, SceneData scene, Result& alone, Result& mixed)
+{
+    PlaceboBackend b;
+    auto motion = settings;
+    motion.smoothMotion = true;
+    if (FAILED(b.SetSettings(motion)) || FAILED(b.SetWindow(g_window)))
+        return false;
+    int stride = 0;
+    const auto data = Picture(s, stride);
+    auto frame = Frame(s, stride);
+    if (scene == SceneData::Hdr10Plus)
+    {
+        for (float& peak : frame.color.hdr.scene_max)
+            peak = 3000;
+        frame.color.hdr.scene_avg = 100;
+    }
+    else if (scene == SceneData::DolbyVision)
+    {
+        frame.color.hdr.max_pq_y = pl_hdr_rescale(PL_HDR_NITS, PL_HDR_PQ, 3000);
+        frame.color.hdr.avg_pq_y = pl_hdr_rescale(PL_HDR_NITS, PL_HDR_PQ, 100);
+    }
+    uint64_t first = 0, second = 0;
+    if (FAILED(b.CaptureUpload(frame, data.data(), data.size(), first)) ||
+        FAILED(b.CaptureUpload(frame, data.data(), data.size(), second)))
+        return false;
+    for (Result* out : {&alone, &mixed})
+    {
+        const HRESULT selected =
+            out == &alone ? b.SelectField(first, 0, 0, PL_FIELD_NONE, PL_FIELD_NONE)
+                          : b.SelectMix(first, 0, second, PL_FIELD_NONE, PL_FIELD_NONE, PL_FIELD_NONE, .5f, 1.f);
+        std::vector<uint8_t> pixels;
+        if (FAILED(selected) || FAILED(b.RenderOffscreen(Width, Height, pixels, true, 16)))
+            return false;
+        const auto* rgba = reinterpret_cast<const uint16_t*>(pixels.data());
+        for (int p = 0; p < PatchCount; ++p)
+            for (int i = 0; i < 3; ++i)
+                (*out)[p][i] = rgba[(Height / 2 * Width + p * PatchWidth + PatchWidth / 2) * 4 + i] / 65535.;
+    }
+    return true;
+}
+
 // Deinterlacing of a frame whose fields are identical.
 bool RenderFields(const Source& s, const RenderSettings& settings, int algorithm, Result& out)
 {
@@ -668,6 +718,27 @@ int main()
             Compare("Smooth Motion blend of identical frames", plain, mixed);
         else
             Skip("Smooth Motion blend of identical frames", "could not render");
+        Source hdr = s;
+        hdr.matrix = PL_COLOR_SYSTEM_BT_2020_NC;
+        hdr.hdr = true;
+        for (int mode : {1, 3})
+            for (auto scene : {SceneData::None, SceneData::Hdr10Plus, SceneData::DolbyVision})
+            {
+                auto output = settings;
+                output.hdrMode = mode;
+                const std::string name = std::string("Smooth Motion, HDR ") + (mode == 1 ? "unchanged" : "rolled off") +
+                                         (scene == SceneData::None        ? ""
+                                          : scene == SceneData::Hdr10Plus ? ", HDR10+ scene"
+                                                                          : ", DV scene");
+                Result alone;
+                if (RenderHdrScene(hdr, output, scene, alone, mixed))
+                    Compare(name, alone, mixed);
+                else
+                {
+                    printf("FAIL %-46s could not render\n", name.c_str());
+                    ++g_failures;
+                }
+            }
         for (int algorithm : {1, 2})
         {
             Result fields;
