@@ -1024,8 +1024,26 @@ msgstr "Catmull-Rom 三次样条"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction"
-msgstr "Lanczos 重建"
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Lanczos 重建 (3 抽头)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (4 taps)"
+msgstr "Lanczos 重建 (4 抽头)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Spline reconstruction (3 taps)"
+msgstr "样条重建 (3 抽头)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Spline reconstruction (4 taps)"
+msgstr "样条重建 (4 抽头)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))

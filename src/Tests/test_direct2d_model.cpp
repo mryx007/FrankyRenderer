@@ -180,7 +180,7 @@ int wmain()
         rtx.reset();
         Require(!s.rtxSuperResolution && scaler.Enabled(), "RTX reset restores normal scaler");
         bool documentedSupported = true;
-        const int expectedCounts[] = {13, 11, 13, 11, 8};
+        const int expectedCounts[] = {17, 16, 17, 16, 8};
         for (int role = 0; role < 5; ++role)
         {
             const auto names = D2DScalerNames(role, true, "auto");
@@ -211,8 +211,23 @@ int wmain()
                     "custom filter can inherit box averaging");
             pl_options_free(&options);
         }
-        const auto savedNames = D2DScalerNames(0, true, "spline36");
-        Require(savedNames.back() == "spline36", "existing non-curated setting remains represented");
+        {
+            // The runtime has no name for Lanczos with 4 taps.
+            ScalingSettings test;
+            strcpy_s(test.filters[0].filter, "lanczos4");
+            strcpy_s(test.filters[1].filter, "custom");
+            strcpy_s(test.filters[1].preset, "lanczos4");
+            auto options = pl_options_alloc(nullptr);
+            Require(ApplyScaling(options, test), "Lanczos with 4 taps applies");
+            for (int role : {0, 1})
+                Require(ScalingFilter(options, role)->kernel == pl_filter_lanczos.kernel &&
+                            ScalingFilter(options, role)->window == pl_filter_lanczos.window &&
+                            ScalingFilter(options, role)->radius == 4,
+                        "Lanczos with 4 taps, chosen or as the start of a custom filter");
+            pl_options_free(&options);
+        }
+        const auto savedNames = D2DScalerNames(0, true, "sinc");
+        Require(savedNames.back() == "sinc", "existing non-curated setting remains represented");
         for (const auto* label : ScalingLabels)
             for (const auto& choice : find(L"Scaling", L"Filters", label).choices)
                 Require(choice.listed == (choice.label != L"custom"), "only the custom switch turns custom on");

@@ -1112,8 +1112,26 @@ msgstr "Kubischer Spline nach Catmull-Rom"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction"
-msgstr "Rekonstruktion mit Lanczos"
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Rekonstruktion mit Lanczos (3 Taps)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (4 taps)"
+msgstr "Rekonstruktion mit Lanczos (4 Taps)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Spline reconstruction (3 taps)"
+msgstr "Rekonstruktion mit Spline (3 Taps)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Spline reconstruction (4 taps)"
+msgstr "Rekonstruktion mit Spline (4 Taps)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))

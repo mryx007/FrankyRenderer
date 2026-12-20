@@ -34,14 +34,17 @@ inline constexpr D2DScalerPreset D2DScalerPresets[] = {
     {"bicubic", L"Bicubic interpolation (fast)", 3},
     {"gaussian", L"Gaussian smoothing (fast)", 3},
     {"catmull_rom", L"Catmull-Rom cubic spline", 3},
-    {"lanczos", L"Lanczos reconstruction", 3},
-    {"ewa_lanczos", L"EWA Lanczos (Jinc) reconstruction (slow)", 1},
-    {"ewa_lanczossharp", L"Sharpened version of ewa_lanczos (slow)", 1},
+    {"mitchell", L"Mitchell-Netravalia cubic spline", 3},
+    {"spline36", L"Spline reconstruction (3 taps)", 3},
+    {"lanczos", L"Lanczos reconstruction (3 taps)", 3},
+    {"spline64", L"Spline reconstruction (4 taps)", 3},
+    {"lanczos4", L"Lanczos reconstruction (4 taps)", 3},
+    {"ewa_lanczos", L"EWA Lanczos (Jinc) reconstruction (slow)", 3},
+    {"ewa_lanczossharp", L"Sharpened version of ewa_lanczos (slow)", 3},
     {"ewa_lanczos4sharpest", L"Very sharp version of ewa_lanczos, with anti-ringing (very slow)", 1},
     {"box", L"Box averaging (very fast)", 2},
     {"hermite", L"Hermite-weighted averaging (fast)", 2},
     {"bilinear", L"Bilinear (triangle) averaging (fast)", 2},
-    {"mitchell", L"Mitchell-Netravalia cubic spline", 2},
     {"oversample", L"Oversampling, only mix edge frames while preserving FPS", 4},
     {"hermite", L"Hermite-weighted frame mixing", 4},
     {"linear", L"Linear frame mixing", 4},
@@ -90,8 +93,19 @@ inline std::vector<std::string> D2DScalerNames(int role, bool custom, const char
     const unsigned usage = role == 4 ? 4 : role % 2 ? 2 : 1;
     // Downscaling uses its own speed order, as in the documentation.
     if (usage == 2)
-        for (const char* name :
-             {"box", "hermite", "bilinear", "bicubic", "gaussian", "catmull_rom", "mitchell", "lanczos"})
+        for (const char* name : {"box",
+                                 "hermite",
+                                 "bilinear",
+                                 "bicubic",
+                                 "gaussian",
+                                 "catmull_rom",
+                                 "mitchell",
+                                 "spline36",
+                                 "lanczos",
+                                 "spline64",
+                                 "lanczos4",
+                                 "ewa_lanczos",
+                                 "ewa_lanczossharp"})
             names.emplace_back(name);
     else
         for (const auto& preset : D2DScalerPresets)
