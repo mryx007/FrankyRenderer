@@ -18,6 +18,21 @@ After each step the check fails when a paused picture turns flat or black or
 changes, when playback delivers no new frames, or when the renderer reports
 an error.
 
+## Renderer comparison
+
+`src/Tests/compare_renderers.py` plays every file in
+`src/Tests/player_matrix.json` (or the files given) with FrankyRenderer, MPC
+Video Renderer and Windows' EVR through the same player steps, and reports
+where FrankyRenderer alone differs: place, size and orientation of the
+picture, the answers a player gets, and rough colours of SDR films. Where
+the two references disagree, a person has to look.
+
+- Needs `python src/Tools/fetch_test_filters.py` and
+  `src/Tests/build_renderer_comparison_tests.cmd` once.
+- `--dll AX` compares another build, `--keep FOLDER` keeps the pictures.
+- Differences on purpose are listed with their reason in
+  `src/Tests/renderer_differences.json`; `--all` shows them too.
+
 ## Routine
 
 - **New bug report:** run `--replay` with the report and a file of the same

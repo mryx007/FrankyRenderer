@@ -16,3 +16,4 @@ src/deps/lavffmpeg/
 
 promotion/
 src/deps/lavfilters/
+src/deps/mpcvr/
