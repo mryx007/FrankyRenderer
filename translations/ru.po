@@ -4121,6 +4121,14 @@ msgid "Counters, averages and peaks start from zero."
 msgstr "Счётчики, средние и пиковые значения начинаются с нуля."
 
 #. Setting name (Shortcuts > )
+msgid "Open Settings"
+msgstr "Открыть настройки"
+
+#. Setting description (Shortcuts >  > Open Settings)
+msgid "Opens the settings while a video plays."
+msgstr "Открывает настройки во время воспроизведения."
+
+#. Setting name (Shortcuts > )
 msgid "Next"
 msgstr "Следующее"
 

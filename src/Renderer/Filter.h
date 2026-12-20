@@ -449,6 +449,9 @@ class Renderer final : public CBaseVideoRenderer,
     void ToggleStatistics();
     // Runs a keyboard shortcut (Shortcuts::Action) on the window thread.
     void RunShortcut(int action);
+    // Opens the settings window over the player, or shows the open one. Runs on
+    // the player's thread, with the window's modal loop until it closes.
+    static void OpenSettings(HWND video);
     // The settings change itself; SetSettings adds forwarding to the playing
     // renderer when this one only serves a settings window.
     HRESULT ApplySettings(const PlaceboSettings* next);

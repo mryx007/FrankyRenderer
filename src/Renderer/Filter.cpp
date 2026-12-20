@@ -12,6 +12,7 @@
 #include "Settings/QualityPresets.h"
 #include "UI/Translation.h"
 #include "UI/CustomShortcuts.h"
+#include "UI/OpenMenu.h"
 #include "Renderer/ImageAnalysis.h"
 #include "Renderer/StatisticsRasterizer.h"
 #include "Renderer/VideoBackground.h"
@@ -798,6 +799,9 @@ STDMETHODIMP VideoWindow::put_Owner(OAHWND next)
     return FAILED(hr) ? hr : owner->UpdateDisplayProfile();
 }
 
+// Answered by the video window with a reference to its renderer.
+static constexpr UINT RendererMessage = WM_APP + 0x4be;
+
 INT_PTR VideoWindow::OnReceiveMessage(HWND hwnd, UINT msg, WPARAM w, LPARAM l)
 {
     constexpr UINT_PTR repaintTimer = 0x46525950;
@@ -908,6 +912,12 @@ INT_PTR VideoWindow::OnReceiveMessage(HWND hwnd, UINT msg, WPARAM w, LPARAM l)
         if (state == State_Paused && owner->settings.imageAnalysis)
             owner->Repaint();
         return 0;
+    }
+    if (msg == RendererMessage)
+    {
+        IUnknown* self = nullptr;
+        owner->QueryInterface(IID_PPV_ARGS(&self));
+        return reinterpret_cast<INT_PTR>(self);
     }
     if (msg == StatisticsKey::ActionMessage)
     {
@@ -3351,6 +3361,27 @@ void Renderer::ToggleStatistics()
         PostMessageW(window->GetWindowHWND(), WM_PAINT, 0, 0);
 }
 
+void Renderer::OpenSettings(HWND video)
+{
+    if (ShowOpenMenu())
+        return;
+    Microsoft::WRL::ComPtr<IUnknown> renderer;
+    renderer.Attach(reinterpret_cast<IUnknown*>(SendMessageW(video, RendererMessage, 0, 0)));
+    if (!renderer)
+        return;
+    // The same window the player opens from its filter list.
+    const HRESULT com = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+    IUnknown* object = renderer.Get();
+    CLSID page = CLSID_FrankyDirect2DPage;
+    const HRESULT hr = OleCreatePropertyFrame(
+        GetAncestor(video, GA_ROOT), 0, 0, L"FrankyRenderer", 1, &object, 1, &page, GetUserDefaultLCID(), 0, nullptr);
+    if (FAILED(hr))
+        Trace("Settings window from the shortcut failed result=%08lX", static_cast<unsigned long>(hr));
+    renderer.Reset();
+    if (SUCCEEDED(com))
+        CoUninitialize();
+}
+
 void Renderer::RunShortcut(int index)
 {
     using Shortcuts::Action;
@@ -3371,6 +3402,12 @@ void Renderer::RunShortcut(int index)
     if (action == Action::Statistics)
     {
         ToggleStatistics();
+        return;
+    }
+    if (action == Action::OpenSettings)
+    {
+        StatisticsKey::openSettings = &Renderer::OpenSettings;
+        StatisticsKey::RequestSettings(window->GetWindowHWND());
         return;
     }
     // Only the settings menu loads the language otherwise; it may not have been open yet.

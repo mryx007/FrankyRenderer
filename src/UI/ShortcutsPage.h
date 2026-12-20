@@ -267,7 +267,8 @@ inline D2DPage Build()
                 {
                     leaf(L"Next", CustomMode::Next, 0, L"Next value; after the last one, the first again.");
                     for (const auto& item : control->choices)
-                        leaf(item.label, CustomMode::Set, float(item.value), L"Sets exactly this value.");
+                        if (item.listed)
+                            leaf(item.label, CustomMode::Set, float(item.value), L"Sets exactly this value.");
                 }
             }
         }

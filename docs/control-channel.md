@@ -57,7 +57,7 @@ option="ewa_lanczos"<TAB>ewa_lanczos
 
 ## Shortcuts
 
-`shortcut <action>` does what that keyboard shortcut does, also when no key is assigned to it: `Statistics` (Ctrl+J on/off), `Shaders` (all shaders off/back on), `Quality` (next quality preset), `Profile` (next profile), `PictureReset`, `ResetStatistics` and `MainProfile`. Their changes are saved at once, as with the keys. While `set` changes wait for `commit`, a `revert` also undoes changes made by shortcuts since the first `set`.
+`shortcut <action>` does what that keyboard shortcut does, also when no key is assigned to it: `Statistics` (Ctrl+J on/off), `Shaders` (all shaders off/back on), `Quality` (next quality preset), `Profile` (next profile), `PictureReset`, `ResetStatistics`, `OpenSettings` (opens the settings window) and `MainProfile`. Their changes are saved at once, as with the keys. While `set` changes wait for `commit`, a `revert` also undoes changes made by shortcuts since the first `set`.
 
 ## Profiles
 

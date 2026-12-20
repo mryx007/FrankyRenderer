@@ -213,6 +213,29 @@ int wmain()
         }
         const auto savedNames = D2DScalerNames(0, true, "spline36");
         Require(savedNames.back() == "spline36", "existing non-curated setting remains represented");
+        for (const auto* label : ScalingLabels)
+            for (const auto& choice : find(L"Scaling", L"Filters", label).choices)
+                Require(choice.listed == (choice.label != L"custom"), "only the custom switch turns custom on");
+        {
+            // A key for the next filter passes custom, which would lock the selector.
+            s.scaling.filters[0] = {};
+            Shortcuts::Custom next;
+            next.page = L"Scaling";
+            next.card = L"Filters";
+            next.name = L"Image Upscaler";
+            next.mode = Shortcuts::CustomMode::Next;
+            for (int press = 0; press < 30; ++press)
+            {
+                Require(CustomShortcuts::Apply(pages, next) != nullptr, "the key keeps working");
+                Require(strcmp(s.scaling.filters[0].filter, "custom") != 0, "the key never picks custom");
+            }
+            s.scaling.filters[0] = {};
+        }
+        for (const auto& page : pages)
+            for (const auto& card : page.cards)
+                for (size_t i = 0; i + 1 < card.controls.size(); ++i)
+                    if (card.controls[i].name == L"Enable Smooth Motion")
+                        Require(card.controls[i + 1].name == L"Frame Mixer", "Frame Mixer follows Smooth Motion");
         scaler.set(2);
         Require(!strcmp(s.scaling.filters[0].filter, "custom"), "canonical scaling");
         auto& blur = find(L"Scaling", L"Custom: Image Upscaler", L"Blur");

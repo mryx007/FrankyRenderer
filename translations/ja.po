@@ -4110,6 +4110,14 @@ msgid "Counters, averages and peaks start from zero."
 msgstr "カウンター、平均値、ピーク値をゼロから計測し直します。"
 
 #. Setting name (Shortcuts > )
+msgid "Open Settings"
+msgstr "設定を開く"
+
+#. Setting description (Shortcuts >  > Open Settings)
+msgid "Opens the settings while a video plays."
+msgstr "動画の再生中に設定を開きます。"
+
+#. Setting name (Shortcuts > )
 msgid "Next"
 msgstr "次の値"
 

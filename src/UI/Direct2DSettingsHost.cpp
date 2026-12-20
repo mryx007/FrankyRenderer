@@ -4330,7 +4330,8 @@ void Direct2DHostWindow::OnLButtonDown(float x, float y)
             else if (h.type == HitRegion::DropdownHeader)
             {
                 ChoicePopup popup;
-                const auto choices = c->choices;
+                auto choices = c->choices;
+                std::erase_if(choices, [](const ChoiceItem& item) { return !item.listed; });
                 for (size_t i = 0; i < choices.size(); ++i)
                 {
                     popup.labels.push_back(choices[i].label);

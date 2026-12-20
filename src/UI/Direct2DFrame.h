@@ -8,6 +8,7 @@
 #include <windowsx.h>
 #include "Settings/SettingsLayout.h"
 #include "UI/MenuTheme.h"
+#include "UI/OpenMenu.h"
 #include "UI/BuildInfo.h"
 #pragma comment(lib, "dwmapi.lib")
 #pragma comment(lib, "advapi32.lib")
@@ -97,7 +98,10 @@ class Direct2DFrame
         owner = nullptr;
         ownerClosing = false;
         if (open == this)
+        {
             open = nullptr;
+            RemovePropW(host, OpenMenuMark);
+        }
     }
 
     static LRESULT CALLBACK TabProc(HWND h, UINT msg, WPARAM w, LPARAM l, UINT_PTR, DWORD_PTR data)
@@ -805,6 +809,7 @@ class Direct2DFrame
             return;
         }
         open = this;
+        SetPropW(host, OpenMenuMark, HANDLE(1));
         owner = GetWindow(host, GW_OWNER);
         if (owner && !IsWindowEnabled(owner) &&
             SetWindowSubclass(owner, OwnerProc, 310, reinterpret_cast<DWORD_PTR>(this)))

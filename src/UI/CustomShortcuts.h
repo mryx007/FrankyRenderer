@@ -122,7 +122,10 @@ inline D2DControl* Apply(std::vector<D2DPage>& pages, const Shortcuts::Custom& e
             size_t at = 0;
             while (at < c->choices.size() && float(c->choices[at].value) != current)
                 ++at;
-            c->set(float(c->choices[at >= c->choices.size() ? 0 : (at + 1) % c->choices.size()].value));
+            at = at >= c->choices.size() ? 0 : (at + 1) % c->choices.size();
+            for (size_t i = 0; i < c->choices.size() && !c->choices[at].listed; ++i)
+                at = (at + 1) % c->choices.size();
+            c->set(float(c->choices[at].value));
         }
         break;
     case CustomMode::Set:

@@ -476,6 +476,7 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             L"RTX Video Super Resolution",
             &s.rtxSuperResolution,
             L"Request AI upscaling through the NVIDIA driver. Requires Super Resolution enabled in the NVIDIA app."));
+        D2DControl frameMixer;
         for (int role = 0; role < 5; role++)
         {
             auto& f = s.scaling.filters[role];
@@ -486,7 +487,9 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             n.enabled = [&s, &f, role]
             { return strcmp(f.filter, "custom") != 0 && (role != 0 || !s.rtxSuperResolution); };
             for (int i = 0; i < int(names.size()); i++)
-                n.choices.push_back({i, D2DWide(names[i].c_str()), D2DScalerDescription(role, names[i].c_str())});
+                // The switch in Custom Filters turns custom on and off.
+                n.choices.push_back(
+                    {i, D2DWide(names[i].c_str()), D2DScalerDescription(role, names[i].c_str()), names[i] != "custom"});
             n.get = [&f, names]
             {
                 for (int i = 0; i < int(names.size()); i++)
@@ -503,7 +506,10 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             };
             n.detail = [&f, role] { return D2DScalerDescription(role, f.filter); };
             n.reset = [&f] { f = {}; };
-            c.controls.push_back(std::move(n));
+            if (role == 4)
+                frameMixer = std::move(n);
+            else
+                c.controls.push_back(std::move(n));
         }
         c.controls.push_back(D2DNumber(s,
                                        L"Global Anti-Ringing",
@@ -515,6 +521,7 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                                        pl_render_default_params.antiringing_strength,
                                        true));
         c.controls.push_back(D2DBool(s, L"Enable Smooth Motion", &s.smoothMotion));
+        c.controls.push_back(std::move(frameMixer));
         c.controls.push_back(D2DChoice(
             s,
             L"Present in Advance",

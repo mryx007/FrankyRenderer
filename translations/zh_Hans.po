@@ -3809,6 +3809,14 @@ msgid "Counters, averages and peaks start from zero."
 msgstr "计数、平均值和峰值从零开始。"
 
 #. Setting name (Shortcuts > )
+msgid "Open Settings"
+msgstr "打开设置"
+
+#. Setting description (Shortcuts >  > Open Settings)
+msgid "Opens the settings while a video plays."
+msgstr "在视频播放时打开设置。"
+
+#. Setting name (Shortcuts > )
 msgid "Next"
 msgstr "下一个值"
 

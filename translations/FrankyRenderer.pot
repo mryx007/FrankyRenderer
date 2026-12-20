@@ -1039,6 +1039,24 @@ msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr ""
 
 #. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Global Anti-Ringing"
+msgstr ""
+
+#. Setting description (Scaling > Filters > Global Anti-Ringing)
+msgid "Suppress overshoot around edges."
+msgstr ""
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Enable Smooth Motion"
+msgstr ""
+
+#. Setting description (Scaling > Filters > Enable Smooth Motion)
+msgid "Blend video frames to reduce judder when video and display refresh rates differ."
+msgstr ""
+
+#. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Frame Mixer"
@@ -1075,24 +1093,6 @@ msgstr ""
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Clamped Mitchell spline frame mixing"
-msgstr ""
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Global Anti-Ringing"
-msgstr ""
-
-#. Setting description (Scaling > Filters > Global Anti-Ringing)
-msgid "Suppress overshoot around edges."
-msgstr ""
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Enable Smooth Motion"
-msgstr ""
-
-#. Setting description (Scaling > Filters > Enable Smooth Motion)
-msgid "Blend video frames to reduce judder when video and display refresh rates differ."
 msgstr ""
 
 #. Setting name (Scaling > Filters)
@@ -1607,6 +1607,7 @@ msgid "LUT File"
 msgstr ""
 
 #. Setting description (Color > 3D LUT > LUT File)
+#. Setting description (Color > HDR 3D LUT > HDR LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
 msgstr ""
 
@@ -3502,6 +3503,14 @@ msgstr ""
 
 #. Setting description (Shortcuts >  > Reset Statistics)
 msgid "Counters, averages and peaks start from zero."
+msgstr ""
+
+#. Setting name (Shortcuts > )
+msgid "Open Settings"
+msgstr ""
+
+#. Setting description (Shortcuts >  > Open Settings)
+msgid "Opens the settings while a video plays."
 msgstr ""
 
 #. Setting name (Shortcuts > )

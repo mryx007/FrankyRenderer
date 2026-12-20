@@ -4109,6 +4109,14 @@ msgid "Counters, averages and peaks start from zero."
 msgstr "Počítadla, průměry a špičky začnou znovu od nuly."
 
 #. Setting name (Shortcuts > )
+msgid "Open Settings"
+msgstr "Otevřít nastavení"
+
+#. Setting description (Shortcuts >  > Open Settings)
+msgid "Opens the settings while a video plays."
+msgstr "Otevře nastavení během přehrávání videa."
+
+#. Setting name (Shortcuts > )
 msgid "Next"
 msgstr "Další"
 

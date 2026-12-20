@@ -27,7 +27,9 @@
 #include <fstream>
 #include <functional>
 #include <sstream>
+#include <atomic>
 #include <string>
+#include <thread>
 #include <vector>
 #pragma comment(lib, "strmiids.lib")
 #pragma comment(lib, "ole32.lib")
@@ -214,6 +216,97 @@ static void Pump(DWORD milliseconds, IMediaEventEx* events)
         }
         Sleep(10);
     }
+}
+
+static HWND SettingsWindow()
+{
+    HWND found = nullptr;
+    EnumWindows(
+        [](HWND window, LPARAM result) -> BOOL
+        {
+            DWORD process = 0;
+            GetWindowThreadProcessId(window, &process);
+            if (process != GetCurrentProcessId() || !IsWindowVisible(window) || !GetDlgItem(window, IDOK) ||
+                !GetDlgItem(window, IDCANCEL))
+                return TRUE;
+            *reinterpret_cast<HWND*>(result) = window;
+            return FALSE;
+        },
+        LPARAM(&found));
+    return found;
+}
+
+// The Open Settings key while playing: the window opens over the player and
+// stays open, with its unsaved changes, when the key is pressed again in the
+// player or (key) in the window itself.
+// Windows takes the page from the installed renderer: install this build first.
+static bool SettingsKey(HWND host, UINT key, IMediaEventEx* events)
+{
+    constexpr UINT ActionMessage = WM_APP + 0x4b1;
+    constexpr WPARAM OpenSettings = 6;
+    const HWND video = GetWindow(host, GW_CHILD);
+    if (!video)
+        Fail("settings key: video window");
+    std::atomic<int> opened = 0, over = 0, usable = 0, kept = 0, closed = 0;
+    std::atomic<bool> done = false;
+    // The window runs its own loop on this thread; another one presses the keys.
+    std::thread user(
+        [&]
+        {
+            const auto until = [](auto ready)
+            {
+                for (int i = 0; i < 100; ++i, Sleep(50))
+                    if (ready())
+                        return true;
+                return false;
+            };
+            for (int round = 0; round < 3; ++round)
+            {
+                // The second press arrives before the window is ready.
+                PostMessageW(video, ActionMessage, OpenSettings, 0);
+                if (round == 1)
+                    PostMessageW(video, ActionMessage, OpenSettings, 0);
+                HWND menu = nullptr;
+                if (!until([&] { return (menu = SettingsWindow()) != nullptr; }))
+                    break;
+                ++opened;
+                Sleep(700);
+                over += GetWindow(menu, GW_OWNER) == host;
+                usable += IsWindowEnabled(host) != FALSE;
+                if (key && round == 2)
+                {
+                    GUITHREADINFO focus = {sizeof(focus)};
+                    GetGUIThreadInfo(GetWindowThreadProcessId(menu, nullptr), &focus);
+                    const bool inside = focus.hwndFocus && GetAncestor(focus.hwndFocus, GA_ROOT) == menu;
+                    PostMessageW(inside ? focus.hwndFocus : menu, WM_KEYDOWN, key, 1);
+                }
+                else
+                    PostMessageW(video, ActionMessage, OpenSettings, 0);
+                Sleep(700);
+                kept += SettingsWindow() == menu;
+                PostMessageW(menu, WM_CLOSE, 0, 0);
+                if (!until([] { return !SettingsWindow(); }))
+                {
+                    PostMessageW(menu, WM_CLOSE, 0, 0);
+                    break;
+                }
+                ++closed;
+            }
+            done = true;
+        });
+    while (!done)
+        Pump(50, events);
+    user.join();
+    printf("  settings key: opened %d, over the player %d, player usable %d, kept open %d, closed %d\n",
+           opened.load(),
+           over.load(),
+           usable.load(),
+           kept.load(),
+           closed.load());
+    if (opened == 3 && over == 3 && usable == 3 && kept == 3 && closed == 3)
+        return true;
+    puts("FAIL the Open Settings key does not open and keep the settings window");
+    return false;
 }
 
 // What the picture looks like: average colour and how much of it is black.
@@ -1165,6 +1258,8 @@ int wmain(int argc, wchar_t** argv)
                              SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
                 window->SetWindowPosition(scaled(v[0]), scaled(v[1]), scaled(v[2]), scaled(v[3]));
             }
+            else if (step.what == "settingskey")
+                failed |= !SettingsKey(host, v.empty() ? 0 : UINT(v[0]), events.Get());
             else if (step.what == "hostcalls" && !v.empty())
             {
                 // MPC-HC sets the window and destination on its window thread

@@ -4193,6 +4193,14 @@ msgid "Counters, averages and peaks start from zero."
 msgstr "Zähler, Mittelwerte und Spitzen beginnen bei null."
 
 #. Setting name (Shortcuts > )
+msgid "Open Settings"
+msgstr "Einstellungen öffnen"
+
+#. Setting description (Shortcuts >  > Open Settings)
+msgid "Opens the settings while a video plays."
+msgstr "Öffnet die Einstellungen während der Wiedergabe."
+
+#. Setting name (Shortcuts > )
 msgid "Next"
 msgstr "Nächster Wert"
 

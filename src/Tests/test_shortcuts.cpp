@@ -36,6 +36,10 @@ int main()
     for (int i = 1; i < Count; ++i)
         Require(!table[i], "other actions start without a key");
 
+    Require(int(Action::OpenSettings) == 6 && int(Action::MainProfile) == Count - 1 &&
+                std::wstring(Actions[int(Action::OpenSettings)].id) == L"OpenSettings" &&
+                std::wstring(Actions[int(Action::MainProfile)].id) == L"MainProfile",
+            "actions and their table share one order");
     const DWORD altS = Combo('S', false, true, false);
     Require(Assign(Action::Quality, altS) < 0, "assign Alt+S");
     Require(Assign(Action::Profile, altS) == int(Action::Quality), "a used combination is refused");
