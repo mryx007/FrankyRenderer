@@ -1172,6 +1172,28 @@ msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "해상도를 낮출 때 채도 또는 알파 평면을 필터링합니다."
 
 #. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Global Anti-Ringing"
+msgstr "전역 링잉 방지"
+
+#. Setting description (Scaling > Filters > Global Anti-Ringing)
+msgid "Suppress overshoot around edges."
+msgstr "가장자리 주변의 오버슈트를 억제합니다."
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Enable Smooth Motion"
+msgstr "부드러운 모션 활성화"
+
+#. Setting description (Scaling > Filters > Enable Smooth Motion)
+msgid ""
+"Blend video frames to reduce judder when video and display refresh rates "
+"differ."
+msgstr ""
+"영상 프레임들을 혼합하여, 영상과 디스플레이의 재생률이 다를 때 발생하는 화면 "
+"끊김 현상을 줄입니다."
+
+#. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Frame Mixer"
@@ -1213,28 +1235,6 @@ msgstr "큐빅 B-스플라인 프레임 혼합"
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Clamped Mitchell spline frame mixing"
 msgstr "고정된 미첼 스플라인 프레임 혼합"
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Global Anti-Ringing"
-msgstr "전역 링잉 방지"
-
-#. Setting description (Scaling > Filters > Global Anti-Ringing)
-msgid "Suppress overshoot around edges."
-msgstr "가장자리 주변의 오버슈트를 억제합니다."
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Enable Smooth Motion"
-msgstr "부드러운 모션 활성화"
-
-#. Setting description (Scaling > Filters > Enable Smooth Motion)
-msgid ""
-"Blend video frames to reduce judder when video and display refresh rates "
-"differ."
-msgstr ""
-"영상 프레임들을 혼합하여, 영상과 디스플레이의 재생률이 다를 때 발생하는 화면 "
-"끊김 현상을 줄입니다."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1836,6 +1836,7 @@ msgid "LUT File"
 msgstr "LUT 파일"
 
 #. Setting description (Color > 3D LUT > LUT File)
+#. Setting description (Color > HDR 3D LUT > HDR LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
 msgstr "LUT 처리를 활성화하기 전에 .cube 3D LUT를 선택하십시오."
 
