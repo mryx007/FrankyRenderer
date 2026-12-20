@@ -214,6 +214,12 @@ class Renderer final : public CBaseVideoRenderer,
     // While the decoder delivers nothing, Smooth Motion shows the pictures of
     // its GPU Queue. True when it presented one.
     bool PresentFromGpuQueue();
+    // Pictures wait for the following one (Smooth Motion, deinterlacing). How
+    // long to wait for it in milliseconds; 0 when none is held.
+    int HeldPictureWait();
+    // Shows the held pictures when no other follows, e.g. a still DVD menu.
+    HRESULT ShowHeldPictures();
+    HRESULT ReceivePicture(IMediaSample*);
     std::atomic<uint64_t> leftOutTicks = 0; // Smooth Motion ticks after their refresh
     // Drops the queued pictures (flush, stop) and releases a waiting decoder.
     void ClearInbound();

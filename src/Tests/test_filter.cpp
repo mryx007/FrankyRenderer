@@ -106,6 +106,8 @@ static bool hiccupTest = false, smallQueues = false, queueChangeTest = false;
 // arrive seconds apart. The pattern source sends two frames while playing,
 // then one every SparseFrame.
 static bool sparseTest = false;
+// One picture, then nothing for seconds: a still DVD menu (issue 105).
+static bool stillTest = false;
 static bool profileKeyTest = false;
 static bool controlTest = false; // the control channel for remote apps
 static std::string controlReply;
@@ -742,6 +744,15 @@ class PatternStream final : public CSourceStream
     {
         // The measurement starts after the other checks and needs pictures
         // still playing then: 20 s instead of 3 s.
+        if (stillTest && index > 0)
+        {
+            // The same picture once more, as after a change of the menu's
+            // button, then nothing again.
+            for (int i = 0; i < (index == 1 ? 150 : 250) && !CheckRequest(nullptr); ++i)
+                Sleep(20);
+            if (index > 1 || CheckRequest(nullptr))
+                return S_FALSE;
+        }
         if (index >= (eosTest || sparseTest ? 6u : measureTest || queueChangeTest ? 600u : 90u))
             return S_FALSE;
         if (hiccupTest && index > 30 && index % 60 == 0)
@@ -835,9 +846,17 @@ class PatternStream final : public CSourceStream
             context->Flush();
             ReleaseMutex(mutex);
         }
-        REFERENCE_TIME start = !sparseTest ? index * 333333LL
-                               : index < 2 ? index * 333333LL
-                                           : (index - 1) * SparseFrame,
+        if (stillTest && index == 1)
+        {
+            const DWORD flags = MediaSideDataControlFlags_EndOfSequence;
+            Check(
+                side->SetSideData(IID_MediaSideDataControlFlags, reinterpret_cast<const BYTE*>(&flags), sizeof(flags)),
+                "end of sequence");
+        }
+        REFERENCE_TIME start = stillTest     ? 0
+                               : !sparseTest ? index * 333333LL
+                               : index < 2   ? index * 333333LL
+                                             : (index - 1) * SparseFrame,
                        stop = start + (mixedFields == 3 ? 166666 : 333333);
         // Durations as with millisecond time stamps (33/34 ms).
         if (unevenDurations)
@@ -1134,6 +1153,8 @@ int wmain(int argc, wchar_t** argv)
             smallQueues = true;
         if (wcscmp(argv[i], L"--queue-change") == 0)
             queueChangeTest = true;
+        if (wcscmp(argv[i], L"--still") == 0)
+            stillTest = true;
         if (wcscmp(argv[i], L"--sparse") == 0)
             sparseTest = true;
         if (wcscmp(argv[i], L"--profile-key") == 0)
@@ -1555,8 +1576,47 @@ int wmain(int argc, wchar_t** argv)
             DispatchMessageW(&msg);
         }
         Check(config->GetStatus(&status), "status");
-    } while (status.rendered < (sparseTest ? 2u : 5u) && SUCCEEDED(sourceFailure.load()) &&
-             GetTickCount() - start < 10000);
+    } while (status.rendered < (stillTest    ? 1u
+                                : sparseTest ? 2u
+                                             : 5u) &&
+             SUCCEEDED(sourceFailure.load()) && GetTickCount() - start < 10000);
+    if (stillTest)
+    {
+        // The loop above ends with the picture, or with nothing at the end of
+        // the stream five seconds later.
+        const DWORD shown = GetTickCount() - start;
+        const bool ok = status.rendered > 0 && shown < 2500;
+        printf("%s a single picture without a following one: %llu shown after %lu ms\n",
+               ok ? "PASS" : "FAIL",
+               status.rendered,
+               shown);
+        // Sent again after three seconds with its first time stamp: not late.
+        const auto wait = [&](DWORD until, uint64_t more)
+        {
+            while (GetTickCount() - start < until && status.rendered < more)
+            {
+                Sleep(10);
+                MSG msg;
+                while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+                {
+                    TranslateMessage(&msg);
+                    DispatchMessageW(&msg);
+                }
+                Check(config->GetStatus(&status), "still status");
+            }
+        };
+        wait(2500, UINT64_MAX);
+        const auto first = status.rendered;
+        wait(6000, first + 1);
+        const bool again = status.rendered > first;
+        printf("%s the same picture sent again: %llu -> %llu shown after %lu ms\n",
+               again ? "PASS" : "FAIL",
+               first,
+               status.rendered,
+               GetTickCount() - start);
+        control->Stop();
+        return ok && again ? 0 : 70;
+    }
     if (profileKeyTest)
     {
         // A profile's own key switches the playing video to it, pressed

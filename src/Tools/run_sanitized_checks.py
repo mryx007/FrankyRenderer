@@ -34,6 +34,8 @@ SCENARIOS = [
     ["--field-duration"],
     ["--frame-step"],
     ["--sparse"],
+    ["--still", "--motion"],
+    ["--still", "--interlaced"],
     ["--hiccup"],
     ["--small-queues"],
     ["--queue-change"],

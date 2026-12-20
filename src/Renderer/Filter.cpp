@@ -2121,6 +2121,40 @@ bool Renderer::PresentFromGpuQueue()
     return SUCCEEDED(hr) && hr != S_FALSE;
 }
 
+int Renderer::HeldPictureWait()
+{
+    CAutoLock render(&m_RendererLock);
+    const auto* held = !motionQueue.empty() ? &motionQueue.back()
+                       : followingQueued.id ? &followingQueued
+                       : pending.id         ? &pending
+                                            : nullptr;
+    if (!held)
+        return 0;
+    // Longer than a decoder's hiccup and than the pause between the pictures
+    // of a slow video.
+    return int(std::clamp<REFERENCE_TIME>(3 * held->nominalDuration / 10000, 500, 5000));
+}
+
+HRESULT Renderer::ShowHeldPictures()
+{
+    CAutoLock receive(&receiveLock);
+    {
+        CAutoLock render(&m_RendererLock);
+        // Also while paused: the graph waits for its first picture.
+        if (m_State == State_Stopped || m_pInputPin->IsFlushing() ||
+            (motionQueue.empty() && !followingQueued.id && !pending.id))
+            return S_OK;
+    }
+    Trace("No following picture: showing the held ones");
+    const HRESULT hr = DrainFields();
+    if (FAILED(hr))
+        return hr;
+    // The next picture starts over, as after a gap in the timeline.
+    CAutoLock render(&m_RendererLock);
+    ResetFields(true, true);
+    return hr;
+}
+
 void Renderer::ClearInbound()
 {
     inbound.Clear();
@@ -2143,6 +2177,11 @@ void Renderer::PresentInbound()
         {
             if (PresentFromGpuQueue())
                 continue;
+            if (const int wait = HeldPictureWait(); wait && inbound.Idle(std::chrono::milliseconds(wait)))
+            {
+                ShowHeldPictures();
+                continue;
+            }
             if (!inbound.Pop(item, generation))
                 break;
         }
@@ -2192,11 +2231,39 @@ void Renderer::PresentInbound()
         CoUninitialize();
 }
 
+// The decoder marks the last picture of a sequence, such as a still DVD menu,
+// and sends it again when the highlighted button changes.
+static bool EndOfSequence(IMediaSample* sample)
+{
+    ComPtr<IMediaSideData> side;
+    const BYTE* data = nullptr;
+    size_t bytes = 0;
+    return SUCCEEDED(sample->QueryInterface(IID_PPV_ARGS(&side))) &&
+           SUCCEEDED(side->GetSideData(IID_MediaSideDataControlFlags, &data, &bytes)) && data &&
+           bytes >= sizeof(DWORD) && *reinterpret_cast<const DWORD*>(data) & MediaSideDataControlFlags_EndOfSequence;
+}
+
 HRESULT Renderer::Receive(IMediaSample* sample)
 {
     if (!sample)
         return E_POINTER;
     CAutoLock receive(&receiveLock);
+    const bool last = EndOfSequence(sample);
+    REFERENCE_TIME start = 0, stop = 0, now = 0;
+    if (last && m_State == State_Running && m_pClock && sample->GetTime(&start, &stop) == S_OK &&
+        SUCCEEDED(m_pClock->GetTime(&now)) && start < now - m_tStart)
+    {
+        // Sent again, it still has its first time and would count as late.
+        stop += now - m_tStart - start;
+        start = now - m_tStart;
+        sample->SetTime(&start, &stop);
+    }
+    const HRESULT hr = ReceivePicture(sample);
+    return last && SUCCEEDED(hr) ? ShowHeldPictures() : hr;
+}
+
+HRESULT Renderer::ReceivePicture(IMediaSample* sample)
+{
     const auto profileResult = UpdateDisplayProfile();
     if (FAILED(profileResult))
         return profileResult;
