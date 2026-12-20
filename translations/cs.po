@@ -1097,14 +1097,8 @@ msgstr "Kubický splajn Catmull-Rom"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Rekonstrukce filtrem Lanczos (3 tapy)"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (4 taps)"
-msgstr "Rekonstrukce filtrem Lanczos (4 tapy)"
+msgid "Mitchell-Netravalia cubic spline"
+msgstr "Kubický splajn Mitchell-Netravalia"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
@@ -1115,18 +1109,30 @@ msgstr "Rekonstrukce splajnem (3 tapy)"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Rekonstrukce filtrem Lanczos (3 tapy)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "Rekonstrukce splajnem (4 tapy)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
+msgid "Lanczos reconstruction (4 taps)"
+msgstr "Rekonstrukce filtrem Lanczos (4 tapy)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "EWA Lanczos (Jinc) reconstruction (slow)"
 msgstr "Rekonstrukce filtrem EWA Lanczos (Jinc), pomalá"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Sharpened version of ewa_lanczos (slow)"
 msgstr "Ostřejší varianta filtru ewa_lanczos (pomalá)"
 
@@ -1173,12 +1179,6 @@ msgstr "Vážené průměrování s Hermitovým jádrem (rychlé)"
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Bilinear (triangle) averaging (fast)"
 msgstr "Bilineární průměrování (trojúhelníkové jádro, rychlé)"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Mitchell-Netravalia cubic spline"
-msgstr "Kubický splajn Mitchell-Netravalia"
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)

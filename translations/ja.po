@@ -1084,14 +1084,8 @@ msgstr "Catmull-Rom 3次スプライン"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Lanczos再構成（3タップ）"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (4 taps)"
-msgstr "Lanczos再構成（4タップ）"
+msgid "Mitchell-Netravalia cubic spline"
+msgstr "Mitchell-Netravali 3次スプライン"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
@@ -1102,18 +1096,30 @@ msgstr "スプライン再構成（3タップ）"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Lanczos再構成（3タップ）"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "スプライン再構成（4タップ）"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
+msgid "Lanczos reconstruction (4 taps)"
+msgstr "Lanczos再構成（4タップ）"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "EWA Lanczos (Jinc) reconstruction (slow)"
 msgstr "EWA Lanczos（Jinc）再構成（低速）"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Sharpened version of ewa_lanczos (slow)"
 msgstr "ewa_lanczosのシャープ版（低速）"
 
@@ -1158,12 +1164,6 @@ msgstr "Hermite重み付け平均化（高速）"
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Bilinear (triangle) averaging (fast)"
 msgstr "バイリニア（三角）平均化（高速）"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Mitchell-Netravalia cubic spline"
-msgstr "Mitchell-Netravali 3次スプライン"
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
