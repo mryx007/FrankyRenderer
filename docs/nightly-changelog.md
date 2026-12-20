@@ -11,4 +11,5 @@
 ### Fixed
 
 - Still DVD menus no longer stay black and follow the selected button ([#105](https://github.com/mryx007/FrankyRenderer/issues/105))
+- The mouse hits the right button in 16:9 DVD menus, and highlights appear faster ([#105](https://github.com/mryx007/FrankyRenderer/issues/105))
 - Smooth Motion display queue filling up over time, shown as high Render GPU time

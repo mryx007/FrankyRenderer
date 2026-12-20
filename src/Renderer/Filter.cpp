@@ -1015,7 +1015,16 @@ HRESULT VideoControl::SetSourceRect(RECT* r)
 {
     if (!r)
         return E_POINTER;
+    // In the decoded picture's own pixels.
+    const RECT& picture = owner->format.source;
+    const int width = picture.right - picture.left;
+    const SIZE size = ReportedSize();
     owner->source = *r;
+    if (size.cx != width)
+    {
+        owner->source.left = MulDiv(r->left, width, size.cx);
+        owner->source.right = MulDiv(r->right, width, size.cx);
+    }
     Trace("Host source %ld,%ld,%ld,%ld", r->left, r->top, r->right, r->bottom);
     owner->backend.SetGeometry(owner->source, owner->target);
     return S_OK;
@@ -1026,7 +1035,27 @@ HRESULT VideoControl::GetSourceRect(RECT* r)
     if (!r)
         return E_POINTER;
     *r = owner->source;
+    const RECT& picture = owner->format.source;
+    const int width = picture.right - picture.left;
+    const SIZE size = ReportedSize();
+    if (size.cx != width && width > 0)
+    {
+        r->left = MulDiv(r->left, size.cx, width);
+        r->right = MulDiv(r->right, size.cx, width);
+    }
     return S_OK;
+}
+
+// The DVD Navigator finds the button under the mouse from this size and needs
+// it with square pixels, as VMR-9 reports it (issue 105).
+SIZE VideoControl::ReportedSize() const
+{
+    const RECT& picture = owner->format.source;
+    SIZE size = {picture.right - picture.left, picture.bottom - picture.top};
+    const auto& frame = owner->format.frame;
+    if (owner->dvd.Playing() && size.cy > 0 && frame.aspectX > 0 && frame.aspectY > 0)
+        size.cx = std::max(1, MulDiv(size.cy, frame.aspectX, frame.aspectY));
+    return size;
 }
 
 VIDEOINFOHEADER* VideoControl::GetVideoFormat()
@@ -1037,9 +1066,9 @@ VIDEOINFOHEADER* VideoControl::GetVideoFormat()
     // The size is the visible picture: decoders with wider rows (our 64-byte
     // row request, issue #70) put it in rcSource, like EVR reports it.
     reported = owner->format.basic;
-    const RECT& picture = owner->format.source;
-    reported.bmiHeader.biWidth = picture.right - picture.left;
-    reported.bmiHeader.biHeight = picture.bottom - picture.top;
+    const SIZE size = ReportedSize();
+    reported.bmiHeader.biWidth = size.cx;
+    reported.bmiHeader.biHeight = size.cy;
     reported.rcSource = {0, 0, reported.bmiHeader.biWidth, reported.bmiHeader.biHeight};
     return &reported;
 }
@@ -1849,6 +1878,7 @@ HRESULT Renderer::CompleteConnect(IPin* pin)
     HRESULT hr = CBaseVideoRenderer::CompleteConnect(pin);
     if (FAILED(hr))
         return hr;
+    dvd.Detect(m_pGraph);
     PIN_INFO info = {};
     if (SUCCEEDED(pin->QueryPinInfo(&info)) && info.pFilter)
     {
@@ -2089,6 +2119,16 @@ HRESULT Renderer::DrainFields()
     return hr;
 }
 
+int Renderer::CpuQueue() const
+{
+    return dvd.Open() ? std::min(cpuQueueSize.load(), 2) : cpuQueueSize.load();
+}
+
+int Renderer::GpuQueue() const
+{
+    return std::max(bufferedLookahead, dvd.Open() ? 2 : gpuQueueSize.load());
+}
+
 HRESULT Renderer::Enqueue(Inbound&& item)
 {
     try
@@ -2103,7 +2143,7 @@ HRESULT Renderer::Enqueue(Inbound&& item)
     if (FAILED(failed))
         return failed;
     // Stream events never wait behind a full queue of pictures.
-    const int limit = cpuQueueSize.load() + (item.kind == Inbound::Kind::Sample ? 0 : 1);
+    const int limit = CpuQueue() + (item.kind == Inbound::Kind::Sample ? 0 : 1);
     return inbound.Push(std::move(item), limit) ? S_OK : S_FALSE;
 }
 
@@ -2210,12 +2250,12 @@ void Renderer::PresentInbound()
                 CAutoLock render(&m_RendererLock);
                 if (smoothBuffering)
                 {
-                    gpuSize = std::max(bufferedLookahead, gpuQueueSize.load());
+                    gpuSize = GpuQueue();
                     // The real fill: the backend keeps the history for it.
                     gpu = int(motionQueue.size());
                 }
             }
-            backend.SetQueueFill(inbound.Size(), cpuQueueSize.load(), gpu, gpuSize);
+            backend.SetQueueFill(inbound.Size(), CpuQueue(), gpu, gpuSize);
         }
         // An error ends the stream as on the decoder's thread: the decoder
         // gets it with its next picture. Stopping and flushing are no errors.
@@ -2563,8 +2603,7 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
             }
             // While running it also fills the GPU Queue; a paused picture
             // (after a seek) shows as soon as Smooth Motion has its frames.
-            const int fill =
-                m_State == State_Running ? std::max(bufferedLookahead, gpuQueueSize.load()) : bufferedLookahead;
+            const int fill = m_State == State_Running ? GpuQueue() : bufferedLookahead;
             if (motionQueue.size() <= static_cast<size_t>(fill))
                 return S_OK;
         }
@@ -2593,7 +2632,7 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
             {
                 CAutoLock lock(&m_RendererLock);
                 over = m_State == State_Running && !m_pInputPin->IsFlushing() &&
-                       motionQueue.size() > static_cast<size_t>(std::max(bufferedLookahead, gpuQueueSize.load()));
+                       motionQueue.size() > static_cast<size_t>(GpuQueue());
             }
             if (over)
                 hr = DeliverQueuedMotion();
@@ -3717,6 +3756,7 @@ HRESULT Renderer::EndFlush()
 STDMETHODIMP Renderer::Stop()
 {
     Trace("Renderer stop begin");
+    dvd.Stop();
     {
         std::lock_guard first(firstPictureLock);
         firstPictureSeen = false;
@@ -3921,6 +3961,7 @@ HRESULT Renderer::OnStartStreaming()
     auto input = GetPin(0);
     if (input && SUCCEEDED(input->ConnectedTo(&peer)))
         backend.SetSourceCodec(SourceCodecFromOutput(peer.Get()));
+    dvd.Start(m_pGraph);
     dv.RefreshSource(m_pGraph, peer.Get());
     UpdateContentProfile(peer.Get());
     // Ctrl+J audio and bitrate rows. A track change in the player seeks, which

@@ -24,6 +24,7 @@
 #include "Renderer/WindowsHdrSwitch.h"
 #include "Settings/CustomShaders.h"
 #include "Renderer/InboundQueue.h"
+#include "Renderer/DvdMenu.h"
 #include <wrl/client.h>
 #include <atomic>
 #include <map>
@@ -130,6 +131,7 @@ class VideoControl final : public CBaseControlVideo
     // The format as IBasicVideo reports it: a positive height also for
     // top-down RGB, whose connection format stores a negative one.
     VIDEOINFOHEADER reported = {};
+    SIZE ReportedSize() const;
 
   public:
     VideoControl(Renderer*, CCritSec*, IUnknown*, HRESULT*);
@@ -209,6 +211,11 @@ class Renderer final : public CBaseVideoRenderer,
     std::atomic<int> cpuQueueSize = 16;
     // The first error of the presentation thread, returned to the decoder.
     std::atomic<HRESULT> inboundError = S_OK;
+    DvdMenu dvd;
+    // The queues in use: short in a DVD menu, so that the highlight follows
+    // the mouse at once.
+    int CpuQueue() const;
+    int GpuQueue() const;
     HRESULT Enqueue(Inbound&&);
     void PresentInbound();
     // While the decoder delivers nothing, Smooth Motion shows the pictures of

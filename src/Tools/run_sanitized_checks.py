@@ -36,6 +36,8 @@ SCENARIOS = [
     ["--sparse"],
     ["--still", "--motion"],
     ["--still", "--interlaced"],
+    ["--dvd"],
+    ["--dvd", "--motion"],
     ["--hiccup"],
     ["--small-queues"],
     ["--queue-change"],
