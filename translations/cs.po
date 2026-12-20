@@ -1192,6 +1192,28 @@ msgstr ""
 "rozlišení."
 
 #. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Global Anti-Ringing"
+msgstr "Globální potlačení zvlnění kolem hran"
+
+#. Setting description (Scaling > Filters > Global Anti-Ringing)
+msgid "Suppress overshoot around edges."
+msgstr "Potlačuje překmity v okolí hran."
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Enable Smooth Motion"
+msgstr "Zapnout plynulý pohyb"
+
+#. Setting description (Scaling > Filters > Enable Smooth Motion)
+msgid ""
+"Blend video frames to reduce judder when video and display refresh rates "
+"differ."
+msgstr ""
+"Míchá snímky videa a omezuje trhavý pohyb při rozdílné snímkové frekvenci "
+"videa a obnovovací frekvenci displeje."
+
+#. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Frame Mixer"
@@ -1237,28 +1259,6 @@ msgstr "Míchání snímků kubickým B-splajnem"
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Clamped Mitchell spline frame mixing"
 msgstr "Míchání snímků splajnem Clamped Mitchell"
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Global Anti-Ringing"
-msgstr "Globální potlačení zvlnění kolem hran"
-
-#. Setting description (Scaling > Filters > Global Anti-Ringing)
-msgid "Suppress overshoot around edges."
-msgstr "Potlačuje překmity v okolí hran."
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Enable Smooth Motion"
-msgstr "Zapnout plynulý pohyb"
-
-#. Setting description (Scaling > Filters > Enable Smooth Motion)
-msgid ""
-"Blend video frames to reduce judder when video and display refresh rates "
-"differ."
-msgstr ""
-"Míchá snímky videa a omezuje trhavý pohyb při rozdílné snímkové frekvenci "
-"videa a obnovovací frekvenci displeje."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1868,6 +1868,7 @@ msgid "LUT File"
 msgstr "Soubor LUT"
 
 #. Setting description (Color > 3D LUT > LUT File)
+#. Setting description (Color > HDR 3D LUT > HDR LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
 msgstr "Před zapnutím zpracování LUT vyberte 3D LUT ve formátu .cube."
 

@@ -1111,6 +1111,26 @@ msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "在降低色度或透明平面的分辨率时对其进行滤波。"
 
 #. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Global Anti-Ringing"
+msgstr "全局抗振铃"
+
+#. Setting description (Scaling > Filters > Global Anti-Ringing)
+msgid "Suppress overshoot around edges."
+msgstr "抑制边缘附近的过冲。"
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Enable Smooth Motion"
+msgstr "启用平滑运动"
+
+#. Setting description (Scaling > Filters > Enable Smooth Motion)
+msgid ""
+"Blend video frames to reduce judder when video and display refresh rates "
+"differ."
+msgstr "混合视频帧以减少因视频与显示刷新率差异导致的抖动。"
+
+#. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Frame Mixer"
@@ -1150,26 +1170,6 @@ msgstr "三次 B-样条帧混合"
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Clamped Mitchell spline frame mixing"
 msgstr "钳制 Mitchell 样条帧混合"
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Global Anti-Ringing"
-msgstr "全局抗振铃"
-
-#. Setting description (Scaling > Filters > Global Anti-Ringing)
-msgid "Suppress overshoot around edges."
-msgstr "抑制边缘附近的过冲。"
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Enable Smooth Motion"
-msgstr "启用平滑运动"
-
-#. Setting description (Scaling > Filters > Enable Smooth Motion)
-msgid ""
-"Blend video frames to reduce judder when video and display refresh rates "
-"differ."
-msgstr "混合视频帧以减少因视频与显示刷新率差异导致的抖动。"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1736,6 +1736,7 @@ msgid "LUT File"
 msgstr "LUT 文件"
 
 #. Setting description (Color > 3D LUT > LUT File)
+#. Setting description (Color > HDR 3D LUT > HDR LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
 msgstr "启用 LUT 处理前，请先选择一个 .cube 3D LUT。"
 
