@@ -1790,8 +1790,8 @@ msgid ""
 "HDR on an SDR display: Off leaves it as tone mapped, otherwise it looks like "
 "this gamma."
 msgstr ""
-"HDR на дисплее SDR: «Выкл.» оставляет результат тонального отображения, иначе "
-"он выглядит как с этой гаммой."
+"HDR на дисплее SDR: «Выкл.» оставляет результат тонального отображения, "
+"иначе он выглядит как с этой гаммой."
 
 #. Choice (Color > Display > HDR to SDR Gamma Processing)
 #. Setting name (Shortcuts > )
@@ -2217,8 +2217,8 @@ msgstr "Использовать HDR10+"
 msgid ""
 "Off ignores dynamic HDR10+ metadata and keeps the selected HDR output mode."
 msgstr ""
-"«Выкл.» игнорирует динамические метаданные HDR10+ и сохраняет выбранный режим "
-"вывода HDR."
+"«Выкл.» игнорирует динамические метаданные HDR10+ и сохраняет выбранный "
+"режим вывода HDR."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
