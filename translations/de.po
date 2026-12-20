@@ -1206,6 +1206,28 @@ msgstr ""
 "Filtert die Ebenen für Chroma oder Alpha beim Verringern ihrer Auflösung."
 
 #. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Global Anti-Ringing"
+msgstr "Globale Unterdrückung von Ringing"
+
+#. Setting description (Scaling > Filters > Global Anti-Ringing)
+msgid "Suppress overshoot around edges."
+msgstr "Unterdrückt Überschwinger an Kanten."
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Enable Smooth Motion"
+msgstr "Smooth Motion aktivieren"
+
+#. Setting description (Scaling > Filters > Enable Smooth Motion)
+msgid ""
+"Blend video frames to reduce judder when video and display refresh rates "
+"differ."
+msgstr ""
+"Mischt Videobilder, um Ruckeln bei unterschiedlichen Video- und "
+"Bildschirmbildraten zu verringern."
+
+#. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Frame Mixer"
@@ -1249,28 +1271,6 @@ msgstr "Bildmischung mit kubischem B-Spline"
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Clamped Mitchell spline frame mixing"
 msgstr "Begrenzte Mitchell-Spline-Bildmischung"
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Global Anti-Ringing"
-msgstr "Globale Unterdrückung von Ringing"
-
-#. Setting description (Scaling > Filters > Global Anti-Ringing)
-msgid "Suppress overshoot around edges."
-msgstr "Unterdrückt Überschwinger an Kanten."
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Enable Smooth Motion"
-msgstr "Smooth Motion aktivieren"
-
-#. Setting description (Scaling > Filters > Enable Smooth Motion)
-msgid ""
-"Blend video frames to reduce judder when video and display refresh rates "
-"differ."
-msgstr ""
-"Mischt Videobilder, um Ruckeln bei unterschiedlichen Video- und "
-"Bildschirmbildraten zu verringern."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1888,6 +1888,7 @@ msgid "LUT File"
 msgstr "LUT-Datei"
 
 #. Setting description (Color > 3D LUT > LUT File)
+#. Setting description (Color > HDR 3D LUT > HDR LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
 msgstr ""
 "Vor dem Aktivieren der LUT-Verarbeitung eine 3D-LUT-Datei im Format .cube "
