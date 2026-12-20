@@ -4,7 +4,7 @@
 
 ### Changed
 
-- SSimDownscaler_AR is now the Anti-Ringing switch of SSimDownscaler
+- SSimDownscaler_AR is now the Anti-Ringing switch of SSimDownscaler; the old file in `shaders/Custom` can be deleted
 - Frame Mixer is now directly below Enable Smooth Motion
 - Custom scaling filters are now turned on only in Custom Filters
 
