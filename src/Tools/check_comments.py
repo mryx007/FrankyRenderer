@@ -90,7 +90,7 @@ def problems(text, suffix, changed):
     for first, last, body in comment_blocks(text, suffix):
         length = last - first + 1
         exempt = MARKER in body or LICENCE.search(body)
-        if length > MAX_LINES and not exempt and changed & set(range(first, last + 1)):
+        if length > MAX_LINES and not exempt and any(n in changed for n in range(first, last + 1)):
             found.append((first, length))
     return found
 
@@ -110,7 +110,7 @@ def main():
     args = parser.parse_args()
     if args.all:
         names = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).split("\n")
-        files = {name: set(range(1, 1 << 20)) for name in names if name}
+        files = {name: range(1, 1 << 20) for name in names if name}
     else:
         base = base_ref(args.base)
         if not base:
