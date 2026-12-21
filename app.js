@@ -80,21 +80,13 @@ function chapterId(id) {
   return id.replace(/^(?:DE|ZH)-/, '');
 }
 
-// Links without a language follow the browser; other languages get English.
-function browserLanguage() {
-  for (const tag of navigator.languages ?? [navigator.language]) {
-    const language = tag.slice(0, 2).toLowerCase();
-    if (Object.hasOwn(prefixes, language)) return language;
-  }
-  return 'en';
-}
-
+// Links without a language open in English.
 function readRoute() {
   const params = new URLSearchParams(location.search);
   const requested = params.get('page') || 'Home';
   const chosen = params.get('lang');
   const language = requested !== chapterId(requested) ? languageOf(requested)
-    : Object.hasOwn(prefixes, chosen ?? '') ? chosen : browserLanguage();
+    : Object.hasOwn(prefixes, chosen ?? '') ? chosen : 'en';
   const id = prefixes[language] + chapterId(requested);
   let anchor = '';
   try { anchor = decodeURIComponent(location.hash.substring(1)); } catch { /* leave a malformed fragment empty */ }
