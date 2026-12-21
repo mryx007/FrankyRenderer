@@ -1,4 +1,4 @@
-**English** · [Deutsch](DE-Black-Bars-and-Zoom.md)
+**English** · [Deutsch](DE-Black-Bars-and-Zoom.md) · [中文](ZH-Black-Bars-and-Zoom.md)
 
 [Home](Home.md) · [Using the menu](Using-the-menu.md) · [Sources](Sources.md)
 
@@ -27,7 +27,7 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | You want one large bar at the bottom for subtitles instead of two small bars. | [Vertical Image Position](#black-bars-zoom-detection-zoom-vertical-image-position) **Top**. | The picture moves to the top edge. |
 | Dark night scenes are cropped by mistake. | Lower [Black Threshold](#black-bars-zoom-detection-zoom-black-threshold), for example from 2 to 1. | Very dark picture areas should stay visible. |
 | Dark gray bars are not detected. | Raise [Black Threshold](#black-bars-zoom-detection-zoom-black-threshold), for example to 4. | Too high treats dark picture areas as bars. |
-| Movies with changing formats, such as IMAX scenes, keep jumping in zoom. | Raise [Detection Stability](#black-bars-zoom-detection-zoom-detection-stability-seconds), for example to 5 seconds. | Longer looks calmer but reacts later to a real format change. |
+| IMAX films: after a full-height scene the bars return and stay visible. | [Follow Changing Black Bars](#black-bars-zoom-detection-zoom-follow-changing-black-bars) **On**. | A new format is cropped after a few seconds, not at once. |
 
 <a id="black-bars-zoom-detection-zoom"></a>
 
@@ -41,13 +41,13 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**Protect Burned-in Subtitles** | **On** can restore detected burned-in subtitles from hidden bars. **Off** leaves subtitles in hidden bars out of view. |
 | <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**Zoom Mode** | **Fit** keeps the whole active picture. **Fill** covers the output area and can crop picture content. |
 | <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**Black Threshold** | Raise it to detect dark gray bars. Too high can mistake dark picture content for a bar. |
-| <a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**Detection Stability (seconds)** | A longer wait reduces unwanted crop changes. A shorter wait reacts sooner to changing formats. |
+| <a id="black-bars-zoom-detection-zoom-follow-changing-black-bars"></a><a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**Follow Changing Black Bars** | **On** crops again when bars return during the video, for example in IMAX films or cutscenes. **Off (default)** never tightens the crop again after the start. |
 
 <a id="black-bars-zoom-detection-and-changing-aspect-ratios"></a>
 
 ## Detection and changing aspect ratios
 
-Detection looks for bars encoded in the video. When an opening logo gives way to the main feature, it waits briefly before changing the crop. The old **Keep a Stable Zoom** option has been removed.
+Detection looks for bars encoded in the video. It measures them at the start and can correct the crop during the first 30 seconds. After that the crop only opens when more picture appears, so dark scenes do not cause jumps. With **Follow Changing Black Bars** it also crops again when bars return.
 
 With a widescreen film on a 16:9 screen, **Fit** keeps the whole picture. **Fill** can crop the sides. Subtitle protection can restore detected text at the edge of the screen. The player handles separate subtitle tracks.
 

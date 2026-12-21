@@ -1,4 +1,4 @@
-[English](Shaders.md) · **Deutsch**
+[English](Shaders.md) · **Deutsch** · [中文](ZH-Shaders.md)
 
 [Startseite](DE-Home.md) · [Menü bedienen](DE-Using-the-menu.md) · [Quellen](DE-Sources.md)
 
@@ -28,7 +28,6 @@ Mitgelieferte und eigene Shader sowie ihre Reihenfolge.
 - [ArtCNN C4F16](#shaders-artcnn-c4f16)
 - [CuNNy 2x12 DS](#shaders-cunny-2x12-ds)
 - [SSimDownscaler](#shaders-ssimdownscaler)
-- [SSimDownscaler_AR](#shaders-ssimdownscaler-ar)
 - [DPID](#shaders-dpid)
 - [RAVU Zoom R3](#shaders-ravu-zoom-r3)
 - [RAVU Zoom AR R3](#shaders-ravu-zoom-ar-r3)
@@ -412,17 +411,12 @@ Verfeinert das Verkleinern anhand lokaler Bildstruktur. Mitchell eignet sich als
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**Überschärfung (THR)** | Zusätzliche Schärfe zu SSIM. 0 ist die Vorgabe des Autors. |
+| <a id="shaders-ssimdownscaler-anti-ringing-ar"></a><a id="shaders-ssimdownscaler-ar"></a>**Unterdrückung von Ringing (AR)** | **Ein (Standard)** begrenzt Halos an harten Kanten. Die Stärke folgt [Globale Unterdrückung von Ringing](DE-Scaling.md#scaling-filters-global-anti-ringing). |
 | <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Bei **Ein** zeigt die Diagnoseansicht die Korrektur in Rot und Blau. Bei **Aus** erscheint das normal skalierte Video. |
 
 <a id="shaders-ssimdownscaler-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-ssimdownscaler-ar"></a>
-
-## SSimDownscaler_AR
-
-Die mitgelieferte Variante von SSimDownscaler begrenzt Überschwingen an harten Kanten. Ihre Kantenbegrenzung verwendet [Globale Unterdrückung von Ringing](DE-Scaling.md#scaling-filters-global-anti-ringing). **Überschärfung (THR)** regelt die zusätzliche Schärfung. Vergleiche beide Varianten bei gleicher Ausgabegröße.
 
 <a id="shaders-dpid"></a>
 

@@ -1,4 +1,4 @@
-**English** · [Deutsch](DE-Troubleshooting.md)
+**English** · [Deutsch](DE-Troubleshooting.md) · [中文](ZH-Troubleshooting.md)
 
 [Home](Home.md) · [Using the menu](Using-the-menu.md) · [Troubleshooting](Troubleshooting.md)
 

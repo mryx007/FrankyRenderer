@@ -1,0 +1,56 @@
+[English](Black-Bars-and-Zoom.md) · [Deutsch](DE-Black-Bars-and-Zoom.md) · **中文**
+
+[首页](ZH-Home.md) · [使用菜单](ZH-Using-the-menu.md) · [来源](ZH-Sources.md)
+
+**菜单路径** 处理 > 黑边与缩放。
+
+调整裁剪，并保持内嵌字幕可见。
+
+**本页内容**
+
+- [常见场景](#black-bars-zoom-examples)
+- [检测与缩放](#black-bars-zoom-detection-zoom)
+- [检测与变化的画面比例](#black-bars-zoom-detection-and-changing-aspect-ratios)
+
+<a id="black-bars-zoom-examples"></a>
+
+## 常见场景
+
+以下是日常观看中的例子。每次只更改一项设置，并对比同一场景。
+
+| 情况 | 设置 | 检查要点 |
+| --- | --- | --- |
+| 在 16:9 电视上播放宽银幕电影 (2.39:1)。 | [缩放模式](#black-bars-zoom-detection-zoom-zoom-mode)选择**适应**。 | 上下保留黑边，但不会裁掉任何内容。 |
+| 想让画面铺满整个屏幕，不留黑边。 | [缩放模式](#black-bars-zoom-detection-zoom-zoom-mode)选择**填充**。 | 左右边缘会丢失，例如站在边上的人物。 |
+| 21:9 显示器或宽幅投影幕：视频内部带有黑边，电影缩在中间显得很小。 | 将[检测硬编码黑边](#black-bars-zoom-detection-zoom-detect-hardcoded-black-bars)和[裁剪黑边](#black-bars-zoom-detection-zoom-crop-black-bars)设为**开启**。 | 电影随后会占满整个宽度。 |
+| 字幕位于下方黑边中，裁剪后消失。 | 将[保护内嵌字幕](#black-bars-zoom-detection-zoom-protect-burned-in-subtitles)设为**开启**。 | 独立的字幕轨由播放器绘制。 |
+| 希望下方有一条较大的黑边放字幕，而不是上下两条小黑边。 | [垂直画面位置](#black-bars-zoom-detection-zoom-vertical-image-position)选择**顶部**。 | 画面会移到顶部边缘。 |
+| 黑暗的夜景被误裁剪。 | 降低[黑色阈值](#black-bars-zoom-detection-zoom-black-threshold)，例如从 2 降到 1。 | 很暗的画面区域应保持可见。 |
+| 深灰色的黑边没有被检测到。 | 提高[黑色阈值](#black-bars-zoom-detection-zoom-black-threshold)，例如提高到 4。 | 过高会把暗部画面当作黑边。 |
+| IMAX 电影：全画幅场景之后黑边再次出现，并一直可见。 | 将[跟随黑边变化](#black-bars-zoom-detection-zoom-follow-changing-black-bars)设为**开启**。 | 新的画幅会在几秒后裁剪，而不是立即裁剪。 |
+
+<a id="black-bars-zoom-detection-zoom"></a>
+
+## 检测与缩放
+
+| 设置 | 作用 |
+| --- | --- |
+| <a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>**垂直画面位置** | 将画面对齐到顶部或底部。启用**保护内嵌字幕**后，黑边中检测到的字幕可以保持可见。 |
+| <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>**检测硬编码黑边** | **开启**时查找视频画面中已编码的黑边。**关闭**时不自动检测黑边。 |
+| <a id="black-bars-zoom-detection-zoom-crop-black-bars"></a>**裁剪黑边** | **开启**时裁剪检测到的黑边。**关闭**时只识别画面区域，不自动裁剪。自动裁剪需要先启用黑边检测。 |
+| <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**保护内嵌字幕** | **开启**时可从隐藏的黑边中恢复检测到的内嵌字幕。**关闭**时，隐藏黑边中的字幕不可见。 |
+| <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**缩放模式** | **适应**保留全部有效画面。**填充**会覆盖整个输出区域，可能裁掉部分画面。 |
+| <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**黑色阈值** | 提高此值可检测深灰色的黑边。过高可能把暗部画面误认为黑边。 |
+| <a id="black-bars-zoom-detection-zoom-follow-changing-black-bars"></a><a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**跟随黑边变化** | **开启**时，如果播放过程中黑边再次出现，会重新裁剪，例如 IMAX 电影或过场动画。**关闭（默认）** 时，开头之后不会再把裁剪收紧。 |
+
+<a id="black-bars-zoom-detection-and-changing-aspect-ratios"></a>
+
+## 检测与变化的画面比例
+
+检测功能查找视频中已编码的黑边。它在开头进行测量，并可在前 30 秒内修正裁剪。此后只有在出现更多画面时才会放开裁剪，因此暗场景不会引起跳动。启用**跟随黑边变化**后，黑边再次出现时也会重新裁剪。
+
+在 16:9 屏幕上播放宽银幕电影时，**适应**保留完整画面，**填充**可能裁掉两侧。字幕保护可在屏幕边缘恢复检测到的文字。独立的字幕轨由播放器处理。
+
+---
+
+[← 图像缩放](ZH-Scaling.md) · [色彩调整 →](ZH-Color-Adjustment.md)

@@ -1,4 +1,4 @@
-[English](Using-the-menu.md) · **Deutsch**
+[English](Using-the-menu.md) · **Deutsch** · [中文](ZH-Using-the-menu.md)
 
 [Startseite](DE-Home.md) · [Menü bedienen](DE-Using-the-menu.md) · [Fehlerbehebung](DE-Troubleshooting.md)
 
@@ -21,9 +21,9 @@ Die Seiten sind **Allgemein, Verarbeitung, Skalierung, Farbe, HDR, Shader, Profi
 
 - **Suche.** Strg+F setzt den Fokus ins Suchfeld. Leere die Suche, um zur normalen Seitenansicht zurückzukehren.
 - **Zahlenfelder.** Tippe einen Wert ein oder benutze Minus und Plus. Enter, Tab oder das Verlassen des Felds übernimmt den Wert. Escape stellt den vorherigen Wert wieder her. Der zulässige Bereich steht neben der Einstellung.
-- **Zurücksetzen.** Der runde Pfeil setzt einen Wert zurück. Die Seitenaktion betrifft die aktuelle Seite. Beim Standardprofil betrifft das vollständige Zurücksetzen die gewählte Anzeige. In einem Inhaltsprofil entfernt es dessen Überschreibungen. Beim Shader betrifft es dessen Parameter.
+- **Zurücksetzen.** Der runde Pfeil setzt einen Wert zurück. Die Seitenaktion betrifft die aktuelle Seite. Bei Haupt betrifft das vollständige Zurücksetzen den gewählten Bildschirm. In einem Profil stellt es neutrale Einstellungen her. Beim Shader betrifft es dessen Parameter.
 - **Qualität.** Probiere Schnell, Standard oder Hohe Qualität. Die PC-Messung berücksichtigt die GPU, aktive Shader, adaptive Schärfung und Smooth Motion. Nach Änderungen zeigt die Auswahl Benutzerdefiniert. Eigene Werte bleiben beim Ausprobieren der Vorgaben abrufbar.
-- **Profile.** Die Auswahl neben Qualität legt fest, welches [Profil](DE-Profiles.md) du bearbeitest. Das Standardprofil gehört zur ausgewählten Anzeige. Ordnerprofile übernehmen Werte, die sie selbst nicht überschreiben.
+- **Profile.** Die Auswahl neben Qualität legt fest, welches [Profil](DE-Profiles.md) du bearbeitest. Haupt enthält die normalen Einstellungen des ausgewählten Bildschirms.
 - **Darstellung.** Unter **Allgemein > Darstellung** stellst du Design, Akzentfarbe, eigene Farben, Sprache und Sidebar ein. **Letzte Seite merken** stellt beim Öffnen auch Registerkarte und Scrollposition wieder her.
 - **Live-Vorschau.** Der Player bleibt bedienbar. OK übernimmt die Änderungen. Abbrechen stellt auch bearbeitete Profile wieder her. Beim Öffnen einer anderen Videodatei oder Schließen des Players schließt sich das Menü.
 - **Fenstergröße.** Du kannst das Menü vergrößern oder verkleinern. FrankyRenderer merkt sich die Größe.
@@ -40,7 +40,7 @@ Die Seiten sind **Allgemein, Verarbeitung, Skalierung, Farbe, HDR, Shader, Profi
 | Farbe | Bildregler und Kalibrierung |
 | HDR | Ausgabe, Spitzenerkennung, Tone Mapping, Gamut Mapping und Tonwertregler |
 | Shader | Shaderliste, Reihenfolge und Einstellungen je Shader |
-| Profile | Anzeigen, Ordnerregeln und Überschreibungen |
+| Profile | Haupt und Bildschirme, Profile für Ordner, Dateien und Videoarten, Einstellungsdatei |
 | Tastenkürzel | Tasten für Einstellungen und Renderer-Aktionen |
 
 ## Begriffe

@@ -1,4 +1,4 @@
-**English** · [Deutsch](DE-HDR-and-Color-Mapping.md)
+**English** · [Deutsch](DE-HDR-and-Color-Mapping.md) · [中文](ZH-HDR-and-Color-Mapping.md)
 
 [Home](Home.md) · [Using the menu](Using-the-menu.md) · [Sources](Sources.md)
 

@@ -1,4 +1,4 @@
-[English](Black-Bars-and-Zoom.md) · **Deutsch**
+[English](Black-Bars-and-Zoom.md) · **Deutsch** · [中文](ZH-Black-Bars-and-Zoom.md)
 
 [Startseite](DE-Home.md) · [Menü bedienen](DE-Using-the-menu.md) · [Quellen](DE-Sources.md)
 
@@ -27,7 +27,7 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | Du willst unten einen großen Balken für Untertitel statt zwei kleiner Balken. | [Vertikale Bildposition](#black-bars-zoom-detection-zoom-vertical-image-position) **Oben**. | Das Bild rückt an den oberen Rand. |
 | Dunkle Nachtszenen werden fälschlich abgeschnitten. | [Schwarzschwelle](#black-bars-zoom-detection-zoom-black-threshold) senken, etwa von 2 auf 1. | Sehr dunkle Bildteile sollen sichtbar bleiben. |
 | Dunkelgraue Balken werden nicht erkannt. | [Schwarzschwelle](#black-bars-zoom-detection-zoom-black-threshold) erhöhen, etwa auf 4. | Zu hoch hält dunkle Bildteile für Balken. |
-| Filme mit wechselndem Format, etwa IMAX-Szenen, springen ständig im Zoom. | [Erkennungsstabilisierung](#black-bars-zoom-detection-zoom-detection-stability-seconds) erhöhen, etwa auf 5 Sekunden. | Länger wirkt ruhiger, reagiert aber später auf einen echten Formatwechsel. |
+| IMAX-Filme: Nach einer bildfüllenden Szene kommen die Balken zurück und bleiben sichtbar. | [Wechselnden schwarzen Balken folgen](#black-bars-zoom-detection-zoom-follow-changing-black-bars) **Ein**. | Ein neues Format wird erst nach einigen Sekunden zugeschnitten, nicht sofort. |
 
 <a id="black-bars-zoom-detection-zoom"></a>
 
@@ -41,13 +41,13 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**Eingebrannte Untertitel schützen** | Bei **Ein** kann der Renderer erkannte eingebrannte Untertitel aus ausgeblendeten Balken wieder anzeigen. Bei **Aus** wird ausgeblendeter Text in diesen Balken nicht wieder eingeblendet. |
 | <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**Zoommodus** | Einpassen erhält den gesamten aktiven Inhalt. Ausfüllen bedeckt die Ausgabefläche und kann Bildinhalte abschneiden. |
 | <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**Schwarzschwelle** | Höher erkennt auch dunkelgraue Balken, kann aber dunkle Bildteile für Balken halten. |
-| <a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**Erkennungsstabilisierung (Sekunden)** | Länger wartet nach Änderungen des Ausschnitts ab. Kürzer reagiert schneller auf wechselnde Formate. |
+| <a id="black-bars-zoom-detection-zoom-follow-changing-black-bars"></a><a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**Wechselnden schwarzen Balken folgen** | **Ein** schneidet neu zu, wenn während des Videos wieder Balken erscheinen, etwa in IMAX-Filmen oder Zwischensequenzen. **Aus (Standard)** macht den Ausschnitt nach dem Start nie wieder enger. |
 
 <a id="black-bars-zoom-detection-and-changing-aspect-ratios"></a>
 
 ## Erkennung bei wechselnden Bildformaten
 
-Die Erkennung prüft Balken im Video selbst. Beim Wechsel vom Logo zum Hauptfilm wartet sie kurz, bevor sie neu zuschneidet. Die frühere Option **Zoom stabil halten** wurde entfernt.
+Die Erkennung prüft Balken im Video selbst. Sie misst am Anfang und kann den Ausschnitt in den ersten 30 Sekunden noch korrigieren. Danach öffnet er sich nur noch, wenn mehr Bild erscheint. Dunkle Szenen lösen so keine Sprünge aus. Mit **Wechselnden schwarzen Balken folgen** schneidet sie auch neu zu, wenn die Balken zurückkommen.
 
 Bei einem Breitbildfilm auf 16:9 behält **Einpassen** das ganze Bild. **Ausfüllen** kann links und rechts etwas abschneiden. Der Untertitelschutz kann erkannten Text am Bildschirmrand wieder einblenden. Separate Untertitelspuren laufen über den Player.
 

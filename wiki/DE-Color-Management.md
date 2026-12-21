@@ -1,4 +1,4 @@
-[English](Color-Management.md) · **Deutsch**
+[English](Color-Management.md) · **Deutsch** · [中文](ZH-Color-Management.md)
 
 [Startseite](DE-Home.md) · [Menü bedienen](DE-Using-the-menu.md) · [Quellen](DE-Sources.md)
 

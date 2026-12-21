@@ -1,8 +1,9 @@
-import { findResults, loadPages, loadWiki, readPage } from './search.js?v=5';
-import { renderMarkdown, resolveWikiLink } from './markdown.js?v=5';
+import { findResults, languageOf, loadPages, loadWiki, prefixes, readPage } from './search.js?v=6';
+import { renderMarkdown, resolveWikiLink } from './markdown.js?v=6';
 
 const translations = {
   de: {
+    name: 'Deutsch', tag: 'de',
     home: 'Startseite', chapters: 'Kapitel', sections: 'Auf dieser Seite', menu: 'Kapitel öffnen',
     skip: 'Zum Inhalt', language: 'Sprache', search: 'Wiki durchsuchen', submit: 'Suchen',
     searchResults: 'Suchergebnisse', returnToChapter: 'Zurück zum Kapitel',
@@ -16,6 +17,7 @@ const translations = {
     count: (shown, total) => shown < total ? `${shown} von ${total} Treffern` : `${total} Treffer`,
   },
   en: {
+    name: 'English', tag: 'en',
     home: 'Home', chapters: 'Chapters', sections: 'On this page', menu: 'Open chapters',
     skip: 'Skip to content', language: 'Language', search: 'Search the wiki', submit: 'Search',
     searchResults: 'Search results', returnToChapter: 'Back to chapter',
@@ -27,6 +29,20 @@ const translations = {
     menuGuide: 'Using the menu', filterGuide: 'Choosing a filter',
     groupNames: ['Getting started', 'Picture and playback', 'Setup and help'],
     count: (shown, total) => shown < total ? `${shown} of ${total} results` : `${total} ${total === 1 ? 'result' : 'results'}`,
+  },
+  zh: {
+    name: '中文', tag: 'zh-Hans',
+    home: '首页', chapters: '章节', sections: '本页内容', menu: '打开章节',
+    skip: '跳到正文', language: '语言', search: '搜索 Wiki', submit: '搜索',
+    searchResults: '搜索结果', returnToChapter: '返回章节',
+    loading: '正在加载 Wiki…', noMatches: '没有找到结果。',
+    loadError: '无法加载 Wiki。', pageError: '无法加载此章节。',
+    missing: '此章节不存在。', incomplete: '部分 Wiki 页面无法加载。',
+    retry: '重试', more: '显示更多结果', source: 'GitHub 上的源页面',
+    intro: '关于画质、HDR、缩放和播放的指南。',
+    menuGuide: '使用菜单', filterGuide: '选择滤镜',
+    groupNames: ['入门', '画面与播放', '设置与帮助'],
+    count: (shown, total) => shown < total ? `${shown} / ${total} 条结果` : `${total} 条结果`,
   },
 };
 const groups = [
@@ -61,18 +77,25 @@ let indexRequest;
 let limit = pageSize;
 
 function chapterId(id) {
-  return id.replace(/^DE-/, '');
+  return id.replace(/^(?:DE|ZH)-/, '');
 }
 
-function languageOf(id) {
-  return id.startsWith('DE-') ? 'de' : 'en';
+// Links without a language follow the browser; other languages get English.
+function browserLanguage() {
+  for (const tag of navigator.languages ?? [navigator.language]) {
+    const language = tag.slice(0, 2).toLowerCase();
+    if (Object.hasOwn(prefixes, language)) return language;
+  }
+  return 'en';
 }
 
 function readRoute() {
   const params = new URLSearchParams(location.search);
   const requested = params.get('page') || 'Home';
-  const language = requested.startsWith('DE-') || params.get('lang') !== 'en' ? 'de' : 'en';
-  const id = language === 'de' ? `DE-${chapterId(requested)}` : requested;
+  const chosen = params.get('lang');
+  const language = requested !== chapterId(requested) ? languageOf(requested)
+    : Object.hasOwn(prefixes, chosen ?? '') ? chosen : browserLanguage();
+  const id = prefixes[language] + chapterId(requested);
   let anchor = '';
   try { anchor = decodeURIComponent(location.hash.substring(1)); } catch { /* leave a malformed fragment empty */ }
   return { language, id, anchor };
@@ -80,9 +103,9 @@ function readRoute() {
 
 function routeHref(id, anchor = '') {
   const params = new URLSearchParams();
-  if (languageOf(id) === 'en') params.set('lang', 'en');
+  params.set('lang', languageOf(id));
   if (chapterId(id) !== 'Home') params.set('page', chapterId(id));
-  return `${appPath}${params.size ? `?${params}` : ''}${anchor ? `#${encodeURIComponent(anchor)}` : ''}`;
+  return `${appPath}?${params}${anchor ? `#${encodeURIComponent(anchor)}` : ''}`;
 }
 
 function element(tag, text, className) {
@@ -101,8 +124,8 @@ function routeLink(label, id, anchor = '') {
 
 function setLanguage() {
   const locale = translations[active.language];
-  document.documentElement.lang = active.language;
-  byId('home-link').href = routeHref(active.language === 'de' ? 'DE-Home' : 'Home');
+  document.documentElement.lang = locale.tag;
+  byId('home-link').href = routeHref(prefixes[active.language] + 'Home');
   byId('skip').textContent = locale.skip;
   byId('language').setAttribute('aria-label', locale.language);
   menu.setAttribute('aria-label', locale.menu);
@@ -116,17 +139,17 @@ function setLanguage() {
   retry.textContent = locale.retry;
   more.textContent = locale.more;
 
-  for (const language of ['de', 'en']) {
+  for (const language of Object.keys(prefixes)) {
     const link = byId(`lang-${language}`);
-    const target = (language === 'de' ? 'DE-' : '') + chapterId(active.id);
-    link.href = routeHref(pages.has(target) ? target : (language === 'de' ? 'DE-Home' : 'Home'), active.anchor);
+    const target = prefixes[language] + chapterId(active.id);
+    link.href = routeHref(pages.has(target) ? target : prefixes[language] + 'Home', active.anchor);
     if (language === active.language) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
 }
 
 function buildNavigation() {
-  const prefix = active.language === 'de' ? 'DE-' : '';
+  const prefix = prefixes[active.language];
   const available = [...pages.values()].filter(page => page.language === active.language);
   const assigned = new Set(groups.flat());
   const categories = [groups[0], groups[1], [...groups[2], ...available.map(page => chapterId(page.id)).filter(id => !assigned.has(id))]];
@@ -154,7 +177,7 @@ function buildNavigation() {
 
 function convertHome(doc, page) {
   const locale = translations[page.language];
-  const prefix = page.language === 'de' ? 'DE-' : '';
+  const prefix = prefixes[page.language];
   const hero = element('div', '', 'hero');
   const actions = element('div', '', 'hero-actions');
   actions.append(
@@ -163,7 +186,7 @@ function convertHome(doc, page) {
   );
   hero.append(element('h1', 'FrankyRenderer Wiki'), element('p', locale.intro), actions);
   const initial = doc.firstElementChild;
-  if (initial?.tagName === 'P' && /^(?:Welcome|Willkommen)/.test(initial.textContent)) initial.remove();
+  if (initial?.tagName === 'P' && /^(?:Welcome|Willkommen|欢迎)/.test(initial.textContent)) initial.remove();
   if (doc.firstElementChild?.tagName === 'P') doc.firstElementChild.className = 'home-intro';
 
   const table = doc.querySelector('table');
@@ -199,7 +222,7 @@ function renderChapter(page, source) {
 
   for (const table of doc.content.querySelectorAll('table')) {
     const wrapper = element('div', '', 'table-wrap');
-    if (['Einstellung', 'Setting'].includes(table.tHead?.rows[0]?.cells[0]?.textContent.trim())) {
+    if (['Einstellung', 'Setting', '设置'].includes(table.tHead?.rows[0]?.cells[0]?.textContent.trim())) {
       table.classList.add('settings-table');
     }
     table.replaceWith(wrapper);
@@ -213,7 +236,7 @@ function renderChapter(page, source) {
   article.replaceChildren(doc.content, footer);
   layout.classList.toggle('home', home);
   breadcrumb.hidden = home;
-  breadcrumb.replaceChildren(routeLink(translations[page.language].home, page.language === 'de' ? 'DE-Home' : 'Home'), document.createTextNode(' / ' + page.title));
+  breadcrumb.replaceChildren(routeLink(translations[page.language].home, prefixes[page.language] + 'Home'), document.createTextNode(' / ' + page.title));
   buildSectionList(home);
 }
 
@@ -318,11 +341,11 @@ function showResults() {
   status.textContent = [summary, warning].filter(Boolean).join(' ');
   for (const record of shown) {
     const item = element('li');
-    item.lang = record.page.language;
-    const language = record.page.language === 'de' ? 'Deutsch' : 'English';
+    const language = translations[record.page.language];
+    item.lang = language.tag;
     item.append(
       routeLink(record.title, record.page.id, record.anchor),
-      element('p', `${record.page.title} · ${language}`, 'meta'),
+      element('p', `${record.page.title} · ${language.name}`, 'meta'),
       element('p', record.excerpt),
     );
     results.append(item);

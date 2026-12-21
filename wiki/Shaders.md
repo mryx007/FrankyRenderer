@@ -1,4 +1,4 @@
-**English** · [Deutsch](DE-Shaders.md)
+**English** · [Deutsch](DE-Shaders.md) · [中文](ZH-Shaders.md)
 
 [Home](Home.md) · [Using the menu](Using-the-menu.md) · [Sources](Sources.md)
 
@@ -28,7 +28,6 @@ Bundled and custom shaders and the order they run in.
 - [ArtCNN C4F16](#shaders-artcnn-c4f16)
 - [CuNNy 2x12 DS](#shaders-cunny-2x12-ds)
 - [SSimDownscaler](#shaders-ssimdownscaler)
-- [SSimDownscaler_AR](#shaders-ssimdownscaler-ar)
 - [DPID](#shaders-dpid)
 - [RAVU Zoom R3](#shaders-ravu-zoom-r3)
 - [RAVU Zoom AR R3](#shaders-ravu-zoom-ar-r3)
@@ -412,17 +411,12 @@ Uses local image detail when reducing size. Try Mitchell as a starting point. Ov
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**Oversharp (THR)** | Adjusts the oversharpening-related term in the structural correction and the threshold used by its debug view. It is not a generic noise threshold. |
+| <a id="shaders-ssimdownscaler-anti-ringing-ar"></a><a id="shaders-ssimdownscaler-ar"></a>**Anti-Ringing (AR)** | **On (default)** limits halos at hard edges. The strength follows [Global Anti-Ringing](Scaling.md#scaling-filters-global-anti-ringing). |
 | <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Debug View (DEBUG)** | **On** shows the correction in red and blue for diagnostics. **Off** shows the normally scaled video. |
 
 <a id="shaders-ssimdownscaler-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
-
-<a id="shaders-ssimdownscaler-ar"></a>
-
-## SSimDownscaler_AR
-
-This bundled SSimDownscaler variant reduces halos at hard edges. Its edge protection uses [Global Anti-Ringing](Scaling.md#scaling-filters-global-anti-ringing). **Oversharp (THR)** adds sharpening. Compare at the same output size.
 
 <a id="shaders-dpid"></a>
 

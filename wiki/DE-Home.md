@@ -1,4 +1,4 @@
-[English](Home.md) · **Deutsch**
+[English](Home.md) · **Deutsch** · [中文](ZH-Home.md)
 
 Willkommen im **FrankyRenderer-Einstellungsleitfaden**.
 
@@ -27,7 +27,7 @@ Stand **18. November 2026**. Die Anleitung orientiert sich am Entwicklungsstand.
 - Mit der [vertikalen Bildposition](DE-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-vertical-image-position) rückst du das Bild an den oberen oder unteren Rand. Erkannte eingebrannte Untertitel können bei aktivem Schutz in abgeschnittenen Balken sichtbar bleiben.
 - [Dolby Vision verwenden](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-use-dolby-vision) spielt Profile 7 und 8 bei **Aus** über die HDR10- oder HLG-Basisschicht ab.
 - [LUT aus dem Videoordner](DE-Color-Management.md#color-management-3d-lut-lut-from-video-folder) wählt passend zum Video eine .cube-Datei.
-- [Darstellung und Statistik](DE-General.md#general-themes), [automatische Shader-Reihenfolge und SSimDownscaler_AR](DE-Shaders.md#shaders-chain-controls-automatic-order), [Sicherung der Einstellungen](DE-Profiles.md#einstellungen-sichern-und-wiederherstellen) und [Strg+J-Anzeigen](DE-Troubleshooting.md#renderzeit-und-bildaussetzer) sind ebenfalls aktualisiert.
+- [Darstellung und Statistik](DE-General.md#general-themes), [automatische Shader-Reihenfolge](DE-Shaders.md#shaders-chain-controls-automatic-order), [Sicherung der Einstellungen](DE-Profiles.md#einstellungen-sichern-und-wiederherstellen) und [Strg+J-Anzeigen](DE-Troubleshooting.md#renderzeit-und-bildaussetzer) sind ebenfalls aktualisiert.
 
 Ändere eine Einstellung nach der anderen. Vergleiche dieselbe Szene und prüfe mit **Strg+J**, welche Verarbeitung läuft.
 

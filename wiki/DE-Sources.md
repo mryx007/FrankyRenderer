@@ -1,4 +1,4 @@
-[English](Sources.md) · **Deutsch**
+[English](Sources.md) · **Deutsch** · [中文](ZH-Sources.md)
 
 [Startseite](DE-Home.md) · [Menü bedienen](DE-Using-the-menu.md) · [Fehlerbehebung](DE-Troubleshooting.md)
 

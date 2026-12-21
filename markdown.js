@@ -1,5 +1,5 @@
 import MarkdownIt from './vendor/markdown-it-15.0.3.min.mjs';
-import { headingSlug, wikiUrl } from './search.js?v=5';
+import { headingSlug, wikiUrl } from './search.js?v=6';
 
 const markdown = new MarkdownIt({ html: true });
 const expectedTag = /<\/?(?:details|summary)>|<a id="([\p{L}\p{N}_-]+)">|<\/a>/gu;
@@ -31,7 +31,7 @@ markdown.renderer.rules.heading_open = (tokens, index, options, env, renderer) =
 export function renderMarkdown(source) {
   const content = source.trim()
     .replace(/^(?:\[English\]|\*\*English\*\*)[^\n]*\n+/, '')
-    .replace(/^\[(?:Home|Startseite)\]\([^)]+\) · \[(?:Using the menu|Menü bedienen)\][^\n]*\n+/, '');
+    .replace(/^\[(?:Home|Startseite|首页)\]\([^)]+\) · \[(?:Using the menu|Menü bedienen|使用菜单)\][^\n]*\n+/, '');
   return markdown.render(content, { slugs: new Map() });
 }
 

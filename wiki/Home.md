@@ -1,4 +1,4 @@
-**English** · [Deutsch](DE-Home.md)
+**English** · [Deutsch](DE-Home.md) · [中文](ZH-Home.md)
 
 Welcome to the **FrankyRenderer settings guide**.
 
@@ -18,7 +18,7 @@ This guide was reviewed against the current development menu on **18 November 20
 | [Color Management](Color-Management.md) | Color: Calibration, ICC and 3D LUTs |
 | [HDR and Color Mapping](HDR-and-Color-Mapping.md) | HDR output, Dolby Vision and [which tone mapping curve to use](HDR-and-Color-Mapping.md#choosing-a-tone-mapping-function) |
 | [Shaders](Shaders.md) | Shaders: automatic or manual order, bundled shaders and custom files |
-| [Profiles](Profiles.md) | Profiles: display baselines, folder matching and overrides |
+| [Profiles](Profiles.md) | Profiles: Main, displays and profiles for folders, files and video types |
 | [Shortcuts](Shortcuts.md) | Shortcuts: settings and renderer actions |
 | [Troubleshooting](Troubleshooting.md) | Statistics, RTX failures and diagnostic reports |
 
@@ -27,7 +27,7 @@ This guide was reviewed against the current development menu on **18 November 20
 - [Vertical Image Position](Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-vertical-image-position) aligns the active picture and keeps detected burned-in subtitles visible in cropped bars with subtitle protection enabled.
 - [Use Dolby Vision](HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-use-dolby-vision) uses the HDR10 or HLG base layer of Profiles 7 and 8 when set to **Off**.
 - [LUT from Video Folder](Color-Management.md#color-management-3d-lut-lut-from-video-folder) selects a .cube file alongside the video.
-- [Appearance and statistics](General.md#general-themes), [shader order and SSimDownscaler_AR](Shaders.md#shaders-chain-controls-automatic-order), [settings backups](Profiles.md#settings-backup-and-restore) and [Ctrl+J timing](Troubleshooting.md#rendering-time-and-drops) have updated instructions.
+- [Appearance and statistics](General.md#general-themes), [shader order](Shaders.md#shaders-chain-controls-automatic-order), [settings backups](Profiles.md#settings-backup-and-restore) and [Ctrl+J timing](Troubleshooting.md#rendering-time-and-drops) have updated instructions.
 
 Change one setting at a time on the selected display and profile. Compare the same scene and press **Ctrl+J** to see what processing is active.
 

@@ -3,6 +3,13 @@ const sourceUrl = new URL('./wiki/', import.meta.url);
 const anchorPattern = /<a id="([\p{L}\p{N}_-]+)"><\/a>/gu;
 const sources = new Map();
 
+// The page prefix of each language; English pages have none.
+export const prefixes = { de: 'DE-', zh: 'ZH-', en: '' };
+
+export function languageOf(id) {
+  return id.startsWith('DE-') ? 'de' : id.startsWith('ZH-') ? 'zh' : 'en';
+}
+
 export function pagesFromSidebar(markdown) {
   const pages = new Map();
   for (const line of markdown.split(/\r?\n/)) {
@@ -10,7 +17,7 @@ export function pagesFromSidebar(markdown) {
     for (const [, title, href] of line.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
       const id = href.startsWith(wikiUrl) ? href.slice(wikiUrl.length) : href.endsWith('.md') ? href.slice(0, -3) : '';
       if (!/^[\w-]+$/.test(id)) continue;
-      pages.set(id, { id, title, language: id.startsWith('DE-') ? 'de' : 'en' });
+      pages.set(id, { id, title, language: languageOf(id) });
     }
   }
   return [...pages.values()];
@@ -73,7 +80,7 @@ export function indexPage(page, markdown) {
       current = section;
     } else if (!bare.startsWith('<') && !/^(- )?\[.*?\]\(#/.test(bare) && !bare.startsWith('[')) {
       const text = plain(bare);
-      if (text && !['On this page', 'Auf dieser Seite'].includes(text)) current.lines.push(text);
+      if (text && !['On this page', 'Auf dieser Seite', '本页内容'].includes(text)) current.lines.push(text);
     }
   }
   return records.filter(record => record.lines.length).map(record => ({ ...record, page }));
@@ -123,17 +130,28 @@ function excerpt(line, terms) {
   return `${start ? '…' : ''}${line.slice(start, end).trim()}${end < line.length ? '…' : ''}`;
 }
 
+// Chinese has no spaces between words. A longer Chinese term also matches when
+// at least half of its character pairs occur, so word order does not matter.
+function splitTerm(term) {
+  if (!/^\p{Script=Han}{3,}$/u.test(term)) return [term];
+  return [...term].slice(1).map((character, i) => [...term][i] + character);
+}
+
 export function findResults(records, query, language) {
   const phrase = normalized(query.trim()).replace(/\s+/g, ' ');
   if (!phrase) return [];
-  const terms = phrase.split(' ');
+  const groups = phrase.split(' ')
+    .flatMap(term => term.match(/\p{Script=Han}+|[^\p{Script=Han}]+/gu))
+    .map(splitTerm);
+  const terms = groups.flat();
   const matches = [];
   for (const record of records) {
     if (record.page.language !== language) continue;
     const title = normalized(record.title);
     const page = normalized(record.page.title);
     const lines = record.lines.map(normalized);
-    if (!terms.every(term => title.includes(term) || page.includes(term) || lines.some(line => line.includes(term)))) continue;
+    const found = term => title.includes(term) || page.includes(term) || lines.some(line => line.includes(term));
+    if (!groups.every(group => group.filter(found).length * 2 >= group.length)) continue;
 
     let index = 0;
     let best = -1;
