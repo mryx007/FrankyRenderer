@@ -42,6 +42,10 @@ BESIDE_BUILD = [
     CHANGELOG,
     ("spam guard", [PYTHON, ".github/scripts/test_spam_guard.py"]),
     ("comment check", [PYTHON, "src/Tools/test_check_comments.py"]),
+    # Not in the GitHub checks: it opens the settings window.
+    ("menu test", [PYTHON, "-c", "import subprocess as s, sys; sys.exit("
+                   "s.call(['cmd', '/c', r'src\\Tests\\build_direct2d_tests.cmd', 'build'])"
+                   " or s.call([sys.executable, 'src/Tests/run_tests.py', '--direct2d-model']))"]),
     ("workflow YAML", [PYTHON, "-c", "import pathlib,yaml; [yaml.safe_load(p.read_text(encoding='utf-8')) "
                                      "for p in pathlib.Path('.github').rglob('*.yml')]"]),
 ]
