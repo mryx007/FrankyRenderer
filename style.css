@@ -275,6 +275,5 @@ article .article-source { padding-top: 1.1rem; font-size: .85rem; margin-top: 1.
   .card .card-title { font-size: .86rem; }
 }
 
-/* Chinese: no tightened headings; setting names stand out inside table text. */
+/* Chinese: no tightened headings. */
 :lang(zh) :is(h1, h2, h3) { letter-spacing: 0; }
-:lang(zh) td strong { font-weight: 650; }
