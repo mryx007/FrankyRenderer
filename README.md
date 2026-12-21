@@ -2,7 +2,7 @@
 
 **A video renderer for Windows 11 x64, powered by libplacebo and Direct3D 11.** 
 
-Works with MPC-BE, MPC-HC and PotPlayer.
+Works with **MPC-BE, MPC-HC and PotPlayer.**
 
 After years of using madVR, I wanted to build my own renderer. I used libplacebo for scaling, HDR tone mapping and color management and reused a few pieces of code from MPC Video Renderer. I named it Franky after Frankenstein, who also built something new from existing parts.
 
