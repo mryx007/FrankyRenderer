@@ -745,7 +745,8 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             s,
             L"HDR Mode",
             &s.hdrMode,
-            {{1, L"Passthrough HDR to Display"}, {3, L"Tone Map HDR to Display Peak"}, {2, L"Tone Map HDR to SDR"}});
+            {{1, L"Passthrough HDR to Display"}, {3, L"Tone Map HDR to Display Peak"}, {2, L"Tone Map HDR to SDR"}},
+            L"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the display directly; colours are right only in fullscreen.");
         mode.set = [&s](float v)
         {
             s.hdrMode = int(v);

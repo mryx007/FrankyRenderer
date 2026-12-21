@@ -2011,6 +2011,10 @@ msgid "HDR Mode"
 msgstr "Režim HDR"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
+msgid "Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the display directly; colours are right only in fullscreen."
+msgstr "„Předat HDR přímo displeji“ používá HDR systému Windows, když je zapnuté. Jinak grafické karty NVIDIA přepnou displej přímo; barvy jsou pak správné jen na celé obrazovce."
+
+#. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
 "Pass HDR to the display; keep HDR but roll off highlights above the "
 "display's peak, for screens without own tone mapping; or tone map to SDR."

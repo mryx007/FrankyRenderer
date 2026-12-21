@@ -1735,7 +1735,7 @@ msgid "HDR Mode"
 msgstr ""
 
 #. Setting description (HDR > HDR Output > HDR Mode)
-msgid "Pass HDR to the display; keep HDR but roll off highlights above the display's peak, for screens without own tone mapping; or tone map to SDR."
+msgid "Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the display directly; colours are right only in fullscreen."
 msgstr ""
 
 #. Choice (HDR > HDR Output > HDR Mode)
