@@ -2,7 +2,7 @@
 
 Welcome to the **FrankyRenderer settings guide**.
 
-This guide was reviewed against the current development menu on **21 December 2026**. Recent additions are available in [Nightly builds](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest); an older stable release may have fewer settings. Source links target the development tree and can advance after this review.
+As of **21 December 2026**. This guide follows the development version. Newer options are available in the [Nightly builds](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest).
 
 [Using the menu](Using-the-menu.md) shows where to find settings and how to reset them.
 
