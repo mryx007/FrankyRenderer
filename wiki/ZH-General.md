@@ -66,6 +66,7 @@ Ctrl+J 统计信息和图像分析直接显示在视频上方。
 | 设置 | 作用 |
 | --- | --- |
 | <a id="general-image-analysis-image-analysis"></a>**图像分析** | **开启**时在视频上显示波形、直方图或伪彩色等分析图层。**关闭**时隐藏这些图层。 |
+| <a id="general-image-analysis-statistics-over-top-bar"></a>**统计信息覆盖顶部黑边** | Ctrl+J 可以从画面上方的黑边内、窗口顶部开始显示。默认关闭，此时统计信息从画面内开始。 |
 | <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**统计信息覆盖底部黑边** | Ctrl+J 可以向下延伸到画面下方的黑边上。默认开启。关闭时统计信息保持在画面内；行数较多时，宽银幕电影上的文字会变小。文字大小自动调整。 |
 
 <a id="general-background-transparency"></a>

@@ -25,4 +25,4 @@ Choose a different combination if the player already uses that key. Test with th
 
 ## Renderer actions
 
-These shortcuts open statistics, switch off all shaders, select the next quality preset or content profile, reset picture controls or reset statistics.
+These shortcuts open statistics, open the settings while a video plays (**Open Settings**), switch off all shaders, select the next quality preset or content profile, reset picture controls or reset statistics.

@@ -57,7 +57,7 @@
 | 滤镜 | 大致开销 | 说明 |
 | --- | --- | --- |
 | nearest、bilinear、box、oversample、hermite、bicubic、gaussian | 极低到低 | 播放吃力时，请对比这些滤镜。 |
-| catmull_rom、mitchell、lanczos | 中等 | 追求细节时，请对比这些滤镜。 |
+| catmull_rom、mitchell、spline36、lanczos、spline64、lanczos4 | 中等 | 追求细节时，请对比这些滤镜。 |
 | ewa_lanczos、ewa_lanczossharp | 高 | 请在较大的视频区域下检查渲染时间。 |
 | ewa_lanczos4sharpest | 极高 | 此表中要求最高的滤镜。 |
 | auto、none、custom | 取决于实际方法 | 开销由实际运行的滤镜决定。 |
@@ -85,7 +85,7 @@
 <details>
 <summary>custom：构建自己的滤镜</summary>
 
-custom 是一种编辑模式，并不意味着算法更好。请从熟悉的预设开始，每次更改一个受支持的参数。
+custom 是一种编辑模式，并不意味着算法更好。请从熟悉的预设开始，每次更改一个受支持的参数。请通过[自定义滤镜](#scaling-custom-image-upscaler)中的**启用自定义设置**开启它，而不是在滤镜列表中选择。
 
 </details>
 
@@ -135,6 +135,20 @@ custom 是一种编辑模式，并不意味着算法更好。请从熟悉的预�
 <summary>lanczos：适合细节丰富画面的基准</summary>
 
 对照片类内容，是手动对比的实用首选。**例如：** 将包含头发、砖墙和明亮窗户的 1080p 场景放大到 4K 视频区域。
+
+</details>
+
+<details>
+<summary>spline36、spline64：lanczos 之外的锐利选择</summary>
+
+两者都可用于放大和缩小。spline36 使用 3 抽头；spline64 使用 4 抽头，更锐利，也更慢。**例如：** 在头发和细线上对比 spline36 与 lanczos，并留意光晕。
+
+</details>
+
+<details>
+<summary>lanczos4：4 抽头的 lanczos</summary>
+
+比 lanczos（3 抽头）参考更多像素。细节可能更锐利，但边缘的光晕也可能更多，GPU 开销更高。**例如：** 在深色背景的白色文字上对比两者。
 
 </details>
 

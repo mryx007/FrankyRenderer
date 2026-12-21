@@ -291,6 +291,7 @@ Verstärkt lokale Details. Prüfe Textur und zusätzliche Säume.
 | <a id="shaders-guided-detail-enhance-regularization-eps"></a>**Regularisierung (EPS)** | Höher glättet die Basis stärker. Dadurch ändert sich, welche feinen Strukturen als Details hervorgehoben werden. |
 | <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**Unterabtastung (SUBSAM)** | Höher rechnet mit weniger Abtastpunkten. Das spart GPU-Zeit, kann aber feine Details ungenauer erfassen. |
 | <a id="shaders-guided-detail-enhance-strength-str"></a>**Stärke (STR)** | Höher hebt Texturen stärker hervor. Rauschen und Säume können ebenfalls deutlicher werden. |
+| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**Säumeschutz (HALO_GUARD)** | Begrenzt die Wirkung neben harten Kanten, damit glatte Flächen dort keine hellen oder dunklen Säume bekommen. 1 ist voller Schutz und der Standard, 0 schaltet ihn aus. |
 
 <a id="shaders-guided-detail-enhance-chain-position"></a>
 
@@ -315,6 +316,7 @@ Verstärkt lokalen Kontrast. Schatten und Lichter haben eigene Stärkeregler.
 | <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | Bestimmt, in welchen dunklen Tönen die Maske den Clarity-Effekt abschwächt. |
 | <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | Bestimmt, in welchen hellen Tönen die Maske den Clarity-Effekt abschwächt. |
 | <a id="shaders-clarity-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Zeigt die herausgearbeiteten Details oder die Schutzmaske. 0 zeigt das normale Bild. |
+| <a id="shaders-clarity-halo-guard-halo-guard"></a>**Säumeschutz (HALO_GUARD)** | Begrenzt die Wirkung neben harten Kanten, damit glatte Flächen dort keine hellen oder dunklen Säume bekommen. 1 ist voller Schutz und der Standard, 0 schaltet ihn aus. |
 
 <a id="shaders-clarity-chain-position"></a>
 

@@ -4,7 +4,7 @@
 
 ## 核对范围
 
-于 **2026 年 11 月 18 日**对照开发版的设置模型、菜单和实现进行核对。已安装的着色器、显示器和配置文件会影响显示哪些选项。[Nightly 更新日志](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/docs/nightly-changelog.md)记录各版本之间的变化。
+于 **2026 年 12 月 21 日**对照开发版的设置模型、菜单和实现进行核对。已安装的着色器、显示器和配置文件会影响显示哪些选项。[Nightly 更新日志](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/docs/nightly-changelog.md)记录各版本之间的变化。
 
 ## 实现参考
 

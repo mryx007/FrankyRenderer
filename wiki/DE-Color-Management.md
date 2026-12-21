@@ -9,6 +9,7 @@
 - [Typische Situationen](#color-management-examples)
 - [ICC-Profil](#color-management-icc-profile)
 - [3D-LUT](#color-management-3d-lut)
+- [HDR-3D-LUT](#color-management-hdr-3d-lut)
 - [Bildschirm](#color-management-display)
 
 <a id="color-management-examples"></a>
@@ -51,6 +52,17 @@ Eine 3D-LUT ersetzt Eingabefarben durch andere Farben. Bei **LUT aus dem Videoor
 | <a id="color-management-3d-lut-enable-3d-lut"></a>**3D-LUT aktivieren** | Bei **Ein** wirkt die 3D-LUT an der Stelle, die der LUT-Typ festlegt. Bei **Aus** bleibt die 3D-LUT wirkungslos. |
 | <a id="color-management-3d-lut-lut-type"></a>**LUT-Typ** | Standard behält die SDR-Kalibrier-LUT. Normalisiert nutzt lineares RGB; Konvertierung ersetzt Farbumrechnung, Tone Mapping und ICC. Muss zur LUT passen. |
 | <a id="color-management-3d-lut-lut-from-video-folder"></a>**LUT aus dem Videoordner** | Bei **Ein** sucht FrankyRenderer neben dem Video zuerst eine gleichnamige .cube-Datei, sonst eine einzelne .cube-Datei im Ordner. Bei **Aus** oder ohne eindeutigen Treffer gilt die gewählte LUT-Datei. **3D-LUT aktivieren** muss eingeschaltet sein. |
+
+<a id="color-management-hdr-3d-lut"></a>
+
+## HDR-3D-LUT
+
+Diese LUT gilt, wenn FrankyRenderer HDR ausgibt, zum Beispiel zum Kalibrieren eines HDR-Bildschirms.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="color-management-hdr-3d-lut-hdr-lut-file"></a>**HDR-LUT-Datei** | Wählt eine 3D-LUT im Format .cube für die HDR-Ausgabe. Sie muss für ein PQ-BT.2020-Signal gemacht sein; eine LUT für SDR passt hier nicht. |
+| <a id="color-management-hdr-3d-lut-enable-hdr-3d-lut"></a>**HDR-3D-LUT aktivieren** | Für Windows-HDR-Ausgabe: Bei **Ein** wirkt die HDR-LUT auf das fertige PQ-BT.2020-Signal. Auf SDR-Ausgabe hat sie keinen Einfluss. Für SDR ist die [3D-LUT](#color-management-3d-lut) oben zuständig. |
 
 <a id="color-management-display"></a>
 

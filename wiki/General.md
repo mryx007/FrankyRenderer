@@ -66,6 +66,7 @@ The Ctrl+J statistics and image analysis appear directly over the video.
 | Setting | What it does |
 | --- | --- |
 | <a id="general-image-analysis-image-analysis"></a>**Image Analysis** | **On** shows analysis overlays such as a waveform, histogram or false color over the video. **Off** hides the analysis overlay. |
+| <a id="general-image-analysis-statistics-over-top-bar"></a>**Statistics Over Top Bar** | Ctrl+J may start in the black bar above the picture, at the top of the window. Off by default, so the statistics start inside the picture. |
 | <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistics Over Bottom Bar** | Ctrl+J may reach down over the black bar below the picture. On by default. Off keeps the statistics inside the picture; with many rows the text then gets smaller on wide movies. The text size is automatic. |
 
 <a id="general-background-transparency"></a>

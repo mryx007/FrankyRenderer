@@ -291,6 +291,7 @@
 | <a id="shaders-guided-detail-enhance-regularization-eps"></a>**正则化 (EPS)** | 控制基础层跟随局部边缘的程度。正则化越大，基础层越平滑，对微小变化越不敏感，提取的细节也随之改变。 |
 | <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**子采样 (SUBSAM)** | 改变引导滤波计算中的子采样。数值越高，部分计算的工作量越小，但空间精度也越低。 |
 | <a id="shaders-guided-detail-enhance-strength-str"></a>**强度 (STR)** | 控制将多少提取的细节加回画面。数值越高，纹理、噪点和光晕可能一起被突出。 |
+| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**光晕抑制 (HALO_GUARD)** | 限制硬边缘旁边的效果，避免旁边的平坦区域出现亮或暗的光晕。1 为完全抑制，也是默认值；0 为关闭。 |
 
 <a id="shaders-guided-detail-enhance-chain-position"></a>
 
@@ -315,6 +316,7 @@
 | <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | 暗部的色调保护边界，采用着色器的 0–255 刻度。遮罩以此边界为准，使暗部的效果逐渐减弱。 |
 | <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | 亮部的色调保护边界。接近亮端的数值以此边界为准，效果逐渐减弱。 |
 | <a id="shaders-clarity-debug-view-debug"></a>**调试视图 (DEBUG)** | 0 为正常画面，1 为提取的清晰度细节中间结果，2 为保护遮罩。在这些模式下出现灰色或异常画面属于正常现象。 |
+| <a id="shaders-clarity-halo-guard-halo-guard"></a>**光晕抑制 (HALO_GUARD)** | 限制硬边缘旁边的效果，避免旁边的平坦区域出现亮或暗的光晕。1 为完全抑制，也是默认值；0 为关闭。 |
 
 <a id="shaders-clarity-chain-position"></a>
 

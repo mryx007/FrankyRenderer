@@ -66,6 +66,7 @@ Die Strg+J-Statistik und die Bildanalyse erscheinen direkt im Video.
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="general-image-analysis-image-analysis"></a>**Bildanalyse** | Bei **Ein** zeigt die Bildanalyse Messbilder wie Wellenform, Histogramm oder Falschfarben über dem Video. **Aus** blendet diese Anzeige aus. |
+| <a id="general-image-analysis-statistics-over-top-bar"></a>**Statistik über oberem Balken** | Strg+J darf im schwarzen Balken über dem Bild beginnen, ganz oben im Fenster. Standardmäßig aus, die Statistik beginnt dann im Bild. |
 | <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistik über unterem Balken** | Ctrl+J darf nach unten über den schwarzen Balken unter dem Bild reichen. Standardmäßig ein. Aus hält die Statistik im Bild; bei vielen Zeilen wird die Schrift bei breiten Filmen dann kleiner. Die Schriftgröße ist automatisch. |
 
 <a id="general-background-transparency"></a>

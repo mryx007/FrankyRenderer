@@ -291,6 +291,7 @@ Brings out local detail. Watch for changes to textures and outlines.
 | <a id="shaders-guided-detail-enhance-regularization-eps"></a>**Regularization (EPS)** | Controls how strongly the guided base follows local edges. A larger regularization makes the base smoother and less responsive to small variations, changing the extracted detail. |
 | <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**Subsampling (SUBSAM)** | Changes the subsampling used in the guided-filter computation. Higher values trade spatial precision for less work in parts of the calculation. |
 | <a id="shaders-guided-detail-enhance-strength-str"></a>**Strength (STR)** | Controls how much extracted detail is added back. Higher values can emphasize texture, noise and halos together. |
+| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**Halo Guard (HALO_GUARD)** | Limits the effect beside hard edges, so that flat areas next to them get no bright or dark halos. 1 is full protection and the default, 0 turns it off. |
 
 <a id="shaders-guided-detail-enhance-chain-position"></a>
 
@@ -315,6 +316,7 @@ Enhances local contrast. Shadows and highlights have separate strength controls.
 | <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | Dark-side tonal-protection boundary in the shader’s 0–255 convention. The mask fades the effect in dark values relative to this boundary. |
 | <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | Light-side tonal-protection boundary. Values toward the bright end receive a faded effect relative to this boundary. |
 | <a id="shaders-clarity-debug-view-debug"></a>**Debug View (DEBUG)** | Selects 0 for the normal picture, 1 for the extracted clarity/detail intermediate, or 2 for the protection mask. A gray or unusual image in these modes is expected. |
+| <a id="shaders-clarity-halo-guard-halo-guard"></a>**Halo Guard (HALO_GUARD)** | Limits the effect beside hard edges, so that flat areas next to them get no bright or dark halos. 1 is full protection and the default, 0 turns it off. |
 
 <a id="shaders-clarity-chain-position"></a>
 

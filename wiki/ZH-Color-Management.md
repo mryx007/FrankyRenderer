@@ -9,6 +9,7 @@
 - [常见场景](#color-management-examples)
 - [ICC 色彩配置](#color-management-icc-profile)
 - [3D LUT](#color-management-3d-lut)
+- [HDR 3D LUT](#color-management-hdr-3d-lut)
 - [显示](#color-management-display)
 
 <a id="color-management-examples"></a>
@@ -51,6 +52,17 @@ ICC 色彩配置描述显示器如何再现颜色。如果多个校正同时处�
 | <a id="color-management-3d-lut-enable-3d-lut"></a>**启用 3D LUT** | **开启**时在“LUT 类型”指定的阶段应用 3D LUT。**关闭**时跳过 3D LUT。 |
 | <a id="color-management-3d-lut-lut-type"></a>**LUT 类型** | 决定 LUT 在哪个阶段、以哪种 RGB 表示方式应用。“默认 (SDR 校准)”使用 FrankyRenderer 常规的输出校准位置。 |
 | <a id="color-management-3d-lut-lut-from-video-folder"></a>**使用视频文件夹中的 LUT** | **开启**时先查找视频旁边同名的 .cube 文件，再查找文件夹中唯一的 .cube 文件。**关闭**或没有明确匹配时，使用所选的 LUT 文件。必须开启**启用 3D LUT**。 |
+
+<a id="color-management-hdr-3d-lut"></a>
+
+## HDR 3D LUT
+
+FrankyRenderer 输出 HDR 时使用此 LUT，例如用于校准 HDR 显示器。
+
+| 设置 | 作用 |
+| --- | --- |
+| <a id="color-management-hdr-3d-lut-hdr-lut-file"></a>**HDR LUT 文件** | 为 HDR 输出选择 .cube 格式的 3D LUT。该 LUT 必须针对 PQ BT.2020 信号制作；用于 SDR 的 LUT 在这里不适用。 |
+| <a id="color-management-hdr-3d-lut-enable-hdr-3d-lut"></a>**启用 HDR 3D LUT** | 用于 Windows HDR 输出：**开启**时将 HDR LUT 应用于最终的 PQ BT.2020 信号。对 SDR 输出没有影响。SDR 请使用上方的 [3D LUT](#color-management-3d-lut)。 |
 
 <a id="color-management-display"></a>
 

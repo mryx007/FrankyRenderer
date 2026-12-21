@@ -4,7 +4,7 @@
 
 ## Stand der Anleitung
 
-Die Anleitung wurde am **18. November 2026** mit dem Einstellungsmodell, dem Menü und der Implementierung abgeglichen. Die angezeigten Optionen hängen von Profilen, Anzeigen und installierten Shadern ab. Die deutschen Bezeichnungen stammen, soweit vorhanden, aus der [deutschen Menüübersetzung](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/translations/de.po). Änderungen zwischen Builds stehen im [Nightly-Changelog](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/docs/nightly-changelog.md).
+Die Anleitung wurde am **21. Dezember 2026** mit dem Einstellungsmodell, dem Menü und der Implementierung abgeglichen. Die angezeigten Optionen hängen von Profilen, Anzeigen und installierten Shadern ab. Die deutschen Bezeichnungen stammen, soweit vorhanden, aus der [deutschen Menüübersetzung](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/translations/de.po). Änderungen zwischen Builds stehen im [Nightly-Changelog](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/docs/nightly-changelog.md).
 
 ## Implementierung
 

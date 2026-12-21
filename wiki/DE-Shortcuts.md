@@ -25,4 +25,4 @@ Verwende eine andere Kombination, wenn der Player dieselbe Taste bereits belegt.
 
 ## Renderer-Aktionen
 
-In dieser Gruppe findest du Kürzel für die Statistik, das Ausschalten aller Shader, das nächste Qualitäts- oder Inhaltsprofil, das Zurücksetzen der Bildregler und das Zurücksetzen der Statistik.
+In dieser Gruppe findest du Kürzel für die Statistik, das Öffnen der Einstellungen während der Wiedergabe (**Einstellungen öffnen**), das Ausschalten aller Shader, das nächste Qualitäts- oder Inhaltsprofil, das Zurücksetzen der Bildregler und das Zurücksetzen der Statistik.

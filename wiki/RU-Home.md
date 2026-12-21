@@ -2,7 +2,7 @@
 
 Добро пожаловать в **руководство по настройкам FrankyRenderer**.
 
-Руководство сверено с меню версии для разработки от **18 ноября 2026 года**. Новые функции доступны в [сборках Nightly](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest); в более старой стабильной версии настроек может быть меньше. Ссылки на исходный код ведут в ветку разработки, и она могла измениться после этой сверки.
+Руководство сверено с меню версии для разработки от **21 декабря 2026 года**. Новые функции доступны в [сборках Nightly](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest); в более старой стабильной версии настроек может быть меньше. Ссылки на исходный код ведут в ветку разработки, и она могла измениться после этой сверки.
 
 На странице [«Работа с меню»](RU-Using-the-menu.md) показано, где искать настройки и как их сбрасывать.
 
@@ -24,6 +24,7 @@
 
 ## Последние изменения
 
+- Новое: [HDR 3D LUT](RU-Color-Management.md#color-management-hdr-3d-lut), [Статистика поверх верхней полосы](RU-General.md#general-image-analysis-statistics-over-top-bar), фильтры spline36, spline64 и lanczos4 в разделе [Масштабирование](RU-Scaling.md#scaling-filters) и [сочетание клавиш](RU-Shortcuts.md) для открытия настроек.
 - [Вертикальное положение изображения](RU-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-vertical-image-position) выравнивает активное изображение и при включённой защите субтитров оставляет найденные вшитые субтитры видимыми в обрезанных полосах.
 - [Использовать Dolby Vision](RU-HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-use-dolby-vision): при значении **Выкл.** для профилей 7 и 8 используется базовый слой HDR10 или HLG.
 - [LUT из папки видео](RU-Color-Management.md#color-management-3d-lut-lut-from-video-folder) выбирает файл .cube, лежащий рядом с видео.

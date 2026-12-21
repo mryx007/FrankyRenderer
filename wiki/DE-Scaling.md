@@ -57,7 +57,7 @@ Entscheidend ist die Größe des **Videobilds**. Ein kleines Fenster auf einem 4
 | Filter | Ungefährer Aufwand | Kurz erklärt |
 | --- | --- | --- |
 | nearest, bilinear, box, oversample, hermite, bicubic, gaussian | Sehr gering bis gering | Gut zum Vergleichen, wenn Wiedergabe ruckelt. |
-| catmull_rom, mitchell, lanczos | Mittel | Mehr Spielraum für feine Details. |
+| catmull_rom, mitchell, spline36, lanczos, spline64, lanczos4 | Mittel | Mehr Spielraum für feine Details. |
 | ewa_lanczos, ewa_lanczossharp | Hoch | Prüfe die Renderzeit bei großen Videoflächen. |
 | ewa_lanczos4sharpest | Sehr hoch | Der aufwendigste Filter in dieser Übersicht. |
 | auto, none, custom | Abhängig vom verwendeten Filter | Die Last hängt von der gewählten Methode ab. |
@@ -85,7 +85,7 @@ Beim Vergrößern des Bildes greift die einfache GPU-Abtastung. Beim Verkleinern
 <details>
 <summary>custom: eigenen Filter einstellen</summary>
 
-Übernimmt einen Ausgangsfilter. Ändere einen Parameter nach dem anderen, damit du den Unterschied siehst.
+Übernimmt einen Ausgangsfilter. Ändere einen Parameter nach dem anderen, damit du den Unterschied siehst. Eingeschaltet wird das mit **Benutzerdefinierte Einstellungen aktivieren** unter [Benutzerdefinierte Filter](#scaling-custom-image-upscaler), nicht in der Filterliste.
 
 </details>
 
@@ -135,6 +135,20 @@ Zeichnet schärfer. Achte auf helle oder dunkle Säume um Schrift.
 <summary>lanczos: feine Details</summary>
 
 Guter Vergleich zu auto für Filme. Prüfe, ob Details klarer werden oder Kanten Säume bekommen.
+
+</details>
+
+<details>
+<summary>spline36, spline64: scharfe Alternativen zu lanczos</summary>
+
+Beide gibt es zum Vergrößern und Verkleinern. spline36 arbeitet mit 3 Taps, spline64 mit 4: schärfer und langsamer. Vergleiche spline36 mit lanczos an Haaren und dünnen Linien und achte auf Säume.
+
+</details>
+
+<details>
+<summary>lanczos4: lanczos mit 4 Taps</summary>
+
+Bezieht mehr Bildpunkte ein als lanczos (3 Taps). Feine Details können schärfer wirken, Kanten aber mehr Säume zeigen. Kostet etwas mehr GPU-Zeit.
 
 </details>
 

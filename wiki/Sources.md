@@ -4,7 +4,7 @@
 
 ## Review scope
 
-Reviewed **18 November 2026** against the development settings model, menu host and implementation. Installed shaders, displays and profiles affect which controls appear. The [Nightly changelog](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/docs/nightly-changelog.md) tracks changes between builds.
+Reviewed **21 December 2026** against the development settings model, menu host and implementation. Installed shaders, displays and profiles affect which controls appear. The [Nightly changelog](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/docs/nightly-changelog.md) tracks changes between builds.
 
 ## Implementation references
 

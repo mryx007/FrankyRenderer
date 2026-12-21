@@ -9,6 +9,7 @@
 - [Everyday examples](#color-management-examples)
 - [ICC Profile](#color-management-icc-profile)
 - [3D LUT](#color-management-3d-lut)
+- [HDR 3D LUT](#color-management-hdr-3d-lut)
 - [Display](#color-management-display)
 
 <a id="color-management-examples"></a>
@@ -51,6 +52,17 @@ A 3D LUT maps input colors to new colors. With **LUT from Video Folder**, a file
 | <a id="color-management-3d-lut-enable-3d-lut"></a>**Enable 3D LUT** | **On** applies the 3D LUT at the stage selected by LUT Type. **Off** bypasses the 3D LUT. |
 | <a id="color-management-3d-lut-lut-type"></a>**LUT Type** | Determines where and in which RGB representation a manually typed LUT is applied. Default (SDR Calibration) keeps FrankyRenderer’s normal output-calibration slot. |
 | <a id="color-management-3d-lut-lut-from-video-folder"></a>**LUT from Video Folder** | **On** looks for a matching .cube file beside the video, then for a single .cube file in the folder. **Off**, or no clear match, uses the chosen LUT file. **Enable 3D LUT** must be on. |
+
+<a id="color-management-hdr-3d-lut"></a>
+
+## HDR 3D LUT
+
+FrankyRenderer uses this LUT when it outputs HDR, for example to calibrate an HDR display.
+
+| Setting | What it does |
+| --- | --- |
+| <a id="color-management-hdr-3d-lut-hdr-lut-file"></a>**HDR LUT File** | Selects a .cube 3D LUT for HDR output. It must be made for a PQ BT.2020 signal; a LUT for SDR does not fit here. |
+| <a id="color-management-hdr-3d-lut-enable-hdr-3d-lut"></a>**Enable HDR 3D LUT** | For Windows HDR output: **On** applies the HDR LUT to the final PQ BT.2020 signal. It has no effect on SDR output. For SDR, use the [3D LUT](#color-management-3d-lut) above. |
 
 <a id="color-management-display"></a>
 

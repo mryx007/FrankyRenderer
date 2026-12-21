@@ -2,7 +2,7 @@
 
 Welcome to the **FrankyRenderer settings guide**.
 
-This guide was reviewed against the current development menu on **18 November 2026**. Recent additions are available in [Nightly builds](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest); an older stable release may have fewer settings. Source links target the development tree and can advance after this review.
+This guide was reviewed against the current development menu on **21 December 2026**. Recent additions are available in [Nightly builds](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest); an older stable release may have fewer settings. Source links target the development tree and can advance after this review.
 
 [Using the menu](Using-the-menu.md) shows where to find settings and how to reset them.
 
@@ -24,6 +24,7 @@ This guide was reviewed against the current development menu on **18 November 20
 
 ## Recent changes
 
+- New: [HDR 3D LUT](Color-Management.md#color-management-hdr-3d-lut), [Statistics Over Top Bar](General.md#general-image-analysis-statistics-over-top-bar), the filters spline36, spline64 and lanczos4 under [Scaling](Scaling.md#scaling-filters), and a [shortcut](Shortcuts.md) that opens the settings.
 - [Vertical Image Position](Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-vertical-image-position) aligns the active picture and keeps detected burned-in subtitles visible in cropped bars with subtitle protection enabled.
 - [Use Dolby Vision](HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-use-dolby-vision) uses the HDR10 or HLG base layer of Profiles 7 and 8 when set to **Off**.
 - [LUT from Video Folder](Color-Management.md#color-management-3d-lut-lut-from-video-folder) selects a .cube file alongside the video.

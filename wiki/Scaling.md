@@ -57,7 +57,7 @@ Use the **actual video area**. A small window on a 4K screen can still shrink th
 | Filter | Approximate cost | What it means |
 | --- | --- | --- |
 | nearest, bilinear, box, oversample, hermite, bicubic, gaussian | Very low to low | Compare these if playback struggles. |
-| catmull_rom, mitchell, lanczos | Medium | Compare these for fine detail. |
+| catmull_rom, mitchell, spline36, lanczos, spline64, lanczos4 | Medium | Compare these for fine detail. |
 | ewa_lanczos, ewa_lanczossharp | High | Check render time with a large video area. |
 | ewa_lanczos4sharpest | Very high | The most demanding filter in this comparison. |
 | auto, none, custom | Depends on the chosen method | Cost follows the filter that actually runs. |
@@ -85,7 +85,7 @@ This is not a “maximum fidelity” preset. For Image Upscaler it leaves basic 
 <details>
 <summary>custom: build your own filter</summary>
 
-Custom is an editing mode, not an automatically superior algorithm. Start from a known preset and change one supported parameter.
+Custom is an editing mode, not an automatically superior algorithm. Start from a known preset and change one supported parameter. You turn it on with **Enable Custom Settings** under [Custom Filters](#scaling-custom-image-upscaler), not in the filter list.
 
 </details>
 
@@ -135,6 +135,20 @@ Worth comparing when a smoother cubic choice looks dull, but check high-contrast
 <summary>lanczos: a useful detailed-image baseline</summary>
 
 A practical first manual comparison for photographic material. **For example:** enlarge a 1080p scene with hair, brickwork and a bright window to a 4K video area.
+
+</details>
+
+<details>
+<summary>spline36, spline64: sharp alternatives to lanczos</summary>
+
+Both work for enlarging and reducing. spline36 uses 3 taps, spline64 uses 4 and is sharper and slower. **For example:** compare spline36 with lanczos on hair and thin lines, and look for halos.
+
+</details>
+
+<details>
+<summary>lanczos4: lanczos with 4 taps</summary>
+
+Takes in more pixels than lanczos (3 taps). Fine detail can look sharper, but edges may show more halos and the GPU has more to do. **For example:** compare both on white lettering against a dark background.
 
 </details>
 

@@ -2,7 +2,7 @@
 
 欢迎阅读 **FrankyRenderer 设置指南**。
 
-本指南于 **2026 年 11 月 18 日**对照当时的开发版菜单核对过。较新的功能可在 [Nightly 版本](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest)中使用；较旧的稳定版可能缺少部分设置。源代码链接指向开发分支，内容可能比本指南更新。
+本指南于 **2026 年 12 月 21 日**对照当时的开发版菜单核对过。较新的功能可在 [Nightly 版本](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest)中使用；较旧的稳定版可能缺少部分设置。源代码链接指向开发分支，内容可能比本指南更新。
 
 [使用菜单](ZH-Using-the-menu.md)介绍如何查找设置以及如何重置设置。
 
@@ -24,6 +24,7 @@
 
 ## 近期变化
 
+- 新增：[HDR 3D LUT](ZH-Color-Management.md#color-management-hdr-3d-lut)、[统计信息覆盖顶部黑边](ZH-General.md#general-image-analysis-statistics-over-top-bar)、[图像缩放](ZH-Scaling.md#scaling-filters)中的 spline36、spline64 和 lanczos4 滤镜，以及用于打开设置的[快捷键](ZH-Shortcuts.md)。
 - [垂直画面位置](ZH-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-vertical-image-position)可将画面对齐到顶部或底部；启用字幕保护后，被裁剪的黑边中检测到的内嵌字幕仍会显示。
 - [使用杜比视界](ZH-HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-use-dolby-vision)设为**关闭**时，配置文件 7 和 8 使用 HDR10 或 HLG 基础层播放。
 - [使用视频文件夹中的 LUT](ZH-Color-Management.md#color-management-3d-lut-lut-from-video-folder)会选用视频旁边的 .cube 文件。
