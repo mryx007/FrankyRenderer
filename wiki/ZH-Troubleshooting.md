@@ -1,4 +1,4 @@
-[English](Troubleshooting.md) · [Deutsch](DE-Troubleshooting.md) · **中文**
+[English](Troubleshooting.md) · [Deutsch](DE-Troubleshooting.md) · **中文** · [Русский](RU-Troubleshooting.md)
 
 [首页](ZH-Home.md) · [使用菜单](ZH-Using-the-menu.md) · [故障排除](ZH-Troubleshooting.md)
 
@@ -223,7 +223,7 @@ reg delete "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOve
 | --- | --- |
 | **Drops** | 来得太晚的画面。播放期间不断增加表示卡顿。 |
 | **Render** | 每帧的 GPU 时间。应明显低于每帧的可用时间。 |
-| **输出** | 送往显示器的格式和位深，以及 HDR 处理方式。 |
+| **Output** | 送往显示器的格式和位深，以及 HDR 处理方式。 |
 | **GPU** | 负责渲染的显卡。对笔记本电脑尤其重要。 |
 | **Transfer** | **CPU memory → GPU upload** 或 **D3D11 texture (GPU direct)**。由解码器决定。 |
 | **RTX Video** | VSR 或 RTX Video HDR 是否运行，以及未运行的原因。 |

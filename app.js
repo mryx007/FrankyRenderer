@@ -1,5 +1,5 @@
-import { findResults, languageOf, loadPages, loadWiki, prefixes, readPage } from './search.js?v=6';
-import { renderMarkdown, resolveWikiLink } from './markdown.js?v=6';
+import { findResults, languageOf, loadPages, loadWiki, prefixes, readPage } from './search.js?v=7';
+import { renderMarkdown, resolveWikiLink } from './markdown.js?v=7';
 
 const translations = {
   de: {
@@ -44,6 +44,20 @@ const translations = {
     groupNames: ['入门', '画面与播放', '设置与帮助'],
     count: (shown, total) => shown < total ? `${shown} / ${total} 条结果` : `${total} 条结果`,
   },
+  ru: {
+    name: 'Русский', tag: 'ru',
+    home: 'Главная', chapters: 'Разделы', sections: 'На этой странице', menu: 'Открыть разделы',
+    skip: 'К содержимому', language: 'Язык', search: 'Поиск по вики', submit: 'Найти',
+    searchResults: 'Результаты поиска', returnToChapter: 'Назад к разделу',
+    loading: 'Вики загружается…', noMatches: 'Ничего не найдено.',
+    loadError: 'Не удалось загрузить вики.', pageError: 'Не удалось загрузить этот раздел.',
+    missing: 'Такого раздела нет.', incomplete: 'Некоторые страницы вики не загрузились.',
+    retry: 'Повторить', more: 'Показать ещё', source: 'Исходная страница на GitHub',
+    intro: 'Руководство по качеству изображения, HDR, масштабированию и воспроизведению.',
+    menuGuide: 'Работа с меню', filterGuide: 'Выбор фильтра',
+    groupNames: ['Начало работы', 'Изображение и воспроизведение', 'Настройка и помощь'],
+    count: (shown, total) => shown < total ? `Показано ${shown} из ${total}` : `Найдено: ${total}`,
+  },
 };
 const groups = [
   ['Home', 'Using-the-menu', 'General'],
@@ -77,7 +91,7 @@ let indexRequest;
 let limit = pageSize;
 
 function chapterId(id) {
-  return id.replace(/^(?:DE|ZH)-/, '');
+  return id.replace(/^(?:DE|ZH|RU)-/, '');
 }
 
 // Links without a language open in English.
@@ -178,7 +192,7 @@ function convertHome(doc, page) {
   );
   hero.append(element('h1', 'FrankyRenderer Wiki'), element('p', locale.intro), actions);
   const initial = doc.firstElementChild;
-  if (initial?.tagName === 'P' && /^(?:Welcome|Willkommen|欢迎)/.test(initial.textContent)) initial.remove();
+  if (initial?.tagName === 'P' && /^(?:Welcome|Willkommen|欢迎|Добро пожаловать)/.test(initial.textContent)) initial.remove();
   if (doc.firstElementChild?.tagName === 'P') doc.firstElementChild.className = 'home-intro';
 
   const table = doc.querySelector('table');
@@ -214,7 +228,7 @@ function renderChapter(page, source) {
 
   for (const table of doc.content.querySelectorAll('table')) {
     const wrapper = element('div', '', 'table-wrap');
-    if (['Einstellung', 'Setting', '设置'].includes(table.tHead?.rows[0]?.cells[0]?.textContent.trim())) {
+    if (['Einstellung', 'Setting', '设置', 'Настройка'].includes(table.tHead?.rows[0]?.cells[0]?.textContent.trim())) {
       table.classList.add('settings-table');
     }
     table.replaceWith(wrapper);

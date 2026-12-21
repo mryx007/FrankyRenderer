@@ -1,4 +1,4 @@
-[English](Troubleshooting.md) · **Deutsch** · [中文](ZH-Troubleshooting.md)
+[English](Troubleshooting.md) · **Deutsch** · [中文](ZH-Troubleshooting.md) · [Русский](RU-Troubleshooting.md)
 
 [Startseite](DE-Home.md) · [Menü bedienen](DE-Using-the-menu.md) · [Fehlerbehebung](DE-Troubleshooting.md)
 

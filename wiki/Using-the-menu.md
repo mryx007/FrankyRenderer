@@ -1,4 +1,4 @@
-**English** · [Deutsch](DE-Using-the-menu.md) · [中文](ZH-Using-the-menu.md)
+**English** · [Deutsch](DE-Using-the-menu.md) · [中文](ZH-Using-the-menu.md) · [Русский](RU-Using-the-menu.md)
 
 [Home](Home.md) · [Using the menu](Using-the-menu.md) · [Troubleshooting](Troubleshooting.md)
 

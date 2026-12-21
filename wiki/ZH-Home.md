@@ -1,4 +1,4 @@
-[English](Home.md) · [Deutsch](DE-Home.md) · **中文**
+[English](Home.md) · [Deutsch](DE-Home.md) · **中文** · [Русский](RU-Home.md)
 
 欢迎阅读 **FrankyRenderer 设置指南**。
 

@@ -1,4 +1,4 @@
-**English** · [Deutsch](DE-Shortcuts.md) · [中文](ZH-Shortcuts.md)
+**English** · [Deutsch](DE-Shortcuts.md) · [中文](ZH-Shortcuts.md) · [Русский](RU-Shortcuts.md)
 
 [Home](Home.md) · [Using the menu](Using-the-menu.md) · [Troubleshooting](Troubleshooting.md)
 

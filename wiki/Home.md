@@ -1,4 +1,4 @@
-**English** · [Deutsch](DE-Home.md) · [中文](ZH-Home.md)
+**English** · [Deutsch](DE-Home.md) · [中文](ZH-Home.md) · [Русский](RU-Home.md)
 
 Welcome to the **FrankyRenderer settings guide**.
 

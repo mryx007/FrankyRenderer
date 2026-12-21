@@ -4,10 +4,10 @@ const anchorPattern = /<a id="([\p{L}\p{N}_-]+)"><\/a>/gu;
 const sources = new Map();
 
 // The page prefix of each language; English pages have none.
-export const prefixes = { de: 'DE-', zh: 'ZH-', en: '' };
+export const prefixes = { de: 'DE-', zh: 'ZH-', ru: 'RU-', en: '' };
 
 export function languageOf(id) {
-  return id.startsWith('DE-') ? 'de' : id.startsWith('ZH-') ? 'zh' : 'en';
+  return Object.keys(prefixes).find(language => id.startsWith(prefixes[language]));
 }
 
 export function pagesFromSidebar(markdown) {
@@ -80,7 +80,7 @@ export function indexPage(page, markdown) {
       current = section;
     } else if (!bare.startsWith('<') && !/^(- )?\[.*?\]\(#/.test(bare) && !bare.startsWith('[')) {
       const text = plain(bare);
-      if (text && !['On this page', 'Auf dieser Seite', '本页内容'].includes(text)) current.lines.push(text);
+      if (text && !['On this page', 'Auf dieser Seite', '本页内容', 'На этой странице'].includes(text)) current.lines.push(text);
     }
   }
   return records.filter(record => record.lines.length).map(record => ({ ...record, page }));
@@ -130,9 +130,25 @@ function excerpt(line, terms) {
   return `${start ? '…' : ''}${line.slice(start, end).trim()}${end < line.length ? '…' : ''}`;
 }
 
+// Russian words change their endings. Search for the part that stays the same.
+const russianEnding = /(?:[аяеиу]?(?:ть|ет|ют|ит|ят|ли|ла|ло|л)|[иья]?(?:ями|ами|ях|ах|ям|ам)|[оеыи](?:го|му|ми|и|е|х|м)|[аяую][яю]|и[яюе]|[ое]в|[аяоеыиуюь])$/u;
+
+function russianStem(term) {
+  const word = term.replace(/(?<=.{4})с[яь]$/u, '');
+  const stem = word.replace(russianEnding, '');
+  return stem.length < 3 ? word : stem;
+}
+
+// Short Russian stems only count at the start of a word: "тен" is not part of "оттенок".
+function contains(text, term) {
+  if (!/^\p{Script=Cyrillic}{3,4}$/u.test(term)) return text.includes(term);
+  return new RegExp(`(?<!\\p{L})${term}`, 'u').test(text);
+}
+
 // Chinese has no spaces between words. A longer Chinese term also matches when
 // at least half of its character pairs occur, so word order does not matter.
 function splitTerm(term) {
+  if (/^\p{Script=Cyrillic}{4,}$/u.test(term)) return [russianStem(term)];
   if (!/^\p{Script=Han}{3,}$/u.test(term)) return [term];
   return [...term].slice(1).map((character, i) => [...term][i] + character);
 }
@@ -150,13 +166,13 @@ export function findResults(records, query, language) {
     const title = normalized(record.title);
     const page = normalized(record.page.title);
     const lines = record.lines.map(normalized);
-    const found = term => title.includes(term) || page.includes(term) || lines.some(line => line.includes(term));
+    const found = term => contains(title, term) || contains(page, term) || lines.some(line => contains(line, term));
     if (!groups.every(group => group.filter(found).length * 2 >= group.length)) continue;
 
     let index = 0;
     let best = -1;
     for (const [i, line] of lines.entries()) {
-      const score = terms.filter(term => line.includes(term)).length + (line.includes(phrase) ? 2 : 0);
+      const score = terms.filter(term => contains(line, term)).length + (line.includes(phrase) ? 2 : 0);
       if (score > best) {
         best = score;
         index = i;
@@ -164,7 +180,7 @@ export function findResults(records, query, language) {
     }
     const score = (title === phrase || title.startsWith(`${phrase} — `) ? 25 : title.includes(phrase) ? 14 : 0)
       + (page === phrase ? (record.anchor ? 2 : 12) : 0)
-      + terms.filter(term => title.includes(term)).length * 3
+      + terms.filter(term => contains(title, term)).length * 3
       + best;
     matches.push({ ...record, excerpt: excerpt(record.lines[index], terms), score });
   }

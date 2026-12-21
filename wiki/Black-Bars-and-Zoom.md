@@ -1,4 +1,4 @@
-**English** · [Deutsch](DE-Black-Bars-and-Zoom.md) · [中文](ZH-Black-Bars-and-Zoom.md)
+**English** · [Deutsch](DE-Black-Bars-and-Zoom.md) · [中文](ZH-Black-Bars-and-Zoom.md) · [Русский](RU-Black-Bars-and-Zoom.md)
 
 [Home](Home.md) · [Using the menu](Using-the-menu.md) · [Sources](Sources.md)
 

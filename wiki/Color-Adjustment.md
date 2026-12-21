@@ -1,4 +1,4 @@
-**English** · [Deutsch](DE-Color-Adjustment.md) · [中文](ZH-Color-Adjustment.md)
+**English** · [Deutsch](DE-Color-Adjustment.md) · [中文](ZH-Color-Adjustment.md) · [Русский](RU-Color-Adjustment.md)
 
 [Home](Home.md) · [Using the menu](Using-the-menu.md) · [Sources](Sources.md)
 

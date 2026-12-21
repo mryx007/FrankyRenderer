@@ -1,4 +1,4 @@
-**English** · [Deutsch](DE-Scaling.md) · [中文](ZH-Scaling.md)
+**English** · [Deutsch](DE-Scaling.md) · [中文](ZH-Scaling.md) · [Русский](RU-Scaling.md)
 
 [Home](Home.md) · [Using the menu](Using-the-menu.md) · [Sources](Sources.md)
 

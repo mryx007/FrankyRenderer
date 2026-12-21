@@ -1,4 +1,4 @@
-[English](Shaders.md) · **Deutsch** · [中文](ZH-Shaders.md)
+[English](Shaders.md) · **Deutsch** · [中文](ZH-Shaders.md) · [Русский](RU-Shaders.md)
 
 [Startseite](DE-Home.md) · [Menü bedienen](DE-Using-the-menu.md) · [Quellen](DE-Sources.md)
 

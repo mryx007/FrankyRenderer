@@ -1,4 +1,4 @@
-[English](Processing.md) · **Deutsch** · [中文](ZH-Processing.md)
+[English](Processing.md) · **Deutsch** · [中文](ZH-Processing.md) · [Русский](RU-Processing.md)
 
 [Startseite](DE-Home.md) · [Menü bedienen](DE-Using-the-menu.md) · [Quellen](DE-Sources.md)
 

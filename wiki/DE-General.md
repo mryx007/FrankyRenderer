@@ -1,4 +1,4 @@
-[English](General.md) · **Deutsch** · [中文](ZH-General.md)
+[English](General.md) · **Deutsch** · [中文](ZH-General.md) · [Русский](RU-General.md)
 
 [Startseite](DE-Home.md) · [Menü bedienen](DE-Using-the-menu.md) · [Quellen](DE-Sources.md)
 

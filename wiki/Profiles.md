@@ -1,4 +1,4 @@
-**English** · [Deutsch](DE-Profiles.md) · [中文](ZH-Profiles.md)
+**English** · [Deutsch](DE-Profiles.md) · [中文](ZH-Profiles.md) · [Русский](RU-Profiles.md)
 
 [Home](Home.md) · [Using the menu](Using-the-menu.md) · [Troubleshooting](Troubleshooting.md)
 
