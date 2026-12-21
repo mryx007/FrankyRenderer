@@ -1,5 +1,5 @@
-import { findResults, languageOf, loadPages, loadWiki, prefixes, readPage } from './search.js?v=8';
-import { renderMarkdown, resolveWikiLink } from './markdown.js?v=8';
+import { findResults, languageOf, loadPages, loadWiki, prefixes, readPage } from './search.js?v=9';
+import { renderMarkdown, resolveWikiLink } from './markdown.js?v=9';
 
 const translations = {
   de: {
