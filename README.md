@@ -8,7 +8,7 @@ After years of using madVR, I wanted to build my own renderer. I used libplacebo
 
 [![Download latest release](https://img.shields.io/badge/Download-latest%20release-1F6F43?style=for-the-badge)](https://github.com/mryx007/FrankyRenderer/releases/latest)&ensp; [![Download latest nightly](https://img.shields.io/badge/Download-latest%20nightly-3155BA?style=for-the-badge)](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest)
 
-[![Installation](https://img.shields.io/badge/Installation-245A85?style=for-the-badge)](#installation)&ensp; [![English guide](https://img.shields.io/badge/English%20guide-57458C?style=for-the-badge)](https://mryx007.github.io/FrankyRenderer/?lang=en)&ensp; [![Deutsche Anleitung](https://img.shields.io/badge/Deutsche%20Anleitung-80530C?style=for-the-badge)](https://mryx007.github.io/FrankyRenderer/)
+[![Installation](https://img.shields.io/badge/Installation-245A85?style=for-the-badge)](#installation)&ensp; [![English Wiki](https://img.shields.io/badge/English%20Wiki-57458C?style=for-the-badge)](https://mryx007.github.io/FrankyRenderer/?lang=en)&ensp; [![Deutsches Wiki](https://img.shields.io/badge/Deutsches%20Wiki-80530C?style=for-the-badge)](https://mryx007.github.io/FrankyRenderer/?lang=de)&ensp; [![中文 Wiki](https://img.shields.io/badge/%E4%B8%AD%E6%96%87%20Wiki-9B2F3F?style=for-the-badge)](https://mryx007.github.io/FrankyRenderer/?lang=zh)
 
 ## Screenshots
 
