@@ -69,112 +69,112 @@
 展开某个滤镜即可查看其效果。
 
 <details>
-<summary>auto — 由渲染器选择</summary>
+<summary>auto：由渲染器选择</summary>
 
 不想调整滤镜时的良好起点。它不会分析每部影片，也不会判断你偏好哪种画面风格。
 
 </details>
 
 <details>
-<summary>none — 根据角色跳过或继承</summary>
+<summary>none：根据角色跳过或继承</summary>
 
 这不是“最高保真”预设。对图像放大器，它只使用基础 GPU 采样；对图像缩小器，它继承放大器的滤镜；对平面角色，它继承对应的图像滤镜。
 
 </details>
 
 <details>
-<summary>custom — 构建自己的滤镜</summary>
+<summary>custom：构建自己的滤镜</summary>
 
 custom 是一种编辑模式，并不意味着算法更好。请从熟悉的预设开始，每次更改一个受支持的参数。
 
 </details>
 
 <details>
-<summary>nearest — 保留硬朗的像素块</summary>
+<summary>nearest：保留硬朗的像素块</summary>
 
 每个输出位置直接取附近的源像素，而不是平滑地重建照片般的表面。**适用于：** 刻意像素化的图形。
 
 </details>
 
 <details>
-<summary>bilinear — 开销低、平滑，细节较软</summary>
+<summary>bilinear：开销低、平滑，细节较软</summary>
 
 当处理开销比清晰重建更重要时的简单选择。**例如：** 在笔记本窗口中放大 720p 视频，并与 lanczos 对比小字。
 
 </details>
 
 <details>
-<summary>oversample — 面向像素的折中方案</summary>
+<summary>oversample：面向像素的折中方案</summary>
 
 用于空间缩放时，它基本保留 nearest 的像素网格特征，并在网格不对齐时混合边界。**例如：** 将像素画放大到并非整数倍的窗口大小。
 
 </details>
 
 <details>
-<summary>bicubic — 平滑且开销较低的对照</summary>
+<summary>bicubic：平滑且开销较低的对照</summary>
 
 适用于更激进的重建显得太生硬的情况。具体的三次预设很重要；“bicubic”并不表示所有三次算法的观感都相同。
 
 </details>
 
 <details>
-<summary>gaussian — 刻意平滑</summary>
+<summary>gaussian：刻意平滑</summary>
 
 适合想尝试更柔和的重建、而不是追求边缘锐度的情况。**例如：** 在压缩较差的片源上对比 gaussian 与 lanczos。
 
 </details>
 
 <details>
-<summary>catmull_rom — 清晰的三次滤镜</summary>
+<summary>catmull_rom：清晰的三次滤镜</summary>
 
 当较平滑的三次滤镜显得沉闷时值得对比，但请检查高对比度的轮廓。**例如：** 查看白色招牌上的黑字。
 
 </details>
 
 <details>
-<summary>lanczos — 适合细节丰富画面的基准</summary>
+<summary>lanczos：适合细节丰富画面的基准</summary>
 
 对照片类内容，是手动对比的实用首选。**例如：** 将包含头发、砖墙和明亮窗户的 1080p 场景放大到 4K 视频区域。
 
 </details>
 
 <details>
-<summary>ewa_lanczos — 开销更高的二维重建</summary>
+<summary>ewa_lanczos：开销更高的二维重建</summary>
 
 GPU 有余力时，可用于放大或颜色平面重建。**例如：** 在缓慢移动的斜屋顶和彩色斜线上与 lanczos 对比。
 
 </details>
 
 <details>
-<summary>ewa_lanczossharp — 更清晰的 EWA</summary>
+<summary>ewa_lanczossharp：更清晰的 EWA</summary>
 
 如果觉得普通 EWA 偏软，请试试它。**例如：** 将干净的 1080p 真人镜头放大到 4K，查看头发和细密的衣料。
 
 </details>
 
 <details>
-<summary>ewa_lanczos4sharpest — 需要仔细评估的激进选择</summary>
+<summary>ewa_lanczos4sharpest：需要仔细评估的激进选择</summary>
 
 此预设在 libplacebo 中包含抗振铃，但名称并不保证画面最忠实。**例如：** 分别在干净细腻和颗粒较多的片源上与 ewa_lanczossharp 对比。
 
 </details>
 
 <details>
-<summary>box — 简单的缩小对照</summary>
+<summary>box：简单的缩小对照</summary>
 
 缩小画面时可作为低复杂度的对照。**例如：** 将带有细栏杆的 4K 场景缩小到 1080p，然后对比 box 与 mitchell。
 
 </details>
 
 <details>
-<summary>hermite — 快速的缩小基准</summary>
+<summary>hermite：快速的缩小基准</summary>
 
 缩小画面并希望保持低开销时很有用。**例如：** 在较小的窗口中播放 4K 视频，然后在细斜线上对比 hermite 与 mitchell。
 
 </details>
 
 <details>
-<summary>mitchell — 均衡的缩小滤镜</summary>
+<summary>mitchell：均衡的缩小滤镜</summary>
 
 如果希望 4K → 1080p 时在清晰度和可见的缩放瑕疵之间折中，它通常是不错的起点。**例如：** 在镜头平移时，用格子外套与 lanczos 对比。
 

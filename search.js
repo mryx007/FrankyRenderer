@@ -178,7 +178,7 @@ export function findResults(records, query, language) {
         index = i;
       }
     }
-    const score = (title === phrase || title.startsWith(`${phrase} — `) ? 25 : title.includes(phrase) ? 14 : 0)
+    const score = (title === phrase || title.startsWith(`${phrase}: `) ? 25 : title.includes(phrase) ? 14 : 0)
       + (page === phrase ? (record.anchor ? 2 : 12) : 0)
       + terms.filter(term => contains(title, term)).length * 3
       + best;

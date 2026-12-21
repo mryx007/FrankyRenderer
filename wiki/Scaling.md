@@ -69,112 +69,112 @@ Window size, frame rate and shaders affect load. Compare render time with **Ctrl
 Expand a filter to see its effect.
 
 <details>
-<summary>auto — let the renderer choose</summary>
+<summary>auto: let the renderer choose</summary>
 
 A good baseline when you do not want to tune filters. It does not analyze each film and decide which artistic appearance you prefer.
 
 </details>
 
 <details>
-<summary>none — role-dependent bypass or inheritance</summary>
+<summary>none: role-dependent bypass or inheritance</summary>
 
 This is not a “maximum fidelity” preset. For Image Upscaler it leaves basic GPU sampling; for Image Downscaler it inherits the upscaler; for the plane roles it inherits the corresponding image filter.
 
 </details>
 
 <details>
-<summary>custom — build your own filter</summary>
+<summary>custom: build your own filter</summary>
 
 Custom is an editing mode, not an automatically superior algorithm. Start from a known preset and change one supported parameter.
 
 </details>
 
 <details>
-<summary>nearest — preserve hard pixel blocks</summary>
+<summary>nearest: preserve hard pixel blocks</summary>
 
 Each output position takes a nearby source sample rather than smoothly reconstructing a photographic surface. **Use it for:** intentionally pixelated graphics.
 
 </details>
 
 <details>
-<summary>bilinear — inexpensive and smooth, with softer detail</summary>
+<summary>bilinear: inexpensive and smooth, with softer detail</summary>
 
 A simple choice when processing cost matters more than crisp reconstruction. **For example:** enlarge a 720p video in a laptop window and compare small lettering with lanczos.
 
 </details>
 
 <details>
-<summary>oversample — a pixel-oriented compromise</summary>
+<summary>oversample: a pixel-oriented compromise</summary>
 
 In spatial scaling it keeps much of nearest's pixel-grid character, with blending at boundaries when the grids do not line up. **For example:** enlarge pixel art to a window size that is not an exact whole-number multiple.
 
 </details>
 
 <details>
-<summary>bicubic — a smooth, relatively inexpensive comparison</summary>
+<summary>bicubic: a smooth, relatively inexpensive comparison</summary>
 
 Useful when a more aggressive reconstruction looks too harsh. The exact cubic preset matters; “bicubic” does not mean every cubic algorithm has the same appearance.
 
 </details>
 
 <details>
-<summary>gaussian — deliberately smooth</summary>
+<summary>gaussian: deliberately smooth</summary>
 
 Choose it when you want to explore a softer reconstruction rather than maximize apparent edge crispness. **For example:** compare a poor compressed source with gaussian and lanczos.
 
 </details>
 
 <details>
-<summary>catmull_rom — a crisp cubic alternative</summary>
+<summary>catmull_rom: a crisp cubic alternative</summary>
 
 Worth comparing when a smoother cubic choice looks dull, but check high-contrast outlines. **For example:** inspect black lettering against a white sign.
 
 </details>
 
 <details>
-<summary>lanczos — a useful detailed-image baseline</summary>
+<summary>lanczos: a useful detailed-image baseline</summary>
 
 A practical first manual comparison for photographic material. **For example:** enlarge a 1080p scene with hair, brickwork and a bright window to a 4K video area.
 
 </details>
 
 <details>
-<summary>ewa_lanczos — a more demanding two-dimensional reconstruction</summary>
+<summary>ewa_lanczos: a more demanding two-dimensional reconstruction</summary>
 
 An alternative for enlargement or color-plane reconstruction when you have processing headroom. **For example:** compare it with lanczos on a slowly moving sloped roof and colored diagonal lines.
 
 </details>
 
 <details>
-<summary>ewa_lanczossharp — the crisper EWA comparison</summary>
+<summary>ewa_lanczossharp: the crisper EWA comparison</summary>
 
 Try this when ordinary EWA looks softer than you prefer. **For example:** enlarge a clean 1080p live-action shot to 4K and inspect hair and fine clothing.
 
 </details>
 
 <details>
-<summary>ewa_lanczos4sharpest — an aggressive option to evaluate carefully</summary>
+<summary>ewa_lanczos4sharpest: an aggressive option to evaluate carefully</summary>
 
 This preset includes anti-ringing in libplacebo, but its name is not a promise of the most faithful picture. **For example:** compare it with ewa_lanczossharp on a clean, detailed source and on a grainy one.
 
 </details>
 
 <details>
-<summary>box — a simple reduction reference</summary>
+<summary>box: a simple reduction reference</summary>
 
 Useful as a low-complexity comparison when making an image smaller. **For example:** reduce a 4K scene with fine railings to 1080p, then compare box with mitchell.
 
 </details>
 
 <details>
-<summary>hermite — a fast downscaling baseline</summary>
+<summary>hermite: a fast downscaling baseline</summary>
 
 A useful option when reducing the image and keeping cost low. **For example:** show a 4K video in a smaller window, then compare hermite with mitchell on fine diagonal detail.
 
 </details>
 
 <details>
-<summary>mitchell — a balanced reduction comparison</summary>
+<summary>mitchell: a balanced reduction comparison</summary>
 
 Often a useful starting experiment for 4K → 1080p when you want a compromise between crispness and visible scaling artifacts. **For example:** compare with lanczos on a checked jacket during a camera pan.
 

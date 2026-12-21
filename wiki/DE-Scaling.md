@@ -69,112 +69,112 @@ Fenstergröße, Bildrate und aktive Shader ändern die Last. Prüfe bei gleicher
 Klappe einen Filter auf, um seine sichtbare Wirkung zu sehen.
 
 <details>
-<summary>auto — Auswahl dem Renderer überlassen</summary>
+<summary>auto: Auswahl dem Renderer überlassen</summary>
 
 Ein guter Ausgangspunkt. Probiere eine manuelle Alternative, wenn du konkret mehr Schärfe oder weniger Flimmern möchtest.
 
 </details>
 
 <details>
-<summary>none — einfache Abtastung oder Filter übernehmen</summary>
+<summary>none: einfache Abtastung oder Filter übernehmen</summary>
 
 Beim Vergrößern des Bildes greift die einfache GPU-Abtastung. Beim Verkleinern wird der Bild-Hochskalierer übernommen. Ebenen übernehmen den jeweiligen Bildfilter.
 
 </details>
 
 <details>
-<summary>custom — eigenen Filter einstellen</summary>
+<summary>custom: eigenen Filter einstellen</summary>
 
 Übernimmt einen Ausgangsfilter. Ändere einen Parameter nach dem anderen, damit du den Unterschied siehst.
 
 </details>
 
 <details>
-<summary>nearest — harte Pixelkanten</summary>
+<summary>nearest: harte Pixelkanten</summary>
 
 Gut für Pixelgrafik. Bei Filmen können schräge Kanten treppenförmig werden.
 
 </details>
 
 <details>
-<summary>bilinear — weich und schnell</summary>
+<summary>bilinear: weich und schnell</summary>
 
 Spart GPU-Zeit. Kleine Schrift und feine Texturen können weicher werden.
 
 </details>
 
 <details>
-<summary>oversample — Pixelkanten leicht mischen</summary>
+<summary>oversample: Pixelkanten leicht mischen</summary>
 
 Hält den Pixel-Look, glättet aber Übergänge, wenn die neue Größe nicht genau zum Pixelraster passt.
 
 </details>
 
 <details>
-<summary>bicubic — ruhiger Bildeindruck</summary>
+<summary>bicubic: ruhiger Bildeindruck</summary>
 
 Eine Alternative, wenn lanczos Rauschen oder harte Kanten zu stark betont.
 
 </details>
 
 <details>
-<summary>gaussian — deutlich weicher</summary>
+<summary>gaussian: deutlich weicher</summary>
 
 Glättet Kanten und feine Texturen. Vergleiche an Haaren oder Stoff, wie viel Detail dabei verloren geht.
 
 </details>
 
 <details>
-<summary>catmull_rom — kräftige Kanten</summary>
+<summary>catmull_rom: kräftige Kanten</summary>
 
 Zeichnet schärfer. Achte auf helle oder dunkle Säume um Schrift.
 
 </details>
 
 <details>
-<summary>lanczos — feine Details</summary>
+<summary>lanczos: feine Details</summary>
 
 Guter Vergleich zu auto für Filme. Prüfe, ob Details klarer werden oder Kanten Säume bekommen.
 
 </details>
 
 <details>
-<summary>ewa_lanczos — aufwendigerer Filter</summary>
+<summary>ewa_lanczos: aufwendigerer Filter</summary>
 
 Für Bildvergrößerung oder Farbkanten. Vergleiche mit lanczos und prüfe die Renderzeit.
 
 </details>
 
 <details>
-<summary>ewa_lanczossharp — schärfer als EWA Lanczos</summary>
+<summary>ewa_lanczossharp: schärfer als EWA Lanczos</summary>
 
 Kann Haare und Stoff deutlicher zeichnen, aber auch Körnung oder Konturen verstärken.
 
 </details>
 
 <details>
-<summary>ewa_lanczos4sharpest — sehr scharf und aufwendig</summary>
+<summary>ewa_lanczos4sharpest: sehr scharf und aufwendig</summary>
 
 Vergleiche mit ewa_lanczossharp. Achte auf Rauschen, Säume und flüssige Wiedergabe.
 
 </details>
 
 <details>
-<summary>box — einfaches Verkleinern</summary>
+<summary>box: einfaches Verkleinern</summary>
 
 Mittelt Bildpunkte zusammen. Vergleiche feine Gitter mit mitchell und achte auf Flimmern.
 
 </details>
 
 <details>
-<summary>hermite — schnelles Verkleinern</summary>
+<summary>hermite: schnelles Verkleinern</summary>
 
 Spart GPU-Zeit. Vergleiche schräge Linien mit mitchell, wenn sie unruhig aussehen.
 
 </details>
 
 <details>
-<summary>mitchell — ausgewogenes Verkleinern</summary>
+<summary>mitchell: ausgewogenes Verkleinern</summary>
 
 Ein guter Vergleich zu lanczos, wenn ein feines Muster während der Bewegung flimmert.
 
