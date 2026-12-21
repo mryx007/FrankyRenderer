@@ -56,7 +56,7 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**Modus für HDR** | HDR an das Display weitergeben; HDR behalten, aber Spitzlichter über der Display-Spitze absenken, für Bildschirme ohne eigenes Tone Mapping; oder in SDR umrechnen. |
+| <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**Modus für HDR** | HDR an das Display weitergeben; HDR behalten, aber Spitzlichter über der Display-Spitze absenken, für Bildschirme ohne eigenes Tone Mapping; oder in SDR umrechnen. **HDR an den Bildschirm weitergeben** nutzt Windows-HDR, wenn es an ist. Ist Windows-HDR aus, schalten NVIDIA-Grafikkarten den Bildschirm direkt auf HDR; die Farben stimmen dann nur im Vollbild. |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**Zielhelligkeit für SDR (Nits)** | Zielleuchtdichte für die Umrechnung von HDR in SDR und das Referenzweiß für SDR bei der Ausgabe von HDR. |
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Funktion für Tone Mapping** | Legt fest, wie der Renderer helle Bildteile in den verfügbaren Helligkeitsbereich einpasst. Die [Auswahlhilfe](#choosing-a-tone-mapping-function) erklärt, wann welche Kurve sinnvoll ist. |
 | <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Funktion für Gamut Mapping** | Bringt die Quellfarben in den Farbumfang, den der Bildschirm zeigen kann. Empfohlen ist **Standard (libplacebo)**. Siehe [Welche Gamut-Mapping-Funktion soll ich wählen?](#choosing-a-gamut-mapping-function) |

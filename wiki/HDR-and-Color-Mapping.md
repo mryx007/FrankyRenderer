@@ -56,7 +56,7 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 | Setting | What it does |
 | --- | --- |
-| <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**HDR Mode** | Passes HDR to the display, fits highlights to the display’s peak brightness, or converts HDR to SDR. |
+| <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**HDR Mode** | Passes HDR to the display, fits highlights to the display’s peak brightness, or converts HDR to SDR. **Passthrough** uses Windows HDR when it is on. With Windows HDR off, NVIDIA GPUs switch the display to HDR directly; colours are only right in fullscreen. |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**SDR Target Brightness (nits)** | Sets the nominal target/reference luminance used for SDR rendering and HDR-to-SDR mapping. A nit is one candela per square metre. |
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Tone Mapping Function** | Controls how bright areas fit into the target brightness range. The [guide below](#choosing-a-tone-mapping-function) shows when to choose each curve. |
 | <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Gamut Mapping Function** | Fits source colors into the range the display can reproduce. **Default (libplacebo)** is recommended. See [Which gamut mapping function should I choose?](#choosing-a-gamut-mapping-function) |
