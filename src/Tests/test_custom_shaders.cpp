@@ -219,12 +219,13 @@ int main()
         settings.shaders[old] = was;
         FoldSsimAntiringVariant(settings, old, was);
         const auto& ssim = settings.shaders[SsimDownscalerId];
-        Require(ssim.enabled && ssim.overrides == 3 && ssim.values[0] == .3f && ssim.values[1] == 1,
-                "SSimDownscaler takes over the old file's switch, THR and DEBUG");
+        Require(ssim.enabled && ssim.overrides == 7 && ssim.values[0] == .3f && ssim.values[1] == 1 &&
+                    ssim.values[2] == 1,
+                "SSimDownscaler takes over the old file's switch, THR and DEBUG, with AR on");
         Require(!settings.shaders[old].enabled && ValidUserShaders(settings), "the old entry is cleared");
         Require(!strcmp(BuiltinShaderCatalog[SsimDownscalerId].parameters[2].name, "AR") &&
-                    BuiltinShaderCatalog[SsimDownscalerId].parameters[2].initial == 1,
-                "the AR switch is on by default");
+                    BuiltinShaderCatalog[SsimDownscalerId].parameters[2].initial == 0,
+                "the AR switch is off by default");
         std::filesystem::remove_all(folder, error);
     }
     RegDeleteTreeW(HKEY_CURRENT_USER, root);

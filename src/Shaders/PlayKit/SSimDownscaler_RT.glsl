@@ -1,7 +1,8 @@
 // AR adds anti-ringing at hard edges: where an edge is found, the detail SSIM
 // restores is bounded to the source range, so it does not overshoot; fine
 // lines and textures keep their detail. ANTIRING follows Global Anti-Ringing
-// (Scaling page). With AR 0 or ANTIRING 0 this is the original SSimDownscaler.
+// (Scaling page). AR is off by default; with AR 0 or ANTIRING 0 this is the
+// original SSimDownscaler.
 
 // SSimDownscaler by igv: https://gist.github.com/igv/36508af3ffc84410fe39761d6969be10
 // FrankyRenderer keeps igv's math and adds the THR (oversharp) and DEBUG
@@ -43,7 +44,7 @@
 //!TYPE DEFINE
 //!MINIMUM 0
 //!MAXIMUM 1
-1
+0
 
 //!HOOK POSTKERNEL
 //!BIND PREKERNEL

@@ -654,7 +654,7 @@ inline std::wstring Preview(const std::wstring& file)
 // The normal settings with the profile's values on top. A profile that would
 // produce invalid settings is ignored.
 // Profiles saved with shaders\Custom\SSimDownscaler_AR.glsl, now the AR switch
-// of SSimDownscaler: its on/off, THR and DEBUG go to SSimDownscaler.
+// of SSimDownscaler: its on/off, THR and DEBUG go to SSimDownscaler, with AR on.
 inline SettingsIni::Entries FoldOldSsimAntiring(SettingsIni::Entries overrides)
 {
     const std::string from = "CustomShader." + CustomShaders::Utf8(CustomShaders::OldSsimAntiringFile),
@@ -663,7 +663,8 @@ inline SettingsIni::Entries FoldOldSsimAntiring(SettingsIni::Entries overrides)
     if (enabled == overrides.end() || overrides.count({to, "enabled"}))
         return overrides;
     overrides[{to, "enabled"}] = enabled->second;
-    uint32_t bits = 0, moved = 0;
+    uint32_t bits = 0, moved = 4;
+    overrides[{to, "parameter2"}] = "1.0";
     if (const auto found = overrides.find({from, "overrides"}); found != overrides.end())
         SettingsIni::Decode(found->second, bits);
     // The old file's parameters: ANTIRING, THR, DEBUG.
@@ -674,8 +675,7 @@ inline SettingsIni::Entries FoldOldSsimAntiring(SettingsIni::Entries overrides)
             overrides[{to, "parameter" + std::to_string(p - 1)}] = value->second;
             moved |= 1u << (p - 1);
         }
-    if (moved)
-        overrides[{to, "overrides"}] = std::to_string(moved);
+    overrides[{to, "overrides"}] = std::to_string(moved);
     return overrides;
 }
 

@@ -197,7 +197,7 @@ int wmain()
                                    "[CustomShader.SSimDownscaler_AR.glsl]\r\nenabled=1\r\noverrides=2\r\n"
                                    "parameter1=0.25\r\n");
         const auto folded = Apply(base, oldSsim).userShaders.shaders[SsimDownscalerId];
-        Require(folded.enabled == 1 && folded.overrides == 1 && folded.values[0] == .25f,
+        Require(folded.enabled == 1 && folded.overrides == 5 && folded.values[0] == .25f && folded.values[2] == 1,
                 "Old SSimDownscaler_AR profile did not switch on SSimDownscaler");
 
         const auto broken = Parse(L"Broken", "[Profile]\r\nfolders=\"D:\\X\"\r\n[Renderer]\r\nsharpenStrength=9\r\n");
