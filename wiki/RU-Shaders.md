@@ -413,7 +413,7 @@
 | Настройка | Что делает |
 | --- | --- |
 | <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**Перерезкость (THR)** | Меняет часть структурной коррекции, отвечающую за избыточную резкость, и порог отладочного вида. Это не общий порог шума. |
-| <a id="shaders-ssimdownscaler-anti-ringing-ar"></a><a id="shaders-ssimdownscaler-ar"></a>**Подавление ореолов (AR)** | **Вкл. (по умолчанию)** ограничивает ореолы на жёстких краях. Сила берётся из настройки [Глобальное подавление ореолов](RU-Scaling.md#scaling-filters-global-anti-ringing). |
+| <a id="shaders-ssimdownscaler-anti-ringing-ar"></a><a id="shaders-ssimdownscaler-ar"></a>**Подавление ореолов (AR)** | **Выкл. (по умолчанию).** Если включено, ограничивает ореолы на жёстких краях, но сильнее нагружает GPU. Сила берётся из настройки [Глобальное подавление ореолов](RU-Scaling.md#scaling-filters-global-anti-ringing). |
 | <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Отладочный вид (DEBUG)** | **Вкл.** показывает коррекцию красным и синим для диагностики. **Выкл.** показывает обычное уменьшенное видео. |
 
 <a id="shaders-ssimdownscaler-chain-position"></a>

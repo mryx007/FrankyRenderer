@@ -413,7 +413,7 @@ Uses local image detail when reducing size. Try Mitchell as a starting point. Ov
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**Oversharp (THR)** | Adjusts the oversharpening-related term in the structural correction and the threshold used by its debug view. It is not a generic noise threshold. |
-| <a id="shaders-ssimdownscaler-anti-ringing-ar"></a><a id="shaders-ssimdownscaler-ar"></a>**Anti-Ringing (AR)** | **On (default)** limits halos at hard edges. The strength follows [Global Anti-Ringing](Scaling.md#scaling-filters-global-anti-ringing). |
+| <a id="shaders-ssimdownscaler-anti-ringing-ar"></a><a id="shaders-ssimdownscaler-ar"></a>**Anti-Ringing (AR)** | **Off (default).** On limits halos at hard edges and costs more GPU. The strength follows [Global Anti-Ringing](Scaling.md#scaling-filters-global-anti-ringing). |
 | <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Debug View (DEBUG)** | **On** shows the correction in red and blue for diagnostics. **Off** shows the normally scaled video. |
 
 <a id="shaders-ssimdownscaler-chain-position"></a>

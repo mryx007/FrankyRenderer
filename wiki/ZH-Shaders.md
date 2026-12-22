@@ -413,7 +413,7 @@
 | 设置 | 作用 |
 | --- | --- |
 | <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**过度锐化 (THR)** | 调整结构校正中与过度锐化相关的部分，以及调试视图所用的阈值。它不是一般的噪声阈值。 |
-| <a id="shaders-ssimdownscaler-anti-ringing-ar"></a><a id="shaders-ssimdownscaler-ar"></a>**抗振铃 (AR)** | **开启（默认）** 时限制硬边缘处的光晕。强度跟随[全局抗振铃](ZH-Scaling.md#scaling-filters-global-anti-ringing)。 |
+| <a id="shaders-ssimdownscaler-anti-ringing-ar"></a><a id="shaders-ssimdownscaler-ar"></a>**抗振铃 (AR)** | **关闭（默认）。** 开启时限制硬边缘处的光晕，但会占用更多 GPU。强度跟随[全局抗振铃](ZH-Scaling.md#scaling-filters-global-anti-ringing)。 |
 | <a id="shaders-ssimdownscaler-debug-view-debug"></a>**调试视图 (DEBUG)** | **开启**时用红色和蓝色显示校正，供诊断使用。**关闭**时显示正常缩放的视频。 |
 
 <a id="shaders-ssimdownscaler-chain-position"></a>

@@ -413,7 +413,7 @@ Verfeinert das Verkleinern anhand lokaler Bildstruktur. Mitchell eignet sich als
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**Überschärfung (THR)** | Zusätzliche Schärfe zu SSIM. 0 ist die Vorgabe des Autors. |
-| <a id="shaders-ssimdownscaler-anti-ringing-ar"></a><a id="shaders-ssimdownscaler-ar"></a>**Unterdrückung von Ringing (AR)** | **Ein (Standard)** begrenzt Halos an harten Kanten. Die Stärke folgt [Globale Unterdrückung von Ringing](DE-Scaling.md#scaling-filters-global-anti-ringing). |
+| <a id="shaders-ssimdownscaler-anti-ringing-ar"></a><a id="shaders-ssimdownscaler-ar"></a>**Unterdrückung von Ringing (AR)** | **Aus (Standard).** Ein begrenzt Halos an harten Kanten und kostet mehr GPU-Leistung. Die Stärke folgt [Globale Unterdrückung von Ringing](DE-Scaling.md#scaling-filters-global-anti-ringing). |
 | <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Bei **Ein** zeigt die Diagnoseansicht die Korrektur in Rot und Blau. Bei **Aus** erscheint das normal skalierte Video. |
 
 <a id="shaders-ssimdownscaler-chain-position"></a>
