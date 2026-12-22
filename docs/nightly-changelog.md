@@ -14,5 +14,6 @@
 - Still DVD menus no longer stay black and follow the selected button ([#105](https://github.com/mryx007/FrankyRenderer/issues/105))
 - The mouse hits the right button in 16:9 DVD menus, and highlights appear faster ([#105](https://github.com/mryx007/FrankyRenderer/issues/105))
 - Flickering with Smooth Motion in some Dolby Vision and HDR10+ videos ([#107](https://github.com/mryx007/FrankyRenderer/issues/107))
+- DPID blurry with turned videos ([#114](https://github.com/mryx007/FrankyRenderer/issues/114))
 - Video Frame sizes such as Normal Size and Stretch To Window in MPC-HC with turned videos ([#113](https://github.com/mryx007/FrankyRenderer/issues/113))
 - Smooth Motion display queue filling up over time, shown as high Render GPU time

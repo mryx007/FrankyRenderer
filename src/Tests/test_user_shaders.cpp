@@ -101,6 +101,48 @@ int main()
         // Without a hook, for proof that each shader really changes the picture.
         Require(pl_render_image(renderer, &image, &out, &pl_render_default_params), "plain upscale");
         const auto plain = download();
+        // A turned or mirrored picture must look like the upright one (issue
+        // 114: DPID got a negative target_size and showed its soft guide).
+        for (const char* file : {"DPID_RT.glsl", "SSimDownscaler_RT.glsl"})
+        {
+            int id = 0;
+            while (id < ShaderBuiltinCount && strcmp(ShaderCatalog[id].file, file))
+                ++id;
+            Require(id < ShaderBuiltinCount, "downscaler catalogue entry");
+            auto render = pl_render_default_params;
+            render.dither_params = nullptr;
+            render.hooks = &hooks[id];
+            render.num_hooks = 1;
+            constexpr int smallW = 480, smallH = 270;
+            std::vector<uint8_t> upright;
+            for (int turn = 0; turn < 5; ++turn) // 0 to 270 degrees, then mirrored.
+            {
+                const bool mirrored = turn == 4;
+                pl_frame turned = image, area = out;
+                turned.rotation = mirrored ? PL_ROTATION_0 : static_cast<pl_rotation>(turn);
+                area.crop = {0, 0, float(turn % 2 ? smallH : smallW), float(turn % 2 ? smallW : smallH)};
+                if (mirrored)
+                    std::swap(area.crop.x0, area.crop.x1);
+                Require(pl_render_image(renderer, &turned, &area, &render), file);
+                const auto pixels = download();
+                if (!turn)
+                    upright = pixels;
+                double difference = 0;
+                for (int y = 0; y < smallH; ++y)
+                    for (int x = 0; x < smallW; ++x)
+                    {
+                        const int left = smallW - 1 - x, up = smallH - 1 - y;
+                        const int column[] = {x, up, left, y, left}, row[] = {y, x, up, left, y};
+                        const size_t there = (size_t(row[turn]) * targetParams.w + column[turn]) * 4 + 1;
+                        const size_t here = (size_t(y) * targetParams.w + x) * 4 + 1;
+                        difference += std::abs(int(pixels[there]) - int(upright[here]));
+                    }
+                difference /= smallW * smallH;
+                printf(
+                    "%s %s %d: difference %.3f\n", file, mirrored ? "mirrored" : "turned", turn * 90 % 360, difference);
+                Require(difference < .5, "shader result depends on the rotation");
+            }
+        }
         std::vector<std::vector<uint8_t>> results;
         for (const char* file : {"ravu_zoom_ar_r2.glsl", "ravu_zoom_r3.glsl", "ravu_zoom_ar_r3.glsl"})
         {
