@@ -2,7 +2,7 @@
 // renderer and reports Ctrl+J and the picture at several places. Only via
 // Tests/run_tests.py --play FILE, which gives it disposable settings.
 //   test_file_playback FILE [--at 10,50,90] [--seconds 3] [--hw d3d11|dxva2|none]
-//     [--dll FrankyRenderer.ax] [--lav DIR] [--pause-redraw] [--scenarios | --script STEPS]
+//     [--dll FrankyRenderer.ax] [--lav DIR] [--pause-redraw] [--frame-modes] [--scenarios | --script STEPS]
 // --scenarios checks the picture after fixed player steps; --script replays
 // the steps run_tests.py --replay takes from a reporter's log.
 #include <windows.h>
@@ -474,6 +474,96 @@ static std::vector<Step> ParseSteps(std::istream& in)
     return steps;
 }
 
+// MPC-HC's Video Frame settings for every rotation (issue 113): it takes the
+// rectangle from the size and aspect ratio reported to it, and the picture
+// must fill exactly that. With Crop Black Bars the renderer decides itself.
+static bool VideoFrameModes(IBasicVideo2* picture, IExFilterConfig* config, IMediaEventEx* events, const RECT& window)
+{
+    static const char* const names[] = {"half", "normal", "double", "stretch", "inside", "outside", "zoom 1", "zoom 2"};
+    const double windowW = window.right, windowH = window.bottom;
+    long uprightW = 0, uprightH = 0;
+    int checked = 0;
+    bool passed = true;
+    for (int rotation : {0, 90, 180, 270})
+    {
+        config->Flt_SetInt("rotation", rotation);
+        long sizeW = 0, sizeH = 0, aspectX = 0, aspectY = 0, left = 0, top = 0, sourceW = 0, sourceH = 0;
+        if (FAILED(picture->GetVideoSize(&sizeW, &sizeH)) ||
+            FAILED(picture->GetPreferredAspectRatio(&aspectX, &aspectY)) || !sizeH || !aspectY ||
+            FAILED(picture->GetSourcePosition(&left, &top, &sourceW, &sourceH)))
+            return false;
+        if (!rotation)
+            uprightW = sizeW, uprightH = sizeH;
+        const bool turned = rotation % 180 != 0;
+        if (sizeW != (turned ? uprightH : uprightW) || sizeH != (turned ? uprightW : uprightH) || left || top ||
+            sourceW != sizeW || sourceH != sizeH)
+        {
+            printf("FAIL turned %d: size %ldx%ld, source %ld,%ld %ldx%ld\n",
+                   rotation,
+                   sizeW,
+                   sizeH,
+                   left,
+                   top,
+                   sourceW,
+                   sourceH);
+            passed = false;
+        }
+        // A chosen part comes back as it was set.
+        const long part[] = {sizeW / 8, sizeH / 4, sizeW / 2, sizeH / 2};
+        picture->SetSourcePosition(part[0], part[1], part[2], part[3]);
+        picture->GetSourcePosition(&left, &top, &sourceW, &sourceH);
+        picture->SetDefaultSourcePosition();
+        if (std::abs(left - part[0]) > 1 || std::abs(top - part[1]) > 1 || std::abs(sourceW - part[2]) > 1 ||
+            std::abs(sourceH - part[3]) > 1)
+        {
+            printf("FAIL turned %d: source part came back as %ld,%ld %ldx%ld\n", rotation, left, top, sourceW, sourceH);
+            passed = false;
+        }
+        const double shape = double(aspectX) / aspectY, normalW = sizeH * shape, fitW = windowH * shape;
+        const double insideW = std::min(windowW, fitW), outsideW = std::max(windowW, fitW);
+        for (int mode = 0; mode < 8; ++mode)
+        {
+            double w = windowW, h = windowH;
+            if (mode < 3)
+                w = normalW * (mode == 0 ? .5 : mode), h = sizeH * (mode == 0 ? .5 : mode);
+            else if (mode > 3)
+            {
+                w = mode == 4 ? insideW : mode == 5 ? outsideW : insideW + (outsideW - insideW) * (mode - 5) / 3;
+                h = w / shape;
+            }
+            const long wide = lround(w), high = lround(h);
+            picture->SetDestinationPosition(lround((windowW - w) / 2), lround((windowH - h) / 2), wide, high);
+            int drawnW = 0, drawnH = 0, fileW = 0, fileH = 0;
+            for (int wait = 0; wait < 20 && (std::abs(drawnW - wide) > 1 || std::abs(drawnH - high) > 1); ++wait)
+            {
+                config->Flt_SetBool("cmd_redraw", true);
+                Pump(100, events);
+                const auto text = StatisticsText(config);
+                const auto row = text.find(L"Size: ");
+                if (row != std::wstring::npos)
+                    swscanf_s(text.c_str() + row, L"Size: %d×%d → %d×%d", &fileW, &fileH, &drawnW, &drawnH);
+            }
+            ++checked;
+            if (std::abs(drawnW - wide) > 1 || std::abs(drawnH - high) > 1)
+            {
+                printf("FAIL turned %d, %s: drawn %dx%d, player asked for %ldx%ld\n",
+                       rotation,
+                       names[mode],
+                       drawnW,
+                       drawnH,
+                       wide,
+                       high);
+                passed = false;
+            }
+        }
+    }
+    config->Flt_SetInt("rotation", 0);
+    picture->SetDefaultDestinationPosition();
+    printf(
+        "%s Video Frame settings: %d combinations of size and rotation checked\n", passed ? "PASS" : "FAIL", checked);
+    return passed;
+}
+
 // Fixed player sequences, in a window of WIDTH x HEIGHT and a picture of
 // VIDEO_W x VIDEO_H.
 static std::string Scenarios(long width, long height, long videoW, long videoH)
@@ -819,7 +909,8 @@ int wmain(int argc, wchar_t** argv)
     std::vector<std::wstring> also;
     int soak = 0;
     double seconds = 3;
-    bool pauseRedraw = false, scenarios = false, stillOnly = false, followBars = false, startGiven = false;
+    bool pauseRedraw = false, frameModes = false, scenarios = false, stillOnly = false, followBars = false,
+         startGiven = false;
     int slot = -1;
     std::wstring between, stillOut, stillIn;
     std::wstring script;
@@ -834,6 +925,8 @@ int wmain(int argc, wchar_t** argv)
             lav = std::wstring(argv[++i]) + L"\\";
         else if (a == L"--pause-redraw")
             pauseRedraw = true;
+        else if (a == L"--frame-modes")
+            frameModes = true;
         else if (a == L"--scenarios")
             scenarios = true;
         else if (a == L"--slot" && more)
@@ -1594,6 +1687,8 @@ int wmain(int argc, wchar_t** argv)
                    turned.cx,
                    turned.cy);
     }
+    if (frameModes)
+        failed |= !VideoFrameModes(picture.Get(), config.Get(), events.Get(), client);
     control->Stop();
     window->put_Visible(OAFALSE);
     window->put_Owner(0);

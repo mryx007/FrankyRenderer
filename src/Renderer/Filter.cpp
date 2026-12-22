@@ -1011,19 +1011,37 @@ HRESULT VideoControl::SetDefaultSourceRect()
     return S_OK;
 }
 
+// A part of a picture of this size, after turning the picture clockwise.
+static RECT TurnRect(const RECT& r, const SIZE& size, int degrees)
+{
+    switch (degrees)
+    {
+    case 90:
+        return {size.cy - r.bottom, r.left, size.cy - r.top, r.right};
+    case 180:
+        return {size.cx - r.right, size.cy - r.bottom, size.cx - r.left, size.cy - r.top};
+    case 270:
+        return {r.top, size.cx - r.right, r.bottom, size.cx - r.left};
+    default:
+        return r;
+    }
+}
+
 HRESULT VideoControl::SetSourceRect(RECT* r)
 {
     if (!r)
         return E_POINTER;
-    // In the decoded picture's own pixels.
+    // In the decoded picture's own pixels, not turned.
     const RECT& picture = owner->format.source;
     const int width = picture.right - picture.left;
     const SIZE size = ReportedSize();
-    owner->source = *r;
-    if (size.cx != width)
+    const RECT part = TurnRect(*r, size, (360 - owner->backend.Rotation()) % 360);
+    const int across = owner->backend.Rotation() % 180 ? size.cy : size.cx;
+    owner->source = part;
+    if (across != width && across > 0)
     {
-        owner->source.left = MulDiv(r->left, width, size.cx);
-        owner->source.right = MulDiv(r->right, width, size.cx);
+        owner->source.left = MulDiv(part.left, width, across);
+        owner->source.right = MulDiv(part.right, width, across);
     }
     Trace("Host source %ld,%ld,%ld,%ld", r->left, r->top, r->right, r->bottom);
     owner->backend.SetGeometry(owner->source, owner->target);
@@ -1038,16 +1056,20 @@ HRESULT VideoControl::GetSourceRect(RECT* r)
     const RECT& picture = owner->format.source;
     const int width = picture.right - picture.left;
     const SIZE size = ReportedSize();
-    if (size.cx != width && width > 0)
+    const int rotation = owner->backend.Rotation();
+    const SIZE upright = rotation % 180 ? SIZE{size.cy, size.cx} : size;
+    if (upright.cx != width && width > 0)
     {
-        r->left = MulDiv(r->left, size.cx, width);
-        r->right = MulDiv(r->right, size.cx, width);
+        r->left = MulDiv(r->left, upright.cx, width);
+        r->right = MulDiv(r->right, upright.cx, width);
     }
+    *r = TurnRect(*r, upright, rotation);
     return S_OK;
 }
 
 // The DVD Navigator finds the button under the mouse from this size and needs
-// it with square pixels, as VMR-9 reports it (issue 105).
+// it with square pixels, as VMR-9 reports it (issue 105). Turned by 90 or 270
+// degrees width and height swap: MPC-HC takes Normal Size from it (issue 113).
 SIZE VideoControl::ReportedSize() const
 {
     const RECT& picture = owner->format.source;
@@ -1055,6 +1077,8 @@ SIZE VideoControl::ReportedSize() const
     const auto& frame = owner->format.frame;
     if (owner->dvd.Playing() && size.cy > 0 && frame.aspectX > 0 && frame.aspectY > 0)
         size.cx = std::max(1, MulDiv(size.cy, frame.aspectX, frame.aspectY));
+    if (owner->backend.Rotation() % 180)
+        std::swap(size.cx, size.cy);
     return size;
 }
 

@@ -2269,17 +2269,19 @@ struct PlaceboBackend::State
         const bool resizing = hostWindowW > 0 && ((targetPending && GetTickCount64() - targetChangedAt < 200) ||
                                                   target.planes[0].texture->params.w != hostWindowW ||
                                                   target.planes[0].texture->params.h != hostWindowH);
-        if (windowGeometry && !IsRectEmpty(&targetRect) && rotation % 180 == 0 && resizing)
+        if (windowGeometry && !IsRectEmpty(&targetRect) && resizing)
             playerFrame = lastPlayerFrame;
-        else if (windowGeometry && !IsRectEmpty(&targetRect) && rotation % 180 == 0)
+        else if (windowGeometry && !IsRectEmpty(&targetRect))
         {
             const float windowW = float(target.planes[0].texture->params.w),
                         windowH = float(target.planes[0].texture->params.h);
             const float playerW = float(targetRect.right - targetRect.left),
                         playerH = float(targetRect.bottom - targetRect.top);
-            const float videoAspect = description.aspectX > 0 && description.aspectY > 0
-                                          ? float(description.aspectX) / float(description.aspectY)
-                                          : float(description.width) / float(description.height);
+            float videoAspect = description.aspectX > 0 && description.aspectY > 0
+                                    ? float(description.aspectX) / float(description.aspectY)
+                                    : float(description.width) / float(description.height);
+            if (rotation % 180)
+                videoAspect = 1.f / videoAspect;
             if (targetRect.left == 0 && targetRect.top == 0 && playerW == windowW && playerH == windowH)
                 playerFrame = std::abs(windowW / windowH / videoAspect - 1.f) > .01f;
             else
@@ -2420,14 +2422,15 @@ struct PlaceboBackend::State
         // the player set (an override in MPC-HC or MPC-BE) still applies: its
         // rectangle then has another shape than the video. A player that only
         // reports the whole window sets no aspect ratio.
-        if (autoZoom && windowGeometry && !IsRectEmpty(&targetRect) && rotation % 180 == 0)
+        if (autoZoom && windowGeometry && !IsRectEmpty(&targetRect))
         {
             const auto* texture = target.planes[0].texture;
             const bool wholeWindow = texture && targetRect.left == 0 && targetRect.top == 0 &&
                                      targetRect.right == texture->params.w && targetRect.bottom == texture->params.h;
+            const float playerAspect =
+                float(targetRect.right - targetRect.left) / float(targetRect.bottom - targetRect.top);
             if (!wholeWindow)
-                aspect *= float(targetRect.right - targetRect.left) / float(targetRect.bottom - targetRect.top) /
-                          originalAspect;
+                aspect *= (rotation % 180 ? 1.f / playerAspect : playerAspect) / originalAspect;
         }
         if (rotation % 180)
             aspect = 1.f / aspect;
@@ -2440,11 +2443,11 @@ struct PlaceboBackend::State
             autoZoom && settings.blackBars.zoom == 1 && (relocateSubtitles || !blackBars.detector.subtitleProtection);
         // MPC-HC and MPC-BE compute the video rectangle themselves, with the
         // aspect ratio, an override, stretching and zoom, like for MPC Video
-        // Renderer; draw exactly into it. The renderer fits the picture itself
-        // only when it decides the frame: automatic crop, its own rotation, or
-        // no rectangle from the player. libplacebo clips a zoomed rectangle
+        // Renderer, also for a turned picture (issue 113); draw exactly into
+        // it. The renderer fits the picture itself only when it decides the
+        // frame: automatic crop, or no rectangle from the player. libplacebo clips a zoomed rectangle
         // that reaches past the window.
-        const bool playerRectangle = windowGeometry && !IsRectEmpty(&targetRect) && !autoZoom && rotation % 180 == 0;
+        const bool playerRectangle = windowGeometry && !IsRectEmpty(&targetRect) && !autoZoom;
         if (playerRectangle)
         {
         }

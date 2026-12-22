@@ -64,6 +64,8 @@ def main():
     parser.add_argument('--hw', choices=('d3d11', 'dxva2', 'none'), help='with --play: LAV hardware decoding')
     parser.add_argument('--pause-redraw', action='store_true',
                         help='with --play: pause and redraw like a player showing its controls (issue 76)')
+    parser.add_argument('--frame-modes', action='store_true',
+                        help="with --play: MPC-HC's Video Frame settings at every rotation (issue 113)")
     parser.add_argument('--crop', action='store_true',
                         help='with --play: black bars on and cropped (in the disposable test settings only)')
     parser.add_argument('--follow-bars', action='store_true',
@@ -115,6 +117,7 @@ def main():
         playing += ['--at', options.at] if options.at else []
         playing += ['--hw', options.hw] if options.hw else []
         playing += ['--pause-redraw'] if options.pause_redraw else []
+        playing += ['--frame-modes'] if options.frame_modes else []
         playing += ['--scenarios'] if options.scenarios else []
         playing += ['--follow-bars'] if options.follow_bars else []
         playing += ['--script', str(pathlib.Path(options.script).resolve())] if options.script else []
