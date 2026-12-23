@@ -41,7 +41,7 @@ Eine Antwort ist `ok`, `error` mit einem Grund oder besteht aus Zeilen der Form 
 | `profiles` | Listet alle Profile auf, Main zuerst. |
 | `shortcut <action>` | Führt eine Tastenkürzel-Aktion aus. |
 | `shortcut` | Listet alle Tastenkürzel-Aktionen auf. |
-| `status` | Zeigt Wiedergabezustand, Datei, Profil und Statistik. |
+| `status` | Zeigt Wiedergabezustand, Datei, Profil, [Bildformat](#control-channel-ratio) (`ratio`) und Statistik. |
 
 <a id="control-channel-settings"></a>
 

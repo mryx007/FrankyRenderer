@@ -41,7 +41,7 @@ HWND channel = FindWindowExW(HWND_MESSAGE, NULL, L"FrankyRendererControl", L"123
 | `profiles` | Перечисляет все профили, Main первым. |
 | `shortcut <action>` | Выполняет действие сочетания клавиш. |
 | `shortcut` | Перечисляет все действия сочетаний клавиш. |
-| `status` | Показывает состояние воспроизведения, файл, профиль и статистику. |
+| `status` | Показывает состояние воспроизведения, файл, профиль, [формат изображения](#control-channel-ratio) (`ratio`) и статистику. |
 
 <a id="control-channel-settings"></a>
 

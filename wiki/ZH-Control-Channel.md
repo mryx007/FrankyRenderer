@@ -41,7 +41,7 @@ HWND channel = FindWindowExW(HWND_MESSAGE, NULL, L"FrankyRendererControl", L"123
 | `profiles` | 列出所有配置文件，Main 排在最前。 |
 | `shortcut <action>` | 执行一个快捷键操作。 |
 | `shortcut` | 列出所有快捷键操作。 |
-| `status` | 显示播放状态、文件、配置文件和统计信息。 |
+| `status` | 显示播放状态、文件、配置文件、[画面比例](#control-channel-ratio) (`ratio`) 和统计信息。 |
 
 <a id="control-channel-settings"></a>
 

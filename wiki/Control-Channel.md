@@ -41,7 +41,7 @@ A reply is `ok`, `error` with a reason, or lines in the form `key=value`.
 | `profiles` | Lists all profiles, Main first. |
 | `shortcut <action>` | Runs a shortcut action. |
 | `shortcut` | Lists all shortcut actions. |
-| `status` | Shows playback state, file, profile and statistics. |
+| `status` | Shows playback state, file, profile, [picture ratio](#control-channel-ratio) (`ratio`) and statistics. |
 
 <a id="control-channel-settings"></a>
 
