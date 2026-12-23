@@ -1169,8 +1169,12 @@ msgid "Downscale in Linear Light"
 msgstr "선형 광에서 축소"
 
 #. Setting description (Scaling > Filters > Downscale in Linear Light)
-msgid "Off: gamma light. Fewer halos at hard edges, but fine bright details get darker."
-msgstr "끔: 감마 공간에서 축소합니다. 뚜렷한 가장자리의 헤일로는 줄지만 미세하고 밝은 디테일은 어두워집니다."
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
+msgstr ""
+"끔: 감마 공간에서 축소합니다. 뚜렷한 가장자리의 헤일로는 줄지만 미세하고 밝"
+"은 디테일은 어두워집니다."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1988,17 +1992,13 @@ msgid "HDR Mode"
 msgstr "HDR 모드"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
-msgid "Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the display directly; colours are right only in fullscreen."
-msgstr "\"디스플레이로 HDR 신호 전달\"은 Windows HDR이 켜져 있으면 이를 사용합니다. 꺼져 있으면 NVIDIA GPU가 디스플레이를 직접 전환하며, 이때 색은 전체 화면에서만 올바릅니다."
-
-#. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
-"HDR 신호를 디스플레이로 그대로 전송하거나, 자체 톤 매핑 기능이 없는 디스플레"
-"이의 경우 HDR을 유지하되 디스플레이의 피크 값을 초과하는 하이라이트 영역은 부"
-"드럽게 줄이거나, SDR로 톤 매핑합니다."
+"\"디스플레이로 HDR 신호 전달\"은 Windows HDR이 켜져 있으면 이를 사용합니다. "
+"꺼져 있으면 NVIDIA GPU가 디스플레이를 직접 전환하며, 이때 색은 전체 화면에서"
+"만 올바릅니다."
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -4599,6 +4599,14 @@ msgstr "고품질"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "가장 화질이 선명합니다. 외장 그래픽용입니다."
+
+#~ msgid ""
+#~ "Pass HDR to the display; keep HDR but roll off highlights above the "
+#~ "display's peak, for screens without own tone mapping; or tone map to SDR."
+#~ msgstr ""
+#~ "HDR 신호를 디스플레이로 그대로 전송하거나, 자체 톤 매핑 기능이 없는 디스플"
+#~ "레이의 경우 HDR을 유지하되 디스플레이의 피크 값을 초과하는 하이라이트 영역"
+#~ "은 부드럽게 줄이거나, SDR로 톤 매핑합니다."
 
 #~ msgid ""
 #~ "Enable Super Resolution in the NVIDIA app first. Quality is set there."

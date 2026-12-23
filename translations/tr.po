@@ -1134,7 +1134,9 @@ msgid "Downscale in Linear Light"
 msgstr ""
 
 #. Setting description (Scaling > Filters > Downscale in Linear Light)
-msgid "Off: gamma light. Fewer halos at hard edges, but fine bright details get darker."
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
 msgstr ""
 
 #. Setting name (Scaling > Filters)
@@ -1895,8 +1897,8 @@ msgstr ""
 
 #. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
 
 #. Choice (HDR > HDR Output > HDR Mode)

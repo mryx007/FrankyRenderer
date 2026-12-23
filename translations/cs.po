@@ -1186,8 +1186,12 @@ msgid "Downscale in Linear Light"
 msgstr "Zmenšovat v lineárním světle"
 
 #. Setting description (Scaling > Filters > Downscale in Linear Light)
-msgid "Off: gamma light. Fewer halos at hard edges, but fine bright details get darker."
-msgstr "Vypnuto: gama světlo. Méně halo efektů na ostrých hranách, ale jemné světlé detaily jsou tmavší."
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
+msgstr ""
+"Vypnuto: gama světlo. Méně halo efektů na ostrých hranách, ale jemné světlé "
+"detaily jsou tmavší."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -2020,17 +2024,13 @@ msgid "HDR Mode"
 msgstr "Režim HDR"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
-msgid "Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the display directly; colours are right only in fullscreen."
-msgstr "„Předat HDR přímo displeji“ používá HDR systému Windows, když je zapnuté. Jinak grafické karty NVIDIA přepnou displej přímo; barvy jsou pak správné jen na celé obrazovce."
-
-#. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
-"HDR můžete předat přímo displeji nebo mapovat tóny na SDR. Pro displeje bez "
-"vlastního mapování tónů lze zachovat výstup HDR a plynule stlačit jas "
-"světel, která překračují maximum displeje."
+"„Předat HDR přímo displeji“ používá HDR systému Windows, když je zapnuté. "
+"Jinak grafické karty NVIDIA přepnou displej přímo; barvy jsou pak správné "
+"jen na celé obrazovce."
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -4632,3 +4632,11 @@ msgstr "Vysoká kvalita"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "Nejostřejší obraz. Pro samostatné GPU."
+
+#~ msgid ""
+#~ "Pass HDR to the display; keep HDR but roll off highlights above the "
+#~ "display's peak, for screens without own tone mapping; or tone map to SDR."
+#~ msgstr ""
+#~ "HDR můžete předat přímo displeji nebo mapovat tóny na SDR. Pro displeje "
+#~ "bez vlastního mapování tónů lze zachovat výstup HDR a plynule stlačit jas "
+#~ "světel, která překračují maximum displeje."
