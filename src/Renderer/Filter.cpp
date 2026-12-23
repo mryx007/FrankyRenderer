@@ -1374,6 +1374,11 @@ struct ControlTarget
         out += "profile=" + SettingsIni::Utf8(profile.c_str()) + "\n";
         out += std::string("profileChoice=") + (chosen ? "chosen" : "automatic") + "\n";
         out += std::string("editing=") + (Edits().open ? "1" : "0") + "\n";
+        // The movie picture without black bars; empty until it is measured.
+        char ratio[16] = "";
+        if (const double measured = r.Playing() ? r.backend.PictureRatio() : 0; measured > 0)
+            snprintf(ratio, sizeof(ratio), "%.2f", measured);
+        out += std::string("ratio=") + ratio + "\n";
         // Hidden Ctrl+J is filled in with the next pictures.
         auto text = r.backend.StatisticsSnapshot();
         for (int i = 0; text.empty() && r.Playing() && state == State_Running && i < 20; ++i)

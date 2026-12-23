@@ -219,7 +219,7 @@ struct PlaceboBackend::State
     uint64_t messageUntil = 0;
     ImageAnalysis imageAnalysis;
     std::atomic<bool> showStatistics = false;
-    std::atomic<uint64_t> statisticsWantedUntil = 0;
+    std::atomic<uint64_t> statisticsWantedUntil = 0, pictureWantedUntil = 0;
     std::atomic<bool> sourceInterlaced = false;
     std::atomic<int> cpuQueued = 0, cpuQueueSize = 0, gpuQueued = 0, gpuQueueSize = 0;
     // Field of the picture being rendered, kept before RTX Video replaces the
@@ -2269,7 +2269,7 @@ struct PlaceboBackend::State
         RenderProbe::Scope probe(renderProbe, statistics);
         auto analysisSettings = settings.blackBars;
         const bool geometryUsesBars = analysisSettings.enabled || settings.imagePosition != 0;
-        analysisSettings.enabled = geometryUsesBars || statistics;
+        analysisSettings.enabled = geometryUsesBars || statistics || GetTickCount64() < pictureWantedUntil.load();
         if (!geometryUsesBars)
             analysisSettings.keepSubtitles = FALSE;
         // Crop Black Bars fits the cropped picture like MPC-HC's default video
@@ -4739,7 +4739,10 @@ void PlaceboBackend::ShowMessage(const std::wstring& text)
 
 void PlaceboBackend::RequestStatistics()
 {
-    state->statisticsWantedUntil = GetTickCount64() + 5000;
+    const auto now = GetTickCount64();
+    state->statisticsWantedUntil = now + 5000;
+    // Longer: a pause between two questions must not start the measurement over.
+    state->pictureWantedUntil = now + 60000;
 }
 
 bool PlaceboBackend::StatisticsVisible() const
@@ -4937,6 +4940,37 @@ BlackBarStatus PlaceboBackend::BlackBars() const
     out.protectingSubtitles = s.blackBars.detector.subtitleProtection;
     out.samples = s.blackBars.detector.samples;
     return out;
+}
+
+double PlaceboBackend::PictureRatio() const
+{
+    auto& s = *state;
+    std::lock_guard guard(s.lock);
+    const auto& d = s.description;
+    if (!s.blackBars.detector.measured || s.blackBars.failed || d.width <= 0 || d.height <= 0)
+        return 0;
+    // The video's aspect ratio belongs to the visible part of the decoded frame.
+    RECT visible = {0, 0, d.width, d.height}, picture = {};
+    if (!IsRectEmpty(&s.source))
+        visible = s.source;
+    const RECT content = s.blackBars.detector.ContentBounds(d.width, d.height);
+    if (!IntersectRect(&picture, &content, &visible))
+        return 0;
+    // At a bar the crop keeps about one and a half measured rows of it as a
+    // safety margin; they do not belong to the picture.
+    const auto length = [](LONG from, LONG to, LONG first, LONG last, int size, int measured)
+    {
+        const double margin = 1.5 * size / std::min(size, measured);
+        return std::max(1.0, to - from - margin * ((from > first) + (to < last)));
+    };
+    const double pictureW =
+        length(picture.left, picture.right, visible.left, visible.right, d.width, BlackBarAnalysis::MaxWidth);
+    const double pictureH =
+        length(picture.top, picture.bottom, visible.top, visible.bottom, d.height, BlackBarAnalysis::MaxHeight);
+    const double visibleW = visible.right - visible.left, visibleH = visible.bottom - visible.top;
+    const double whole = d.aspectX > 0 && d.aspectY > 0 ? double(d.aspectX) / d.aspectY : visibleW / visibleH;
+    const double ratio = whole * (pictureW / visibleW) / (pictureH / visibleH);
+    return s.rotation % 180 ? 1 / ratio : ratio;
 }
 
 HRESULT PlaceboBackend::ImportDolbyVision(const VideoFrame& frame, IDvLayerSample* sample)

@@ -64,6 +64,16 @@ int main(int argc, char** argv)
         std::vector<uint8_t> baseline, pixels;
         Require(SUCCEEDED(scope.RenderOffscreen(w, h, baseline)), "scope playback without statistics");
         Require(!scope.BlackBars().measured, "scope analysis is off until statistics appear");
+        // The control channel's ratio: measured on request, the picture stays as it is.
+        Require(scope.PictureRatio() == 0, "no ratio before it is measured");
+        scope.RequestStatistics();
+        const auto measureUntil = GetTickCount64() + 5000;
+        while (!scope.BlackBars().measured && GetTickCount64() < measureUntil)
+            Require(SUCCEEDED(scope.RenderOffscreen(w, h, pixels)), "scope playback while the ratio is measured");
+        const double shape = double(w) / (bottom - top);
+        printf("ratio %.3f of %.3f\n", scope.PictureRatio(), shape);
+        Require(std::abs(scope.PictureRatio() / shape - 1) < .01, "ratio of the picture without its bars");
+        Require(pixels == baseline, "measuring the ratio changes no pixel");
         scope.ShowStatistics(true);
         const auto until = GetTickCount64() + 5000;
         bool visible = false;

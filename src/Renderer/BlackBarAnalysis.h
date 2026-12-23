@@ -20,6 +20,7 @@ class BlackBarAnalysis
     bool dovi = false;
 
   public:
+    static constexpr int MaxWidth = 1024, MaxHeight = 576;
     BlackBarDetector detector;
     bool failed = false;
     uint64_t generation = 0;
@@ -115,8 +116,8 @@ class BlackBarAnalysis
         if (!target)
         {
             gpu = d3d->gpu;
-            width = std::min(sw, 1024);
-            height = std::min(sh, 576);
+            width = std::min(sw, MaxWidth);
+            height = std::min(sh, MaxHeight);
             D3D11_TEXTURE2D_DESC desc = {};
             desc.Width = width;
             desc.Height = height;

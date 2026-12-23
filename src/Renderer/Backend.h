@@ -275,6 +275,9 @@ class PlaceboBackend
     void CountSkippedFrame();
     MeasurementSnapshot Measurements() const;
     BlackBarStatus BlackBars() const;
+    // Width to height of the movie picture without its black bars, as shown;
+    // 0 while it is not measured. RequestStatistics starts the measurement.
+    double PictureRatio() const;
     int OutputLevels() const;
     int OutputDitherDepth() const;
 };

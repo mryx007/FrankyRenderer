@@ -74,6 +74,7 @@ file=D:\Movies\Film.mkv
 profile=Main
 profileChoice=automatic
 editing=0
+ratio=2.39
 [Display]
 Signal=120.000 Hz · 10 bit RGB full
 ...
@@ -83,4 +84,4 @@ Peak=1001 nits source · 274 nits scene (DV)
 ...
 ```
 
-The `[Control]` section is fixed: `state` is `running`, `paused` or `stopped`, `profileChoice` is `automatic` or `chosen`, and `editing` is `1` while changes wait for `commit` or `revert`. The other sections are the Ctrl+J statistics rows, also while Ctrl+J is hidden. Their labels and contents may change between versions.
+The `[Control]` section is fixed: `state` is `running`, `paused` or `stopped`, `profileChoice` is `automatic` or `chosen`, and `editing` is `1` while changes wait for `commit` or `revert`. `ratio` is the aspect ratio of the movie picture without its black bars. It is empty until the bars are measured, usually within the first seconds, and works with black bar detection off too. It can be off by about 0.02, so compare with a tolerance. Films that change their format need Follow Changing Black Bars. The other sections are the Ctrl+J statistics rows, also while Ctrl+J is hidden. Their labels and contents may change between versions.
