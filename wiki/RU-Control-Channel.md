@@ -105,6 +105,7 @@ file=D:\Movies\Film.mkv
 profile=Main
 profileChoice=automatic
 editing=0
+ratio=2.39
 [Display]
 Signal=120.000 Hz · 10 bit RGB full
 ...
@@ -117,6 +118,32 @@ Peak=1001 nits source · 274 nits scene (DV)
 `state` принимает значения `running`, `paused` или `stopped`. `profileChoice` принимает значения `automatic` или `chosen`. `editing` равно `1`, пока изменения ждут `commit` или `revert`.
 
 Постоянным остаётся только раздел `[Control]`. Остальные разделы это строки Ctrl+J, они доступны и при скрытой статистике. Их названия и содержимое могут меняться от версии к версии, поэтому не полагайтесь на них в своей программе.
+
+<a id="control-channel-ratio"></a>
+
+## Формат изображения для маскирования экрана
+
+`ratio` в состоянии это соотношение сторон изображения без чёрных полос, например `2.39`. Ваша программа может по нему управлять маскированием экрана. Это работает и при выключенной настройке **Обнаруживать вшитые чёрные полосы**. `ratio` доступно в версиях новее 1.2.7.
+
+- Значение пустое, пока полосы не измерены, обычно это первые секунды.
+- Оно не колеблется, но может отличаться примерно на 0.02, так как Franky измеряет уменьшенную копию изображения. Проверяйте диапазон, например от 2.30 до 2.45.
+- Субтитры в чёрной полосе его не меняют.
+- Обычно оно одинаково весь фильм. Чтобы оно следовало за сценами IMAX и обратно, включите [Следить за меняющимися чёрными полосами](RU-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars).
+
+Этот пример запускает `script.exe 2.39` при каждой смене формата. Поместите его в конец примера на Python ниже вместо последнего цикла:
+
+```python
+import subprocess
+
+last = 0
+while True:
+    status = ask('status') or ''
+    ratio = status.partition('\nratio=')[2].partition('\n')[0]
+    if ratio and abs(float(ratio) - last) > 0.03:
+        last = float(ratio)
+        subprocess.Popen(['script.exe', ratio])
+    time.sleep(1)
+```
 
 <a id="control-channel-errors"></a>
 

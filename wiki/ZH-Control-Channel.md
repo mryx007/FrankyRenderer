@@ -105,6 +105,7 @@ file=D:\Movies\Film.mkv
 profile=Main
 profileChoice=automatic
 editing=0
+ratio=2.39
 [Display]
 Signal=120.000 Hz · 10 bit RGB full
 ...
@@ -117,6 +118,32 @@ Peak=1001 nits source · 274 nits scene (DV)
 `state` 为 `running`、`paused` 或 `stopped`。`profileChoice` 为 `automatic` 或 `chosen`。有更改等待 `commit` 或 `revert` 时，`editing` 为 `1`。
 
 只有 `[Control]` 部分是固定的。其他部分是 Ctrl+J 中的各行，即使统计信息处于隐藏状态也会提供。它们的名称和内容可能随版本变化，因此您的程序不应依赖它们。
+
+<a id="control-channel-ratio"></a>
+
+## 用于幕布遮幅的画面比例
+
+状态中的 `ratio` 是去除黑边后的画面宽高比，例如 `2.39`。您自己的程序可以用它来控制幕布遮幅。即使关闭了**检测硬编码黑边** ，它也有效。 `ratio` 需要 1.2.7 之后的版本。
+
+- 在测出黑边之前该值为空，通常在最初几秒内即可得到。
+- 该值不会抖动，但可能有约 0.02 的误差，因为 Franky 测量的是缩小后的画面副本。请按范围判断，例如 2.30 到 2.45。
+- 黑边中的字幕不会改变它。
+- 通常整部电影中保持不变。如果需要随 IMAX 场景来回切换，请开启[跟随黑边变化](ZH-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars)。
+
+下面的示例会在比例变化时运行 `script.exe 2.39`。请将它放在下方 Python 示例的末尾，替换最后的循环：
+
+```python
+import subprocess
+
+last = 0
+while True:
+    status = ask('status') or ''
+    ratio = status.partition('\nratio=')[2].partition('\n')[0]
+    if ratio and abs(float(ratio) - last) > 0.03:
+        last = float(ratio)
+        subprocess.Popen(['script.exe', ratio])
+    time.sleep(1)
+```
 
 <a id="control-channel-errors"></a>
 
