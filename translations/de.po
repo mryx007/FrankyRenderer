@@ -1201,8 +1201,8 @@ msgid "Downscale in Linear Light"
 msgstr "In linearem Licht verkleinern"
 
 #. Setting description (Scaling > Filters > Downscale in Linear Light)
-msgid "Off: gamma light, as in madVR. Fewer halos at hard edges, but fine bright details get darker."
-msgstr "Aus: Gamma-Licht wie in madVR. Weniger Halos an harten Kanten, aber feine helle Details werden dunkler."
+msgid "Off: gamma light. Fewer halos at hard edges, but fine bright details get darker."
+msgstr "Aus: Gamma-Licht. Weniger Halos an harten Kanten, aber feine helle Details werden dunkler."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)

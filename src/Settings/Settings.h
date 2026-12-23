@@ -88,7 +88,7 @@ struct PlaceboSettings
     // reach down over the black bar below it.
     BOOL statisticsOverTopBar = FALSE;
     BOOL statisticsOverBottomBar = TRUE;
-    // Off: the image downscaler works in gamma light, as madVR does (issue 115).
+    // Off: the image downscaler works in gamma light (issue 115).
     BOOL linearDownscaling = TRUE;
     // Display mode switching in fullscreen, e.g. L"2160p23, 2160p24, 2160p60".
     BOOL displayModeSwitch = FALSE;

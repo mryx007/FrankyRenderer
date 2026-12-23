@@ -1171,8 +1171,8 @@ msgid "Downscale in Linear Light"
 msgstr "リニアライトで縮小"
 
 #. Setting description (Scaling > Filters > Downscale in Linear Light)
-msgid "Off: gamma light, as in madVR. Fewer halos at hard edges, but fine bright details get darker."
-msgstr "オフ: madVR と同じくガンマ空間で縮小します。強いエッジのハローは減りますが、細かく明るい部分は暗くなります。"
+msgid "Off: gamma light. Fewer halos at hard edges, but fine bright details get darker."
+msgstr "オフ: ガンマ空間で縮小します。強いエッジのハローは減りますが、細かく明るい部分は暗くなります。"
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)

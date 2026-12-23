@@ -528,7 +528,7 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                 c.controls.push_back(D2DBool(s,
                                              L"Downscale in Linear Light",
                                              &s.linearDownscaling,
-                                             L"Off: gamma light, as in madVR. Fewer halos at hard edges, but fine "
+                                             L"Off: gamma light. Fewer halos at hard edges, but fine "
                                              L"bright details get darker."));
         }
         c.controls.push_back(D2DNumber(s,

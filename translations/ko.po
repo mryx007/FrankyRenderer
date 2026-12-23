@@ -1169,8 +1169,8 @@ msgid "Downscale in Linear Light"
 msgstr "선형 광에서 축소"
 
 #. Setting description (Scaling > Filters > Downscale in Linear Light)
-msgid "Off: gamma light, as in madVR. Fewer halos at hard edges, but fine bright details get darker."
-msgstr "끔: madVR처럼 감마 공간에서 축소합니다. 뚜렷한 가장자리의 헤일로는 줄지만 미세하고 밝은 디테일은 어두워집니다."
+msgid "Off: gamma light. Fewer halos at hard edges, but fine bright details get darker."
+msgstr "끔: 감마 공간에서 축소합니다. 뚜렷한 가장자리의 헤일로는 줄지만 미세하고 밝은 디테일은 어두워집니다."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
