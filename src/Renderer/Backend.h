@@ -104,6 +104,7 @@ struct RenderSettings
     bool statisticsOverTopBar = false;   // Ctrl+J may start in the black bar above the picture
     bool statisticsOverBottomBar = true; // Ctrl+J may reach over the black bar below the picture
     std::optional<ScalingSettings> scaling;
+    bool linearDownscaling = true; // off: the image downscaler works in gamma light
     float motionRadius = 0;
     bool iccEnabled = false, lutEnabled = false, hdrLutEnabled = false;
     int iccIntent = 0;

@@ -524,6 +524,12 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                 frameMixer = std::move(n);
             else
                 c.controls.push_back(std::move(n));
+            if (role == 1)
+                c.controls.push_back(D2DBool(s,
+                                             L"Downscale in Linear Light",
+                                             &s.linearDownscaling,
+                                             L"Off: gamma light, as in madVR. Fewer halos at hard edges, but fine "
+                                             L"bright details get darker."));
         }
         c.controls.push_back(D2DNumber(s,
                                        L"Global Anti-Ringing",

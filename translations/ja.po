@@ -1166,6 +1166,15 @@ msgid "Bilinear (triangle) averaging (fast)"
 msgstr "バイリニア（三角）平均化（高速）"
 
 #. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Downscale in Linear Light"
+msgstr "リニアライトで縮小"
+
+#. Setting description (Scaling > Filters > Downscale in Linear Light)
+msgid "Off: gamma light, as in madVR. Fewer halos at hard edges, but fine bright details get darker."
+msgstr "オフ: madVR と同じくガンマ空間で縮小します。強いエッジのハローは減りますが、細かく明るい部分は暗くなります。"
+
+#. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Plane Upscaler (Chroma / Alpha)"

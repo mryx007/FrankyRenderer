@@ -191,6 +191,7 @@ static PlaceboSettings Salvage(const PlaceboSettings& loaded)
         FIELD(imageAnalysis),
         FIELD(statisticsOverTopBar),
         FIELD(statisticsOverBottomBar),
+        FIELD(linearDownscaling),
         FIELD(displayModeSwitch),
         COPY_TEXT(displayModes),
         FIELD(displayModeDelay),
@@ -364,6 +365,7 @@ PlaceboSettings LoadSettings(const std::wstring& display)
     Bool(key, L"ImageAnalysis", settings.imageAnalysis);
     Bool(key, L"StatisticsOverTopBar", settings.statisticsOverTopBar);
     Bool(key, L"StatisticsOverBottomBar", settings.statisticsOverBottomBar);
+    Bool(key, L"LinearDownscaling", settings.linearDownscaling);
     Bool(key, L"DisplayModeSwitch", settings.displayModeSwitch);
     String(key, L"DisplayModes", settings.displayModes);
     Float(key, L"DisplayModeDelay", settings.displayModeDelay);
@@ -593,7 +595,8 @@ HRESULT ValidateSettings(const PlaceboSettings& s)
         return E_INVALIDARG;
     if ((s.imageAnalysis != FALSE && s.imageAnalysis != TRUE) ||
         (s.statisticsOverTopBar != FALSE && s.statisticsOverTopBar != TRUE) ||
-        (s.statisticsOverBottomBar != FALSE && s.statisticsOverBottomBar != TRUE))
+        (s.statisticsOverBottomBar != FALSE && s.statisticsOverBottomBar != TRUE) ||
+        (s.linearDownscaling != FALSE && s.linearDownscaling != TRUE))
         return E_INVALIDARG;
     if ((s.rtxSuperResolution != FALSE && s.rtxSuperResolution != TRUE) || (s.rtxHdr != FALSE && s.rtxHdr != TRUE))
         return E_INVALIDARG;
@@ -701,6 +704,7 @@ RenderSettings BackendSettings(const PlaceboSettings& s)
     out.imageAnalysis = !!s.imageAnalysis;
     out.statisticsOverTopBar = !!s.statisticsOverTopBar;
     out.statisticsOverBottomBar = !!s.statisticsOverBottomBar;
+    out.linearDownscaling = !!s.linearDownscaling;
     out.sharpenStrength = s.sharpenStrength;
     out.peakDetect = !!s.peakDetect;
     out.allowDelayedPeak = !!s.allowDelayedPeak;
@@ -844,6 +848,7 @@ static HRESULT WriteSettings(const PlaceboSettings& s)
     save(L"ImageAnalysis", REG_DWORD, &s.imageAnalysis, 4);
     save(L"StatisticsOverTopBar", REG_DWORD, &s.statisticsOverTopBar, 4);
     save(L"StatisticsOverBottomBar", REG_DWORD, &s.statisticsOverBottomBar, 4);
+    save(L"LinearDownscaling", REG_DWORD, &s.linearDownscaling, 4);
     save(L"DisplayModeSwitch", REG_DWORD, &s.displayModeSwitch, 4);
     save(L"DisplayModes", REG_SZ, s.displayModes, static_cast<DWORD>((wcslen(s.displayModes) + 1) * 2));
     save(L"DisplayModeDelay", REG_BINARY, &s.displayModeDelay, 4);

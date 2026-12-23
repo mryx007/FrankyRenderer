@@ -1162,7 +1162,8 @@ struct PlaceboBackend::State
                 imageAnalysis.Refresh();
             const bool scalingChanged = previous.scaling.has_value() != settings.scaling.has_value() ||
                                         (previous.scaling && settings.scaling &&
-                                         memcmp(&*previous.scaling, &*settings.scaling, sizeof(ScalingSettings)));
+                                         memcmp(&*previous.scaling, &*settings.scaling, sizeof(ScalingSettings))) ||
+                                        previous.linearDownscaling != settings.linearDownscaling;
             if (!settings.rtxSuperResolution && !settings.rtxHdr)
                 rtx.Reset();
             else if (previous.rtxSuperResolution != settings.rtxSuperResolution || previous.rtxHdr != settings.rtxHdr ||
@@ -2177,6 +2178,18 @@ struct PlaceboBackend::State
         scaleKnown = true;
     }
 
+    // Whether the main scaler shrinks the picture. User shaders may enlarge it
+    // first; then the last observed direction counts.
+    bool Downscales(const pl_frame& target) const
+    {
+        if (scaleKnown && mainScale)
+            return mainScale < 0;
+        float outW = std::abs(pl_rect_w(target.crop)), outH = std::abs(pl_rect_h(target.crop));
+        if (rotation % 180)
+            std::swap(outW, outH);
+        return outW < std::abs(pl_rect_w(image.crop)) || outH < std::abs(pl_rect_h(image.crop));
+    }
+
     // The picture without the user shaders, with a simple scaler and the same
     // colours (built-in hooks such as output gamma stay), while the shaders
     // it needs compile in the background. Its few small shaders hardly depend
@@ -2610,6 +2623,7 @@ struct PlaceboBackend::State
         bool partial = false;
         std::vector<std::shared_ptr<RtxScaling::Frame>> rtxFrames;
         rtxUpscaled = rtxDirect = false;
+        options->params.disable_linear_scaling = !settings.linearDownscaling && Downscales(target);
         probe.Next(RenderProbe::Rtx);
         if (rtxUpscale || rtxHdr)
         {

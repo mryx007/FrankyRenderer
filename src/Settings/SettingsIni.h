@@ -63,6 +63,7 @@ template <class F> void Visit(PlaceboSettings& s, F field)
     INI_FIELD(imageAnalysis);
     INI_FIELD(statisticsOverTopBar);
     INI_FIELD(statisticsOverBottomBar);
+    INI_FIELD(linearDownscaling);
     INI_FIELD(sharpenStrength);
     INI_FIELD(smoothMotion);
     INI_FIELD(outputLevels);
@@ -407,6 +408,7 @@ inline PlaceboSettings Parse(const std::string& text)
                       candidate.imageAnalysis,
                       candidate.statisticsOverTopBar,
                       candidate.statisticsOverBottomBar,
+                      candidate.linearDownscaling,
                       candidate.colorAdjustment,
                       candidate.allowDelayedPeak,
                       candidate.shaderAutoOrder})

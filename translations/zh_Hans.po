@@ -1104,6 +1104,15 @@ msgid "Bilinear (triangle) averaging (fast)"
 msgstr "双线性平均 (三角) (快)"
 
 #. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Downscale in Linear Light"
+msgstr "在线性光中缩小"
+
+#. Setting description (Scaling > Filters > Downscale in Linear Light)
+msgid "Off: gamma light, as in madVR. Fewer halos at hard edges, but fine bright details get darker."
+msgstr "关闭：像 madVR 一样在伽马光中缩小。硬边缘处的光晕更少，但细小的明亮细节会变暗。"
+
+#. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Plane Upscaler (Chroma / Alpha)"

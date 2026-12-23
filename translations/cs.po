@@ -1181,6 +1181,15 @@ msgid "Bilinear (triangle) averaging (fast)"
 msgstr "Bilineární průměrování (trojúhelníkové jádro, rychlé)"
 
 #. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Downscale in Linear Light"
+msgstr "Zmenšovat v lineárním světle"
+
+#. Setting description (Scaling > Filters > Downscale in Linear Light)
+msgid "Off: gamma light, as in madVR. Fewer halos at hard edges, but fine bright details get darker."
+msgstr "Vypnuto: gama světlo jako v madVR. Méně halo efektů na ostrých hranách, ale jemné světlé detaily jsou tmavší."
+
+#. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Plane Upscaler (Chroma / Alpha)"

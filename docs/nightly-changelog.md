@@ -2,6 +2,7 @@
 
 - Shortcut to open the settings while a video plays
 - More scaling filters: Spline36, Spline64, Lanczos 4-tap, Mitchell for upscaling, EWA Lanczos for downscaling ([#106](https://github.com/mryx007/FrankyRenderer/issues/106))
+- Downscale in Linear Light can be turned off for downscaling in gamma light ([#115](https://github.com/mryx007/FrankyRenderer/issues/115))
 
 ### Changed
 
