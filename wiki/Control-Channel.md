@@ -130,9 +130,12 @@ Only the `[Control]` section is fixed. The other sections are the Ctrl+J rows, a
 - Subtitles in the black bar do not change it.
 - It normally stays the same for the whole film. If it should follow IMAX scenes and back, turn on [Follow Changing Black Bars](Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars).
 
-This example prints the ratio whenever it changes. Your own action goes in place of `print`. Put it at the end of the Python example below, in place of its last loop:
+This example prints the ratio whenever it changes. Your own action goes in place of `print`. It uses `ask` from the [Python example](#control-channel-example):
 
 ```python
+import time
+from franky import ask
+
 last = 0
 while True:
     status = ask('status') or ''
@@ -210,9 +213,68 @@ def ask(command):
     user32.SendMessageW(channel, WM_COPYDATA, client, ctypes.addressof(data))
     return replies[0] if replies else None
 
-while True:
-    print(ask(sys.argv[1] if len(sys.argv) > 1 else 'status') or 'FrankyRenderer is not running')
-    time.sleep(1)
+if __name__ == '__main__':
+    while True:
+        print(ask(sys.argv[1] if len(sys.argv) > 1 else 'status') or 'FrankyRenderer is not running')
+        time.sleep(1)
 ```
 
 </details>
+
+<a id="control-channel-samples"></a>
+
+## Short examples
+
+Commands and their replies:
+
+| Command | Reply | Meaning |
+| --- | --- | --- |
+| `get Renderer.saturation` | `Renderer.saturation=1` | Read the saturation |
+| `set Renderer.saturation=1.2` | `ok` | Raise the saturation |
+| `set Scaling.upscaler.filter="ewa_lanczos"` | `ok` | Choose the image upscaler |
+| `commit` | `ok` | Keep the changes |
+| `profile Anime` | `ok` | Switch to the profile Anime |
+| `shortcut Statistics` | `ok` | Ctrl+J statistics on or off |
+| `set Renderer.saturation=abc` | `error invalid value` | Not a number, nothing changes |
+
+The following scripts use `ask` from the example above. Save them in the same folder as `franky.py`.
+
+Raise the saturation and keep it:
+
+```python
+from franky import ask
+
+ask('set Renderer.saturation=1.2')
+ask('commit')
+```
+
+Try debanding for 10 seconds, then undo it:
+
+```python
+import time
+from franky import ask
+
+ask('set Renderer.deband=1')
+time.sleep(10)
+ask('revert')
+```
+
+Use your own profile Evening from 8 p.m., otherwise the automatic choice:
+
+```python
+import time
+from franky import ask
+
+evening = time.localtime().tm_hour >= 20
+print(ask('profile Evening' if evening else 'profile'))
+```
+
+Show what is playing:
+
+```python
+from franky import ask
+
+for line in (ask('status') or '').splitlines():
+    if line.startswith(('state=', 'file=', 'profile=')):
+        print(line)
+```

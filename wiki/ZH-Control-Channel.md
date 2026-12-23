@@ -130,9 +130,12 @@ Peak=1001 nits source · 274 nits scene (DV)
 - 黑边中的字幕不会改变它。
 - 通常整部电影中保持不变。如果需要随 IMAX 场景来回切换，请开启[跟随黑边变化](ZH-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars)。
 
-下面的示例会在比例变化时将其输出。请用您自己的操作替换 `print`。请将它放在下方 Python 示例的末尾，替换最后的循环：
+下面的示例会在比例变化时将其输出。请用您自己的操作替换 `print`。它使用 [Python 示例](#control-channel-example)中的 `ask`：
 
 ```python
+import time
+from franky import ask
+
 last = 0
 while True:
     status = ask('status') or ''
@@ -210,9 +213,68 @@ def ask(command):
     user32.SendMessageW(channel, WM_COPYDATA, client, ctypes.addressof(data))
     return replies[0] if replies else None
 
-while True:
-    print(ask(sys.argv[1] if len(sys.argv) > 1 else 'status') or 'FrankyRenderer is not running')
-    time.sleep(1)
+if __name__ == '__main__':
+    while True:
+        print(ask(sys.argv[1] if len(sys.argv) > 1 else 'status') or 'FrankyRenderer is not running')
+        time.sleep(1)
 ```
 
 </details>
+
+<a id="control-channel-samples"></a>
+
+## 简短示例
+
+命令及其回复：
+
+| 命令 | 回复 | 含义 |
+| --- | --- | --- |
+| `get Renderer.saturation` | `Renderer.saturation=1` | 读取饱和度 |
+| `set Renderer.saturation=1.2` | `ok` | 提高饱和度 |
+| `set Scaling.upscaler.filter="ewa_lanczos"` | `ok` | 选择图像放大器 |
+| `commit` | `ok` | 保留更改 |
+| `profile Anime` | `ok` | 切换到配置文件 Anime |
+| `shortcut Statistics` | `ok` | 开关 Ctrl+J 统计信息 |
+| `set Renderer.saturation=abc` | `error invalid value` | 不是数字，不会有任何更改 |
+
+以下脚本使用上方示例中的 `ask`。请将它们与 `franky.py` 保存在同一文件夹中。
+
+提高饱和度并保留：
+
+```python
+from franky import ask
+
+ask('set Renderer.saturation=1.2')
+ask('commit')
+```
+
+试用去色带 10 秒，然后撤销：
+
+```python
+import time
+from franky import ask
+
+ask('set Renderer.deband=1')
+time.sleep(10)
+ask('revert')
+```
+
+20 点后使用自己的配置文件 Evening，其他时间使用自动选择：
+
+```python
+import time
+from franky import ask
+
+evening = time.localtime().tm_hour >= 20
+print(ask('profile Evening' if evening else 'profile'))
+```
+
+显示正在播放的内容：
+
+```python
+from franky import ask
+
+for line in (ask('status') or '').splitlines():
+    if line.startswith(('state=', 'file=', 'profile=')):
+        print(line)
+```

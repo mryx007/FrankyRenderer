@@ -130,9 +130,12 @@ Fest ist nur der Abschnitt `[Control]`. Die anderen Abschnitte sind die Zeilen a
 - Untertitel im schwarzen Balken ändern ihn nicht.
 - Normalerweise bleibt er den ganzen Film über gleich. Soll er IMAX-Szenen hin und zurück folgen, schalte [Wechselnden schwarzen Balken folgen](DE-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars) ein.
 
-Dieses Beispiel gibt das Bildformat bei jedem Wechsel aus. Deine eigene Aktion kommt an die Stelle von `print`. Setze es ans Ende des Python-Beispiels unten, anstelle der letzten Schleife:
+Dieses Beispiel gibt das Bildformat bei jedem Wechsel aus. Deine eigene Aktion kommt an die Stelle von `print`. Es nutzt `ask` aus dem [Python-Beispiel](#control-channel-example):
 
 ```python
+import time
+from franky import ask
+
 last = 0
 while True:
     status = ask('status') or ''
@@ -210,9 +213,68 @@ def ask(command):
     user32.SendMessageW(channel, WM_COPYDATA, client, ctypes.addressof(data))
     return replies[0] if replies else None
 
-while True:
-    print(ask(sys.argv[1] if len(sys.argv) > 1 else 'status') or 'FrankyRenderer is not running')
-    time.sleep(1)
+if __name__ == '__main__':
+    while True:
+        print(ask(sys.argv[1] if len(sys.argv) > 1 else 'status') or 'FrankyRenderer is not running')
+        time.sleep(1)
 ```
 
 </details>
+
+<a id="control-channel-samples"></a>
+
+## Kurze Beispiele
+
+Befehle und ihre Antworten:
+
+| Befehl | Antwort | Bedeutung |
+| --- | --- | --- |
+| `get Renderer.saturation` | `Renderer.saturation=1` | Sättigung lesen |
+| `set Renderer.saturation=1.2` | `ok` | Sättigung erhöhen |
+| `set Scaling.upscaler.filter="ewa_lanczos"` | `ok` | Bild-Upscaler wählen |
+| `commit` | `ok` | Änderungen behalten |
+| `profile Anime` | `ok` | Auf das Profil Anime schalten |
+| `shortcut Statistics` | `ok` | Statistik (Strg+J) ein oder aus |
+| `set Renderer.saturation=abc` | `error invalid value` | Keine Zahl, es ändert sich nichts |
+
+Die folgenden Skripte nutzen `ask` aus dem Beispiel oben. Speichere sie im selben Ordner wie `franky.py`.
+
+Sättigung erhöhen und behalten:
+
+```python
+from franky import ask
+
+ask('set Renderer.saturation=1.2')
+ask('commit')
+```
+
+Debanding 10 Sekunden lang ausprobieren, dann zurücksetzen:
+
+```python
+import time
+from franky import ask
+
+ask('set Renderer.deband=1')
+time.sleep(10)
+ask('revert')
+```
+
+Ab 20 Uhr ein eigenes Profil Evening verwenden, sonst die automatische Auswahl:
+
+```python
+import time
+from franky import ask
+
+evening = time.localtime().tm_hour >= 20
+print(ask('profile Evening' if evening else 'profile'))
+```
+
+Anzeigen, was gerade läuft:
+
+```python
+from franky import ask
+
+for line in (ask('status') or '').splitlines():
+    if line.startswith(('state=', 'file=', 'profile=')):
+        print(line)
+```

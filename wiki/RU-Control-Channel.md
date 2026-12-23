@@ -130,9 +130,12 @@ Peak=1001 nits source · 274 nits scene (DV)
 - Субтитры в чёрной полосе его не меняют.
 - Обычно оно одинаково весь фильм. Чтобы оно следовало за сценами IMAX и обратно, включите [Следить за меняющимися чёрными полосами](RU-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars).
 
-Этот пример выводит формат при каждой его смене. Вместо `print` подставьте своё действие. Поместите его в конец примера на Python ниже вместо последнего цикла:
+Этот пример выводит формат при каждой его смене. Вместо `print` подставьте своё действие. Он использует `ask` из [примера на Python](#control-channel-example):
 
 ```python
+import time
+from franky import ask
+
 last = 0
 while True:
     status = ask('status') or ''
@@ -210,9 +213,68 @@ def ask(command):
     user32.SendMessageW(channel, WM_COPYDATA, client, ctypes.addressof(data))
     return replies[0] if replies else None
 
-while True:
-    print(ask(sys.argv[1] if len(sys.argv) > 1 else 'status') or 'FrankyRenderer is not running')
-    time.sleep(1)
+if __name__ == '__main__':
+    while True:
+        print(ask(sys.argv[1] if len(sys.argv) > 1 else 'status') or 'FrankyRenderer is not running')
+        time.sleep(1)
 ```
 
 </details>
+
+<a id="control-channel-samples"></a>
+
+## Короткие примеры
+
+Команды и ответы на них:
+
+| Команда | Ответ | Значение |
+| --- | --- | --- |
+| `get Renderer.saturation` | `Renderer.saturation=1` | Прочитать насыщенность |
+| `set Renderer.saturation=1.2` | `ok` | Повысить насыщенность |
+| `set Scaling.upscaler.filter="ewa_lanczos"` | `ok` | Выбрать способ увеличения изображения |
+| `commit` | `ok` | Сохранить изменения |
+| `profile Anime` | `ok` | Переключить на профиль Anime |
+| `shortcut Statistics` | `ok` | Включить или выключить статистику Ctrl+J |
+| `set Renderer.saturation=abc` | `error invalid value` | Не число, ничего не меняется |
+
+Следующие скрипты используют `ask` из примера выше. Сохраните их в одной папке с `franky.py`.
+
+Повысить насыщенность и сохранить:
+
+```python
+from franky import ask
+
+ask('set Renderer.saturation=1.2')
+ask('commit')
+```
+
+Попробовать дебандинг 10 секунд, затем отменить:
+
+```python
+import time
+from franky import ask
+
+ask('set Renderer.deband=1')
+time.sleep(10)
+ask('revert')
+```
+
+С 20 часов использовать свой профиль Evening, в остальное время автоматический выбор:
+
+```python
+import time
+from franky import ask
+
+evening = time.localtime().tm_hour >= 20
+print(ask('profile Evening' if evening else 'profile'))
+```
+
+Показать, что сейчас воспроизводится:
+
+```python
+from franky import ask
+
+for line in (ask('status') or '').splitlines():
+    if line.startswith(('state=', 'file=', 'profile=')):
+        print(line)
+```
