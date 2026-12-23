@@ -26,3 +26,11 @@ Verwende eine andere Kombination, wenn der Player dieselbe Taste bereits belegt.
 ## Renderer-Aktionen
 
 In dieser Gruppe findest du Kürzel für die Statistik, das Öffnen der Einstellungen während der Wiedergabe (**Einstellungen öffnen**), das Ausschalten aller Shader, das nächste Qualitäts- oder Inhaltsprofil, das Zurücksetzen der Bildregler und das Zurücksetzen der Statistik.
+
+<a id="shortcuts-control-channel"></a>
+
+## Steuerung durch andere Programme
+
+Andere Programme auf demselben PC können Frankys Einstellungen während der Wiedergabe lesen und ändern, zum Beispiel eine Fernbedienungs-App oder ein eigenes Skript. Sie können auch Profile wechseln, die Renderer-Aktionen von oben auslösen und die Statistik von Strg+J lesen. Das läuft über Windows-Nachrichten, ohne Netzwerk. Im Menü musst du dafür nichts einschalten.
+
+Für Entwickler: [Anleitung zum Control Channel (Englisch)](https://github.com/mryx007/FrankyRenderer/blob/main/docs/control-channel.md)

@@ -19,7 +19,7 @@
 | [HDR 与色彩映射](ZH-HDR-and-Color-Mapping.md) | HDR 输出、杜比视界，以及[该选哪种色调映射曲线](ZH-HDR-and-Color-Mapping.md#choosing-a-tone-mapping-function) |
 | [着色器](ZH-Shaders.md) | 着色器：自动或手动排序、内置着色器与自定义文件 |
 | [配置文件](ZH-Profiles.md) | 配置文件：主配置、显示器，以及针对文件夹、文件和视频类型的配置文件 |
-| [快捷键](ZH-Shortcuts.md) | 快捷键：设置与渲染器操作 |
+| [快捷键](ZH-Shortcuts.md) | 快捷键：设置与渲染器操作，[由其他程序控制](ZH-Shortcuts.md#shortcuts-control-channel) |
 | [故障排除](ZH-Troubleshooting.md) | 统计信息、RTX 故障与诊断报告 |
 
 ## 近期变化

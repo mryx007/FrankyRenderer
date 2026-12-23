@@ -19,7 +19,7 @@ Stand **21. Dezember 2026**. Die Anleitung orientiert sich am Entwicklungsstand.
 | [HDR und Farbzuordnung](DE-HDR-and-Color-Mapping.md) | HDR-Ausgabe, Dolby Vision und [welche Tone-Mapping-Kurve passt](DE-HDR-and-Color-Mapping.md#choosing-a-tone-mapping-function) |
 | [Shader](DE-Shaders.md) | Mitgelieferte und eigene Shader, Einstellungen und Reihenfolge |
 | [Profile](DE-Profiles.md) | Anzeigen, Ordnerregeln und Sicherung der Einstellungen |
-| [Tastenkürzel](DE-Shortcuts.md) | Einstellungen und Renderer-Aktionen per Tastendruck |
+| [Tastenkürzel](DE-Shortcuts.md) | Einstellungen und Renderer-Aktionen per Tastendruck, [Steuerung durch andere Programme](DE-Shortcuts.md#shortcuts-control-channel) |
 | [Fehlerbehebung](DE-Troubleshooting.md) | Strg+J-Statistik, RTX-Probleme und Diagnosebericht |
 
 ## Neu und aktualisiert

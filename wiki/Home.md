@@ -19,7 +19,7 @@ As of **21 December 2026**. This guide follows the development version. Newer op
 | [HDR and Color Mapping](HDR-and-Color-Mapping.md) | HDR output, Dolby Vision and [which tone mapping curve to use](HDR-and-Color-Mapping.md#choosing-a-tone-mapping-function) |
 | [Shaders](Shaders.md) | Shaders: automatic or manual order, bundled shaders and custom files |
 | [Profiles](Profiles.md) | Profiles: Main, displays and profiles for folders, files and video types |
-| [Shortcuts](Shortcuts.md) | Shortcuts: settings and renderer actions |
+| [Shortcuts](Shortcuts.md) | Shortcuts: settings, renderer actions, [control from other programs](Shortcuts.md#shortcuts-control-channel) |
 | [Troubleshooting](Troubleshooting.md) | Statistics, RTX failures and diagnostic reports |
 
 ## Recent changes

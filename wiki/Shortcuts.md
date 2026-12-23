@@ -26,3 +26,11 @@ Choose a different combination if the player already uses that key. Test with th
 ## Renderer actions
 
 These shortcuts open statistics, open the settings while a video plays (**Open Settings**), switch off all shaders, select the next quality preset or content profile, reset picture controls or reset statistics.
+
+<a id="shortcuts-control-channel"></a>
+
+## Control from other programs
+
+Other programs on the same PC can read and change Franky's settings while a video plays, for example a remote app or your own script. They can also switch profiles, run the renderer actions above and read the Ctrl+J statistics. This works through Windows messages, without a network. There is nothing to turn on in the menu.
+
+For developers: [Control channel guide](https://github.com/mryx007/FrankyRenderer/blob/main/docs/control-channel.md)

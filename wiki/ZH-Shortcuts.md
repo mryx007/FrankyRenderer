@@ -26,3 +26,11 @@
 ## 渲染器操作
 
 这些快捷键可打开统计信息、在视频播放时打开设置（**打开设置**）、关闭所有着色器、切换到下一个画质预设或配置文件、重置画面控制或重置统计信息。
+
+<a id="shortcuts-control-channel"></a>
+
+## 由其他程序控制
+
+播放视频时，同一台电脑上的其他程序可以读取和更改 Franky 的设置，例如遥控应用或自己编写的脚本。它们还可以切换配置文件、执行上述渲染器操作，以及读取 Ctrl+J 统计信息。这通过 Windows 消息实现，不需要网络，也无需在菜单中开启任何选项。
+
+开发者请参阅：[Control channel 说明（英文）](https://github.com/mryx007/FrankyRenderer/blob/main/docs/control-channel.md)
