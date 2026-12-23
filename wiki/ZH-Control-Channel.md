@@ -126,23 +126,28 @@ Peak=1001 nits source · 274 nits scene (DV)
 状态中的 `ratio` 是去除黑边后的画面宽高比，例如 `2.39`。您的程序可以据此对影片的画面比例作出反应。即使关闭了**检测硬编码黑边** ，它也有效。 `ratio` 需要 1.2.7 之后的版本。
 
 - 在测出黑边之前该值为空，通常在最初几秒内即可得到。
-- 该值不会抖动，但可能有约 0.02 的误差，因为 Franky 测量的是缩小后的画面副本。请按范围判断，而不要与精确数值比较。
+- 该值不会抖动，但可能有约 0.02 的误差，因为 Franky 测量的是缩小后的画面副本。例如 2.39 的影片可能报告为 2.38 或 2.37。
+- 因此不要与精确数值比较。请像示例中那样，取您的程序所支持的最接近的比例。
 - 黑边中的字幕不会改变它。
 - 通常整部电影中保持不变。如果需要随 IMAX 场景来回切换，请开启[跟随黑边变化](ZH-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars)。
 
-下面的示例会在比例变化时将其输出。请用您自己的操作替换 `print`。它使用 [Python 示例](#control-channel-example)中的 `ask`：
+下面的示例会将该值换算为列表中最接近的比例，并在变化时输出：2.38 变为 2.39，1.77 变为 1.78。请在 `formats` 中填入您自己的比例。2.30 的影片在这里也会变为 2.39，除非您将 2.30 加入列表。请用您自己的操作替换 `print`。它使用 [Python 示例](#control-channel-example)中的 `ask`：
 
 ```python
 import time
 from franky import ask
 
+formats = [1.33, 1.78, 1.85, 2.00, 2.20, 2.39]
+
 last = 0
 while True:
     status = ask('status') or ''
     ratio = status.partition('\nratio=')[2].partition('\n')[0]
-    if ratio and abs(float(ratio) - last) > 0.03:
-        last = float(ratio)
-        print(ratio)
+    if ratio:
+        nearest = min(formats, key=lambda f: abs(f - float(ratio)))
+        if nearest != last:
+            last = nearest
+            print(f'{nearest:.2f}')
     time.sleep(1)
 ```
 

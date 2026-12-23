@@ -126,23 +126,28 @@ Only the `[Control]` section is fixed. The other sections are the Ctrl+J rows, a
 `ratio` in the status is the aspect ratio of the picture without its black bars, for example `2.39`. Your program can use it to react to the format of the film. This also works when **Detect Hardcoded Black Bars** is off. `ratio` needs a build newer than 1.2.7.
 
 - The value is empty until the bars are measured, usually within the first seconds.
-- It does not jitter, but it can be off by about 0.02, because Franky measures a smaller copy of the picture. Check for a range instead of an exact number.
+- It does not jitter, but it can be off by about 0.02, because Franky measures a smaller copy of the picture. A film in 2.39 may be reported as 2.38 or 2.37.
+- Do not compare with an exact number. Use the nearest format that your program knows, as in the example.
 - Subtitles in the black bar do not change it.
 - It normally stays the same for the whole film. If it should follow IMAX scenes and back, turn on [Follow Changing Black Bars](Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars).
 
-This example prints the ratio whenever it changes. Your own action goes in place of `print`. It uses `ask` from the [Python example](#control-channel-example):
+This example turns the value into the nearest format of a list and prints it whenever it changes: 2.38 becomes 2.39, and 1.77 becomes 1.78. Put your own formats into `formats`. A film in 2.30 also becomes 2.39 here, unless you add 2.30 to the list. Your own action goes in place of `print`. It uses `ask` from the [Python example](#control-channel-example):
 
 ```python
 import time
 from franky import ask
 
+formats = [1.33, 1.78, 1.85, 2.00, 2.20, 2.39]
+
 last = 0
 while True:
     status = ask('status') or ''
     ratio = status.partition('\nratio=')[2].partition('\n')[0]
-    if ratio and abs(float(ratio) - last) > 0.03:
-        last = float(ratio)
-        print(ratio)
+    if ratio:
+        nearest = min(formats, key=lambda f: abs(f - float(ratio)))
+        if nearest != last:
+            last = nearest
+            print(f'{nearest:.2f}')
     time.sleep(1)
 ```
 

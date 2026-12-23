@@ -126,23 +126,28 @@ Fest ist nur der Abschnitt `[Control]`. Die anderen Abschnitte sind die Zeilen a
 `ratio` im Status ist das Seitenverhältnis des Bildes ohne schwarze Balken, zum Beispiel `2.39`. Dein Programm kann damit auf das Format des Films reagieren. Das klappt auch, wenn **Im Video enthaltene schwarze Balken erkennen** aus ist. `ratio` gibt es erst in Versionen nach 1.2.7.
 
 - Der Wert ist leer, bis die Balken gemessen sind, meist in den ersten Sekunden.
-- Er schwankt nicht, kann aber um etwa 0.02 danebenliegen, weil Franky eine verkleinerte Kopie des Bildes misst. Prüfe deshalb einen Bereich statt einer genauen Zahl.
+- Er schwankt nicht, kann aber um etwa 0.02 danebenliegen, weil Franky eine verkleinerte Kopie des Bildes misst. Ein Film in 2.39 wird dann zum Beispiel als 2.38 oder 2.37 gemeldet.
+- Vergleiche deshalb nicht mit einer genauen Zahl. Nimm das nächstgelegene Format, das dein Programm kennt, wie im Beispiel.
 - Untertitel im schwarzen Balken ändern ihn nicht.
 - Normalerweise bleibt er den ganzen Film über gleich. Soll er IMAX-Szenen hin und zurück folgen, schalte [Wechselnden schwarzen Balken folgen](DE-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars) ein.
 
-Dieses Beispiel gibt das Bildformat bei jedem Wechsel aus. Deine eigene Aktion kommt an die Stelle von `print`. Es nutzt `ask` aus dem [Python-Beispiel](#control-channel-example):
+Dieses Beispiel macht aus dem Wert das nächstgelegene Format einer Liste und gibt es bei jedem Wechsel aus: Aus 2.38 wird 2.39, aus 1.77 wird 1.78. Trage bei `formats` deine eigenen Formate ein. Auch ein Film in 2.30 wird hier zu 2.39, außer du nimmst 2.30 in die Liste auf. Deine eigene Aktion kommt an die Stelle von `print`. Es nutzt `ask` aus dem [Python-Beispiel](#control-channel-example):
 
 ```python
 import time
 from franky import ask
 
+formats = [1.33, 1.78, 1.85, 2.00, 2.20, 2.39]
+
 last = 0
 while True:
     status = ask('status') or ''
     ratio = status.partition('\nratio=')[2].partition('\n')[0]
-    if ratio and abs(float(ratio) - last) > 0.03:
-        last = float(ratio)
-        print(ratio)
+    if ratio:
+        nearest = min(formats, key=lambda f: abs(f - float(ratio)))
+        if nearest != last:
+            last = nearest
+            print(f'{nearest:.2f}')
     time.sleep(1)
 ```
 
