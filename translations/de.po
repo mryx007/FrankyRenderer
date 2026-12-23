@@ -1201,8 +1201,12 @@ msgid "Downscale in Linear Light"
 msgstr "In linearem Licht verkleinern"
 
 #. Setting description (Scaling > Filters > Downscale in Linear Light)
-msgid "Off: gamma light. Fewer halos at hard edges, but fine bright details get darker."
-msgstr "Aus: Gamma-Licht. Weniger Halos an harten Kanten, aber feine helle Details werden dunkler."
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
+msgstr ""
+"Aus: Gamma-Licht. Weniger Halos an harten Kanten, aber feine helle Details "
+"werden dunkler."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -2043,17 +2047,13 @@ msgid "HDR Mode"
 msgstr "Modus für HDR"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
-msgid "Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the display directly; colours are right only in fullscreen."
-msgstr "„HDR an den Bildschirm weitergeben“ nutzt Windows-HDR, wenn es an ist. Sonst schalten NVIDIA-Grafikkarten den Bildschirm direkt um; die Farben stimmen dann nur im Vollbild."
-
-#. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
-"HDR an das Display weitergeben; HDR behalten, aber Spitzlichter über der "
-"Display-Spitze absenken, für Bildschirme ohne eigenes Tone Mapping; oder in "
-"SDR umrechnen."
+"„HDR an den Bildschirm weitergeben“ nutzt Windows-HDR, wenn es an ist. Sonst "
+"schalten NVIDIA-Grafikkarten den Bildschirm direkt um; die Farben stimmen "
+"dann nur im Vollbild."
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -4703,6 +4703,14 @@ msgstr "Hohe Qualität"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "Schärfstes Bild. Für dedizierte GPUs."
+
+#~ msgid ""
+#~ "Pass HDR to the display; keep HDR but roll off highlights above the "
+#~ "display's peak, for screens without own tone mapping; or tone map to SDR."
+#~ msgstr ""
+#~ "HDR an das Display weitergeben; HDR behalten, aber Spitzlichter über der "
+#~ "Display-Spitze absenken, für Bildschirme ohne eigenes Tone Mapping; oder "
+#~ "in SDR umrechnen."
 
 #~ msgid ""
 #~ "Enable Super Resolution in the NVIDIA app first. Quality is set there."

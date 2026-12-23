@@ -1188,8 +1188,12 @@ msgid "Downscale in Linear Light"
 msgstr "Уменьшать в линейном свете"
 
 #. Setting description (Scaling > Filters > Downscale in Linear Light)
-msgid "Off: gamma light. Fewer halos at hard edges, but fine bright details get darker."
-msgstr "Выкл.: в гамма-пространстве. Меньше ореолов на резких краях, но мелкие яркие детали темнее."
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
+msgstr ""
+"Выкл.: в гамма-пространстве. Меньше ореолов на резких краях, но мелкие яркие "
+"детали темнее."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -2010,17 +2014,13 @@ msgid "HDR Mode"
 msgstr "Режим HDR"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
-msgid "Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the display directly; colours are right only in fullscreen."
-msgstr "«Передавать HDR на дисплей» использует HDR Windows, если он включён. Иначе видеокарты NVIDIA переключают дисплей напрямую; цвета тогда верны только в полноэкранном режиме."
-
-#. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
-"Передаёт HDR на дисплей; сохраняет HDR, но смягчает света выше пика дисплея "
-"— для экранов без собственного тонального отображения; или выполняет "
-"тональное отображение в SDR."
+"«Передавать HDR на дисплей» использует HDR Windows, если он включён. Иначе "
+"видеокарты NVIDIA переключают дисплей напрямую; цвета тогда верны только в "
+"полноэкранном режиме."
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -4628,3 +4628,11 @@ msgstr "Высокое качество"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "Самое чёткое изображение. Для дискретных ГП."
+
+#~ msgid ""
+#~ "Pass HDR to the display; keep HDR but roll off highlights above the "
+#~ "display's peak, for screens without own tone mapping; or tone map to SDR."
+#~ msgstr ""
+#~ "Передаёт HDR на дисплей; сохраняет HDR, но смягчает света выше пика "
+#~ "дисплея — для экранов без собственного тонального отображения; или "
+#~ "выполняет тональное отображение в SDR."

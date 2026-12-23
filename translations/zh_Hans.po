@@ -1109,7 +1109,9 @@ msgid "Downscale in Linear Light"
 msgstr "在线性光中缩小"
 
 #. Setting description (Scaling > Filters > Downscale in Linear Light)
-msgid "Off: gamma light. Fewer halos at hard edges, but fine bright details get darker."
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
 msgstr "关闭：在伽马光中缩小。硬边缘处的光晕更少，但细小的明亮细节会变暗。"
 
 #. Setting name (Scaling > Filters)
@@ -1886,16 +1888,12 @@ msgid "HDR Mode"
 msgstr "HDR 模式"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
-msgid "Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the display directly; colours are right only in fullscreen."
-msgstr "“将 HDR 直通到显示器”在 Windows HDR 开启时使用它。否则 NVIDIA 显卡会直接切换显示器，此时只有全屏时颜色才正确。"
-
-#. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
-"将 HDR 直通显示器；保持 HDR 但压缩超出显示器峰值的高光，适用于自身不做色调映"
-"射的屏幕；或映射为 SDR。"
+"“将 HDR 直通到显示器”在 Windows HDR 开启时使用它。否则 NVIDIA 显卡会直接切换"
+"显示器，此时只有全屏时颜色才正确。"
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -4313,6 +4311,13 @@ msgstr "高质量"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "画面最锐利。适用于独立显卡。"
+
+#~ msgid ""
+#~ "Pass HDR to the display; keep HDR but roll off highlights above the "
+#~ "display's peak, for screens without own tone mapping; or tone map to SDR."
+#~ msgstr ""
+#~ "将 HDR 直通显示器；保持 HDR 但压缩超出显示器峰值的高光，适用于自身不做色调"
+#~ "映射的屏幕；或映射为 SDR。"
 
 #~ msgid ""
 #~ "Enable Super Resolution in the NVIDIA app first. Quality is set there."

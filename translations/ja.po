@@ -1171,8 +1171,12 @@ msgid "Downscale in Linear Light"
 msgstr "リニアライトで縮小"
 
 #. Setting description (Scaling > Filters > Downscale in Linear Light)
-msgid "Off: gamma light. Fewer halos at hard edges, but fine bright details get darker."
-msgstr "オフ: ガンマ空間で縮小します。強いエッジのハローは減りますが、細かく明るい部分は暗くなります。"
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
+msgstr ""
+"オフ: ガンマ空間で縮小します。強いエッジのハローは減りますが、細かく明るい部"
+"分は暗くなります。"
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1999,17 +2003,13 @@ msgid "HDR Mode"
 msgstr "HDRモード"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
-msgid "Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the display directly; colours are right only in fullscreen."
-msgstr "「HDRをディスプレイへパススルー」は、Windows HDR がオンのときはそれを使います。オフのときは NVIDIA GPU がディスプレイを直接切り替え、色が正しいのは全画面表示のときだけです。"
-
-#. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
-"HDRをそのままディスプレイへ渡すか、独自のトーンマッピング機能がない画面向けに"
-"HDRを維持しつつ、ディスプレイのピーク輝度を超えるハイライトを滑らかに抑える"
-"か、またはSDRへトーンマップするかを選択します。"
+"「HDRをディスプレイへパススルー」は、Windows HDR がオンのときはそれを使いま"
+"す。オフのときは NVIDIA GPU がディスプレイを直接切り替え、色が正しいのは全画"
+"面表示のときだけです。"
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -4622,3 +4622,11 @@ msgstr "高画質"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "最も鮮明な映像です。専用GPU向けです。"
+
+#~ msgid ""
+#~ "Pass HDR to the display; keep HDR but roll off highlights above the "
+#~ "display's peak, for screens without own tone mapping; or tone map to SDR."
+#~ msgstr ""
+#~ "HDRをそのままディスプレイへ渡すか、独自のトーンマッピング機能がない画面向"
+#~ "けにHDRを維持しつつ、ディスプレイのピーク輝度を超えるハイライトを滑らかに"
+#~ "抑えるか、またはSDRへトーンマップするかを選択します。"

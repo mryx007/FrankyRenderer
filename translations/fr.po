@@ -1197,8 +1197,12 @@ msgid "Downscale in Linear Light"
 msgstr "Réduire en lumière linéaire"
 
 #. Setting description (Scaling > Filters > Downscale in Linear Light)
-msgid "Off: gamma light. Fewer halos at hard edges, but fine bright details get darker."
-msgstr "Désactivé : lumière gamma. Moins de halos sur les bords nets, mais les fins détails clairs s'assombrissent."
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
+msgstr ""
+"Désactivé : lumière gamma. Moins de halos sur les bords nets, mais les fins "
+"détails clairs s'assombrissent."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -2030,17 +2034,13 @@ msgid "HDR Mode"
 msgstr "Mode HDR"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
-msgid "Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the display directly; colours are right only in fullscreen."
-msgstr "« Transmettre le HDR à l'écran » utilise le HDR de Windows s'il est activé. Sinon, les GPU NVIDIA basculent l'écran directement ; les couleurs ne sont alors correctes qu'en plein écran."
-
-#. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
-"Transmet le HDR à l'écran ; garde le HDR mais adoucit les hautes lumières au-"
-"delà du pic de l'écran, pour les écrans sans tone mapping propre ; ou "
-"convertit en SDR."
+"« Transmettre le HDR à l'écran » utilise le HDR de Windows s'il est activé. "
+"Sinon, les GPU NVIDIA basculent l'écran directement ; les couleurs ne sont "
+"alors correctes qu'en plein écran."
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -4676,6 +4676,14 @@ msgstr "Haute qualité"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "L'image la plus nette. Pour les GPU dédiés."
+
+#~ msgid ""
+#~ "Pass HDR to the display; keep HDR but roll off highlights above the "
+#~ "display's peak, for screens without own tone mapping; or tone map to SDR."
+#~ msgstr ""
+#~ "Transmet le HDR à l'écran ; garde le HDR mais adoucit les hautes lumières "
+#~ "au-delà du pic de l'écran, pour les écrans sans tone mapping propre ; ou "
+#~ "convertit en SDR."
 
 #~ msgid "Detection Stability (seconds)"
 #~ msgstr "Stabilité de détection (secondes)"
