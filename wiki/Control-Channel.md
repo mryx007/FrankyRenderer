@@ -121,27 +121,25 @@ Only the `[Control]` section is fixed. The other sections are the Ctrl+J rows, a
 
 <a id="control-channel-ratio"></a>
 
-## Picture ratio for screen masking
+## Picture ratio
 
-`ratio` in the status is the aspect ratio of the picture without its black bars, for example `2.39`. Your own program can use it to move a screen masking. This also works when **Detect Hardcoded Black Bars** is off. `ratio` needs a build newer than 1.2.7.
+`ratio` in the status is the aspect ratio of the picture without its black bars, for example `2.39`. Your program can use it to react to the format of the film. This also works when **Detect Hardcoded Black Bars** is off. `ratio` needs a build newer than 1.2.7.
 
 - The value is empty until the bars are measured, usually within the first seconds.
-- It does not jitter, but it can be off by about 0.02, because Franky measures a smaller copy of the picture. Check for a range, for example 2.30 to 2.45.
+- It does not jitter, but it can be off by about 0.02, because Franky measures a smaller copy of the picture. Check for a range instead of an exact number.
 - Subtitles in the black bar do not change it.
 - It normally stays the same for the whole film. If it should follow IMAX scenes and back, turn on [Follow Changing Black Bars](Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars).
 
-This example runs `script.exe 2.39` whenever the ratio changes. Put it at the end of the Python example below, in place of its last loop:
+This example prints the ratio whenever it changes. Your own action goes in place of `print`. Put it at the end of the Python example below, in place of its last loop:
 
 ```python
-import subprocess
-
 last = 0
 while True:
     status = ask('status') or ''
     ratio = status.partition('\nratio=')[2].partition('\n')[0]
     if ratio and abs(float(ratio) - last) > 0.03:
         last = float(ratio)
-        subprocess.Popen(['script.exe', ratio])
+        print(ratio)
     time.sleep(1)
 ```
 

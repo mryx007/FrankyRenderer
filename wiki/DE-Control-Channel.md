@@ -121,27 +121,25 @@ Fest ist nur der Abschnitt `[Control]`. Die anderen Abschnitte sind die Zeilen a
 
 <a id="control-channel-ratio"></a>
 
-## Bildformat für die Leinwand-Maskierung
+## Bildformat
 
-`ratio` im Status ist das Seitenverhältnis des Bildes ohne schwarze Balken, zum Beispiel `2.39`. Dein eigenes Programm kann damit eine Leinwand-Maskierung fahren. Das klappt auch, wenn **Im Video enthaltene schwarze Balken erkennen** aus ist. `ratio` gibt es erst in Versionen nach 1.2.7.
+`ratio` im Status ist das Seitenverhältnis des Bildes ohne schwarze Balken, zum Beispiel `2.39`. Dein Programm kann damit auf das Format des Films reagieren. Das klappt auch, wenn **Im Video enthaltene schwarze Balken erkennen** aus ist. `ratio` gibt es erst in Versionen nach 1.2.7.
 
 - Der Wert ist leer, bis die Balken gemessen sind, meist in den ersten Sekunden.
-- Er schwankt nicht, kann aber um etwa 0.02 danebenliegen, weil Franky eine verkleinerte Kopie des Bildes misst. Prüfe deshalb einen Bereich, zum Beispiel 2.30 bis 2.45.
+- Er schwankt nicht, kann aber um etwa 0.02 danebenliegen, weil Franky eine verkleinerte Kopie des Bildes misst. Prüfe deshalb einen Bereich statt einer genauen Zahl.
 - Untertitel im schwarzen Balken ändern ihn nicht.
 - Normalerweise bleibt er den ganzen Film über gleich. Soll er IMAX-Szenen hin und zurück folgen, schalte [Wechselnden schwarzen Balken folgen](DE-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars) ein.
 
-Dieses Beispiel startet bei jedem Wechsel `script.exe 2.39`. Setze es ans Ende des Python-Beispiels unten, anstelle der letzten Schleife:
+Dieses Beispiel gibt das Bildformat bei jedem Wechsel aus. Deine eigene Aktion kommt an die Stelle von `print`. Setze es ans Ende des Python-Beispiels unten, anstelle der letzten Schleife:
 
 ```python
-import subprocess
-
 last = 0
 while True:
     status = ask('status') or ''
     ratio = status.partition('\nratio=')[2].partition('\n')[0]
     if ratio and abs(float(ratio) - last) > 0.03:
         last = float(ratio)
-        subprocess.Popen(['script.exe', ratio])
+        print(ratio)
     time.sleep(1)
 ```
 

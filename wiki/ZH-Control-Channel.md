@@ -121,27 +121,25 @@ Peak=1001 nits source · 274 nits scene (DV)
 
 <a id="control-channel-ratio"></a>
 
-## 用于幕布遮幅的画面比例
+## 画面比例
 
-状态中的 `ratio` 是去除黑边后的画面宽高比，例如 `2.39`。您自己的程序可以用它来控制幕布遮幅。即使关闭了**检测硬编码黑边** ，它也有效。 `ratio` 需要 1.2.7 之后的版本。
+状态中的 `ratio` 是去除黑边后的画面宽高比，例如 `2.39`。您的程序可以据此对影片的画面比例作出反应。即使关闭了**检测硬编码黑边** ，它也有效。 `ratio` 需要 1.2.7 之后的版本。
 
 - 在测出黑边之前该值为空，通常在最初几秒内即可得到。
-- 该值不会抖动，但可能有约 0.02 的误差，因为 Franky 测量的是缩小后的画面副本。请按范围判断，例如 2.30 到 2.45。
+- 该值不会抖动，但可能有约 0.02 的误差，因为 Franky 测量的是缩小后的画面副本。请按范围判断，而不要与精确数值比较。
 - 黑边中的字幕不会改变它。
 - 通常整部电影中保持不变。如果需要随 IMAX 场景来回切换，请开启[跟随黑边变化](ZH-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars)。
 
-下面的示例会在比例变化时运行 `script.exe 2.39`。请将它放在下方 Python 示例的末尾，替换最后的循环：
+下面的示例会在比例变化时将其输出。请用您自己的操作替换 `print`。请将它放在下方 Python 示例的末尾，替换最后的循环：
 
 ```python
-import subprocess
-
 last = 0
 while True:
     status = ask('status') or ''
     ratio = status.partition('\nratio=')[2].partition('\n')[0]
     if ratio and abs(float(ratio) - last) > 0.03:
         last = float(ratio)
-        subprocess.Popen(['script.exe', ratio])
+        print(ratio)
     time.sleep(1)
 ```
 
