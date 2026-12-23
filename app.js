@@ -62,7 +62,7 @@ const translations = {
 const groups = [
   ['Home', 'Using-the-menu', 'General'],
   ['Processing', 'Black-Bars-and-Zoom', 'Scaling', 'Color-Adjustment', 'Color-Management', 'HDR-and-Color-Mapping', 'Shaders'],
-  ['Profiles', 'Shortcuts', 'Troubleshooting', 'Sources'],
+  ['Profiles', 'Shortcuts', 'Control-Channel', 'Troubleshooting', 'Sources'],
 ];
 const byId = id => document.getElementById(id);
 const appPath = new URL('./', location.href).pathname;

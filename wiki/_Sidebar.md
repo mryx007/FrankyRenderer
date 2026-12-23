@@ -18,5 +18,6 @@
 - [Shaders](Shaders.md) · [Shader](DE-Shaders.md) · [着色器](ZH-Shaders.md) · [Шейдеры](RU-Shaders.md)
 - [Profiles](Profiles.md) · [Profile](DE-Profiles.md) · [配置文件](ZH-Profiles.md) · [Профили](RU-Profiles.md)
 - [Shortcuts](Shortcuts.md) · [Tastenkürzel](DE-Shortcuts.md) · [快捷键](ZH-Shortcuts.md) · [Сочетания клавиш](RU-Shortcuts.md)
+- [API (Control Channel)](Control-Channel.md) · [API (Control Channel)](DE-Control-Channel.md) · [API (Control Channel)](ZH-Control-Channel.md) · [API (Control Channel)](RU-Control-Channel.md)
 - [Troubleshooting](Troubleshooting.md) · [Fehlerbehebung](DE-Troubleshooting.md) · [故障排除](ZH-Troubleshooting.md) · [Устранение неполадок](RU-Troubleshooting.md)
 - [Sources](Sources.md) · [Quellen](DE-Sources.md) · [来源](ZH-Sources.md) · [Источники](RU-Sources.md)

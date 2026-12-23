@@ -1,0 +1,193 @@
+**English** · [Deutsch](DE-Control-Channel.md) · [中文](ZH-Control-Channel.md) · [Русский](RU-Control-Channel.md)
+
+[Home](Home.md) · [Using the menu](Using-the-menu.md) · [Troubleshooting](Troubleshooting.md)
+
+The control channel is FrankyRenderer's API. Other programs on the same PC can use it to read and change settings while a video plays, for example a remote app or your own script. It works through Windows messages, without a network. There is nothing to turn on in the menu. This page is for people who write such programs.
+
+<a id="control-channel-find"></a>
+
+## Find the renderer
+
+While a player has FrankyRenderer loaded, there is a hidden message-only window. Its class is `FrankyRendererControl`, its title is the player's process ID as a decimal number:
+
+```c
+HWND channel = FindWindowExW(HWND_MESSAGE, NULL, L"FrankyRendererControl", L"12345");
+```
+
+<a id="control-channel-send"></a>
+
+## Send a command
+
+Send `WM_COPYDATA` to that window. `wParam` is your own window, `lpData` holds one command as UTF-8 text.
+
+The reply arrives at your window as `WM_COPYDATA` before `SendMessage` returns. It carries the same `dwData` that you sent, so you can match requests and replies.
+
+A reply is `ok`, `error` with a reason, or lines in the form `key=value`.
+
+<a id="control-channel-commands"></a>
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `get Section.key` | Reads one setting. |
+| `get` | Reads all settings, one per line. |
+| `set Section.key=value` | Changes a setting. |
+| `commit` | Keeps all changes, like OK in the menu. |
+| `revert` | Undoes all changes, like Cancel in the menu. |
+| `choices Section.key` | Shows which values a setting accepts. |
+| `profile <name>` | Switches the playing video to this profile. |
+| `profile` | Returns to the automatic choice. |
+| `profiles` | Lists all profiles, Main first. |
+| `shortcut <action>` | Runs a shortcut action. |
+| `shortcut` | Lists all shortcut actions. |
+| `status` | Shows playback state, file, profile and statistics. |
+
+<a id="control-channel-settings"></a>
+
+## Change settings
+
+Names and values are the same as in `Settings.ini`: section and key joined with a dot, for example `Renderer.saturation`. Text values go in quotes, as in `Renderer.upscaler="ewa_lanczos"`. On and off are `1` and `0`. Commands are not case sensitive, names are.
+
+A change shows at once. It goes where the menu would save it too: into the profile that applies to the video, otherwise into the display's settings.
+
+**Important:** Send `commit` to keep your changes. Without it, they are undone when the player closes. After a crash, they are undone the next time FrankyRenderer starts. `revert` undoes everything back to the first `set`, including changes made by shortcuts since then.
+
+<a id="control-channel-choices"></a>
+
+## What a setting accepts
+
+`choices` describes a setting as the menu offers it. The first line is the current value:
+
+```ini
+Scaling.upscaler.filter="ewa_lanczos"
+label=Image Upscaler
+type=choice
+option="auto"<TAB>auto
+option="ewa_lanczos"<TAB>ewa_lanczos
+```
+
+`type` can be `choice`, `switch`, `number` or `text`. Choices and switches list every value as `option=`, followed by a tab and the English name. Numbers have `minimum`, `maximum` and `step`, unless the menu has no control for them.
+
+<a id="control-channel-profiles"></a>
+
+## Switch profiles
+
+`profile Anime` switches to the profile with that name, `profile Main` to the main settings. `profile` alone returns to the automatic choice. Like the profile shortcuts, this holds for the current file only.
+
+<a id="control-channel-shortcuts"></a>
+
+## Shortcut actions
+
+These actions also work when no key is assigned to them. Their changes are saved at once.
+
+| Action | Effect |
+| --- | --- |
+| `Statistics` | Ctrl+J statistics on or off |
+| `Shaders` | All shaders off or back on |
+| `Quality` | Next quality preset |
+| `Profile` | Next profile |
+| `PictureReset` | Reset picture controls |
+| `ResetStatistics` | Reset statistics |
+| `OpenSettings` | Open the settings window |
+| `MainProfile` | Switch to Main |
+
+<a id="control-channel-status"></a>
+
+## Read the status
+
+```ini
+[Control]
+version=1
+playing=1
+state=running
+file=D:\Movies\Film.mkv
+profile=Main
+profileChoice=automatic
+editing=0
+[Display]
+Signal=120.000 Hz · 10 bit RGB full
+...
+[Video]
+Format=Dolby Vision Profile 8.1 / HDR10+
+Peak=1001 nits source · 274 nits scene (DV)
+...
+```
+
+`state` is `running`, `paused` or `stopped`. `profileChoice` is `automatic` or `chosen`. `editing` is `1` while changes wait for `commit` or `revert`.
+
+Only the `[Control]` section is fixed. The other sections are the Ctrl+J rows, also while Ctrl+J is hidden. Their names and contents may change between versions, so your program should not depend on them.
+
+<a id="control-channel-errors"></a>
+
+## Errors
+
+| Reply | Meaning |
+| --- | --- |
+| `error no renderer` | No renderer is loaded. |
+| `error no video` | No video is open. |
+| `error unknown command` | The command does not exist. |
+| `error unknown setting` | The setting does not exist. |
+| `error expected Section.key=value` | The value is missing after `set`. |
+| `error invalid value` | The value has the wrong form. |
+| `error value out of range` | The value is outside the allowed range. |
+| `error not applied` | The renderer could not apply the change. |
+| `error profile not saved` | The profile could not be saved. |
+| `error unknown profile` | There is no profile with this name. |
+| `error unknown shortcut` | There is no action with this name. |
+
+<a id="control-channel-example"></a>
+
+## Example in Python
+
+This script asks for the status every second and prints it. Save it as `franky.py` and start it with `py franky.py`. You can also pass another command, for example `py franky.py profiles`. Press Ctrl+C to stop it.
+
+<details>
+<summary>Show the script</summary>
+
+```python
+import ctypes, sys, time
+from ctypes import wintypes as w
+
+user32 = ctypes.WinDLL('user32')
+MESSAGE_ONLY = w.HWND(-3)
+WM_COPYDATA = 0x004A
+PROC = ctypes.WINFUNCTYPE(ctypes.c_ssize_t, w.HWND, w.UINT, w.WPARAM, w.LPARAM)
+
+class CopyData(ctypes.Structure):
+    _fields_ = [('id', ctypes.c_size_t), ('size', w.DWORD), ('data', ctypes.c_void_p)]
+
+user32.FindWindowExW.restype = user32.CreateWindowExW.restype = w.HWND
+user32.FindWindowExW.argtypes = [w.HWND, w.HWND, w.LPCWSTR, w.LPCWSTR]
+user32.SendMessageW.argtypes = user32.DefWindowProcW.argtypes = [w.HWND, w.UINT, w.WPARAM, w.LPARAM]
+user32.DefWindowProcW.restype = ctypes.c_ssize_t
+user32.SetWindowLongPtrW.argtypes = [w.HWND, ctypes.c_int, PROC]
+replies = []
+
+@PROC
+def receive(window, message, sender, data):
+    if message == WM_COPYDATA:
+        reply = ctypes.cast(data, ctypes.POINTER(CopyData)).contents
+        replies.append(ctypes.string_at(reply.data, reply.size).decode('utf-8'))
+        return 1
+    return user32.DefWindowProcW(window, message, sender, data)
+
+client = user32.CreateWindowExW(0, 'Static', '', 0, 0, 0, 0, 0, MESSAGE_ONLY, None, None, None)
+user32.SetWindowLongPtrW(client, -4, receive)
+
+def ask(command):
+    channel = user32.FindWindowExW(MESSAGE_ONLY, None, 'FrankyRendererControl', None)
+    if not channel:
+        return None
+    text = command.encode('utf-8')
+    data = CopyData(1, len(text), ctypes.cast(ctypes.c_char_p(text), ctypes.c_void_p))
+    replies.clear()
+    user32.SendMessageW(channel, WM_COPYDATA, client, ctypes.addressof(data))
+    return replies[0] if replies else None
+
+while True:
+    print(ask(sys.argv[1] if len(sys.argv) > 1 else 'status') or 'FrankyRenderer is not running')
+    time.sleep(1)
+```
+
+</details>

@@ -31,6 +31,6 @@
 
 ## 由其他程序控制
 
-播放视频时，同一台电脑上的其他程序可以读取和更改 Franky 的设置，例如遥控应用或自己编写的脚本。它们还可以切换配置文件、执行上述渲染器操作，以及读取 Ctrl+J 统计信息。这通过 Windows 消息实现，不需要网络，也无需在菜单中开启任何选项。
+播放视频时，同一台电脑上的其他程序可以读取和更改 Franky 的设置，例如遥控应用或自己编写的脚本。它们还可以切换配置文件、执行上述渲染器操作，以及读取 Ctrl+J 统计信息。
 
-开发者请参阅：[Control channel 说明（英文）](https://github.com/mryx007/FrankyRenderer/blob/main/docs/control-channel.md)
+包含所有命令和示例的完整说明请参阅 [API (Control Channel)](ZH-Control-Channel.md) 页面。

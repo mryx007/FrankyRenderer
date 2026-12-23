@@ -31,6 +31,6 @@ These shortcuts open statistics, open the settings while a video plays (**Open S
 
 ## Control from other programs
 
-Other programs on the same PC can read and change Franky's settings while a video plays, for example a remote app or your own script. They can also switch profiles, run the renderer actions above and read the Ctrl+J statistics. This works through Windows messages, without a network. There is nothing to turn on in the menu.
+Other programs on the same PC can read and change Franky's settings while a video plays, for example a remote app or your own script. They can also switch profiles, run the renderer actions above and read the Ctrl+J statistics.
 
-For developers: [Control channel guide](https://github.com/mryx007/FrankyRenderer/blob/main/docs/control-channel.md)
+The full guide with all commands and an example is on the page [API (Control Channel)](Control-Channel.md).

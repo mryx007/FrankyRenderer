@@ -31,6 +31,6 @@ In dieser Gruppe findest du Kürzel für die Statistik, das Öffnen der Einstell
 
 ## Steuerung durch andere Programme
 
-Andere Programme auf demselben PC können Frankys Einstellungen während der Wiedergabe lesen und ändern, zum Beispiel eine Fernbedienungs-App oder ein eigenes Skript. Sie können auch Profile wechseln, die Renderer-Aktionen von oben auslösen und die Statistik von Strg+J lesen. Das läuft über Windows-Nachrichten, ohne Netzwerk. Im Menü musst du dafür nichts einschalten.
+Andere Programme auf demselben PC können Frankys Einstellungen während der Wiedergabe lesen und ändern, zum Beispiel eine Fernbedienungs-App oder ein eigenes Skript. Sie können auch Profile wechseln, die Renderer-Aktionen von oben auslösen und die Statistik von Strg+J lesen.
 
-Für Entwickler: [Anleitung zum Control Channel (Englisch)](https://github.com/mryx007/FrankyRenderer/blob/main/docs/control-channel.md)
+Die vollständige Anleitung mit allen Befehlen und einem Beispiel steht auf der Seite [API (Control Channel)](DE-Control-Channel.md).
