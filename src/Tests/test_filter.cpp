@@ -1807,8 +1807,9 @@ int wmain(int argc, wchar_t** argv)
         // Status with Ctrl+J hidden still carries its rows.
         auto status = ask("status");
         expect(has(status, "playing=1\n") && has(status, "state=running\n") && has(status, "editing=0\n") &&
-                   has(status, "\nratio=") && has(status, "profile=Main\n") &&
-                   has(status, "profileChoice=automatic\n") && has(status, "[Video]\n") && has(status, "\nSize="),
+                   has(status, "\nratio=") && has(status, "\nposition=") && has(status, "\nduration=") &&
+                   has(status, "profile=Main\n") && has(status, "profileChoice=automatic\n") &&
+                   has(status, "[Video]\n") && has(status, "\nSize="),
                "status",
                status);
         const float original = saturation();

@@ -1293,6 +1293,36 @@ struct PlaceboBackend::State
         }
     }
 
+    // Width to height of the picture without its bars, before turning; 0 while
+    // it is not measured.
+    double PictureRatio() const
+    {
+        const auto& d = description;
+        if (!blackBars.detector.measured || blackBars.failed || d.width <= 0 || d.height <= 0)
+            return 0;
+        // The video's aspect ratio belongs to the visible part of the decoded frame.
+        RECT visible = {0, 0, d.width, d.height}, picture = {};
+        if (!IsRectEmpty(&source))
+            visible = source;
+        const RECT content = blackBars.detector.ContentBounds(d.width, d.height);
+        if (!IntersectRect(&picture, &content, &visible))
+            return 0;
+        // At a bar the crop keeps about one and a half measured rows of it as a
+        // safety margin; they do not belong to the picture.
+        const auto length = [](LONG from, LONG to, LONG first, LONG last, int size, int measured)
+        {
+            const double margin = 1.5 * size / std::min(size, measured);
+            return std::max(1.0, to - from - margin * ((from > first) + (to < last)));
+        };
+        const double pictureW =
+            length(picture.left, picture.right, visible.left, visible.right, d.width, BlackBarAnalysis::MaxWidth);
+        const double pictureH =
+            length(picture.top, picture.bottom, visible.top, visible.bottom, d.height, BlackBarAnalysis::MaxHeight);
+        const double visibleW = visible.right - visible.left, visibleH = visible.bottom - visible.top;
+        const double whole = d.aspectX > 0 && d.aspectY > 0 ? double(d.aspectX) / d.aspectY : visibleW / visibleH;
+        return whole * (pictureW / visibleW) / (pictureH / visibleH);
+    }
+
     void UpdateStatistics(const pl_frame& output)
     {
         const auto now = GetTickCount64();
@@ -1399,14 +1429,17 @@ struct PlaceboBackend::State
             clock.smoothMotion = settings.smoothMotion;
             row(L"Clock") << ClockStatistics::Text(clock);
         }
+        const double shape = double(description.aspectX > 0 ? description.aspectX : description.width) /
+                             (description.aspectY > 0 ? description.aspectY : description.height);
+        const double picture = PictureRatio();
         // The visible picture; wider decoder rows only pad it (issue #70).
-        row(L"Size") << (IsRectEmpty(&source) ? description.width : int(source.right - source.left)) << L"×"
-                     << (IsRectEmpty(&source) ? description.height : int(source.bottom - source.top)) << arrow
-                     << int(output.crop.x1 - output.crop.x0) << L"×" << int(output.crop.y1 - output.crop.y0) << dot
-                     << std::setprecision(2)
-                     << double(description.aspectX > 0 ? description.aspectX : description.width) /
-                            (description.aspectY > 0 ? description.aspectY : description.height)
-                     << L":1";
+        auto& size = row(L"Size");
+        size << (IsRectEmpty(&source) ? description.width : int(source.right - source.left)) << L"×"
+             << (IsRectEmpty(&source) ? description.height : int(source.bottom - source.top)) << arrow
+             << int(output.crop.x1 - output.crop.x0) << L"×" << int(output.crop.y1 - output.crop.y0) << dot
+             << std::setprecision(2) << shape << L":1";
+        if (picture > 0 && std::abs(picture / shape - 1) > .01)
+            size << dot << L"picture " << picture << L":1";
         row(L"Crop") << int(image.crop.x0) << L"," << int(image.crop.y0) << L"," << int(image.crop.x1) << L","
                      << int(image.crop.y1) << arrow << int(output.crop.x0) << L"," << int(output.crop.y0) << L","
                      << int(output.crop.x1) << L"," << int(output.crop.y1);
@@ -4944,33 +4977,9 @@ BlackBarStatus PlaceboBackend::BlackBars() const
 
 double PlaceboBackend::PictureRatio() const
 {
-    auto& s = *state;
-    std::lock_guard guard(s.lock);
-    const auto& d = s.description;
-    if (!s.blackBars.detector.measured || s.blackBars.failed || d.width <= 0 || d.height <= 0)
-        return 0;
-    // The video's aspect ratio belongs to the visible part of the decoded frame.
-    RECT visible = {0, 0, d.width, d.height}, picture = {};
-    if (!IsRectEmpty(&s.source))
-        visible = s.source;
-    const RECT content = s.blackBars.detector.ContentBounds(d.width, d.height);
-    if (!IntersectRect(&picture, &content, &visible))
-        return 0;
-    // At a bar the crop keeps about one and a half measured rows of it as a
-    // safety margin; they do not belong to the picture.
-    const auto length = [](LONG from, LONG to, LONG first, LONG last, int size, int measured)
-    {
-        const double margin = 1.5 * size / std::min(size, measured);
-        return std::max(1.0, to - from - margin * ((from > first) + (to < last)));
-    };
-    const double pictureW =
-        length(picture.left, picture.right, visible.left, visible.right, d.width, BlackBarAnalysis::MaxWidth);
-    const double pictureH =
-        length(picture.top, picture.bottom, visible.top, visible.bottom, d.height, BlackBarAnalysis::MaxHeight);
-    const double visibleW = visible.right - visible.left, visibleH = visible.bottom - visible.top;
-    const double whole = d.aspectX > 0 && d.aspectY > 0 ? double(d.aspectX) / d.aspectY : visibleW / visibleH;
-    const double ratio = whole * (pictureW / visibleW) / (pictureH / visibleH);
-    return s.rotation % 180 ? 1 / ratio : ratio;
+    std::lock_guard guard(state->lock);
+    const double ratio = state->PictureRatio();
+    return ratio > 0 && state->rotation % 180 ? 1 / ratio : ratio;
 }
 
 HRESULT PlaceboBackend::ImportDolbyVision(const VideoFrame& frame, IDvLayerSample* sample)

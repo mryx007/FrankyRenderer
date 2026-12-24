@@ -399,6 +399,9 @@ class Renderer final : public CBaseVideoRenderer,
     // The source's frame duration. frameDuration follows the presented samples,
     // which Smooth Motion delivers at the display rate.
     std::atomic<REFERENCE_TIME> contentDuration = 0;
+    // For the control channel: the place in the file of the last picture (-1
+    // before the first one) and the file's length (0 when unknown).
+    std::atomic<REFERENCE_TIME> filePosition = -1, fileLength = 0;
     // Playback rate from the last NewSegment; a changed rate re-checks the
     // display mode and logs the next sample durations.
     std::atomic<double> playbackRate = 1.;

@@ -417,6 +417,17 @@ inline DWORD ReadVideoBitrate(IPin* rendererInputPeer)
     return bitrate;
 }
 
+// The length of the file in 100 ns, 0 when it is unknown (live streams).
+inline LONGLONG FileDuration(IPin* rendererInputPeer)
+{
+    Microsoft::WRL::ComPtr<IMediaSeeking> seeking;
+    LONGLONG duration = 0;
+    if (!rendererInputPeer || FAILED(rendererInputPeer->QueryInterface(IID_PPV_ARGS(&seeking))) ||
+        FAILED(seeking->GetDuration(&duration)) || duration <= 0)
+        return 0;
+    return duration;
+}
+
 // File size over playing time, 0 for streams and unknown lengths.
 inline double FileBitrate(const std::wstring& path, IPin* rendererInputPeer)
 {
@@ -426,10 +437,8 @@ inline double FileBitrate(const std::wstring& path, IPin* rendererInputPeer)
     if (!GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &data))
         return 0;
     const double bytes = double((uint64_t(data.nFileSizeHigh) << 32) | data.nFileSizeLow);
-    Microsoft::WRL::ComPtr<IMediaSeeking> seeking;
-    LONGLONG duration = 0;
-    if (!rendererInputPeer || FAILED(rendererInputPeer->QueryInterface(IID_PPV_ARGS(&seeking))) ||
-        FAILED(seeking->GetDuration(&duration)) || duration <= 10'000'000)
+    const LONGLONG duration = FileDuration(rendererInputPeer);
+    if (duration <= 10'000'000)
         return 0;
     return bytes * 8 / (duration / 1e7);
 }

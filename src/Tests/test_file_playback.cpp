@@ -435,7 +435,7 @@ static std::wstring StatisticsText(IExFilterConfig* config)
 }
 
 // One player call of a scenario or of a reporter's log, in the player's order:
-//   wait MS | run | pause | stop | step | seek SECONDS | seekby SECONDS
+//   wait MS | run | pause | stop | step | seek SECONDS | seekby SECONDS | rate R
 //   window LEFT TOP WIDTH HEIGHT | dest LEFT TOP RIGHT BOTTOM | dest default
 //   source LEFT TOP RIGHT BOTTOM | source default | bool NAME 0|1 | int NAME N
 //   visible 0|1 | windowstate SW_N | procamp FLAGS BRIGHTNESS CONTRAST HUE SATURATION
@@ -1329,6 +1329,8 @@ int wmain(int argc, wchar_t** argv)
                 hasHeld = false;
                 newStill = true;
             }
+            else if (step.what == "rate" && !v.empty())
+                Check(seeking->SetRate(v[0]), "playback rate");
             else if ((step.what == "seek" || step.what == "seekby") && !v.empty())
             {
                 LONGLONG now = 0;

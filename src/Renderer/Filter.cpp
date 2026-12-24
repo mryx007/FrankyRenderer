@@ -1379,6 +1379,12 @@ struct ControlTarget
         if (const double measured = r.Playing() ? r.backend.PictureRatio() : 0; measured > 0)
             snprintf(ratio, sizeof(ratio), "%.2f", measured);
         out += std::string("ratio=") + ratio + "\n";
+        // Seconds in the file; empty while unknown.
+        const auto seconds = [](REFERENCE_TIME time)
+        { return std::to_string(std::max<REFERENCE_TIME>(time, 0) / 10'000'000); };
+        const auto position = r.filePosition.load(), length = r.fileLength.load();
+        out += "position=" + (r.Playing() && position >= 0 ? seconds(position) : "") + "\n";
+        out += "duration=" + (r.Playing() && length > 0 ? seconds(length) : "") + "\n";
         // Hidden Ctrl+J is filled in with the next pictures.
         auto text = r.backend.StatisticsSnapshot();
         for (int i = 0; text.empty() && r.Playing() && state == State_Running && i < 20; ++i)
@@ -3227,6 +3233,8 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
         frameStart = start + segment;
         frameStop = stop + segment;
         frameDuration = stop - start;
+        // Sample times are shortened at a higher playback rate.
+        filePosition = segment + REFERENCE_TIME(double(start) * playbackRate.load());
         // Shows whether the player shortens the time stamps at its rate.
         if (rateTraceFrames > 0 && rateTraceFrames-- > 0)
             Trace("Playback rate %.3f: sample start=%lld duration=%lld, file duration=%lld",
@@ -3805,6 +3813,7 @@ STDMETHODIMP Renderer::Stop()
     if (SUCCEEDED(hr))
     {
         windowState = State_Stopped;
+        filePosition = -1;
         lastTimedPresent = 0;
         clockPlaybackRate = 1.;
         resetClockRateDetector = true;
@@ -3996,6 +4005,7 @@ HRESULT Renderer::OnStartStreaming()
     // Ctrl+J audio and bitrate rows. A track change in the player seeks, which
     // starts streaming again and reads them anew.
     {
+        fileLength = StreamInfo::FileDuration(peer.Get());
         const auto audio = StreamInfo::ReadAudio(m_pGraph);
         backend.SetStreamInfo(audio.input,
                               audio.output,

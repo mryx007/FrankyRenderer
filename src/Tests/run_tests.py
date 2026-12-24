@@ -76,7 +76,7 @@ def main():
     parser.add_argument('--replay', metavar='REPORT',
                         help="with --play: replay the player calls of a diagnostic report's log, with its settings")
     parser.add_argument('--script', metavar='STEPS',
-                        help='with --play: player steps from this file (run, pause, seek S, window X Y W H, wait MS)')
+                        help='with --play: player steps from this file (run, pause, seek S, rate R, window X Y W H, wait MS)')
     parser.add_argument('--set', action='append', default=[], metavar='NAME=NUMBER',
                         help='with --play: a number setting in the disposable test settings, e.g. '
                              'StatisticsOverTopBar=1')
