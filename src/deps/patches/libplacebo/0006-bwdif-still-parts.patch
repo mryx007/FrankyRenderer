@@ -1,0 +1,52 @@
+Weave the two fields in bwdif where nothing moved around a pixel. Its spatial
+check lets thin horizontal lines change although they stand still, and only a
+difference of exactly zero was woven, which noise prevents. Logos, scores and
+signs in television recordings flickered. Motion of up to 3/255 counts as
+still, from 6/255 on bwdif works as before.
+
+--- a/src/shaders/deinterlacing.c
++++ b/src/shaders/deinterlacing.c
+@@ -286,7 +286,8 @@
+ 
+ #pragma GLSLH                                                                   \
+         #define T ${vecType: comp_mask}                                         \
+-        T $process(T cur[4], T prev[2], T next[2], T prev2[5], T next2[5])      \
++        T $process(T cur[4], T prev[2], T next[2], T prev2[5], T next2[5],      \
++                   T around)                                                    \
+         {                                                                       \
+             const float lf[2] = float[]( 4309.0/8192.0,  213.0/8192.0 );        \
+             const float hf[3] = float[]( 5570.0/8192.0, 3801.0/8192.0, 1016.0/8192.0 ); \
+@@ -315,6 +316,7 @@
+             T de = d - e;                                                       \
+             T mmax = max(de, max(dc, min(b, f)));                               \
+             T mmin = min(de, min(dc, max(b, f)));                               \
++            T motion = max(diff, around);                                       \
+             diff = max(diff, max(mmin, -mmax));                                 \
+                                                                                 \
+             T single = sp[0] * (c+e) - sp[1] * (cur[0] + cur[3]);               \
+@@ -329,7 +331,9 @@
+                                                                                 \
+             T interpol = mix(single, all, mask);                                \
+             interpol = clamp(interpol, d - diff, d + diff);                     \
+-            return mix(interpol, d, diff_mask);                                 \
++            interpol = mix(interpol, d, diff_mask);                             \
++            /* Weave where nothing moves: thin lines flicker otherwise */       \
++            return mix(d, interpol, clamp(motion * 85.0 - 1.0, 0.0, 1.0));      \
+         }                                                                       \
+                                                                                 \
+         T $intra(T cur[4])                                                      \
+@@ -365,7 +369,13 @@
+             next2[3] = GET($next2, 0,  2);                                      \
+             next2[4] = GET($next2, 0,  4);                                      \
+                                                                                 \
+-            res = $process(cur, prev, next, prev2, next2);                      \
++            #define SAME(TEX, X, Y) (abs(GET(TEX, X, Y - 1) - GET($cur, X, Y - 1)) + abs(GET(TEX, X, Y + 1) - GET($cur, X, Y + 1))) \
++            #define MOTION(X, Y) max(abs(GET($prev2, X, Y) - GET($next2, X, Y)), max(SAME($prev, X, Y), SAME($next, X, Y))) \
++            T around = max(max(MOTION(-1, 0), MOTION(1, 0)),                    \
++                           max(MOTION(0, -2), MOTION(0, 2))) / 2.0;             \
++            res = $process(cur, prev, next, prev2, next2, around);              \
++            #undef MOTION \
++            #undef SAME \
+         @} else {                                                               \
+             res = $intra(cur);                                                  \
+         @}

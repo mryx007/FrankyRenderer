@@ -40,6 +40,9 @@ Our renderer-side screenshot correction is retained.
   conversions that mix two frames. With HDR passed on unchanged and a scene peak
   above the file's peak, upstream tone mapped mixed frames a second time, so they
   were darker and Smooth Motion flickered. `test_input_consistency` checks it.
+- `0006-bwdif-still-parts.patch` weaves the two fields in Bwdif where nothing moved
+  around a pixel. Upstream only weaves at a difference of exactly zero, which noise
+  prevents, so thin still lines (signs, logos, scores) flickered (issue 117).
 - The matching API-387 headers, DLL and MSVC import definition are used together.
   Packaged `libplacebo-387.dll` retains the user-facing name `VideoProcessing.dll`.
 - Frame-mixing timestamps use the upstream double-precision representation.
