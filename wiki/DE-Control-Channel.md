@@ -41,7 +41,7 @@ Eine Antwort ist `ok`, `error` mit einem Grund oder besteht aus Zeilen der Form 
 | `profiles` | Listet alle Profile auf, Main zuerst. |
 | `shortcut <action>` | Führt eine Tastenkürzel-Aktion aus. |
 | `shortcut` | Listet alle Tastenkürzel-Aktionen auf. |
-| `status` | Zeigt Wiedergabezustand, Datei, Profil, [Bildformat](#control-channel-ratio) (`ratio`) und Statistik. |
+| `status` | Zeigt Wiedergabezustand, Datei, Position, Länge, Profil, [Bildformat](#control-channel-ratio) (`ratio`) und Statistik. |
 
 <a id="control-channel-settings"></a>
 
@@ -106,6 +106,8 @@ profile=Main
 profileChoice=automatic
 editing=0
 ratio=2.39
+position=3725
+duration=7384
 [Display]
 Signal=120.000 Hz · 10 bit RGB full
 ...
@@ -116,6 +118,8 @@ Peak=1001 nits source · 274 nits scene (DV)
 ```
 
 `state` ist `running`, `paused` oder `stopped`. `profileChoice` ist `automatic` oder `chosen`. `editing` ist `1`, solange Änderungen auf `commit` oder `revert` warten.
+
+`position` und `duration` sind die Stelle im Film und seine Länge in Sekunden. `position` ist bei gestoppter Wiedergabe leer, `duration` bei Live-Streams. Beide gibt es erst in Versionen nach nightly-20261223-2130.
 
 Fest ist nur der Abschnitt `[Control]`. Die anderen Abschnitte sind die Zeilen aus Strg+J, auch wenn die Statistik ausgeblendet ist. Ihre Namen und Inhalte können sich mit jeder Version ändern, dein Programm sollte sich also nicht darauf verlassen.
 

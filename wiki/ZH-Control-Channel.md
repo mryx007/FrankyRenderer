@@ -41,7 +41,7 @@ HWND channel = FindWindowExW(HWND_MESSAGE, NULL, L"FrankyRendererControl", L"123
 | `profiles` | 列出所有配置文件，Main 排在最前。 |
 | `shortcut <action>` | 执行一个快捷键操作。 |
 | `shortcut` | 列出所有快捷键操作。 |
-| `status` | 显示播放状态、文件、配置文件、[画面比例](#control-channel-ratio) (`ratio`) 和统计信息。 |
+| `status` | 显示播放状态、文件、播放位置、时长、配置文件、[画面比例](#control-channel-ratio) (`ratio`) 和统计信息。 |
 
 <a id="control-channel-settings"></a>
 
@@ -106,6 +106,8 @@ profile=Main
 profileChoice=automatic
 editing=0
 ratio=2.39
+position=3725
+duration=7384
 [Display]
 Signal=120.000 Hz · 10 bit RGB full
 ...
@@ -116,6 +118,8 @@ Peak=1001 nits source · 274 nits scene (DV)
 ```
 
 `state` 为 `running`、`paused` 或 `stopped`。`profileChoice` 为 `automatic` 或 `chosen`。有更改等待 `commit` 或 `revert` 时，`editing` 为 `1`。
+
+`position` 和 `duration` 是影片中的当前位置和总时长，单位为秒。停止播放时 `position` 为空，直播流的 `duration` 为空。两者都需要 nightly-20261223-2130 之后的版本。
 
 只有 `[Control]` 部分是固定的。其他部分是 Ctrl+J 中的各行，即使统计信息处于隐藏状态也会提供。它们的名称和内容可能随版本变化，因此您的程序不应依赖它们。
 

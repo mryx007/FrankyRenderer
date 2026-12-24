@@ -41,7 +41,7 @@ HWND channel = FindWindowExW(HWND_MESSAGE, NULL, L"FrankyRendererControl", L"123
 | `profiles` | Перечисляет все профили, Main первым. |
 | `shortcut <action>` | Выполняет действие сочетания клавиш. |
 | `shortcut` | Перечисляет все действия сочетаний клавиш. |
-| `status` | Показывает состояние воспроизведения, файл, профиль, [формат изображения](#control-channel-ratio) (`ratio`) и статистику. |
+| `status` | Показывает состояние воспроизведения, файл, позицию, длительность, профиль, [формат изображения](#control-channel-ratio) (`ratio`) и статистику. |
 
 <a id="control-channel-settings"></a>
 
@@ -106,6 +106,8 @@ profile=Main
 profileChoice=automatic
 editing=0
 ratio=2.39
+position=3725
+duration=7384
 [Display]
 Signal=120.000 Hz · 10 bit RGB full
 ...
@@ -116,6 +118,8 @@ Peak=1001 nits source · 274 nits scene (DV)
 ```
 
 `state` принимает значения `running`, `paused` или `stopped`. `profileChoice` принимает значения `automatic` или `chosen`. `editing` равно `1`, пока изменения ждут `commit` или `revert`.
+
+`position` и `duration` это место в фильме и его длительность в секундах. `position` пусто при остановленном воспроизведении, `duration` пусто для прямых трансляций. Оба значения доступны в версиях новее nightly-20261223-2130.
 
 Постоянным остаётся только раздел `[Control]`. Остальные разделы это строки Ctrl+J, они доступны и при скрытой статистике. Их названия и содержимое могут меняться от версии к версии, поэтому не полагайтесь на них в своей программе.
 

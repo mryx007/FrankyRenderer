@@ -41,7 +41,7 @@ A reply is `ok`, `error` with a reason, or lines in the form `key=value`.
 | `profiles` | Lists all profiles, Main first. |
 | `shortcut <action>` | Runs a shortcut action. |
 | `shortcut` | Lists all shortcut actions. |
-| `status` | Shows playback state, file, profile, [picture ratio](#control-channel-ratio) (`ratio`) and statistics. |
+| `status` | Shows playback state, file, position, length, profile, [picture ratio](#control-channel-ratio) (`ratio`) and statistics. |
 
 <a id="control-channel-settings"></a>
 
@@ -106,6 +106,8 @@ profile=Main
 profileChoice=automatic
 editing=0
 ratio=2.39
+position=3725
+duration=7384
 [Display]
 Signal=120.000 Hz · 10 bit RGB full
 ...
@@ -116,6 +118,8 @@ Peak=1001 nits source · 274 nits scene (DV)
 ```
 
 `state` is `running`, `paused` or `stopped`. `profileChoice` is `automatic` or `chosen`. `editing` is `1` while changes wait for `commit` or `revert`.
+
+`position` and `duration` are the place in the film and its length in seconds. `position` is empty when playback is stopped, `duration` for live streams. Both need a build newer than nightly-20261223-2130.
 
 Only the `[Control]` section is fixed. The other sections are the Ctrl+J rows, also while Ctrl+J is hidden. Their names and contents may change between versions, so your program should not depend on them.
 
