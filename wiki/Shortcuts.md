@@ -12,7 +12,7 @@ Examples from everyday viewing.
 | --- | --- | --- |
 | You want to turn shaders on and off during the movie. | A key for **Disable All Shaders**. | You see the difference immediately. |
 | You want Smooth Motion for sports but not for movies. | A key that toggles **Enable Smooth Motion**. | An on-screen message confirms the state. |
-| Depending on the movie, you want to switch between bars and a full picture. | A **Next** key for **Zoom Mode**. | Switches between **Fit** and **Fill**. |
+| Depending on the movie, you want to switch between bars and a full picture. | A **Next** key for **Zoom Mode**. | Switches between **Fit**, **Fill** and **Fill Small Bars Only**. |
 | In a bright room, you want to brighten the picture with a key press. | **Increase** and **Decrease** keys for **Gamma**. | Each press changes the value by one step. |
 | Playback stutters in demanding scenes. | A key for **Next Quality Preset**. | Ctrl+J shows whether the drops stop. |
 | After experimenting with brightness and contrast, you want to go back. | A key for **Reset Picture Controls**. | Only affects the picture controls. |

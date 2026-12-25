@@ -22,6 +22,7 @@
 | --- | --- | --- |
 | 在 16:9 电视上播放宽银幕电影 (2.39:1)。 | [缩放模式](#black-bars-zoom-detection-zoom-zoom-mode)选择**适应**。 | 上下保留黑边，但不会裁掉任何内容。 |
 | 想让画面铺满整个屏幕，不留黑边。 | [缩放模式](#black-bars-zoom-detection-zoom-zoom-mode)选择**填充**。 | 左右边缘会丢失，例如站在边上的人物。 |
+| 电影比例与屏幕接近，边缘仍留有细窄的黑边。 | [缩放模式](#black-bars-zoom-detection-zoom-zoom-mode)选择**仅填充小黑边**，并将[裁剪黑边](#black-bars-zoom-detection-zoom-crop-black-bars)设为**开启**。 | 细黑边消失，最多损失约 5% 的画面。 |
 | 21:9 显示器或宽幅投影幕：视频内部带有黑边，电影缩在中间显得很小。 | 将[检测硬编码黑边](#black-bars-zoom-detection-zoom-detect-hardcoded-black-bars)和[裁剪黑边](#black-bars-zoom-detection-zoom-crop-black-bars)设为**开启**。 | 电影随后会占满整个宽度。 |
 | 字幕位于下方黑边中，裁剪后消失。 | 将[保护内嵌字幕](#black-bars-zoom-detection-zoom-protect-burned-in-subtitles)设为**开启**。 | 独立的字幕轨由播放器绘制。 |
 | 希望下方有一条较大的黑边放字幕，而不是上下两条小黑边。 | [垂直画面位置](#black-bars-zoom-detection-zoom-vertical-image-position)选择**顶部**。 | 画面会移到顶部边缘。 |
@@ -39,7 +40,7 @@
 | <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>**检测硬编码黑边** | **开启**时查找视频画面中已编码的黑边。**关闭**时不自动检测黑边。 |
 | <a id="black-bars-zoom-detection-zoom-crop-black-bars"></a>**裁剪黑边** | **开启**时裁剪检测到的黑边。**关闭**时只识别画面区域，不自动裁剪。自动裁剪需要先启用黑边检测。 |
 | <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**保护内嵌字幕** | **开启**时可从隐藏的黑边中恢复检测到的内嵌字幕。**关闭**时，隐藏黑边中的字幕不可见。 |
-| <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**缩放模式** | **适应**保留全部有效画面。**填充**会覆盖整个输出区域，可能裁掉部分画面。 |
+| <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**缩放模式** | **适应**保留全部有效画面。**填充**会覆盖整个输出区域，可能裁掉部分画面。**仅填充小黑边**仅在裁剪不超过约 5% 时填满屏幕，否则与**适应**相同。画面不会被拉伸变形。 |
 | <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**黑色阈值** | 提高此值可检测深灰色的黑边。过高可能把暗部画面误认为黑边。 |
 | <a id="black-bars-zoom-detection-zoom-follow-changing-black-bars"></a><a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**跟随黑边变化** | **开启**时，如果播放过程中黑边再次出现，会重新裁剪，例如 IMAX 电影或过场动画。**关闭（默认）** 时，开头之后不会再把裁剪收紧。 |
 

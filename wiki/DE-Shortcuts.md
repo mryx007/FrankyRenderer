@@ -12,7 +12,7 @@ Beispiele aus dem Alltag.
 | --- | --- | --- |
 | Du willst Shader während des Films ein- und ausschalten. | Taste für **Alle Shader deaktivieren**. | So siehst du sofort den Unterschied. |
 | Für Sport willst du Smooth Motion, für Filme nicht. | Taste zum Umschalten von **Smooth Motion aktivieren**. | Eine Meldung im Bild bestätigt den Zustand. |
-| Je nach Film willst du zwischen Balken und vollem Bild wechseln. | Taste **Nächster Wert** für den **Zoommodus**. | Wechselt zwischen **Einpassen** und **Ausfüllen**. |
+| Je nach Film willst du zwischen Balken und vollem Bild wechseln. | Taste **Nächster Wert** für den **Zoommodus**. | Wechselt zwischen **Einpassen**, **Ausfüllen** und **Nur kleine Balken füllen**. |
 | Im hellen Raum soll das Bild per Tastendruck heller werden. | Tasten **Erhöhen** und **Verringern** für **Gamma**. | Jeder Druck ändert den Wert um einen Schritt. |
 | Bei anspruchsvollen Szenen ruckelt es. | Taste für **Nächste Qualitätsstufe**. | Strg+J zeigt, ob die Drops aufhören. |
 | Nach Experimenten mit Helligkeit und Kontrast willst du zurück. | Taste für **Bildregler zurücksetzen**. | Betrifft nur die Bildregler. |
