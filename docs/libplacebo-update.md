@@ -43,6 +43,9 @@ Our renderer-side screenshot correction is retained.
 - `0006-bwdif-still-parts.patch` weaves the two fields in Bwdif where nothing moved
   around a pixel. Upstream only weaves at a difference of exactly zero, which noise
   prevents, so thin still lines (signs, logos, scores) flickered (issue 117).
+  It also keeps new pixels within the lines above and below, follows slanted edges
+  up to 6 pixels and even sideways movement (news tickers) up to 8 pixels per field.
+  Smooth parts finish at once, which pays for these searches.
 - The matching API-387 headers, DLL and MSVC import definition are used together.
   Packaged `libplacebo-387.dll` retains the user-facing name `VideoProcessing.dll`.
 - Frame-mixing timestamps use the upstream double-precision representation.
