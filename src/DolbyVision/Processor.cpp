@@ -15,6 +15,7 @@ extern "C"
 }
 using Microsoft::WRL::ComPtr;
 #include "Sample.h"
+#include "../Renderer/MotionTiming.h"
 #include "../Renderer/Trace.h"
 
 static void LogDv(const char* event, LONGLONG time = 0, HRESULT result = S_OK)
@@ -159,7 +160,6 @@ struct DvProcessor::State
     HANDLE decoderMutex = nullptr;
     bool nativeActive = false;
     DolbyVisionSource source;
-    REFERENCE_TIME segment = 0;
     // The base layer as the file stores it. A filter that scales or adds
     // pictures (SVP) delivers others, to which no enhancement layer belongs.
     int baseWidth = 0, baseHeight = 0;
@@ -680,12 +680,8 @@ void DvProcessor::RefreshSource(IFilterGraph* graph, IPin* peer)
     }
 }
 
-HRESULT DvProcessor::FileMetadata(IFilterGraph* graph,
-                                  IPin* peer,
-                                  REFERENCE_TIME start,
-                                  REFERENCE_TIME segment,
-                                  std::vector<BYTE>* dovi,
-                                  std::vector<BYTE>* hdr10Plus)
+HRESULT DvProcessor::FileMetadata(
+    IFilterGraph* graph, IPin* peer, REFERENCE_TIME fileTime, std::vector<BYTE>* dovi, std::vector<BYTE>* hdr10Plus)
 {
     if (dovi)
         dovi->clear();
@@ -707,7 +703,7 @@ HRESULT DvProcessor::FileMetadata(IFilterGraph* graph,
     const int profile = s.source.profile;
     if (!s.source.present || !(profile == 5 || profile == 8 || (profile == 7 && s.changed)))
         dovi = nullptr;
-    return s.ReadPicture(start + segment, dovi, hdr10Plus, s.changed);
+    return s.ReadPicture(fileTime, dovi, hdr10Plus, s.changed);
 }
 
 StaticHdr DvProcessor::StaticHdrInfo() const
@@ -759,6 +755,7 @@ HRESULT DvProcessor::Prepare(IFilterGraph* graph,
                              IMediaSample* input,
                              const MediaFormat& format,
                              REFERENCE_TIME segment,
+                             double rate,
                              ID3D11Device* fallback,
                              ComPtr<IMediaSample>& result)
 {
@@ -797,12 +794,11 @@ HRESULT DvProcessor::Prepare(IFilterGraph* graph,
         auto& gpu = s.gpu;
         auto decoderMutex = s.decoderMutex;
         auto nativeActive = s.nativeActive;
-        s.segment = segment;
         if (input->IsPreroll() == S_OK)
             return S_OK;
         REFERENCE_TIME start = 0, stop = 0;
         check(SUCCEEDED(input->GetTime(&start, &stop)), "decoded base timestamps required");
-        LONGLONG absolute = start + segment;
+        const LONGLONG absolute = FileTime(start, segment, rate);
         if (absolute < 0)
             return S_OK;
         auto deviceGuard = std::make_unique<DeviceMutexGuard>(decoderMutex);

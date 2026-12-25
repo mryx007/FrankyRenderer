@@ -19,3 +19,4 @@
 - DPID blurry with turned videos ([#114](https://github.com/mryx007/FrankyRenderer/issues/114))
 - Video Frame sizes such as Normal Size and Stretch To Window in MPC-HC with turned videos ([#113](https://github.com/mryx007/FrankyRenderer/issues/113))
 - Smooth Motion display queue filling up over time, shown as high Render GPU time
+- Playback stopped when changing the speed of Dolby Vision Profile 7 videos

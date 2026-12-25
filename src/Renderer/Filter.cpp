@@ -471,8 +471,6 @@ STDMETHODIMP DecoderPin::BeginFlush()
 
 STDMETHODIMP DecoderPin::NewSegment(REFERENCE_TIME start, REFERENCE_TIME stop, double rate)
 {
-    if (owner->dv.Active() && rate != 1.0)
-        return E_INVALIDARG;
     // In stream order: the pictures queued before it keep their segment.
     if (!owner->IsStopped())
     {
@@ -2381,8 +2379,8 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
     {
         ComPtr<IPin> upstream;
         m_pInputPin->ConnectedTo(&upstream);
-        const auto supplemented =
-            dv.Prepare(m_pGraph, upstream.Get(), sample, current, segment, backend.Device(), reconstructed);
+        const auto supplemented = dv.Prepare(
+            m_pGraph, upstream.Get(), sample, current, segment, playbackRate, backend.Device(), reconstructed);
         if (FAILED(supplemented))
             return supplemented;
         if (supplemented == S_OK && !reconstructed)
@@ -3114,8 +3112,11 @@ bool Renderer::LookupFileMetadata(IMediaSample* sample, const VideoFrame& frame,
     const bool dovi = (!HasDoviSideData(sample) || dv.SourceInfo().baseOnly) && KeepDolbyVision(frame);
     const bool hdr10Plus = hdr && !HasHdr10PlusSideData(sample);
     if (dovi || hdr10Plus)
-        dv.FileMetadata(
-            m_pGraph, upstream.Get(), start, base, dovi ? &out.dovi : nullptr, hdr10Plus ? &out.hdr10Plus : nullptr);
+        dv.FileMetadata(m_pGraph,
+                        upstream.Get(),
+                        FileTime(start, base, playbackRate),
+                        dovi ? &out.dovi : nullptr,
+                        hdr10Plus ? &out.hdr10Plus : nullptr);
     if (hdr)
         out.container = dv.StaticHdrInfo();
     return !out.dovi.empty() || !out.hdr10Plus.empty() || out.container.mastering || out.container.light;
@@ -3233,8 +3234,7 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
         frameStart = start + segment;
         frameStop = stop + segment;
         frameDuration = stop - start;
-        // Sample times are shortened at a higher playback rate.
-        filePosition = segment + REFERENCE_TIME(double(start) * playbackRate.load());
+        filePosition = FileTime(start, segment, playbackRate);
         // Shows whether the player shortens the time stamps at its rate.
         if (rateTraceFrames > 0 && rateTraceFrames-- > 0)
             Trace("Playback rate %.3f: sample start=%lld duration=%lld, file duration=%lld",
@@ -4818,7 +4818,8 @@ ContentProfiles::Video Renderer::ContentVideo(const std::vector<ContentProfiles:
             {
                 ComPtr<IPin> upstream;
                 m_pInputPin->ConnectedTo(&upstream);
-                dv.FileMetadata(m_pGraph, upstream.Get(), seen ? first : 0, base, nullptr, &plus);
+                dv.FileMetadata(
+                    m_pGraph, upstream.Get(), FileTime(seen ? first : 0, base, playbackRate), nullptr, &plus);
             }
             if (attached || !plus.empty())
                 baseRange = L"HDR10+";

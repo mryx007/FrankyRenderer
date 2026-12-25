@@ -104,6 +104,13 @@ inline LONGLONG PlayedDuration(LONGLONG duration, double rate)
     return duration > 0 ? static_cast<LONGLONG>(std::llround(double(duration) / PlaybackRate(rate))) : duration;
 }
 
+// The time in the file of a sample time: the source shortens sample times at a
+// higher playback rate, counted from the start of the segment.
+inline LONGLONG FileTime(LONGLONG start, LONGLONG segment, double rate)
+{
+    return segment + static_cast<LONGLONG>(std::llround(double(start) * PlaybackRate(rate)));
+}
+
 // Some players change the slope of the graph clock without a NewSegment.
 // Confirm across two windows so a clock jump or jitter cannot switch modes.
 class PlaybackClockRate

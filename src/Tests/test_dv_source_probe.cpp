@@ -192,7 +192,7 @@ static void ChangedUpstream(const std::filesystem::path& path)
         throw std::runtime_error("8-bit pictures from the filter rejected");
     // 2.0 s lies between two of the file's pictures.
     std::vector<BYTE> dovi, plus;
-    processor.FileMetadata(graph.Get(), nullptr, 20000000, 0, &dovi, &plus);
+    processor.FileMetadata(graph.Get(), nullptr, 20000000, &dovi, &plus);
     if (profile7)
     {
         if (dovi.size() != sizeof(MediaSideDataDOVIMetadata) || !processor.SourceInfo().baseOnly)
