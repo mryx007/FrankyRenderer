@@ -12,6 +12,7 @@
 #include "Settings/QualityPresets.h"
 #include "UI/Translation.h"
 #include "UI/CustomShortcuts.h"
+#include "UI/OpenMenu.h"
 #include "Renderer/ImageAnalysis.h"
 #include "Renderer/StatisticsRasterizer.h"
 #include "Renderer/VideoBackground.h"
@@ -470,8 +471,6 @@ STDMETHODIMP DecoderPin::BeginFlush()
 
 STDMETHODIMP DecoderPin::NewSegment(REFERENCE_TIME start, REFERENCE_TIME stop, double rate)
 {
-    if (owner->dv.Active() && rate != 1.0)
-        return E_INVALIDARG;
     // In stream order: the pictures queued before it keep their segment.
     if (!owner->IsStopped())
     {
@@ -798,6 +797,9 @@ STDMETHODIMP VideoWindow::put_Owner(OAHWND next)
     return FAILED(hr) ? hr : owner->UpdateDisplayProfile();
 }
 
+// Answered by the video window with a reference to its renderer.
+static constexpr UINT RendererMessage = WM_APP + 0x4be;
+
 INT_PTR VideoWindow::OnReceiveMessage(HWND hwnd, UINT msg, WPARAM w, LPARAM l)
 {
     constexpr UINT_PTR repaintTimer = 0x46525950;
@@ -909,6 +911,12 @@ INT_PTR VideoWindow::OnReceiveMessage(HWND hwnd, UINT msg, WPARAM w, LPARAM l)
             owner->Repaint();
         return 0;
     }
+    if (msg == RendererMessage)
+    {
+        IUnknown* self = nullptr;
+        owner->QueryInterface(IID_PPV_ARGS(&self));
+        return reinterpret_cast<INT_PTR>(self);
+    }
     if (msg == StatisticsKey::ActionMessage)
     {
         owner->RunShortcut(int(w));
@@ -1001,11 +1009,38 @@ HRESULT VideoControl::SetDefaultSourceRect()
     return S_OK;
 }
 
+// A part of a picture of this size, after turning the picture clockwise.
+static RECT TurnRect(const RECT& r, const SIZE& size, int degrees)
+{
+    switch (degrees)
+    {
+    case 90:
+        return {size.cy - r.bottom, r.left, size.cy - r.top, r.right};
+    case 180:
+        return {size.cx - r.right, size.cy - r.bottom, size.cx - r.left, size.cy - r.top};
+    case 270:
+        return {r.top, size.cx - r.right, r.bottom, size.cx - r.left};
+    default:
+        return r;
+    }
+}
+
 HRESULT VideoControl::SetSourceRect(RECT* r)
 {
     if (!r)
         return E_POINTER;
-    owner->source = *r;
+    // In the decoded picture's own pixels, not turned.
+    const RECT& picture = owner->format.source;
+    const int width = picture.right - picture.left;
+    const SIZE size = ReportedSize();
+    const RECT part = TurnRect(*r, size, (360 - owner->backend.Rotation()) % 360);
+    const int across = owner->backend.Rotation() % 180 ? size.cy : size.cx;
+    owner->source = part;
+    if (across != width && across > 0)
+    {
+        owner->source.left = MulDiv(part.left, width, across);
+        owner->source.right = MulDiv(part.right, width, across);
+    }
     Trace("Host source %ld,%ld,%ld,%ld", r->left, r->top, r->right, r->bottom);
     owner->backend.SetGeometry(owner->source, owner->target);
     return S_OK;
@@ -1016,7 +1051,33 @@ HRESULT VideoControl::GetSourceRect(RECT* r)
     if (!r)
         return E_POINTER;
     *r = owner->source;
+    const RECT& picture = owner->format.source;
+    const int width = picture.right - picture.left;
+    const SIZE size = ReportedSize();
+    const int rotation = owner->backend.Rotation();
+    const SIZE upright = rotation % 180 ? SIZE{size.cy, size.cx} : size;
+    if (upright.cx != width && width > 0)
+    {
+        r->left = MulDiv(r->left, upright.cx, width);
+        r->right = MulDiv(r->right, upright.cx, width);
+    }
+    *r = TurnRect(*r, upright, rotation);
     return S_OK;
+}
+
+// The DVD Navigator finds the button under the mouse from this size and needs
+// it with square pixels, as VMR-9 reports it (issue 105). Turned by 90 or 270
+// degrees width and height swap: MPC-HC takes Normal Size from it (issue 113).
+SIZE VideoControl::ReportedSize() const
+{
+    const RECT& picture = owner->format.source;
+    SIZE size = {picture.right - picture.left, picture.bottom - picture.top};
+    const auto& frame = owner->format.frame;
+    if (owner->dvd.Playing() && size.cy > 0 && frame.aspectX > 0 && frame.aspectY > 0)
+        size.cx = std::max(1, MulDiv(size.cy, frame.aspectX, frame.aspectY));
+    if (owner->backend.Rotation() % 180)
+        std::swap(size.cx, size.cy);
+    return size;
 }
 
 VIDEOINFOHEADER* VideoControl::GetVideoFormat()
@@ -1027,9 +1088,9 @@ VIDEOINFOHEADER* VideoControl::GetVideoFormat()
     // The size is the visible picture: decoders with wider rows (our 64-byte
     // row request, issue #70) put it in rcSource, like EVR reports it.
     reported = owner->format.basic;
-    const RECT& picture = owner->format.source;
-    reported.bmiHeader.biWidth = picture.right - picture.left;
-    reported.bmiHeader.biHeight = picture.bottom - picture.top;
+    const SIZE size = ReportedSize();
+    reported.bmiHeader.biWidth = size.cx;
+    reported.bmiHeader.biHeight = size.cy;
     reported.rcSource = {0, 0, reported.bmiHeader.biWidth, reported.bmiHeader.biHeight};
     return &reported;
 }
@@ -1311,6 +1372,17 @@ struct ControlTarget
         out += "profile=" + SettingsIni::Utf8(profile.c_str()) + "\n";
         out += std::string("profileChoice=") + (chosen ? "chosen" : "automatic") + "\n";
         out += std::string("editing=") + (Edits().open ? "1" : "0") + "\n";
+        // The movie picture without black bars; empty until it is measured.
+        char ratio[16] = "";
+        if (const double measured = r.Playing() ? r.backend.PictureRatio() : 0; measured > 0)
+            snprintf(ratio, sizeof(ratio), "%.2f", measured);
+        out += std::string("ratio=") + ratio + "\n";
+        // Seconds in the file; empty while unknown.
+        const auto seconds = [](REFERENCE_TIME time)
+        { return std::to_string(std::max<REFERENCE_TIME>(time, 0) / 10'000'000); };
+        const auto position = r.filePosition.load(), length = r.fileLength.load();
+        out += "position=" + (r.Playing() && position >= 0 ? seconds(position) : "") + "\n";
+        out += "duration=" + (r.Playing() && length > 0 ? seconds(length) : "") + "\n";
         // Hidden Ctrl+J is filled in with the next pictures.
         auto text = r.backend.StatisticsSnapshot();
         for (int i = 0; text.empty() && r.Playing() && state == State_Running && i < 20; ++i)
@@ -1839,6 +1911,7 @@ HRESULT Renderer::CompleteConnect(IPin* pin)
     HRESULT hr = CBaseVideoRenderer::CompleteConnect(pin);
     if (FAILED(hr))
         return hr;
+    dvd.Detect(m_pGraph);
     PIN_INFO info = {};
     if (SUCCEEDED(pin->QueryPinInfo(&info)) && info.pFilter)
     {
@@ -2079,6 +2152,16 @@ HRESULT Renderer::DrainFields()
     return hr;
 }
 
+int Renderer::CpuQueue() const
+{
+    return dvd.Open() ? std::min(cpuQueueSize.load(), 2) : cpuQueueSize.load();
+}
+
+int Renderer::GpuQueue() const
+{
+    return std::max(bufferedLookahead, dvd.Open() ? 2 : gpuQueueSize.load());
+}
+
 HRESULT Renderer::Enqueue(Inbound&& item)
 {
     try
@@ -2093,7 +2176,7 @@ HRESULT Renderer::Enqueue(Inbound&& item)
     if (FAILED(failed))
         return failed;
     // Stream events never wait behind a full queue of pictures.
-    const int limit = cpuQueueSize.load() + (item.kind == Inbound::Kind::Sample ? 0 : 1);
+    const int limit = CpuQueue() + (item.kind == Inbound::Kind::Sample ? 0 : 1);
     return inbound.Push(std::move(item), limit) ? S_OK : S_FALSE;
 }
 
@@ -2109,6 +2192,40 @@ bool Renderer::PresentFromGpuQueue()
     }
     const HRESULT hr = DeliverQueuedMotion();
     return SUCCEEDED(hr) && hr != S_FALSE;
+}
+
+int Renderer::HeldPictureWait()
+{
+    CAutoLock render(&m_RendererLock);
+    const auto* held = !motionQueue.empty() ? &motionQueue.back()
+                       : followingQueued.id ? &followingQueued
+                       : pending.id         ? &pending
+                                            : nullptr;
+    if (!held)
+        return 0;
+    // Longer than a decoder's hiccup and than the pause between the pictures
+    // of a slow video.
+    return int(std::clamp<REFERENCE_TIME>(3 * held->nominalDuration / 10000, 500, 5000));
+}
+
+HRESULT Renderer::ShowHeldPictures()
+{
+    CAutoLock receive(&receiveLock);
+    {
+        CAutoLock render(&m_RendererLock);
+        // Also while paused: the graph waits for its first picture.
+        if (m_State == State_Stopped || m_pInputPin->IsFlushing() ||
+            (motionQueue.empty() && !followingQueued.id && !pending.id))
+            return S_OK;
+    }
+    Trace("No following picture: showing the held ones");
+    const HRESULT hr = DrainFields();
+    if (FAILED(hr))
+        return hr;
+    // The next picture starts over, as after a gap in the timeline.
+    CAutoLock render(&m_RendererLock);
+    ResetFields(true, true);
+    return hr;
 }
 
 void Renderer::ClearInbound()
@@ -2133,6 +2250,11 @@ void Renderer::PresentInbound()
         {
             if (PresentFromGpuQueue())
                 continue;
+            if (const int wait = HeldPictureWait(); wait && inbound.Idle(std::chrono::milliseconds(wait)))
+            {
+                ShowHeldPictures();
+                continue;
+            }
             if (!inbound.Pop(item, generation))
                 break;
         }
@@ -2161,12 +2283,12 @@ void Renderer::PresentInbound()
                 CAutoLock render(&m_RendererLock);
                 if (smoothBuffering)
                 {
-                    gpuSize = std::max(bufferedLookahead, gpuQueueSize.load());
+                    gpuSize = GpuQueue();
                     // The real fill: the backend keeps the history for it.
                     gpu = int(motionQueue.size());
                 }
             }
-            backend.SetQueueFill(inbound.Size(), cpuQueueSize.load(), gpu, gpuSize);
+            backend.SetQueueFill(inbound.Size(), CpuQueue(), gpu, gpuSize);
         }
         // An error ends the stream as on the decoder's thread: the decoder
         // gets it with its next picture. Stopping and flushing are no errors.
@@ -2182,11 +2304,39 @@ void Renderer::PresentInbound()
         CoUninitialize();
 }
 
+// The decoder marks the last picture of a sequence, such as a still DVD menu,
+// and sends it again when the highlighted button changes.
+static bool EndOfSequence(IMediaSample* sample)
+{
+    ComPtr<IMediaSideData> side;
+    const BYTE* data = nullptr;
+    size_t bytes = 0;
+    return SUCCEEDED(sample->QueryInterface(IID_PPV_ARGS(&side))) &&
+           SUCCEEDED(side->GetSideData(IID_MediaSideDataControlFlags, &data, &bytes)) && data &&
+           bytes >= sizeof(DWORD) && *reinterpret_cast<const DWORD*>(data) & MediaSideDataControlFlags_EndOfSequence;
+}
+
 HRESULT Renderer::Receive(IMediaSample* sample)
 {
     if (!sample)
         return E_POINTER;
     CAutoLock receive(&receiveLock);
+    const bool last = EndOfSequence(sample);
+    REFERENCE_TIME start = 0, stop = 0, now = 0;
+    if (last && m_State == State_Running && m_pClock && sample->GetTime(&start, &stop) == S_OK &&
+        SUCCEEDED(m_pClock->GetTime(&now)) && start < now - m_tStart)
+    {
+        // Sent again, it still has its first time and would count as late.
+        stop += now - m_tStart - start;
+        start = now - m_tStart;
+        sample->SetTime(&start, &stop);
+    }
+    const HRESULT hr = ReceivePicture(sample);
+    return last && SUCCEEDED(hr) ? ShowHeldPictures() : hr;
+}
+
+HRESULT Renderer::ReceivePicture(IMediaSample* sample)
+{
     const auto profileResult = UpdateDisplayProfile();
     if (FAILED(profileResult))
         return profileResult;
@@ -2229,8 +2379,8 @@ HRESULT Renderer::Receive(IMediaSample* sample)
     {
         ComPtr<IPin> upstream;
         m_pInputPin->ConnectedTo(&upstream);
-        const auto supplemented =
-            dv.Prepare(m_pGraph, upstream.Get(), sample, current, segment, backend.Device(), reconstructed);
+        const auto supplemented = dv.Prepare(
+            m_pGraph, upstream.Get(), sample, current, segment, playbackRate, backend.Device(), reconstructed);
         if (FAILED(supplemented))
             return supplemented;
         if (supplemented == S_OK && !reconstructed)
@@ -2486,8 +2636,7 @@ HRESULT Renderer::Receive(IMediaSample* sample)
             }
             // While running it also fills the GPU Queue; a paused picture
             // (after a seek) shows as soon as Smooth Motion has its frames.
-            const int fill =
-                m_State == State_Running ? std::max(bufferedLookahead, gpuQueueSize.load()) : bufferedLookahead;
+            const int fill = m_State == State_Running ? GpuQueue() : bufferedLookahead;
             if (motionQueue.size() <= static_cast<size_t>(fill))
                 return S_OK;
         }
@@ -2516,7 +2665,7 @@ HRESULT Renderer::Receive(IMediaSample* sample)
             {
                 CAutoLock lock(&m_RendererLock);
                 over = m_State == State_Running && !m_pInputPin->IsFlushing() &&
-                       motionQueue.size() > static_cast<size_t>(std::max(bufferedLookahead, gpuQueueSize.load()));
+                       motionQueue.size() > static_cast<size_t>(GpuQueue());
             }
             if (over)
                 hr = DeliverQueuedMotion();
@@ -2963,8 +3112,11 @@ bool Renderer::LookupFileMetadata(IMediaSample* sample, const VideoFrame& frame,
     const bool dovi = (!HasDoviSideData(sample) || dv.SourceInfo().baseOnly) && KeepDolbyVision(frame);
     const bool hdr10Plus = hdr && !HasHdr10PlusSideData(sample);
     if (dovi || hdr10Plus)
-        dv.FileMetadata(
-            m_pGraph, upstream.Get(), start, base, dovi ? &out.dovi : nullptr, hdr10Plus ? &out.hdr10Plus : nullptr);
+        dv.FileMetadata(m_pGraph,
+                        upstream.Get(),
+                        FileTime(start, base, playbackRate),
+                        dovi ? &out.dovi : nullptr,
+                        hdr10Plus ? &out.hdr10Plus : nullptr);
     if (hdr)
         out.container = dv.StaticHdrInfo();
     return !out.dovi.empty() || !out.hdr10Plus.empty() || out.container.mastering || out.container.light;
@@ -3082,6 +3234,7 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
         frameStart = start + segment;
         frameStop = stop + segment;
         frameDuration = stop - start;
+        filePosition = FileTime(start, segment, playbackRate);
         // Shows whether the player shortens the time stamps at its rate.
         if (rateTraceFrames > 0 && rateTraceFrames-- > 0)
             Trace("Playback rate %.3f: sample start=%lld duration=%lld, file duration=%lld",
@@ -3183,7 +3336,8 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
     backend.SetPresentationTiming(dueQpc,
                                   m_State == State_Running,
                                   std::llround(double(start) / clockRate),
-                                  field && field->refreshLocked ? field->lead : 0);
+                                  field && field->refreshLocked ? field->lead : 0,
+                                  field && field->refreshLocked ? field->deadlineQpc : 0);
     int dropped = 0;
     get_FramesDroppedInRenderer(&dropped);
     dropped = std::max(0, dropped - displaySkips); // skipped frames are counted apart
@@ -3350,6 +3504,27 @@ void Renderer::ToggleStatistics()
         PostMessageW(window->GetWindowHWND(), WM_PAINT, 0, 0);
 }
 
+void Renderer::OpenSettings(HWND video)
+{
+    if (ShowOpenMenu())
+        return;
+    Microsoft::WRL::ComPtr<IUnknown> renderer;
+    renderer.Attach(reinterpret_cast<IUnknown*>(SendMessageW(video, RendererMessage, 0, 0)));
+    if (!renderer)
+        return;
+    // The same window the player opens from its filter list.
+    const HRESULT com = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+    IUnknown* object = renderer.Get();
+    CLSID page = CLSID_FrankyDirect2DPage;
+    const HRESULT hr = OleCreatePropertyFrame(
+        GetAncestor(video, GA_ROOT), 0, 0, L"FrankyRenderer", 1, &object, 1, &page, GetUserDefaultLCID(), 0, nullptr);
+    if (FAILED(hr))
+        Trace("Settings window from the shortcut failed result=%08lX", static_cast<unsigned long>(hr));
+    renderer.Reset();
+    if (SUCCEEDED(com))
+        CoUninitialize();
+}
+
 void Renderer::RunShortcut(int index)
 {
     using Shortcuts::Action;
@@ -3370,6 +3545,12 @@ void Renderer::RunShortcut(int index)
     if (action == Action::Statistics)
     {
         ToggleStatistics();
+        return;
+    }
+    if (action == Action::OpenSettings)
+    {
+        StatisticsKey::openSettings = &Renderer::OpenSettings;
+        StatisticsKey::RequestSettings(window->GetWindowHWND());
         return;
     }
     // Only the settings menu loads the language otherwise; it may not have been open yet.
@@ -3612,6 +3793,7 @@ HRESULT Renderer::EndFlush()
 STDMETHODIMP Renderer::Stop()
 {
     Trace("Renderer stop begin");
+    dvd.Stop();
     {
         std::lock_guard first(firstPictureLock);
         firstPictureSeen = false;
@@ -3631,6 +3813,7 @@ STDMETHODIMP Renderer::Stop()
     if (SUCCEEDED(hr))
     {
         windowState = State_Stopped;
+        filePosition = -1;
         lastTimedPresent = 0;
         clockPlaybackRate = 1.;
         resetClockRateDetector = true;
@@ -3816,11 +3999,13 @@ HRESULT Renderer::OnStartStreaming()
     auto input = GetPin(0);
     if (input && SUCCEEDED(input->ConnectedTo(&peer)))
         backend.SetSourceCodec(SourceCodecFromOutput(peer.Get()));
+    dvd.Start(m_pGraph);
     dv.RefreshSource(m_pGraph, peer.Get());
     UpdateContentProfile(peer.Get());
     // Ctrl+J audio and bitrate rows. A track change in the player seeks, which
     // starts streaming again and reads them anew.
     {
+        fileLength = StreamInfo::FileDuration(peer.Get());
         const auto audio = StreamInfo::ReadAudio(m_pGraph);
         backend.SetStreamInfo(audio.input,
                               audio.output,
@@ -4633,7 +4818,8 @@ ContentProfiles::Video Renderer::ContentVideo(const std::vector<ContentProfiles:
             {
                 ComPtr<IPin> upstream;
                 m_pInputPin->ConnectedTo(&upstream);
-                dv.FileMetadata(m_pGraph, upstream.Get(), seen ? first : 0, base, nullptr, &plus);
+                dv.FileMetadata(
+                    m_pGraph, upstream.Get(), FileTime(seen ? first : 0, base, playbackRate), nullptr, &plus);
             }
             if (attached || !plus.empty())
                 baseRange = L"HDR10+";

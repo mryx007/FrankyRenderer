@@ -34,7 +34,7 @@ FILTER_FLAGS = (
     'flush-race', 'gpu', 'nv12', 'p016', 'srv', 'interlaced', 'bff', 'weave',
     'eos', 'yadif', 'force-bff', 'motion', 'sharpen', 'measure', 'startup',
     'mpcbe-owner', 'rtx', 'rtx-hdr', 'focus', 'mixed-weave', 'mixed-order', 'field-duration', 'frame-step', 'sparse',
-    'hiccup', 'small-queues', 'queue-change', 'profile-key', 'control', 'hdr-source',
+    'hiccup', 'small-queues', 'queue-change', 'profile-key', 'control', 'hdr-source', 'still', 'dvd',
 )
 
 
@@ -64,6 +64,8 @@ def main():
     parser.add_argument('--hw', choices=('d3d11', 'dxva2', 'none'), help='with --play: LAV hardware decoding')
     parser.add_argument('--pause-redraw', action='store_true',
                         help='with --play: pause and redraw like a player showing its controls (issue 76)')
+    parser.add_argument('--frame-modes', action='store_true',
+                        help="with --play: MPC-HC's Video Frame settings at every rotation (issue 113)")
     parser.add_argument('--crop', action='store_true',
                         help='with --play: black bars on and cropped (in the disposable test settings only)')
     parser.add_argument('--follow-bars', action='store_true',
@@ -74,7 +76,7 @@ def main():
     parser.add_argument('--replay', metavar='REPORT',
                         help="with --play: replay the player calls of a diagnostic report's log, with its settings")
     parser.add_argument('--script', metavar='STEPS',
-                        help='with --play: player steps from this file (run, pause, seek S, window X Y W H, wait MS)')
+                        help='with --play: player steps from this file (run, pause, seek S, rate R, window X Y W H, wait MS)')
     parser.add_argument('--set', action='append', default=[], metavar='NAME=NUMBER',
                         help='with --play: a number setting in the disposable test settings, e.g. '
                              'StatisticsOverTopBar=1')
@@ -115,6 +117,7 @@ def main():
         playing += ['--at', options.at] if options.at else []
         playing += ['--hw', options.hw] if options.hw else []
         playing += ['--pause-redraw'] if options.pause_redraw else []
+        playing += ['--frame-modes'] if options.frame_modes else []
         playing += ['--scenarios'] if options.scenarios else []
         playing += ['--follow-bars'] if options.follow_bars else []
         playing += ['--script', str(pathlib.Path(options.script).resolve())] if options.script else []

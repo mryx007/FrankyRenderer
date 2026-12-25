@@ -2,7 +2,7 @@
 // renderer and reports Ctrl+J and the picture at several places. Only via
 // Tests/run_tests.py --play FILE, which gives it disposable settings.
 //   test_file_playback FILE [--at 10,50,90] [--seconds 3] [--hw d3d11|dxva2|none]
-//     [--dll FrankyRenderer.ax] [--lav DIR] [--pause-redraw] [--scenarios | --script STEPS]
+//     [--dll FrankyRenderer.ax] [--lav DIR] [--pause-redraw] [--frame-modes] [--scenarios | --script STEPS]
 // --scenarios checks the picture after fixed player steps; --script replays
 // the steps run_tests.py --replay takes from a reporter's log.
 #include <windows.h>
@@ -27,7 +27,9 @@
 #include <fstream>
 #include <functional>
 #include <sstream>
+#include <atomic>
 #include <string>
+#include <thread>
 #include <vector>
 #pragma comment(lib, "strmiids.lib")
 #pragma comment(lib, "ole32.lib")
@@ -216,6 +218,97 @@ static void Pump(DWORD milliseconds, IMediaEventEx* events)
     }
 }
 
+static HWND SettingsWindow()
+{
+    HWND found = nullptr;
+    EnumWindows(
+        [](HWND window, LPARAM result) -> BOOL
+        {
+            DWORD process = 0;
+            GetWindowThreadProcessId(window, &process);
+            if (process != GetCurrentProcessId() || !IsWindowVisible(window) || !GetDlgItem(window, IDOK) ||
+                !GetDlgItem(window, IDCANCEL))
+                return TRUE;
+            *reinterpret_cast<HWND*>(result) = window;
+            return FALSE;
+        },
+        LPARAM(&found));
+    return found;
+}
+
+// The Open Settings key while playing: the window opens over the player and
+// stays open, with its unsaved changes, when the key is pressed again in the
+// player or (key) in the window itself.
+// Windows takes the page from the installed renderer: install this build first.
+static bool SettingsKey(HWND host, UINT key, IMediaEventEx* events)
+{
+    constexpr UINT ActionMessage = WM_APP + 0x4b1;
+    constexpr WPARAM OpenSettings = 6;
+    const HWND video = GetWindow(host, GW_CHILD);
+    if (!video)
+        Fail("settings key: video window");
+    std::atomic<int> opened = 0, over = 0, usable = 0, kept = 0, closed = 0;
+    std::atomic<bool> done = false;
+    // The window runs its own loop on this thread; another one presses the keys.
+    std::thread user(
+        [&]
+        {
+            const auto until = [](auto ready)
+            {
+                for (int i = 0; i < 100; ++i, Sleep(50))
+                    if (ready())
+                        return true;
+                return false;
+            };
+            for (int round = 0; round < 3; ++round)
+            {
+                // The second press arrives before the window is ready.
+                PostMessageW(video, ActionMessage, OpenSettings, 0);
+                if (round == 1)
+                    PostMessageW(video, ActionMessage, OpenSettings, 0);
+                HWND menu = nullptr;
+                if (!until([&] { return (menu = SettingsWindow()) != nullptr; }))
+                    break;
+                ++opened;
+                Sleep(700);
+                over += GetWindow(menu, GW_OWNER) == host;
+                usable += IsWindowEnabled(host) != FALSE;
+                if (key && round == 2)
+                {
+                    GUITHREADINFO focus = {sizeof(focus)};
+                    GetGUIThreadInfo(GetWindowThreadProcessId(menu, nullptr), &focus);
+                    const bool inside = focus.hwndFocus && GetAncestor(focus.hwndFocus, GA_ROOT) == menu;
+                    PostMessageW(inside ? focus.hwndFocus : menu, WM_KEYDOWN, key, 1);
+                }
+                else
+                    PostMessageW(video, ActionMessage, OpenSettings, 0);
+                Sleep(700);
+                kept += SettingsWindow() == menu;
+                PostMessageW(menu, WM_CLOSE, 0, 0);
+                if (!until([] { return !SettingsWindow(); }))
+                {
+                    PostMessageW(menu, WM_CLOSE, 0, 0);
+                    break;
+                }
+                ++closed;
+            }
+            done = true;
+        });
+    while (!done)
+        Pump(50, events);
+    user.join();
+    printf("  settings key: opened %d, over the player %d, player usable %d, kept open %d, closed %d\n",
+           opened.load(),
+           over.load(),
+           usable.load(),
+           kept.load(),
+           closed.load());
+    if (opened == 3 && over == 3 && usable == 3 && kept == 3 && closed == 3)
+        return true;
+    puts("FAIL the Open Settings key does not open and keep the settings window");
+    return false;
+}
+
 // What the picture looks like: average colour and how much of it is black.
 struct Picture
 {
@@ -342,7 +435,7 @@ static std::wstring StatisticsText(IExFilterConfig* config)
 }
 
 // One player call of a scenario or of a reporter's log, in the player's order:
-//   wait MS | run | pause | stop | step | seek SECONDS | seekby SECONDS
+//   wait MS | run | pause | stop | step | seek SECONDS | seekby SECONDS | rate R
 //   window LEFT TOP WIDTH HEIGHT | dest LEFT TOP RIGHT BOTTOM | dest default
 //   source LEFT TOP RIGHT BOTTOM | source default | bool NAME 0|1 | int NAME N
 //   visible 0|1 | windowstate SW_N | procamp FLAGS BRIGHTNESS CONTRAST HUE SATURATION
@@ -379,6 +472,96 @@ static std::vector<Step> ParseSteps(std::istream& in)
         steps.push_back(step);
     }
     return steps;
+}
+
+// MPC-HC's Video Frame settings for every rotation (issue 113): it takes the
+// rectangle from the size and aspect ratio reported to it, and the picture
+// must fill exactly that. With Crop Black Bars the renderer decides itself.
+static bool VideoFrameModes(IBasicVideo2* picture, IExFilterConfig* config, IMediaEventEx* events, const RECT& window)
+{
+    static const char* const names[] = {"half", "normal", "double", "stretch", "inside", "outside", "zoom 1", "zoom 2"};
+    const double windowW = window.right, windowH = window.bottom;
+    long uprightW = 0, uprightH = 0;
+    int checked = 0;
+    bool passed = true;
+    for (int rotation : {0, 90, 180, 270})
+    {
+        config->Flt_SetInt("rotation", rotation);
+        long sizeW = 0, sizeH = 0, aspectX = 0, aspectY = 0, left = 0, top = 0, sourceW = 0, sourceH = 0;
+        if (FAILED(picture->GetVideoSize(&sizeW, &sizeH)) ||
+            FAILED(picture->GetPreferredAspectRatio(&aspectX, &aspectY)) || !sizeH || !aspectY ||
+            FAILED(picture->GetSourcePosition(&left, &top, &sourceW, &sourceH)))
+            return false;
+        if (!rotation)
+            uprightW = sizeW, uprightH = sizeH;
+        const bool turned = rotation % 180 != 0;
+        if (sizeW != (turned ? uprightH : uprightW) || sizeH != (turned ? uprightW : uprightH) || left || top ||
+            sourceW != sizeW || sourceH != sizeH)
+        {
+            printf("FAIL turned %d: size %ldx%ld, source %ld,%ld %ldx%ld\n",
+                   rotation,
+                   sizeW,
+                   sizeH,
+                   left,
+                   top,
+                   sourceW,
+                   sourceH);
+            passed = false;
+        }
+        // A chosen part comes back as it was set.
+        const long part[] = {sizeW / 8, sizeH / 4, sizeW / 2, sizeH / 2};
+        picture->SetSourcePosition(part[0], part[1], part[2], part[3]);
+        picture->GetSourcePosition(&left, &top, &sourceW, &sourceH);
+        picture->SetDefaultSourcePosition();
+        if (std::abs(left - part[0]) > 1 || std::abs(top - part[1]) > 1 || std::abs(sourceW - part[2]) > 1 ||
+            std::abs(sourceH - part[3]) > 1)
+        {
+            printf("FAIL turned %d: source part came back as %ld,%ld %ldx%ld\n", rotation, left, top, sourceW, sourceH);
+            passed = false;
+        }
+        const double shape = double(aspectX) / aspectY, normalW = sizeH * shape, fitW = windowH * shape;
+        const double insideW = std::min(windowW, fitW), outsideW = std::max(windowW, fitW);
+        for (int mode = 0; mode < 8; ++mode)
+        {
+            double w = windowW, h = windowH;
+            if (mode < 3)
+                w = normalW * (mode == 0 ? .5 : mode), h = sizeH * (mode == 0 ? .5 : mode);
+            else if (mode > 3)
+            {
+                w = mode == 4 ? insideW : mode == 5 ? outsideW : insideW + (outsideW - insideW) * (mode - 5) / 3;
+                h = w / shape;
+            }
+            const long wide = lround(w), high = lround(h);
+            picture->SetDestinationPosition(lround((windowW - w) / 2), lround((windowH - h) / 2), wide, high);
+            int drawnW = 0, drawnH = 0, fileW = 0, fileH = 0;
+            for (int wait = 0; wait < 20 && (std::abs(drawnW - wide) > 1 || std::abs(drawnH - high) > 1); ++wait)
+            {
+                config->Flt_SetBool("cmd_redraw", true);
+                Pump(100, events);
+                const auto text = StatisticsText(config);
+                const auto row = text.find(L"Size: ");
+                if (row != std::wstring::npos)
+                    swscanf_s(text.c_str() + row, L"Size: %d×%d → %d×%d", &fileW, &fileH, &drawnW, &drawnH);
+            }
+            ++checked;
+            if (std::abs(drawnW - wide) > 1 || std::abs(drawnH - high) > 1)
+            {
+                printf("FAIL turned %d, %s: drawn %dx%d, player asked for %ldx%ld\n",
+                       rotation,
+                       names[mode],
+                       drawnW,
+                       drawnH,
+                       wide,
+                       high);
+                passed = false;
+            }
+        }
+    }
+    config->Flt_SetInt("rotation", 0);
+    picture->SetDefaultDestinationPosition();
+    printf(
+        "%s Video Frame settings: %d combinations of size and rotation checked\n", passed ? "PASS" : "FAIL", checked);
+    return passed;
 }
 
 // Fixed player sequences, in a window of WIDTH x HEIGHT and a picture of
@@ -726,7 +909,8 @@ int wmain(int argc, wchar_t** argv)
     std::vector<std::wstring> also;
     int soak = 0;
     double seconds = 3;
-    bool pauseRedraw = false, scenarios = false, stillOnly = false, followBars = false, startGiven = false;
+    bool pauseRedraw = false, frameModes = false, scenarios = false, stillOnly = false, followBars = false,
+         startGiven = false;
     int slot = -1;
     std::wstring between, stillOut, stillIn;
     std::wstring script;
@@ -741,6 +925,8 @@ int wmain(int argc, wchar_t** argv)
             lav = std::wstring(argv[++i]) + L"\\";
         else if (a == L"--pause-redraw")
             pauseRedraw = true;
+        else if (a == L"--frame-modes")
+            frameModes = true;
         else if (a == L"--scenarios")
             scenarios = true;
         else if (a == L"--slot" && more)
@@ -1143,6 +1329,8 @@ int wmain(int argc, wchar_t** argv)
                 hasHeld = false;
                 newStill = true;
             }
+            else if (step.what == "rate" && !v.empty())
+                Check(seeking->SetRate(v[0]), "playback rate");
             else if ((step.what == "seek" || step.what == "seekby") && !v.empty())
             {
                 LONGLONG now = 0;
@@ -1165,6 +1353,8 @@ int wmain(int argc, wchar_t** argv)
                              SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
                 window->SetWindowPosition(scaled(v[0]), scaled(v[1]), scaled(v[2]), scaled(v[3]));
             }
+            else if (step.what == "settingskey")
+                failed |= !SettingsKey(host, v.empty() ? 0 : UINT(v[0]), events.Get());
             else if (step.what == "hostcalls" && !v.empty())
             {
                 // MPC-HC sets the window and destination on its window thread
@@ -1499,6 +1689,8 @@ int wmain(int argc, wchar_t** argv)
                    turned.cx,
                    turned.cy);
     }
+    if (frameModes)
+        failed |= !VideoFrameModes(picture.Get(), config.Get(), events.Get(), client);
     control->Stop();
     window->put_Visible(OAFALSE);
     window->put_Owner(0);

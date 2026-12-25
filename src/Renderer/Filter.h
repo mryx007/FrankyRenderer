@@ -24,6 +24,7 @@
 #include "Renderer/WindowsHdrSwitch.h"
 #include "Settings/CustomShaders.h"
 #include "Renderer/InboundQueue.h"
+#include "Renderer/DvdMenu.h"
 #include <wrl/client.h>
 #include <atomic>
 #include <map>
@@ -130,6 +131,7 @@ class VideoControl final : public CBaseControlVideo
     // The format as IBasicVideo reports it: a positive height also for
     // top-down RGB, whose connection format stores a negative one.
     VIDEOINFOHEADER reported = {};
+    SIZE ReportedSize() const;
 
   public:
     VideoControl(Renderer*, CCritSec*, IUnknown*, HRESULT*);
@@ -209,11 +211,22 @@ class Renderer final : public CBaseVideoRenderer,
     std::atomic<int> cpuQueueSize = 16;
     // The first error of the presentation thread, returned to the decoder.
     std::atomic<HRESULT> inboundError = S_OK;
+    DvdMenu dvd;
+    // The queues in use: short in a DVD menu, so that the highlight follows
+    // the mouse at once.
+    int CpuQueue() const;
+    int GpuQueue() const;
     HRESULT Enqueue(Inbound&&);
     void PresentInbound();
     // While the decoder delivers nothing, Smooth Motion shows the pictures of
     // its GPU Queue. True when it presented one.
     bool PresentFromGpuQueue();
+    // Pictures wait for the following one (Smooth Motion, deinterlacing). How
+    // long to wait for it in milliseconds; 0 when none is held.
+    int HeldPictureWait();
+    // Shows the held pictures when no other follows, e.g. a still DVD menu.
+    HRESULT ShowHeldPictures();
+    HRESULT ReceivePicture(IMediaSample*);
     std::atomic<uint64_t> leftOutTicks = 0; // Smooth Motion ticks after their refresh
     // Drops the queued pictures (flush, stop) and releases a waiting decoder.
     void ClearInbound();
@@ -386,6 +399,9 @@ class Renderer final : public CBaseVideoRenderer,
     // The source's frame duration. frameDuration follows the presented samples,
     // which Smooth Motion delivers at the display rate.
     std::atomic<REFERENCE_TIME> contentDuration = 0;
+    // For the control channel: the place in the file of the last picture (-1
+    // before the first one) and the file's length (0 when unknown).
+    std::atomic<REFERENCE_TIME> filePosition = -1, fileLength = 0;
     // Playback rate from the last NewSegment; a changed rate re-checks the
     // display mode and logs the next sample durations.
     std::atomic<double> playbackRate = 1.;
@@ -449,6 +465,9 @@ class Renderer final : public CBaseVideoRenderer,
     void ToggleStatistics();
     // Runs a keyboard shortcut (Shortcuts::Action) on the window thread.
     void RunShortcut(int action);
+    // Opens the settings window over the player, or shows the open one. Runs on
+    // the player's thread, with the window's modal loop until it closes.
+    static void OpenSettings(HWND video);
     // The settings change itself; SetSettings adds forwarding to the playing
     // renderer when this one only serves a settings window.
     HRESULT ApplySettings(const PlaceboSettings* next);

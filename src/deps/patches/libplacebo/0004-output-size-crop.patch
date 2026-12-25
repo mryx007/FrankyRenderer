@@ -4,6 +4,9 @@ with a crop (black bars, padded rows) the shown part fell short of dst_rect
 and the main scaler ran again afterwards. The grown size is rounded to whole
 pixels; a result within a pixel of dst_rect is placed on it exactly.
 
+Also give shaders a positive target_size with a turned or mirrored picture
+(FrankyRenderer issue 114: DPID fell back to its soft guide image).
+
 --- a/src/shaders/custom_mpv.c
 +++ b/src/shaders/custom_mpv.c
 @@ -972,6 +972,22 @@ static bool lookup_tex(struct hook_ctx *ctx, pl_str var, float size[2])
@@ -29,7 +32,18 @@ pixels; a result within a pixel of dst_rect is placed on it exactly.
          return true;
      }
  
-@@ -1550,6 +1566,18 @@ static struct pl_hook_res hook_hook(void *priv, const struct pl_hook_params *par
+@@ -1380,7 +1396,9 @@ static struct pl_hook_res hook_hook(void *priv, const struct pl_hook_params *par
+             .data = src_size,
+         }));
+ 
+-        float dst_size[2] = { pl_rect_w(params->dst_rect), pl_rect_h(params->dst_rect) };
++        // dst_rect runs backwards on an axis the output rotation or flip mirrors;
++        // the size stays positive, as OUTPUT and in mpv.
++        float dst_size[2] = { abs(pl_rect_w(params->dst_rect)), abs(pl_rect_h(params->dst_rect)) };
+         GLSLH("#define target_size "$" \n", sh_var(sh, (struct pl_shader_var) {
+             .var = pl_var_vec2("target_size"),
+             .data = dst_size,
+@@ -1550,6 +1568,18 @@ static struct pl_hook_res hook_hook(void *priv, const struct pl_hook_params *par
              pl_rect2df_offset(&new_rect, ox, oy);
          }
  

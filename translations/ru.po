@@ -1101,18 +1101,42 @@ msgstr "Кубический сплайн Катмулла–Рома"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction"
-msgstr "Восстановление Ланцоша"
+msgid "Mitchell-Netravalia cubic spline"
+msgstr "Кубический сплайн Митчелла–Нетравали"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
+msgid "Spline reconstruction (3 taps)"
+msgstr "Восстановление сплайном (3 отвода)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Восстановление Ланцоша (3 отвода)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Spline reconstruction (4 taps)"
+msgstr "Восстановление сплайном (4 отвода)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (4 taps)"
+msgstr "Восстановление Ланцоша (4 отвода)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "EWA Lanczos (Jinc) reconstruction (slow)"
 msgstr "Восстановление EWA-Ланцоша (Jinc) (медленно)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Sharpened version of ewa_lanczos (slow)"
 msgstr "Заострённая версия ewa_lanczos (медленно)"
 
@@ -1158,11 +1182,18 @@ msgstr "Усреднение с весами Эрмита (быстро)"
 msgid "Bilinear (triangle) averaging (fast)"
 msgstr "Билинейное (треугольное) усреднение (быстро)"
 
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Mitchell-Netravalia cubic spline"
-msgstr "Кубический сплайн Митчелла–Нетравали"
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Downscale in Linear Light"
+msgstr "Уменьшать в линейном свете"
+
+#. Setting description (Scaling > Filters > Downscale in Linear Light)
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
+msgstr ""
+"Выкл.: в гамма-пространстве. Меньше ореолов на резких краях, но мелкие яркие "
+"детали темнее."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1190,6 +1221,28 @@ msgstr "Даунскейлер плоскостей (цветность / аль
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "Фильтрует плоскости цветности или альфы при уменьшении их разрешения."
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Global Anti-Ringing"
+msgstr "Глобальное подавление ореолов"
+
+#. Setting description (Scaling > Filters > Global Anti-Ringing)
+msgid "Suppress overshoot around edges."
+msgstr "Подавляет выбросы вокруг краёв."
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Enable Smooth Motion"
+msgstr "Включить плавное движение"
+
+#. Setting description (Scaling > Filters > Enable Smooth Motion)
+msgid ""
+"Blend video frames to reduce judder when video and display refresh rates "
+"differ."
+msgstr ""
+"Смешивает кадры видео, чтобы уменьшить рывки, когда частота видео и дисплея "
+"различается."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1233,28 +1286,6 @@ msgstr "Смешивание кадров кубическим B-сплайно�
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Clamped Mitchell spline frame mixing"
 msgstr "Смешивание кадров ограниченным сплайном Митчелла"
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Global Anti-Ringing"
-msgstr "Глобальное подавление ореолов"
-
-#. Setting description (Scaling > Filters > Global Anti-Ringing)
-msgid "Suppress overshoot around edges."
-msgstr "Подавляет выбросы вокруг краёв."
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Enable Smooth Motion"
-msgstr "Включить плавное движение"
-
-#. Setting description (Scaling > Filters > Enable Smooth Motion)
-msgid ""
-"Blend video frames to reduce judder when video and display refresh rates "
-"differ."
-msgstr ""
-"Смешивает кадры видео, чтобы уменьшить рывки, когда частота видео и дисплея "
-"различается."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1790,8 +1821,8 @@ msgid ""
 "HDR on an SDR display: Off leaves it as tone mapped, otherwise it looks like "
 "this gamma."
 msgstr ""
-"HDR на дисплее SDR: «Выкл.» оставляет результат тонального отображения, иначе "
-"он выглядит как с этой гаммой."
+"HDR на дисплее SDR: «Выкл.» оставляет результат тонального отображения, "
+"иначе он выглядит как с этой гаммой."
 
 #. Choice (Color > Display > HDR to SDR Gamma Processing)
 #. Setting name (Shortcuts > )
@@ -1859,6 +1890,7 @@ msgid "LUT File"
 msgstr "Файл LUT"
 
 #. Setting description (Color > 3D LUT > LUT File)
+#. Setting description (Color > HDR 3D LUT > HDR LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
 msgstr "Выберите 3D LUT .cube перед включением обработки LUT."
 
@@ -1983,12 +2015,12 @@ msgstr "Режим HDR"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
-"Передаёт HDR на дисплей; сохраняет HDR, но смягчает света выше пика дисплея "
-"— для экранов без собственного тонального отображения; или выполняет "
-"тональное отображение в SDR."
+"«Передавать HDR на дисплей» использует HDR Windows, если он включён. Иначе "
+"видеокарты NVIDIA переключают дисплей напрямую; цвета тогда верны только в "
+"полноэкранном режиме."
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -2217,8 +2249,8 @@ msgstr "Использовать HDR10+"
 msgid ""
 "Off ignores dynamic HDR10+ metadata and keeps the selected HDR output mode."
 msgstr ""
-"«Выкл.» игнорирует динамические метаданные HDR10+ и сохраняет выбранный режим "
-"вывода HDR."
+"«Выкл.» игнорирует динамические метаданные HDR10+ и сохраняет выбранный "
+"режим вывода HDR."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
@@ -3772,6 +3804,17 @@ msgstr "Перерезкость (THR)"
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr "Дополнительная резкость поверх SSIM. 0 — значение автора по умолчанию."
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr "Подавление ореолов (AR)"
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr ""
+"Ограничивает ореолы на резких краях. Сила задаётся глобальным подавлением "
+"ореолов."
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr "Уменьшение с сохранением деталей. Требуется меньший выходной размер."
@@ -4108,6 +4151,14 @@ msgstr "Сбросить статистику"
 #. Setting description (Shortcuts >  > Reset Statistics)
 msgid "Counters, averages and peaks start from zero."
 msgstr "Счётчики, средние и пиковые значения начинаются с нуля."
+
+#. Setting name (Shortcuts > )
+msgid "Open Settings"
+msgstr "Открыть настройки"
+
+#. Setting description (Shortcuts >  > Open Settings)
+msgid "Opens the settings while a video plays."
+msgstr "Открывает настройки во время воспроизведения."
 
 #. Setting name (Shortcuts > )
 msgid "Next"
@@ -4577,3 +4628,11 @@ msgstr "Высокое качество"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "Самое чёткое изображение. Для дискретных ГП."
+
+#~ msgid ""
+#~ "Pass HDR to the display; keep HDR but roll off highlights above the "
+#~ "display's peak, for screens without own tone mapping; or tone map to SDR."
+#~ msgstr ""
+#~ "Передаёт HDR на дисплей; сохраняет HDR, но смягчает света выше пика "
+#~ "дисплея — для экранов без собственного тонального отображения; или "
+#~ "выполняет тональное отображение в SDR."

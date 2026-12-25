@@ -35,6 +35,17 @@ Our renderer-side screenshot correction is retained.
   the hooked texture that is cropped away. Shaders like RAVU Zoom scale the whole
   texture to `OUTPUT` size, so with a black bar crop the shown part fell short and
   the main scaler ran again. Keep it while upstream sizes `OUTPUT` from `dst_rect` alone.
+  It also keeps `target_size` positive with a turned or mirrored picture (issue 114).
+- `0005-frame-mix-dynamic-hdr.patch` leaves the scene's HDR metadata out of the
+  conversions that mix two frames. With HDR passed on unchanged and a scene peak
+  above the file's peak, upstream tone mapped mixed frames a second time, so they
+  were darker and Smooth Motion flickered. `test_input_consistency` checks it.
+- `0006-bwdif-still-parts.patch` weaves the two fields in Bwdif where nothing moved
+  around a pixel. Upstream only weaves at a difference of exactly zero, which noise
+  prevents, so thin still lines (signs, logos, scores) flickered (issue 117).
+  It also keeps new pixels within the lines above and below, follows slanted edges
+  up to 6 pixels and even sideways movement (news tickers) up to 8 pixels per field.
+  Smooth parts finish at once, which pays for these searches.
 - The matching API-387 headers, DLL and MSVC import definition are used together.
   Packaged `libplacebo-387.dll` retains the user-facing name `VideoProcessing.dll`.
 - Frame-mixing timestamps use the upstream double-precision representation.

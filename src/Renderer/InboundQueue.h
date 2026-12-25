@@ -61,6 +61,13 @@ template <class Item> class InboundQueue
         return true;
     }
 
+    // True when no item arrived within this time.
+    bool Idle(std::chrono::milliseconds time)
+    {
+        std::unique_lock guard(lock);
+        return !changed.wait_for(guard, time, [&] { return closed || !items.empty(); });
+    }
+
     // The next item if one is queued, without waiting.
     bool TryPop(Item& item, uint64_t& itemGeneration)
     {

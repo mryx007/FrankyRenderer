@@ -1082,18 +1082,42 @@ msgstr "캣멀-롬 3차 스플라인"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction"
-msgstr "란초스 재구성"
+msgid "Mitchell-Netravalia cubic spline"
+msgstr "미첼-네트라발리아 3차 스플라인"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
+msgid "Spline reconstruction (3 taps)"
+msgstr "스플라인 재구성(3탭)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "란초스 재구성(3탭)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Spline reconstruction (4 taps)"
+msgstr "스플라인 재구성(4탭)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (4 taps)"
+msgstr "란초스 재구성(4탭)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "EWA Lanczos (Jinc) reconstruction (slow)"
 msgstr "EWA 란초스(Jinc) 재구성(느림)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Sharpened version of ewa_lanczos (slow)"
 msgstr "ewa_lanczos의 선명도 향상 버전(느림)"
 
@@ -1139,11 +1163,18 @@ msgstr "헤르미트 가중 평균(빠름)"
 msgid "Bilinear (triangle) averaging (fast)"
 msgstr "쌍선형(삼각형) 평균화(빠름)"
 
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Mitchell-Netravalia cubic spline"
-msgstr "미첼-네트라발리아 3차 스플라인"
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Downscale in Linear Light"
+msgstr "선형 광에서 축소"
+
+#. Setting description (Scaling > Filters > Downscale in Linear Light)
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
+msgstr ""
+"끔: 감마 공간에서 축소합니다. 뚜렷한 가장자리의 헤일로는 줄지만 미세하고 밝"
+"은 디테일은 어두워집니다."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1170,6 +1201,28 @@ msgstr "평면 다운스케일러(채도/알파)"
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "해상도를 낮출 때 채도 또는 알파 평면을 필터링합니다."
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Global Anti-Ringing"
+msgstr "전역 링잉 방지"
+
+#. Setting description (Scaling > Filters > Global Anti-Ringing)
+msgid "Suppress overshoot around edges."
+msgstr "가장자리 주변의 오버슈트를 억제합니다."
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Enable Smooth Motion"
+msgstr "부드러운 모션 활성화"
+
+#. Setting description (Scaling > Filters > Enable Smooth Motion)
+msgid ""
+"Blend video frames to reduce judder when video and display refresh rates "
+"differ."
+msgstr ""
+"영상 프레임들을 혼합하여, 영상과 디스플레이의 재생률이 다를 때 발생하는 화면 "
+"끊김 현상을 줄입니다."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1213,28 +1266,6 @@ msgstr "큐빅 B-스플라인 프레임 혼합"
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Clamped Mitchell spline frame mixing"
 msgstr "고정된 미첼 스플라인 프레임 혼합"
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Global Anti-Ringing"
-msgstr "전역 링잉 방지"
-
-#. Setting description (Scaling > Filters > Global Anti-Ringing)
-msgid "Suppress overshoot around edges."
-msgstr "가장자리 주변의 오버슈트를 억제합니다."
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Enable Smooth Motion"
-msgstr "부드러운 모션 활성화"
-
-#. Setting description (Scaling > Filters > Enable Smooth Motion)
-msgid ""
-"Blend video frames to reduce judder when video and display refresh rates "
-"differ."
-msgstr ""
-"영상 프레임들을 혼합하여, 영상과 디스플레이의 재생률이 다를 때 발생하는 화면 "
-"끊김 현상을 줄입니다."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1836,6 +1867,7 @@ msgid "LUT File"
 msgstr "LUT 파일"
 
 #. Setting description (Color > 3D LUT > LUT File)
+#. Setting description (Color > HDR 3D LUT > HDR LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
 msgstr "LUT 처리를 활성화하기 전에 .cube 3D LUT를 선택하십시오."
 
@@ -1961,12 +1993,12 @@ msgstr "HDR 모드"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
-"HDR 신호를 디스플레이로 그대로 전송하거나, 자체 톤 매핑 기능이 없는 디스플레"
-"이의 경우 HDR을 유지하되 디스플레이의 피크 값을 초과하는 하이라이트 영역은 부"
-"드럽게 줄이거나, SDR로 톤 매핑합니다."
+"\"디스플레이로 HDR 신호 전달\"은 Windows HDR이 켜져 있으면 이를 사용합니다. "
+"꺼져 있으면 NVIDIA GPU가 디스플레이를 직접 전환하며, 이때 색은 전체 화면에서"
+"만 올바릅니다."
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -3745,6 +3777,15 @@ msgstr ""
 "SSIM에 더해 추가적인 선명도 향상을 적용합니다. 0은 제작자가 설정한 기본값입니"
 "다."
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr "링잉 방지(AR)"
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr "뚜렷한 가장자리의 헤일로를 줄입니다. 강도는 전역 링잉 방지를 따릅니다."
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr "세부 정보를 보존하는 축소입니다. 더 작은 출력 크기가 필요합니다."
@@ -4078,6 +4119,14 @@ msgstr "통계 초기화"
 #. Setting description (Shortcuts >  > Reset Statistics)
 msgid "Counters, averages and peaks start from zero."
 msgstr "카운터, 평균 및 최고값은 모두 0에서 시작합니다."
+
+#. Setting name (Shortcuts > )
+msgid "Open Settings"
+msgstr "설정 열기"
+
+#. Setting description (Shortcuts >  > Open Settings)
+msgid "Opens the settings while a video plays."
+msgstr "동영상 재생 중에 설정을 엽니다."
 
 #. Setting name (Shortcuts > )
 msgid "Next"
@@ -4550,6 +4599,14 @@ msgstr "고품질"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "가장 화질이 선명합니다. 외장 그래픽용입니다."
+
+#~ msgid ""
+#~ "Pass HDR to the display; keep HDR but roll off highlights above the "
+#~ "display's peak, for screens without own tone mapping; or tone map to SDR."
+#~ msgstr ""
+#~ "HDR 신호를 디스플레이로 그대로 전송하거나, 자체 톤 매핑 기능이 없는 디스플"
+#~ "레이의 경우 HDR을 유지하되 디스플레이의 피크 값을 초과하는 하이라이트 영역"
+#~ "은 부드럽게 줄이거나, SDR로 톤 매핑합니다."
 
 #~ msgid ""
 #~ "Enable Super Resolution in the NVIDIA app first. Quality is set there."

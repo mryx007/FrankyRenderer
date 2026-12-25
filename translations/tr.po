@@ -1049,18 +1049,42 @@ msgstr ""
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction"
+msgid "Mitchell-Netravalia cubic spline"
 msgstr ""
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
+msgid "Spline reconstruction (3 taps)"
+msgstr ""
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (3 taps)"
+msgstr ""
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Spline reconstruction (4 taps)"
+msgstr ""
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (4 taps)"
+msgstr ""
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "EWA Lanczos (Jinc) reconstruction (slow)"
 msgstr ""
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Sharpened version of ewa_lanczos (slow)"
 msgstr ""
 
@@ -1104,10 +1128,15 @@ msgstr ""
 msgid "Bilinear (triangle) averaging (fast)"
 msgstr ""
 
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Mitchell-Netravalia cubic spline"
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Downscale in Linear Light"
+msgstr ""
+
+#. Setting description (Scaling > Filters > Downscale in Linear Light)
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
 msgstr ""
 
 #. Setting name (Scaling > Filters)
@@ -1133,6 +1162,26 @@ msgstr ""
 
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
+msgstr ""
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Global Anti-Ringing"
+msgstr ""
+
+#. Setting description (Scaling > Filters > Global Anti-Ringing)
+msgid "Suppress overshoot around edges."
+msgstr ""
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Enable Smooth Motion"
+msgstr ""
+
+#. Setting description (Scaling > Filters > Enable Smooth Motion)
+msgid ""
+"Blend video frames to reduce judder when video and display refresh rates "
+"differ."
 msgstr ""
 
 #. Setting name (Scaling > Filters)
@@ -1174,26 +1223,6 @@ msgstr ""
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Clamped Mitchell spline frame mixing"
-msgstr ""
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Global Anti-Ringing"
-msgstr ""
-
-#. Setting description (Scaling > Filters > Global Anti-Ringing)
-msgid "Suppress overshoot around edges."
-msgstr ""
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Enable Smooth Motion"
-msgstr ""
-
-#. Setting description (Scaling > Filters > Enable Smooth Motion)
-msgid ""
-"Blend video frames to reduce judder when video and display refresh rates "
-"differ."
 msgstr ""
 
 #. Setting name (Scaling > Filters)
@@ -1750,6 +1779,7 @@ msgid "LUT File"
 msgstr ""
 
 #. Setting description (Color > 3D LUT > LUT File)
+#. Setting description (Color > HDR 3D LUT > HDR LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
 msgstr ""
 
@@ -1867,8 +1897,8 @@ msgstr ""
 
 #. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
 
 #. Choice (HDR > HDR Output > HDR Mode)
@@ -3477,6 +3507,15 @@ msgstr ""
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr ""
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr ""
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr ""
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr ""
@@ -3795,6 +3834,14 @@ msgstr ""
 
 #. Setting description (Shortcuts >  > Reset Statistics)
 msgid "Counters, averages and peaks start from zero."
+msgstr ""
+
+#. Setting name (Shortcuts > )
+msgid "Open Settings"
+msgstr ""
+
+#. Setting description (Shortcuts >  > Open Settings)
+msgid "Opens the settings while a video plays."
 msgstr ""
 
 #. Setting name (Shortcuts > )

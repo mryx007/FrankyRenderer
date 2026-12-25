@@ -1,9 +1,18 @@
 [
   {
     "package": "LAV Filters 0.83 x64 (portable)",
+    "folder": "lavfilters",
     "use": "Local file playback checks only (Tests/test_file_playback.cpp); loaded from src/deps/lavfilters without registration, never packaged",
     "license": "GPL-2.0-or-later",
     "url": "https://github.com/Nevcairiel/LAVFilters/releases/download/0.83/LAVFilters-0.83-x64.zip",
     "sha256": "0126982f47157bb86a6dbb43c4f332f7f98beba9ad552c19b65f9db2e7d4f186"
+  },
+  {
+    "package": "MPC Video Renderer 0.11.1 x64",
+    "folder": "mpcvr",
+    "use": "Reference for Tests/compare_renderers.py only; loaded from src/deps/mpcvr without registration, never packaged",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/Aleksoid1978/VideoRenderer/releases/download/0.11.1/MpcVideoRenderer-0.11.1.2636.zip",
+    "sha256": "c7cb676590c6c6d923f48c68f8bca1171fbb579e89a8ebd7afc7aeba13cf4601"
   }
 ]

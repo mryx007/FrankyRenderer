@@ -195,8 +195,42 @@ int main()
     std::filesystem::remove_all(folder, error);
     CustomShaders::Refresh();
     Require(ShaderListedCount() == ShaderBuiltinCount, "an empty folder removes the entries");
+
+    // SSimDownscaler_AR.glsl of earlier versions is now SSimDownscaler's AR switch.
+    {
+        std::filesystem::create_directories(folder);
+        WriteFile(folder / L"SSimDownscaler_AR.glsl", hook);
+        const DWORD slot = 5;
+        SettingsStore::At(CustomShaders::SlotKey())
+            .Set(CustomShaders::OldSsimAntiringFile, REG_DWORD, &slot, sizeof(slot));
+        CustomShaders::Refresh();
+        Require(ShaderListedCount() == ShaderBuiltinCount, "the old SSimDownscaler_AR file is not listed");
+        const int old = CustomShaders::OldSsimAntiringId();
+        Require(old == ShaderBuiltinCount + 5, "the old file's shader id is found");
+        UserShaderSettings settings;
+        const UserShaderSettings untouched = settings;
+        FoldSsimAntiringVariant(settings, old, settings.shaders[old]);
+        Require(!memcmp(&settings, &untouched, sizeof(settings)), "an old file that was off changes nothing");
+        ShaderConfig was;
+        was.enabled = 1;
+        was.overrides = 6;
+        was.values[1] = .3f;
+        was.values[2] = 1;
+        settings.shaders[old] = was;
+        FoldSsimAntiringVariant(settings, old, was);
+        const auto& ssim = settings.shaders[SsimDownscalerId];
+        Require(ssim.enabled && ssim.overrides == 7 && ssim.values[0] == .3f && ssim.values[1] == 1 &&
+                    ssim.values[2] == 1,
+                "SSimDownscaler takes over the old file's switch, THR and DEBUG, with AR on");
+        Require(!settings.shaders[old].enabled && ValidUserShaders(settings), "the old entry is cleared");
+        Require(!strcmp(BuiltinShaderCatalog[SsimDownscalerId].parameters[2].name, "AR") &&
+                    BuiltinShaderCatalog[SsimDownscalerId].parameters[2].initial == 0,
+                "the AR switch is off by default");
+        std::filesystem::remove_all(folder, error);
+    }
     RegDeleteTreeW(HKEY_CURRENT_USER, root);
     puts(
-        "PASS custom shaders: folder scan, parameters, enums, not compatible files, stable slots, slot limit, packages");
+        "PASS custom shaders: folder scan, parameters, enums, not compatible files, stable slots, slot limit, packages, "
+        "old SSimDownscaler_AR");
     return 0;
 }

@@ -1084,18 +1084,42 @@ msgstr "Catmull-Rom 3次スプライン"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction"
-msgstr "Lanczos再構成"
+msgid "Mitchell-Netravalia cubic spline"
+msgstr "Mitchell-Netravali 3次スプライン"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
+msgid "Spline reconstruction (3 taps)"
+msgstr "スプライン再構成（3タップ）"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Lanczos再構成（3タップ）"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Spline reconstruction (4 taps)"
+msgstr "スプライン再構成（4タップ）"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (4 taps)"
+msgstr "Lanczos再構成（4タップ）"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "EWA Lanczos (Jinc) reconstruction (slow)"
 msgstr "EWA Lanczos（Jinc）再構成（低速）"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Sharpened version of ewa_lanczos (slow)"
 msgstr "ewa_lanczosのシャープ版（低速）"
 
@@ -1141,11 +1165,18 @@ msgstr "Hermite重み付け平均化（高速）"
 msgid "Bilinear (triangle) averaging (fast)"
 msgstr "バイリニア（三角）平均化（高速）"
 
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Mitchell-Netravalia cubic spline"
-msgstr "Mitchell-Netravali 3次スプライン"
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Downscale in Linear Light"
+msgstr "リニアライトで縮小"
+
+#. Setting description (Scaling > Filters > Downscale in Linear Light)
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
+msgstr ""
+"オフ: ガンマ空間で縮小します。強いエッジのハローは減りますが、細かく明るい部"
+"分は暗くなります。"
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1173,6 +1204,28 @@ msgstr "プレーンダウンスケーラー（色差 / アルファ）"
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "解像度を縮小する際に色差またはアルファプレーンをフィルタリングします。"
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Global Anti-Ringing"
+msgstr "グローバルアンチリンギング"
+
+#. Setting description (Scaling > Filters > Global Anti-Ringing)
+msgid "Suppress overshoot around edges."
+msgstr "エッジ周辺のオーバーシュートを抑制します。"
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Enable Smooth Motion"
+msgstr "Smooth Motionを有効にする"
+
+#. Setting description (Scaling > Filters > Enable Smooth Motion)
+msgid ""
+"Blend video frames to reduce judder when video and display refresh rates "
+"differ."
+msgstr ""
+"映像のフレームレートとディスプレイのリフレッシュレートが異なる場合にフレーム"
+"をブレンドし、ジャダー（カクつき）を軽減します。"
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1216,28 +1269,6 @@ msgstr "3次Bスプラインフレーム合成"
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Clamped Mitchell spline frame mixing"
 msgstr "クランプ付きMitchellスプラインフレーム合成"
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Global Anti-Ringing"
-msgstr "グローバルアンチリンギング"
-
-#. Setting description (Scaling > Filters > Global Anti-Ringing)
-msgid "Suppress overshoot around edges."
-msgstr "エッジ周辺のオーバーシュートを抑制します。"
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Enable Smooth Motion"
-msgstr "Smooth Motionを有効にする"
-
-#. Setting description (Scaling > Filters > Enable Smooth Motion)
-msgid ""
-"Blend video frames to reduce judder when video and display refresh rates "
-"differ."
-msgstr ""
-"映像のフレームレートとディスプレイのリフレッシュレートが異なる場合にフレーム"
-"をブレンドし、ジャダー（カクつき）を軽減します。"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1847,6 +1878,7 @@ msgid "LUT File"
 msgstr "LUTファイル"
 
 #. Setting description (Color > 3D LUT > LUT File)
+#. Setting description (Color > HDR 3D LUT > HDR LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
 msgstr "LUT処理を有効にする前に、.cube形式の3D LUTを選択してください。"
 
@@ -1972,12 +2004,12 @@ msgstr "HDRモード"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
-"HDRをそのままディスプレイへ渡すか、独自のトーンマッピング機能がない画面向けに"
-"HDRを維持しつつ、ディスプレイのピーク輝度を超えるハイライトを滑らかに抑える"
-"か、またはSDRへトーンマップするかを選択します。"
+"「HDRをディスプレイへパススルー」は、Windows HDR がオンのときはそれを使いま"
+"す。オフのときは NVIDIA GPU がディスプレイを直接切り替え、色が正しいのは全画"
+"面表示のときだけです。"
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -3763,6 +3795,16 @@ msgstr "オーバーシャープ（THR）"
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr "SSIMに上乗せするシャープネスです。0が作者の既定値です。"
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr "アンチリンギング（AR）"
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr ""
+"強いエッジのハローを抑えます。強さはグローバルアンチリンギングに従います。"
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr ""
@@ -4099,6 +4141,14 @@ msgstr "統計情報をリセット"
 #. Setting description (Shortcuts >  > Reset Statistics)
 msgid "Counters, averages and peaks start from zero."
 msgstr "カウンター、平均値、ピーク値をゼロから計測し直します。"
+
+#. Setting name (Shortcuts > )
+msgid "Open Settings"
+msgstr "設定を開く"
+
+#. Setting description (Shortcuts >  > Open Settings)
+msgid "Opens the settings while a video plays."
+msgstr "動画の再生中に設定を開きます。"
 
 #. Setting name (Shortcuts > )
 msgid "Next"
@@ -4572,3 +4622,11 @@ msgstr "高画質"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "最も鮮明な映像です。専用GPU向けです。"
+
+#~ msgid ""
+#~ "Pass HDR to the display; keep HDR but roll off highlights above the "
+#~ "display's peak, for screens without own tone mapping; or tone map to SDR."
+#~ msgstr ""
+#~ "HDRをそのままディスプレイへ渡すか、独自のトーンマッピング機能がない画面向"
+#~ "けにHDRを維持しつつ、ディスプレイのピーク輝度を超えるハイライトを滑らかに"
+#~ "抑えるか、またはSDRへトーンマップするかを選択します。"

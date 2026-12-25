@@ -104,6 +104,7 @@ struct RenderSettings
     bool statisticsOverTopBar = false;   // Ctrl+J may start in the black bar above the picture
     bool statisticsOverBottomBar = true; // Ctrl+J may reach over the black bar below the picture
     std::optional<ScalingSettings> scaling;
+    bool linearDownscaling = true; // off: the image downscaler works in gamma light
     float motionRadius = 0;
     bool iccEnabled = false, lutEnabled = false, hdrLutEnabled = false;
     int iccIntent = 0;
@@ -256,7 +257,9 @@ class PlaceboBackend
     void SetStatisticsInput(double fps, double rate, bool directGpu, int dropped = -1);
     // refreshLead: Smooth Motion scheduled this present on its own display
     // refresh, this many refreshes ahead, so it cannot drift ahead of scanout.
-    void SetPresentationTiming(int64_t dueQpc, bool running, int64_t mediaTime = -1, int refreshLead = 0);
+    // refreshQpc: the refresh a tick presented refreshLead ahead belongs on.
+    void SetPresentationTiming(
+        int64_t dueQpc, bool running, int64_t mediaTime = -1, int refreshLead = 0, int64_t refreshQpc = 0);
     void ResetPresentationMeasurement(bool counters = false);
     void RestartPresentationAfterPause(double displayPeriod);
     // Ctrl+J from zero: lost pictures, DXGI counters, averages and peaks.
@@ -272,6 +275,9 @@ class PlaceboBackend
     void CountSkippedFrame();
     MeasurementSnapshot Measurements() const;
     BlackBarStatus BlackBars() const;
+    // Width to height of the movie picture without its black bars, as shown;
+    // 0 while it is not measured. RequestStatistics starts the measurement.
+    double PictureRatio() const;
     int OutputLevels() const;
     int OutputDitherDepth() const;
 };

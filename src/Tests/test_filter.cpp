@@ -106,6 +106,12 @@ static bool hiccupTest = false, smallQueues = false, queueChangeTest = false;
 // arrive seconds apart. The pattern source sends two frames while playing,
 // then one every SparseFrame.
 static bool sparseTest = false;
+// One picture, then nothing for seconds: a still DVD menu (issue 105).
+static bool stillTest = false;
+// The source also plays the DVD Navigator: title, menu, title (issue 105).
+static bool dvdTest = false;
+static std::atomic<DVD_DOMAIN> dvdDomain = DVD_DOMAIN_Title;
+static std::atomic<unsigned> dvdPictures = 0;
 static bool profileKeyTest = false;
 static bool controlTest = false; // the control channel for remote apps
 static std::string controlReply;
@@ -711,8 +717,8 @@ class PatternStream final : public CSourceStream
             interlacedTest ? (AMINTERLACE_IsInterlaced | (bottomFirst ? 0 : AMINTERLACE_Field1First)) : 0;
         if (hdrSourceTest) // PQ, MFVideoTransFunc_2084
             info->dwControlFlags = AMCONTROL_USED | AMCONTROL_COLORINFO_PRESENT | 15u << 27;
-        info->dwPictAspectRatioX = 1;
-        info->dwPictAspectRatioY = 1;
+        info->dwPictAspectRatioX = dvdTest ? 16 : 1;
+        info->dwPictAspectRatioY = dvdTest ? 9 : 1;
         info->bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
         info->bmiHeader.biWidth = info->bmiHeader.biHeight = 64;
         info->bmiHeader.biPlanes = 1;
@@ -742,8 +748,18 @@ class PatternStream final : public CSourceStream
     {
         // The measurement starts after the other checks and needs pictures
         // still playing then: 20 s instead of 3 s.
-        if (index >= (eosTest || sparseTest ? 6u : measureTest || queueChangeTest ? 600u : 90u))
+        if (stillTest && index > 0)
+        {
+            // The same picture once more, as after a change of the menu's
+            // button, then nothing again.
+            for (int i = 0; i < (index == 1 ? 150 : 250) && !CheckRequest(nullptr); ++i)
+                Sleep(20);
+            if (index > 1 || CheckRequest(nullptr))
+                return S_FALSE;
+        }
+        if (index >= (eosTest || sparseTest ? 6u : measureTest || queueChangeTest || dvdTest ? 600u : 90u))
             return S_FALSE;
+        dvdPictures = unsigned(index);
         if (hiccupTest && index > 30 && index % 60 == 0)
             Sleep(250);
         BYTE* bytes = nullptr;
@@ -835,9 +851,17 @@ class PatternStream final : public CSourceStream
             context->Flush();
             ReleaseMutex(mutex);
         }
-        REFERENCE_TIME start = !sparseTest ? index * 333333LL
-                               : index < 2 ? index * 333333LL
-                                           : (index - 1) * SparseFrame,
+        if (stillTest && index == 1)
+        {
+            const DWORD flags = MediaSideDataControlFlags_EndOfSequence;
+            Check(
+                side->SetSideData(IID_MediaSideDataControlFlags, reinterpret_cast<const BYTE*>(&flags), sizeof(flags)),
+                "end of sequence");
+        }
+        REFERENCE_TIME start = stillTest     ? 0
+                               : !sparseTest ? index * 333333LL
+                               : index < 2   ? index * 333333LL
+                                             : (index - 1) * SparseFrame,
                        stop = start + (mixedFields == 3 ? 166666 : 333333);
         // Durations as with millisecond time stamps (33/34 ms).
         if (unevenDurations)
@@ -850,9 +874,30 @@ class PatternStream final : public CSourceStream
     }
 };
 
+// Only the question for the current domain; the disc lives as long as the test.
+static IDvdInfo2* TestDisc()
+{
+    static void* table[64];
+    static void** disc = table;
+    for (auto& method : table)
+        method = reinterpret_cast<void*>(+[]() -> HRESULT { return E_NOTIMPL; });
+    table[1] = table[2] = reinterpret_cast<void*>(+[](void*) -> ULONG { return 1; });
+    table[3] = reinterpret_cast<void*>(+[](void*, DVD_DOMAIN* domain) -> HRESULT { return *domain = dvdDomain, S_OK; });
+    return reinterpret_cast<IDvdInfo2*>(&disc);
+}
+
 class PatternSource final : public CSource
 {
   public:
+    STDMETHODIMP NonDelegatingQueryInterface(REFIID id, void** out) override
+    {
+        if (!dvdTest || id != IID_IDvdInfo2)
+            return CSource::NonDelegatingQueryInterface(id, out);
+        static IDvdInfo2* const disc = TestDisc();
+        *out = disc;
+        return S_OK;
+    }
+
     PatternSource(HRESULT* hr) : CSource(NAME("P010 test source"), nullptr, CLSID_NULL)
     {
         new PatternStream(this, hr);
@@ -1134,6 +1179,10 @@ int wmain(int argc, wchar_t** argv)
             smallQueues = true;
         if (wcscmp(argv[i], L"--queue-change") == 0)
             queueChangeTest = true;
+        if (wcscmp(argv[i], L"--still") == 0)
+            stillTest = true;
+        if (wcscmp(argv[i], L"--dvd") == 0)
+            dvdTest = true;
         if (wcscmp(argv[i], L"--sparse") == 0)
             sparseTest = true;
         if (wcscmp(argv[i], L"--profile-key") == 0)
@@ -1555,8 +1604,90 @@ int wmain(int argc, wchar_t** argv)
             DispatchMessageW(&msg);
         }
         Check(config->GetStatus(&status), "status");
-    } while (status.rendered < (sparseTest ? 2u : 5u) && SUCCEEDED(sourceFailure.load()) &&
-             GetTickCount() - start < 10000);
+    } while (status.rendered < (stillTest    ? 1u
+                                : sparseTest ? 2u
+                                             : 5u) &&
+             SUCCEEDED(sourceFailure.load()) && GetTickCount() - start < 10000);
+    if (stillTest)
+    {
+        // The loop above ends with the picture, or with nothing at the end of
+        // the stream five seconds later.
+        const DWORD shown = GetTickCount() - start;
+        const bool ok = status.rendered > 0 && shown < 2500;
+        printf("%s a single picture without a following one: %llu shown after %lu ms\n",
+               ok ? "PASS" : "FAIL",
+               status.rendered,
+               shown);
+        // Sent again after three seconds with its first time stamp: not late.
+        const auto wait = [&](DWORD until, uint64_t more)
+        {
+            while (GetTickCount() - start < until && status.rendered < more)
+            {
+                Sleep(10);
+                MSG msg;
+                while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+                {
+                    TranslateMessage(&msg);
+                    DispatchMessageW(&msg);
+                }
+                Check(config->GetStatus(&status), "still status");
+            }
+        };
+        wait(2500, UINT64_MAX);
+        const auto first = status.rendered;
+        wait(6000, first + 1);
+        const bool again = status.rendered > first;
+        printf("%s the same picture sent again: %llu -> %llu shown after %lu ms\n",
+               again ? "PASS" : "FAIL",
+               first,
+               status.rendered,
+               GetTickCount() - start);
+        control->Stop();
+        return ok && again ? 0 : 70;
+    }
+    if (dvdTest)
+    {
+        // The Navigator finds buttons with the size in square pixels.
+        ComPtr<IBasicVideo> video;
+        Check(renderer.As(&video), "DVD video size");
+        long width = 0, height = 0, left = 0, top = 0, sourceWidth = 0, sourceHeight = 0;
+        Check(video->GetVideoSize(&width, &height), "DVD video size");
+        Check(video->GetSourcePosition(&left, &top, &sourceWidth, &sourceHeight), "DVD source");
+        const bool size = width == 114 && height == 64 && sourceWidth == 114 && sourceHeight == 64;
+        Check(video->SetSourcePosition(0, 0, 57, 64), "DVD half source");
+        Check(video->GetSourcePosition(&left, &top, &sourceWidth, &sourceHeight), "DVD half source");
+        const bool half = left == 0 && sourceWidth == 57 && sourceHeight == 64;
+        Check(video->SetDefaultSourcePosition(), "DVD whole source");
+        printf(
+            "%s DVD size %ldx%ld, half the source %ld\n", size && half ? "PASS" : "FAIL", width, height, sourceWidth);
+        // How far the source is ahead of the clock: the queues' length.
+        const auto lead = [&](DVD_DOMAIN domain)
+        {
+            dvdDomain = domain;
+            const DWORD from = GetTickCount();
+            while (GetTickCount() - from < 2500)
+            {
+                Sleep(10);
+                MSG msg;
+                while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+                {
+                    TranslateMessage(&msg);
+                    DispatchMessageW(&msg);
+                }
+            }
+            return int(dvdPictures * 1000 / 30) - int(GetTickCount() - start);
+        };
+        const int title = lead(DVD_DOMAIN_Title), menu = lead(DVD_DOMAIN_VideoTitleSetMenu),
+                  after = lead(DVD_DOMAIN_Title);
+        const bool queues = title - menu > 300 && after - menu > 300;
+        printf("%s source ahead by %d ms in the title, %d ms in the menu, %d ms after it\n",
+               queues ? "PASS" : "FAIL",
+               title,
+               menu,
+               after);
+        control->Stop();
+        return size && half && queues ? 0 : 71;
+    }
     if (profileKeyTest)
     {
         // A profile's own key switches the playing video to it, pressed
@@ -1676,6 +1807,7 @@ int wmain(int argc, wchar_t** argv)
         // Status with Ctrl+J hidden still carries its rows.
         auto status = ask("status");
         expect(has(status, "playing=1\n") && has(status, "state=running\n") && has(status, "editing=0\n") &&
+                   has(status, "\nratio=") && has(status, "\nposition=") && has(status, "\nduration=") &&
                    has(status, "profile=Main\n") && has(status, "profileChoice=automatic\n") &&
                    has(status, "[Video]\n") && has(status, "\nSize="),
                "status",

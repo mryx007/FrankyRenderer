@@ -1024,18 +1024,42 @@ msgstr "Catmull-Rom 三次样条"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction"
-msgstr "Lanczos 重建"
+msgid "Mitchell-Netravalia cubic spline"
+msgstr "Mitchell-Netravali 三次样条"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
+msgid "Spline reconstruction (3 taps)"
+msgstr "样条重建 (3 抽头)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Lanczos 重建 (3 抽头)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Spline reconstruction (4 taps)"
+msgstr "样条重建 (4 抽头)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (4 taps)"
+msgstr "Lanczos 重建 (4 抽头)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "EWA Lanczos (Jinc) reconstruction (slow)"
 msgstr "EWA Lanczos (Jinc) 重建 (慢)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Sharpened version of ewa_lanczos (slow)"
 msgstr "锐化版 EWA Lanczos (慢)"
 
@@ -1079,11 +1103,16 @@ msgstr "Hermite 加权平均 (快速)"
 msgid "Bilinear (triangle) averaging (fast)"
 msgstr "双线性平均 (三角) (快)"
 
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Mitchell-Netravalia cubic spline"
-msgstr "Mitchell-Netravali 三次样条"
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Downscale in Linear Light"
+msgstr "在线性光中缩小"
+
+#. Setting description (Scaling > Filters > Downscale in Linear Light)
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
+msgstr "关闭：在伽马光中缩小。硬边缘处的光晕更少，但细小的明亮细节会变暗。"
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1109,6 +1138,26 @@ msgstr "平面缩小器 (色度 / Alpha)"
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "在降低色度或透明平面的分辨率时对其进行滤波。"
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Global Anti-Ringing"
+msgstr "全局抗振铃"
+
+#. Setting description (Scaling > Filters > Global Anti-Ringing)
+msgid "Suppress overshoot around edges."
+msgstr "抑制边缘附近的过冲。"
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Enable Smooth Motion"
+msgstr "启用平滑运动"
+
+#. Setting description (Scaling > Filters > Enable Smooth Motion)
+msgid ""
+"Blend video frames to reduce judder when video and display refresh rates "
+"differ."
+msgstr "混合视频帧以减少因视频与显示刷新率差异导致的抖动。"
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1150,26 +1199,6 @@ msgstr "三次 B-样条帧混合"
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Clamped Mitchell spline frame mixing"
 msgstr "钳制 Mitchell 样条帧混合"
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Global Anti-Ringing"
-msgstr "全局抗振铃"
-
-#. Setting description (Scaling > Filters > Global Anti-Ringing)
-msgid "Suppress overshoot around edges."
-msgstr "抑制边缘附近的过冲。"
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Enable Smooth Motion"
-msgstr "启用平滑运动"
-
-#. Setting description (Scaling > Filters > Enable Smooth Motion)
-msgid ""
-"Blend video frames to reduce judder when video and display refresh rates "
-"differ."
-msgstr "混合视频帧以减少因视频与显示刷新率差异导致的抖动。"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1736,6 +1765,7 @@ msgid "LUT File"
 msgstr "LUT 文件"
 
 #. Setting description (Color > 3D LUT > LUT File)
+#. Setting description (Color > HDR 3D LUT > HDR LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
 msgstr "启用 LUT 处理前，请先选择一个 .cube 3D LUT。"
 
@@ -1859,11 +1889,11 @@ msgstr "HDR 模式"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
-"将 HDR 直通显示器；保持 HDR 但压缩超出显示器峰值的高光，适用于自身不做色调映"
-"射的屏幕；或映射为 SDR。"
+"“将 HDR 直通到显示器”在 Windows HDR 开启时使用它。否则 NVIDIA 显卡会直接切换"
+"显示器，此时只有全屏时颜色才正确。"
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -3477,6 +3507,15 @@ msgstr "过度锐化 (THR)"
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr "在 SSIM 基础上额外锐化。0 为作者默认值。"
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr "抗振铃 (AR)"
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr "限制硬边缘处的光晕。强度跟随全局抗振铃。"
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr "保细节缩小。需要较小的输出尺寸。"
@@ -3798,6 +3837,14 @@ msgstr "重置统计信息"
 #. Setting description (Shortcuts >  > Reset Statistics)
 msgid "Counters, averages and peaks start from zero."
 msgstr "计数、平均值和峰值从零开始。"
+
+#. Setting name (Shortcuts > )
+msgid "Open Settings"
+msgstr "打开设置"
+
+#. Setting description (Shortcuts >  > Open Settings)
+msgid "Opens the settings while a video plays."
+msgstr "在视频播放时打开设置。"
 
 #. Setting name (Shortcuts > )
 msgid "Next"
@@ -4264,6 +4311,13 @@ msgstr "高质量"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "画面最锐利。适用于独立显卡。"
+
+#~ msgid ""
+#~ "Pass HDR to the display; keep HDR but roll off highlights above the "
+#~ "display's peak, for screens without own tone mapping; or tone map to SDR."
+#~ msgstr ""
+#~ "将 HDR 直通显示器；保持 HDR 但压缩超出显示器峰值的高光，适用于自身不做色调"
+#~ "映射的屏幕；或映射为 SDR。"
 
 #~ msgid ""
 #~ "Enable Super Resolution in the NVIDIA app first. Quality is set there."

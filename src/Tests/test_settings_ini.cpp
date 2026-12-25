@@ -40,6 +40,7 @@ int wmain()
         original.imageAnalysis = TRUE;
         original.statisticsOverBottomBar = FALSE;
         original.statisticsOverTopBar = TRUE;
+        original.linearDownscaling = FALSE;
         original.clippingProtection = TRUE;
         auto legacy = SettingsIni::Parse(
             "[FrankyRenderer]\nFormatVersion=1\n[Renderer]\nhdrMode=0\nhdrPassthrough=1\nautoHdr=1\n");
@@ -88,6 +89,9 @@ int wmain()
                 "Statistics Over Bottom Bar was lost or is not on by default");
         Require(restored.statisticsOverTopBar == TRUE && !PlaceboSettings{}.statisticsOverTopBar,
                 "Statistics Over Top Bar was lost or is not off by default");
+        Require(restored.linearDownscaling == FALSE && !BackendSettings(restored).linearDownscaling &&
+                    PlaceboSettings{}.linearDownscaling,
+                "Downscale in Linear Light was lost or is not on by default");
         Require(restored.blackBars.dynamic == TRUE && !PlaceboSettings{}.blackBars.dynamic,
                 "Follow Changing Black Bars was lost or is on by default");
         Require(restored.useDolbyVision == FALSE && PlaceboSettings{}.useDolbyVision,

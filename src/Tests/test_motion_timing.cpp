@@ -85,6 +85,9 @@ int main()
     Check(PlayedDuration(417083, 1.25) == 333666 && PlayedDuration(417083, 1) == 417083 && PlayedDuration(0, 2) == 0 &&
               PlayedDuration(417083, -1) == 417083,
           "23.976 fps at 1.25x is 29.97 fps");
+    Check(FileTime(10000000, 50000000, 1.5) == 65000000 && FileTime(10000000, 50000000, .5) == 55000000 &&
+              FileTime(417083, 0, 1) == 417083 && FileTime(278055, 0, 1.5) == 417083,
+          "sample times at any speed lead back to the picture in the file");
     Check(MotionCadenceSupported(PlayedDuration(166667, 1), 1e7 / 60) &&
               !MotionCadenceSupported(PlayedDuration(166667, 1.5), 1e7 / 60),
           "60 fps at 1.5x on 60 Hz keeps ordinary delivery");

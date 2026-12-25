@@ -180,7 +180,7 @@ int wmain()
         rtx.reset();
         Require(!s.rtxSuperResolution && scaler.Enabled(), "RTX reset restores normal scaler");
         bool documentedSupported = true;
-        const int expectedCounts[] = {13, 11, 13, 11, 8};
+        const int expectedCounts[] = {17, 16, 17, 16, 8};
         for (int role = 0; role < 5; ++role)
         {
             const auto names = D2DScalerNames(role, true, "auto");
@@ -211,8 +211,46 @@ int wmain()
                     "custom filter can inherit box averaging");
             pl_options_free(&options);
         }
-        const auto savedNames = D2DScalerNames(0, true, "spline36");
-        Require(savedNames.back() == "spline36", "existing non-curated setting remains represented");
+        {
+            // The runtime has no name for Lanczos with 4 taps.
+            ScalingSettings test;
+            strcpy_s(test.filters[0].filter, "lanczos4");
+            strcpy_s(test.filters[1].filter, "custom");
+            strcpy_s(test.filters[1].preset, "lanczos4");
+            auto options = pl_options_alloc(nullptr);
+            Require(ApplyScaling(options, test), "Lanczos with 4 taps applies");
+            for (int role : {0, 1})
+                Require(ScalingFilter(options, role)->kernel == pl_filter_lanczos.kernel &&
+                            ScalingFilter(options, role)->window == pl_filter_lanczos.window &&
+                            ScalingFilter(options, role)->radius == 4,
+                        "Lanczos with 4 taps, chosen or as the start of a custom filter");
+            pl_options_free(&options);
+        }
+        const auto savedNames = D2DScalerNames(0, true, "sinc");
+        Require(savedNames.back() == "sinc", "existing non-curated setting remains represented");
+        for (const auto* label : ScalingLabels)
+            for (const auto& choice : find(L"Scaling", L"Filters", label).choices)
+                Require(choice.listed == (choice.label != L"custom"), "only the custom switch turns custom on");
+        {
+            // A key for the next filter passes custom, which would lock the selector.
+            s.scaling.filters[0] = {};
+            Shortcuts::Custom next;
+            next.page = L"Scaling";
+            next.card = L"Filters";
+            next.name = L"Image Upscaler";
+            next.mode = Shortcuts::CustomMode::Next;
+            for (int press = 0; press < 30; ++press)
+            {
+                Require(CustomShortcuts::Apply(pages, next) != nullptr, "the key keeps working");
+                Require(strcmp(s.scaling.filters[0].filter, "custom") != 0, "the key never picks custom");
+            }
+            s.scaling.filters[0] = {};
+        }
+        for (const auto& page : pages)
+            for (const auto& card : page.cards)
+                for (size_t i = 0; i + 1 < card.controls.size(); ++i)
+                    if (card.controls[i].name == L"Enable Smooth Motion")
+                        Require(card.controls[i + 1].name == L"Frame Mixer", "Frame Mixer follows Smooth Motion");
         scaler.set(2);
         Require(!strcmp(s.scaling.filters[0].filter, "custom"), "canonical scaling");
         auto& blur = find(L"Scaling", L"Custom: Image Upscaler", L"Blur");
@@ -873,10 +911,13 @@ int wmain()
                     Require(!notice.empty() && kept[0].blurays.size() == 1 && kept[0].blurays[0].name == L"FILM" &&
                                 kept[1].blurays.empty(),
                             "a Blu-ray ISO belongs to one profile");
+                    // The menu lists a changed profile when it draws next.
+                    host->Render();
                     Require(control(L"FILM"), "the added ISO is listed");
                     auto remove = control(L"FILM")->action;
                     remove(nullptr);
                     host->Changed();
+                    host->Render();
                     Require(!control(L"FILM") && ContentProfiles::Load()[0].blurays.empty(), "the ISO is removed");
                     // The playing file too, by its name.
                     auto addFile = [&](size_t index) -> D2DControl*
@@ -901,10 +942,12 @@ int wmain()
                     Require(!fileNotice.empty() && withFile[0].files == std::vector<std::wstring>{L"Dunkel.mkv"} &&
                                 withFile[1].files.empty(),
                             "a file belongs to one profile");
+                    host->Render();
                     Require(control(L"Dunkel.mkv"), "the added file is listed");
                     auto removeFile = control(L"Dunkel.mkv")->action;
                     removeFile(nullptr);
                     host->Changed();
+                    host->Render();
                     Require(!control(L"Dunkel.mkv") && ContentProfiles::Load()[0].files.empty(), "the file is removed");
                     ContentProfiles::PublishPlaying(L"", L"");
                     puts("PASS new profile starts neutral and stays apart from Main (#45)");

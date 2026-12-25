@@ -76,6 +76,33 @@ inline const pl_filter_config* ScalingFilter(pl_options o, int role)
     }
 }
 
+// Filters the options of this runtime do not know by name: box, which it
+// exports without registering it, and Lanczos with 4 taps instead of 3.
+inline const pl_filter_config* OwnScalingFilter(const char* name, int role)
+{
+    static const pl_filter_config lanczos4 = []
+    {
+        auto filter = pl_filter_lanczos;
+        filter.name = "lanczos4";
+        filter.description = "Lanczos (4 taps)";
+        filter.radius = 4;
+        return filter;
+    }();
+    if (!strcmp(name, "box") && (role == 1 || role == 3))
+        return &pl_filter_box;
+    return !strcmp(name, "lanczos4") && role < 4 ? &lanczos4 : nullptr;
+}
+
+inline void SetScalingFilter(pl_options o, int role, const pl_filter_config* filter)
+{
+    const pl_filter_config** const slots[] = {&o->params.upscaler,
+                                              &o->params.downscaler,
+                                              &o->params.plane_upscaler,
+                                              &o->params.plane_downscaler,
+                                              &o->params.frame_mixer};
+    *slots[role] = filter;
+}
+
 inline bool ApplyScaling(pl_options o, const ScalingSettings& settings)
 {
     // Auto follows the actual library defaults, independently of legacy UI
@@ -104,23 +131,16 @@ inline bool ApplyScaling(pl_options o, const ScalingSettings& settings)
             continue;
         if (strcmp(s.filter, "custom"))
         {
-            // This runtime exports the documented box filter but omits its name
-            // from the options preset registry. Use the same built-in config.
-            if (!strcmp(s.filter, "box") && (role == 1 || role == 3))
-            {
-                if (role == 1)
-                    o->params.downscaler = &pl_filter_box;
-                else
-                    o->params.plane_downscaler = &pl_filter_box;
-            }
+            if (const auto* own = OwnScalingFilter(s.filter, role))
+                SetScalingFilter(o, role, own);
             else if (!pl_options_set_str(o, key.c_str(), s.filter))
                 return false;
             continue;
         }
-        const bool boxPreset = !strcmp(s.preset, "box") && (role == 1 || role == 3);
-        if (!strcmp(s.preset, "auto") || boxPreset)
+        const auto* ownPreset = OwnScalingFilter(s.preset, role);
+        if (!strcmp(s.preset, "auto") || ownPreset)
         {
-            const auto* base = boxPreset ? &pl_filter_box : ScalingFilter(o, role);
+            const auto* base = ownPreset ? ownPreset : ScalingFilter(o, role);
             if (!base && role == 2)
                 base = o->params.upscaler;
             if (!base && role == 3)

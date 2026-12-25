@@ -146,6 +146,7 @@ enum class Action
     Profile,
     PictureReset,
     ResetStatistics,
+    OpenSettings,
     // Main as a profile's own key: shown with the profiles, not the actions.
     MainProfile,
     Count
@@ -167,6 +168,7 @@ inline constexpr ActionInfo Actions[Count] = {
     {L"Profile", L"Next Profile", L"Switches this file to the next profile."},
     {L"PictureReset", L"Reset Picture Controls", L"Sets brightness, contrast, saturation and gamma back to neutral."},
     {L"ResetStatistics", L"Reset Statistics", L"Counters, averages and peaks start from zero."},
+    {L"OpenSettings", L"Open Settings", L"Opens the settings while a video plays."},
     {L"MainProfile", L"Main", L"Switches the playing video to Main; pressed again, back to automatic."},
 };
 

@@ -39,6 +39,53 @@ inline std::mutex lock;
 inline std::vector<Entry> windows;
 inline std::vector<Hook> hooks;
 
+// The settings window must run on the player's own thread: the video window can
+// belong to the filter graph's thread, where the player would stay disabled.
+// Set by the renderer; called from the player's message loop.
+inline void (*openSettings)(HWND video) = nullptr;
+inline HWND settingsVideo = nullptr;
+
+inline UINT SettingsMessage()
+{
+    static const UINT message = RegisterWindowMessageW(L"FrankyRenderer.OpenSettings");
+    return message;
+}
+
+// Asks the player's thread to open the settings for this video window.
+inline void RequestSettings(HWND video)
+{
+    PostMessageW(GetAncestor(video, GA_ROOT), SettingsMessage(), reinterpret_cast<WPARAM>(video), 0);
+}
+
+inline void CALLBACK SettingsTimer(HWND, UINT, UINT_PTR id, DWORD)
+{
+    KillTimer(nullptr, id);
+    HWND video = nullptr;
+    {
+        std::lock_guard guard(lock);
+        std::swap(video, settingsVideo);
+    }
+    if (video && openSettings)
+        openSettings(video);
+}
+
+// Leaves the hook before the window opens: its message loop runs until it closes.
+inline bool HandleSettings(MSG& message)
+{
+    if (message.message != SettingsMessage())
+        return false;
+    const HWND video = reinterpret_cast<HWND>(message.wParam);
+    std::lock_guard guard(lock);
+    if (std::any_of(windows.begin(),
+                    windows.end(),
+                    [&](const Entry& e) { return e.window == video && e.thread == GetCurrentThreadId(); }) &&
+        (settingsVideo || SetTimer(nullptr, 0, USER_TIMER_MINIMUM, SettingsTimer)))
+        settingsVideo = video;
+    message.message = WM_NULL;
+    message.wParam = message.lParam = 0;
+    return true;
+}
+
 inline bool Handle(MSG& message, bool control, bool alt, bool shift, HWND foreground)
 {
     if (message.message != WM_KEYDOWN && message.message != WM_SYSKEYDOWN)
@@ -68,7 +115,7 @@ inline bool Handle(MSG& message, bool control, bool alt, bool shift, HWND foregr
 
 inline LRESULT CALLBACK Procedure(int code, WPARAM w, LPARAM l)
 {
-    if (code >= 0 && w == PM_REMOVE)
+    if (code >= 0 && w == PM_REMOVE && !HandleSettings(*reinterpret_cast<MSG*>(l)))
         Handle(*reinterpret_cast<MSG*>(l),
                !!(GetKeyState(VK_CONTROL) & 0x8000),
                !!(GetKeyState(VK_MENU) & 0x8000),

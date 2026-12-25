@@ -24,6 +24,7 @@ struct ChoiceItem
     int value;
     std::wstring label;
     std::wstring description;
+    bool listed = true; // false: shown when set, but not offered in the list
 };
 
 struct D2DControl

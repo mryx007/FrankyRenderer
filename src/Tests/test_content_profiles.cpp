@@ -192,6 +192,14 @@ int wmain()
         Require(differences.size() == 4 && differences.at({"Renderer", "saturation"}) == "1.5",
                 "Differences were not found");
 
+        // Profiles saved with SSimDownscaler_AR.glsl from shaders\Custom switch on SSimDownscaler.
+        const auto oldSsim = Parse(L"OldSsim",
+                                   "[CustomShader.SSimDownscaler_AR.glsl]\r\nenabled=1\r\noverrides=2\r\n"
+                                   "parameter1=0.25\r\n");
+        const auto folded = Apply(base, oldSsim).userShaders.shaders[SsimDownscalerId];
+        Require(folded.enabled == 1 && folded.overrides == 5 && folded.values[0] == .25f && folded.values[2] == 1,
+                "Old SSimDownscaler_AR profile did not switch on SSimDownscaler");
+
         const auto broken = Parse(L"Broken", "[Profile]\r\nfolders=\"D:\\X\"\r\n[Renderer]\r\nsharpenStrength=9\r\n");
         Require(Apply(base, broken).sharpenStrength == .5f, "Out-of-range profile was applied");
 

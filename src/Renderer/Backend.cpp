@@ -219,7 +219,7 @@ struct PlaceboBackend::State
     uint64_t messageUntil = 0;
     ImageAnalysis imageAnalysis;
     std::atomic<bool> showStatistics = false;
-    std::atomic<uint64_t> statisticsWantedUntil = 0;
+    std::atomic<uint64_t> statisticsWantedUntil = 0, pictureWantedUntil = 0;
     std::atomic<bool> sourceInterlaced = false;
     std::atomic<int> cpuQueued = 0, cpuQueueSize = 0, gpuQueued = 0, gpuQueueSize = 0;
     // Field of the picture being rendered, kept before RTX Video replaces the
@@ -328,7 +328,7 @@ struct PlaceboBackend::State
     }
 
     int64_t presentationDue = 0;
-    int64_t presentationMediaTime = -1;
+    int64_t presentationMediaTime = -1, presentationRefresh = 0;
     bool presentationTimed = false;
     int presentationLead = 0;
     ULONGLONG periodUpdated = 0;
@@ -369,11 +369,19 @@ struct PlaceboBackend::State
     {
         // Drift is noticed from scanout latency before the queue deepens; the
         // queue depth remains the safety net when latency feedback is missing.
-        // Refresh-locked ticks cannot build a queue: each has its own refresh,
-        // a surplus tick and a tick after its refresh are left out before they
-        // are presented. Their reported depth also counts what the compositor
-        // and late frame statistics hold (3 to 6 at a lead of one), so leaving
-        // ticks out by it dropped one per second and caused repeats.
+        // Refresh-locked ticks are measured against their own refresh. Their
+        // reported depth also counts what the compositor and late frame
+        // statistics hold (3 to 6 at a lead of one), so leaving ticks out by
+        // it dropped one per second and caused repeats.
+        if (refreshLead && presentation.delay.TakeSurplus())
+        {
+            ++driftSkips;
+            Trace("Smooth Motion tick left out: pictures %.2f refreshes behind their own, %.2f accepted (total %llu)",
+                  presentation.delay.Level(),
+                  presentation.delay.Accepted(),
+                  static_cast<unsigned long long>(driftSkips));
+            return true;
+        }
         if (presentation.drift.TakeSurplus() && !refreshLead)
         {
             backlog.Reset();
@@ -1154,7 +1162,8 @@ struct PlaceboBackend::State
                 imageAnalysis.Refresh();
             const bool scalingChanged = previous.scaling.has_value() != settings.scaling.has_value() ||
                                         (previous.scaling && settings.scaling &&
-                                         memcmp(&*previous.scaling, &*settings.scaling, sizeof(ScalingSettings)));
+                                         memcmp(&*previous.scaling, &*settings.scaling, sizeof(ScalingSettings))) ||
+                                        previous.linearDownscaling != settings.linearDownscaling;
             if (!settings.rtxSuperResolution && !settings.rtxHdr)
                 rtx.Reset();
             else if (previous.rtxSuperResolution != settings.rtxSuperResolution || previous.rtxHdr != settings.rtxHdr ||
@@ -1242,7 +1251,7 @@ struct PlaceboBackend::State
             presentationMediaTime >= 0
                 ? static_cast<int64_t>(std::llround(double(presentationMediaTime) * frequency.QuadPart / 1e7))
                 : due;
-        presentation.Submit(submitted, due, timed, timeline);
+        presentation.Submit(submitted, due, timed, timeline, presentationRefresh);
         DXGI_FRAME_STATISTICS result = {};
         auto hr = native->GetFrameStatistics(&result);
         if (hr == DXGI_ERROR_FRAME_STATISTICS_DISJOINT)
@@ -1282,6 +1291,36 @@ struct PlaceboBackend::State
                                  stableCadence,
                                  actual);
         }
+    }
+
+    // Width to height of the picture without its bars, before turning; 0 while
+    // it is not measured.
+    double PictureRatio() const
+    {
+        const auto& d = description;
+        if (!blackBars.detector.measured || blackBars.failed || d.width <= 0 || d.height <= 0)
+            return 0;
+        // The video's aspect ratio belongs to the visible part of the decoded frame.
+        RECT visible = {0, 0, d.width, d.height}, picture = {};
+        if (!IsRectEmpty(&source))
+            visible = source;
+        const RECT content = blackBars.detector.ContentBounds(d.width, d.height);
+        if (!IntersectRect(&picture, &content, &visible))
+            return 0;
+        // At a bar the crop keeps about one and a half measured rows of it as a
+        // safety margin; they do not belong to the picture.
+        const auto length = [](LONG from, LONG to, LONG first, LONG last, int size, int measured)
+        {
+            const double margin = 1.5 * size / std::min(size, measured);
+            return std::max(1.0, to - from - margin * ((from > first) + (to < last)));
+        };
+        const double pictureW =
+            length(picture.left, picture.right, visible.left, visible.right, d.width, BlackBarAnalysis::MaxWidth);
+        const double pictureH =
+            length(picture.top, picture.bottom, visible.top, visible.bottom, d.height, BlackBarAnalysis::MaxHeight);
+        const double visibleW = visible.right - visible.left, visibleH = visible.bottom - visible.top;
+        const double whole = d.aspectX > 0 && d.aspectY > 0 ? double(d.aspectX) / d.aspectY : visibleW / visibleH;
+        return whole * (pictureW / visibleW) / (pictureH / visibleH);
     }
 
     void UpdateStatistics(const pl_frame& output)
@@ -1390,14 +1429,17 @@ struct PlaceboBackend::State
             clock.smoothMotion = settings.smoothMotion;
             row(L"Clock") << ClockStatistics::Text(clock);
         }
+        const double shape = double(description.aspectX > 0 ? description.aspectX : description.width) /
+                             (description.aspectY > 0 ? description.aspectY : description.height);
+        const double picture = PictureRatio();
         // The visible picture; wider decoder rows only pad it (issue #70).
-        row(L"Size") << (IsRectEmpty(&source) ? description.width : int(source.right - source.left)) << L"×"
-                     << (IsRectEmpty(&source) ? description.height : int(source.bottom - source.top)) << arrow
-                     << int(output.crop.x1 - output.crop.x0) << L"×" << int(output.crop.y1 - output.crop.y0) << dot
-                     << std::setprecision(2)
-                     << double(description.aspectX > 0 ? description.aspectX : description.width) /
-                            (description.aspectY > 0 ? description.aspectY : description.height)
-                     << L":1";
+        auto& size = row(L"Size");
+        size << (IsRectEmpty(&source) ? description.width : int(source.right - source.left)) << L"×"
+             << (IsRectEmpty(&source) ? description.height : int(source.bottom - source.top)) << arrow
+             << int(output.crop.x1 - output.crop.x0) << L"×" << int(output.crop.y1 - output.crop.y0) << dot
+             << std::setprecision(2) << shape << L":1";
+        if (picture > 0 && std::abs(picture / shape - 1) > .01)
+            size << dot << L"picture " << picture << L":1";
         row(L"Crop") << int(image.crop.x0) << L"," << int(image.crop.y0) << L"," << int(image.crop.x1) << L","
                      << int(image.crop.y1) << arrow << int(output.crop.x0) << L"," << int(output.crop.y0) << L","
                      << int(output.crop.x1) << L"," << int(output.crop.y1);
@@ -2169,6 +2211,18 @@ struct PlaceboBackend::State
         scaleKnown = true;
     }
 
+    // Whether the main scaler shrinks the picture. User shaders may enlarge it
+    // first; then the last observed direction counts.
+    bool Downscales(const pl_frame& target) const
+    {
+        if (scaleKnown && mainScale)
+            return mainScale < 0;
+        float outW = std::abs(pl_rect_w(target.crop)), outH = std::abs(pl_rect_h(target.crop));
+        if (rotation % 180)
+            std::swap(outW, outH);
+        return outW < std::abs(pl_rect_w(image.crop)) || outH < std::abs(pl_rect_h(image.crop));
+    }
+
     // The picture without the user shaders, with a simple scaler and the same
     // colours (built-in hooks such as output gamma stay), while the shaders
     // it needs compile in the background. Its few small shaders hardly depend
@@ -2248,7 +2302,7 @@ struct PlaceboBackend::State
         RenderProbe::Scope probe(renderProbe, statistics);
         auto analysisSettings = settings.blackBars;
         const bool geometryUsesBars = analysisSettings.enabled || settings.imagePosition != 0;
-        analysisSettings.enabled = geometryUsesBars || statistics;
+        analysisSettings.enabled = geometryUsesBars || statistics || GetTickCount64() < pictureWantedUntil.load();
         if (!geometryUsesBars)
             analysisSettings.keepSubtitles = FALSE;
         // Crop Black Bars fits the cropped picture like MPC-HC's default video
@@ -2261,17 +2315,19 @@ struct PlaceboBackend::State
         const bool resizing = hostWindowW > 0 && ((targetPending && GetTickCount64() - targetChangedAt < 200) ||
                                                   target.planes[0].texture->params.w != hostWindowW ||
                                                   target.planes[0].texture->params.h != hostWindowH);
-        if (windowGeometry && !IsRectEmpty(&targetRect) && rotation % 180 == 0 && resizing)
+        if (windowGeometry && !IsRectEmpty(&targetRect) && resizing)
             playerFrame = lastPlayerFrame;
-        else if (windowGeometry && !IsRectEmpty(&targetRect) && rotation % 180 == 0)
+        else if (windowGeometry && !IsRectEmpty(&targetRect))
         {
             const float windowW = float(target.planes[0].texture->params.w),
                         windowH = float(target.planes[0].texture->params.h);
             const float playerW = float(targetRect.right - targetRect.left),
                         playerH = float(targetRect.bottom - targetRect.top);
-            const float videoAspect = description.aspectX > 0 && description.aspectY > 0
-                                          ? float(description.aspectX) / float(description.aspectY)
-                                          : float(description.width) / float(description.height);
+            float videoAspect = description.aspectX > 0 && description.aspectY > 0
+                                    ? float(description.aspectX) / float(description.aspectY)
+                                    : float(description.width) / float(description.height);
+            if (rotation % 180)
+                videoAspect = 1.f / videoAspect;
             if (targetRect.left == 0 && targetRect.top == 0 && playerW == windowW && playerH == windowH)
                 playerFrame = std::abs(windowW / windowH / videoAspect - 1.f) > .01f;
             else
@@ -2412,14 +2468,15 @@ struct PlaceboBackend::State
         // the player set (an override in MPC-HC or MPC-BE) still applies: its
         // rectangle then has another shape than the video. A player that only
         // reports the whole window sets no aspect ratio.
-        if (autoZoom && windowGeometry && !IsRectEmpty(&targetRect) && rotation % 180 == 0)
+        if (autoZoom && windowGeometry && !IsRectEmpty(&targetRect))
         {
             const auto* texture = target.planes[0].texture;
             const bool wholeWindow = texture && targetRect.left == 0 && targetRect.top == 0 &&
                                      targetRect.right == texture->params.w && targetRect.bottom == texture->params.h;
+            const float playerAspect =
+                float(targetRect.right - targetRect.left) / float(targetRect.bottom - targetRect.top);
             if (!wholeWindow)
-                aspect *= float(targetRect.right - targetRect.left) / float(targetRect.bottom - targetRect.top) /
-                          originalAspect;
+                aspect *= (rotation % 180 ? 1.f / playerAspect : playerAspect) / originalAspect;
         }
         if (rotation % 180)
             aspect = 1.f / aspect;
@@ -2432,11 +2489,11 @@ struct PlaceboBackend::State
             autoZoom && settings.blackBars.zoom == 1 && (relocateSubtitles || !blackBars.detector.subtitleProtection);
         // MPC-HC and MPC-BE compute the video rectangle themselves, with the
         // aspect ratio, an override, stretching and zoom, like for MPC Video
-        // Renderer; draw exactly into it. The renderer fits the picture itself
-        // only when it decides the frame: automatic crop, its own rotation, or
-        // no rectangle from the player. libplacebo clips a zoomed rectangle
+        // Renderer, also for a turned picture (issue 113); draw exactly into
+        // it. The renderer fits the picture itself only when it decides the
+        // frame: automatic crop, or no rectangle from the player. libplacebo clips a zoomed rectangle
         // that reaches past the window.
-        const bool playerRectangle = windowGeometry && !IsRectEmpty(&targetRect) && !autoZoom && rotation % 180 == 0;
+        const bool playerRectangle = windowGeometry && !IsRectEmpty(&targetRect) && !autoZoom;
         if (playerRectangle)
         {
         }
@@ -2599,6 +2656,7 @@ struct PlaceboBackend::State
         bool partial = false;
         std::vector<std::shared_ptr<RtxScaling::Frame>> rtxFrames;
         rtxUpscaled = rtxDirect = false;
+        options->params.disable_linear_scaling = !settings.linearDownscaling && Downscales(target);
         probe.Next(RenderProbe::Rtx);
         if (rtxUpscale || rtxHdr)
         {
@@ -4714,7 +4772,10 @@ void PlaceboBackend::ShowMessage(const std::wstring& text)
 
 void PlaceboBackend::RequestStatistics()
 {
-    state->statisticsWantedUntil = GetTickCount64() + 5000;
+    const auto now = GetTickCount64();
+    state->statisticsWantedUntil = now + 5000;
+    // Longer: a pause between two questions must not start the measurement over.
+    state->pictureWantedUntil = now + 60000;
 }
 
 bool PlaceboBackend::StatisticsVisible() const
@@ -4813,12 +4874,14 @@ void PlaceboBackend::RestartDropMeasurement(int rawBeforeReset)
     s.drops.RestartSource();
 }
 
-void PlaceboBackend::SetPresentationTiming(int64_t due, bool running, int64_t mediaTime, int refreshLead)
+void PlaceboBackend::SetPresentationTiming(
+    int64_t due, bool running, int64_t mediaTime, int refreshLead, int64_t refreshQpc)
 {
     auto& s = *state;
     std::lock_guard guard(s.lock);
     s.presentationDue = due;
     s.presentationMediaTime = mediaTime;
+    s.presentationRefresh = refreshLead ? refreshQpc : 0;
     s.presentationTimed = running && due > 0;
     s.presentationLead = refreshLead;
 }
@@ -4910,6 +4973,13 @@ BlackBarStatus PlaceboBackend::BlackBars() const
     out.protectingSubtitles = s.blackBars.detector.subtitleProtection;
     out.samples = s.blackBars.detector.samples;
     return out;
+}
+
+double PlaceboBackend::PictureRatio() const
+{
+    std::lock_guard guard(state->lock);
+    const double ratio = state->PictureRatio();
+    return ratio > 0 && state->rotation % 180 ? 1 / ratio : ratio;
 }
 
 HRESULT PlaceboBackend::ImportDolbyVision(const VideoFrame& frame, IDvLayerSample* sample)

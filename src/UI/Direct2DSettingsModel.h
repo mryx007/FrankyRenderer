@@ -34,14 +34,17 @@ inline constexpr D2DScalerPreset D2DScalerPresets[] = {
     {"bicubic", L"Bicubic interpolation (fast)", 3},
     {"gaussian", L"Gaussian smoothing (fast)", 3},
     {"catmull_rom", L"Catmull-Rom cubic spline", 3},
-    {"lanczos", L"Lanczos reconstruction", 3},
-    {"ewa_lanczos", L"EWA Lanczos (Jinc) reconstruction (slow)", 1},
-    {"ewa_lanczossharp", L"Sharpened version of ewa_lanczos (slow)", 1},
+    {"mitchell", L"Mitchell-Netravalia cubic spline", 3},
+    {"spline36", L"Spline reconstruction (3 taps)", 3},
+    {"lanczos", L"Lanczos reconstruction (3 taps)", 3},
+    {"spline64", L"Spline reconstruction (4 taps)", 3},
+    {"lanczos4", L"Lanczos reconstruction (4 taps)", 3},
+    {"ewa_lanczos", L"EWA Lanczos (Jinc) reconstruction (slow)", 3},
+    {"ewa_lanczossharp", L"Sharpened version of ewa_lanczos (slow)", 3},
     {"ewa_lanczos4sharpest", L"Very sharp version of ewa_lanczos, with anti-ringing (very slow)", 1},
     {"box", L"Box averaging (very fast)", 2},
     {"hermite", L"Hermite-weighted averaging (fast)", 2},
     {"bilinear", L"Bilinear (triangle) averaging (fast)", 2},
-    {"mitchell", L"Mitchell-Netravalia cubic spline", 2},
     {"oversample", L"Oversampling, only mix edge frames while preserving FPS", 4},
     {"hermite", L"Hermite-weighted frame mixing", 4},
     {"linear", L"Linear frame mixing", 4},
@@ -90,8 +93,19 @@ inline std::vector<std::string> D2DScalerNames(int role, bool custom, const char
     const unsigned usage = role == 4 ? 4 : role % 2 ? 2 : 1;
     // Downscaling uses its own speed order, as in the documentation.
     if (usage == 2)
-        for (const char* name :
-             {"box", "hermite", "bilinear", "bicubic", "gaussian", "catmull_rom", "mitchell", "lanczos"})
+        for (const char* name : {"box",
+                                 "hermite",
+                                 "bilinear",
+                                 "bicubic",
+                                 "gaussian",
+                                 "catmull_rom",
+                                 "mitchell",
+                                 "spline36",
+                                 "lanczos",
+                                 "spline64",
+                                 "lanczos4",
+                                 "ewa_lanczos",
+                                 "ewa_lanczossharp"})
             names.emplace_back(name);
     else
         for (const auto& preset : D2DScalerPresets)
@@ -476,6 +490,7 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             L"RTX Video Super Resolution",
             &s.rtxSuperResolution,
             L"Request AI upscaling through the NVIDIA driver. Requires Super Resolution enabled in the NVIDIA app."));
+        D2DControl frameMixer;
         for (int role = 0; role < 5; role++)
         {
             auto& f = s.scaling.filters[role];
@@ -486,7 +501,9 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             n.enabled = [&s, &f, role]
             { return strcmp(f.filter, "custom") != 0 && (role != 0 || !s.rtxSuperResolution); };
             for (int i = 0; i < int(names.size()); i++)
-                n.choices.push_back({i, D2DWide(names[i].c_str()), D2DScalerDescription(role, names[i].c_str())});
+                // The switch in Custom Filters turns custom on and off.
+                n.choices.push_back(
+                    {i, D2DWide(names[i].c_str()), D2DScalerDescription(role, names[i].c_str()), names[i] != "custom"});
             n.get = [&f, names]
             {
                 for (int i = 0; i < int(names.size()); i++)
@@ -503,7 +520,16 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             };
             n.detail = [&f, role] { return D2DScalerDescription(role, f.filter); };
             n.reset = [&f] { f = {}; };
-            c.controls.push_back(std::move(n));
+            if (role == 4)
+                frameMixer = std::move(n);
+            else
+                c.controls.push_back(std::move(n));
+            if (role == 1)
+                c.controls.push_back(D2DBool(s,
+                                             L"Downscale in Linear Light",
+                                             &s.linearDownscaling,
+                                             L"Off: gamma light. Fewer halos at hard edges, but fine "
+                                             L"bright details get darker."));
         }
         c.controls.push_back(D2DNumber(s,
                                        L"Global Anti-Ringing",
@@ -515,6 +541,7 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                                        pl_render_default_params.antiringing_strength,
                                        true));
         c.controls.push_back(D2DBool(s, L"Enable Smooth Motion", &s.smoothMotion));
+        c.controls.push_back(std::move(frameMixer));
         c.controls.push_back(D2DChoice(
             s,
             L"Present in Advance",
@@ -724,7 +751,8 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             s,
             L"HDR Mode",
             &s.hdrMode,
-            {{1, L"Passthrough HDR to Display"}, {3, L"Tone Map HDR to Display Peak"}, {2, L"Tone Map HDR to SDR"}});
+            {{1, L"Passthrough HDR to Display"}, {3, L"Tone Map HDR to Display Peak"}, {2, L"Tone Map HDR to SDR"}},
+            L"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the display directly; colours are right only in fullscreen.");
         mode.set = [&s](float v)
         {
             s.hdrMode = int(v);
@@ -1033,6 +1061,11 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                 {
                     n.name = L"Oversharp (THR)";
                     n.desc = L"Extra sharpening on top of SSIM. 0 is the author's default.";
+                }
+                if (IsSsimDownscaler(info.file) && !strcmp(param.name, "AR"))
+                {
+                    n.name = L"Anti-Ringing (AR)";
+                    n.desc = L"Limits halos at hard edges. Strength follows Global Anti-Ringing.";
                 }
                 // A whole number that is only 0 or 1 switches a shader variant on or off.
                 const bool onOff = param.integer && param.minimum == 0 && param.maximum == 1;

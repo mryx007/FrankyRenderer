@@ -1,0 +1,7 @@
+[
+  {"answer": "GetDestinationPosition", "when": "connected", "why": "Before the player places the picture: the whole window, as the DirectShow base classes do; MPC Video Renderer says 0 0 0 0."},
+  {"answer": "GetDestinationPosition", "when": "default", "why": "SetDefaultDestinationPosition works here; MPC Video Renderer does not support it."},
+  {"answer": "SetDestinationPosition empty", "when": "source", "why": "An empty rectangle is refused, as in the DirectShow base classes."},
+  {"answer": "GetSourcePosition", "when": "source", "why": "SetSourcePosition works here; MPC Video Renderer does not support it."},
+  {"file": "FEL-Frau-Zusatzfilter-Test.mkv", "why": "Its Dolby Vision data belongs to another film and changes the colours; the references show the base layer only."}
+]

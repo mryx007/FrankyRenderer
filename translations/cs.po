@@ -638,7 +638,9 @@ msgstr "Zobrazit boční panel"
 msgid ""
 "Show page shortcuts beside the settings. All pages are also available from "
 "the page menu."
-msgstr "Zobrazí odkazy na stránky vedle nastavení. Všechny stránky jsou dostupné i z nabídky stránek."
+msgstr ""
+"Zobrazí odkazy na stránky vedle nastavení. Všechny stránky jsou dostupné i z "
+"nabídky stránek."
 
 #. Category
 #. Category heading
@@ -941,7 +943,8 @@ msgstr "Sledovat měnící se černé pruhy"
 
 #. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
 msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
-msgstr "Znovu ořízne, když se pruhy během videa vrátí (filmy IMAX, herní scény)."
+msgstr ""
+"Znovu ořízne, když se pruhy během videa vrátí (filmy IMAX, herní scény)."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -1094,18 +1097,42 @@ msgstr "Kubický splajn Catmull-Rom"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction"
-msgstr "Rekonstrukce filtrem Lanczos"
+msgid "Mitchell-Netravalia cubic spline"
+msgstr "Kubický splajn Mitchell-Netravalia"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
+msgid "Spline reconstruction (3 taps)"
+msgstr "Rekonstrukce splajnem (3 tapy)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Rekonstrukce filtrem Lanczos (3 tapy)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Spline reconstruction (4 taps)"
+msgstr "Rekonstrukce splajnem (4 tapy)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+msgid "Lanczos reconstruction (4 taps)"
+msgstr "Rekonstrukce filtrem Lanczos (4 tapy)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "EWA Lanczos (Jinc) reconstruction (slow)"
 msgstr "Rekonstrukce filtrem EWA Lanczos (Jinc), pomalá"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Sharpened version of ewa_lanczos (slow)"
 msgstr "Ostřejší varianta filtru ewa_lanczos (pomalá)"
 
@@ -1153,11 +1180,18 @@ msgstr "Vážené průměrování s Hermitovým jádrem (rychlé)"
 msgid "Bilinear (triangle) averaging (fast)"
 msgstr "Bilineární průměrování (trojúhelníkové jádro, rychlé)"
 
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Mitchell-Netravalia cubic spline"
-msgstr "Kubický splajn Mitchell-Netravalia"
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Downscale in Linear Light"
+msgstr "Zmenšovat v lineárním světle"
+
+#. Setting description (Scaling > Filters > Downscale in Linear Light)
+msgid ""
+"Off: gamma light. Fewer halos at hard edges, but fine bright details get "
+"darker."
+msgstr ""
+"Vypnuto: gama světlo. Méně halo efektů na ostrých hranách, ale jemné světlé "
+"detaily jsou tmavší."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1187,6 +1221,28 @@ msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr ""
 "Filtruje roviny barvonosných složek nebo alfa kanálu při snižování jejich "
 "rozlišení."
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Global Anti-Ringing"
+msgstr "Globální potlačení zvlnění kolem hran"
+
+#. Setting description (Scaling > Filters > Global Anti-Ringing)
+msgid "Suppress overshoot around edges."
+msgstr "Potlačuje překmity v okolí hran."
+
+#. Setting name (Scaling > Filters)
+#. Setting name (Shortcuts > )
+msgid "Enable Smooth Motion"
+msgstr "Zapnout plynulý pohyb"
+
+#. Setting description (Scaling > Filters > Enable Smooth Motion)
+msgid ""
+"Blend video frames to reduce judder when video and display refresh rates "
+"differ."
+msgstr ""
+"Míchá snímky videa a omezuje trhavý pohyb při rozdílné snímkové frekvenci "
+"videa a obnovovací frekvenci displeje."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1234,28 +1290,6 @@ msgstr "Míchání snímků kubickým B-splajnem"
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Clamped Mitchell spline frame mixing"
 msgstr "Míchání snímků splajnem Clamped Mitchell"
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Global Anti-Ringing"
-msgstr "Globální potlačení zvlnění kolem hran"
-
-#. Setting description (Scaling > Filters > Global Anti-Ringing)
-msgid "Suppress overshoot around edges."
-msgstr "Potlačuje překmity v okolí hran."
-
-#. Setting name (Scaling > Filters)
-#. Setting name (Shortcuts > )
-msgid "Enable Smooth Motion"
-msgstr "Zapnout plynulý pohyb"
-
-#. Setting description (Scaling > Filters > Enable Smooth Motion)
-msgid ""
-"Blend video frames to reduce judder when video and display refresh rates "
-"differ."
-msgstr ""
-"Míchá snímky videa a omezuje trhavý pohyb při rozdílné snímkové frekvenci "
-"videa a obnovovací frekvenci displeje."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1865,6 +1899,7 @@ msgid "LUT File"
 msgstr "Soubor LUT"
 
 #. Setting description (Color > 3D LUT > LUT File)
+#. Setting description (Color > HDR 3D LUT > HDR LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
 msgstr "Před zapnutím zpracování LUT vyberte 3D LUT ve formátu .cube."
 
@@ -1948,7 +1983,9 @@ msgstr "Zapnout HDR 3D LUT"
 msgid ""
 "For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
 "above applies to SDR output."
-msgstr "Pro výstup Windows HDR: použije se na výsledný signál PQ BT.2020. 3D LUT výše platí pro výstup SDR."
+msgstr ""
+"Pro výstup Windows HDR: použije se na výsledný signál PQ BT.2020. 3D LUT "
+"výše platí pro výstup SDR."
 
 #. Category
 #. Category heading
@@ -1988,12 +2025,12 @@ msgstr "Režim HDR"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
-"Pass HDR to the display; keep HDR but roll off highlights above the "
-"display's peak, for screens without own tone mapping; or tone map to SDR."
+"Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
+"display directly; colours are right only in fullscreen."
 msgstr ""
-"HDR můžete předat přímo displeji nebo mapovat tóny na SDR. Pro displeje bez "
-"vlastního mapování tónů lze zachovat výstup HDR a plynule stlačit jas "
-"světel, která překračují maximum displeje."
+"„Předat HDR přímo displeji“ používá HDR systému Windows, když je zapnuté. "
+"Jinak grafické karty NVIDIA přepnou displej přímo; barvy jsou pak správné "
+"jen na celé obrazovce."
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -3621,7 +3658,9 @@ msgstr "Ochrana proti halo (HALO_GUARD)"
 msgid ""
 "Adjust Halo Guard for this shader. The default preserves the shader author's "
 "setting."
-msgstr "Nastaví ochranu proti halo pro tento shader. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr ""
+"Nastaví ochranu proti halo pro tento shader. Výchozí hodnota odpovídá "
+"nastavení autora shaderu."
 
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
@@ -3774,6 +3813,17 @@ msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr ""
 "Přidává doostření k úpravě pomocí SSIM. Výchozí hodnota podle autora je 0."
 
+#. Setting name (Shaders > SSimDownscaler)
+#. Setting name (Shortcuts > )
+msgid "Anti-Ringing (AR)"
+msgstr "Potlačení zvlnění kolem hran (AR)"
+
+#. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
+msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
+msgstr ""
+"Omezuje halo efekty na ostrých hranách. Síla se řídí globálním potlačením "
+"zvlnění kolem hran."
+
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
 msgstr "Zmenšuje obraz se zachováním detailů. Vyžaduje menší rozměry výstupu."
@@ -3846,7 +3896,9 @@ msgstr "Stejná nastavení na všech displejích"
 msgid ""
 "Changes apply to every display. Off: each keeps them and can be changed "
 "alone."
-msgstr "Změny platí pro každý displej. Vypnuto: každý si je ponechá a lze ho měnit samostatně."
+msgstr ""
+"Změny platí pro každý displej. Vypnuto: každý si je ponechá a lze ho měnit "
+"samostatně."
 
 #. Setting description (Profiles > Display > Display)
 msgid "Normal settings for videos without a profile. Each display has its own."
@@ -3925,7 +3977,8 @@ msgstr "Zadejte název profilu, který se ještě nepoužívá (1 až 60 znaků)
 #. Setting description (Profiles > Profile > Shortcut)
 msgid ""
 "Switches the playing video to this profile; pressed again, back to automatic."
-msgstr "Přepne přehrávané video na tento profil; dalším stiskem zpět na automatiku."
+msgstr ""
+"Přepne přehrávané video na tento profil; dalším stiskem zpět na automatiku."
 
 #. Setting name (Profiles > Files)
 msgid "Add Playing File"
@@ -3956,7 +4009,9 @@ msgstr "Přidat složku"
 msgid ""
 "Videos in these folders and their subfolders use this profile; when folders "
 "are nested, the closest one wins."
-msgstr "Videa v těchto složkách a jejich podsložkách používají tento profil; u vnořených složek platí ta nejbližší."
+msgstr ""
+"Videa v těchto složkách a jejich podsložkách používají tento profil; u "
+"vnořených složek platí ta nejbližší."
 
 #. Button (Profiles > Folders > Add Folder)
 msgid "Choose…"
@@ -4020,7 +4075,9 @@ msgstr "Nový profil"
 #. Section description (Profiles > New Profile)
 msgid ""
 "Own settings for videos from chosen folders, e.g. other scaling for anime."
-msgstr "Vlastní nastavení pro videa z vybraných složek, např. jiná změna měřítka pro anime."
+msgstr ""
+"Vlastní nastavení pro videa z vybraných složek, např. jiná změna měřítka pro "
+"anime."
 
 #. Setting description (Profiles > New Profile > New Profile)
 msgid "Adds a profile with neutral settings in its own tab."
@@ -4038,7 +4095,9 @@ msgstr "Klávesové zkratky"
 #. Category description
 msgid ""
 "Keys for the playing video. Open a group, click a field and press the keys."
-msgstr "Klávesy pro přehrávané video. Otevřete skupinu, klikněte na pole a stiskněte klávesy."
+msgstr ""
+"Klávesy pro přehrávané video. Otevřete skupinu, klikněte na pole a stiskněte "
+"klávesy."
 
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
@@ -4096,6 +4155,14 @@ msgstr "Vynulovat statistiky"
 #. Setting description (Shortcuts >  > Reset Statistics)
 msgid "Counters, averages and peaks start from zero."
 msgstr "Počítadla, průměry a špičky začnou znovu od nuly."
+
+#. Setting name (Shortcuts > )
+msgid "Open Settings"
+msgstr "Otevřít nastavení"
+
+#. Setting description (Shortcuts >  > Open Settings)
+msgid "Opens the settings while a video plays."
+msgstr "Otevře nastavení během přehrávání videa."
 
 #. Setting name (Shortcuts > )
 msgid "Next"
@@ -4315,7 +4382,8 @@ msgstr "Smazat"
 
 #. Menu text; keep %d and %s placeholders
 msgid "The menu now shows \"%s\". Changes on all pages go into the profile."
-msgstr "Nabídka nyní zobrazuje „%s“. Změny na všech stránkách se ukládají do profilu."
+msgstr ""
+"Nabídka nyní zobrazuje „%s“. Změny na všech stránkách se ukládají do profilu."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset all settings of the profile \"%s\" to neutral values?"
@@ -4475,7 +4543,8 @@ msgstr "Nastavení INI importována."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not apply INI settings. Check external ICC and LUT files."
-msgstr "Nastavení INI se nepodařilo použít. Zkontrolujte externí soubory ICC a LUT."
+msgstr ""
+"Nastavení INI se nepodařilo použít. Zkontrolujte externí soubory ICC a LUT."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not read display profiles."
@@ -4533,7 +4602,8 @@ msgstr "Odstranit všechny klávesové zkratky? Ctrl+J zůstane pro statistiky."
 msgid ""
 "Reset all settings for this display to their defaults? Theme and language "
 "stay."
-msgstr "Obnovit všechna nastavení tohoto displeje na výchozí? Motiv a jazyk zůstanou."
+msgstr ""
+"Obnovit všechna nastavení tohoto displeje na výchozí? Motiv a jazyk zůstanou."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings reset to defaults."
@@ -4562,3 +4632,11 @@ msgstr "Vysoká kvalita"
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
 msgstr "Nejostřejší obraz. Pro samostatné GPU."
+
+#~ msgid ""
+#~ "Pass HDR to the display; keep HDR but roll off highlights above the "
+#~ "display's peak, for screens without own tone mapping; or tone map to SDR."
+#~ msgstr ""
+#~ "HDR můžete předat přímo displeji nebo mapovat tóny na SDR. Pro displeje "
+#~ "bez vlastního mapování tónů lze zachovat výstup HDR a plynule stlačit jas "
+#~ "světel, která překračují maximum displeje."
