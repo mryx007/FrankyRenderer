@@ -24,7 +24,7 @@ jobs:
       && !github.event.issue.locked
       && github.event.sender.login != github.event.issue.user.login
     steps:
-      - run: gh issue comment "$ISSUE" --body 'Still having this problem? Comment `/reopen` and the issue will open again.'
+      - run: gh issue comment "$ISSUE" --body 'Still having this problem? Comment `/reopen` and the issue will open again. This can take up to a minute.'
 
   reopen:
     runs-on: ubuntu-latest
