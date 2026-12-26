@@ -1,0 +1,39 @@
+name: Reopen issue
+# GitHub does not let authors reopen an issue that a maintainer closed.
+# The bot tells them about /reopen and reopens the issue when they comment it.
+# Locked issues and pull requests are left alone.
+on:
+  issues:
+    types: [closed]
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  ISSUE: ${{ github.event.issue.number }}
+
+jobs:
+  hint:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'issues'
+      && !github.event.issue.locked
+      && github.event.sender.login != github.event.issue.user.login
+    steps:
+      - run: gh issue comment "$ISSUE" --body 'Still having this problem? Comment `/reopen` and the issue will open again.'
+
+  reopen:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'issue_comment'
+      && !github.event.issue.pull_request
+      && !github.event.issue.locked
+      && github.event.issue.state == 'closed'
+      && github.event.comment.user.login == github.event.issue.user.login
+      && startsWith(github.event.comment.body, '/reopen')
+    steps:
+      - run: gh issue reopen "$ISSUE"
