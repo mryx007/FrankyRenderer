@@ -58,7 +58,6 @@ struct RenderSettings
     UserShaderSettings userShaders;
     BlackBarSettings blackBars;
     int imagePosition = 0; // 0=center, 1=bottom, 2=top
-    float anamorphic = 1;  // how much a projector lens widens the picture; 1=no lens
     RendererExtras extras;
     ColorMappingSettings colorMapping;
     float saturation = 1.f, contrast = 1.f, brightness = 0.f, gamma = 1.f;
@@ -194,8 +193,7 @@ class PlaceboBackend
                             std::vector<uint8_t>& rgba,
                             bool hdrTarget = false,
                             int textureDepth = 8,
-                            bool windowGeometry = false,
-                            float lens = 1.f);
+                            bool windowGeometry = false);
     void Flush(bool preserveBlackBars = true);
     ID3D11Device* Device() const;
     // Creates the render device when no frame has done so yet.

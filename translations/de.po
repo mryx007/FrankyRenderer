@@ -1010,25 +1010,6 @@ msgstr ""
 "Maximale Helligkeit erkannter Balken als Prozentsatz des decodierten "
 "Weißwerts in SDR."
 
-#. Setting name (Processing > Detection & Zoom)
-#. Setting name (Shortcuts > )
-msgid "Anamorphic Lens"
-msgstr "Anamorphot-Linse"
-
-#. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
-msgid "Squeezes the full-screen picture for the lens and crops black bars."
-msgstr ""
-"Staucht das Vollbild passend zur Linse und schneidet schwarze Balken ab."
-
-#. Setting name (Processing > Detection & Zoom)
-#. Setting name (Shortcuts > )
-msgid "Lens Factor"
-msgstr "Linsenfaktor"
-
-#. Setting description (Processing > Detection & Zoom > Lens Factor)
-msgid "How much the lens widens the picture."
-msgstr "Wie stark die Linse das Bild verbreitert."
-
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )

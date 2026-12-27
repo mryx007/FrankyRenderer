@@ -4,21 +4,6 @@
 #include <algorithm>
 #include <cmath>
 
-// Whether the player shows this window in full screen: its top-level window
-// covers the whole display.
-inline bool CoversDisplay(HWND window)
-{
-    const HWND root = window ? GetAncestor(window, GA_ROOT) : nullptr;
-    MONITORINFO monitor = {sizeof(monitor)};
-    RECT bounds = {};
-    if (!root || !IsWindowVisible(window) || IsIconic(root) || !GetWindowRect(root, &bounds) ||
-        !GetMonitorInfoW(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), &monitor))
-        return false;
-    const RECT& display = monitor.rcMonitor;
-    return bounds.left <= display.left && bounds.top <= display.top && bounds.right >= display.right &&
-           bounds.bottom >= display.bottom;
-}
-
 // Map detected content inside the sampled source to its final destination.
 // Intersect in source space first so the same mapping covers player crops and auto crop.
 inline pl_rect2df
