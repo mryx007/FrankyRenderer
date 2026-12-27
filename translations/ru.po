@@ -1010,7 +1010,8 @@ msgstr "Анаморфотный объектив"
 
 #. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
 msgid "Squeezes the full-screen picture for the lens and crops black bars."
-msgstr "Сжимает полноэкранное изображение под объектив и обрезает чёрные полосы."
+msgstr ""
+"Сжимает полноэкранное изображение под объектив и обрезает чёрные полосы."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )

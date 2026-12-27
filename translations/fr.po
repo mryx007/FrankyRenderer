@@ -1016,7 +1016,8 @@ msgstr "Lentille anamorphique"
 
 #. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
 msgid "Squeezes the full-screen picture for the lens and crops black bars."
-msgstr "Comprime l'image plein écran pour la lentille et rogne les bandes noires."
+msgstr ""
+"Comprime l'image plein écran pour la lentille et rogne les bandes noires."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
