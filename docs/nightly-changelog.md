@@ -1,5 +1,6 @@
 ### Added
 - Zoom Mode "Fill Small Bars Only": fills the screen when at most 5% of the picture is cropped ([#120](https://github.com/mryx007/FrankyRenderer/issues/120))
+- Anamorphic Lens (Black Bars & Zoom): squeezes the full-screen picture for a projector with an anamorphic lens, factor adjustable
 
 ### Changed
 
@@ -9,3 +10,4 @@
 - TV Levels (16–235): black is no longer raised twice ([#121](https://github.com/mryx007/FrankyRenderer/issues/121))
 - Auto tone mapping: HDR10+ films with a straight-line curve are no longer too dark ([#124](https://github.com/mryx007/FrankyRenderer/issues/124))
 - Switch Display Mode in Fullscreen: no stuttering when a listed mode is not available on the display
+- PixelClipper: colors no longer turn grey at the top and bottom when black bars are cropped

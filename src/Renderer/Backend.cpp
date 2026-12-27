@@ -553,6 +553,7 @@ struct PlaceboBackend::State
     // Crop Black Bars is on, but the player chose another video frame than
     // touch window from inside (statistics).
     bool cropSuspended = false;
+    float lensShown = 1; // anamorphic factor of the last window picture
     // The player sends its rectangle, then the window size; the swapchain
     // follows with the next present. Between them the rectangle does not
     // match the drawing area, so the video frame decision is kept.
@@ -1714,7 +1715,10 @@ struct PlaceboBackend::State
                     value << dot << rtx.Evaluations() << L" frames";
             }
         }
-        if (settings.blackBars.enabled || settings.imagePosition)
+        if (settings.anamorphic > 1)
+            row(L"Anamorphic") << std::setprecision(3) << settings.anamorphic << L"×" << dot
+                               << (lensShown > 1 ? L"on" : L"off (not full screen)");
+        if (settings.blackBars.enabled || settings.imagePosition || settings.anamorphic > 1)
         {
             const RECT r = blackBars.detector.Bounds(description.width, description.height);
             auto& value = row(L"Black bars");
@@ -1725,9 +1729,9 @@ struct PlaceboBackend::State
             else
                 value << L"L " << r.left << L", T " << r.top << L", R " << description.width - r.right << L", B "
                       << description.height - r.bottom << L" px" << dot
-                      << (!settings.blackBars.crop ? L"detect only"
-                          : cropSuspended          ? L"crop off (video frame)"
-                                                   : L"crop on");
+                      << (cropSuspended ? L"crop off (video frame)"
+                          : lensShown > 1 || (settings.blackBars.enabled && settings.blackBars.crop) ? L"crop on"
+                                                                                                     : L"detect only");
         }
         row(L"Profile") << (contentProfile.empty() ? L"Main" : contentProfile);
         // The 3D LUT that applies to this output: the SDR one (configured or
@@ -2149,7 +2153,8 @@ struct PlaceboBackend::State
         QueryPerformanceFrequency(&frequency);
         renderGpu.Begin(d3d->device, context.Get());
         QueryPerformanceCounter(&begin);
-        const bool rendered = Render(target, true, true);
+        lensShown = WindowLens();
+        const bool rendered = Render(target, true, true, true, lensShown);
         QueryPerformanceCounter(&end);
         renderGpu.End(context.Get());
         if (!rendered)
@@ -2255,7 +2260,19 @@ struct PlaceboBackend::State
         return pl_render_image(simpleRenderer, &image, &target, &simple);
     }
 
-    bool Render(pl_frame& target, bool hdrOutput = false, bool nativeOutput = false, bool windowGeometry = true)
+    // The anamorphic lens only counts in full screen; a window looks normal.
+    float WindowLens() const
+    {
+        return settings.anamorphic > 1 && CoversDisplay(window) ? settings.anamorphic : 1.f;
+    }
+
+    // lens: the picture and everything over it is laid out for an output this
+    // much wider and squeezed into the real one. The lens widens it again.
+    bool Render(pl_frame& target,
+                bool hdrOutput = false,
+                bool nativeOutput = false,
+                bool windowGeometry = true,
+                float lens = 1.f)
     {
         // With the diagnostic log on, note the display once a second if it
         // changed (Windows HDR, bit depth, peak); nothing when it is off.
@@ -2301,8 +2318,13 @@ struct PlaceboBackend::State
         }
         const bool statistics = showStatistics.load();
         RenderProbe::Scope probe(renderProbe, statistics);
-        auto analysisSettings = settings.blackBars;
-        const bool geometryUsesBars = analysisSettings.enabled || settings.imagePosition != 0;
+        // Without cropping a lens is of no use: scope films would stay small.
+        // Analysed in a window too, so full screen starts with known bars.
+        auto bars = settings.blackBars;
+        if (lens > 1)
+            bars.enabled = bars.crop = TRUE;
+        auto analysisSettings = bars;
+        const bool geometryUsesBars = bars.enabled || settings.imagePosition != 0 || settings.anamorphic > 1;
         analysisSettings.enabled = geometryUsesBars || statistics || GetTickCount64() < pictureWantedUntil.load();
         if (!geometryUsesBars)
             analysisSettings.keepSubtitles = FALSE;
@@ -2341,12 +2363,11 @@ struct PlaceboBackend::State
             }
             lastPlayerFrame = playerFrame;
         }
-        const bool cropWanted = settings.blackBars.enabled && settings.blackBars.crop && !playerFrame;
+        const bool cropWanted = bars.enabled && bars.crop && !playerFrame;
         if (windowGeometry)
-            cropSuspended = settings.blackBars.enabled && settings.blackBars.crop && playerFrame;
+            cropSuspended = bars.enabled && bars.crop && playerFrame;
         // Keep the movie geometry stable while the original subtitle bar is composited.
-        const bool relocateSubtitles =
-            (settings.imagePosition || cropWanted) && settings.blackBars.keepSubtitles && rotation == 0;
+        const bool relocateSubtitles = (settings.imagePosition || cropWanted) && bars.keepSubtitles && rotation == 0;
         pl_frame originalImage = image;
         // The host's source rectangle may trim blank rows from the decoded
         // frame. The caption bar still needs the original bottom padding.
@@ -2366,8 +2387,7 @@ struct PlaceboBackend::State
         const bool autoZoom = cropWanted && !blackBars.failed;
         // Text in a bar is shown over the cropped picture. Without that (a
         // rotated picture) protected subtitles keep the bars.
-        bool cropBars =
-            autoZoom && blackBars.detector.measured && (relocateSubtitles || !settings.blackBars.keepSubtitles);
+        bool cropBars = autoZoom && blackBars.detector.measured && (relocateSubtitles || !bars.keepSubtitles);
 
         // Apply only temporary crops: stored frames and decoder references keep
         // their original geometry. Every temporal sample uses identical bounds.
@@ -2486,13 +2506,14 @@ struct PlaceboBackend::State
         }
         if (rotation % 180)
             aspect = 1.f / aspect;
+        aspect /= lens;
         // With automatic crop, fit the active image into the complete output;
         // the player's old destination can still include encoded letterboxing.
         if (autoZoom)
             target.crop = {0, 0, float(target.planes[0].texture->params.w), float(target.planes[0].texture->params.h)};
         float width = target.crop.x1 - target.crop.x0, height = target.crop.y1 - target.crop.y0;
         const bool mayFill = autoZoom && (relocateSubtitles || !blackBars.detector.subtitleProtection);
-        const bool fill = mayFill && settings.blackBars.zoom == 1;
+        const bool fill = mayFill && bars.zoom == 1;
         // MPC-HC and MPC-BE compute the video rectangle themselves, with the
         // aspect ratio, an override, stretching and zoom, like for MPC Video
         // Renderer, also for a turned picture (issue 113); draw exactly into
@@ -2502,6 +2523,9 @@ struct PlaceboBackend::State
         const bool playerRectangle = windowGeometry && !IsRectEmpty(&targetRect) && !autoZoom;
         if (playerRectangle)
         {
+            const float centre = float(target.planes[0].texture->params.w) * .5f;
+            target.crop.x0 = centre + (target.crop.x0 - centre) / lens;
+            target.crop.x1 = centre + (target.crop.x1 - centre) / lens;
         }
         else if ((width / height > aspect) != fill)
         {
@@ -2515,7 +2539,7 @@ struct PlaceboBackend::State
             target.crop.y0 += pad;
             target.crop.y1 -= pad;
         }
-        if (mayFill && settings.blackBars.zoom == 2)
+        if (mayFill && bars.zoom == 2)
         {
             const auto edge = [&](bool cropped, int size, int probe, float shown)
             { return cropBars && cropped ? 2.f * BlackBarDetector::SafetyMargin(size, probe) / shown : 0.f; };
@@ -2542,7 +2566,7 @@ struct PlaceboBackend::State
             snprintf(line,
                      sizeof(line),
                      "Geometry output %dx%d player %ld,%ld,%ld,%ld crop=%d playerFrame=%d content %.0f,%.0f,%.0f,%.0f "
-                     "-> %.0f,%.0f,%.0f,%.0f",
+                     "-> %.0f,%.0f,%.0f,%.0f lens %.3f",
                      target.planes[0].texture->params.w,
                      target.planes[0].texture->params.h,
                      targetRect.left,
@@ -2558,7 +2582,8 @@ struct PlaceboBackend::State
                      target.crop.x0,
                      target.crop.y0,
                      target.crop.x1,
-                     target.crop.y1);
+                     target.crop.y1,
+                     lens);
             if (tracedGeometry != line)
             {
                 tracedGeometry = line;
@@ -3138,15 +3163,25 @@ struct PlaceboBackend::State
         auto& overlayInfo = overlays[0];
         auto& part = parts[0];
 
+        // Subtitles, statistics and messages are laid out on the wider view and
+        // squeezed like the picture, so the lens shows them undistorted.
+        const float viewW = std::round(float(target.planes[0].texture->params.w) * lens),
+                    viewH = float(target.planes[0].texture->params.h);
+        const float squeezed = float(target.planes[0].texture->params.w) / viewW;
+        const auto squeeze = [squeezed](pl_overlay_part& drawn)
+        {
+            drawn.dst.x0 *= squeezed;
+            drawn.dst.x1 *= squeezed;
+        };
         probe.Next(RenderProbe::PlayerOverlay);
         if (painter)
         {
-            const int w = target.planes[0].texture->params.w, h = target.planes[0].texture->params.h;
-            RECT video = {static_cast<LONG>(target.crop.x0),
+            const int w = int(viewW), h = int(viewH);
+            RECT video = {static_cast<LONG>(target.crop.x0 * lens),
                           static_cast<LONG>(target.crop.y0),
-                          static_cast<LONG>(target.crop.x1),
+                          static_cast<LONG>(target.crop.x1 * lens),
                           static_cast<LONG>(target.crop.y1)};
-            if (autoZoom || settings.imagePosition)
+            if (autoZoom || settings.imagePosition || lens > 1)
             {
                 video.left = std::max<LONG>(0, video.left);
                 video.top = std::max<LONG>(0, video.top);
@@ -3156,6 +3191,7 @@ struct PlaceboBackend::State
             if (FAILED(PaintOverlay(w, h, video)))
                 return false;
             part.src = part.dst = {0.f, 0.f, static_cast<float>(w), static_cast<float>(h)};
+            squeeze(part);
             overlayInfo.tex = overlay;
             overlayInfo.mode = PL_OVERLAY_NORMAL;
             overlayInfo.coords = PL_OVERLAY_COORDS_DST_FRAME;
@@ -3168,13 +3204,11 @@ struct PlaceboBackend::State
             target.overlays = &overlayInfo;
             target.num_overlays = 1;
         }
-        const float viewW = float(target.planes[0].texture->params.w),
-                    viewH = float(target.planes[0].texture->params.h);
-        const auto clipToView = [viewW, viewH](const pl_rect2df& rect)
+        const auto clipToView = [viewW, viewH, lens](const pl_rect2df& rect)
         {
-            return pl_rect2df{std::clamp(std::min(rect.x0, rect.x1), 0.f, viewW),
+            return pl_rect2df{std::clamp(std::min(rect.x0, rect.x1) * lens, 0.f, viewW),
                               std::clamp(std::min(rect.y0, rect.y1), 0.f, viewH),
-                              std::clamp(std::max(rect.x0, rect.x1), 0.f, viewW),
+                              std::clamp(std::max(rect.x0, rect.x1) * lens, 0.f, viewW),
                               std::clamp(std::max(rect.y0, rect.y1), 0.f, viewH)};
         };
         const auto picture = clipToView(target.crop);
@@ -3216,6 +3250,7 @@ struct PlaceboBackend::State
                 const int index = target.num_overlays;
                 statsArea.x0 = std::max(0.f, content.x0 - statisticsBitmap.ShownWidth());
                 statisticsBitmap.Describe(overlays[index], parts[index], &statsArea);
+                squeeze(parts[index]);
                 target.overlays = overlays;
                 target.num_overlays = index + 1;
             }
@@ -3245,6 +3280,7 @@ struct PlaceboBackend::State
                                          parts[index],
                                          std::max(0.f, (left + right - float(messageBitmap.Width())) / 2),
                                          top);
+                squeeze(parts[index]);
                 target.overlays = overlays;
                 target.num_overlays = index + 1;
             }
@@ -3253,12 +3289,9 @@ struct PlaceboBackend::State
         if (settings.imageAnalysis)
         {
             const int index = target.num_overlays;
-            if (imageAnalysis.Describe(overlays[index],
-                                       parts[index],
-                                       target.planes[0].texture->params.w,
-                                       target.planes[0].texture->params.h,
-                                       placement))
+            if (imageAnalysis.Describe(overlays[index], parts[index], int(viewW), int(viewH), placement))
             {
+                squeeze(parts[index]);
                 target.overlays = overlays;
                 target.num_overlays = index + 1;
             }
@@ -3336,6 +3369,7 @@ struct PlaceboBackend::State
                 signatures[i] =
                     mixSignatures[i] ^ (geometryGeneration * 0x9e3779b97f4a7c15ULL) ^
                     (uint64_t(rotation + int(flip)) * 0xd6e8feb86659fd93ULL) ^
+                    (uint64_t(lens * 1e4f) * 0x9fb21c651e98df25ULL) ^
                     (uint64_t(sdrGammaCurve + (sdrUnchanged ? 1000 : 0)) * 0xbf58476d1ce4e5b9ULL) ^
                     (uint64_t(outputGamma * 1e6f) * 0x2545f4914f6cdd1dULL) ^
                     (processed.active
@@ -3712,7 +3746,8 @@ HRESULT PlaceboBackend::SetSettings(const RenderSettings& settings)
         !range(settings.brightness, -1, 1) || !range(settings.gamma, 0, 100) ||
         !range(settings.hue, -3.141593f, 3.141593f) || !range(settings.temperature, -1.143f, 5.286f))
         return E_INVALIDARG;
-    if (!ValidBlackBars(settings.blackBars) || settings.imagePosition < 0 || settings.imagePosition > 2)
+    if (!ValidBlackBars(settings.blackBars) || settings.imagePosition < 0 || settings.imagePosition > 2 ||
+        !range(settings.anamorphic, 1, 2))
         return E_INVALIDARG;
     if (!range(settings.sharpenStrength, 0, 2))
         return E_INVALIDARG;
@@ -4385,7 +4420,8 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
     QueryPerformanceFrequency(&frequency);
     s.renderGpu.Begin(s.d3d->device, s.context.Get());
     QueryPerformanceCounter(&begin);
-    bool rendered = s.Render(target, hdr);
+    s.lensShown = s.WindowLens();
+    bool rendered = s.Render(target, hdr, false, true, s.lensShown);
     if (rendered && swapTexture)
     {
         rendered = s.ConvertFloatStage(swapTexture, hdr, floatGain, floatDitherBits);
@@ -4435,8 +4471,13 @@ HRESULT PlaceboBackend::Swap()
 }
 
 HRESULT
-PlaceboBackend::RenderOffscreen(
-    int width, int height, std::vector<uint8_t>& rgba, bool hdrTarget, int textureDepth, bool windowGeometry)
+PlaceboBackend::RenderOffscreen(int width,
+                                int height,
+                                std::vector<uint8_t>& rgba,
+                                bool hdrTarget,
+                                int textureDepth,
+                                bool windowGeometry,
+                                float lens)
 {
     auto& s = *state;
     std::lock_guard guard(s.lock);
@@ -4483,7 +4524,7 @@ PlaceboBackend::RenderOffscreen(
     bool ok;
     {
         BackgroundCompile::InPlace complete; // a saved image waits for its shaders
-        ok = s.Render(target, hdrTarget, false, windowGeometry);
+        ok = s.Render(target, hdrTarget, false, windowGeometry, lens);
     }
     rgba.resize(static_cast<size_t>(width) * height * format->texel_size);
     pl_tex_transfer_params transfer = {};

@@ -931,6 +931,24 @@ msgstr "黑色阈值"
 msgid "Maximum detected bar brightness, as a percentage of decoded SDR white."
 msgstr "检测到的最大黑边亮度，以解码后 SDR 白色的百分比表示。"
 
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Anamorphic Lens"
+msgstr "变形镜头"
+
+#. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
+msgid "Squeezes the full-screen picture for the lens and crops black bars."
+msgstr "按镜头横向压缩全屏画面，并裁剪黑边。"
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Lens Factor"
+msgstr "镜头系数"
+
+#. Setting description (Processing > Detection & Zoom > Lens Factor)
+msgid "How much the lens widens the picture."
+msgstr "镜头将画面横向拉宽的倍数。"
+
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )

@@ -1,6 +1,8 @@
 #include "Renderer/Backend.h"
 #include "Renderer/ImagePosition.h"
 #include "Settings/SettingsIni.h"
+#include <d3d11_1.h>
+#include <wrl/client.h>
 #include <array>
 #include <cstdio>
 #include <cstdlib>
@@ -8,6 +10,10 @@
 #include <fstream>
 #include <thread>
 #include <chrono>
+#include <algorithm>
+#include <cmath>
+#include <string>
+#include <utility>
 
 static void Require(bool ok, const char* text)
 {
@@ -18,8 +24,553 @@ static void Require(bool ok, const char* text)
     }
 }
 
+// Anamorphic lens: what the lens makes of the squeezed picture must be the
+// picture of a screen that is wider by its factor, subtitles included.
+static void TestAnamorphic()
+{
+    PlaceboSettings saved;
+    saved.anamorphic = TRUE;
+    saved.anamorphicFactor = 1.25f;
+    Require(SUCCEEDED(ValidateSettings(saved)) && BackendSettings(saved).anamorphic == 1.25f, "lens factor");
+    const auto loaded = SettingsIni::Parse(SettingsIni::Serialize(saved));
+    Require(loaded.anamorphic && loaded.anamorphicFactor == 1.25f, "lens INI round trip");
+    Require(SUCCEEDED(SaveSettings(saved)) && LoadSettings().anamorphicFactor == 1.25f, "saved lens factor");
+    saved.anamorphic = FALSE;
+    Require(BackendSettings(saved).anamorphic == 1, "lens off");
+    saved.anamorphicFactor = 2.5f;
+    Require(FAILED(ValidateSettings(saved)), "impossible lens factor rejected");
+    Require(SUCCEEDED(SaveSettings(PlaceboSettings{})), "restore settings");
+
+    constexpr int w = 1280, h = 720, outW = 960, outH = 540, wideW = 1280;
+    constexpr float lens = float(wideW) / outW;
+    VideoFrame frame;
+    frame.width = frame.stride = w;
+    frame.height = h;
+    frame.aspectX = 16;
+    frame.aspectY = 9;
+    frame.color = pl_color_space_bt709;
+
+    struct Case
+    {
+        const char* name;
+        int bar;                    // encoded black rows above and below the picture
+        bool detect;                // the user's own black bar switches
+        std::array<int, 4> margins; // black left, top, right, bottom of the squeezed picture
+    };
+
+    // 1280x540 is exactly 16:9 times the factor: it fills the screen.
+    for (const Case& c : {Case{"scope film", 90, false, {0, 0, 0, 0}},
+                          Case{"scope film, detection on", 90, true, {0, 0, 0, 0}},
+                          Case{"16:9 film", 0, false, {120, 0, 120, 0}},
+                          Case{"small bars", 20, false, {99, 0, 99, 0}}})
+    {
+        std::vector<uint8_t> source(w * h * 3 / 2, 128);
+        for (int y = 0; y < h; ++y)
+            for (int x = 0; x < w; ++x)
+            {
+                const double r = std::hypot(x - w / 2, y - h / 2);
+                source[size_t(y) * w + x] =
+                    y < c.bar || y >= h - c.bar ? uint8_t(16) : uint8_t(130 + 60 * std::sin(r / 25));
+            }
+        const auto render = [&](int width, float factor, bool subtitles)
+        {
+            PlaceboBackend backend;
+            RenderSettings settings;
+            settings.peakDetect = settings.colorAdjustment = false;
+            settings.anamorphic = lens;
+            settings.blackBars.enabled = c.detect || factor == 1;
+            settings.blackBars.crop = TRUE;
+            Require(SUCCEEDED(backend.SetSettings(settings)), "lens settings");
+            if (subtitles)
+                backend.SetOverlayPainter(
+                    [&](ID3D11Device*, ID3D11DeviceContext* context, int paintW, int paintH, const RECT& video)
+                    {
+                        Require(paintW == wideW && paintH == outH && video.right <= wideW, "subtitle view");
+                        Microsoft::WRL::ComPtr<ID3D11RenderTargetView> view;
+                        Microsoft::WRL::ComPtr<ID3D11DeviceContext1> context1;
+                        context->OMGetRenderTargets(1, &view, nullptr);
+                        Require(SUCCEEDED(context->QueryInterface(IID_PPV_ARGS(&context1))), "context");
+                        const float white[4] = {1, 1, 1, 1};
+                        const D3D11_RECT text = {video.left + 200, 440, video.right - 200, 500};
+                        context1->ClearView(view.Get(), white, &text, 1);
+                        return S_OK;
+                    });
+            Require(SUCCEEDED(backend.Upload(frame, source.data(), source.size())), "upload lens picture");
+            std::vector<uint8_t> pixels;
+            for (const auto until = GetTickCount64() + 5000; !backend.BlackBars().measured && GetTickCount64() < until;)
+                Require(SUCCEEDED(backend.RenderOffscreen(width, outH, pixels, false, 8, false, factor)), "measure");
+            Require(backend.BlackBars().measured, "bars measured without the user's switches");
+            Require(SUCCEEDED(backend.RenderOffscreen(width, outH, pixels, false, 8, false, factor)), "lens picture");
+            return pixels;
+        };
+        for (const bool subtitles : {false, true})
+        {
+            const auto squeezed = render(outW, lens, subtitles), wide = render(wideW, 1, subtitles);
+            const auto lit = [&](int x, int y) { return squeezed[(size_t(y) * outW + x) * 4 + 1] > 25; };
+            std::array<int, 4> margins = {};
+            while (margins[0] < outW / 2 && !lit(margins[0], outH / 2))
+                ++margins[0];
+            while (margins[1] < outH / 2 && !lit(outW / 2, margins[1]))
+                ++margins[1];
+            while (margins[2] < outW / 2 && !lit(outW - 1 - margins[2], outH / 2))
+                ++margins[2];
+            while (margins[3] < outH / 2 && !lit(outW / 2, outH - 1 - margins[3]))
+                ++margins[3];
+            // Widen the squeezed picture like the lens and compare.
+            double difference = 0;
+            for (int y = 0; y < outH; ++y)
+                for (int x = 0; x < wideW; ++x)
+                {
+                    const float at = std::clamp((x + .5f) / lens - .5f, 0.f, outW - 1.f);
+                    const int left = int(at), right = std::min(left + 1, outW - 1);
+                    const float part = at - left;
+                    const float value = squeezed[(size_t(y) * outW + left) * 4 + 1] * (1 - part) +
+                                        squeezed[(size_t(y) * outW + right) * 4 + 1] * part;
+                    difference += std::abs(value - wide[(size_t(y) * wideW + x) * 4 + 1]);
+                }
+            difference /= double(wideW) * outH;
+            printf("lens, %s%s: margins L %d, T %d, R %d, B %d, difference %.3f of 255\n",
+                   c.name,
+                   subtitles ? " with subtitles" : "",
+                   margins[0],
+                   margins[1],
+                   margins[2],
+                   margins[3],
+                   difference);
+            for (int i = 0; i < 4; ++i)
+                // The detector keeps a few black rows as a safety margin.
+                Require(std::abs(margins[i] - c.margins[i]) <= 8, "margins of the squeezed picture");
+            Require(difference < 1, "the lens shows the picture of a wider screen");
+        }
+    }
+    puts("PASS anamorphic lens");
+}
+
+// Every black bar option with the lens: widened again, the picture must be the
+// one the same options give on a screen wider by the factor.
+static void TestLensOptions(int only = -1)
+{
+    constexpr int w = 1280, h = 720, outW = 960, outH = 540, wideW = 1280;
+    constexpr float lens = float(wideW) / outW;
+    VideoFrame frame;
+    frame.width = frame.stride = w;
+    frame.height = h;
+    frame.aspectX = 16;
+    frame.aspectY = 9;
+    frame.color = pl_color_space_bt709;
+    const auto film = [&](int barX, int barY, bool caption)
+    {
+        std::vector<uint8_t> source(w * h * 3 / 2, 128);
+        for (int y = 0; y < h; ++y)
+            for (int x = 0; x < w; ++x)
+            {
+                const bool black = x < barX || x >= w - barX || y < barY || y >= h - barY;
+                const double r = std::hypot(x - w * .4, y - h * .45);
+                source[size_t(y) * w + x] = black ? uint8_t(16) : uint8_t(130 + 60 * std::sin(r / 25));
+                if (caption && y >= h - 45 && y < h - 15 && x >= 420 && x < 860)
+                    source[size_t(y) * w + x] = 235;
+            }
+        return source;
+    };
+
+    struct Screen
+    {
+        PlaceboBackend backend;
+        int width;
+        float factor;
+        std::vector<uint8_t> pixels;
+
+        void Render(bool player = false)
+        {
+            Require(SUCCEEDED(backend.RenderOffscreen(width, outH, pixels, false, 8, player, factor)), "lens render");
+        }
+    };
+
+    int compared = 0, failed = 0;
+    double worst = 0;
+    const auto compare = [&](Screen& squeezed, Screen& wide, const std::string& name)
+    {
+        double sum = 0;
+        int distant = 0;
+        for (int y = 0; y < outH; ++y)
+            for (int x = 0; x < wideW; ++x)
+            {
+                const float at = std::clamp((x + .5f) / lens - .5f, 0.f, outW - 1.f);
+                const int left = int(at), right = std::min(left + 1, outW - 1);
+                const float part = at - left;
+                const double off = std::abs(squeezed.pixels[(size_t(y) * outW + left) * 4 + 1] * (1 - part) +
+                                            squeezed.pixels[(size_t(y) * outW + right) * 4 + 1] * part -
+                                            wide.pixels[(size_t(y) * wideW + x) * 4 + 1]);
+                sum += off;
+                distant += off > 60;
+            }
+        const double mean = sum / (double(wideW) * outH), distantShare = 100. * distant / (double(wideW) * outH);
+        const bool ok = mean < 1 && distantShare < .3;
+        ++compared;
+        failed += !ok;
+        worst = std::max(worst, mean);
+        if (!ok)
+            printf("DIFFERENT %s: %.3f of 255, %.2f %% far off\n", name.c_str(), mean, distantShare);
+    };
+    RenderSettings base;
+    base.peakDetect = base.colorAdjustment = false;
+    base.anamorphic = lens;
+    // The wide screen always detects and crops, as the lens does by itself.
+    const auto apply = [&](Screen& screen, RenderSettings settings)
+    {
+        if (screen.factor == 1)
+            settings.blackBars.enabled = settings.blackBars.crop = TRUE;
+        Require(SUCCEEDED(screen.backend.SetSettings(settings)), "lens option settings");
+    };
+    const auto settle = [&](Screen& screen, auto done)
+    {
+        screen.Render(); // new settings and pictures only count from here
+        for (const auto until = GetTickCount64() + 6000; !done(screen.backend.BlackBars()) && GetTickCount64() < until;)
+        {
+            screen.Render();
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+        const bool ok = done(screen.backend.BlackBars());
+        screen.Render();
+        return ok;
+    };
+    const auto measured = [](const BlackBarStatus& s) { return s.measured; };
+    const auto protecting = [](const BlackBarStatus& s) { return s.protectingSubtitles; };
+
+    struct Film
+    {
+        const char* name;
+        int barX, barY;
+    };
+
+    constexpr Film films[] = {{"scope", 0, 90},
+                              {"16:9", 0, 0},
+                              {"small bars", 0, 20},
+                              {"near scope", 0, 84},
+                              {"4:3", 160, 0},
+                              {"bars on all sides", 80, 60}};
+    for (const Film& f : films)
+        for (const bool caption : {false, true})
+            for (const int angle : {0, 90, 180})
+            {
+                if (only >= 0 && &f != films + only)
+                    continue;
+                if ((caption && f.barY < 60) || (caption && angle == 90))
+                    continue;
+                Screen squeezed{.width = outW, .factor = lens}, wide{.width = wideW, .factor = 1};
+                std::vector<std::vector<uint8_t>> shapes;
+                for (const int keep : {1, 0})
+                    for (const int zoom : {0, 1, 2})
+                        for (const int position : {0, 1, 2})
+                            for (const int user : {0, 1, 2})
+                            {
+                                if (user != 0 && position == 2)
+                                    continue;
+                                RenderSettings settings = base;
+                                settings.blackBars.enabled = user != 0;
+                                settings.blackBars.crop = user != 1;
+                                settings.blackBars.keepSubtitles = keep;
+                                settings.blackBars.zoom = zoom;
+                                settings.imagePosition = position;
+                                const bool first = !squeezed.backend.BlackBars().measured;
+                                for (Screen* screen : {&squeezed, &wide})
+                                {
+                                    apply(*screen, settings);
+                                    if (first)
+                                    {
+                                        Require(SUCCEEDED(screen->backend.SetRotation(angle)), "rotation");
+                                        const auto clean = film(f.barX, f.barY, false);
+                                        Require(SUCCEEDED(screen->backend.Upload(frame, clean.data(), clean.size())),
+                                                "upload");
+                                        Require(settle(*screen, measured), "bars measured");
+                                        const auto shown = film(f.barX, f.barY, caption);
+                                        Require(SUCCEEDED(screen->backend.Upload(frame, shown.data(), shown.size())),
+                                                "upload");
+                                    }
+                                    Require(settle(*screen, measured), "bars still measured");
+                                    if (caption && keep)
+                                        Require(settle(*screen, protecting), "caption seen");
+                                }
+                                if (std::find(shapes.begin(), shapes.end(), wide.pixels) == shapes.end())
+                                    shapes.push_back(wide.pixels);
+                                compare(squeezed,
+                                        wide,
+                                        std::string(f.name) + (caption ? " + caption" : "") + ", angle " +
+                                            std::to_string(angle) + ", keep " + std::to_string(keep) + ", zoom " +
+                                            std::to_string(zoom) + ", position " + std::to_string(position) +
+                                            ", user switches " + std::to_string(user));
+                            }
+                printf("lens options, %s%s, angle %d: %zu different pictures\n",
+                       f.name,
+                       caption ? " + caption" : "",
+                       angle,
+                       shapes.size());
+            }
+
+    // Follow Changing Black Bars: scope, IMAX scene without bars, scope again.
+    for (const int zoom : {0, 1, 2})
+    {
+        if (only >= 0 && only < 6)
+            break;
+        Screen squeezed{.width = outW, .factor = lens}, wide{.width = wideW, .factor = 1};
+        RenderSettings settings = base;
+        settings.blackBars.dynamic = TRUE;
+        settings.blackBars.zoom = zoom;
+        for (const int bar : {90, 0, 90})
+        {
+            for (Screen* screen : {&squeezed, &wide})
+            {
+                apply(*screen, settings);
+                const auto source = film(0, bar, false);
+                Require(SUCCEEDED(screen->backend.Upload(frame, source.data(), source.size())), "upload");
+                const bool followed = settle(*screen,
+                                             [bar](const BlackBarStatus& s)
+                                             { return s.measured && std::abs(int(s.active.top) - bar) <= 8; });
+                Require(followed, "changing bars followed");
+            }
+            compare(squeezed, wide, "changing bars " + std::to_string(bar) + ", zoom " + std::to_string(zoom));
+        }
+    }
+
+    // A frame the player chose: zoomed in, stretched, normal size.
+    for (const RECT& r : {RECT{-240, -135, 1200, 675}, RECT{-100, -50, 1060, 590}, RECT{320, 180, 640, 360}})
+    {
+        if (only >= 0 && only < 6)
+            break;
+        Screen squeezed{.width = outW, .factor = lens}, wide{.width = wideW, .factor = 1};
+        constexpr int shift = (wideW - outW) / 2;
+        const auto source = film(0, 90, false);
+        for (Screen* screen : {&squeezed, &wide})
+        {
+            apply(*screen, base);
+            Require(SUCCEEDED(screen->backend.Upload(frame, source.data(), source.size())), "upload");
+            const int by = screen->factor == 1 ? shift : 0;
+            screen->backend.SetGeometry(RECT{}, RECT{r.left + by, r.top, r.right + by, r.bottom});
+            Require(settle(*screen, measured), "bars measured");
+            screen->Render(true);
+        }
+        compare(squeezed, wide, "player frame " + std::to_string(r.left) + "," + std::to_string(r.top));
+    }
+    printf("lens options: %d combinations, %d different, worst %.3f of 255\n", compared, failed, worst);
+    Require(failed == 0, "every black bar option works with the lens");
+    puts("PASS lens with every black bar option");
+}
+
+// Every packaged shader with the lens, against the wider screen. Run by hand
+// with --lens-shaders CASE [FOLDER [FIRST]]; needs shaders\PlayKit next to the test.
+static void TestLensShaders(int number, const char* folder, int first)
+{
+    struct Case
+    {
+        const char* name;
+        int w, h, bar;
+    };
+
+    constexpr Case cases[] = {{"enlarged, scope", 480, 270, 34},
+                              {"enlarged, 16:9", 480, 270, 0},
+                              {"same size, scope", 960, 540, 68},
+                              {"same size, 16:9", 960, 540, 0},
+                              {"reduced, scope", 1920, 1080, 136},
+                              {"reduced, 16:9", 1920, 1080, 0}};
+    const Case& c = cases[number];
+    constexpr int outW = 960, outH = 540, wideW = 1280;
+    constexpr float lens = float(wideW) / outW;
+    VideoFrame frame;
+    frame.width = frame.stride = c.w;
+    frame.height = c.h;
+    frame.aspectX = 16;
+    frame.aspectY = 9;
+    frame.color = pl_color_space_bt709;
+    std::vector<uint8_t> source(size_t(c.w) * c.h * 3 / 2, 128);
+    const double size = c.w / 960.;
+    unsigned seed = 1;
+    const auto noise = [&] { return int((seed = seed * 1664525 + 1013904223) >> 24) % 9 - 4; };
+    for (int y = 0; y < c.h; ++y)
+        for (int x = 0; x < c.w; ++x)
+        {
+            const double u = x / size, v = y / size;
+            int value = 60 + int(u / 12); // gradient
+            if (u < 320)
+                value = 120 + int(70 * std::sin(std::hypot(u - 160, v - 270) / 5)) + noise(); // fine rings, noise
+            else if (u > 640)
+                value = (int(u / 24) + int(v / 24)) % 2 ? 190 : 50; // hard edges
+            source[size_t(y) * c.w + x] = y < c.bar || y >= c.h - c.bar ? uint8_t(16) : uint8_t(value);
+        }
+    for (int y = c.bar / 2; y < (c.h - c.bar) / 2; ++y)
+        for (int x = 0; x < c.w / 2; ++x)
+        {
+            uint8_t* uv = &source[size_t(c.w) * c.h + size_t(y) * c.w + x * 2];
+            const double u = x * 2 / size, v = y * 2 / size;
+            uv[0] = uint8_t(128 + 50 * std::sin(u / 30));
+            uv[1] = uint8_t((int(u / 48) + int(v / 48)) % 2 ? 90 : 160);
+        }
+    const auto draw = [&](int shader, int width, float factor)
+    {
+        PlaceboBackend backend;
+        RenderSettings settings;
+        settings.peakDetect = settings.colorAdjustment = false;
+        settings.ditherMethod = 3;
+        settings.anamorphic = lens;
+        settings.blackBars.enabled = settings.blackBars.crop = TRUE;
+        if (shader >= 0)
+            settings.userShaders.shaders[shader].enabled = 1;
+        Require(SUCCEEDED(backend.SetSettings(settings)), "shader settings");
+        Require(SUCCEEDED(backend.Upload(frame, source.data(), source.size())), "upload shader picture");
+        std::vector<uint8_t> pixels, before;
+        for (const auto until = GetTickCount64() + 40000; !backend.BlackBars().measured && GetTickCount64() < until;)
+            Require(SUCCEEDED(backend.RenderOffscreen(width, outH, pixels, false, 8, false, factor)), "measure");
+        Require(backend.BlackBars().measured, "bars measured");
+        for (int i = 0; i < 20 && (i < 3 || pixels != before); ++i)
+        {
+            before = pixels;
+            Require(SUCCEEDED(backend.RenderOffscreen(width, outH, pixels, false, 8, false, factor)), "shader picture");
+        }
+        return pixels;
+    };
+    const auto widen = [&](const std::vector<uint8_t>& squeezed)
+    {
+        std::vector<uint8_t> out(size_t(wideW) * outH * 4, 255);
+        for (int y = 0; y < outH; ++y)
+            for (int x = 0; x < wideW; ++x)
+            {
+                const float at = std::clamp((x + .5f) / lens - .5f, 0.f, outW - 1.f);
+                const int left = int(at), right = std::min(left + 1, outW - 1);
+                for (int p = 0; p < 3; ++p)
+                    out[(size_t(y) * wideW + x) * 4 + p] =
+                        uint8_t(squeezed[(size_t(y) * outW + left) * 4 + p] * (1 - at + left) +
+                                squeezed[(size_t(y) * outW + right) * 4 + p] * (at - left) + .5f);
+            }
+        return out;
+    };
+    const auto difference = [](const std::vector<uint8_t>& a, const std::vector<uint8_t>& b)
+    {
+        double sum = 0;
+        for (size_t i = 0; i < a.size(); ++i)
+            sum += i % 4 == 3 ? 0 : std::abs(a[i] - b[i]);
+        return sum / (double(a.size()) * .75);
+    };
+    const auto plain = draw(-1, outW, lens), plainWide = draw(-1, wideW, 1);
+    const auto plainLens = widen(plain);
+    printf("%-18s %-30s lens/wide %6.3f\n", c.name, "no shader", difference(plainLens, plainWide));
+    for (int id = first; id < ShaderBuiltinCount; ++id)
+    {
+        const auto squeezed = draw(id, outW, lens), wide = draw(id, wideW, 1);
+        const auto seen = widen(squeezed);
+        printf("%-18s %-30s lens/wide %6.3f  effect lens %6.3f wide %6.3f\n",
+               c.name,
+               ShaderCatalog[id].file,
+               difference(seen, wide),
+               difference(squeezed, plain),
+               difference(wide, plainWide));
+        if (folder)
+        {
+            std::ofstream file(std::string(folder) + "/" + std::to_string(number) + "_" + ShaderCatalog[id].file +
+                                   ".rgba",
+                               std::ios::binary);
+            file.write(reinterpret_cast<const char*>(seen.data()), std::streamsize(seen.size()));
+            file.write(reinterpret_cast<const char*>(wide.data()), std::streamsize(wide.size()));
+        }
+    }
+}
+
+// Shaders that compare colours with the source must look at the cropped place:
+// PixelClipper read the encoded bars and turned the picture's edges grey.
+static void TestCroppedChromaShaders()
+{
+    constexpr int w = 640, h = 360, outW = 1280, outH = 720;
+
+    struct Format
+    {
+        const char* name;
+        PixelFormat format;
+        int chromaRows;
+    };
+
+    for (const Format& f : {Format{"4:2:0", PixelFormat::NV12, h / 2}, Format{"4:2:2", PixelFormat::NV16, h}})
+        for (const auto& [barX, barY] : {std::pair{0, 0}, std::pair{0, 48}, std::pair{80, 0}, std::pair{40, 40}})
+        {
+            VideoFrame frame;
+            frame.width = frame.stride = w;
+            frame.height = h;
+            frame.aspectX = 16;
+            frame.aspectY = 9;
+            frame.format = f.format;
+            frame.color = pl_color_space_bt709;
+            const int step = h / f.chromaRows;
+            const auto black = [&](int x, int y) { return x < barX || x >= w - barX || y < barY || y >= h - barY; };
+            std::vector<uint8_t> source(size_t(w) * (h + f.chromaRows), 128);
+            for (int y = 0; y < h; ++y)
+                for (int x = 0; x < w; ++x)
+                    source[size_t(y) * w + x] = black(x, y) ? uint8_t(16) : uint8_t(110 + x / 12);
+            for (int y = 0; y < f.chromaRows; ++y)
+                for (int x = 0; x < w; ++x)
+                    if (!black(x, y * step))
+                        source[size_t(w) * (h + y) + x] = (x / 32 + y * step / 32) % 2 ? 90 : 170;
+            const auto draw = [&](const char* shader)
+            {
+                PlaceboBackend backend;
+                RenderSettings settings;
+                settings.peakDetect = settings.colorAdjustment = false;
+                settings.ditherMethod = 3;
+                settings.blackBars.enabled = settings.blackBars.crop = TRUE;
+                for (int id = 0; shader && id < ShaderBuiltinCount; ++id)
+                    settings.userShaders.shaders[id].enabled = !std::strcmp(ShaderCatalog[id].file, shader);
+                Require(SUCCEEDED(backend.SetSettings(settings)), "chroma shader settings");
+                Require(SUCCEEDED(backend.Upload(frame, source.data(), source.size())), "upload chroma picture");
+                std::vector<uint8_t> pixels;
+                const auto until = GetTickCount64() + 20000;
+                do
+                    Require(SUCCEEDED(backend.RenderOffscreen(outW, outH, pixels)), "chroma picture");
+                while (!backend.BlackBars().measured && GetTickCount64() < until);
+                Require(backend.BlackBars().measured, "bars measured");
+                Require(SUCCEEDED(backend.RenderOffscreen(outW, outH, pixels)), "cropped chroma picture");
+                return pixels;
+            };
+            const auto plain = draw(nullptr);
+            for (const char* shader : {"PixelClipper_RT.glsl", "KrigBilateral.glsl", "CfL_Prediction_RT.glsl"})
+            {
+                const auto shown = draw(shader);
+                double sum = 0;
+                for (size_t i = 0; i < shown.size(); ++i)
+                    sum += std::abs(shown[i] - plain[i]);
+                sum /= double(shown.size()) * .75;
+                printf("chroma %s, bars %d,%d, %s: changes %.3f of 255\n", f.name, barX, barY, shader, sum);
+                Require(shown != plain, "the shader runs");
+                Require(sum < 4, "a chroma shader keeps the colours of a cropped picture");
+            }
+        }
+    puts("PASS chroma shaders with cropped bars");
+}
+
 int main(int argc, char** argv)
 {
+    if (argc == 2 && !std::strcmp(argv[1], "--chroma"))
+    {
+        TestCroppedChromaShaders();
+        return 0;
+    }
+    if (argc >= 3 && !std::strcmp(argv[1], "--lens-shaders"))
+    {
+        TestLensShaders(
+            std::clamp(std::atoi(argv[2]), 0, 5), argc > 3 ? argv[3] : nullptr, argc > 4 ? std::atoi(argv[4]) : 0);
+        return 0;
+    }
+    if (argc == 3 && !std::strcmp(argv[1], "--lens"))
+    {
+        // One film (0 to 5) or the rest (6), so that parts can run at once.
+        TestLensOptions(std::atoi(argv[2]));
+        return 0;
+    }
+    TestAnamorphic();
+    if (argc == 2 && !std::strcmp(argv[1], "--lens"))
+    {
+        TestLensOptions();
+        return 0;
+    }
+    // The other films take a minute: --lens.
+    TestLensOptions(0);
+    TestLensOptions(6);
+    TestCroppedChromaShaders();
     for (int position : {0, 1, 2})
     {
         PlaceboSettings saved;

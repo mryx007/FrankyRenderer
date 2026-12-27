@@ -132,7 +132,10 @@ vec4 hook() {
 const float strength = CLIP_cscale;
 
 vec4 hook() {
-    vec2 pp = CHROMA_pos * CHROMA_size - vec2(0.5);
+    // FrankyRenderer: CHROMA is the whole picture, CHROMA_SCALED only its crop.
+    // CHROMA_off is where the crop starts, input_size its size in luma pixels.
+    vec2 subsampling = max(ceil((tex_offset + input_size) / CHROMA_size - 0.01), 1.0);
+    vec2 pp = CHROMA_off + CHROMA_SCALED_pos * input_size / subsampling - vec2(0.5);
     vec2 fp = floor(pp);
 
     vec4 f = CHROMA_tex(vec2((fp + vec2( 0.5, 0.5)) * CHROMA_pt));

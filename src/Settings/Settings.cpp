@@ -109,6 +109,8 @@ static PlaceboSettings Salvage(const PlaceboSettings& loaded)
         FIELD(userShaders),
         FIELD(blackBars),
         FIELD(imagePosition),
+        FIELD(anamorphic),
+        FIELD(anamorphicFactor),
         FIELD(extras),
         // Dependent pairs first together, then individually.
         GROUP(d.kneeMinimum = s.kneeMinimum; d.kneeMaximum = s.kneeMaximum),
@@ -366,6 +368,8 @@ PlaceboSettings LoadSettings(const std::wstring& display)
     Bool(key, L"StatisticsOverTopBar", settings.statisticsOverTopBar);
     Bool(key, L"StatisticsOverBottomBar", settings.statisticsOverBottomBar);
     Bool(key, L"LinearDownscaling", settings.linearDownscaling);
+    Bool(key, L"Anamorphic", settings.anamorphic);
+    Float(key, L"AnamorphicFactor", settings.anamorphicFactor);
     Bool(key, L"DisplayModeSwitch", settings.displayModeSwitch);
     String(key, L"DisplayModes", settings.displayModes);
     Float(key, L"DisplayModeDelay", settings.displayModeDelay);
@@ -576,6 +580,8 @@ HRESULT ValidateSettings(const PlaceboSettings& s)
         return E_INVALIDARG;
     if (!ValidBlackBars(s.blackBars) || s.imagePosition < 0 || s.imagePosition > 2)
         return E_INVALIDARG;
+    if ((s.anamorphic != FALSE && s.anamorphic != TRUE) || !(s.anamorphicFactor >= 1 && s.anamorphicFactor <= 2))
+        return E_INVALIDARG;
     if (!ValidExtras(s.extras))
         return E_INVALIDARG;
     if (!ValidCombinedMapping(s))
@@ -671,6 +677,7 @@ RenderSettings BackendSettings(const PlaceboSettings& s)
     out.userShaders = s.userShaders;
     out.blackBars = s.blackBars;
     out.imagePosition = s.imagePosition;
+    out.anamorphic = s.anamorphic ? s.anamorphicFactor : 1.f;
     out.extras = s.extras;
     out.colorMapping = s.colorMapping;
     out.hdrMode = s.hdrMode;
@@ -823,6 +830,8 @@ static HRESULT WriteSettings(const PlaceboSettings& s)
     save(L"UserShadersV4", REG_BINARY, &s.userShaders, sizeof(s.userShaders));
     save(L"BlackBarsV1", REG_BINARY, &s.blackBars, sizeof(s.blackBars));
     save(L"ImagePosition", REG_DWORD, &s.imagePosition, 4);
+    save(L"Anamorphic", REG_DWORD, &s.anamorphic, 4);
+    save(L"AnamorphicFactor", REG_BINARY, &s.anamorphicFactor, 4);
     save(L"RendererExtrasV1", REG_BINARY, &s.extras, sizeof(s.extras));
     save(L"ColorMappingV1", REG_BINARY, &s.colorMapping, sizeof(s.colorMapping));
     save(L"HDRMode", REG_DWORD, &s.hdrMode, 4);
