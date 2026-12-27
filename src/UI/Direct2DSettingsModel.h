@@ -401,7 +401,7 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             offered = DisplayModes::Describe(monitor.szDevice, [](const wchar_t* text) { return Tr(text); });
         }
         list.desc = L"Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and 59 mean "
-                    L"23.976, 29.97 and 59.94 Hz.";
+                    L"23.976, 29.97 and 59.94 Hz. Most films need 23, not 24.";
         if (!offered.empty())
             list.desc += L"\n" + offered;
         mode.controls.push_back(std::move(list));

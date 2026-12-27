@@ -241,10 +241,11 @@ msgstr "Povolené režimy"
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
-"59 mean 23.976, 29.97 and 59.94 Hz."
+"59 mean 23.976, 29.97 and 59.94 Hz. Most films need 23, not 24."
 msgstr ""
 "Režimy oddělujte čárkami, např. 2160p23. Pokud chcete zachovat rozlišení, "
-"zadejte jen 23. Hodnoty 23, 29 a 59 znamenají 23,976, 29,97 a 59,94 Hz."
+"zadejte jen 23. Hodnoty 23, 29 a 59 znamenají 23,976, 29,97 a 59,94 Hz. "
+"Většina filmů potřebuje 23, ne 24."
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"

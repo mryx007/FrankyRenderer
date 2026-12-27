@@ -245,10 +245,11 @@ msgstr "Разрешённые режимы"
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
-"59 mean 23.976, 29.97 and 59.94 Hz."
+"59 mean 23.976, 29.97 and 59.94 Hz. Most films need 23, not 24."
 msgstr ""
 "Через запятую, например 2160p23, или просто 23, чтобы сохранить разрешение. "
-"23, 29 и 59 означают 23,976, 29,97 и 59,94 Гц."
+"23, 29 и 59 означают 23,976, 29,97 и 59,94 Гц. Для большинства фильмов нужно "
+"23, а не 24."
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"

@@ -245,10 +245,11 @@ msgstr "Modes autorisés"
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
-"59 mean 23.976, 29.97 and 59.94 Hz."
+"59 mean 23.976, 29.97 and 59.94 Hz. Most films need 23, not 24."
 msgstr ""
 "Séparés par des virgules, ex. 2160p23, ou simplement 23 pour conserver la "
-"résolution. 23, 29 et 59 correspondent à 23,976, 29,97 et 59,94 Hz."
+"résolution. 23, 29 et 59 correspondent à 23,976, 29,97 et 59,94 Hz. La "
+"plupart des films ont besoin de 23, pas de 24."
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"

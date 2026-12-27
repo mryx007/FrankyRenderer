@@ -240,10 +240,11 @@ msgstr "許可するモード"
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
-"59 mean 23.976, 29.97 and 59.94 Hz."
+"59 mean 23.976, 29.97 and 59.94 Hz. Most films need 23, not 24."
 msgstr ""
 "カンマ区切りで入力します（例: 2160p23）。解像度を維持する場合は23のように数値"
-"のみを指定します。23、29、59はそれぞれ23.976、29.97、59.94 Hzを意味します。"
+"のみを指定します。23、29、59はそれぞれ23.976、29.97、59.94 Hzを意味します。ほ"
+"とんどの映画では24ではなく23が必要です。"
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"

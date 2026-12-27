@@ -240,10 +240,11 @@ msgstr "허용된 모드"
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
-"59 mean 23.976, 29.97 and 59.94 Hz."
+"59 mean 23.976, 29.97 and 59.94 Hz. Most films need 23, not 24."
 msgstr ""
 "쉼표로 구분, 2160p23 또는 해상도를 유지하기 위해 그냥 23으로 하세요. 23, 29, "
-"59는 각각 23.976, 29.97, 59.94Hz를 의미합니다."
+"59는 각각 23.976, 29.97, 59.94Hz를 의미합니다. 대부분의 영화에는 24가 아니라 "
+"23이 필요합니다."
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"

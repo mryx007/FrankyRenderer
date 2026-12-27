@@ -72,6 +72,20 @@ int main()
               "clock-driven speed change at 1.4x restores the desktop mode, then normal speed selects 23 again");
         Check(Pick(tv, played(417083, 1.5)) == -1, "23.976 fps at 1.5x has no mode: desktop mode returns");
         Check(Pick(tv, played(400000, 2)) == 2, "25 fps at 2x -> 2160p50");
+        // A listed mode the display lacks is left out before playback pauses.
+        const auto offered = [](const wchar_t* list, double rate, int height)
+        {
+            std::vector<DisplayModes::Mode> wanted, has;
+            Check(DisplayModes::Parse(list, wanted) && DisplayModes::Parse(L"2160p60, 1080p23, 1080p60, 1080p119", has),
+                  "lists");
+            const auto left = DisplayModes::Offered(wanted, has, height);
+            const int at = DisplayModes::Choose(left, rate);
+            return at < 0 ? std::wstring() : DisplayModes::Name(left[at]);
+        };
+        Check(offered(L"2160p23", film, 1080).empty(), "a missing mode is left out");
+        Check(offered(L"2160p23, 1080p119", film, 1080) == L"1080p119", "another listed mode that fits is used");
+        Check(offered(L"23", film, 1080) == L"23" && offered(L"23", film, 2160).empty(),
+              "a rate alone needs the current resolution");
         puts("PASS display mode list parsing and selection");
         return 0;
     }

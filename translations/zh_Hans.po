@@ -227,10 +227,10 @@ msgstr "允许的显示模式"
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
-"59 mean 23.976, 29.97 and 59.94 Hz."
+"59 mean 23.976, 29.97 and 59.94 Hz. Most films need 23, not 24."
 msgstr ""
 "以逗号分隔，例如 2160p23，或仅输入 23 以保持原分辨率。其中 23、29 和 59 分别"
-"代表 23.976、29.97 和 59.94 Hz。"
+"代表 23.976、29.97 和 59.94 Hz。大多数电影需要 23，而不是 24。"
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"

@@ -4513,8 +4513,22 @@ bool Renderer::CheckDisplayMode(ModePause* paused)
     double rate = duration > 0 ? 1e7 / double(duration) : 0;
     if (deinterlacingActive)
         rate *= 2;
-    const int chosen =
-        config.enabled && fullscreen && state != State_Stopped ? DisplayModes::Choose(config.modes, rate) : -1;
+    if (!fullscreen)
+        failedMode = {};
+    int chosen = -1;
+    if (config.enabled && fullscreen && state != State_Stopped)
+    {
+        // Pausing for a mode the display lacks or refuses would repeat: the
+        // resumed playback asks for the next check.
+        const int wanted = DisplayModes::Choose(config.modes, rate);
+        const auto name = wanted < 0 ? std::wstring() : DisplayModes::Name(config.modes[wanted]);
+        config.modes = DisplayModes::Offered(config.modes, monitor.szDevice);
+        if (failedMode.code)
+            std::erase(config.modes, failedMode);
+        chosen = DisplayModes::Choose(config.modes, rate);
+        if (wanted >= 0 && chosen < 0)
+            Trace("Display mode %ls not available on %ls", name.c_str(), monitor.szDevice);
+    }
     const auto delay = static_cast<DWORD>(config.delay * 1000 + .5f);
     const bool pauseFirst = config.enabled && fullscreen && state == State_Running && delay;
     if (chosen < 0)
@@ -4547,7 +4561,8 @@ bool Renderer::CheckDisplayMode(ModePause* paused)
     }
     if (!modeSwitcher.Switch(monitor.szDevice, mode))
     {
-        Trace("Display mode %ls not available on %ls", DisplayModes::Name(mode).c_str(), monitor.szDevice);
+        Trace("Display mode %ls refused by %ls", DisplayModes::Name(mode).c_str(), monitor.szDevice);
+        failedMode = mode;
         return false;
     }
     modeWindow = bounds;

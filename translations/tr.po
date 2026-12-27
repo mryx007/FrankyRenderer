@@ -244,10 +244,11 @@ msgstr "İzin Verilen Modlar"
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
-"59 mean 23.976, 29.97 and 59.94 Hz."
+"59 mean 23.976, 29.97 and 59.94 Hz. Most films need 23, not 24."
 msgstr ""
 "Virgülle ayrılmış, örneğin 2160p23, ya da çözünürlüğü korumak için sadece "
-"23. 23, 29 ve 59, sırasıyla 23,976, 29,97 ve 59,94 Hz anlamına gelir."
+"23. 23, 29 ve 59, sırasıyla 23,976, 29,97 ve 59,94 Hz anlamına gelir. Çoğu "
+"film için 24 değil, 23 gerekir."
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"

@@ -394,7 +394,8 @@ class Renderer final : public CBaseVideoRenderer,
     std::shared_ptr<ModePause> modePause; // guarded by modeLock
     DisplayModes::Switcher modeSwitcher;
     WindowsHdr::Switcher hdrSwitcher;
-    RECT modeWindow = {}; // fullscreen window rectangle when the mode was switched
+    RECT modeWindow = {};          // fullscreen window rectangle when the mode was switched
+    DisplayModes::Mode failedMode; // refused by the display, until fullscreen ends
     std::atomic<uint64_t> modeHoldUntil = 0;
     // The source's frame duration. frameDuration follows the presented samples,
     // which Smooth Motion delivers at the display rate.
