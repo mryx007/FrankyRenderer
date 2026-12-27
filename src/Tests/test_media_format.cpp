@@ -1,3 +1,4 @@
+#include "Renderer/HdrToneCurve.h"
 #include "Renderer/MediaFormat.h"
 #include "Renderer/LogDetails.h"
 #include "DirectShow/Include/IMediaSideData.h"
@@ -207,6 +208,28 @@ int main()
         Require(!apply(0x26, other), "another country code is rejected");
     }
     puts("PASS HDR10+ side data: country code 0 (FFmpeg/LAV) and 0xB5 accepted, others rejected");
+    {
+        // The two curves of one real file, and Furiosa's from issue 124.
+        const auto hdr = [](float target, float kneeX, float kneeY, std::initializer_list<int> anchors)
+        {
+            pl_hdr_metadata out = {};
+            out.ootf.target_luma = target;
+            out.ootf.knee_x = kneeX;
+            out.ootf.knee_y = kneeY;
+            for (int anchor : anchors)
+                out.ootf.anchors[out.ootf.num_anchors++] = float(anchor) / 1023;
+            return out;
+        };
+        const auto line = {102, 205, 307, 410, 512, 614, 717, 819, 922};
+        const auto curve = {127, 253, 378, 495, 603, 713, 818, 881, 931};
+        Require(!HasStudioToneCurve(hdr(500, 0, 0, line)), "a straight line is no studio curve");
+        Require(HasStudioToneCurve(hdr(400, .044f, .059f, curve)), "a real curve is used");
+        Require(HasStudioToneCurve(hdr(400, 0, 0, curve)), "a curve from knee 0 is used");
+        Require(HasStudioToneCurve(hdr(400, .012f, .019f, line)), "a knee alone shapes the curve");
+        Require(!HasStudioToneCurve(hdr(400, 0, 0, {})), "no anchors is no curve");
+        Require(!HasStudioToneCurve({}), "no metadata is no curve");
+    }
+    puts("PASS HDR10+ tone curve: a straight line counts as none, real curves are used");
 
     // Diagnostic log details: the full type with the sign of the height, and
     // the file behind a filter (issue 64: one name, several DirectVobSub builds).

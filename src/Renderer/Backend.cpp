@@ -38,6 +38,7 @@
 #include "Renderer/OutputGammaHook.h"
 #include "Renderer/SdrWhiteLevel.h"
 #include "Renderer/DisplayBitDepth.h"
+#include "Renderer/HdrToneCurve.h"
 #include <libplacebo/shaders/custom.h>
 #include <libplacebo/shaders/sampling.h>
 #include <libplacebo/shaders/dithering.h>
@@ -3111,7 +3112,7 @@ struct PlaceboBackend::State
         {
             // Prefer authored scene metadata to libplacebo's measured peak.
             dynamicMap.metadata = PL_HDR_METADATA_HDR10PLUS;
-            if (settings.toneMapping == "auto" && image.color.hdr.ootf.target_luma > 0)
+            if (settings.toneMapping == "auto" && HasStudioToneCurve(image.color.hdr))
                 dynamicMap.tone_mapping_function = &pl_tone_map_st2094_40;
             params.color_map_params = &dynamicMap;
         }
