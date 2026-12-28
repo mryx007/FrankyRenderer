@@ -1,6 +1,7 @@
 ### Added
 - Zoom Mode "Fill Small Bars Only": fills the screen when at most 5% of the picture is cropped ([#120](https://github.com/mryx007/FrankyRenderer/issues/120))
 - Anamorphic Lens (Black Bars & Zoom): squeezes the full-screen picture for a projector with an anamorphic lens, factor adjustable
+- Turkish menu translation
 
 ### Changed
 - Image Analysis: scales for SDR, HDR10 and HLG with a white marker

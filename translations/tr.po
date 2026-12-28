@@ -51,9 +51,7 @@ msgstr "Çıktının Doku Biçimi"
 msgid ""
 "Precision of the final output texture. Auto: 8-bit when the display receives "
 "8 bits, otherwise 10-bit."
-msgstr ""
-"Son çıktı dokusunun çözünürlüğü. Otomatik: Ekran 8 bit aldığında 8 bit, aksi "
-"takdirde 10 bit."
+msgstr "Son çıktı dokusunun hassasiyeti. Otomatik: Ekran 8 bit aldığında 8 bit, aksi takdirde 10 bit."
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
@@ -184,9 +182,7 @@ msgstr "Görüntü Analizi"
 msgid ""
 "Waveform, histogram, RGB parade, false color and gray ramp, before or after "
 "color mapping, without subtitles."
-msgstr ""
-"Dalga formu, histogram, RGB teşhiri, sahte renk ve gri tonlama; renk "
-"eşlemesinden önce veya sonra; altyazı hariç."
+msgstr "Dalga formu, histogram, RGB parade, sahte renk ve gri rampa; renk eşlemesinden önce veya sonra; altyazı hariç."
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
@@ -359,7 +355,7 @@ msgstr ""
 #. Choice (General > Background & Transparency > Blend Against Tiles)
 #. Choice (Scaling > Filters > Skip Downscale Anti-Aliasing)
 msgid "Default (Off)"
-msgstr "Olağan (Kapalı)"
+msgstr "Varsayılan (Kapalı)"
 
 #. Choice (General > Background & Transparency > Skip Target Clearing)
 #. Choice (General > Background & Transparency > Blend Against Tiles)
@@ -1009,20 +1005,20 @@ msgstr ""
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Anamorphic Lens"
-msgstr ""
+msgstr "Anamorfik Lens"
 
 #. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
 msgid "Squeezes the full-screen picture for the lens and crops black bars."
-msgstr ""
+msgstr "Tam ekran görüntüsünü lense uygun olarak yatayda sıkıştırır ve siyah şeritleri kırpar."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Lens Factor"
-msgstr ""
+msgstr "Lens Çarpanı"
 
 #. Setting description (Processing > Detection & Zoom > Lens Factor)
 msgid "How much the lens widens the picture."
-msgstr ""
+msgstr "Lensin görüntüyü ne kadar genişlettiği."
 
 #. Category
 #. Category heading
@@ -1052,19 +1048,16 @@ msgid "RTX Video Super Resolution"
 msgstr "RTX Video Super Resolution"
 
 #. Setting description (Scaling > Filters > RTX Video Super Resolution)
-#, fuzzy
 msgid ""
 "Request AI upscaling through the NVIDIA driver. Requires Super Resolution "
 "enabled in the NVIDIA app."
-msgstr ""
-"NVIDIA sürücüsü üzerinden yapay zekâ destekli upscaling ister. NVIDIA "
-"uygulamasında Süper Çözünürlüğün etkinleştirilmesini gerektirir."
+msgstr "NVIDIA sürücüsü üzerinden yapay zekâ destekli büyütme ister. NVIDIA uygulamasında Super Resolution özelliğinin etkinleştirilmesini gerektirir."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Image Upscaler"
-msgstr "Görüntü Yükseltici"
+msgstr "Görüntü Büyütücü"
 
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
@@ -1177,7 +1170,6 @@ msgstr "ewa_lanczos'un hâle önlemeli çok keskin sürümü (çok yavaş)"
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Image Downscaler"
 msgstr "Görüntü Küçültücü"
 
@@ -1190,7 +1182,6 @@ msgstr ""
 "için seçili filtreyi kopyalar."
 
 #. Choice description (Scaling > Filters > Image Downscaler)
-#, fuzzy
 msgid "Use the same filter as specified for upscaler"
 msgstr "Büyütücü için belirtilen filtreyle aynı filtreyi kullan"
 
@@ -1209,13 +1200,11 @@ msgstr "Hermite ağırlıklı ortalama (hızlı)"
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-#, fuzzy
 msgid "Bilinear (triangle) averaging (fast)"
 msgstr "Çift doğrusal (üçgen) ortalama (hızlı)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Downscale in Linear Light"
 msgstr "Doğrusal Işıkta Küçült"
 
@@ -1297,7 +1286,6 @@ msgstr ""
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
-#, fuzzy
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr "Aşırı örnekleme, FPS'yi koruyarak yalnızca kenar karelerini karıştır"
 
@@ -1318,7 +1306,6 @@ msgstr "Kübik B-spline kare karıştırma"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
-#, fuzzy
 msgid "Clamped Mitchell spline frame mixing"
 msgstr "Sınırlandırılmış Mitchell spline kare karıştırma"
 
@@ -1368,7 +1355,6 @@ msgid "Oversample Threshold"
 msgstr "Aşırı Örnekleme Eşiği"
 
 #. Setting description (Scaling > Filters > Oversample Threshold)
-#, fuzzy
 msgid ""
 "Shows a whole picture instead of a blend when the other would cover less "
 "than this share of a refresh. Fewer double edges; 0 always blends."
@@ -1379,12 +1365,10 @@ msgstr ""
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Skip Downscale Anti-Aliasing"
 msgstr "Küçültme Kenar Yumuşatmasını Atla"
 
 #. Setting description (Scaling > Filters > Skip Downscale Anti-Aliasing)
-#, fuzzy
 msgid ""
 "Faster downscaling without anti-aliasing. Can cause moire and jagged edges. "
 "Default: Off."
@@ -1398,7 +1382,6 @@ msgid "Preserve Frame Mixer Cache"
 msgstr "Kare Karıştırıcı Önbelleğini Koru"
 
 #. Setting description (Scaling > Filters > Preserve Frame Mixer Cache)
-#, fuzzy
 msgid ""
 "Reuses mixed frames after resizing or setting changes. Smoother transitions, "
 "but briefly older quality. Default: Off."
@@ -1425,9 +1408,8 @@ msgstr "Özel filtresi düzenlenecek ölçekleyici görevi."
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Custom: Image Upscaler"
-msgstr "Özel: Görüntü Yükseltici"
+msgstr "Özel: Görüntü Büyütücü"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
@@ -1453,9 +1435,7 @@ msgstr "Başlangıç Filtresi"
 msgid ""
 "Base preset for this custom filter. Its values are inherited until you "
 "change a parameter."
-msgstr ""
-"Bu özel filtre için temel ön ayar. Bir parametreyi değiştirilene kadar "
-"değerleri devralınır."
+msgstr "Bu özel filtre için temel ön ayar. Siz bir parametreyi değiştirene kadar değerleri devralınır."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
@@ -1642,15 +1622,13 @@ msgstr "Başlangıç Filtresini Devral"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Custom: Image Downscaler"
 msgstr "Özel: Görüntü Küçültücü"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Custom: Plane Upscaler (Chroma / Alpha)"
-msgstr "Özel: Düzlem Yükseltici (Kroma / Alfa)"
+msgstr "Özel: Düzlem Büyütücü (Kroma / Alfa)"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
@@ -1804,13 +1782,11 @@ msgstr "DCI-P3 (DCI beyazı)"
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "P3-D65 (Display P3)"
 msgstr "P3-D65 (Display P3)"
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Display Gamma"
 msgstr "Ekran Gaması"
 
@@ -1929,7 +1905,6 @@ msgstr "Algısal"
 
 #. Section heading (Color)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "3D LUT"
 msgstr "3B LUT"
 
@@ -1981,7 +1956,6 @@ msgstr ""
 
 #. Choice (Color > 3D LUT > LUT Type)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Default (SDR Calibration)"
 msgstr "Varsayılan (SDR Kalibrasyonu)"
 
@@ -2236,7 +2210,6 @@ msgstr "Kaynak renklerini çıkış ekranının desteklediği renk uzayına eşl
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Default (libplacebo)"
 msgstr "Varsayılan (libplacebo)"
 
@@ -2257,7 +2230,6 @@ msgstr "Koyulaştır"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Absolute Colorimetric"
 msgstr "Mutlak Renk Ölçümsel"
 
@@ -2331,7 +2303,6 @@ msgstr "Eşzamanlama yükünü azaltmak için gecikmeli parlaklık ölçümü ku
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Show Clipping"
 msgstr "Kırpmayı Göster"
 
@@ -2401,7 +2372,6 @@ msgstr ""
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Tone Mapping Knee"
 msgstr "Ton Eşleme Diz Noktası"
 
@@ -2418,7 +2388,6 @@ msgstr ""
 
 #. Setting name (HDR > Tone Mapping Knee)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Knee Minimum"
 msgstr "En Düşük Diz Noktası"
 
@@ -2476,7 +2445,6 @@ msgstr "Sahneye bağlı Spline eğim ayarının gücü."
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Spline Slope Offset"
 msgstr "Spline Eğim Kaydırması"
 
@@ -2753,7 +2721,6 @@ msgstr "Renk uzayı görselleştirme ton dilimi (-pi – pi)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Visualization Rotation (radians)"
 msgstr "Görselleştirme Dönüşü (radyan)"
 
@@ -2803,7 +2770,6 @@ msgstr ""
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
-#, fuzzy
 msgid "None"
 msgstr "Yok"
 
@@ -2870,7 +2836,6 @@ msgstr "Orta Tonlar"
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "Highlights"
 msgstr "Açık Tonlar"
 
@@ -3238,7 +3203,6 @@ msgstr ""
 "tonlayıcı yazarının ayarını korur."
 
 #. Section description (Shaders > Anti-Ringing)
-#, fuzzy
 msgid "Limit ringing introduced by image upscaling."
 msgstr "Görüntü büyütmeden kaynaklanan hâle oluşumunu sınırlar."
 
@@ -3535,7 +3499,6 @@ msgstr ""
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
-#, fuzzy
 msgid "RUN START (RUN_START)"
 msgstr "BAŞLANGIÇ (RUN_START)"
 
@@ -3599,9 +3562,7 @@ msgstr "EĞİM (GRAD)"
 msgid ""
 "Adjust GRAD for this shader. The default preserves the shader author's "
 "setting."
-msgstr ""
-"Bu tonlayıcı için GRAD değerini ayarlar. Varsayılan, tonlayıcı yazarının "
-"ayarını korur."
+msgstr "Bu tonlayıcı için EĞİM değerini ayarlar. Varsayılan, tonlayıcı yazarının ayarını korur."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
@@ -3852,7 +3813,6 @@ msgid "For 2D animation. Initial shader compilation can take several seconds."
 msgstr "2B animasyon için. İlk tonlayıcı derlemesi birkaç saniye sürebilir."
 
 #. Section description (Shaders > CuNNy 2x12 DS)
-#, fuzzy
 msgid "For 2D animation. Neural 2x upscaling with denoising."
 msgstr "2B animasyon için. Gürültü gidermeli sinir ağı tabanlı 2x büyütme."
 
@@ -4266,71 +4226,71 @@ msgstr "Açar veya kapatır; her basışta durumu değiştirir."
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Ctrl"
-msgstr "Tuş adı: Ctrl"
+msgstr "Ctrl"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Alt"
-msgstr "Tuş adı: Alt"
+msgstr "Alt"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Shift"
-msgstr "Tuş adı: Shift"
+msgstr "Shift"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Space"
-msgstr "Tuş adı: Boşluk"
+msgstr "Boşluk"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Enter"
-msgstr "Tuş adı: Enter"
+msgstr "Enter"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Tab"
-msgstr "Tuş adı: Tab"
+msgstr "Tab"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Backspace"
-msgstr "Tuş adı: Backspace"
+msgstr "Backspace"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Left"
-msgstr "Tuş adı: Sol"
+msgstr "Sol"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Right"
-msgstr "Tuş adı: Sağ"
+msgstr "Sağ"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Up"
-msgstr "Tuş adı: Yukarı"
+msgstr "Yukarı"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Down"
-msgstr "Tuş adı: Aşağı"
+msgstr "Aşağı"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Page Up"
-msgstr "Tuş adı: Page Up"
+msgstr "Page Up"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Page Down"
-msgstr "Tuş adı: Page Down"
+msgstr "Page Down"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Home"
-msgstr "Tuş adı: Home"
+msgstr "Home"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: End"
-msgstr "Tuş adı: End"
+msgstr "End"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Insert"
-msgstr "Tuş adı: Insert"
+msgstr "Insert"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Delete"
-msgstr "Tuş adı: Delete"
+msgstr "Delete"
 
 #. Menu text; keep %d and %s placeholders
 msgid "not available"
@@ -4365,7 +4325,6 @@ msgid "Shader Chain"
 msgstr "Tonlayıcı Zinciri"
 
 #. Menu text; keep %d and %s placeholders
-#, fuzzy
 msgid "Format & Buffering"
 msgstr "Biçim & Arabelleğe Alma"
 
@@ -4446,14 +4405,12 @@ msgid "Delete"
 msgstr "Sil"
 
 #. Menu text; keep %d and %s placeholders
-#, fuzzy
 msgid "The menu now shows \"%s\". Changes on all pages go into the profile."
 msgstr ""
 "Menü artık \"%s\" profilini gösteriyor. Tüm sayfalardaki değişiklikler "
 "profile kaydedilir."
 
 #. Menu text; keep %d and %s placeholders
-#, fuzzy
 msgid "Reset all settings of the profile \"%s\" to neutral values?"
 msgstr "\"%s\" profilinin tüm ayarları nötr değerlere sıfırlansın mı?"
 
@@ -4582,7 +4539,6 @@ msgid "Value or combination is outside the supported range."
 msgstr "Değer veya birleşim desteklenen aralığın dışında."
 
 #. Menu text; keep %d and %s placeholders
-#, fuzzy
 msgid "Could not open the INI file dialog."
 msgstr "INI dosya iletişim kutusu açılamadı."
 
