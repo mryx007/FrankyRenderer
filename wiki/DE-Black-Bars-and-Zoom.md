@@ -29,6 +29,7 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | Dunkle Nachtszenen werden fälschlich abgeschnitten. | [Schwarzschwelle](#black-bars-zoom-detection-zoom-black-threshold) senken, etwa von 2 auf 1. | Sehr dunkle Bildteile sollen sichtbar bleiben. |
 | Dunkelgraue Balken werden nicht erkannt. | [Schwarzschwelle](#black-bars-zoom-detection-zoom-black-threshold) erhöhen, etwa auf 4. | Zu hoch hält dunkle Bildteile für Balken. |
 | IMAX-Filme: Nach einer bildfüllenden Szene kommen die Balken zurück und bleiben sichtbar. | [Wechselnden schwarzen Balken folgen](#black-bars-zoom-detection-zoom-follow-changing-black-bars) **Ein**. | Ein neues Format wird erst nach einigen Sekunden zugeschnitten, nicht sofort. |
+| Beamer mit Anamorphot-Linse und Breitbild-Leinwand. | [Anamorphot-Linse](#black-bars-zoom-detection-zoom-anamorphic-lens) **Ein** und den [Linsenfaktor](#black-bars-zoom-detection-zoom-lens-factor) deiner Linse eintragen. | Im Vollbild sollen Kreise auf der Leinwand rund sein. |
 
 <a id="black-bars-zoom-detection-zoom"></a>
 
@@ -43,6 +44,8 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**Zoommodus** | **Einpassen** erhält den gesamten aktiven Inhalt. **Ausfüllen** bedeckt die Ausgabefläche und kann Bildinhalte abschneiden. **Nur kleine Balken füllen** füllt nur, wenn dabei höchstens etwa 5 % verloren gehen, sonst wirkt es wie **Einpassen**. Das Bild wird nie verzerrt. |
 | <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**Schwarzschwelle** | Höher erkennt auch dunkelgraue Balken, kann aber dunkle Bildteile für Balken halten. |
 | <a id="black-bars-zoom-detection-zoom-follow-changing-black-bars"></a><a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**Wechselnden schwarzen Balken folgen** | **Ein** schneidet neu zu, wenn während des Videos wieder Balken erscheinen, etwa in IMAX-Filmen oder Zwischensequenzen. **Aus (Standard)** macht den Ausschnitt nach dem Start nie wieder enger. |
+| <a id="black-bars-zoom-detection-zoom-anamorphic-lens"></a>**Anamorphot-Linse** | **Ein** staucht das Bild im Vollbild seitlich, damit es durch die Linse wieder richtig aussieht. Schwarze Balken werden dabei abgeschnitten, auch wenn **Schwarze Balken abschneiden** aus ist. Im Fenster bleibt das Bild normal. **Aus (Standard)** ist richtig, wenn du keine solche Linse hast. |
+| <a id="black-bars-zoom-detection-zoom-lens-factor"></a>**Linsenfaktor** | Wie stark die Linse das Bild verbreitert. Der Wert steht meist in den Daten der Linse, üblich ist 1,33. Sind Kreise auf der Leinwand zu breit, erhöhe ihn etwas. Sind sie zu schmal, senke ihn. |
 
 <a id="black-bars-zoom-detection-and-changing-aspect-ratios"></a>
 

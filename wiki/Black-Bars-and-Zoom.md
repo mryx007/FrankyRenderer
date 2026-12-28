@@ -29,6 +29,7 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | Dark night scenes are cropped by mistake. | Lower [Black Threshold](#black-bars-zoom-detection-zoom-black-threshold), for example from 2 to 1. | Very dark picture areas should stay visible. |
 | Dark gray bars are not detected. | Raise [Black Threshold](#black-bars-zoom-detection-zoom-black-threshold), for example to 4. | Too high treats dark picture areas as bars. |
 | IMAX films: after a full-height scene the bars return and stay visible. | [Follow Changing Black Bars](#black-bars-zoom-detection-zoom-follow-changing-black-bars) **On**. | A new format is cropped after a few seconds, not at once. |
+| Projector with an anamorphic lens and a wide screen. | [Anamorphic Lens](#black-bars-zoom-detection-zoom-anamorphic-lens) **On**, then enter the [Lens Factor](#black-bars-zoom-detection-zoom-lens-factor) of your lens. | In full screen, circles should look round on the screen. |
 
 <a id="black-bars-zoom-detection-zoom"></a>
 
@@ -43,6 +44,8 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**Zoom Mode** | **Fit** keeps the whole active picture. **Fill** covers the output area and can crop picture content. **Fill Small Bars Only** fills it if this crops at most about 5%; otherwise it works like **Fit**. The picture is never stretched. |
 | <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**Black Threshold** | Raise it to detect dark gray bars. Too high can mistake dark picture content for a bar. |
 | <a id="black-bars-zoom-detection-zoom-follow-changing-black-bars"></a><a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**Follow Changing Black Bars** | **On** crops again when bars return during the video, for example in IMAX films or cutscenes. **Off (default)** never tightens the crop again after the start. |
+| <a id="black-bars-zoom-detection-zoom-anamorphic-lens"></a>**Anamorphic Lens** | **On** squeezes the full-screen picture sideways so that it looks right again through the lens. Black bars are cropped even if **Crop Black Bars** is off. In a window the picture stays normal. **Off (default)** is right if you do not have such a lens. |
+| <a id="black-bars-zoom-detection-zoom-lens-factor"></a>**Lens Factor** | How much the lens widens the picture. The value is usually in the data sheet of the lens; 1.33 is common. If circles look too wide on the screen, raise it a little. If they look too narrow, lower it. |
 
 <a id="black-bars-zoom-detection-and-changing-aspect-ratios"></a>
 

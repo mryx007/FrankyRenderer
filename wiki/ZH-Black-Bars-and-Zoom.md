@@ -29,6 +29,7 @@
 | 黑暗的夜景被误裁剪。 | 降低[黑色阈值](#black-bars-zoom-detection-zoom-black-threshold)，例如从 2 降到 1。 | 很暗的画面区域应保持可见。 |
 | 深灰色的黑边没有被检测到。 | 提高[黑色阈值](#black-bars-zoom-detection-zoom-black-threshold)，例如提高到 4。 | 过高会把暗部画面当作黑边。 |
 | IMAX 电影：全画幅场景之后黑边再次出现，并一直可见。 | 将[跟随黑边变化](#black-bars-zoom-detection-zoom-follow-changing-black-bars)设为**开启**。 | 新的画幅会在几秒后裁剪，而不是立即裁剪。 |
+| 投影机配有变形镜头和宽银幕。 | 将[变形镜头](#black-bars-zoom-detection-zoom-anamorphic-lens)设为**开启**，并填入镜头的[镜头系数](#black-bars-zoom-detection-zoom-lens-factor)。 | 全屏时，银幕上的圆形应当是正圆。 |
 
 <a id="black-bars-zoom-detection-zoom"></a>
 
@@ -43,6 +44,8 @@
 | <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**缩放模式** | **适应**保留全部有效画面。**填充**会覆盖整个输出区域，可能裁掉部分画面。**仅填充小黑边**仅在裁剪不超过约 5% 时填满屏幕，否则与**适应**相同。画面不会被拉伸变形。 |
 | <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**黑色阈值** | 提高此值可检测深灰色的黑边。过高可能把暗部画面误认为黑边。 |
 | <a id="black-bars-zoom-detection-zoom-follow-changing-black-bars"></a><a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**跟随黑边变化** | **开启**时，如果播放过程中黑边再次出现，会重新裁剪，例如 IMAX 电影或过场动画。**关闭（默认）** 时，开头之后不会再把裁剪收紧。 |
+| <a id="black-bars-zoom-detection-zoom-anamorphic-lens"></a>**变形镜头** | **开启**时，全屏画面会被横向压缩，经过镜头后恢复正常比例。即使裁剪黑边的选项已关闭，黑边也会被裁剪。窗口中的画面保持正常。如果没有这种镜头，请保持**关闭（默认）**。 |
+| <a id="black-bars-zoom-detection-zoom-lens-factor"></a>**镜头系数** | 镜头将画面横向拉宽的倍数。该数值通常可以在镜头的规格中找到，常见值为 1.33。如果银幕上的圆形偏宽，请略微调高；如果偏窄，请调低。 |
 
 <a id="black-bars-zoom-detection-and-changing-aspect-ratios"></a>
 
