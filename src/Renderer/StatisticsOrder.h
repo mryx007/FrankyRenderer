@@ -29,6 +29,7 @@ inline constexpr Place Table[] = {
     {L"Video", L"Size", L"Video"},
     {L"Processing", L"Black bars", L"Video"},
     {L"Video", L"Crop", L"Video"},
+    {L"Processing", L"Anamorphic", L"Video"},
     {L"Video", L"Color", L"Video"},
     {L"Video", L"Gamma", L"Video"},
     {L"Video", L"Dolby Vision", L"Video"},

@@ -714,6 +714,15 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                       &s.blackBars.zoom,
                       {{0, L"Fit (Keep All Content)"}, {1, L"Fill (May Crop Content)"}, {2, L"Fill Small Bars Only"}}));
         c.controls.push_back(D2DNumber(s, L"Black Threshold", &s.blackBars.threshold, 0, 10, .01f));
+        c.controls.push_back(D2DBool(s,
+                                     L"Anamorphic Lens",
+                                     &s.anamorphic,
+                                     L"Squeezes the full-screen picture for the lens and crops black bars."));
+        auto factor =
+            D2DNumber(s, L"Lens Factor", &s.anamorphicFactor, 1, 2, .001f, L"How much the lens widens the picture.");
+        factor.keyStep = .01f;
+        factor.enabled = [&s] { return s.anamorphic != FALSE; };
+        c.controls.push_back(std::move(factor));
     }
     {
         auto& p = page(L"Color Adjustment",

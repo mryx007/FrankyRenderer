@@ -55,6 +55,8 @@ template <class F> void Visit(PlaceboSettings& s, F field)
     INI_FIELD(hdrLutEnabled);
     INI_FIELD(hdrLutPath);
     INI_FIELD(imagePosition);
+    INI_FIELD(anamorphic);
+    INI_FIELD(anamorphicFactor);
     INI_FIELD(adaptiveSharpen);
     INI_FIELD(rtxSuperResolution);
     INI_FIELD(rtxHdr);
@@ -409,6 +411,7 @@ inline PlaceboSettings Parse(const std::string& text)
                       candidate.statisticsOverTopBar,
                       candidate.statisticsOverBottomBar,
                       candidate.linearDownscaling,
+                      candidate.anamorphic,
                       candidate.colorAdjustment,
                       candidate.allowDelayedPeak,
                       candidate.shaderAutoOrder})

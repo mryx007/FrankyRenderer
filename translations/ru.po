@@ -1003,6 +1003,25 @@ msgstr ""
 "Максимальная яркость обнаруживаемой полосы в процентах от декодированного "
 "белого SDR."
 
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Anamorphic Lens"
+msgstr "Анаморфотный объектив"
+
+#. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
+msgid "Squeezes the full-screen picture for the lens and crops black bars."
+msgstr ""
+"Сжимает полноэкранное изображение под объектив и обрезает чёрные полосы."
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Lens Factor"
+msgstr "Коэффициент объектива"
+
+#. Setting description (Processing > Detection & Zoom > Lens Factor)
+msgid "How much the lens widens the picture."
+msgstr "Насколько объектив расширяет изображение."
+
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )

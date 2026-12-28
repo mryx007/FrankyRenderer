@@ -986,6 +986,24 @@ msgid "Maximum detected bar brightness, as a percentage of decoded SDR white."
 msgstr ""
 "검출된 막대의 최대 밝기를 디코딩된 SDR 백색의 백분율로 나타낸 값입니다."
 
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Anamorphic Lens"
+msgstr "아나모픽 렌즈"
+
+#. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
+msgid "Squeezes the full-screen picture for the lens and crops black bars."
+msgstr "전체 화면 영상을 렌즈에 맞게 가로로 압축하고 검은 여백을 잘라냅니다."
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Lens Factor"
+msgstr "렌즈 배율"
+
+#. Setting description (Processing > Detection & Zoom > Lens Factor)
+msgid "How much the lens widens the picture."
+msgstr "렌즈가 영상을 가로로 넓히는 배율입니다."
+
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )

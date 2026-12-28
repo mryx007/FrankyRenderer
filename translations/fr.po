@@ -1009,6 +1009,25 @@ msgid "Maximum detected bar brightness, as a percentage of decoded SDR white."
 msgstr ""
 "Luminosité maximale des bandes détectées, en pourcentage du blanc SDR décodé."
 
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Anamorphic Lens"
+msgstr "Lentille anamorphique"
+
+#. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
+msgid "Squeezes the full-screen picture for the lens and crops black bars."
+msgstr ""
+"Comprime l'image plein écran pour la lentille et rogne les bandes noires."
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Lens Factor"
+msgstr "Facteur de la lentille"
+
+#. Setting description (Processing > Detection & Zoom > Lens Factor)
+msgid "How much the lens widens the picture."
+msgstr "Élargissement de l'image par la lentille."
+
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
