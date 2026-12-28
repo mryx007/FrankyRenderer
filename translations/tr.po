@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FrankyRenderer\n"
-"PO-Revision-Date: 2026-12-12 10:51+0000\n"
+"PO-Revision-Date: 2026-12-28 08:32+0000\n"
 "Last-Translator: xLn2 <xln2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/frankyrenderer/"
 "settings-menu/tr/>\n"
@@ -26,6 +26,7 @@ msgstr "Genel"
 msgid ""
 "Output precision, display mode switching, background and image analysis."
 msgstr ""
+"Çıktı hassasiyeti, görüntü modu değiştirme, arka plan ve görüntü analizi."
 
 #. Tab (General)
 #. Section heading (General)
@@ -35,7 +36,7 @@ msgstr "Çıktı"
 
 #. Tab (General)
 msgid "Background"
-msgstr ""
+msgstr "Arka Plan"
 
 #. Tab (General)
 msgid "Appearance"
@@ -101,16 +102,18 @@ msgstr "TV Düzeyi (16-235)"
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "Dither Target Bit Depth"
-msgstr ""
+msgstr "Dither Hedef Bit Derinliği"
 
 #. Setting description (General > Output > Dither Target Bit Depth)
 msgid "Dither to the actual output precision; Auto follows the output texture."
 msgstr ""
+"Gerçek çıktı hassasiyetine göre renk harmalama uygular; Otomatik seçeneği "
+"çıktı dokusunu izler."
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "Auto (Output Texture)"
-msgstr ""
+msgstr "Otomatik (Çıktı Dokusu)"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
@@ -187,20 +190,16 @@ msgstr ""
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
-#, fuzzy
-#| msgid "Statistics Over Bottom Bar"
 msgid "Statistics Over Top Bar"
-msgstr "İstatistik Alt Çubuğa Taşsın"
+msgstr "İstatistik Üst Çubuğa Taşsın"
 
 #. Setting description (General > Image Analysis > Statistics Over Top Bar)
-#, fuzzy
-#| msgid "Ctrl+J may reach down over the black bar below the picture."
 msgid ""
 "Ctrl+J may start in the black bar above the picture, at the top of the "
 "window."
 msgstr ""
-"Ctrl+J ile açılan İstatistik, resmin altındaki siyah çubuğun üzerine "
-"taşabilir."
+"Ctrl+J ile açılan İstatistik, pencerenin en üstünde, resmin üzerindeki siyah "
+"çubuktan itibaren görünür."
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
@@ -223,6 +222,8 @@ msgid ""
 "Switches the display to a listed mode matching the video frame rate in "
 "fullscreen and restores it when leaving fullscreen or stopping."
 msgstr ""
+"Tam ekranda ekranı video kare hızıyla eşleşen listelenmiş bir moda geçirir; "
+"tam ekrandan çıkıldığında veya oynatma durdurulduğunda eski haline döndürür."
 
 #. Setting name (General > Display Mode)
 #. Setting name (Shortcuts > )
@@ -276,71 +277,83 @@ msgstr ""
 #. Section heading (General)
 #. Setting name (Shortcuts > )
 msgid "Background & Transparency"
-msgstr ""
+msgstr "Arka Plan & Saydamlık"
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Background Red"
-msgstr ""
+msgstr "Arka Plan Kırmızısı"
 
 #. Setting description (General > Background & Transparency > Background Red)
 msgid ""
 "Red channel for uncovered borders and transparent pixels. RGB range: 0 to 1."
 msgstr ""
+"Açıkta kalan kenarlar ve saydam pikseller için kırmızı kanal. RGB aralığı: 0 "
+"– 1."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Background Green"
-msgstr ""
+msgstr "Arka Plan Yeşili"
 
 #. Setting description (General > Background & Transparency > Background Green)
 msgid ""
 "Green channel for uncovered borders and transparent pixels. RGB range: 0 to "
 "1."
 msgstr ""
+"Açıkta kalan kenarlar ve saydam pikseller için yeşil kanal. RGB aralığı: 0 – "
+"1."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Background Blue"
-msgstr ""
+msgstr "Arka Plan Mavisi"
 
 #. Setting description (General > Background & Transparency > Background Blue)
 msgid ""
 "Blue channel for uncovered borders and transparent pixels. RGB range: 0 to 1."
 msgstr ""
+"Açıkta kalan kenarlar ve saydam pikseller için mavi kanal. RGB aralığı: 0 – "
+"1."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Background Transparency"
-msgstr ""
+msgstr "Arka Plan Saydamlığı"
 
 #. Setting description (General > Background & Transparency > Background Transparency)
 msgid ""
 "0 is opaque; 1 is transparent. Changes rendered alpha, not Windows desktop/"
 "window transparency."
 msgstr ""
+"0 opaktır; 1 saydamdır. Windows masaüstü/pencere saydamlığını değil, işlenen "
+"alfa değerini değiştirir."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Corner Rounding"
-msgstr ""
+msgstr "Köşe Yuvarlama"
 
 #. Setting description (General > Background & Transparency > Corner Rounding)
 msgid ""
 "Relative amount of rounded video corners. 0 keeps square corners; 1 applies "
 "the maximum rounding."
 msgstr ""
+"Video köşelerinin göreceli yuvarlama miktarı. 0 köşeleri kare tutar; 1 en "
+"yüksek yuvarlamayı uygular."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Skip Target Clearing"
-msgstr ""
+msgstr "Hedef Temizlemeyi Atla"
 
 #. Setting description (General > Background & Transparency > Skip Target Clearing)
 msgid ""
 "Skips clearing the borders around the picture. Old pixels may remain there. "
 "Default: Off."
 msgstr ""
+"Görüntü çevresindeki kenarların temizlenmesini atlar. Eski pikseller orada "
+"kalabilir. Varsayılan: Kapalı."
 
 #. Choice (General > Background & Transparency > Skip Target Clearing)
 #. Choice (General > Background & Transparency > Blend Against Tiles)
@@ -363,84 +376,100 @@ msgstr "Açık"
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Blend Against Tiles"
-msgstr ""
+msgstr "Döşemelerle Harmanla"
 
 #. Setting description (General > Background & Transparency > Blend Against Tiles)
 msgid ""
 "Composite transparent image regions onto a checkerboard. Default is Off. "
 "Tile colors do not recolor opaque video."
 msgstr ""
+"Saydam görüntü bölgelerini dama tahtası üzerine birleştirir. Varsayılan: "
+"Kapalı. Döşeme renkleri opak videoyu yeniden renklendirmez."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Light Tile Red"
-msgstr ""
+msgstr "Açık Döşeme Kırmızısı"
 
 #. Setting description (General > Background & Transparency > Light Tile Red)
 msgid ""
 "Red channel of the light checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
+"Açık dama tahtası döşemelerinin kırmızı kanalı. Döşemelerle Harmanla ile "
+"birlikte kullanılır."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Light Tile Green"
-msgstr ""
+msgstr "Açık Döşeme Yeşili"
 
 #. Setting description (General > Background & Transparency > Light Tile Green)
 msgid ""
 "Green channel of the light checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
+"Açık dama tahtası döşemelerinin yeşil kanalı. Döşemelerle Harmanla ile "
+"birlikte kullanılır."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Light Tile Blue"
-msgstr ""
+msgstr "Açık Döşeme Mavisi"
 
 #. Setting description (General > Background & Transparency > Light Tile Blue)
 msgid ""
 "Blue channel of the light checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
+"Açık dama tahtası döşemelerinin mavi kanalı. Döşemelerle Harmanla ile "
+"birlikte kullanılır."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Dark Tile Red"
-msgstr ""
+msgstr "Koyu Döşeme Kırmızısı"
 
 #. Setting description (General > Background & Transparency > Dark Tile Red)
 msgid ""
 "Red channel of the dark checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
+"Koyu dama tahtası döşemelerinin kırmızı kanalı. Döşemelerle Harmanla ile "
+"birlikte kullanılır."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Dark Tile Green"
-msgstr ""
+msgstr "Koyu Döşeme Yeşili"
 
 #. Setting description (General > Background & Transparency > Dark Tile Green)
 msgid ""
 "Green channel of the dark checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
+"Koyu dama tahtası döşemelerinin yeşil kanalı. Döşemelerle Harmanla ile "
+"birlikte kullanılır."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Dark Tile Blue"
-msgstr ""
+msgstr "Koyu Döşeme Mavisi"
 
 #. Setting description (General > Background & Transparency > Dark Tile Blue)
 msgid ""
 "Blue channel of the dark checkerboard tiles. Used with Blend Against Tiles."
 msgstr ""
+"Koyu dama tahtası döşemelerinin mavi kanalı. Döşemelerle Harmanla ile "
+"birlikte kullanılır."
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
 msgid "Tile Size (pixels)"
-msgstr ""
+msgstr "Döşeme Boyutu (piksel)"
 
 #. Setting description (General > Background & Transparency > Tile Size (pixels))
 msgid ""
 "Checkerboard repeat size in output pixels. Default: 32; manual range: 2 to "
 "256."
 msgstr ""
+"Çıktı pikseli cinsinden dama tahtası tekrar boyutu. Varsayılan: 32; el ile "
+"aralık: 2 – 256."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )
@@ -602,7 +631,7 @@ msgstr "Otomatik (Windows)"
 #. Choice (General > Menu Appearance > Language)
 #. Menu text; keep %d and %s placeholders
 msgid "English"
-msgstr ""
+msgstr "İngilizce"
 
 #. Setting name (General > Menu Appearance)
 msgid "Remember Last Page"
@@ -633,328 +662,349 @@ msgstr "İşleme"
 #. Category description
 msgid "Image cleanup, field processing, dithering and black bar handling."
 msgstr ""
+"Görüntü temizleme, alan işleme, dithering (renk harmalama) ve siyah şerit "
+"yönetimi."
 
 #. Tab (Processing)
 msgid "Image Cleanup"
-msgstr ""
+msgstr "Görüntü Temizleme"
 
 #. Tab (Processing)
 msgid "Deinterlacing & Dithering"
-msgstr ""
+msgstr "Taramasızlaştırma & Dithering"
 
 #. Tab (Processing)
 msgid "Black Bars / Zoom"
-msgstr ""
+msgstr "Siyah Şeritler / Yakınlaştırma"
 
 #. Section heading (Processing)
 #. Setting name (Processing > Debanding)
 #. Setting name (Shortcuts > )
 msgid "Debanding"
-msgstr ""
+msgstr "Şeritlenme Giderme"
 
 #. Setting description (Processing > Debanding > Debanding)
 msgid ""
 "Reduce visible steps in smooth gradients. Excessive settings can remove fine "
 "detail."
 msgstr ""
+"Yumuşak geçişlerdeki görünür basamaklanmayı azaltır. Aşırı ayarlar ince "
+"ayrıntıları kaldırabilir."
 
 #. Setting name (Processing > Debanding)
 #. Setting name (Shortcuts > )
 msgid "Iterations"
-msgstr ""
+msgstr "Yineleme"
 
 #. Setting description (Processing > Debanding > Iterations)
 msgid "More iterations remove stronger banding; may lose detail."
 msgstr ""
+"Daha fazla yineleme, daha belirgin şeritlenmeyi giderir; ayrıntı kaybına yol "
+"açabilir."
 
 #. Setting name (Processing > Debanding)
 #. Setting name (Shortcuts > )
 msgid "Threshold"
-msgstr ""
+msgstr "Eşik"
 
 #. Setting description (Processing > Debanding > Threshold)
 msgid "Difference threshold for detecting banding."
-msgstr ""
+msgstr "Şeritlenmeyi algılamak için fark eşiği."
 
 #. Setting name (Processing > Debanding)
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 msgid "Radius"
-msgstr ""
+msgstr "Yarıçap"
 
 #. Setting description (Processing > Debanding > Radius)
 msgid "Search radius in pixels."
-msgstr ""
+msgstr "Piksel cinsinden arama yarıçapı."
 
 #. Setting name (Processing > Debanding)
 #. Setting name (Shortcuts > )
 msgid "Grain"
-msgstr ""
+msgstr "Gren (Kumlanma)"
 
 #. Setting description (Processing > Debanding > Grain)
 msgid "Grain added after debanding."
-msgstr ""
+msgstr "Şeritlenme giderildikten sonra eklenen gren."
 
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Adaptive Sharpen"
-msgstr ""
+msgstr "Uyarlamalı Keskinleştirme"
 
 #. Setting name (Processing > Adaptive Sharpen)
 #. Setting name (Shortcuts > )
 msgid "Enhance Edges and Details"
-msgstr ""
+msgstr "Kenarları ve Ayrıntıları Geliştir"
 
 #. Setting description (Processing > Adaptive Sharpen > Enhance Edges and Details)
 msgid "Apply adaptive sharpening with built-in anti-ringing."
-msgstr ""
+msgstr "Yerleşik hâle önleme özellikli uyarlamalı keskinleştirme uygula."
 
 #. Setting name (Processing > Adaptive Sharpen)
 #. Setting name (Shortcuts > )
 msgid "Strength"
-msgstr ""
+msgstr "Güç"
 
 #. Setting description (Processing > Adaptive Sharpen > Strength)
 msgid "Amount of adaptive sharpening. 0 disables the sharpening effect."
 msgstr ""
+"Uyarlamalı keskinleştirme miktarı. 0 değeri keskinleştirme efektini devre "
+"dışı bırakır."
 
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Deinterlacing"
-msgstr ""
+msgstr "Taramasızlaştırma"
 
 #. Setting name (Processing > Deinterlacing)
 #. Setting name (Processing > Dithering)
 #. Setting name (Shortcuts > )
 msgid "Algorithm"
-msgstr ""
+msgstr "Algoritma"
 
 #. Setting description (Processing > Deinterlacing > Algorithm)
 msgid "Choose the processing method. Off bypasses this processing stage."
-msgstr ""
+msgstr "İşleme yöntemini seçin. Kapalı seçeneği bu işleme aşamasını atlar."
 
 #. Choice (Processing > Deinterlacing > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Bwdif"
-msgstr ""
+msgstr "Bwdif"
 
 #. Choice (Processing > Deinterlacing > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Yadif"
-msgstr ""
+msgstr "Yadif"
 
 #. Setting name (Processing > Deinterlacing)
 #. Setting name (Shortcuts > )
 msgid "Field Order"
-msgstr ""
+msgstr "Alan Sırası"
 
 #. Setting description (Processing > Deinterlacing > Field Order)
 msgid ""
 "Auto follows source flags. Override only if interlaced motion has the wrong "
 "field order."
 msgstr ""
+"Otomatik ayarı kaynak işaretlerini izler. Yalnızca geçmeli harekette alan "
+"sırası yanlışsa geçersiz kılın."
 
 #. Choice (Processing > Deinterlacing > Field Order)
 #. Setting name (Shortcuts > )
 msgid "Auto (Source Flags)"
-msgstr ""
+msgstr "Otomatik (Kaynak İşaretleri)"
 
 #. Choice (Processing > Deinterlacing > Field Order)
 #. Setting name (Shortcuts > )
 msgid "Top Field First"
-msgstr ""
+msgstr "Önce Üst Alan"
 
 #. Choice (Processing > Deinterlacing > Field Order)
 #. Setting name (Shortcuts > )
 msgid "Bottom Field First"
-msgstr ""
+msgstr "Önce Alt Alan"
 
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"
-msgstr ""
+msgstr "Dithering (Renk Harmalama)"
 
 #. Setting description (Processing > Dithering > Algorithm)
 msgid "Error diffusion costs more GPU time."
-msgstr ""
+msgstr "Hata yayılımı daha fazla GPU süresi gerektirir."
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Blue Noise (recommended)"
-msgstr ""
+msgstr "Mavi Gürültü (önerilen)"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Ordered Dithering"
-msgstr ""
+msgstr "Düzenli Dithering"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Random Dithering"
-msgstr ""
+msgstr "Rastgele Dithering"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Simple"
-msgstr ""
+msgstr "Hata Yayılımı: Basit"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: False Floyd-Steinberg"
-msgstr ""
+msgstr "Hata Yayılımı: Sahte Floyd-Steinberg"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Sierra Lite"
-msgstr ""
+msgstr "Hata Yayılımı: Sierra Lite"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Floyd-Steinberg"
-msgstr ""
+msgstr "Hata Yayılımı: Floyd-Steinberg"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Atkinson"
-msgstr ""
+msgstr "Hata Yayılımı: Atkinson"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Jarvis-Judice-Ninke"
-msgstr ""
+msgstr "Hata Yayılımı: Jarvis-Judice-Ninke"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Stucki"
-msgstr ""
+msgstr "Hata Yayılımı: Stucki"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Burkes"
-msgstr ""
+msgstr "Hata Yayılımı: Burkes"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Sierra 2"
-msgstr ""
+msgstr "Hata Yayılımı: Sierra 2"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Sierra 3"
-msgstr ""
+msgstr "Hata Yayılımı: Sierra 3"
 
 #. Setting name (Processing > Dithering)
 #. Setting name (Shortcuts > )
 msgid "Change Dither for Every Frame"
-msgstr ""
+msgstr "Her Karede Renk Harmalamayı Değiştir"
 
 #. Setting description (Processing > Dithering > Change Dither for Every Frame)
 msgid "Vary the dither pattern over time instead of keeping a static pattern."
-msgstr ""
+msgstr "Sabit bir desen korumak yerine dither desenini zamanla değiştirir."
 
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Detection & Zoom"
-msgstr ""
+msgstr "Algılama & Yakınlaştırma"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Vertical Image Position"
-msgstr ""
+msgstr "Dikey Görüntü Konumu"
 
 #. Setting description (Processing > Detection & Zoom > Vertical Image Position)
 msgid ""
 "Aligns the image to the top or bottom. With Protect Burned-in Subtitles, "
 "subtitles in the bars stay visible."
 msgstr ""
+"Görüntüyü üste veya alta hizalar. Gömülü Altyazıları Koru özelliğiyle "
+"şeritlerdeki altyazılar görünür kalır."
 
 #. Choice (Processing > Detection & Zoom > Vertical Image Position)
 #. Setting name (Shortcuts > )
 msgid "Center"
-msgstr ""
+msgstr "Orta"
 
 #. Choice (Processing > Detection & Zoom > Vertical Image Position)
 #. Setting name (Shortcuts > )
 msgid "Bottom"
-msgstr ""
+msgstr "Alt"
 
 #. Choice (Processing > Detection & Zoom > Vertical Image Position)
 #. Setting name (Shortcuts > )
 msgid "Top"
-msgstr ""
+msgstr "Üst"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Detect Hardcoded Black Bars"
-msgstr ""
+msgstr "Gömülü Siyah Şeritleri Algıla"
 
 #. Setting description (Processing > Detection & Zoom > Detect Hardcoded Black Bars)
 msgid "Analyze decoded pixels to find bars encoded into the video."
-msgstr ""
+msgstr "Videoya gömülü şeritleri bulmak için çözümlenmiş pikselleri analiz et."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Crop Black Bars"
-msgstr ""
+msgstr "Siyah Şeritleri Kırp"
 
 #. Setting description (Processing > Detection & Zoom > Crop Black Bars)
 msgid ""
 "Remove detected bars from the active image before fitting or zooming it."
 msgstr ""
+"Görüntüyü sığdırmadan veya yakınlaştırmadan önce algılanan şeritleri etkin "
+"görüntüden kaldır."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Follow Changing Black Bars"
-msgstr ""
+msgstr "Değişen Siyah Şeritleri İzle"
 
 #. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
 msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
 msgstr ""
+"Video sırasında şeritler geri döndüğünde (IMAX filmler, ara sahneler) "
+"yeniden kırp."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Protect Burned-in Subtitles"
-msgstr ""
+msgstr "Gömülü Altyazıları Koru"
 
 #. Setting description (Processing > Detection & Zoom > Protect Burned-in Subtitles)
 msgid "Temporarily restore bars if they contain visible content."
-msgstr ""
+msgstr "Görünür içerik barındırıyorsa şeritleri geçici olarak geri getir."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Zoom Mode"
-msgstr ""
+msgstr "Yakınlaştırma Modu"
 
 #. Setting description (Processing > Detection & Zoom > Zoom Mode)
 msgid ""
 "Fit keeps all active content. Fill covers the output and can crop image "
 "content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
+"Sığdır tüm etkin içeriği korur. Doldur çıktıyı kaplar ve görüntü içeriğini "
+"kırpabilir. Yalnızca Küçük Şeritleri Doldur seçeneği, en fazla %5 kırpma "
+"gerektiriyorsa doldurma yapar."
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
 msgid "Fit (Keep All Content)"
-msgstr ""
+msgstr "Sığdır (Tüm İçeriği Koru)"
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
 msgid "Fill (May Crop Content)"
-msgstr ""
+msgstr "Doldur (İçeriği Kırpabilir)"
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
 msgid "Fill Small Bars Only"
-msgstr ""
+msgstr "Yalnızca Küçük Şeritleri Doldur"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Black Threshold"
-msgstr ""
+msgstr "Siyah Eşiği"
 
 #. Setting description (Processing > Detection & Zoom > Black Threshold)
 msgid "Maximum detected bar brightness, as a percentage of decoded SDR white."
 msgstr ""
+"Çözümlenmiş SDR beyazının yüzdesi olarak algılanan en yüksek şerit "
+"parlaklığı."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -978,385 +1028,424 @@ msgstr ""
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "Scaling"
-msgstr ""
+msgstr "Ölçekleme"
 
 #. Category description
 msgid ""
 "Built-in scaling filters, RTX Video Super Resolution and custom filters."
 msgstr ""
+"Yerleşik ölçekleme filtreleri, RTX Video Super Resolution ve özel filtreler."
 
 #. Tab (Scaling)
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Filters"
-msgstr ""
+msgstr "Filtreler"
 
 #. Tab (Scaling)
 msgid "Custom Filters"
-msgstr ""
+msgstr "Özel Filtreler"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "RTX Video Super Resolution"
-msgstr ""
+msgstr "RTX Video Super Resolution"
 
 #. Setting description (Scaling > Filters > RTX Video Super Resolution)
+#, fuzzy
 msgid ""
 "Request AI upscaling through the NVIDIA driver. Requires Super Resolution "
 "enabled in the NVIDIA app."
 msgstr ""
+"NVIDIA sürücüsü üzerinden yapay zekâ destekli upscaling ister. NVIDIA "
+"uygulamasında Süper Çözünürlüğün etkinleştirilmesini gerektirir."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Image Upscaler"
-msgstr ""
+msgstr "Görüntü Yükseltici"
 
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
 "filter for editing."
 msgstr ""
+"Videoyu büyütürken görüntü ayrıntılarını yeniden oluşturur. Özel seçeneği, "
+"düzenleme için seçili filtreyi kopyalar."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Use the renderer's default filter."
-msgstr ""
+msgstr "İşleyicinin varsayılan filtresini kullan."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
-msgstr ""
+msgstr "Filtre yok, yalnızca temel GPU doku örneklemesini kullan"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Configure a custom filter using the controls below."
-msgstr ""
+msgstr "Aşağıdaki denetimleri kullanarak özel bir filtre yapılandırın."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Nearest-neighbour (box) sampling (very fast)"
-msgstr ""
+msgstr "En yakın komşu (kutu) örneklemesi (çok hızlı)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Bilinear sampling (very fast)"
-msgstr ""
+msgstr "Çift doğrusal örnekleme (çok hızlı)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Aspect-ratio preserving nearest neighbour sampling (very fast)"
-msgstr ""
+msgstr "En boy oranını koruyan en yakın komşu örneklemesi (çok hızlı)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Bicubic interpolation (fast)"
-msgstr ""
+msgstr "Çift kübik ara değerleme (hızlı)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Gaussian smoothing (fast)"
-msgstr ""
+msgstr "Gauss yumuşatması (hızlı)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Catmull-Rom cubic spline"
-msgstr ""
+msgstr "Catmull-Rom kübik eğrisi"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Mitchell-Netravalia cubic spline"
-msgstr ""
+msgstr "Mitchell-Netravalia kübik eğrisi"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (3 taps)"
-msgstr ""
+msgstr "Spline yeniden oluşturma (3 kademe)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Lanczos reconstruction (3 taps)"
-msgstr ""
+msgstr "Lanczos yeniden oluşturma (3 kademe)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
-msgstr ""
+msgstr "Spline yeniden oluşturma (4 kademe)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Lanczos reconstruction (4 taps)"
-msgstr ""
+msgstr "Lanczos yeniden oluşturma (4 kademe)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "EWA Lanczos (Jinc) reconstruction (slow)"
-msgstr ""
+msgstr "EWA Lanczos (Jinc) yeniden oluşturma (yavaş)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Sharpened version of ewa_lanczos (slow)"
-msgstr ""
+msgstr "ewa_lanczos'un keskinleştirilmiş sürümü (yavaş)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Upscaler > Starting Filter)
 msgid "Very sharp version of ewa_lanczos, with anti-ringing (very slow)"
-msgstr ""
+msgstr "ewa_lanczos'un hâle önlemeli çok keskin sürümü (çok yavaş)"
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Image Downscaler"
-msgstr ""
+msgstr "Görüntü Küçültücü"
 
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
 "for editing."
 msgstr ""
+"Video boyutunu küçültürken görüntüyü filtreler. Özel seçeneği, düzenleme "
+"için seçili filtreyi kopyalar."
 
 #. Choice description (Scaling > Filters > Image Downscaler)
+#, fuzzy
 msgid "Use the same filter as specified for upscaler"
-msgstr ""
+msgstr "Büyütücü için belirtilen filtreyle aynı filtreyi kullan"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
-msgstr ""
+msgstr "Kutu ortalaması (çok hızlı)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Hermite-weighted averaging (fast)"
-msgstr ""
+msgstr "Hermite ağırlıklı ortalama (hızlı)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
+#, fuzzy
 msgid "Bilinear (triangle) averaging (fast)"
-msgstr ""
+msgstr "Çift doğrusal (üçgen) ortalama (hızlı)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Downscale in Linear Light"
-msgstr ""
+msgstr "Doğrusal Işıkta Küçült"
 
 #. Setting description (Scaling > Filters > Downscale in Linear Light)
 msgid ""
 "Off: gamma light. Fewer halos at hard edges, but fine bright details get "
 "darker."
 msgstr ""
+"Kapalı: gama ışığı. Keskin kenarlarda daha az hâle oluşur ancak ince parlak "
+"ayrıntılar koyulaşır."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Plane Upscaler (Chroma / Alpha)"
-msgstr ""
+msgstr "Düzlem Büyütücü (Kroma / Alfa)"
 
 #. Setting description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Reconstruct subsampled chroma or alpha planes before image scaling."
 msgstr ""
+"Görüntü ölçeklemesinden önce alt örneklenmiş kroma veya alfa düzlemlerini "
+"yeniden oluştur."
 
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Use the corresponding image scaling filter."
-msgstr ""
+msgstr "Karşılık gelen görüntü ölçekleme filtresini kullan."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Plane Downscaler (Chroma / Alpha)"
-msgstr ""
+msgstr "Düzlem Küçültücü (Kroma / Alfa)"
 
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
-msgstr ""
+msgstr "Çözünürlüklerini düşürürken kroma veya alfa düzlemlerini filtrele."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "Global Anti-Ringing"
-msgstr ""
+msgstr "Genel Hâle Önleme"
 
 #. Setting description (Scaling > Filters > Global Anti-Ringing)
 msgid "Suppress overshoot around edges."
-msgstr ""
+msgstr "Kenar çevrelerindeki taşmayı bastır."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "Enable Smooth Motion"
-msgstr ""
+msgstr "Akıcı Hareketi Etkinleştir"
 
 #. Setting description (Scaling > Filters > Enable Smooth Motion)
 msgid ""
 "Blend video frames to reduce judder when video and display refresh rates "
 "differ."
 msgstr ""
+"Video ve ekran yenileme hızları farklı olduğunda takılmayı (judder) azaltmak "
+"için video karelerini harmanla."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
 #. Setting name (Shortcuts > )
 msgid "Frame Mixer"
-msgstr ""
+msgstr "Kare Karıştırıcı"
 
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
 "Temporal filter used by Smooth Motion. It combines frames rather than adding "
 "image detail."
 msgstr ""
+"Akıcı Hareket tarafından kullanılan zamansal filtre. Görüntü ayrıntısı "
+"eklemek yerine kareleri birleştirir."
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 msgid "Disable frame mixing, show nearest frame to target PTS"
 msgstr ""
+"Kare karıştırmayı devre dışı bırak, hedef PTS'ye en yakın kareyi göster"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
+#, fuzzy
 msgid "Oversampling, only mix edge frames while preserving FPS"
-msgstr ""
+msgstr "Aşırı örnekleme, FPS'yi koruyarak yalnızca kenar karelerini karıştır"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Hermite-weighted frame mixing"
-msgstr ""
+msgstr "Hermite ağırlıklı kare karıştırma"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Linear frame mixing"
-msgstr ""
+msgstr "Doğrusal kare karıştırma"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Cubic B-spline frame mixing"
-msgstr ""
+msgstr "Kübik B-spline kare karıştırma"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
+#, fuzzy
 msgid "Clamped Mitchell spline frame mixing"
-msgstr ""
+msgstr "Sınırlandırılmış Mitchell spline kare karıştırma"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "Present in Advance"
-msgstr ""
+msgstr "Önceden Sun"
 
 #. Setting description (Scaling > Filters > Present in Advance)
 msgid ""
 "Pictures handed to the display ahead of time. More absorbs render peaks but "
 "adds latency. Automatic adds more only after late pictures."
 msgstr ""
+"Ekrana önceden gönderilen kare sayısı. Yüksek değerler işleme (render) ani "
+"artışlarını dengeler ancak gecikme ekler. Otomatik seçeneği yalnızca geciken "
+"karelerden sonra artırır."
 
 #. Choice (Scaling > Filters > Present in Advance)
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Automatic"
-msgstr ""
+msgstr "Otomatik"
 
 #. Choice (Scaling > Filters > Present in Advance)
 #. Setting name (Shortcuts > )
 msgid "1 Refresh"
-msgstr ""
+msgstr "1 Yenileme"
 
 #. Choice (Scaling > Filters > Present in Advance)
 #. Setting name (Shortcuts > )
 msgid "2 Refreshes"
-msgstr ""
+msgstr "2 Yenileme"
 
 #. Choice (Scaling > Filters > Present in Advance)
 #. Setting name (Shortcuts > )
 msgid "3 Refreshes"
-msgstr ""
+msgstr "3 Yenileme"
 
 #. Choice (Scaling > Filters > Present in Advance)
 #. Setting name (Shortcuts > )
 msgid "4 Refreshes"
-msgstr ""
+msgstr "4 Yenileme"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "Oversample Threshold"
-msgstr ""
+msgstr "Aşırı Örnekleme Eşiği"
 
 #. Setting description (Scaling > Filters > Oversample Threshold)
+#, fuzzy
 msgid ""
 "Shows a whole picture instead of a blend when the other would cover less "
 "than this share of a refresh. Fewer double edges; 0 always blends."
 msgstr ""
+"Diğer kare bir yenilemenin bu oranından daha azını kaplayacaksa harmanlama "
+"yerine tek bir bütün kare gösterir. Çift kenar oluşumunu azaltır; 0 değeri "
+"her zaman harmanlar."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Skip Downscale Anti-Aliasing"
-msgstr ""
+msgstr "Küçültme Kenar Yumuşatmasını Atla"
 
 #. Setting description (Scaling > Filters > Skip Downscale Anti-Aliasing)
+#, fuzzy
 msgid ""
 "Faster downscaling without anti-aliasing. Can cause moire and jagged edges. "
 "Default: Off."
 msgstr ""
+"Kenar yumuşatma olmadan daha hızlı küçültme. Harelenme (moiré) ve tırtıklı "
+"kenarlara neden olabilir. Varsayılan: Kapalı."
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "Preserve Frame Mixer Cache"
-msgstr ""
+msgstr "Kare Karıştırıcı Önbelleğini Koru"
 
 #. Setting description (Scaling > Filters > Preserve Frame Mixer Cache)
+#, fuzzy
 msgid ""
 "Reuses mixed frames after resizing or setting changes. Smoother transitions, "
 "but briefly older quality. Default: Off."
 msgstr ""
+"Yeniden boyutlandırma veya ayar değişikliklerinden sonra karıştırılmış "
+"kareleri yeniden kullanır. Daha akıcı geçişler sağlar ancak kısa süreliğine "
+"eski kaliteyi kullanır. Varsayılan: Kapalı."
 
 #. Section heading (Scaling)
 msgid "Custom Filter Role"
-msgstr ""
+msgstr "Özel Filtre Görevi"
 
 #. Section description (Scaling > Custom Filter Role)
 msgid "The custom filter settings below apply to the selected scaler role."
-msgstr ""
+msgstr "Aşağıdaki özel filtre ayarları seçili ölçekleyici görevine uygulanır."
 
 #. Setting name (Scaling > Custom Filter Role)
 msgid "Role"
-msgstr ""
+msgstr "Görev"
 
 #. Setting description (Scaling > Custom Filter Role > Role)
 msgid "Scaler role whose custom filter is edited."
-msgstr ""
+msgstr "Özel filtresi düzenlenecek ölçekleyici görevi."
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Custom: Image Upscaler"
-msgstr ""
+msgstr "Özel: Görüntü Yükseltici"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Enable Custom Settings"
-msgstr ""
+msgstr "Özel Ayarları Etkinleştir"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Enable Custom Settings)
 #. Setting description (Scaling > Custom: Image Downscaler > Enable Custom Settings)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Enable Custom Settings)
 msgid "Use custom filter settings based on the starting filter."
-msgstr ""
+msgstr "Başlangıç filtresini temel alan özel filtre ayarlarını kullan."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Starting Filter"
-msgstr ""
+msgstr "Başlangıç Filtresi"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Starting Filter)
 #. Setting description (Scaling > Custom: Image Downscaler > Starting Filter)
@@ -1365,30 +1454,36 @@ msgid ""
 "Base preset for this custom filter. Its values are inherited until you "
 "change a parameter."
 msgstr ""
+"Bu özel filtre için temel ön ayar. Bir parametreyi değiştirilene kadar "
+"değerleri devralınır."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Kernel"
-msgstr ""
+msgstr "Çekirdek"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Kernel)
 #. Setting description (Scaling > Custom: Image Downscaler > Kernel)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Kernel)
 msgid "Reconstruction function. Auto inherits the starting filter's kernel."
 msgstr ""
+"Yeniden oluşturma işlevi. Otomatik seçeneği başlangıç filtresinin "
+"çekirdeğini devralır."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Window"
-msgstr ""
+msgstr "Pencere"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Window)
 #. Setting description (Scaling > Custom: Image Downscaler > Window)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Window)
 msgid "Window applied to the kernel. Auto inherits it; None removes windowing."
 msgstr ""
+"Çekirdeğe uygulanan pencere. Otomatik seçeneği bunu devralır; Yok seçeneği "
+"pencerelemeyi kaldırır."
 
 #. Setting description (Scaling > Custom: Image Upscaler > Radius)
 #. Setting description (Scaling > Custom: Image Downscaler > Radius)
@@ -1397,12 +1492,14 @@ msgid ""
 "Kernel support radius. Available only for resizable kernels; larger radii "
 "sample more pixels."
 msgstr ""
+"Çekirdek destek yarıçapı. Yalnızca yeniden boyutlandırılabilir çekirdekler "
+"için kullanılabilir; daha büyük yarıçaplar daha fazla piksel örnekler."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Clamp"
-msgstr ""
+msgstr "Sınırlandırma"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Clamp)
 #. Setting description (Scaling > Custom: Image Downscaler > Clamp)
@@ -1411,12 +1508,14 @@ msgid ""
 "Suppress negative filter weights to reduce ringing. Higher values soften the "
 "result."
 msgstr ""
+"Hâle oluşumunu azaltmak için negatif filtre ağırlıklarını bastırır. Yüksek "
+"değerler sonucu yumuşatır."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Blur"
-msgstr ""
+msgstr "Bulanıklık"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Blur)
 #. Setting description (Scaling > Custom: Image Downscaler > Blur)
@@ -1425,24 +1524,26 @@ msgid ""
 "Filter width multiplier. Below 1 sharpens, above 1 softens; 0 uses the "
 "filter default."
 msgstr ""
+"Filtre genişliği çarpanı. 1'in altı keskinleştirir, 1'in üstü yumuşatır; 0 "
+"değeri filtre varsayılanını kullanır."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Taper"
-msgstr ""
+msgstr "Düzleştirme"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Taper)
 #. Setting description (Scaling > Custom: Image Downscaler > Taper)
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Taper)
 msgid "Flatten the center of the reconstruction kernel."
-msgstr ""
+msgstr "Yeniden oluşturma çekirdeğinin merkezini düzleştirir."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Anti-Ringing"
-msgstr ""
+msgstr "Hâle Önleme"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Anti-Ringing)
 #. Setting description (Scaling > Custom: Image Downscaler > Anti-Ringing)
@@ -1451,12 +1552,14 @@ msgid ""
 "Suppress overshoot for this filter. Zero inherits the global anti-ringing "
 "strength."
 msgstr ""
+"Bu filtre için taşmayı bastırır. Sıfır değeri genel hâle önleme gücünü "
+"devralır."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Kernel Parameter 1"
-msgstr ""
+msgstr "Çekirdek Parametresi 1"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Kernel Parameter 1)
 #. Setting description (Scaling > Custom: Image Downscaler > Kernel Parameter 1)
@@ -1465,12 +1568,14 @@ msgid ""
 "First kernel-specific parameter. Available only when the selected kernel "
 "supports it."
 msgstr ""
+"Çekirdeğe özgü birinci parametre. Yalnızca seçili çekirdek desteklediğinde "
+"kullanılabilir."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Kernel Parameter 2"
-msgstr ""
+msgstr "Çekirdek Parametresi 2"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Kernel Parameter 2)
 #. Setting description (Scaling > Custom: Image Downscaler > Kernel Parameter 2)
@@ -1479,12 +1584,14 @@ msgid ""
 "Second kernel-specific parameter. Available only when the selected kernel "
 "supports it."
 msgstr ""
+"Çekirdeğe özgü ikinci parametre. Yalnızca seçili çekirdek desteklediğinde "
+"kullanılabilir."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Window Parameter 1"
-msgstr ""
+msgstr "Pencere Parametresi 1"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Window Parameter 1)
 #. Setting description (Scaling > Custom: Image Downscaler > Window Parameter 1)
@@ -1493,12 +1600,14 @@ msgid ""
 "First window-specific parameter. Available only when the selected window "
 "supports it."
 msgstr ""
+"Pencereye özgü birinci parametre. Yalnızca seçili pencere desteklediğinde "
+"kullanılabilir."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Window Parameter 2"
-msgstr ""
+msgstr "Pencere Parametresi 2"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Window Parameter 2)
 #. Setting description (Scaling > Custom: Image Downscaler > Window Parameter 2)
@@ -1507,12 +1616,14 @@ msgid ""
 "Second window-specific parameter. Available only when the selected window "
 "supports it."
 msgstr ""
+"Pencereye özgü ikinci parametre. Yalnızca seçili pencere desteklediğinde "
+"kullanılabilir."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
 #. Setting name (Scaling > Custom: Plane Upscaler (Chroma / Alpha))
 msgid "Polar (EWA)"
-msgstr ""
+msgstr "Kutupsal (EWA)"
 
 #. Setting description (Scaling > Custom: Image Upscaler > Polar (EWA))
 #. Setting description (Scaling > Custom: Image Downscaler > Polar (EWA))
@@ -1520,317 +1631,343 @@ msgstr ""
 msgid ""
 "Use a two-dimensional EWA filter. Frame mixers always remain one-dimensional."
 msgstr ""
+"İki boyutlu bir EWA filtresi kullanır. Kare karıştırıcılar her zaman tek "
+"boyutlu kalır."
 
 #. Choice (Scaling > Custom: Image Upscaler > Polar (EWA))
 #. Choice (Scaling > Custom: Image Downscaler > Polar (EWA))
 #. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Polar (EWA))
 msgid "Inherit Starting Filter"
-msgstr ""
+msgstr "Başlangıç Filtresini Devral"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Custom: Image Downscaler"
-msgstr ""
+msgstr "Özel: Görüntü Küçültücü"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Custom: Plane Upscaler (Chroma / Alpha)"
-msgstr ""
+msgstr "Özel: Düzlem Yükseltici (Kroma / Alfa)"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Custom: Plane Downscaler (Chroma / Alpha)"
-msgstr ""
+msgstr "Özel: Düzlem Küçültücü (Kroma / Alfa)"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Custom: Frame Mixer"
-msgstr ""
+msgstr "Özel: Kare Karıştırıcı"
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "Color"
-msgstr ""
+msgstr "Renk"
 
 #. Category description
 msgid "Picture controls and display calibration."
-msgstr ""
+msgstr "Görüntü denetimleri ve ekran kalibrasyonu."
 
 #. Tab (Color)
 #. Section heading (Color)
 #. Setting name (Shortcuts > )
 msgid "Picture Controls"
-msgstr ""
+msgstr "Görüntü Denetimleri"
 
 #. Tab (Color)
 msgid "Calibration"
-msgstr ""
+msgstr "Kalibrasyon"
 
 #. Setting name (Color > Picture Controls)
 #. Setting name (Shortcuts > )
 msgid "Enable Color Adjustment"
-msgstr ""
+msgstr "Renk Ayarını Etkinleştir"
 
 #. Setting description (Color > Picture Controls > Enable Color Adjustment)
 msgid ""
 "Enable the picture controls in this section. Neutral values preserve the "
 "original image."
 msgstr ""
+"Bu bölümdeki görüntü denetimlerini etkinleştirir. Nötr değerler özgün "
+"görüntüyü korur."
 
 #. Setting name (Color > Picture Controls)
 #. Setting name (Shortcuts > )
 msgid "Brightness"
-msgstr ""
+msgstr "Parlaklık"
 
 #. Setting description (Color > Picture Controls > Brightness)
 msgid "Offset the picture's brightness. 0 preserves the original level."
-msgstr ""
+msgstr "Görüntünün parlaklığını kaydırır. 0 özgün düzeyi korur."
 
 #. Setting name (Color > Picture Controls)
 #. Setting name (HDR > Shadows)
 #. Setting name (HDR > Midtones)
 msgid "Contrast"
-msgstr ""
+msgstr "Kontrast"
 
 #. Setting description (Color > Picture Controls > Contrast)
 msgid "Scale the spread between dark and bright values. 1 is unchanged."
 msgstr ""
+"Koyu ve parlak değerler arasındaki aralığı ölçekler. 1 değeri değişiklik "
+"yapmaz."
 
 #. Setting name (Color > Picture Controls)
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (HDR > Shadows)
 msgid "Saturation"
-msgstr ""
+msgstr "Doygunluk"
 
 #. Setting description (Color > Picture Controls > Saturation)
 msgid ""
 "Scale color intensity. 0 removes color; 1 preserves the original saturation."
-msgstr ""
+msgstr "Renk yoğunluğunu ölçekler. 0 rengi kaldırır; 1 özgün doygunluğu korur."
 
 #. Setting name (Color > Picture Controls)
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Gamma"
-msgstr ""
+msgstr "Gama"
 
 #. Setting description (Color > Picture Controls > Gamma)
 msgid "Change the picture's tonal response. 1 preserves the original gamma."
-msgstr ""
+msgstr "Görüntünün ton tepkisini değiştirir. 1 özgün gamayı korur."
 
 #. Setting name (Color > Picture Controls)
 #. Setting name (Shortcuts > )
 msgid "Hue (degrees)"
-msgstr ""
+msgstr "Renk Tonu (derece)"
 
 #. Setting description (Color > Picture Controls > Hue (degrees))
 msgid "Rotate chroma hue. 0 preserves the original colors."
-msgstr ""
+msgstr "Kroma tonunu döndürür. 0 özgün renkleri korur."
 
 #. Setting name (Color > Picture Controls)
 #. Setting name (Shortcuts > )
 msgid "Temperature (K)"
-msgstr ""
+msgstr "Renk Sıcaklığı (K)"
 
 #. Setting description (Color > Picture Controls > Temperature (K))
 msgid ""
 "Adjust white balance from warm to neutral. 6500 K preserves the original "
 "white balance."
 msgstr ""
+"Beyaz dengesini sıcaktan nötre ayarlar. 6500 K özgün beyaz dengesini korur."
 
 #. Section heading (Color)
 #. Section heading (Profiles)
 #. Setting name (Profiles > Display)
 msgid "Display"
-msgstr ""
+msgstr "Ekran"
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
 msgid "Display Gamut"
-msgstr ""
+msgstr "Ekran Renk Uzayı"
 
 #. Setting description (Color > Display > Display Gamut)
 msgid ""
 "For a wide-gamut display in its native mode, e.g. P3-D65. Keeps colours from "
 "looking oversaturated."
 msgstr ""
+"Doğal modundaki geniş renk uzaylı bir ekran içindir (ör. P3-D65). Renklerin "
+"aşırı doygun görünmesini önler."
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
 msgid "BT.709"
-msgstr ""
+msgstr "BT.709"
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
 msgid "SMPTE C"
-msgstr ""
+msgstr "SMPTE C"
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
 msgid "EBU / PAL"
-msgstr ""
+msgstr "EBU / PAL"
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
 msgid "BT.2020"
-msgstr ""
+msgstr "BT.2020"
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
 msgid "DCI-P3 (DCI white)"
-msgstr ""
+msgstr "DCI-P3 (DCI beyazı)"
 
 #. Choice (Color > Display > Display Gamut)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "P3-D65 (Display P3)"
-msgstr ""
+msgstr "P3-D65 (Display P3)"
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Display Gamma"
-msgstr ""
+msgstr "Ekran Gaması"
 
 #. Setting description (Color > Display > Display Gamma)
 msgid ""
 "How the display decodes the signal, e.g. 2.4 for many TVs. Used when HDR is "
 "tone mapped to SDR and by SDR Gamma Processing."
 msgstr ""
+"Ekranın sinyali nasıl çözümlediği (ör. birçok TV için 2.4). HDR'den SDR'ye "
+"ton eşleme yapılırken ve SDR Gama İşleme tarafından kullanılır."
 
 #. Choice (Color > Display > Display Gamma)
 #. Setting name (Shortcuts > )
 msgid "Auto"
-msgstr ""
+msgstr "Otomatik"
 
 #. Choice (Color > Display > Display Gamma)
 #. Setting name (Shortcuts > )
 msgid "BT.1886"
-msgstr ""
+msgstr "BT.1886"
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
 msgid "Display Contrast"
-msgstr ""
+msgstr "Ekran Kontrastı"
 
 #. Setting description (Color > Display > Display Contrast)
 msgid ""
 "For BT.1886: the display's measured contrast, e.g. 1000 for 1000:1. 0 means "
 "infinite (OLED), where BT.1886 equals 2.40."
 msgstr ""
+"BT.1886 için: ekranın ölçülen kontrastı (ör. 1000:1 için 1000). 0 sonsuz "
+"(OLED) anlamına gelir ve BT.1886 burada 2.40'a eşittir."
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
 msgid "SDR Gamma Processing"
-msgstr ""
+msgstr "SDR Gama İşleme"
 
 #. Setting description (Color > Display > SDR Gamma Processing)
 msgid ""
 "Off leaves SDR as it is. Otherwise SDR looks like this gamma on the display."
 msgstr ""
+"Kapalı seçeneği SDR'yi olduğu gibi bırakır. Aksi takdirde SDR ekranda bu "
+"gama değeriyle görünür."
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
 msgid "HDR to SDR Gamma Processing"
-msgstr ""
+msgstr "HDR'den SDR'ye Gama İşleme"
 
 #. Setting description (Color > Display > HDR to SDR Gamma Processing)
 msgid ""
 "HDR on an SDR display: Off leaves it as tone mapped, otherwise it looks like "
 "this gamma."
 msgstr ""
+"SDR ekranda HDR: Kapalı seçeneği ton eşlenmiş haliyle bırakır, aksi takdirde "
+"bu gama değeriyle görünür."
 
 #. Choice (Color > Display > HDR to SDR Gamma Processing)
 #. Setting name (Shortcuts > )
 msgid "Like SDR"
-msgstr ""
+msgstr "SDR Gibi"
 
 #. Section heading (Color)
 #. Setting name (Shortcuts > )
 msgid "ICC Profile"
-msgstr ""
+msgstr "ICC Profili"
 
 #. Setting name (Color > ICC Profile)
 msgid "ICC Profile File"
-msgstr ""
+msgstr "ICC Profil Dosyası"
 
 #. Setting description (Color > ICC Profile > ICC Profile File)
 msgid ""
 "Select the display's ICC or ICM color profile before enabling ICC correction."
 msgstr ""
+"ICC düzeltmesini etkinleştirmeden önce ekranın ICC veya ICM renk profilini "
+"seçin."
 
 #. Button (Color > ICC Profile > ICC Profile File)
 #. Button (Color > 3D LUT > LUT File)
 #. Button (Color > HDR 3D LUT > HDR LUT File)
 msgid "Browse…"
-msgstr ""
+msgstr "Göz at…"
 
 #. Setting name (Color > ICC Profile)
 #. Setting name (Shortcuts > )
 msgid "Enable ICC Profile"
-msgstr ""
+msgstr "ICC Profilini Etkinleştir"
 
 #. Setting description (Color > ICC Profile > Enable ICC Profile)
 msgid "Apply color correction from the selected display profile."
-msgstr ""
+msgstr "Seçili ekran profilinden renk düzeltmesi uygular."
 
 #. Setting name (Color > ICC Profile)
 #. Setting name (Shortcuts > )
 msgid "ICC Rendering Intent"
-msgstr ""
+msgstr "ICC İşleme Amacı"
 
 #. Setting description (Color > ICC Profile > ICC Rendering Intent)
 msgid "Choose how the ICC profile maps colors into the display's gamut."
-msgstr ""
+msgstr "ICC profilinin renkleri ekranın renk uzayına nasıl eşleyeceğini seçin."
 
 #. Choice (Color > ICC Profile > ICC Rendering Intent)
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Relative Colorimetric"
-msgstr ""
+msgstr "Göreceli Renk Ölçümsel"
 
 #. Choice (Color > ICC Profile > ICC Rendering Intent)
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Perceptual"
-msgstr ""
+msgstr "Algısal"
 
 #. Section heading (Color)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "3D LUT"
-msgstr ""
+msgstr "3B LUT"
 
 #. Setting name (Color > 3D LUT)
 msgid "LUT File"
-msgstr ""
+msgstr "LUT Dosyası"
 
 #. Setting description (Color > 3D LUT > LUT File)
 #. Setting description (Color > HDR 3D LUT > HDR LUT File)
 msgid "Select a .cube 3D LUT before enabling LUT processing."
-msgstr ""
+msgstr "LUT işlemeyi etkinleştirmeden önce bir .cube 3B LUT seçin."
 
 #. Setting name (Color > 3D LUT)
 #. Setting name (Shortcuts > )
 msgid "Enable 3D LUT"
-msgstr ""
+msgstr "3B LUT'u Etkinleştir"
 
 #. Setting description (Color > 3D LUT > Enable 3D LUT)
 msgid "Apply the selected 3D LUT at the stage selected by LUT Type."
-msgstr ""
+msgstr "Seçili 3B LUT'u, LUT Türü ile seçilen aşamada uygular."
 
 #. Setting name (Color > 3D LUT)
 #. Setting name (Shortcuts > )
 msgid "LUT from Video Folder"
-msgstr ""
+msgstr "Video Klasöründen LUT"
 
 #. Setting description (Color > 3D LUT > LUT from Video Folder)
 msgid ""
 "Uses a .cube file next to the video: first one named like the video, else "
 "the folder's only one. Otherwise the LUT above."
 msgstr ""
+"Videonun yanındaki bir .cube dosyasını kullanır: önce videoyla aynı adlı "
+"olanı, yoksa klasördeki tek dosyayı. Aksi takdirde yukarıdaki LUT kullanılır."
 
 #. Setting name (Color > 3D LUT)
 #. Setting name (Shortcuts > )
 msgid "LUT Type"
-msgstr ""
+msgstr "LUT Türü"
 
 #. Setting description (Color > 3D LUT > LUT Type)
 msgid ""
@@ -1838,788 +1975,871 @@ msgid ""
 "Conversion replaces color conversion, tone mapping and ICC. Must match the "
 "LUT."
 msgstr ""
+"Varsayılan, SDR kalibrasyon LUT'unu korur. Normalleştirilmiş, doğrusal "
+"ışıklı RGB kullanır; Dönüştürme ise renk dönüştürme, ton eşleme ve ICC'nin "
+"yerini alır. LUT ile eşleşmelidir."
 
 #. Choice (Color > 3D LUT > LUT Type)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Default (SDR Calibration)"
-msgstr ""
+msgstr "Varsayılan (SDR Kalibrasyonu)"
 
 #. Choice (Color > 3D LUT > LUT Type)
 #. Setting name (Shortcuts > )
 msgid "Unknown"
-msgstr ""
+msgstr "Bilinmeyen"
 
 #. Choice (Color > 3D LUT > LUT Type)
 #. Setting name (Shortcuts > )
 msgid "Native"
-msgstr ""
+msgstr "Doğal"
 
 #. Choice (Color > 3D LUT > LUT Type)
 #. Setting name (Shortcuts > )
 msgid "Normalized"
-msgstr ""
+msgstr "Normalleştirilmiş"
 
 #. Choice (Color > 3D LUT > LUT Type)
 #. Setting name (Shortcuts > )
 msgid "Conversion"
-msgstr ""
+msgstr "Dönüştürme"
 
 #. Section heading (Color)
 #. Setting name (Shortcuts > )
 msgid "HDR 3D LUT"
-msgstr ""
+msgstr "HDR 3B LUT"
 
 #. Setting name (Color > HDR 3D LUT)
 msgid "HDR LUT File"
-msgstr ""
+msgstr "HDR LUT Dosyası"
 
 #. Setting name (Color > HDR 3D LUT)
 msgid "Enable HDR 3D LUT"
-msgstr ""
+msgstr "HDR 3B LUT'u Etkinleştir"
 
 #. Setting description (Color > HDR 3D LUT > Enable HDR 3D LUT)
 msgid ""
 "For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
 "above applies to SDR output."
 msgstr ""
+"Windows HDR çıkışı için: son PQ BT.2020 sinyaline uygulanır. Yukarıdaki 3B "
+"LUT, SDR çıkışına uygulanır."
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "HDR"
-msgstr ""
+msgstr "HDR"
 
 #. Category description
 msgid "HDR output, tone mapping, gamut mapping and tonal zones."
-msgstr ""
+msgstr "HDR çıkışı, ton eşleme, renk uzayı eşleme ve ton bölgeleri."
 
 #. Tab (HDR)
 msgid "Output & Peak Detection"
-msgstr ""
+msgstr "Çıktı & Tepe Algılama"
 
 #. Tab (HDR)
 msgid "Tone Mapping"
-msgstr ""
+msgstr "Ton Eşleme"
 
 #. Tab (HDR)
 msgid "Gamut Mapping"
-msgstr ""
+msgstr "Renk Uzayı Eşleme"
 
 #. Tab (HDR)
 msgid "Tone Controls"
-msgstr ""
+msgstr "Ton Denetimleri"
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "HDR Output"
-msgstr ""
+msgstr "HDR Çıkışı"
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "HDR Mode"
-msgstr ""
+msgstr "HDR Modu"
 
 #. Setting description (HDR > HDR Output > HDR Mode)
 msgid ""
 "Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
 "display directly; colours are right only in fullscreen."
 msgstr ""
+"Doğrudan Geçiş, açık olduğunda Windows HDR'yi kullanır. Aksi takdirde NVIDIA "
+"GPU'lar ekranı doğrudan değiştirir; renkler yalnızca tam ekranda doğru "
+"görünür."
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
 msgid "Passthrough HDR to Display"
-msgstr ""
+msgstr "HDR'yi Ekrana Doğrudan Geçir"
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
 msgid "Tone Map HDR to Display Peak"
-msgstr ""
+msgstr "HDR'yi Ekran Tepe Değerine Ton Eşle"
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
 msgid "Tone Map HDR to SDR"
-msgstr ""
+msgstr "HDR'yi SDR'ye Ton Eşle"
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "Switch Windows HDR"
-msgstr ""
+msgstr "Windows HDR'yi Tetikle"
 
 #. Setting description (HDR > HDR Output > Switch Windows HDR)
 msgid "Turns Windows HDR on or off for playback and restores it afterwards."
 msgstr ""
+"Oynatma için Windows HDR'yi açar veya kapatır ve sonrasında eski haline "
+"döndürür."
 
 #. Choice (HDR > HDR Output > Switch Windows HDR)
 #. Setting name (Shortcuts > )
 msgid "Do Not Change"
-msgstr ""
+msgstr "Değiştirme"
 
 #. Choice (HDR > HDR Output > Switch Windows HDR)
 #. Setting name (Shortcuts > )
 msgid "Turn On in Fullscreen"
-msgstr ""
+msgstr "Tam Ekranda Aç"
 
 #. Choice (HDR > HDR Output > Switch Windows HDR)
 #. Setting name (Shortcuts > )
 msgid "Turn On"
-msgstr ""
+msgstr "Aç"
 
 #. Choice (HDR > HDR Output > Switch Windows HDR)
 #. Setting name (Shortcuts > )
 msgid "Turn On/Off in Fullscreen"
-msgstr ""
+msgstr "Tam Ekranda Aç/Kapat"
 
 #. Choice (HDR > HDR Output > Switch Windows HDR)
 #. Setting name (Shortcuts > )
 msgid "Turn On/Off"
-msgstr ""
+msgstr "Aç/Kapat"
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "HDR Target Peak (0 = Auto)"
-msgstr ""
+msgstr "HDR Hedef Tepe Değeri (0 = Otomatik)"
 
 #. Setting description (HDR > HDR Output > HDR Target Peak (0 = Auto))
 msgid ""
 "Peak for Tone Map HDR to Display Peak, in nits. 0 uses the value Windows "
 "reports; on some laptops it follows brightness."
 msgstr ""
+"HDR'yi Ekran Tepe Değerine Ton Eşle için nit cinsinden tepe değer. 0 değeri "
+"Windows'un bildirdiği değeri kullanır; bazı dizüstü bilgisayarlarda "
+"parlaklığı izler."
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "SDR Target Brightness (nits)"
-msgstr ""
+msgstr "SDR Hedef Parlaklığı (nit)"
 
 #. Setting description (HDR > HDR Output > SDR Target Brightness (nits))
 msgid ""
 "Target luminance for HDR-to-SDR tone mapping and the SDR reference white in "
 "HDR output."
 msgstr ""
+"HDR'den SDR'ye ton eşleme için hedef parlaklık ve HDR çıkışındaki SDR "
+"referans beyazı."
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "Tone Mapping Function"
-msgstr ""
+msgstr "Ton Eşleme İşlevi"
 
 #. Setting description (HDR > HDR Output > Tone Mapping Function)
 msgid ""
 "Compress source luminance into the output range. Algorithm-specific controls "
 "appear below."
 msgstr ""
+"Kaynak parlaklığını çıkış aralığına sıkıştırır. Algoritmaya özgü denetimler "
+"aşağıda görünür."
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
 #. Setting name (Shortcuts > )
 msgid "Auto (Metadata)"
-msgstr ""
+msgstr "Otomatik (Meta Veri)"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Spline"
-msgstr ""
+msgstr "Spline"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "BT.2390"
-msgstr ""
+msgstr "BT.2390"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "BT.2446A"
-msgstr ""
+msgstr "BT.2446A"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Reinhard"
-msgstr ""
+msgstr "Reinhard"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Mobius"
-msgstr ""
+msgstr "Mobius"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Hable"
-msgstr ""
+msgstr "Hable"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "ST 2094-40 (HDR10+)"
-msgstr ""
+msgstr "ST 2094-40 (HDR10+)"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "ST 2094-10"
-msgstr ""
+msgstr "ST 2094-10"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Clip"
-msgstr ""
+msgstr "Kırp"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Linear"
-msgstr ""
+msgstr "Doğrusal"
 
 #. Choice (HDR > HDR Output > Tone Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Linear Light"
-msgstr ""
+msgstr "Doğrusal Işık"
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "Gamut Mapping Function"
-msgstr ""
+msgstr "Renk Uzayı Eşleme İşlevi"
 
 #. Setting description (HDR > HDR Output > Gamut Mapping Function)
 msgid "Map source colors into the output display's supported color gamut."
-msgstr ""
+msgstr "Kaynak renklerini çıkış ekranının desteklediği renk uzayına eşler."
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Default (libplacebo)"
-msgstr ""
+msgstr "Varsayılan (libplacebo)"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Softclip"
-msgstr ""
+msgstr "Yumuşak Kırp"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Desaturate"
-msgstr ""
+msgstr "Doygunluğu Azalt"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Darken"
-msgstr ""
+msgstr "Koyulaştır"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Absolute Colorimetric"
-msgstr ""
+msgstr "Mutlak Renk Ölçümsel"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Highlight Out-of-Gamut"
-msgstr ""
+msgstr "Renk Uzayı Dışını Vurgula"
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "RTX Video HDR"
-msgstr ""
+msgstr "RTX Video HDR"
 
 #. Setting description (HDR > HDR Output > RTX Video HDR)
 msgid ""
 "AI conversion of SDR to HDR by the NVIDIA driver. Needs Windows HDR, an RTX "
 "GPU and RTX Video HDR in the NVIDIA app."
 msgstr ""
+"NVIDIA sürücüsü tarafından SDR'nin HDR'ye yapay zekâ destekli "
+"dönüştürülmesi. Windows HDR, RTX GPU ve NVIDIA uygulamasında RTX Video HDR "
+"gerektirir."
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "Use Dolby Vision"
-msgstr ""
+msgstr "Dolby Vision Kullan"
 
 #. Setting description (HDR > HDR Output > Use Dolby Vision)
 msgid ""
 "Off plays Dolby Vision Profile 7 and 8 as HDR10 or HLG. Profile 5 always "
 "uses Dolby Vision."
 msgstr ""
+"Kapalı seçeneği Dolby Vision Profil 7 ve 8'i HDR10 veya HLG olarak oynatır. "
+"Profil 5 her zaman Dolby Vision kullanır."
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "Use HDR10+"
-msgstr ""
+msgstr "HDR10+ Kullan"
 
 #. Setting description (HDR > HDR Output > Use HDR10+)
 msgid ""
 "Off ignores dynamic HDR10+ metadata and keeps the selected HDR output mode."
 msgstr ""
+"Kapalı seçeneği dinamik HDR10+ meta verilerini yok sayar ve seçili HDR çıkış "
+"modunu korur."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "HDR Peak Detection"
-msgstr ""
+msgstr "HDR Tepe Algılama"
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Enable Peak Detection"
-msgstr ""
+msgstr "Tepe Algılamayı Etkinleştir"
 
 #. Setting description (HDR > HDR Peak Detection > Enable Peak Detection)
 msgid "Measure scene brightness to adapt HDR tone mapping to the video."
-msgstr ""
+msgstr "HDR ton eşlemeyi videoya uyarlamak için sahne parlaklığını ölçer."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Allow Delayed Peak Detection"
-msgstr ""
+msgstr "Gecikmeli Tepe Algılamaya İzin Ver"
 
 #. Setting description (HDR > HDR Peak Detection > Allow Delayed Peak Detection)
 msgid ""
 "Use a delayed brightness measurement to reduce synchronization overhead."
-msgstr ""
+msgstr "Eşzamanlama yükünü azaltmak için gecikmeli parlaklık ölçümü kullanır."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Show Clipping"
-msgstr ""
+msgstr "Kırpmayı Göster"
 
 #. Setting description (HDR > HDR Peak Detection > Show Clipping)
 msgid ""
 "Highlight values outside the target range to help evaluate mapping settings."
 msgstr ""
+"Eşleme ayarlarını değerlendirmeye yardımcı olmak için hedef aralık dışındaki "
+"değerleri vurgular."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Smoothing Period"
-msgstr ""
+msgstr "Yumuşatma Süresi"
 
 #. Setting description (HDR > HDR Peak Detection > Smoothing Period)
 msgid ""
 "Smooth peak measurements over time. Higher values make adaptation slower."
 msgstr ""
+"Tepe ölçümlerini zaman içinde yumuşatır. Yüksek değerler uyarlamayı "
+"yavaşlatır."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Scene Threshold Low"
-msgstr ""
+msgstr "Sahne Eşiği Alt"
 
 #. Setting description (HDR > HDR Peak Detection > Scene Threshold Low)
 msgid ""
 "Lower scene-change threshold. Together with High, controls how quickly peak "
 "detection reacts."
 msgstr ""
+"Alt sahne değişimi eşiği. Üst eşikle birlikte tepe algılamanın ne kadar "
+"hızlı tepki vereceğini denetler."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Scene Threshold High"
-msgstr ""
+msgstr "Sahne Eşiği Üst"
 
 #. Setting description (HDR > HDR Peak Detection > Scene Threshold High)
 msgid "Upper scene-change threshold. Must not be below the Low threshold."
-msgstr ""
+msgstr "Üst sahne değişimi eşiği. Alt eşiğin altında olmamalıdır."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Percentile"
-msgstr ""
+msgstr "Yüzdelik Dilim"
 
 #. Setting description (HDR > HDR Peak Detection > Percentile)
 msgid ""
 "Use a brightness percentile instead of the brightest individual pixel. 100 "
 "uses the maximum."
 msgstr ""
+"En parlak tekil piksel yerine parlaklık yüzdelik dilimini kullanır. 100 "
+"değeri en yüksek parlaklığı kullanır."
 
 #. Setting name (HDR > HDR Peak Detection)
 #. Setting name (Shortcuts > )
 msgid "Black Cutoff"
-msgstr ""
+msgstr "Siyah Kesme Eşiği"
 
 #. Setting description (HDR > HDR Peak Detection > Black Cutoff)
 msgid "Exclude very dark pixels from HDR peak-detection statistics."
 msgstr ""
+"Çok koyu pikselleri HDR tepe algılama istatistiklerinin dışında bırakır."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Tone Mapping Knee"
-msgstr ""
+msgstr "Ton Eşleme Diz Noktası"
 
 #. Setting name (HDR > Tone Mapping Knee)
 #. Setting name (Shortcuts > )
 msgid "Knee Adaptation"
-msgstr ""
+msgstr "Diz Noktası Uyarlaması"
 
 #. Setting description (HDR > Tone Mapping Knee > Knee Adaptation)
 msgid "Adapt the knee to scene brightness. Used by ST 2094 and Spline."
 msgstr ""
+"Diz noktasını sahne parlaklığına uyarlar. ST 2094 ve Spline tarafından "
+"kullanılır."
 
 #. Setting name (HDR > Tone Mapping Knee)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Knee Minimum"
-msgstr ""
+msgstr "En Düşük Diz Noktası"
 
 #. Setting description (HDR > Tone Mapping Knee > Knee Minimum)
 msgid "Lower bound for the adaptive knee, in PQ-normalized space."
-msgstr ""
+msgstr "PQ normalleştirilmiş uzayda uyarlamalı diz noktası için alt sınır."
 
 #. Setting name (HDR > Tone Mapping Knee)
 #. Setting name (Shortcuts > )
 msgid "Knee Maximum"
-msgstr ""
+msgstr "En Yüksek Diz Noktası"
 
 #. Setting description (HDR > Tone Mapping Knee > Knee Maximum)
 msgid "Upper bound for the adaptive knee, in PQ-normalized space."
-msgstr ""
+msgstr "PQ normalleştirilmiş uzayda uyarlamalı diz noktası için üst sınır."
 
 #. Setting name (HDR > Tone Mapping Knee)
 #. Setting name (Shortcuts > )
 msgid "Knee Default"
-msgstr ""
+msgstr "Varsayılan Diz Noktası"
 
 #. Setting description (HDR > Tone Mapping Knee > Knee Default)
 msgid ""
 "Knee used when average scene brightness is unavailable. Keep within "
 "Minimum / Maximum."
 msgstr ""
+"Ortalama sahne parlaklığı kullanılamadığında uygulanan diz noktası. En "
+"Düşük / En Yüksek aralığında tutun."
 
 #. Setting name (HDR > Tone Mapping Knee)
 #. Setting name (Shortcuts > )
 msgid "BT.2390 Knee Offset"
-msgstr ""
+msgstr "BT.2390 Diz Noktası Kaydırması"
 
 #. Setting description (HDR > Tone Mapping Knee > BT.2390 Knee Offset)
 msgid ""
 "BT.2390 shoulder offset. The specification uses 0.5; libplacebo defaults to "
 "1."
 msgstr ""
+"BT.2390 omuz kaydırması. Standart 0.5 kullanır; libplacebo varsayılanı 1'dir."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Tone Mapping Constants"
-msgstr ""
+msgstr "Ton Eşleme Sabitleri"
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Spline Slope Tuning"
-msgstr ""
+msgstr "Spline Eğim Ayarı"
 
 #. Setting description (HDR > Tone Mapping Constants > Spline Slope Tuning)
 msgid "Strength of scene-dependent Spline slope adjustment."
-msgstr ""
+msgstr "Sahneye bağlı Spline eğim ayarının gücü."
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Spline Slope Offset"
-msgstr ""
+msgstr "Spline Eğim Kaydırması"
 
 #. Setting description (HDR > Tone Mapping Constants > Spline Slope Offset)
 msgid "Offset for Spline slope adjustment."
-msgstr ""
+msgstr "Spline eğim ayarı için kaydırma."
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Spline Contrast"
-msgstr ""
+msgstr "Spline Kontrastı"
 
 #. Setting description (HDR > Tone Mapping Constants > Spline Contrast)
 msgid "Spline contrast around the knee. Only affects the Spline function."
 msgstr ""
+"Diz noktası çevresindeki Spline kontrastı. Yalnızca Spline işlevini etkiler."
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Reinhard Contrast"
-msgstr ""
+msgstr "Reinhard Kontrastı"
 
 #. Setting description (HDR > Tone Mapping Constants > Reinhard Contrast)
 msgid "Contrast for Reinhard. Larger values increase contrast."
-msgstr ""
+msgstr "Reinhard için kontrast. Büyük değerler kontrastı artırır."
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Mobius / Gamma Knee"
-msgstr ""
+msgstr "Mobius / Gama Diz Noktası"
 
 #. Setting description (HDR > Tone Mapping Constants > Mobius / Gamma Knee)
 msgid "Transition point for Mobius and Gamma tone mapping."
-msgstr ""
+msgstr "Mobius ve Gama ton eşleme için geçiş noktası."
 
 #. Setting name (HDR > Tone Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Linear Exposure"
-msgstr ""
+msgstr "Doğrusal Pozlama"
 
 #. Setting description (HDR > Tone Mapping Constants > Linear Exposure)
 msgid ""
 "Exposure multiplier for Linear and Linear Light tone mapping. 1 is unchanged."
 msgstr ""
+"Doğrusal ve Doğrusal Işık ton eşleme için pozlama çarpanı. 1 değeri "
+"değişiklik yapmaz."
 
 #. Section heading (HDR)
 #. Setting name (HDR > Contrast Recovery)
 #. Setting name (Shortcuts > )
 msgid "Contrast Recovery"
-msgstr ""
+msgstr "Kontrast Geri Kazanımı"
 
 #. Setting description (HDR > Contrast Recovery > Contrast Recovery)
 msgid "Recover local contrast lost in tone mapping. 0 disables recovery."
 msgstr ""
+"Ton eşleme sırasında kaybolan yerel kontrastı geri kazanır. 0 değeri geri "
+"kazanımı devre dışı bırakır."
 
 #. Setting name (HDR > Contrast Recovery)
 #. Setting name (Shortcuts > )
 msgid "Contrast Smoothness"
-msgstr ""
+msgstr "Kontrast Yumuşaklığı"
 
 #. Setting description (HDR > Contrast Recovery > Contrast Smoothness)
 msgid ""
 "Spatial scale for contrast recovery. Used only when recovery is above 0."
 msgstr ""
+"Kontrast geri kazanımı için uzamsal ölçek. Yalnızca geri kazanım 0'ın "
+"üzerindeyken kullanılır."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Gamut Mapping Constants"
-msgstr ""
+msgstr "Renk Uzayı Eşleme Sabitleri"
 
 #. Setting name (HDR > Gamut Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Perceptual Deadzone"
-msgstr ""
+msgstr "Algısal Ölü Bölge"
 
 #. Setting description (HDR > Gamut Mapping Constants > Perceptual Deadzone)
 msgid ""
 "Protect colors already inside the target gamut from perceptual remapping."
 msgstr ""
+"Hâlihazırda hedef renk uzayı içindeki renkleri algısal yeniden eşlemeden "
+"korur."
 
 #. Setting name (HDR > Gamut Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Perceptual Strength"
-msgstr ""
+msgstr "Algısal Güç"
 
 #. Setting description (HDR > Gamut Mapping Constants > Perceptual Strength)
 msgid "Balance perceptual gamut compression and colorimetric mapping."
 msgstr ""
+"Algısal renk uzayı sıkıştırması ile renk ölçümsel eşleme arasında denge "
+"kurar."
 
 #. Setting name (HDR > Gamut Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Colorimetric Gamma"
-msgstr ""
+msgstr "Renk Ölçümsel Gama"
 
 #. Setting description (HDR > Gamut Mapping Constants > Colorimetric Gamma)
 msgid ""
 "Gamma used for colorimetric clipping; affects Relative and related mapping."
 msgstr ""
+"Renk ölçümsel kırpma için kullanılan gama; Göreceli ve ilgili eşlemeleri "
+"etkiler."
 
 #. Setting name (HDR > Gamut Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Softclip Knee"
-msgstr ""
+msgstr "Yumuşak Kırpma Diz Noktası"
 
 #. Setting description (HDR > Gamut Mapping Constants > Softclip Knee)
 msgid "Saturation threshold where soft clipping starts."
-msgstr ""
+msgstr "Yumuşak kırpmanın başladığı doygunluk eşiği."
 
 #. Setting name (HDR > Gamut Mapping Constants)
 #. Setting name (Shortcuts > )
 msgid "Softclip Desaturation"
-msgstr ""
+msgstr "Yumuşak Kırpma Doygunluk Azaltma"
 
 #. Setting description (HDR > Gamut Mapping Constants > Softclip Desaturation)
 msgid "Desaturation near the gamut boundary when using Softclip."
 msgstr ""
+"Yumuşak Kırpma kullanılırken renk uzayı sınırı yakınındaki doygunluk azaltma."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Mapping LUT Quality"
-msgstr ""
+msgstr "Eşleme LUT Kalitesi"
 
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Gamut LUT Intensity Size"
-msgstr ""
+msgstr "Renk Uzayı LUT Yoğunluk Boyutu"
 
 #. Setting description (HDR > Mapping LUT Quality > Gamut LUT Intensity Size)
 msgid ""
 "Internal gamut LUT resolution along intensity. 0 selects the library size."
 msgstr ""
+"Yoğunluk eksenindeki dahili renk uzayı LUT çözünürlüğü. 0 değeri kütüphane "
+"boyutunu seçer."
 
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Gamut LUT Chroma Size"
-msgstr ""
+msgstr "Renk Uzayı LUT Kroma Boyutu"
 
 #. Setting description (HDR > Mapping LUT Quality > Gamut LUT Chroma Size)
 msgid "Internal gamut LUT resolution along chroma. 0 selects the library size."
 msgstr ""
+"Kroma eksenindeki dahili renk uzayı LUT çözünürlüğü. 0 değeri kütüphane "
+"boyutunu seçer."
 
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Gamut LUT Hue Size"
-msgstr ""
+msgstr "Renk Uzayı LUT Ton Boyutu"
 
 #. Setting description (HDR > Mapping LUT Quality > Gamut LUT Hue Size)
 msgid "Internal gamut LUT resolution along hue. 0 selects the library size."
 msgstr ""
+"Ton eksenindeki dahili renk uzayı LUT çözünürlüğü. 0 değeri kütüphane "
+"boyutunu seçer."
 
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Tricubic Gamut Interpolation"
-msgstr ""
+msgstr "Üç Kübik Renk Uzayı Ara Değerlemesi"
 
 #. Setting description (HDR > Mapping LUT Quality > Tricubic Gamut Interpolation)
 msgid ""
 "Use tricubic interpolation for the internal gamut LUT; costs additional GPU "
 "work."
 msgstr ""
+"Dahili renk uzayı LUT için üç kübik ara değerleme kullanır; ek GPU yükü "
+"oluşturur."
 
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Tone Mapping LUT Size"
-msgstr ""
+msgstr "Ton Eşleme LUT Boyutu"
 
 #. Setting description (HDR > Mapping LUT Quality > Tone Mapping LUT Size)
 msgid "Internal tone curve lookup resolution. 0 selects the library size."
 msgstr ""
+"Dahili ton eğrisi arama çözünürlüğü. 0 değeri kütüphane boyutunu seçer."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Mapping Visualization"
-msgstr ""
+msgstr "Eşleme Görselleştirmesi"
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Force Tone Mapping LUT"
-msgstr ""
+msgstr "Ton Eşleme LUT'unu Zorla"
 
 #. Setting description (HDR > Mapping Visualization > Force Tone Mapping LUT)
 msgid ""
 "Use a lookup table even for tone curves that could be evaluated directly."
 msgstr ""
+"Doğrudan hesaplanabilen ton eğrileri için bile bir arama tablosu kullanır."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualize Mapping LUT"
-msgstr ""
+msgstr "Eşleme LUT'unu Görselleştir"
 
 #. Setting description (HDR > Mapping Visualization > Visualize Mapping LUT)
 msgid "Draw a diagnostic visualization over the video."
-msgstr ""
+msgstr "Videonun üzerine tanılama amaçlı bir görselleştirme çizer."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualization Left"
-msgstr ""
+msgstr "Görselleştirme Sol"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Left)
 msgid ""
 "Left edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
+"Normalleştirilmiş çıkış koordinatlarında görselleştirmenin sol kenarı (0 – "
+"1)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualization Top"
-msgstr ""
+msgstr "Görselleştirme Üst"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Top)
 msgid ""
 "Top edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
+"Normalleştirilmiş çıkış koordinatlarında görselleştirmenin üst kenarı (0 – "
+"1)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualization Right"
-msgstr ""
+msgstr "Görselleştirme Sağ"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Right)
 msgid ""
 "Right edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
+"Normalleştirilmiş çıkış koordinatlarında görselleştirmenin sağ kenarı (0 – "
+"1)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualization Bottom"
-msgstr ""
+msgstr "Görselleştirme Alt"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Bottom)
 msgid ""
 "Bottom edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
+"Normalleştirilmiş çıkış koordinatlarında görselleştirmenin alt kenarı (0 – "
+"1)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
 msgid "Visualization Hue (radians)"
-msgstr ""
+msgstr "Görselleştirme Tonu (radyan)"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Hue (radians))
 msgid "Gamut visualization hue slice, from -pi to pi."
-msgstr ""
+msgstr "Renk uzayı görselleştirme ton dilimi (-pi – pi)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Visualization Rotation (radians)"
-msgstr ""
+msgstr "Görselleştirme Dönüşü (radyan)"
 
 #. Setting description (HDR > Mapping Visualization > Visualization Rotation (radians))
 msgid "Gamut visualization angle, from 0 to pi/2."
-msgstr ""
+msgstr "Renk uzayı görselleştirme açısı (0 – pi/2)."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Expansion & Metadata"
-msgstr ""
+msgstr "Genişletme & Meta Veri"
 
 #. Setting name (HDR > Expansion & Metadata)
 #. Setting name (Shortcuts > )
 msgid "Inverse Tone Mapping"
-msgstr ""
+msgstr "Ters Ton Eşleme"
 
 #. Setting description (HDR > Expansion & Metadata > Inverse Tone Mapping)
 msgid ""
 "Allow expansion of SDR brightness into HDR. Requires a supporting tone curve."
 msgstr ""
+"SDR parlaklığının HDR'ye genişletilmesine izin verir. Destekleyici bir ton "
+"eğrisi gerektirir."
 
 #. Setting name (HDR > Expansion & Metadata)
 #. Setting name (Shortcuts > )
 msgid "Gamut Expansion"
-msgstr ""
+msgstr "Renk Uzayı Genişletme"
 
 #. Setting description (HDR > Expansion & Metadata > Gamut Expansion)
 msgid "Allow expansion into a wider display gamut."
-msgstr ""
+msgstr "Daha geniş bir ekran renk uzayına genişletmeye izin verir."
 
 #. Setting name (HDR > Expansion & Metadata)
 #. Setting name (Shortcuts > )
 msgid "Tone Mapping Metadata"
-msgstr ""
+msgstr "Ton Eşleme Meta Verisi"
 
 #. Setting description (HDR > Expansion & Metadata > Tone Mapping Metadata)
 msgid ""
 "Default retains automatic Dolby Vision / HDR10+ metadata selection. A manual "
 "choice overrides it."
 msgstr ""
+"Varsayılan, otomatik Dolby Vision / HDR10+ meta veri seçimini korur. El ile "
+"yapılan seçim bunu geçersiz kılar."
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
+#, fuzzy
 msgid "None"
-msgstr ""
+msgstr "Yok"
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
 #. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10"
-msgstr ""
+msgstr "HDR10"
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
 #. Setting name (Profiles > Video)
 #. Setting name (Shortcuts > )
 msgid "HDR10+"
-msgstr ""
+msgstr "HDR10+"
 
 #. Choice (HDR > Expansion & Metadata > Tone Mapping Metadata)
 #. Setting name (Shortcuts > )
 msgid "CIE Y"
-msgstr ""
+msgstr "CIE Y"
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Shadows"
-msgstr ""
+msgstr "Gölgeler"
 
 #. Section description (HDR > Shadows)
 #. Section description (HDR > Midtones)
 #. Section description (HDR > Highlights)
 msgid "HDR tonal adjustment; 0 is neutral. Exposure is measured in stops."
-msgstr ""
+msgstr "HDR ton ayarı; 0 nötrdür. Pozlama durak (stop) cinsinden ölçülür."
 
 #. Setting name (HDR > Shadows)
 #. Setting name (HDR > Midtones)
 #. Setting name (HDR > Highlights)
 msgid "Exposure"
-msgstr ""
+msgstr "Pozlama"
 
 #. Setting description (HDR > Shadows > Exposure)
 #. Setting description (HDR > Midtones > Exposure)
@@ -2628,172 +2848,176 @@ msgid ""
 "Adjust brightness within this HDR zone in stops. Positive values brighten; "
 "negative values darken."
 msgstr ""
+"Bu HDR bölgesindeki parlaklığı durak (stop) cinsinden ayarlar. Pozitif "
+"değerler aydınlatır; negatif değerler koyulaştırır."
 
 #. Setting description (HDR > Shadows > Contrast)
 #. Setting description (HDR > Midtones > Contrast)
 #. Setting description (HDR > Highlights > Contrast)
 msgid "Change contrast within this HDR zone. 0 is neutral."
-msgstr ""
+msgstr "Bu HDR bölgesindeki kontrastı değiştirir. 0 nötrdür."
 
 #. Setting description (HDR > Shadows > Saturation)
 #. Setting description (HDR > Midtones > Saturation)
 #. Setting description (HDR > Highlights > Saturation)
 msgid "Change color intensity within this HDR zone. 0 is neutral."
-msgstr ""
+msgstr "Bu HDR bölgesindeki renk yoğunluğunu değiştirir. 0 nötrdür."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
 msgid "Midtones"
-msgstr ""
+msgstr "Orta Tonlar"
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "Highlights"
-msgstr ""
+msgstr "Açık Tonlar"
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "Shaders"
-msgstr ""
+msgstr "Tonlayıcılar"
 
 #. Category description
 msgid "User shader chain."
-msgstr ""
+msgstr "Kullanıcı tonlayıcı zinciri."
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 msgid "Chain Controls"
-msgstr ""
+msgstr "Zincir Denetimleri"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "AMD CAS"
-msgstr ""
+msgstr "AMD CAS"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "FineDehalo"
-msgstr ""
+msgstr "FineDehalo"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "PixelClipper"
-msgstr ""
+msgstr "PixelClipper"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "KrigBilateral"
-msgstr ""
+msgstr "KrigBilateral"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "CfL Prediction"
-msgstr ""
+msgstr "CfL Tahmini"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "NLMeans"
-msgstr ""
+msgstr "NLMeans"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Bilateral Denoise"
-msgstr ""
+msgstr "Bilateral Gürültü Giderme"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Chroma Denoise"
-msgstr ""
+msgstr "Kroma Gürültü Giderme"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Guided Detail Enhance"
-msgstr ""
+msgstr "Kılavuzlu Ayrıntı İyileştirme"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Clarity"
-msgstr ""
+msgstr "Clarity"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "FSRCNNX 2x"
-msgstr ""
+msgstr "FSRCNNX 2x"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "AiUpscale Photo 2x"
-msgstr ""
+msgstr "AiUpscale Photo 2x"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "RAVU Zoom AR R2"
-msgstr ""
+msgstr "RAVU Zoom AR R2"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "RAVU Zoom R3"
-msgstr ""
+msgstr "RAVU Zoom R3"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "RAVU Zoom AR R3"
-msgstr ""
+msgstr "RAVU Zoom AR R3"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Anime4K CNN 2x M"
-msgstr ""
+msgstr "Anime4K CNN 2x M"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "ArtCNN C4F16"
-msgstr ""
+msgstr "ArtCNN C4F16"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "CuNNy 2x12 DS"
-msgstr ""
+msgstr "CuNNy 2x12 DS"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "SSimDownscaler"
-msgstr ""
+msgstr "SSimDownscaler"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "DPID"
-msgstr ""
+msgstr "DPID"
 
 #. Setting name (Shaders > Chain Controls)
 msgid "Disable All Shaders"
-msgstr ""
+msgstr "Tüm Tonlayıcıları Devre Dışı Bırak"
 
 #. Setting description (Shaders > Chain Controls > Disable All Shaders)
 msgid ""
 "Turn off the shader chain while retaining its parameter values and order."
 msgstr ""
+"Parametre değerlerini ve sırasını koruyarak tonlayıcı zincirini kapatır."
 
 #. Button (Shaders > Chain Controls > Disable All Shaders)
 #. Menu text; keep %d and %s placeholders
@@ -2802,7 +3026,7 @@ msgstr "Tümünü Kapat"
 
 #. Section description (Shaders > AMD CAS)
 msgid "Contrast-adaptive sharpening after scaling."
-msgstr ""
+msgstr "Ölçekleme sonrasında kontrast uyarlamalı keskinleştirme."
 
 #. Setting name (Shaders > AMD CAS)
 #. Setting name (Shaders > FineDehalo)
@@ -2814,13 +3038,13 @@ msgstr "Aç/Kapat"
 #. Setting description (Shaders > FineDehalo > On/Off)
 #. Setting description (Shaders > Anti-Ringing > On/Off)
 msgid "Switches this shader on or off."
-msgstr ""
+msgstr "Bu tonlayıcıyı açar veya kapatır."
 
 #. Setting name (Shaders > AMD CAS)
 #. Setting name (Shaders > Anti-Ringing)
 #. Setting name (Shaders > Guided Detail Enhance)
 msgid "Strength (STR)"
-msgstr ""
+msgstr "Güç (STR)"
 
 #. Setting description (Shaders > AMD CAS > Strength (STR))
 #. Setting description (Shaders > Anti-Ringing > Strength (STR))
@@ -2829,12 +3053,14 @@ msgid ""
 "Adjust Strength for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için Güç değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > AMD CAS)
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shaders > Anti-Ringing)
 msgid "Automatic Order"
-msgstr ""
+msgstr "Otomatik Sıralama"
 
 #. Setting description (Shaders > AMD CAS > Automatic Order)
 #. Setting description (Shaders > FineDehalo > Automatic Order)
@@ -2842,12 +3068,14 @@ msgstr ""
 msgid ""
 "Runs cleanup first, then scaling, then sharpening. Turn off to set positions."
 msgstr ""
+"Önce temizlemeyi, ardından ölçeklemeyi ve keskinleştirmeyi çalıştırır. "
+"Konumları ayarlamak için kapatın."
 
 #. Setting name (Shaders > AMD CAS)
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shaders > Anti-Ringing)
 msgid "Chain Position"
-msgstr ""
+msgstr "Zincir Konumu"
 
 #. Setting description (Shaders > AMD CAS > Chain Position)
 #. Setting description (Shaders > FineDehalo > Chain Position)
@@ -2856,126 +3084,148 @@ msgid ""
 "Processing order within the shader chain. Moving a shader shifts the "
 "intervening entries."
 msgstr ""
+"Tonlayıcı zinciri içindeki işleme sırası. Bir tonlayıcıyı taşımak aradaki "
+"girdileri kaydırır."
 
 #. Section description (Shaders > FineDehalo)
 msgid "Reduce bright and dark halos around edges."
-msgstr ""
+msgstr "Kenarlar çevresindeki parlak ve koyu hâleleri azaltır."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Horizontal Radius (RX)"
-msgstr ""
+msgstr "Yatay Yarıçap (RX)"
 
 #. Setting description (Shaders > FineDehalo > Horizontal Radius (RX))
 msgid ""
 "Adjust Horizontal Radius for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Yatay Yarıçap değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Vertical Radius (RY)"
-msgstr ""
+msgstr "Dikey Yarıçap (RY)"
 
 #. Setting description (Shaders > FineDehalo > Vertical Radius (RY))
 msgid ""
 "Adjust Vertical Radius for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Dikey Yarıçap değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Strong Edge Low (THMI)"
-msgstr ""
+msgstr "Güçlü Kenar Alt (THMI)"
 
 #. Setting description (Shaders > FineDehalo > Strong Edge Low (THMI))
 msgid ""
 "Adjust Strong Edge Low for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Güçlü Kenar Alt değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Strong Edge High (THMA)"
-msgstr ""
+msgstr "Güçlü Kenar Üst (THMA)"
 
 #. Setting description (Shaders > FineDehalo > Strong Edge High (THMA))
 msgid ""
 "Adjust Strong Edge High for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Güçlü Kenar Üst değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Light Edge Low (THLIMI)"
-msgstr ""
+msgstr "Hafif Kenar Alt (THLIMI)"
 
 #. Setting description (Shaders > FineDehalo > Light Edge Low (THLIMI))
 msgid ""
 "Adjust Light Edge Low for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Hafif Kenar Alt değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Light Edge High (THLIMA)"
-msgstr ""
+msgstr "Hafif Kenar Üst (THLIMA)"
 
 #. Setting description (Shaders > FineDehalo > Light Edge High (THLIMA))
 msgid ""
 "Adjust Light Edge High for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Hafif Kenar Üst değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Dark Halo Strength (STR_D)"
-msgstr ""
+msgstr "Koyu Hâle Gücü (STR_D)"
 
 #. Setting description (Shaders > FineDehalo > Dark Halo Strength (STR_D))
 msgid ""
 "Adjust Dark Halo Strength for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Koyu Hâle Gücü değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Bright Halo Strength (STR_B)"
-msgstr ""
+msgstr "Parlak Hâle Gücü (STR_B)"
 
 #. Setting description (Shaders > FineDehalo > Bright Halo Strength (STR_B))
 msgid ""
 "Adjust Bright Halo Strength for this shader. The default preserves the "
 "shader author's setting."
 msgstr ""
+"Bu tonlayıcı için Parlak Hâle Gücü değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "Low Sensitivity (SENS_L)"
-msgstr ""
+msgstr "Düşük Hassasiyet (SENS_L)"
 
 #. Setting description (Shaders > FineDehalo > Low Sensitivity (SENS_L))
 msgid ""
 "Adjust Low Sensitivity for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Düşük Hassasiyet değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shortcuts > )
 msgid "High Sensitivity (SENS_H)"
-msgstr ""
+msgstr "Yüksek Hassasiyet (SENS_H)"
 
 #. Setting description (Shaders > FineDehalo > High Sensitivity (SENS_H))
 msgid ""
 "Adjust High Sensitivity for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Yüksek Hassasiyet değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shaders > SSimDownscaler)
 msgid "Debug View (DEBUG)"
-msgstr ""
+msgstr "Hata Ayıklama Görünümü (DEBUG)"
 
 #. Setting description (Shaders > FineDehalo > Debug View (DEBUG))
 #. Setting description (Shaders > Clarity > Debug View (DEBUG))
@@ -2984,16 +3234,19 @@ msgid ""
 "Adjust Debug View for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için Hata Ayıklama Görünümü değerini ayarlar. Varsayılan, "
+"tonlayıcı yazarının ayarını korur."
 
 #. Section description (Shaders > Anti-Ringing)
+#, fuzzy
 msgid "Limit ringing introduced by image upscaling."
-msgstr ""
+msgstr "Görüntü büyütmeden kaynaklanan hâle oluşumunu sınırlar."
 
 #. Setting name (Shaders > Anti-Ringing)
 #. Setting name (Shaders > Bilateral Denoise)
 #. Setting name (Shortcuts > )
 msgid "Sample Taps (TAP)"
-msgstr ""
+msgstr "Örnekleme Noktaları (TAP)"
 
 #. Setting description (Shaders > Anti-Ringing > Sample Taps (TAP))
 #. Setting description (Shaders > Bilateral Denoise > Sample Taps (TAP))
@@ -3001,212 +3254,248 @@ msgid ""
 "Adjust Sample Taps for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Örnekleme Noktaları değerini ayarlar. Varsayılan, "
+"tonlayıcı yazarının ayarını korur."
 
 #. Section description (Shaders > PixelClipper)
 msgid "Limit overshoot during image and chroma scaling."
-msgstr ""
+msgstr "Görüntü ve kroma ölçekleme sırasında taşmayı sınırlar."
 
 #. Setting name (Shaders > PixelClipper)
 #. Setting name (Shortcuts > )
 msgid "Image Sampling Mode (TAPS_scale)"
-msgstr ""
+msgstr "Görüntü Örnekleme Modu (TAPS_scale)"
 
 #. Setting description (Shaders > PixelClipper > Image Sampling Mode (TAPS_scale))
 msgid ""
 "Adjust Image Sampling Mode for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Görüntü Örnekleme Modu değerini ayarlar. Varsayılan, "
+"tonlayıcı yazarının ayarını korur."
 
 #. Setting name (Shaders > PixelClipper)
 #. Setting name (Shortcuts > )
 msgid "Chroma Sampling Mode (TAPS_cscale)"
-msgstr ""
+msgstr "Kroma Örnekleme Modu (TAPS_cscale)"
 
 #. Setting description (Shaders > PixelClipper > Chroma Sampling Mode (TAPS_cscale))
 msgid ""
 "Adjust Chroma Sampling Mode for this shader. The default preserves the "
 "shader author's setting."
 msgstr ""
+"Bu tonlayıcı için Kroma Örnekleme Modu değerini ayarlar. Varsayılan, "
+"tonlayıcı yazarının ayarını korur."
 
 #. Setting name (Shaders > PixelClipper)
 #. Setting name (Shortcuts > )
 msgid "Upscaling Limit (CLIP_scale)"
-msgstr ""
+msgstr "Büyütme Sınırı (CLIP_scale)"
 
 #. Setting description (Shaders > PixelClipper > Upscaling Limit (CLIP_scale))
 msgid ""
 "Adjust Upscaling Limit for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Büyütme Sınırı değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > PixelClipper)
 #. Setting name (Shortcuts > )
 msgid "Chroma Limit (CLIP_cscale)"
-msgstr ""
+msgstr "Kroma Sınırı (CLIP_cscale)"
 
 #. Setting description (Shaders > PixelClipper > Chroma Limit (CLIP_cscale))
 msgid ""
 "Adjust Chroma Limit for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Kroma Sınırı değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > PixelClipper)
 #. Setting name (Shortcuts > )
 msgid "Downscaling Limit (CLIP_dscale)"
-msgstr ""
+msgstr "Küçültme Sınırı (CLIP_dscale)"
 
 #. Setting description (Shaders > PixelClipper > Downscaling Limit (CLIP_dscale))
 msgid ""
 "Adjust Downscaling Limit for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Küçültme Sınırı değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Section description (Shaders > KrigBilateral)
 msgid "Reconstruct chroma guided by luma. Requires subsampled YUV input."
 msgstr ""
+"Luma kılavuzluğunda kromayı yeniden oluşturur. Alt örneklemeli YUV girişi "
+"gerektirir."
 
 #. Section description (Shaders > CfL Prediction)
 msgid "Predict chroma from luma. Requires subsampled YUV input."
-msgstr ""
+msgstr "Lumadan kromayı tahmin eder. Alt örneklemeli YUV girişi gerektirir."
 
 #. Setting name (Shaders > CfL Prediction)
 #. Setting name (Shortcuts > )
 msgid "chroma offset x (chroma_offset_x)"
-msgstr ""
+msgstr "kroma kaydırma x (chroma_offset_x)"
 
 #. Setting description (Shaders > CfL Prediction > chroma offset x (chroma_offset_x))
 msgid ""
 "Adjust chroma offset x for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için kroma kaydırma x değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > CfL Prediction)
 #. Setting name (Shortcuts > )
 msgid "chroma offset y (chroma_offset_y)"
-msgstr ""
+msgstr "kroma kaydırma y (chroma_offset_y)"
 
 #. Setting description (Shaders > CfL Prediction > chroma offset y (chroma_offset_y))
 msgid ""
 "Adjust chroma offset y for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için kroma kaydırma y değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > CfL Prediction)
 #. Setting name (Shortcuts > )
 msgid "distance coeff (distance_coeff)"
-msgstr ""
+msgstr "uzaklık katsayısı (distance_coeff)"
 
 #. Setting description (Shaders > CfL Prediction > distance coeff (distance_coeff))
 msgid ""
 "Adjust distance coeff for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için uzaklık katsayısı değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > CfL Prediction)
 #. Setting name (Shortcuts > )
 msgid "intensity coeff (intensity_coeff)"
-msgstr ""
+msgstr "yoğunluk katsayısı (intensity_coeff)"
 
 #. Setting description (Shaders > CfL Prediction > intensity coeff (intensity_coeff))
 msgid ""
 "Adjust intensity coeff for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için yoğunluk katsayısı değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Section description (Shaders > NLMeans)
 msgid "Reduce luma noise using similar image patches."
-msgstr ""
+msgstr "Benzer görüntü yamalarını kullanarak luma gürültüsünü azaltır."
 
 #. Setting name (Shaders > NLMeans)
 #. Setting name (Shortcuts > )
 msgid "Reference Mode (REF)"
-msgstr ""
+msgstr "Referans Modu (REF)"
 
 #. Setting description (Shaders > NLMeans > Reference Mode (REF))
 msgid ""
 "Adjust Reference Mode for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Referans Modu değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Section description (Shaders > Bilateral Denoise)
 msgid "Edge-aware luma noise reduction."
-msgstr ""
+msgstr "Kenar duyarlı luma gürültü azaltma."
 
 #. Setting name (Shaders > Bilateral Denoise)
 #. Setting name (Shortcuts > )
 msgid "SS (SS)"
-msgstr ""
+msgstr "SS (SS)"
 
 #. Setting description (Shaders > Bilateral Denoise > SS (SS))
 msgid ""
 "Adjust SS for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Bu tonlayıcı için SS değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > Bilateral Denoise)
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SR (SR)"
-msgstr ""
+msgstr "SR (SR)"
 
 #. Setting description (Shaders > Bilateral Denoise > SR (SR))
 #. Setting description (Shaders > hdeband > SR (SR))
 msgid ""
 "Adjust SR for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Bu tonlayıcı için SR değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Section description (Shaders > Chroma Denoise)
 msgid "Reduce color noise."
-msgstr ""
+msgstr "Renk gürültüsünü azaltır."
 
 #. Setting name (Shaders > Chroma Denoise)
 #. Setting name (Shortcuts > )
 msgid "Threshold (THR)"
-msgstr ""
+msgstr "Eşik (THR)"
 
 #. Setting description (Shaders > Chroma Denoise > Threshold (THR))
 msgid ""
 "Adjust Threshold for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için Eşik değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Section description (Shaders > hdeband)
 msgid "Reduce banding in smooth gradients."
-msgstr ""
+msgstr "Yumuşak geçişlerdeki şeritlenmeyi azaltır."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "S (S)"
-msgstr ""
+msgstr "S (S)"
 
 #. Setting description (Shaders > hdeband > S (S))
 msgid ""
 "Adjust S for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Bu tonlayıcı için S değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SI (SI)"
-msgstr ""
+msgstr "SI (SI)"
 
 #. Setting description (Shaders > hdeband > SI (SI))
 msgid ""
 "Adjust SI for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Bu tonlayıcı için SI değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SW (SW)"
-msgstr ""
+msgstr "SW (SW)"
 
 #. Setting description (Shaders > hdeband > SW (SW))
 msgid ""
 "Adjust SW for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Bu tonlayıcı için SW değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "Radius (RADIUS)"
-msgstr ""
+msgstr "Yarıçap (RADIUS)"
 
 #. Setting description (Shaders > hdeband > Radius (RADIUS))
 #. Setting description (Shaders > Guided Detail Enhance > Radius (RAD))
@@ -3215,189 +3504,222 @@ msgid ""
 "Adjust Radius for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için Yarıçap değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SPARSITY (SPARSITY)"
-msgstr ""
+msgstr "SEYREKLİK (SPARSITY)"
 
 #. Setting description (Shaders > hdeband > SPARSITY (SPARSITY))
 msgid ""
 "Adjust SPARSITY for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için SEYREKLİK değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "DIRECTIONS (DIRECTIONS)"
-msgstr ""
+msgstr "YÖNLER (DIRECTIONS)"
 
 #. Setting description (Shaders > hdeband > DIRECTIONS (DIRECTIONS))
 msgid ""
 "Adjust DIRECTIONS for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için YÖNLER değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
+#, fuzzy
 msgid "RUN START (RUN_START)"
-msgstr ""
+msgstr "BAŞLANGIÇ (RUN_START)"
 
 #. Setting description (Shaders > hdeband > RUN START (RUN_START))
 msgid ""
 "Adjust RUN START for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için BAŞLANGIÇ değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "TOLERANCE (TOLERANCE)"
-msgstr ""
+msgstr "TOLERANS (TOLERANCE)"
 
 #. Setting description (Shaders > hdeband > TOLERANCE (TOLERANCE))
 msgid ""
 "Adjust TOLERANCE for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için TOLERANS değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Section description (Shaders > neo-f3kdb)
 msgid "Reduce gradient banding with adjustable thresholds and grain."
-msgstr ""
+msgstr "Ayarlanabilir eşikler ve gren ile geçiş şeritlenmesini azaltır."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "RANGE (RANGE)"
-msgstr ""
+msgstr "ARALIK (RANGE)"
 
 #. Setting description (Shaders > neo-f3kdb > RANGE (RANGE))
 msgid ""
 "Adjust RANGE for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için ARALIK değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Grain (GRAIN)"
-msgstr ""
+msgstr "Gren (GRAIN)"
 
 #. Setting description (Shaders > neo-f3kdb > Grain (GRAIN))
 msgid ""
 "Adjust Grain for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için Gren değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "GRAD (GRAD)"
-msgstr ""
+msgstr "EĞİM (GRAD)"
 
 #. Setting description (Shaders > neo-f3kdb > GRAD (GRAD))
 msgid ""
 "Adjust GRAD for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için GRAD değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Average Threshold (THR_AVG)"
-msgstr ""
+msgstr "Ortalama Eşik (THR_AVG)"
 
 #. Setting description (Shaders > neo-f3kdb > Average Threshold (THR_AVG))
 msgid ""
 "Adjust Average Threshold for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Ortalama Eşik değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Maximum Threshold (THR_MAX)"
-msgstr ""
+msgstr "En Yüksek Eşik (THR_MAX)"
 
 #. Setting description (Shaders > neo-f3kdb > Maximum Threshold (THR_MAX))
 msgid ""
 "Adjust Maximum Threshold for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için En Yüksek Eşik değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Middle Threshold (THR_MID)"
-msgstr ""
+msgstr "Orta Eşik (THR_MID)"
 
 #. Setting description (Shaders > neo-f3kdb > Middle Threshold (THR_MID))
 msgid ""
 "Adjust Middle Threshold for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Orta Eşik değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Combined Threshold (THR_ALL)"
-msgstr ""
+msgstr "Birleşik Eşik (THR_ALL)"
 
 #. Setting description (Shaders > neo-f3kdb > Combined Threshold (THR_ALL))
 msgid ""
 "Adjust Combined Threshold for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Birleşik Eşik değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "AB (AB)"
-msgstr ""
+msgstr "AB (AB)"
 
 #. Setting description (Shaders > neo-f3kdb > AB (AB))
 msgid ""
 "Adjust AB for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Bu tonlayıcı için AB değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "AM (AM)"
-msgstr ""
+msgstr "AM (AM)"
 
 #. Setting description (Shaders > neo-f3kdb > AM (AM))
 msgid ""
 "Adjust AM for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Bu tonlayıcı için AM değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Section description (Shaders > Guided Detail Enhance)
 msgid "Enhance detail with guided filtering."
-msgstr ""
+msgstr "Kılavuzlu filtreleme ile ayrıntıları iyileştirir."
 
 #. Setting name (Shaders > Guided Detail Enhance)
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Radius (RAD)"
-msgstr ""
+msgstr "Yarıçap (RAD)"
 
 #. Setting name (Shaders > Guided Detail Enhance)
 #. Setting name (Shortcuts > )
 msgid "Regularization (EPS)"
-msgstr ""
+msgstr "Düzenlileştirme (EPS)"
 
 #. Setting description (Shaders > Guided Detail Enhance > Regularization (EPS))
 msgid ""
 "Adjust Regularization for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Düzenlileştirme değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > Guided Detail Enhance)
 #. Setting name (Shortcuts > )
 msgid "Subsampling (SUBSAM)"
-msgstr ""
+msgstr "Alt Örnekleme (SUBSAM)"
 
 #. Setting description (Shaders > Guided Detail Enhance > Subsampling (SUBSAM))
 msgid ""
 "Adjust Subsampling for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Alt Örnekleme değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > Guided Detail Enhance)
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Halo Guard (HALO_GUARD)"
-msgstr ""
+msgstr "Hâle Koruması (HALO_GUARD)"
 
 #. Setting description (Shaders > Guided Detail Enhance > Halo Guard (HALO_GUARD))
 #. Setting description (Shaders > Clarity > Halo Guard (HALO_GUARD))
@@ -3405,910 +3727,956 @@ msgid ""
 "Adjust Halo Guard for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için Hâle Koruması değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
-msgstr ""
+msgstr "Koyu ve parlak alanlardaki yerel kontrastı ayarlar."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "SHIFT (SHIFT)"
-msgstr ""
+msgstr "KAYDIRMA (SHIFT)"
 
 #. Setting description (Shaders > Clarity > SHIFT (SHIFT))
 msgid ""
 "Adjust SHIFT for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için KAYDIRMA değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Shadow Strength (STRD)"
-msgstr ""
+msgstr "Gölge Gücü (STRD)"
 
 #. Setting description (Shaders > Clarity > Shadow Strength (STRD))
 msgid ""
 "Adjust Shadow Strength for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Gölge Gücü değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Highlight Strength (STRL)"
-msgstr ""
+msgstr "Açık Ton Gücü (STRL)"
 
 #. Setting description (Shaders > Clarity > Highlight Strength (STRL))
 msgid ""
 "Adjust Highlight Strength for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Bu tonlayıcı için Açık Ton Gücü değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "BM (BM)"
-msgstr ""
+msgstr "BM (BM)"
 
 #. Setting description (Shaders > Clarity > BM (BM))
 msgid ""
 "Adjust BM for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Bu tonlayıcı için BM değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "CD (CD)"
-msgstr ""
+msgstr "CD (CD)"
 
 #. Setting description (Shaders > Clarity > CD (CD))
 msgid ""
 "Adjust CD for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Bu tonlayıcı için CD değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "CL (CL)"
-msgstr ""
+msgstr "CL (CL)"
 
 #. Setting description (Shaders > Clarity > CL (CL))
 msgid ""
 "Adjust CL for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Bu tonlayıcı için CL değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Section description (Shaders > FSRCNNX 2x)
 msgid "Neural 2x upscaling. Activates only when enlargement is sufficient."
 msgstr ""
+"Sinir ağı tabanlı 2x büyütme. Yalnızca büyütme yeterli olduğunda etkinleşir."
 
 #. Section description (Shaders > AiUpscale Photo 2x)
 msgid "Photo-oriented neural 2x upscaling."
-msgstr ""
+msgstr "Fotoğraf odaklı sinir ağı tabanlı 2x büyütme."
 
 #. Setting name (Shaders > AiUpscale Photo 2x)
 #. Setting name (Shortcuts > )
 msgid "Sharpen (SHARP)"
-msgstr ""
+msgstr "Keskinleştir (SHARP)"
 
 #. Setting description (Shaders > AiUpscale Photo 2x > Sharpen (SHARP))
 msgid ""
 "Adjust Sharpen for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için Keskinleştir değerini ayarlar. Varsayılan, tonlayıcı "
+"yazarının ayarını korur."
 
 #. Section description (Shaders > RAVU Zoom AR R2)
 msgid "Adaptive upscaling with anti-ringing. Radius 2, the fastest RAVU Zoom."
-msgstr ""
+msgstr "Hâle önlemeli uyarlamalı büyütme. Yarıçap 2, en hızlı RAVU Zoom."
 
 #. Section description (Shaders > RAVU Zoom R3)
 msgid "Adaptive upscaling with radius 3. More detail than R2, slower."
-msgstr ""
+msgstr "Yarıçap 3 ile uyarlamalı büyütme. R2'den daha ayrıntılı, daha yavaş."
 
 #. Section description (Shaders > RAVU Zoom AR R3)
 msgid "Radius 3 with anti-ringing. Highest RAVU quality, slowest."
-msgstr ""
+msgstr "Hâle önlemeli yarıçap 3. En yüksek RAVU kalitesi, en yavaş."
 
 #. Section description (Shaders > Anime4K CNN 2x M)
 msgid "For 2D animation. Neural 2x upscaling."
-msgstr ""
+msgstr "2B animasyon için. Sinir ağı tabanlı 2x büyütme."
 
 #. Section description (Shaders > ArtCNN C4F16)
 msgid "For 2D animation. Initial shader compilation can take several seconds."
-msgstr ""
+msgstr "2B animasyon için. İlk tonlayıcı derlemesi birkaç saniye sürebilir."
 
 #. Section description (Shaders > CuNNy 2x12 DS)
+#, fuzzy
 msgid "For 2D animation. Neural 2x upscaling with denoising."
-msgstr ""
+msgstr "2B animasyon için. Gürültü gidermeli sinir ağı tabanlı 2x büyütme."
 
 #. Section description (Shaders > SSimDownscaler)
 msgid ""
 "Refine image downscaling. Requires a smaller output size; works best with "
 "Mitchell as downscaler."
 msgstr ""
+"Görüntü küçültmeyi iyileştirir. Daha küçük bir çıkış boyutu gerektirir; "
+"küçültücü olarak Mitchell ile en iyi sonucu verir."
 
 #. Setting name (Shaders > SSimDownscaler)
 #. Setting name (Shortcuts > )
 msgid "Oversharp (THR)"
-msgstr ""
+msgstr "Aşırı Keskinleştirme (THR)"
 
 #. Setting description (Shaders > SSimDownscaler > Oversharp (THR))
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
-msgstr ""
+msgstr "SSIM üzerine ek keskinleştirme. 0 değeri yazarın varsayılanıdır."
 
 #. Setting name (Shaders > SSimDownscaler)
 #. Setting name (Shortcuts > )
 msgid "Anti-Ringing (AR)"
-msgstr ""
+msgstr "Hâle Önleme (AR)"
 
 #. Setting description (Shaders > SSimDownscaler > Anti-Ringing (AR))
 msgid "Limits halos at hard edges. Strength follows Global Anti-Ringing."
 msgstr ""
+"Keskin kenarlardaki hâleleri sınırlar. Güç, Genel Hâle Önleme ayarını izler."
 
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
-msgstr ""
+msgstr "Ayrıntı koruyucu küçültme. Daha küçük bir çıkış boyutu gerektirir."
 
 #. Setting name (Shaders > DPID)
 #. Setting name (Shortcuts > )
 msgid "LBD (LBD)"
-msgstr ""
+msgstr "LBD (LBD)"
 
 #. Setting description (Shaders > DPID > LBD (LBD))
 msgid ""
 "Adjust LBD for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Bu tonlayıcı için LBD değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "Profiles"
-msgstr ""
+msgstr "Profiller"
 
 #. Category description
 msgid "Different settings for videos from chosen folders."
-msgstr ""
+msgstr "Seçilen klasörlerdeki videolar için farklı ayarlar."
 
 #. Tab (Profiles)
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Main"
-msgstr ""
+msgstr "Ana"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Files"
-msgstr ""
+msgstr "Dosyalar"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Blu-ray ISOs"
-msgstr ""
+msgstr "Blu-ray ISO'ları"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Folders"
-msgstr ""
+msgstr "Klasörler"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Displays"
-msgstr ""
+msgstr "Ekranlar"
 
 #. Tab (Profiles)
 #. Section heading (Profiles)
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #. Setting name (Profiles > Display)
 msgid "Same Settings on All Displays"
-msgstr ""
+msgstr "Tüm Ekranlarda Aynı Ayarlar"
 
 #. Setting description (Profiles > Display > Same Settings on All Displays)
 msgid ""
 "Changes apply to every display. Off: each keeps them and can be changed "
 "alone."
 msgstr ""
+"Değişiklikler her ekrana uygulanır. Kapalı: her ekran kendi ayarlarını korur "
+"ve tek başına değiştirilebilir."
 
 #. Setting description (Profiles > Display > Display)
 msgid "Normal settings for videos without a profile. Each display has its own."
 msgstr ""
+"Profili olmayan videolar için normal ayarlar. Her ekranın kendine özgü ayarı "
+"vardır."
 
 #. Setting name (Profiles > Display)
 msgid "Display Name"
-msgstr ""
+msgstr "Ekran Adı"
 
 #. Input error (Profiles > Display > Display Name)
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a display name (1 to 80 characters)."
-msgstr ""
+msgstr "Ekran adı yazın (1 – 80 karakter)."
 
 #. Setting name (Profiles > Profile)
 msgid "Shortcut"
-msgstr ""
+msgstr "Kısayol"
 
 #. Setting description (Profiles > Profile > Shortcut)
 #. Setting description (Shortcuts >  > Main)
 msgid "Switches the playing video to Main; pressed again, back to automatic."
 msgstr ""
+"Oynatılan videoyu Ana profile geçirir; tekrar basıldığında otomatiğe döner."
 
 #. Section heading (Profiles)
 msgid "Settings File"
-msgstr ""
+msgstr "Ayarlar Dosyası"
 
 #. Setting name (Profiles > Settings File)
 msgid "Settings Folder"
-msgstr ""
+msgstr "Ayarlar Klasörü"
 
 #. Setting description (Profiles > Settings File > Settings Folder)
 msgid "Opens the folder with Settings.ini."
-msgstr ""
+msgstr "Settings.ini dosyasının bulunduğu klasörü açar."
 
 #. Button (Profiles > Settings File > Settings Folder)
 msgid "Open"
-msgstr ""
+msgstr "Aç"
 
 #. Setting name (Profiles > Settings File)
 msgid "Import Settings"
-msgstr ""
+msgstr "Ayarları İçe Aktar"
 
 #. Setting description (Profiles > Settings File > Import Settings)
 msgid "Loads settings from an INI file."
-msgstr ""
+msgstr "Ayarları bir INI dosyasından yükler."
 
 #. Button (Profiles > Settings File > Import Settings)
 msgid "Import"
-msgstr ""
+msgstr "İçe Aktar"
 
 #. Setting name (Profiles > Settings File)
 msgid "Export Settings"
-msgstr ""
+msgstr "Ayarları Dışa Aktar"
 
 #. Setting description (Profiles > Settings File > Export Settings)
 msgid "Saves settings to an INI file."
-msgstr ""
+msgstr "Ayarları bir INI dosyasına kaydeder."
 
 #. Button (Profiles > Settings File > Export Settings)
 msgid "Export"
-msgstr ""
+msgstr "Dışa Aktar"
 
 #. Setting name (Profiles > Profile)
 msgid "Name"
-msgstr ""
+msgstr "Ad"
 
 #. Setting description (Profiles > Profile > Name)
 msgid "Up to 60 characters."
-msgstr ""
+msgstr "En fazla 60 karakter."
 
 #. Input error (Profiles > Profile > Name)
 msgid "Enter a profile name that is not in use (1 to 60 characters)."
-msgstr ""
+msgstr "Kullanımda olmayan bir profil adı girin (1 – 60 karakter)."
 
 #. Setting description (Profiles > Profile > Shortcut)
 msgid ""
 "Switches the playing video to this profile; pressed again, back to automatic."
 msgstr ""
+"Oynatılan videoyu bu profile geçirir; tekrar basıldığında otomatiğe döner."
 
 #. Setting name (Profiles > Files)
 msgid "Add Playing File"
-msgstr ""
+msgstr "Oynatılan Dosyayı Ekle"
 
 #. Setting description (Profiles > Files > Add Playing File)
 msgid "It always uses this profile, also when moved; found by its name."
-msgstr ""
+msgstr "Taşınsa bile her zaman bu profili kullanır; adıyla bulunur."
 
 #. Button (Profiles > Files > Add Playing File)
 #. Button (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "Add"
-msgstr ""
+msgstr "Ekle"
 
 #. Setting name (Profiles > Blu-ray ISOs)
 msgid "Add Playing Blu-ray ISO"
-msgstr ""
+msgstr "Oynatılan Blu-ray ISO'yu Ekle"
 
 #. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "It always uses this profile, whatever its folder or video format."
 msgstr ""
+"Klasörü veya video biçimi ne olursa olsun her zaman bu profili kullanır."
 
 #. Setting name (Profiles > Folders)
 msgid "Add Folder"
-msgstr ""
+msgstr "Klasör Ekle"
 
 #. Setting description (Profiles > Folders > Add Folder)
 msgid ""
 "Videos in these folders and their subfolders use this profile; when folders "
 "are nested, the closest one wins."
 msgstr ""
+"Bu klasörlerdeki ve alt klasörlerindeki videolar bu profili kullanır; "
+"klasörler iç içe olduğunda en yakın olan geçerlidir."
 
 #. Button (Profiles > Folders > Add Folder)
 msgid "Choose…"
-msgstr ""
+msgstr "Seç…"
 
 #. Setting name (Profiles > Displays)
 msgid "All Displays"
-msgstr ""
+msgstr "Tüm Ekranlar"
 
 #. Setting description (Profiles > Displays > All Displays)
 msgid "Off: only on the displays switched on below."
-msgstr ""
+msgstr "Kapalı: yalnızca aşağıda etkinleştirilen ekranlarda."
 
 #. Section description (Profiles > Video)
 msgid "Applies only to videos that match. Without folders: to any such video."
 msgstr ""
+"Yalnızca eşleşen videolara uygulanır. Klasör belirtilmezse: bu tür tüm "
+"videolara."
 
 #. Setting name (Profiles > Video)
 msgid "Lowest Resolution"
-msgstr ""
+msgstr "En Düşük Çözünürlük"
 
 #. Choice (Profiles > Video > Lowest Resolution)
 #. Choice (Profiles > Video > Highest Resolution)
 #. Choice (Profiles > Video > Lowest Frame Rate)
 msgid "Any"
-msgstr ""
+msgstr "Herhangi Biri"
 
 #. Setting name (Profiles > Video)
 msgid "Highest Resolution"
-msgstr ""
+msgstr "En Yüksek Çözünürlük"
 
 #. Setting name (Profiles > Video)
 msgid "Lowest Frame Rate"
-msgstr ""
+msgstr "En Düşük Kare Hızı"
 
 #. Setting name (Profiles > Video)
 msgid "Highest Frame Rate"
-msgstr ""
+msgstr "En Yüksek Kare Hızı"
 
 #. Setting name (Profiles > Video)
 msgid "All Dynamic Ranges"
-msgstr ""
+msgstr "Tüm Dinamik Aralıklar"
 
 #. Setting name (Profiles > Video)
 msgid "SDR"
-msgstr ""
+msgstr "SDR"
 
 #. Setting name (Profiles > Video)
 msgid "HLG"
-msgstr ""
+msgstr "HLG"
 
 #. Setting name (Profiles > Video)
 msgid "Dolby Vision"
-msgstr ""
+msgstr "Dolby Vision"
 
 #. Section heading (Profiles)
 #. Setting name (Profiles > New Profile)
 msgid "New Profile"
-msgstr ""
+msgstr "Yeni Profil"
 
 #. Section description (Profiles > New Profile)
 msgid ""
 "Own settings for videos from chosen folders, e.g. other scaling for anime."
 msgstr ""
+"Seçilen klasörlerdeki videolar için özel ayarlar; ör. anime için farklı "
+"ölçekleme."
 
 #. Setting description (Profiles > New Profile > New Profile)
 msgid "Adds a profile with neutral settings in its own tab."
-msgstr ""
+msgstr "Kendi sekmesinde nötr ayarlara sahip bir profil ekler."
 
 #. Button (Profiles > New Profile > New Profile)
 msgid "Create"
-msgstr ""
+msgstr "Oluştur"
 
 #. Category
 #. Category heading
 msgid "Shortcuts"
-msgstr ""
+msgstr "Kısayollar"
 
 #. Category description
 msgid ""
 "Keys for the playing video. Open a group, click a field and press the keys."
 msgstr ""
+"Oynatılan video için tuşlar. Bir grubu açın, bir alana tıklayın ve tuşlara "
+"basın."
 
 #. Setting name (Shortcuts > )
 #. Menu text; keep %d and %s placeholders
 msgid "Reset Shortcuts"
-msgstr ""
+msgstr "Kısayolları Sıfırla"
 
 #. Setting name (Shortcuts > )
 msgid "Renderer"
-msgstr ""
+msgstr "İşleyici"
 
 #. Setting name (Shortcuts > )
 msgid "Statistics"
-msgstr ""
+msgstr "İstatistik"
 
 #. Setting description (Shortcuts >  > Statistics)
 msgid "Shows or hides the statistics."
-msgstr ""
+msgstr "İstatistikleri gösterir veya gizler."
 
 #. Setting name (Shortcuts > )
 msgid "All Shaders Off / Back On"
-msgstr ""
+msgstr "Tüm Tonlayıcılar Kapalı / Tekrar Açık"
 
 #. Setting description (Shortcuts >  > All Shaders Off / Back On)
 msgid "Turns all shaders off; pressed again, back on."
-msgstr ""
+msgstr "Tüm tonlayıcıları kapatır; tekrar basıldığında yeniden açar."
 
 #. Setting name (Shortcuts > )
 msgid "Next Quality Preset"
-msgstr ""
+msgstr "Sonraki Kalite Ön Ayarı"
 
 #. Setting description (Shortcuts >  > Next Quality Preset)
 msgid "Switches to the next quality preset."
-msgstr ""
+msgstr "Sonraki kalite ön ayarına geçer."
 
 #. Setting name (Shortcuts > )
 msgid "Next Profile"
-msgstr ""
+msgstr "Sonraki Profil"
 
 #. Setting description (Shortcuts >  > Next Profile)
 msgid "Switches this file to the next profile."
-msgstr ""
+msgstr "Bu dosyayı sonraki profile geçirir."
 
 #. Setting name (Shortcuts > )
 msgid "Reset Picture Controls"
-msgstr ""
+msgstr "Görüntü Ayarlarını Sıfırla"
 
 #. Setting description (Shortcuts >  > Reset Picture Controls)
 msgid "Sets brightness, contrast, saturation and gamma back to neutral."
-msgstr ""
+msgstr "Parlaklık, kontrast, doygunluk ve gama değerlerini nötr hâle döndürür."
 
 #. Setting name (Shortcuts > )
 msgid "Reset Statistics"
-msgstr ""
+msgstr "İstatistikleri Sıfırla"
 
 #. Setting description (Shortcuts >  > Reset Statistics)
 msgid "Counters, averages and peaks start from zero."
-msgstr ""
+msgstr "Sayaçlar, ortalamalar ve tepe değerleri sıfırdan başlar."
 
 #. Setting name (Shortcuts > )
 msgid "Open Settings"
-msgstr ""
+msgstr "Ayarları Aç"
 
 #. Setting description (Shortcuts >  > Open Settings)
 msgid "Opens the settings while a video plays."
-msgstr ""
+msgstr "Bir video oynatılırken ayarları açar."
 
 #. Setting name (Shortcuts > )
 msgid "Next"
-msgstr ""
+msgstr "Sonraki"
 
 #. Setting description (Shortcuts >  > Next)
 msgid "Next value; after the last one, the first again."
-msgstr ""
+msgstr "Sonraki değer; sonuncusundan sonra tekrar ilkine döner."
 
 #. Setting description (Shortcuts >  > Auto (Display))
 #. Setting description (Shortcuts >  > 8-bit Integer (SDR))
 #. Setting description (Shortcuts >  > Prefer 10-bit Integer)
 msgid "Sets exactly this value."
-msgstr ""
+msgstr "Tam olarak bu değeri ayarlar."
 
 #. Setting name (Shortcuts > )
 msgid "Increase"
-msgstr ""
+msgstr "Artır"
 
 #. Setting description (Shortcuts >  > Increase)
 msgid "Raises the value by %s."
-msgstr ""
+msgstr "Değeri %s kadar artırır."
 
 #. Setting name (Shortcuts > )
 msgid "Decrease"
-msgstr ""
+msgstr "Azalt"
 
 #. Setting description (Shortcuts >  > Decrease)
 msgid "Lowers the value by %s."
-msgstr ""
+msgstr "Değeri %s kadar azaltır."
 
 #. Setting description (Shortcuts >  > Image Analysis)
 #. Setting description (Shortcuts >  > Statistics Over Top Bar)
 #. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 msgid "Switches on or off; each press changes it."
-msgstr ""
+msgstr "Açar veya kapatır; her basışta durumu değiştirir."
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Ctrl"
-msgstr ""
+msgstr "Tuş adı: Ctrl"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Alt"
-msgstr ""
+msgstr "Tuş adı: Alt"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Shift"
-msgstr ""
+msgstr "Tuş adı: Shift"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Space"
-msgstr ""
+msgstr "Tuş adı: Boşluk"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Enter"
-msgstr ""
+msgstr "Tuş adı: Enter"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Tab"
-msgstr ""
+msgstr "Tuş adı: Tab"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Backspace"
-msgstr ""
+msgstr "Tuş adı: Backspace"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Left"
-msgstr ""
+msgstr "Tuş adı: Sol"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Right"
-msgstr ""
+msgstr "Tuş adı: Sağ"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Up"
-msgstr ""
+msgstr "Tuş adı: Yukarı"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Down"
-msgstr ""
+msgstr "Tuş adı: Aşağı"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Page Up"
-msgstr ""
+msgstr "Tuş adı: Page Up"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Page Down"
-msgstr ""
+msgstr "Tuş adı: Page Down"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Home"
-msgstr ""
+msgstr "Tuş adı: Home"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: End"
-msgstr ""
+msgstr "Tuş adı: End"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Insert"
-msgstr ""
+msgstr "Tuş adı: Insert"
 
 #. Keyboard key: translate only the key's name, without "Key name:" (German "Strg" for Ctrl)
 msgid "Key name: Delete"
-msgstr ""
+msgstr "Tuş adı: Delete"
 
 #. Menu text; keep %d and %s placeholders
 msgid "not available"
-msgstr ""
+msgstr "kullanılamıyor"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Press the keys…"
-msgstr ""
+msgstr "Tuşlara basın…"
 
 #. Menu text; keep %d and %s placeholders
 msgid "%s is already used by \"%s\"."
-msgstr ""
+msgstr "%s zaten \"%s\" tarafından kullanılıyor."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Quality"
-msgstr ""
+msgstr "Kalite"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Custom"
-msgstr ""
+msgstr "Özel"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Color Adjustment"
-msgstr ""
+msgstr "Renk Ayarı"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Klavye Kısayolları"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Shader Chain"
-msgstr ""
+msgstr "Tonlayıcı Zinciri"
 
 #. Menu text; keep %d and %s placeholders
+#, fuzzy
 msgid "Format & Buffering"
-msgstr ""
+msgstr "Biçim & Arabelleğe Alma"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Scaling & Motion"
-msgstr ""
+msgstr "Ölçekleme & Hareket"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset"
-msgstr ""
+msgstr "Sıfırla"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Show Analysis Tools"
-msgstr ""
+msgstr "Analiz Araçlarını Göster"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Smooth Motion"
-msgstr ""
+msgstr "Akıcı Hareket"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Enable Debanding"
-msgstr ""
+msgstr "Şeritlenme Gidermeyi Etkinleştir"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Image Enhancement"
-msgstr ""
+msgstr "Görüntü İyileştirme"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Filter to Edit"
-msgstr ""
+msgstr "Düzenlenecek Filtre"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Black Bar Detection"
-msgstr ""
+msgstr "Siyah Şerit Algılama"
 
 #. Menu text; keep %d and %s placeholders
 msgid "LUT"
-msgstr ""
+msgstr "LUT"
 
 #. Menu text; keep %d and %s placeholders
 msgid "No LUT in the video folder"
-msgstr ""
+msgstr "Video klasöründe LUT yok"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Several LUTs in the video folder"
-msgstr ""
+msgstr "Video klasöründe birden fazla LUT var"
 
 #. Menu text; keep %d and %s placeholders
 msgid "LUT in the video folder unreadable"
-msgstr ""
+msgstr "Video klasöründeki LUT okunamıyor"
 
 #. Menu text; keep %d and %s placeholders
 msgid "At %sp this display offers %s Hz."
-msgstr ""
+msgstr "%sp çözünürlüğünde bu ekran %s Hz sunuyor."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No 23 or 24 Hz mode, so films cannot switch here."
-msgstr ""
+msgstr "23 veya 24 Hz modu yok; filmler bu yenileme hızına geçemiyor."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Other resolutions: %s."
-msgstr ""
+msgstr "Diğer çözünürlükler: %s."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Delete profile?"
-msgstr ""
+msgstr "Profil silinsin mi?"
 
 #. Menu text; keep %d and %s placeholders
 msgid "\"%s\" and its settings will be removed."
-msgstr ""
+msgstr "\"%s\" ve ayarları kaldırılacak."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Cancel"
-msgstr ""
+msgstr "İptal"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Delete"
-msgstr ""
+msgstr "Sil"
 
 #. Menu text; keep %d and %s placeholders
+#, fuzzy
 msgid "The menu now shows \"%s\". Changes on all pages go into the profile."
 msgstr ""
+"Menü artık \"%s\" profilini gösteriyor. Tüm sayfalardaki değişiklikler "
+"profile kaydedilir."
 
 #. Menu text; keep %d and %s placeholders
+#, fuzzy
 msgid "Reset all settings of the profile \"%s\" to neutral values?"
-msgstr ""
+msgstr "\"%s\" profilinin tüm ayarları nötr değerlere sıfırlansın mı?"
 
 #. Menu text; keep %d and %s placeholders
 msgid "The profile has neutral settings again."
-msgstr ""
+msgstr "Profil yeniden nötr ayarlara sahip."
 
 #. Menu text; keep %d and %s placeholders
 msgid "This folder already belongs to the profile \"%s\"."
-msgstr ""
+msgstr "Bu klasör zaten \"%s\" profiline ait."
 
 #. Menu text; keep %d and %s placeholders
 msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
-msgstr ""
+msgstr "Bu Blu-ray ISO zaten \"%s\" profiline ait."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No Blu-ray ISO is playing."
-msgstr ""
+msgstr "Oynatılan bir Blu-ray ISO yok."
 
 #. Menu text; keep %d and %s placeholders
 msgid "This file already belongs to the profile \"%s\"."
-msgstr ""
+msgstr "Bu dosya zaten \"%s\" profiline ait."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No file is playing."
-msgstr ""
+msgstr "Oynatılan bir dosya yok."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save the profile."
-msgstr ""
+msgstr "Profil kaydedilemedi."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Your own settings."
-msgstr ""
+msgstr "Kendi ayarlarınız."
 
 #. Menu text; keep %d and %s placeholders
 msgid "None saved yet."
-msgstr ""
+msgstr "Henüz kaydedilen yok."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Rename"
-msgstr ""
+msgstr "Yeniden Adlandır"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset Page"
-msgstr ""
+msgstr "Sayfayı Sıfırla"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset Shader"
-msgstr ""
+msgstr "Tonlayıcıyı Sıfırla"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Input"
-msgstr ""
+msgstr "Giriş"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Luma"
-msgstr ""
+msgstr "Luma"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Chroma"
-msgstr ""
+msgstr "Kroma"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Image"
-msgstr ""
+msgstr "Görüntü"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Before Scaling"
-msgstr ""
+msgstr "Ölçeklemeden Önce"
 
 #. Menu text; keep %d and %s placeholders
 msgid "After Scaling"
-msgstr ""
+msgstr "Ölçeklemeden Sonra"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Saved"
-msgstr ""
+msgstr "Kaydedildi"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Save (%d)"
-msgstr ""
+msgstr "Kaydet (%d)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Search settings"
-msgstr ""
+msgstr "Ayarlarda ara"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not open the wiki."
-msgstr ""
+msgstr "Viki açılamadı."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Search Results"
-msgstr ""
+msgstr "Arama Sonuçları"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Matching settings for: \"%s\""
-msgstr ""
+msgstr "\"%s\" ile eşleşen ayarlar:"
 
 #. Menu text; keep %d and %s placeholders
 msgid "No settings matching this term found."
-msgstr ""
+msgstr "Bu terimle eşleşen ayar bulunamadı."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Settings saved."
-msgstr ""
+msgstr "Ayarlar kaydedildi."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not save settings."
-msgstr ""
+msgstr "Ayarlar kaydedilemedi."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select an ICC profile file first."
-msgstr ""
+msgstr "Önce bir ICC profil dosyası seçin."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select a 3D LUT file first."
-msgstr ""
+msgstr "Önce bir 3B LUT dosyası seçin."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select an HDR 3D LUT file first."
-msgstr ""
+msgstr "Önce bir HDR 3B LUT dosyası seçin."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Value or combination is outside the supported range."
-msgstr ""
+msgstr "Değer veya birleşim desteklenen aralığın dışında."
 
 #. Menu text; keep %d and %s placeholders
+#, fuzzy
 msgid "Could not open the INI file dialog."
-msgstr ""
+msgstr "INI dosya iletişim kutusu açılamadı."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings exported."
-msgstr ""
+msgstr "Tüm ayarlar dışa aktarıldı."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings imported."
-msgstr ""
+msgstr "Tüm ayarlar içe aktarıldı."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Replace all settings with the ones in this file?"
-msgstr ""
+msgstr "Tüm ayarlar bu dosyadakilerle değiştirilsin mi?"
 
 #. Menu text; keep %d and %s placeholders
 msgid "All display profiles imported."
-msgstr ""
+msgstr "Tüm ekran profilleri içe aktarıldı."
 
 #. Menu text; keep %d and %s placeholders
 msgid "INI imported. Select Save to keep it."
-msgstr ""
+msgstr "INI içe aktarıldı. Korumak için Kaydet'i seçin."
 
 #. Menu text; keep %d and %s placeholders
 msgid "INI settings imported."
-msgstr ""
+msgstr "INI ayarları içe aktarıldı."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not apply INI settings. Check external ICC and LUT files."
-msgstr ""
+msgstr "INI ayarları uygulanamadı. Harici ICC ve LUT dosyalarını kontrol edin."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not read display profiles."
-msgstr ""
+msgstr "Ekran profilleri okunamadı."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Enter a number within the supported range."
-msgstr ""
+msgstr "Desteklenen aralıkta bir sayı girin."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured"
-msgstr ""
+msgstr "Ölçüldü"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measuring…"
-msgstr ""
+msgstr "Ölçülüyor…"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measure this PC"
-msgstr ""
+msgstr "Bu bilgisayarı ölç"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Picks the best settings for this PC."
-msgstr ""
+msgstr "Bu bilgisayar için en iyi ayarları seçer."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured: %s (%.1f of %.1f ms)"
-msgstr ""
+msgstr "Ölçüldü: %s (%.1f / %.1f ms)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured: same as %s (%.1f of %.1f ms)"
-msgstr ""
+msgstr "Ölçüldü: %s ile aynı (%.1f / %.1f ms)"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not measure this display."
-msgstr ""
+msgstr "Bu ekran ölçülemedi."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measurement failed."
-msgstr ""
+msgstr "Ölçüm başarısız oldu."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Reset All"
-msgstr ""
+msgstr "Tümünü Sıfırla"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Range"
-msgstr ""
+msgstr "Aralık"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Remove all shortcuts? Ctrl+J stays for the statistics."
-msgstr ""
+msgstr "Tüm kısayollar kaldırılsın mı? İstatistikler için Ctrl+J korunur."
 
 #. Menu text; keep %d and %s placeholders
 msgid ""
 "Reset all settings for this display to their defaults? Theme and language "
 "stay."
 msgstr ""
+"Bu ekrana ait tüm ayarlar varsayılan değerlere sıfırlansın mı? Tema ve dil "
+"korunur."
 
 #. Menu text; keep %d and %s placeholders
 msgid "All settings reset to defaults."
-msgstr ""
+msgstr "Tüm ayarlar varsayılanlara sıfırlandı."
 
 #. Quality preset (header)
 msgid "Fast"
@@ -4320,19 +4688,19 @@ msgstr "Zayıf entegre GPU'lar için."
 
 #. Quality preset (header)
 msgid "Default"
-msgstr ""
+msgstr "Varsayılan"
 
 #. Quality preset description (header)
 msgid "Balanced. Fine for most PCs."
-msgstr ""
+msgstr "Dengeli. Çoğu bilgisayar için uygundur."
 
 #. Quality preset (header)
 msgid "High Quality"
-msgstr ""
+msgstr "Yüksek Kalite"
 
 #. Quality preset description (header)
 msgid "Sharpest picture. For dedicated GPUs."
-msgstr ""
+msgstr "En keskin görüntü. Harici GPU'lar için."
 
 #~ msgid "Statistics Text Size (%)"
 #~ msgstr "İstatistik Yazı Boyutu (%)"
