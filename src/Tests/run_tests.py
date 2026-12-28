@@ -18,6 +18,7 @@ import report_replay
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TESTS = {
+    'image-analysis': 'test_image_analysis',
     'sdr-present': 'test_sdr_present', 'gamma-present': 'test_gamma_present', 'media-format': 'test_media_format', 'shortcuts': 'test_shortcuts', 'sdr-target': 'test_sdr_target',
     'tonal': 'test_tonal', 'color-mapping': 'test_color_mapping', 'track-restart': 'test_track_restart',
     'motion-timing': 'test_motion_timing', 'monitor-change': 'test_monitor_change',

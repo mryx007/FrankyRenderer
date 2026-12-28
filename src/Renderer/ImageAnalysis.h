@@ -22,7 +22,7 @@ class ImageAnalysis
         pl_tex wrapped = nullptr;
         bool pending = false;
         uint64_t captured = 0, key = 0;
-        bool hdr = false, mixed = false;
+        bool hdr = false, hlg = false, mixed = false;
         float reference = 203;
         float aspect = 16.f / 9;
         ImageAnalysisPlot::Sample latest;
@@ -144,6 +144,7 @@ class ImageAnalysis
         const auto xyz = pl_get_rgb2xyz_matrix(pl_raw_primaries_get(color.primaries));
         s.hdr = p->stage == PL_HOOK_OUTPUT ? pl_color_space_is_hdr(&color)
                                            : p->orig_color && pl_color_space_is_hdr(p->orig_color);
+        s.hlg = p->stage != PL_HOOK_OUTPUT && p->orig_color && p->orig_color->transfer == PL_COLOR_TRC_HLG;
         s.reference = !s.hdr && color.hdr.max_luma > 0 ? color.hdr.max_luma : PL_COLOR_SDR_WHITE;
         char body[512];
         sprintf_s(body,
@@ -284,6 +285,7 @@ class ImageAnalysis
             s.latest.key = s.key;
             s.latest.reference = s.reference;
             s.latest.hdr = s.hdr;
+            s.latest.hlg = s.hlg;
             s.latest.mixed = s.mixed;
             s.latest.aspect = s.aspect;
             fresh = true;

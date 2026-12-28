@@ -3,6 +3,7 @@
 - Anamorphic Lens (Black Bars & Zoom): squeezes the full-screen picture for a projector with an anamorphic lens, factor adjustable
 
 ### Changed
+- Image Analysis: scales for SDR, HDR10 and HLG with a white marker
 
 ### Fixed
 - Dolby Vision Profile 7: no black picture or failed start with some MKV, MP4 and M2TS files and UHD Blu-ray ISOs ([#118](https://github.com/mryx007/FrankyRenderer/issues/118))
