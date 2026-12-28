@@ -149,6 +149,40 @@ class VideoControl final : public CBaseControlVideo
     STDMETHODIMP GetPreferredAspectRatio(long*, long*) override;
 };
 
+// What the DVD Navigator asks to find the menu button under the mouse: with
+// both interfaces it does not compute the picture's place itself. Players that
+// find them too still place the video through IBasicVideo and IVideoWindow.
+class DvdPicture final : public IMFVideoPositionMapper, public IMFVideoDisplayControl
+{
+    Renderer* owner;
+    std::atomic<DWORD> aspectMode = MFVideoARMode_PreservePicture;
+    std::atomic<HWND> host = nullptr;
+
+  public:
+    explicit DvdPicture(Renderer* renderer) : owner(renderer) {}
+
+    STDMETHODIMP QueryInterface(REFIID, void**) override;
+    STDMETHODIMP_(ULONG) AddRef() override;
+    STDMETHODIMP_(ULONG) Release() override;
+    STDMETHODIMP MapOutputCoordinateToInputStream(float, float, DWORD, DWORD, float*, float*) override;
+    STDMETHODIMP GetNativeVideoSize(SIZE*, SIZE*) override;
+    STDMETHODIMP GetIdealVideoSize(SIZE*, SIZE*) override;
+    STDMETHODIMP SetVideoPosition(const MFVideoNormalizedRect*, const LPRECT) override;
+    STDMETHODIMP GetVideoPosition(MFVideoNormalizedRect*, LPRECT) override;
+    STDMETHODIMP SetAspectRatioMode(DWORD) override;
+    STDMETHODIMP GetAspectRatioMode(DWORD*) override;
+    STDMETHODIMP SetVideoWindow(HWND) override;
+    STDMETHODIMP GetVideoWindow(HWND*) override;
+    STDMETHODIMP RepaintVideo() override;
+    STDMETHODIMP GetCurrentImage(BITMAPINFOHEADER*, BYTE**, DWORD*, LONGLONG*) override;
+    STDMETHODIMP SetBorderColor(COLORREF) override;
+    STDMETHODIMP GetBorderColor(COLORREF*) override;
+    STDMETHODIMP SetRenderingPrefs(DWORD) override;
+    STDMETHODIMP GetRenderingPrefs(DWORD*) override;
+    STDMETHODIMP SetFullscreen(BOOL) override;
+    STDMETHODIMP GetFullscreen(BOOL*) override;
+};
+
 // HDR metadata read from the local file for one sample (see Renderer::fileMetadata).
 struct FileMetadata
 {
@@ -174,6 +208,7 @@ class Renderer final : public CBaseVideoRenderer,
     friend class DecoderPin;
     friend class VideoWindow;
     friend class VideoControl;
+    friend class DvdPicture;
     friend struct ControlTarget;
     PlaceboBackend backend;
     DXVA2_ProcAmpValues procAmp = {{0, 0}, {0, 1}, {0, 0}, {0, 1}};
@@ -232,6 +267,7 @@ class Renderer final : public CBaseVideoRenderer,
     void ClearInbound();
     std::unique_ptr<VideoWindow> window;
     std::unique_ptr<VideoControl> control;
+    DvdPicture dvdPicture{this};
     RECT source = {}, target = {};
     REFERENCE_TIME segment = 0;
     std::atomic<REFERENCE_TIME> frameStart = 0, frameStop = 0, frameDuration = 0;

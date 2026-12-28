@@ -212,6 +212,18 @@ STDMETHODIMP DecoderPin::NonDelegatingQueryInterface(REFIID id, void** out)
     TraceInterface("input pin", id);
     if (id == __uuidof(ID3D11DecoderConfiguration))
     {
+        // PotPlayer's DVD decoder draws the menu highlight only into pictures
+        // in system memory. While connected, CompleteConnect has looked: the
+        // decoder's thread must not wait for a graph that is being stopped.
+        if (!IsConnected())
+            owner->dvd.Detect(owner->m_pGraph);
+        if (owner->dvd.Playing())
+        {
+            if (!(queried.fetch_or(4) & 4))
+                Trace("Decoder queried public D3D11 device interface: not for a DVD");
+            *out = nullptr;
+            return E_NOINTERFACE;
+        }
         if (!(queried.fetch_or(1) & 1))
             Trace("Decoder queried public D3D11 device interface: supported");
         return GetInterface(static_cast<ID3D11DecoderConfiguration*>(this), out);
@@ -1030,17 +1042,7 @@ HRESULT VideoControl::SetSourceRect(RECT* r)
     if (!r)
         return E_POINTER;
     // In the decoded picture's own pixels, not turned.
-    const RECT& picture = owner->format.source;
-    const int width = picture.right - picture.left;
-    const SIZE size = ReportedSize();
-    const RECT part = TurnRect(*r, size, (360 - owner->backend.Rotation()) % 360);
-    const int across = owner->backend.Rotation() % 180 ? size.cy : size.cx;
-    owner->source = part;
-    if (across != width && across > 0)
-    {
-        owner->source.left = MulDiv(part.left, width, across);
-        owner->source.right = MulDiv(part.right, width, across);
-    }
+    owner->source = TurnRect(*r, ReportedSize(), (360 - owner->backend.Rotation()) % 360);
     Trace("Host source %ld,%ld,%ld,%ld", r->left, r->top, r->right, r->bottom);
     owner->backend.SetGeometry(owner->source, owner->target);
     return S_OK;
@@ -1050,31 +1052,18 @@ HRESULT VideoControl::GetSourceRect(RECT* r)
 {
     if (!r)
         return E_POINTER;
-    *r = owner->source;
-    const RECT& picture = owner->format.source;
-    const int width = picture.right - picture.left;
     const SIZE size = ReportedSize();
     const int rotation = owner->backend.Rotation();
-    const SIZE upright = rotation % 180 ? SIZE{size.cy, size.cx} : size;
-    if (upright.cx != width && width > 0)
-    {
-        r->left = MulDiv(r->left, upright.cx, width);
-        r->right = MulDiv(r->right, upright.cx, width);
-    }
-    *r = TurnRect(*r, upright, rotation);
+    *r = TurnRect(owner->source, rotation % 180 ? SIZE{size.cy, size.cx} : size, rotation);
     return S_OK;
 }
 
-// The DVD Navigator finds the button under the mouse from this size and needs
-// it with square pixels, as VMR-9 reports it (issue 105). Turned by 90 or 270
-// degrees width and height swap: MPC-HC takes Normal Size from it (issue 113).
+// Turned by 90 or 270 degrees width and height swap: MPC-HC takes Normal Size
+// from it (issue 113).
 SIZE VideoControl::ReportedSize() const
 {
     const RECT& picture = owner->format.source;
     SIZE size = {picture.right - picture.left, picture.bottom - picture.top};
-    const auto& frame = owner->format.frame;
-    if (owner->dvd.Playing() && size.cy > 0 && frame.aspectX > 0 && frame.aspectY > 0)
-        size.cx = std::max(1, MulDiv(size.cy, frame.aspectX, frame.aspectY));
     if (owner->backend.Rotation() % 180)
         std::swap(size.cx, size.cy);
     return size;
@@ -1715,6 +1704,181 @@ CBasePin* Renderer::GetPin(int index)
     return m_pInputPin;
 }
 
+STDMETHODIMP DvdPicture::QueryInterface(REFIID id, void** out)
+{
+    if (!out)
+        return E_POINTER;
+    if (id == __uuidof(IMFVideoPositionMapper))
+        return GetInterface(static_cast<IMFVideoPositionMapper*>(this), out);
+    if (id == __uuidof(IMFVideoDisplayControl))
+        return GetInterface(static_cast<IMFVideoDisplayControl*>(this), out);
+    return owner->GetOwner()->QueryInterface(id, out);
+}
+
+STDMETHODIMP_(ULONG) DvdPicture::AddRef()
+{
+    return owner->GetOwner()->AddRef();
+}
+
+STDMETHODIMP_(ULONG) DvdPicture::Release()
+{
+    return owner->GetOwner()->Release();
+}
+
+// Both points as parts of 1: of the window, and of the decoded picture.
+STDMETHODIMP DvdPicture::MapOutputCoordinateToInputStream(float x, float y, DWORD, DWORD, float* inputX, float* inputY)
+{
+    if (!inputX || !inputY)
+        return E_POINTER;
+    CAutoLock guard(&owner->m_InterfaceLock);
+    const RECT& picture = owner->format.source;
+    const SIZE window = owner->backend.ShownWindow();
+    float across = 0, down = 0;
+    if (IsRectEmpty(&picture) || !owner->backend.PictureAt(x * window.cx, y * window.cy, across, down))
+        return MF_E_NOT_INITIALIZED;
+    across = (across - picture.left) / float(picture.right - picture.left);
+    down = (down - picture.top) / float(picture.bottom - picture.top);
+    if (across < 0 || across > 1 || down < 0 || down > 1)
+        return E_INVALIDARG;
+    *inputX = across;
+    *inputY = down;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::GetNativeVideoSize(SIZE* video, SIZE* aspect)
+{
+    if (!video && !aspect)
+        return E_POINTER;
+    SIZE size = {}, ratio = {};
+    HRESULT hr = owner->control->GetVideoSize(&size.cx, &size.cy);
+    if (SUCCEEDED(hr))
+        hr = owner->control->GetPreferredAspectRatio(&ratio.cx, &ratio.cy);
+    if (FAILED(hr))
+        return hr;
+    if (video)
+        *video = size;
+    if (aspect)
+        *aspect = ratio;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::GetIdealVideoSize(SIZE*, SIZE*)
+{
+    return E_NOTIMPL;
+}
+
+// MPC-HC passes its whole window here and the picture's rectangle through
+// IBasicVideo, which decides.
+STDMETHODIMP DvdPicture::SetVideoPosition(const MFVideoNormalizedRect* source, const LPRECT target)
+{
+    return source || target ? S_OK : E_POINTER;
+}
+
+// The window: the mapper above knows where the picture lies in it.
+STDMETHODIMP DvdPicture::GetVideoPosition(MFVideoNormalizedRect* source, LPRECT target)
+{
+    if (!source || !target)
+        return E_POINTER;
+    const SIZE window = owner->backend.ShownWindow();
+    if (window.cx <= 0 || window.cy <= 0)
+        return MF_E_NOT_INITIALIZED;
+    *source = {0, 0, 1, 1};
+    *target = {0, 0, window.cx, window.cy};
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::SetAspectRatioMode(DWORD mode)
+{
+    if (mode & ~DWORD(MFVideoARMode_Mask))
+        return E_INVALIDARG;
+    aspectMode = mode;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::GetAspectRatioMode(DWORD* mode)
+{
+    if (!mode)
+        return E_POINTER;
+    *mode = aspectMode;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::SetVideoWindow(HWND window)
+{
+    if (!IsWindow(window))
+        return E_INVALIDARG;
+    host = window;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::GetVideoWindow(HWND* window)
+{
+    if (!window)
+        return E_POINTER;
+    *window = host;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::RepaintVideo()
+{
+    owner->Repaint("player");
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::GetCurrentImage(BITMAPINFOHEADER* header, BYTE** pixels, DWORD* size, LONGLONG*)
+{
+    if (!header || !pixels || !size)
+        return E_POINTER;
+    *pixels = nullptr;
+    *size = 0;
+    long bytes = 0;
+    HRESULT hr = owner->control->GetCurrentImage(&bytes, nullptr);
+    if (FAILED(hr))
+        return hr;
+    std::vector<uint8_t> image(bytes);
+    hr = owner->control->GetCurrentImage(&bytes, reinterpret_cast<long*>(image.data()));
+    if (FAILED(hr))
+        return hr;
+    const DWORD length = DWORD(bytes) - DWORD(sizeof(*header));
+    *pixels = static_cast<BYTE*>(CoTaskMemAlloc(length));
+    if (!*pixels)
+        return E_OUTOFMEMORY;
+    memcpy(header, image.data(), sizeof(*header));
+    memcpy(*pixels, image.data() + sizeof(*header), length);
+    *size = length;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::SetBorderColor(COLORREF)
+{
+    return E_NOTIMPL;
+}
+
+STDMETHODIMP DvdPicture::GetBorderColor(COLORREF*)
+{
+    return E_NOTIMPL;
+}
+
+STDMETHODIMP DvdPicture::SetRenderingPrefs(DWORD)
+{
+    return E_NOTIMPL;
+}
+
+STDMETHODIMP DvdPicture::GetRenderingPrefs(DWORD*)
+{
+    return E_NOTIMPL;
+}
+
+STDMETHODIMP DvdPicture::SetFullscreen(BOOL)
+{
+    return E_NOTIMPL;
+}
+
+STDMETHODIMP DvdPicture::GetFullscreen(BOOL*)
+{
+    return E_NOTIMPL;
+}
+
 STDMETHODIMP Renderer::NonDelegatingQueryInterface(REFIID id, void** out)
 {
     TraceInterface("renderer", id);
@@ -1764,6 +1928,13 @@ STDMETHODIMP Renderer::GetService(REFGUID service, REFIID id, void** out)
     if (!out)
         return E_POINTER;
     *out = nullptr;
+    if (service == MR_VIDEO_RENDER_SERVICE && DvdMenu::Find(m_pGraph))
+    {
+        Trace("DVD picture position requested");
+        return id == __uuidof(IMFVideoPositionMapper) || id == __uuidof(IMFVideoDisplayControl)
+                   ? dvdPicture.QueryInterface(id, out)
+                   : E_NOINTERFACE;
+    }
     if (service != MR_VIDEO_MIXER_SERVICE)
         return MF_E_UNSUPPORTED_SERVICE;
     return id == __uuidof(IMFVideoProcessor) ? QueryInterface(id, out) : E_NOINTERFACE;

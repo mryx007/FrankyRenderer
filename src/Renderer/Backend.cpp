@@ -554,6 +554,17 @@ struct PlaceboBackend::State
     // touch window from inside (statistics).
     bool cropSuspended = false;
     float lensShown = 1; // anamorphic factor of the last window picture
+
+    // Which part of the decoded picture the window shows, and where.
+    struct Shown
+    {
+        pl_rect2df source = {}, target = {};
+        int width = 0, height = 0, rotation = 0;
+        bool flip = false;
+    };
+
+    std::mutex shownLock;
+    Shown shown;
     // The player sends its rectangle, then the window size; the swapchain
     // follows with the next present. Between them the rectangle does not
     // match the drawing area, so the video frame decision is kept.
@@ -2598,6 +2609,12 @@ struct PlaceboBackend::State
                                  rotation,
                                  settings.imagePosition,
                                  float(target.planes[0].texture->params.h));
+        if (windowGeometry)
+        {
+            const auto& output = target.planes[0].texture->params;
+            std::lock_guard guard(shownLock);
+            shown = {image.crop, target.crop, output.w, output.h, rotation, flip};
+        }
         pl_rect2df sourceBars[2] = {}, destinationBars[2] = {};
         int subtitleBarCount = 0;
         if (relocateSubtitles && blackBars.detector.subtitleProtection)
@@ -4524,7 +4541,17 @@ PlaceboBackend::RenderOffscreen(int width,
     bool ok;
     {
         BackgroundCompile::InPlace complete; // a saved image waits for its shaders
+        // A saved image does not change what the window shows.
+        const auto window = [&]
+        {
+            std::lock_guard guard(s.shownLock);
+            return s.shown;
+        }();
         ok = s.Render(target, hdrTarget, false, windowGeometry, lens);
+        {
+            std::lock_guard guard(s.shownLock);
+            s.shown = window;
+        }
     }
     rgba.resize(static_cast<size_t>(width) * height * format->texel_size);
     pl_tex_transfer_params transfer = {};
@@ -4680,6 +4707,24 @@ void PlaceboBackend::SetGeometry(const RECT& source, const RECT& target)
             for (auto& f : s.mixFrames)
                 f.crop = s.image.crop;
     }
+}
+
+SIZE PlaceboBackend::ShownWindow() const
+{
+    std::lock_guard guard(state->shownLock);
+    return {state->shown.width, state->shown.height};
+}
+
+bool PlaceboBackend::PictureAt(float x, float y, float& pictureX, float& pictureY) const
+{
+    std::lock_guard guard(state->shownLock);
+    const auto& [source, target, width, height, rotation, flip] = state->shown;
+    if (target.x1 <= target.x0 || target.y1 <= target.y0)
+        return false;
+    const auto point = MapToSource(source, target, x, y, rotation, flip);
+    pictureX = point.first;
+    pictureY = point.second;
+    return true;
 }
 
 HRESULT PlaceboBackend::SetRotation(int degrees)

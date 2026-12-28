@@ -188,6 +188,10 @@ class PlaceboBackend
     HRESULT SetRotation(int degrees);
     int Rotation() const;
     void SetFlip(bool mirror);
+    // The window size of the last picture, and the point of the decoded
+    // picture that it shows at a place in the window; false without a picture.
+    SIZE ShownWindow() const;
+    bool PictureAt(float x, float y, float& pictureX, float& pictureY) const;
     bool Flip() const;
     HRESULT RenderOffscreen(int width,
                             int height,
