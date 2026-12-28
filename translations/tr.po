@@ -1292,7 +1292,8 @@ msgstr ""
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr "Kare karıştırmayı devre dışı bırak, hedef PTS'ye en yakın kareyi göster"
+msgstr ""
+"Kare karıştırmayı devre dışı bırak, hedef PTS'ye en yakın kareyi göster"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
@@ -2665,7 +2666,8 @@ msgstr "Ton Eşleme LUT Boyutu"
 
 #. Setting description (HDR > Mapping LUT Quality > Tone Mapping LUT Size)
 msgid "Internal tone curve lookup resolution. 0 selects the library size."
-msgstr "Dahili ton eğrisi arama çözünürlüğü. 0 değeri kütüphane boyutunu seçer."
+msgstr ""
+"Dahili ton eğrisi arama çözünürlüğü. 0 değeri kütüphane boyutunu seçer."
 
 #. Section heading (HDR)
 #. Setting name (Shortcuts > )
@@ -2701,8 +2703,8 @@ msgstr "Görselleştirme Sol"
 msgid ""
 "Left edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
-"Normalleştirilmiş çıkış koordinatlarında görselleştirmenin sol kenarı (0 – 1)"
-"."
+"Normalleştirilmiş çıkış koordinatlarında görselleştirmenin sol kenarı (0 – "
+"1)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
@@ -2713,8 +2715,8 @@ msgstr "Görselleştirme Üst"
 msgid ""
 "Top edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
-"Normalleştirilmiş çıkış koordinatlarında görselleştirmenin üst kenarı (0 – 1)"
-"."
+"Normalleştirilmiş çıkış koordinatlarında görselleştirmenin üst kenarı (0 – "
+"1)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
@@ -2725,8 +2727,8 @@ msgstr "Görselleştirme Sağ"
 msgid ""
 "Right edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
-"Normalleştirilmiş çıkış koordinatlarında görselleştirmenin sağ kenarı (0 – 1)"
-"."
+"Normalleştirilmiş çıkış koordinatlarında görselleştirmenin sağ kenarı (0 – "
+"1)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
@@ -2737,8 +2739,8 @@ msgstr "Görselleştirme Alt"
 msgid ""
 "Bottom edge of the visualization in normalized output coordinates (0 to 1)."
 msgstr ""
-"Normalleştirilmiş çıkış koordinatlarında görselleştirmenin alt kenarı (0 – 1)"
-"."
+"Normalleştirilmiş çıkış koordinatlarında görselleştirmenin alt kenarı (0 – "
+"1)."
 
 #. Setting name (HDR > Mapping Visualization)
 #. Setting name (Shortcuts > )
