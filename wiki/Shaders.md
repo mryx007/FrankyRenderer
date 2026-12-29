@@ -69,17 +69,17 @@ Shaders for scaling down, fine branches from 4K. **SSimDownscaler** has the most
 
 ## Chain Controls
 
-The processing stage determines when a shader runs. Some run only when enlarging or reducing the picture. Compare one effect at a time.
+The processing stage sets when a shader runs. Some run only when enlarging or shrinking the picture. Compare one effect at a time.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-chain-controls-disable-all-shaders"></a>**Disable All Shaders** | Turns off the whole bundled shader chain while retaining stored parameter overrides and the order. In the ordinary shader page this action is presented as All Off. |
+| <a id="shaders-chain-controls-disable-all-shaders"></a>**Disable All Shaders** | Turns off all bundled shaders. Your values and the order stay saved. On the normal shader page this is called All Off. |
 
 <a id="shaders-chain-controls-automatic-order"></a>
 
 ### Automatic Order
 
-**On** orders compatible shaders within their processing stage. **Off** lets you choose the positions of enabled shaders manually. For this, use **Chain Position** in the shader's settings.
+**On** orders compatible shaders within their processing stage. **Off** lets you set the positions of enabled shaders yourself, with **Chain Position** in the shader's settings.
 
 <a id="shaders-aiupscale-photo-2x"></a>
 
@@ -95,11 +95,11 @@ Close-up of lettering at double size. With **On** the edges are sharper, but get
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Sharpen (SHARP)** | **On** adds sharpening during upscaling. Text or skin can look harsher. **Off** uses the normal upscaling variant. |
+| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Sharpen (SHARP)** | **On** adds sharpening during upscaling. Text or skin can look harsher. **Off** upscales normally. |
 
 <a id="shaders-aiupscale-photo-2x-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-amd-cas"></a>
 
@@ -119,7 +119,7 @@ Close-up of soft leaves. With **On** the edges are clearer. **Strength (STR)** i
 
 <a id="shaders-amd-cas-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-anime4k-cnn-2x-m"></a>
 
@@ -135,7 +135,7 @@ Close-up of a cartoon at double size. With **On** the outlines are sharper and c
 
 <a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-anti-ringing"></a>
 
@@ -151,12 +151,12 @@ Close-up of lettering scaled with **lanczos**. With **On** the dark outlines dis
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-anti-ringing-sample-taps-tap"></a>**Sample Taps (TAP)** | Changes the neighborhood sampled to estimate local image limits. A larger neighborhood changes what counts as an acceptable edge value and increases sampling work. |
+| <a id="shaders-anti-ringing-sample-taps-tap"></a>**Sample Taps (TAP)** | How large the area is that the shader uses to find the limits at an edge. Larger changes which edge values are accepted and costs more. |
 | <a id="shaders-anti-ringing-strength-str"></a>**Strength (STR)** | Blends the anti-ringing correction into the image. Higher values constrain overshoot more strongly, potentially reducing the crispness produced by the scaler. |
 
 <a id="shaders-anti-ringing-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-artcnn-c4f16"></a>
 
@@ -172,7 +172,7 @@ Close-up of lettering and a roof edge at double size. With **On** both are much 
 
 <a id="shaders-artcnn-c4f16-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-bilateral-denoise"></a>
 
@@ -192,13 +192,13 @@ Close-up of a picture with fine noise. With **On** it becomes calmer.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Sample Taps (TAP)** | Controls the reach of the sampled neighborhood. The shader loops around the center in both directions; a value of 5 does not mean only five total texture samples. |
-| <a id="shaders-bilateral-denoise-ss-ss"></a>**SS (SS)** | Spatial similarity width. Higher values allow farther samples to retain more weight; lower values concentrate the effect near the center. |
-| <a id="shaders-bilateral-denoise-sr-sr"></a>**SR (SR)** | Range/intensity similarity width. Higher values let samples with larger brightness differences mix together. |
+| <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Sample Taps (TAP)** | How far the shader samples around each pixel, in both directions. A value of 5 therefore means more than five samples. |
+| <a id="shaders-bilateral-denoise-ss-ss"></a>**SS (SS)** | Higher gives distant samples more weight. Lower keeps the effect near the center. |
+| <a id="shaders-bilateral-denoise-sr-sr"></a>**SR (SR)** | Higher also mixes samples with larger brightness differences. |
 
 <a id="shaders-bilateral-denoise-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-cfl-prediction"></a>
 
@@ -214,14 +214,14 @@ Red lettering, saved with coarse color as in most videos. With **On** the edges 
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>**chroma offset x (chroma_offset_x)** | Offsets the luma reference in the horizontal direction when predicting chroma. This can compensate for a real alignment mismatch, but also introduces a mismatch if the source was already correct. |
-| <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>**chroma offset y (chroma_offset_y)** | Offsets the luma reference in the vertical direction when predicting chroma. This can compensate for a real alignment mismatch, but also introduces a mismatch if the source was already correct. |
-| <a id="shaders-cfl-prediction-distance-coeff-distance-coeff"></a>**distance coeff (distance_coeff)** | Controls how quickly reference weight falls with spatial distance. Higher values favor nearby samples more strongly; lower values let more distant samples contribute. |
-| <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>**intensity coeff (intensity_coeff)** | Controls how strongly a brightness mismatch reduces reference weight. Higher values make the prediction more selective about luma similarity, which can help protect boundaries but changes how much evidence is averaged. |
+| <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>**chroma offset x (chroma_offset_x)** | Moves the luma reference sideways when predicting chroma. This can fix a real shift, but causes one if the source was correct. |
+| <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>**chroma offset y (chroma_offset_y)** | Moves the luma reference up or down when predicting chroma. This can fix a real shift, but causes one if the source was correct. |
+| <a id="shaders-cfl-prediction-distance-coeff-distance-coeff"></a>**distance coeff (distance_coeff)** | How fast the weight of a reference falls with distance. Higher favors nearby samples, lower lets distant ones count more. |
+| <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>**intensity coeff (intensity_coeff)** | How much a brightness difference lowers the weight of a reference. Higher only uses samples of similar brightness. That can protect edges, but averages fewer samples. |
 
 <a id="shaders-cfl-prediction-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-chroma-denoise"></a>
 
@@ -241,7 +241,7 @@ Close-up of a picture with color noise. With **On** the color spots disappear. *
 
 <a id="shaders-chroma-denoise-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-clarity"></a>
 
@@ -257,20 +257,20 @@ A hazy picture. With **On** leaves and bricks stand out more. **Strength (STR)**
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-clarity-radius-rad"></a>**Radius (RAD)** | Selects the blur-neighborhood preset used to isolate local contrast detail. The integer is a shader preset rather than a direct physical pixel radius. |
-| <a id="shaders-clarity-shift-shift"></a>**SHIFT (SHIFT)** | Multiplies sample offsets in the blur calculation, changing the spatial scale of the local-contrast effect. Larger offsets reach farther from each pixel. |
-| <a id="shaders-clarity-strength-str"></a>**Strength (STR)** | Overall amount of local contrast enhancement. Clarity can make shapes and texture stand out, but strong settings can alter the intended soft appearance and emphasize compression. |
-| <a id="shaders-clarity-shadow-strength-strd"></a>**Shadow Strength (STRD)** | Controls the clarity contribution in darker regions. More correction can expose noise and disturb smooth dark gradients. |
-| <a id="shaders-clarity-highlight-strength-strl"></a>**Highlight Strength (STRL)** | Controls the contribution in bright regions. Highlights can show halos or excessive texture if local contrast is pushed too far. |
-| <a id="shaders-clarity-bm-bm"></a>**BM (BM)** | Selects the blend formula: 1 Soft Light, 2 Overlay, 3 Hard Light, 4 Multiply, 5 Vivid Light, 6 Linear Light, 7 Addition. The numbers are modes, not levels of quality or strength. |
-| <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | Dark-side tonal-protection boundary in the shader’s 0–255 convention. The mask fades the effect in dark values relative to this boundary. |
-| <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | Light-side tonal-protection boundary. Values toward the bright end receive a faded effect relative to this boundary. |
-| <a id="shaders-clarity-debug-view-debug"></a>**Debug View (DEBUG)** | Selects 0 for the normal picture, 1 for the extracted clarity/detail intermediate, or 2 for the protection mask. A gray or unusual image in these modes is expected. |
-| <a id="shaders-clarity-halo-guard-halo-guard"></a>**Halo Guard (HALO_GUARD)** | Limits the effect beside hard edges, so that flat areas next to them get no bright or dark halos. 1 is full protection and the default, 0 turns it off. |
+| <a id="shaders-clarity-radius-rad"></a>**Radius (RAD)** | Blur preset that isolates the local contrast. The number selects a preset, not a radius in pixels. |
+| <a id="shaders-clarity-shift-shift"></a>**SHIFT (SHIFT)** | Multiplies the sample offsets of the blur. Larger offsets reach farther from each pixel and affect larger structures. |
+| <a id="shaders-clarity-strength-str"></a>**Strength (STR)** | Overall strength of the local contrast. It makes shapes and texture stand out. Too much changes the intended soft look and emphasizes compression. |
+| <a id="shaders-clarity-shadow-strength-strd"></a>**Shadow Strength (STRD)** | Strength in dark areas. More can expose noise and disturb smooth dark gradients. |
+| <a id="shaders-clarity-highlight-strength-strl"></a>**Highlight Strength (STRL)** | Strength in bright areas. Too much causes halos or excessive texture. |
+| <a id="shaders-clarity-bm-bm"></a>**BM (BM)** | Blend formula: 1 Soft Light, 2 Overlay, 3 Hard Light, 4 Multiply, 5 Vivid Light, 6 Linear Light, 7 Addition. The numbers are modes, not levels of quality or strength. |
+| <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | Protection limit for dark tones, from 0–255. The mask fades the effect in dark values relative to it. |
+| <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | Protection limit for bright tones. The mask fades the effect toward the bright end. |
+| <a id="shaders-clarity-debug-view-debug"></a>**Debug View (DEBUG)** | 0 is the normal picture, 1 the extracted detail, 2 the protection mask. A gray or unusual picture is normal in these modes. |
+| <a id="shaders-clarity-halo-guard-halo-guard"></a>**Halo Guard (HALO_GUARD)** | Limits the effect beside hard edges. Flat areas next to them then get no bright or dark halos. 1 is full protection and the default, 0 turns it off. |
 
 <a id="shaders-clarity-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-cunny-2x12-ds"></a>
 
@@ -286,7 +286,7 @@ Close-up of lettering at double size. With **On** the edges are sharper and stay
 
 <a id="shaders-cunny-2x12-ds-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-dpid"></a>
 
@@ -306,11 +306,11 @@ Close-up of lettering, scaled down. With **On** the edges are harder and clearer
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | Exponent controlling how strongly sample differences affect the detail-preserving weights. Zero gives uniform weights in this part of the calculation; larger values emphasize samples that differ more from the local reference. |
+| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | How strongly sample differences affect the detail-preserving weights. 0 weights all samples the same here. Higher emphasizes samples that differ more from their surroundings. |
 
 <a id="shaders-dpid-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-finedehalo"></a>
 
@@ -326,21 +326,21 @@ Close-up of a drawn eye with bright halos. With **On** they are almost gone. **B
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-finedehalo-horizontal-radius-rx"></a>**Horizontal Radius (RX)** | Sets the horizontal neighborhood used to identify and reduce halos around edges. Larger values address wider halos and can affect a wider area of genuine detail. |
-| <a id="shaders-finedehalo-vertical-radius-ry"></a>**Vertical Radius (RY)** | Sets the vertical neighborhood used to identify and reduce halos around edges. Larger values address wider halos and can affect a wider area of genuine detail. |
-| <a id="shaders-finedehalo-strong-edge-low-thmi"></a>**Strong Edge Low (THMI)** | Lower threshold of the strong-edge mask. Values below this part of the transition are treated as weaker edges; the upper threshold completes the transition. |
-| <a id="shaders-finedehalo-strong-edge-high-thma"></a>**Strong Edge High (THMA)** | Upper threshold of the strong-edge mask. Together with Strong Edge Low it controls which edges receive strong-edge treatment. |
-| <a id="shaders-finedehalo-light-edge-low-thlimi"></a>**Light Edge Low (THLIMI)** | Lower threshold in the lighter-edge mask used to separate/protect edge structures during halo removal. It changes mask selection rather than globally increasing brightness. |
-| <a id="shaders-finedehalo-light-edge-high-thlima"></a>**Light Edge High (THLIMA)** | Upper threshold of the lighter-edge mask’s transition. Use it together with Light Edge Low; a reversed or collapsed interval is not a useful normal setup. |
-| <a id="shaders-finedehalo-dark-halo-strength-str-d"></a>**Dark Halo Strength (STR_D)** | Amount of correction for dark halos beside an edge. A dark halo is an unnaturally dark outline outside the original boundary. |
-| <a id="shaders-finedehalo-bright-halo-strength-str-b"></a>**Bright Halo Strength (STR_B)** | Amount of correction for bright halos. These can appear as light outlines after excessive sharpening or in already processed sources. |
-| <a id="shaders-finedehalo-low-sensitivity-sens-l"></a>**Low Sensitivity (SENS_L)** | Adjusts the shader’s low-side sensitivity in the edge/mask processing. This is a mask-shaping control, not a general sharpening strength. |
-| <a id="shaders-finedehalo-high-sensitivity-sens-h"></a>**High Sensitivity (SENS_H)** | Adjusts the high-side sensitivity of the edge/mask processing. It interacts with the mask thresholds, so its effect cannot be described as a fixed percentage of halo removal. |
-| <a id="shaders-finedehalo-debug-view-debug"></a>**Debug View (DEBUG)** | Replaces normal output with intermediate information: 0 is the picture; 1 shows the outside mask; 2 the shrink/smooth intermediate; 3 edge detection; 4 the strong mask. These are diagnostic images, not viewing modes. |
+| <a id="shaders-finedehalo-horizontal-radius-rx"></a>**Horizontal Radius (RX)** | Horizontal range for finding and reducing halos at edges. Larger handles wider halos, but can affect more real detail. |
+| <a id="shaders-finedehalo-vertical-radius-ry"></a>**Vertical Radius (RY)** | Vertical range for finding and reducing halos at edges. Larger handles wider halos, but can affect more real detail. |
+| <a id="shaders-finedehalo-strong-edge-low-thmi"></a>**Strong Edge Low (THMI)** | Lower threshold of the strong-edge mask. Edges below it count as weaker. The upper threshold ends the transition. |
+| <a id="shaders-finedehalo-strong-edge-high-thma"></a>**Strong Edge High (THMA)** | Upper threshold of the strong-edge mask. With Strong Edge Low it decides which edges count as strong. |
+| <a id="shaders-finedehalo-light-edge-low-thlimi"></a>**Light Edge Low (THLIMI)** | Lower threshold of the lighter-edge mask, which protects edge structures when halos are removed. It changes the mask, not the overall brightness. |
+| <a id="shaders-finedehalo-light-edge-high-thlima"></a>**Light Edge High (THLIMA)** | Upper threshold of the lighter-edge mask. Use it with Light Edge Low; the two should not be equal or reversed. |
+| <a id="shaders-finedehalo-dark-halo-strength-str-d"></a>**Dark Halo Strength (STR_D)** | Correction of dark halos beside an edge. A dark halo is an unnaturally dark outline outside the original edge. |
+| <a id="shaders-finedehalo-bright-halo-strength-str-b"></a>**Bright Halo Strength (STR_B)** | Correction of bright halos. These light outlines appear after too much sharpening or in already processed sources. |
+| <a id="shaders-finedehalo-low-sensitivity-sens-l"></a>**Low Sensitivity (SENS_L)** | Sensitivity at the low end of the edge and mask processing. It shapes the mask and is not a sharpening strength. |
+| <a id="shaders-finedehalo-high-sensitivity-sens-h"></a>**High Sensitivity (SENS_H)** | Sensitivity at the high end of the edge and mask processing. It interacts with the mask thresholds, so it is not a fixed percentage of halo removal. |
+| <a id="shaders-finedehalo-debug-view-debug"></a>**Debug View (DEBUG)** | Shows an intermediate step: 0 is the picture, 1 the outside mask, 2 the shrink/smooth step. 3 is edge detection, 4 the strong mask. For diagnostics, not for viewing. |
 
 <a id="shaders-finedehalo-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-fsrcnnx-2x"></a>
 
@@ -356,7 +356,7 @@ Close-up of lettering at double size. With **On** the edges are sharper.
 
 <a id="shaders-fsrcnnx-2x-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-guided-detail-enhance"></a>
 
@@ -372,15 +372,15 @@ Close-up of soft leaves. With **On** leaf veins and edges stand out more. **Stre
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-guided-detail-enhance-radius-rad"></a>**Radius (RAD)** | Sets the neighborhood of the guided-filter base. A wider base changes the scale of detail separated from it and increases the region considered. |
-| <a id="shaders-guided-detail-enhance-regularization-eps"></a>**Regularization (EPS)** | Controls how strongly the guided base follows local edges. A larger regularization makes the base smoother and less responsive to small variations, changing the extracted detail. |
-| <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**Subsampling (SUBSAM)** | Changes the subsampling used in the guided-filter computation. Higher values trade spatial precision for less work in parts of the calculation. |
-| <a id="shaders-guided-detail-enhance-strength-str"></a>**Strength (STR)** | Controls how much extracted detail is added back. Higher values can emphasize texture, noise and halos together. |
-| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**Halo Guard (HALO_GUARD)** | Limits the effect beside hard edges, so that flat areas next to them get no bright or dark halos. 1 is full protection and the default, 0 turns it off. |
+| <a id="shaders-guided-detail-enhance-radius-rad"></a>**Radius (RAD)** | Range of the base filter. Wider changes the size of the detail it extracts and looks at a larger area. |
+| <a id="shaders-guided-detail-enhance-regularization-eps"></a>**Regularization (EPS)** | How closely the base follows local edges. Higher makes it smoother and less sensitive to small variations, which changes the extracted detail. |
+| <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**Subsampling (SUBSAM)** | Higher calculates parts of the filter with fewer samples. That saves work, but is less precise. |
+| <a id="shaders-guided-detail-enhance-strength-str"></a>**Strength (STR)** | How much of the extracted detail is added back. Higher can emphasize texture, noise and halos together. |
+| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**Halo Guard (HALO_GUARD)** | Limits the effect beside hard edges. Flat areas next to them then get no bright or dark halos. 1 is full protection and the default, 0 turns it off. |
 
 <a id="shaders-guided-detail-enhance-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-hdeband"></a>
 
@@ -400,19 +400,19 @@ Dark evening sky, brightened here. With **On** the steps disappear.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-hdeband-s-s"></a>**S (S)** | Sets the spatial falloff of reference weights. Larger values reduce the contribution of distant samples more strongly. |
-| <a id="shaders-hdeband-si-si"></a>**SI (SI)** | Sets the intensity-difference falloff. Higher values are more selective about brightness similarity and reduce mixing between unlike samples. |
-| <a id="shaders-hdeband-sr-sr"></a>**SR (SR)** | Sets a floor for continuation of the directional search. Higher values allow the search to continue more readily beyond samples that fail the run test. |
-| <a id="shaders-hdeband-sw-sw"></a>**SW (SW)** | Sets the center/self sample’s weight. Higher values anchor the result more strongly to the original pixel, usually reducing how much surrounding samples can change it. |
-| <a id="shaders-hdeband-radius-radius"></a>**Radius (RADIUS)** | Controls how many outward search steps the shader can take. Sparsity changes the spacing of those steps, so this number is not by itself the maximum physical distance in pixels. |
-| <a id="shaders-hdeband-sparsity-sparsity"></a>**SPARSITY (SPARSITY)** | Controls gaps between successive reference positions. Larger values cover a wider area with the same number of search steps, rather than adding more densely spaced samples. |
-| <a id="shaders-hdeband-directions-directions"></a>**DIRECTIONS (DIRECTIONS)** | Selects how many search directions are used. The shader has up to eight cardinal/diagonal directions. |
-| <a id="shaders-hdeband-run-start-run-start"></a>**RUN START (RUN_START)** | **On** starts the search by assuming a smooth run. **Off** makes the shader establish it from the first samples. |
-| <a id="shaders-hdeband-tolerance-tolerance"></a>**TOLERANCE (TOLERANCE)** | Sets how much adjacent sample variation can still count as a flat run. A larger tolerance accepts more small variation, potentially treating texture or noise as part of a band. |
+| <a id="shaders-hdeband-s-s"></a>**S (S)** | How fast the weight falls with distance. Higher reduces the influence of distant samples more. |
+| <a id="shaders-hdeband-si-si"></a>**SI (SI)** | How fast the weight falls with brightness difference. Higher needs more similar brightness and mixes unlike samples less. |
+| <a id="shaders-hdeband-sr-sr"></a>**SR (SR)** | Lower limit for continuing the search in a direction. Higher continues more easily past samples that fail the run test. |
+| <a id="shaders-hdeband-sw-sw"></a>**SW (SW)** | Weight of the pixel itself. Higher stays closer to the original, so surrounding samples usually change it less. |
+| <a id="shaders-hdeband-radius-radius"></a>**Radius (RADIUS)** | How many steps the shader searches outward. Sparsity sets the step size, so this is not the maximum distance in pixels. |
+| <a id="shaders-hdeband-sparsity-sparsity"></a>**SPARSITY (SPARSITY)** | Gap between the search steps. Larger covers a wider area with the same number of steps, not more samples. |
+| <a id="shaders-hdeband-directions-directions"></a>**DIRECTIONS (DIRECTIONS)** | Number of search directions, up to eight (straight and diagonal). |
+| <a id="shaders-hdeband-run-start-run-start"></a>**RUN START (RUN_START)** | **On** assumes a smooth run at the start of the search. **Off** checks it from the first samples. |
+| <a id="shaders-hdeband-tolerance-tolerance"></a>**TOLERANCE (TOLERANCE)** | How much neighboring samples may vary and still count as a flat run. Larger accepts more small variation, but may take texture or noise for part of a band. |
 
 <a id="shaders-hdeband-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-krigbilateral"></a>
 
@@ -428,7 +428,7 @@ Red lettering, saved with coarse color as in most videos. With **On** the edges 
 
 <a id="shaders-krigbilateral-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-neo-f3kdb"></a>
 
@@ -448,19 +448,19 @@ Dark evening sky, brightened here. With **On** the steps disappear. The three th
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-neo-f3kdb-range-range"></a>**RANGE (RANGE)** | Sets the spatial reach of randomly chosen reference samples. Larger ranges can address broader band structures but may cross real image boundaries. |
-| <a id="shaders-neo-f3kdb-grain-grain"></a>**Grain (GRAIN)** | Adds synthetic grain as part of this shader. It can disguise remaining gradient steps, but it also changes a clean image and is not restored original film texture. |
-| <a id="shaders-neo-f3kdb-grad-grad"></a>**GRAD (GRAD)** | **On** adapts the thresholds to the local gradient. **Off** uses the configured thresholds directly. |
-| <a id="shaders-neo-f3kdb-average-threshold-thr-avg"></a>**Average Threshold (THR_AVG)** | Threshold for the difference between the center and the averaged references. Larger thresholds admit more differences, increasing correction and the risk of smoothing texture. |
-| <a id="shaders-neo-f3kdb-maximum-threshold-thr-max"></a>**Maximum Threshold (THR_MAX)** | Threshold involving the most different reference sample. It helps prevent a very different neighbor from contributing to the correction. |
-| <a id="shaders-neo-f3kdb-middle-threshold-thr-mid"></a>**Middle Threshold (THR_MID)** | Threshold for a paired-reference/second-difference test. It helps distinguish a smooth local relationship from a structure that should be preserved. |
-| <a id="shaders-neo-f3kdb-combined-threshold-thr-all"></a>**Combined Threshold (THR_ALL)** | **On** uses Average Threshold for the maximum and paired checks too. **Off** gives each check its own threshold. |
-| <a id="shaders-neo-f3kdb-ab-ab"></a>**AB (AB)** | Multiplier for the gradient-aware threshold boost. With gradient adaptation active, it changes how permissive the shader becomes where gradients meet its consistency test. |
-| <a id="shaders-neo-f3kdb-am-am"></a>**AM (AM)** | Tolerance used when comparing gradient directions for the adaptive boost. It is an internal normalized comparison, not an angle entered in degrees. |
+| <a id="shaders-neo-f3kdb-range-range"></a>**RANGE (RANGE)** | How far away the random reference samples can be. Larger handles wider bands, but may cross real edges in the picture. |
+| <a id="shaders-neo-f3kdb-grain-grain"></a>**Grain (GRAIN)** | Adds synthetic grain. It can hide remaining steps, but also changes a clean picture. It is not restored film texture. |
+| <a id="shaders-neo-f3kdb-grad-grad"></a>**GRAD (GRAD)** | **On** adapts the thresholds to the local gradient. **Off** uses the set thresholds directly. |
+| <a id="shaders-neo-f3kdb-average-threshold-thr-avg"></a>**Average Threshold (THR_AVG)** | Limit for the difference between the pixel and the average of its references. Larger corrects more, but risks smoothing texture. |
+| <a id="shaders-neo-f3kdb-maximum-threshold-thr-max"></a>**Maximum Threshold (THR_MAX)** | Limit for the most different reference sample. It keeps a very different neighbor out of the correction. |
+| <a id="shaders-neo-f3kdb-middle-threshold-thr-mid"></a>**Middle Threshold (THR_MID)** | Limit for a test that compares references in pairs (second difference). It helps tell a smooth gradient from structure that should stay. |
+| <a id="shaders-neo-f3kdb-combined-threshold-thr-all"></a>**Combined Threshold (THR_ALL)** | **On** also uses Average Threshold for the maximum and paired checks. **Off** gives each check its own threshold. |
+| <a id="shaders-neo-f3kdb-ab-ab"></a>**AB (AB)** | Only with GRAD on: how much the thresholds are raised where the gradients pass the consistency test. |
+| <a id="shaders-neo-f3kdb-am-am"></a>**AM (AM)** | Tolerance when comparing gradient directions for the adaptive boost. An internal normalized value, not an angle in degrees. |
 
 <a id="shaders-neo-f3kdb-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-nlmeans"></a>
 
@@ -480,7 +480,7 @@ Close-up of a picture with fine noise. With **On** the sky and the sign become s
 
 <a id="shaders-nlmeans-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-pixelclipper"></a>
 
@@ -498,13 +498,13 @@ Close-up of lettering enlarged with **lanczos**. With **On** the dark outlines d
 | --- | --- |
 | <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Image Sampling Mode (TAPS_scale)** | **Off** uses four samples to estimate image-edge limits. **On** uses twelve to cover a larger area at extra GPU cost. |
 | <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Chroma Sampling Mode (TAPS_cscale)** | **Off** uses four samples to estimate color-edge limits. **On** uses twelve and costs more GPU time. |
-| <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**Upscaling Limit (CLIP_scale)** | Controls the clipping correction for image enlargement. It constrains scaling overshoot relative to a sampled local neighborhood. |
-| <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**Chroma Limit (CLIP_cscale)** | Controls the clipping correction for chroma enlargement. It constrains scaling overshoot relative to a sampled local neighborhood. |
-| <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**Downscaling Limit (CLIP_dscale)** | Controls the clipping correction for image reduction. It constrains scaling overshoot relative to a sampled local neighborhood. |
+| <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**Upscaling Limit (CLIP_scale)** | Limits overshoot when enlarging the picture, compared with the neighboring pixels. |
+| <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**Chroma Limit (CLIP_cscale)** | Limits overshoot when enlarging chroma, compared with the neighboring pixels. |
+| <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**Downscaling Limit (CLIP_dscale)** | Limits overshoot when shrinking the picture, compared with the neighboring pixels. |
 
 <a id="shaders-pixelclipper-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-ravu-zoom-ar-r2"></a>
 
@@ -524,7 +524,7 @@ Upscales with edge protection. Check fine outlines for halos.
 
 <a id="shaders-ravu-zoom-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-ravu-zoom-ar-r3"></a>
 
@@ -538,7 +538,7 @@ Fine branches at double size. With **Off**, **ewa_lanczos** enlarges the picture
 
 <a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-ravu-zoom-r3"></a>
 
@@ -552,7 +552,7 @@ Fine branches at double size, without anti-ringing. With **On** the branches hav
 
 <a id="shaders-ravu-zoom-r3-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-ssimdownscaler"></a>
 
@@ -570,11 +570,11 @@ Close-up of lettering, scaled down. With **On** the contrast at the edges is hig
 | --- | --- |
 | <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**Oversharp (THR)** | Adjusts the oversharpening-related term in the structural correction and the threshold used by its debug view. It is not a generic noise threshold. |
 | <a id="shaders-ssimdownscaler-anti-ringing-ar"></a><a id="shaders-ssimdownscaler-ar"></a>**Anti-Ringing (AR)** | **Off (default).** On limits halos at hard edges and costs more GPU. The strength follows [Global Anti-Ringing](Scaling.md#scaling-filters-global-anti-ringing). |
-| <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Debug View (DEBUG)** | **On** shows the correction in red and blue for diagnostics. **Off** shows the normally scaled video. |
+| <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Debug View (DEBUG)** | **On** shows the correction in red and blue, for diagnostics. **Off** shows the normally scaled video. |
 
 <a id="shaders-ssimdownscaler-chain-position"></a>
 
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+The [chain order](#shaders-chain-controls-automatic-order) sets when the shader runs within its stage.
 
 <a id="shaders-shader-list-and-custom-files"></a>
 
@@ -586,9 +586,9 @@ Switch shaders on and off in the list. **All Off** helps you compare. **Reset Sh
 
 ## Adding your own shaders
 
-Place mpv-compatible **.glsl** or **.hook** files in **shaders\Custom** beside FrankyRenderer.ax. For packs with an **input.conf**, unpack the whole archive and keep its folder structure. The renderer shows the available parameters. The shader must support the current video and processing stage.
+Place mpv-compatible **.glsl** or **.hook** files in **shaders\Custom** beside FrankyRenderer.ax. Unpack packs with an **input.conf** completely and keep their folder structure. The renderer shows the available parameters. The shader must support the current video and processing stage.
 
-Bundled shaders are in **shaders\PlayKit**. Removing a file from that folder removes it from the list. A package update can restore bundled files.
+Bundled shaders are in **shaders\PlayKit**. Delete a file there and it leaves the list. A package update can bring it back.
 
 ---
 

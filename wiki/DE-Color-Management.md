@@ -52,7 +52,7 @@ So viel von BT.2020 decken die kleineren Farbräume ab.
 
 ![Berechnete dunkle Töne mit BT.1886 bei drei Bildschirmkontrasten: Je kleiner der Kontrast, desto stärker werden dunkle Stellen aufgehellt, damit Details sichtbar bleiben](images/display-contrast-719x260.webp)
 
-Berechnete dunkle Töne mit BT.1886 bei drei Bildschirmkontrasten: Je kleiner der Kontrast, desto stärker werden dunkle Stellen aufgehellt, damit Details sichtbar bleiben.
+Berechnete dunkle Töne mit BT.1886 bei drei Bildschirmkontrasten. Je kleiner der Kontrast, desto stärker werden dunkle Stellen aufgehellt. So bleiben Details sichtbar.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -66,12 +66,12 @@ Berechnete dunkle Töne mit BT.1886 bei drei Bildschirmkontrasten: Je kleiner de
 
 ## ICC-Profil
 
-Ein ICC-Profil beschreibt die Farbwiedergabe des Displays. Wenn mehrere aktive Korrekturen dieselbe Abweichung beheben, kann die Wirkung zu stark ausfallen.
+Ein ICC-Profil beschreibt die Farbwiedergabe des Displays. Beheben mehrere aktive Korrekturen dieselbe Abweichung, kann die Wirkung zu stark ausfallen.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="color-management-icc-profile-icc-profile-file"></a>**ICC-Profildatei** | Vor dem Aktivieren der ICC-Korrektur das ICC- oder ICM-Farbprofil des Bildschirms auswählen. |
-| <a id="color-management-icc-profile-enable-icc-profile"></a>**ICC-Profil aktivieren** | Bei **Ein** korrigiert ein gültiges ICC-Profil die Farben bei SDR-Ausgabe. Bei **Aus** läuft die Ausgabe ohne diese ICC-Korrektur. |
+| <a id="color-management-icc-profile-icc-profile-file"></a>**ICC-Profildatei** | Das ICC- oder ICM-Farbprofil des Bildschirms. Wähle es, bevor du die ICC-Korrektur aktivierst. |
+| <a id="color-management-icc-profile-enable-icc-profile"></a>**ICC-Profil aktivieren** | **Ein** korrigiert die Farben bei SDR-Ausgabe mit einem gültigen ICC-Profil. **Aus** lässt diese Korrektur weg. |
 | <a id="color-management-icc-profile-icc-rendering-intent"></a>**ICC-Wiedergabeabsicht** | Legt fest, wie das ICC-Profil Farben in den Farbumfang des Bildschirms überführt. |
 
 <a id="color-management-3d-lut"></a>
@@ -86,9 +86,9 @@ Beispiel für eine 3D-LUT, die helle Stellen wärmer macht.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="color-management-3d-lut-lut-file"></a>**LUT-Datei** | Vor dem Aktivieren der LUT-Verarbeitung eine 3D-LUT-Datei im Format .cube auswählen. |
-| <a id="color-management-3d-lut-enable-3d-lut"></a>**3D-LUT aktivieren** | Bei **Ein** wirkt die 3D-LUT an der Stelle, die der LUT-Typ festlegt. Bei **Aus** bleibt die 3D-LUT wirkungslos. |
-| <a id="color-management-3d-lut-lut-from-video-folder"></a>**LUT aus dem Videoordner** | Bei **Ein** sucht FrankyRenderer neben dem Video zuerst eine gleichnamige .cube-Datei, sonst eine einzelne .cube-Datei im Ordner. Bei **Aus** oder ohne eindeutigen Treffer gilt die gewählte LUT-Datei. **3D-LUT aktivieren** muss eingeschaltet sein. |
+| <a id="color-management-3d-lut-lut-file"></a>**LUT-Datei** | Eine 3D-LUT-Datei im Format .cube. Wähle sie, bevor du die LUT-Verarbeitung aktivierst. |
+| <a id="color-management-3d-lut-enable-3d-lut"></a>**3D-LUT aktivieren** | **Ein** wendet die 3D-LUT an der Stelle an, die der LUT-Typ festlegt. **Aus** überspringt sie. |
+| <a id="color-management-3d-lut-lut-from-video-folder"></a>**LUT aus dem Videoordner** | **Ein** sucht neben dem Video zuerst eine gleichnamige .cube-Datei, sonst eine einzelne im Ordner. Bei **Aus** oder ohne eindeutigen Treffer gilt die gewählte LUT-Datei. **3D-LUT aktivieren** muss eingeschaltet sein. |
 | <a id="color-management-3d-lut-lut-type"></a>**LUT-Typ** | Standard behält die SDR-Kalibrier-LUT. Normalisiert nutzt lineares RGB; Konvertierung ersetzt Farbumrechnung, Tone Mapping und ICC. Muss zur LUT passen. |
 
 <a id="color-management-hdr-3d-lut"></a>
@@ -100,7 +100,7 @@ Diese LUT gilt, wenn FrankyRenderer HDR ausgibt, zum Beispiel zum Kalibrieren ei
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="color-management-hdr-3d-lut-hdr-lut-file"></a>**HDR-LUT-Datei** | Wählt eine 3D-LUT im Format .cube für die HDR-Ausgabe. Sie muss für ein PQ-BT.2020-Signal gemacht sein; eine LUT für SDR passt hier nicht. |
-| <a id="color-management-hdr-3d-lut-enable-hdr-3d-lut"></a>**HDR-3D-LUT aktivieren** | Für Windows-HDR-Ausgabe: Bei **Ein** wirkt die HDR-LUT auf das fertige PQ-BT.2020-Signal. Auf SDR-Ausgabe hat sie keinen Einfluss. Für SDR ist die [3D-LUT](#color-management-3d-lut) oben zuständig. |
+| <a id="color-management-hdr-3d-lut-enable-hdr-3d-lut"></a>**HDR-3D-LUT aktivieren** | Für Windows-HDR-Ausgabe. **Ein** wendet die HDR-LUT auf das fertige PQ-BT.2020-Signal an. SDR-Ausgabe ändert sie nicht, dafür ist die [3D-LUT](#color-management-3d-lut) oben zuständig. |
 
 ---
 

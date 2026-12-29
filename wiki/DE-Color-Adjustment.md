@@ -41,7 +41,7 @@ Achte bei Helligkeit und Kontrast auf Details in Schwarz und Weiß. Für getrenn
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="color-adjustment-picture-controls-enable-color-adjustment"></a>**Farbanpassung aktivieren** | Bei **Ein** wirken die Bildregler unten. Bei **Aus** überspringt der Renderer diese Helligkeits- und Farbkorrekturen. |
+| <a id="color-adjustment-picture-controls-enable-color-adjustment"></a>**Farbanpassung aktivieren** | **Ein** aktiviert die Bildregler unten. **Aus** überspringt diese Helligkeits- und Farbkorrekturen. |
 | <a id="color-adjustment-picture-controls-brightness"></a>**Helligkeit** | Verschiebt die Bildhelligkeit. 0 erhält den ursprünglichen Pegel. |
 | <a id="color-adjustment-picture-controls-contrast"></a>**Kontrast** | Mehr Kontrast spreizt dunkle und helle Töne. Zu viel kann Details in dunkler Kleidung oder hellen Wolken verschwinden lassen. |
 | <a id="color-adjustment-picture-controls-saturation"></a>**Sättigung** | Skaliert die Farbintensität. 0 entfernt die Farbe, 1 erhält die ursprüngliche Sättigung. |

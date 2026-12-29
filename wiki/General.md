@@ -43,9 +43,9 @@ With the wrong RGB range, black looks gray (left) or dark and bright details dis
 | Setting | What it does |
 | --- | --- |
 | <a id="general-output-output-texture-format"></a>**Output Texture Format** | Precision of the finished picture that goes to the display. **Auto (Display)** is recommended. See [Which output format should I choose?](#choosing-output-format) |
-| <a id="general-output-rgb-output-levels"></a>**RGB Output Levels** | Sets the relationship between black, white and the numerical RGB signal range. PC Levels uses the full RGB range; TV Levels reserves the end regions. |
-| <a id="general-output-dither-target-bit-depth"></a>**Dither Target Bit Depth** | Tells [dithering](Processing.md#processing-dithering) how many levels the display shows. **Auto (Output Texture)** follows the output format and is recommended. Set **8 Bit** or **10 Bit** only when the display connection uses a different depth than the output format. **4–6 Bit** make the dithering clearly visible, only for comparisons. **12 Bit** and **16 Bit** practically turn dithering off on normal displays. |
-| <a id="general-output-cpu-queue"></a><a id="general-output-max-frames-in-flight"></a>**CPU Queue** | Decoded pictures kept ready (1–32, default 16). More smooths over short decoder hiccups, for example 4K HEVC on a busy CPU, but uses more memory. Keep the default unless you have a reason. |
+| <a id="general-output-rgb-output-levels"></a>**RGB Output Levels** | Sets how black and white map to the RGB signal range. PC Levels uses the full range, TV Levels keeps the ends free. |
+| <a id="general-output-dither-target-bit-depth"></a>**Dither Target Bit Depth** | Tells [dithering](Processing.md#processing-dithering) how many levels the display shows. **Auto (Output Texture)** follows the output format and is recommended. Set **8 Bit** or **10 Bit** only when the display connection uses a different depth. **4–6 Bit** make the dithering clearly visible, only for comparisons. **12 Bit** and **16 Bit** practically turn it off on normal displays. |
+| <a id="general-output-cpu-queue"></a><a id="general-output-max-frames-in-flight"></a>**CPU Queue** | Decoded pictures kept ready (1–32, default 16). More smooths over short decoder hiccups, such as 4K HEVC on a busy CPU, but uses more memory. Keep the default unless you have a reason. |
 | <a id="general-output-gpu-queue"></a>**GPU Queue** | Pictures that Smooth Motion uploads to the GPU ahead (2–16, default 8). More absorbs upload peaks but uses more video memory. On GPUs with little video memory, such as integrated graphics, try 4. |
 
 <a id="choosing-output-format"></a>
@@ -77,9 +77,9 @@ The image analysis with an HDR sunset. Blue is before tone mapping, yellow after
 
 | Setting | What it does |
 | --- | --- |
-| <a id="general-image-analysis-image-analysis"></a>**Image Analysis** | **On** shows analysis overlays such as a waveform, histogram or false color over the video. **Off** hides the analysis overlay. |
+| <a id="general-image-analysis-image-analysis"></a>**Image Analysis** | **On** shows overlays such as a waveform, histogram or false color over the video. **Off** hides them. |
 | <a id="general-image-analysis-statistics-over-top-bar"></a>**Statistics Over Top Bar** | Ctrl+J may start in the black bar above the picture, at the top of the window. Off by default, so the statistics start inside the picture. |
-| <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistics Over Bottom Bar** | Ctrl+J may reach down over the black bar below the picture. On by default. Off keeps the statistics inside the picture; with many rows the text then gets smaller on wide movies. The text size is automatic. |
+| <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistics Over Bottom Bar** | Ctrl+J may reach over the black bar below the picture. On by default. Off keeps the statistics inside the picture. With many rows the text then gets smaller on wide movies. The text size is automatic. |
 
 <a id="general-display-mode"></a>
 
@@ -97,9 +97,9 @@ Which refresh rate fits which video. Green: every frame stays equally long. Red:
 
 | Setting | What it does |
 | --- | --- |
-| <a id="general-display-mode-switch-display-mode-in-fullscreen"></a>**Switch Display Mode in Fullscreen** | **On** uses a suitable mode from Allowed Modes in fullscreen and restores the previous mode afterwards. **Off** keeps the current display mode. |
-| <a id="general-display-mode-allowed-modes"></a>**Allowed Modes** | Lists the display modes that automatic fullscreen switching may select. Examples are 2160p23, 2160p24, 2160p50 and 2160p60; use the resolution appropriate for your display. |
-| <a id="general-display-mode-pause-after-switching-seconds"></a>**Pause After Switching (seconds)** | Allows the display time to resynchronise after a fullscreen mode change before playback continues. |
+| <a id="general-display-mode-switch-display-mode-in-fullscreen"></a>**Switch Display Mode in Fullscreen** | **On** uses a suitable mode from Allowed Modes in fullscreen and restores the previous one afterwards. **Off** keeps the current display mode. |
+| <a id="general-display-mode-allowed-modes"></a>**Allowed Modes** | Display modes that switching in fullscreen may use, such as 2160p23, 2160p24, 2160p50 and 2160p60. Use the resolution of your display. |
+| <a id="general-display-mode-pause-after-switching-seconds"></a>**Pause After Switching (seconds)** | Gives the display time to resynchronise after a mode change before playback continues. |
 
 <a id="general-diagnostics"></a>
 
@@ -107,8 +107,8 @@ Which refresh rate fits which video. Green: every frame stays equally long. Red:
 
 | Setting | What it does |
 | --- | --- |
-| <a id="general-diagnostics-diagnostic-log"></a>**Diagnostic Log** | **On** logs the next player start for troubleshooting, then resets to Off. **Off** leaves the next player start unlogged. |
-| <a id="general-diagnostics-save-report"></a>**Save Report** | Saves a diagnostic text report on the desktop. It combines renderer settings, system/player information and the available session log. |
+| <a id="general-diagnostics-diagnostic-log"></a>**Diagnostic Log** | **On** logs the next player start for troubleshooting, then turns itself off. **Off** logs nothing. |
+| <a id="general-diagnostics-save-report"></a>**Save Report** | Saves a text report on the desktop. It holds renderer settings, system and player information and the session log, if there is one. |
 
 <a id="general-background-transparency"></a>
 
@@ -128,20 +128,20 @@ Which refresh rate fits which video. Green: every frame stays equally long. Red:
 
 | Setting | What it does |
 | --- | --- |
-| <a id="general-background-transparency-background-red"></a>**Background Red** | Sets the red component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. |
-| <a id="general-background-transparency-background-green"></a>**Background Green** | Sets the green component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. |
-| <a id="general-background-transparency-background-blue"></a>**Background Blue** | Sets the blue component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. |
-| <a id="general-background-transparency-background-transparency"></a>**Background Transparency** | Sets the alpha/transparency of the rendered background. Zero is opaque and one is fully transparent. |
-| <a id="general-background-transparency-corner-rounding"></a>**Corner Rounding** | Rounds the corners of the rendered image. Increasing the value removes a larger curved area at each corner and exposes the background or transparent region there. |
+| <a id="general-background-transparency-background-red"></a>**Background Red** | Red part of the background, from 0 to 1. The background shows in uncovered areas and behind transparent pixels. |
+| <a id="general-background-transparency-background-green"></a>**Background Green** | Green part of the background, from 0 to 1. The background shows in uncovered areas and behind transparent pixels. |
+| <a id="general-background-transparency-background-blue"></a>**Background Blue** | Blue part of the background, from 0 to 1. The background shows in uncovered areas and behind transparent pixels. |
+| <a id="general-background-transparency-background-transparency"></a>**Background Transparency** | Transparency of the background. 0 is opaque, 1 is fully transparent. |
+| <a id="general-background-transparency-corner-rounding"></a>**Corner Rounding** | Rounds the corners of the picture. Higher cuts off more of each corner and shows the background or transparent area there. |
 | <a id="general-background-transparency-skip-target-clearing"></a>**Skip Target Clearing** | **Off (default)** clears the background around the video. **On** skips clearing, so old pixels can remain around the edges. |
 | <a id="general-background-transparency-blend-against-tiles"></a>**Blend Against Tiles** | **On** shows a checkerboard behind transparent parts of the picture. **Off (default)** uses the normal background. |
-| <a id="general-background-transparency-light-tile-red"></a>**Light Tile Red** | Sets the red channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
-| <a id="general-background-transparency-light-tile-green"></a>**Light Tile Green** | Sets the green channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
-| <a id="general-background-transparency-light-tile-blue"></a>**Light Tile Blue** | Sets the blue channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
-| <a id="general-background-transparency-dark-tile-red"></a>**Dark Tile Red** | Sets the red channel of the dark squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
-| <a id="general-background-transparency-dark-tile-green"></a>**Dark Tile Green** | Sets the green channel of the dark squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
-| <a id="general-background-transparency-dark-tile-blue"></a>**Dark Tile Blue** | Sets the blue channel of the dark squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
-| <a id="general-background-transparency-tile-size-pixels"></a>**Tile Size (pixels)** | Sets the size/repeat scale of the transparency checkerboard in output pixels. Smaller values create a fine pattern; larger values create larger squares. |
+| <a id="general-background-transparency-light-tile-red"></a>**Light Tile Red** | Red part of the light tiles in the checkerboard, from 0 to 1. |
+| <a id="general-background-transparency-light-tile-green"></a>**Light Tile Green** | Green part of the light tiles in the checkerboard, from 0 to 1. |
+| <a id="general-background-transparency-light-tile-blue"></a>**Light Tile Blue** | Blue part of the light tiles in the checkerboard, from 0 to 1. |
+| <a id="general-background-transparency-dark-tile-red"></a>**Dark Tile Red** | Red part of the dark tiles in the checkerboard, from 0 to 1. |
+| <a id="general-background-transparency-dark-tile-green"></a>**Dark Tile Green** | Green part of the dark tiles in the checkerboard, from 0 to 1. |
+| <a id="general-background-transparency-dark-tile-blue"></a>**Dark Tile Blue** | Blue part of the dark tiles in the checkerboard, from 0 to 1. |
+| <a id="general-background-transparency-tile-size-pixels"></a>**Tile Size (pixels)** | Size of the checkerboard tiles in output pixels. Smaller gives a finer pattern, larger bigger squares. |
 
 <a id="general-themes"></a>
 

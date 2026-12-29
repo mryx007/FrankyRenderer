@@ -17,18 +17,18 @@ Examples from everyday viewing.
 
 ## Finding settings in the current menu
 
-The pages are **General, Processing, Scaling, Color, HDR, Shaders, Profiles and Shortcuts**. Open them with the icons on the left or the page menu in the title. The icon bar can be hidden under General > Appearance. The old separate Black Bars / Zoom category is now under Processing. Color combines Picture Controls and Calibration; HDR's zone adjustments are under Tone Controls. Existing Wiki page URLs are retained for those topics.
+The pages are **General, Processing, Scaling, Color, HDR, Shaders, Profiles and Shortcuts**. Open them with the icons on the left or the page menu in the title. You can hide the icon bar under General > Appearance. Black Bars / Zoom, once a page of its own, is now under Processing. Color holds Picture Controls and Calibration. HDR adjustments by brightness range are under Tone Controls. The Wiki page addresses for these topics stay the same.
 
-- **Search settings** filters settings by text. Clear the search to return to the normal page/tab view; Ctrl+F focuses search.
-- **Number fields:** type a value or use the minus/plus buttons. Enter, Tab or leaving the field applies it; Escape restores the value being edited. Decimal settings can accept fractional values. The range appears beside the setting name; the centre of the page is not a percentage position.
-- **Reset controls:** the circular arrow restores one setting. Reset Page affects the current page. On Main, Reset All restores the selected display's settings; in a profile it returns that profile to neutral settings. Reset Shader restores the selected shader's parameters. Check the confirmation before a broad reset.
-- **Quality:** Fast, Default and High Quality are starting points. Measure this PC tests the current display/GPU workload, including active shaders, sharpening and Smooth Motion. Measured identifies a measured selection; changing a setting makes it Custom. Custom retains your own settings while trying presets.
+- **Search settings** filters settings by text. Ctrl+F jumps to it. Clear the search to return to the normal view.
+- **Number fields:** type a value or use minus and plus. Enter, Tab or leaving the field applies it, Escape restores the old value. Decimal settings accept fractions. The allowed range is beside the setting name; the centre is not a percentage.
+- **Reset controls:** the round arrow resets one setting, Reset Page the current page. Reset All resets the selected display on Main; in a profile it returns that profile to neutral settings. Reset Shader resets the selected shader's parameters. Read the confirmation before a broad reset.
+- **Quality:** Fast, Default and High Quality are starting points. Measure this PC tests the load on your display and GPU, with active shaders, sharpening and Smooth Motion. Measured marks a choice made that way. Changing a setting makes it Custom. Custom keeps your own settings while you try presets.
 - **Profile:** the selector beside Quality chooses the settings you edit. Main holds the selected display's normal settings; see [Profiles](Profiles.md).
-- **Appearance and language:** General > Appearance changes the settings window's theme, accent, own colors, language and sidebar. Remember Last Page also restores the last tab and scroll position. These preferences do not grade the video.
-- **Live preview:** the player remains usable while the menu is open. OK accepts renderer changes; Cancel restores the original settings and profile edits. The menu closes when another file is opened or the player closes.
-- **Window size:** the menu can be resized and retains its chosen size. The search and reset controls stay in the top area.
-- **Import / Export:** a Settings.ini backup includes display settings, content profiles and Custom quality. Import replaces the current settings. Keep external files separately. See [settings backup and restore](Profiles.md#settings-backup-and-restore).
-- **Unavailable controls** need the relevant switch, filter or processing route. For Custom Filters choose the **Role** first; only that role's settings are shown.
+- **Appearance and language:** General > Appearance sets the menu's theme, accent, own colors, language and sidebar. Remember Last Page also restores the last tab and scroll position. None of this changes the video.
+- **Live preview:** you can use the player while the menu is open. OK keeps the changes, Cancel restores the original settings and profiles. The menu closes when another file opens or the player closes.
+- **Window size:** you can resize the menu and it remembers its size. Search and reset stay at the top.
+- **Import / Export:** a Settings.ini backup holds display settings, content profiles and Custom quality. Import replaces the current settings. Keep external files separately. See [settings backup and restore](Profiles.md#settings-backup-and-restore).
+- **Unavailable controls** need another switch, filter or processing route. For Custom Filters, choose the **Role** first; only its settings are shown.
 
 ## Current page map
 

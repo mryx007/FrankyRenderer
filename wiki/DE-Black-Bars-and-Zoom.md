@@ -70,20 +70,20 @@ So viel vom Bild fehlt, wenn es einen 16:9-Bildschirm ausfüllt. Bei 1,85:1 merk
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>**Vertikale Bildposition** | Richtet das Bild oben oder unten aus. Mit „Eingebrannte Untertitel schützen“ bleiben Untertitel in den Balken sichtbar. |
-| <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>**Im Video enthaltene schwarze Balken erkennen** | Bei **Ein** sucht der Renderer nach Balken im Videobild. Bei **Aus** bleibt die automatische Balkenerkennung aus. |
-| <a id="black-bars-zoom-detection-zoom-crop-black-bars"></a>**Schwarze Balken abschneiden** | Bei **Ein** schneidet der Renderer erkannte Balken ab. Bei **Aus** dient die Erkennung nur zur Bestimmung des Bildbereichs. Die automatische Beschneidung braucht die Balkenerkennung. |
+| <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>**Im Video enthaltene schwarze Balken erkennen** | **Ein** sucht nach Balken im Videobild. **Aus** sucht nicht. |
+| <a id="black-bars-zoom-detection-zoom-crop-black-bars"></a>**Schwarze Balken abschneiden** | **Ein** schneidet erkannte Balken ab. Dafür muss die Balkenerkennung an sein. **Aus** bestimmt nur den Bildbereich. |
 | <a id="black-bars-zoom-detection-zoom-follow-changing-black-bars"></a><a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**Wechselnden schwarzen Balken folgen** | **Ein** schneidet neu zu, wenn während des Videos wieder Balken erscheinen, etwa in IMAX-Filmen oder Zwischensequenzen. **Aus (Standard)** macht den Ausschnitt nach dem Start nie wieder enger. |
-| <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**Eingebrannte Untertitel schützen** | Bei **Ein** kann der Renderer erkannte eingebrannte Untertitel aus ausgeblendeten Balken wieder anzeigen. Bei **Aus** wird ausgeblendeter Text in diesen Balken nicht wieder eingeblendet. |
-| <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**Zoommodus** | **Einpassen** erhält den gesamten aktiven Inhalt. **Ausfüllen** bedeckt die Ausgabefläche und kann Bildinhalte abschneiden. **Nur kleine Balken füllen** füllt nur, wenn dabei höchstens etwa 5 % verloren gehen, sonst wirkt es wie **Einpassen**. Das Bild wird nie verzerrt. |
+| <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**Eingebrannte Untertitel schützen** | **Ein** kann erkannte eingebrannte Untertitel aus ausgeblendeten Balken wieder anzeigen. **Aus** lässt sie ausgeblendet. |
+| <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**Zoommodus** | **Einpassen** zeigt das ganze Bild. **Ausfüllen** füllt die Ausgabefläche und kann Bildinhalte abschneiden. **Nur kleine Balken füllen** füllt nur, wenn höchstens etwa 5 % verloren gehen, sonst wirkt es wie **Einpassen**. Das Bild wird nie verzerrt. |
 | <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**Schwarzschwelle** | Höher erkennt auch dunkelgraue Balken, kann aber dunkle Bildteile für Balken halten. |
-| <a id="black-bars-zoom-detection-zoom-anamorphic-lens"></a>**Anamorphot-Linse** | **Ein** staucht das Bild im Vollbild seitlich, damit es durch die Linse wieder richtig aussieht. Schwarze Balken werden dabei abgeschnitten, auch wenn **Schwarze Balken abschneiden** aus ist. Im Fenster bleibt das Bild normal. **Aus (Standard)** ist richtig, wenn du keine solche Linse hast. |
+| <a id="black-bars-zoom-detection-zoom-anamorphic-lens"></a>**Anamorphot-Linse** | **Ein** staucht das Bild im Vollbild seitlich, damit es durch die Linse wieder richtig aussieht. Schwarze Balken werden dabei abgeschnitten, auch wenn **Schwarze Balken abschneiden** aus ist. Im Fenster bleibt das Bild normal. Ohne solche Linse ist **Aus (Standard)** richtig. |
 | <a id="black-bars-zoom-detection-zoom-lens-factor"></a>**Linsenfaktor** | Wie stark die Linse das Bild verbreitert. Der Wert steht meist in den Daten der Linse, üblich ist 1,33. Sind Kreise auf der Leinwand zu breit, erhöhe ihn etwas. Sind sie zu schmal, senke ihn. |
 
 <a id="black-bars-zoom-detection-and-changing-aspect-ratios"></a>
 
 ## Erkennung bei wechselnden Bildformaten
 
-Die Erkennung prüft Balken im Video selbst. Sie misst am Anfang und kann den Ausschnitt in den ersten 30 Sekunden noch korrigieren. Danach öffnet er sich nur noch, wenn mehr Bild erscheint. Dunkle Szenen lösen so keine Sprünge aus. Mit **Wechselnden schwarzen Balken folgen** schneidet sie auch neu zu, wenn die Balken zurückkommen.
+Die Erkennung misst die Balken im Video am Anfang und kann den Ausschnitt in den ersten 30 Sekunden noch korrigieren. Danach öffnet er sich nur noch, wenn mehr Bild erscheint. So lösen dunkle Szenen keine Sprünge aus. Mit **Wechselnden schwarzen Balken folgen** schneidet sie auch neu zu, wenn die Balken zurückkommen.
 
 Bei einem Breitbildfilm auf 16:9 behält **Einpassen** das ganze Bild. **Ausfüllen** kann links und rechts etwas abschneiden. Der Untertitelschutz kann erkannten Text am Bildschirmrand wieder einblenden. Separate Untertitelspuren laufen über den Player.
 

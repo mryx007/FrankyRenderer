@@ -54,7 +54,7 @@ Dark evening sky, brightened here so that you can see the steps. With **On** the
 | Setting | What it does |
 | --- | --- |
 | <a id="processing-debanding-debanding"></a>**Debanding** | **On** smooths visible steps in gradients such as skies. Strong settings can soften texture. **Off** skips this smoothing. |
-| <a id="processing-debanding-iterations"></a>**Iterations** | Controls how many debanding passes are used. Additional passes can attack stronger or broader contouring, but increase processing work and can soften small details. |
+| <a id="processing-debanding-iterations"></a>**Iterations** | Number of debanding passes. More handle stronger or wider steps, but cost more and can soften small details. |
 | <a id="processing-debanding-threshold"></a>**Threshold** | Raise it to smooth stronger gradient steps. Too high can blur real color boundaries or fine textures. |
 | <a id="processing-debanding-radius"></a>**Radius** | Raise it to include more distant pixels. This can smooth wider bands and soften fine structures. |
 | <a id="processing-debanding-grain"></a>**Grain** | Adds noise after smoothing to mask remaining steps. Higher values make the grain more visible. |
@@ -70,7 +70,7 @@ Close-up of a slightly soft picture. **On** here with strength 1.
 | Setting | What it does |
 | --- | --- |
 | <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**Enhance Edges and Details** | **On** makes edges and details clearer. Too much strength can emphasize noise and halos. **Off** skips this sharpening step. |
-| <a id="processing-adaptive-sharpen-strength"></a>**Strength** | Sets the amount of built-in adaptive sharpening. Zero removes the sharpening effect. |
+| <a id="processing-adaptive-sharpen-strength"></a>**Strength** | Strength of the built-in adaptive sharpening. 0 has no effect. |
 
 <a id="processing-deinterlacing"></a>
 
@@ -87,7 +87,7 @@ Diagram: a ball moves to the right. With the wrong **Field Order** it keeps jump
 | Setting | What it does |
 | --- | --- |
 | <a id="processing-deinterlacing-algorithm"></a>**Algorithm** | Bwdif and Yadif turn interlaced fields into complete frames. Try Bwdif when movement in old TV recordings shows comb-like edges. Off skips this processing. |
-| <a id="processing-deinterlacing-field-order"></a>**Field Order** | Determines which field is shown first. **Auto (Source Flags)** is recommended: it reads the source's flags and checks them against the picture. Ctrl+J shows **(detected)** when the picture decided. **Top Field First** and **Bottom Field First** force an order. Only set one when motion still jitters back and forth with Auto. |
+| <a id="processing-deinterlacing-field-order"></a>**Field Order** | Which field comes first. **Auto (Source Flags)** is recommended: it reads the source's flags and checks them against the picture. Ctrl+J shows **(detected)** when the picture decided. **Top Field First** and **Bottom Field First** force an order. Only needed when motion still jitters back and forth with Auto. |
 
 <a id="processing-dithering"></a>
 

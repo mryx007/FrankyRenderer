@@ -78,7 +78,7 @@ The laptop screen is often connected to the integrated GPU. Every picture is the
 
 ## Stutter and drops
 
-1. Open Ctrl+J. Rising **Drops** mean pictures come too late. If **Render** is close to or above the time per frame (16.7 ms at 60 Hz), the GPU is too slow for the settings.
+1. Open Ctrl+J. Rising **Drops** mean pictures come too late. Compare **Render** with the time per frame (16.7 ms at 60 Hz). If it is close to or above that, the GPU is too slow for the settings.
 2. Set **Quality** to **Fast** or turn shaders off. If that helps, lower the expensive settings one by one, such as shaders, upscaler or error diffusion.
 3. Set the [NVIDIA power mode](#troubleshooting-nvidia-player) and, on a laptop, the [GPU choice](#troubleshooting-hybrid-laptop).
 4. Test in fullscreen. In a window, Windows composes the desktop first and can repeat single refreshes.
@@ -90,7 +90,7 @@ The laptop screen is often connected to the integrated GPU. Every picture is the
 ## Black picture
 
 1. **Black from the start:** play another file. If only one file is black, the decoder or the file is the cause. In LAV Video, test another hardware decoder or **None** (software).
-2. **Black only in fullscreen or after switching modes:** set **Switch Windows HDR** to **Do Not Change**, turn **Switch Display Mode in Fullscreen** off and test again.
+2. **Black only in fullscreen or after switching modes:** set **Switch Windows HDR** to **Do Not Change**. Turn **Switch Display Mode in Fullscreen** off and test again.
 3. **Black after seeking:** test the same seek without other filters (see the next section).
 4. If nothing helps, save a [diagnostic report](#troubleshooting-report).
 
@@ -98,9 +98,9 @@ The laptop screen is often connected to the integrated GPU. Every picture is the
 
 ## Short black flash when the player bar or playlist appears
 
-In fullscreen the screen goes black for a moment, like a signal resync, when the playlist or seek bar appears or hides, or when the mouse moves to another monitor. madVR shows the same.
+In fullscreen the screen goes black for a moment, like a signal resync. It happens when the playlist or seek bar appears or hides, or when the mouse moves to another monitor. madVR shows the same.
 
-In fullscreen, Windows sends the video directly to the display. When a control appears, Windows composes the picture itself instead. If G-SYNC is set to **Fixed Refresh Rate** in the NVIDIA driver, the screen can go black for a moment during this switch. This can happen with any player. No renderer setting changes it.
+In fullscreen, Windows sends the video directly to the display. When a control appears, Windows composes the picture itself. If G-SYNC is set to **Fixed Refresh Rate** in the NVIDIA driver, the screen can go black for a moment during this switch. This can happen with any player. No renderer setting changes it.
 
 **Fix for NVIDIA:** set G-SYNC to **Force Off**. You need [NVIDIA Profile Inspector](https://github.com/Orbmu2k/nvidiaProfileInspector/releases) for this.
 
@@ -133,7 +133,7 @@ reg delete "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOve
 
 ## Jumps when seeking, or problems with other filters
 
-Filters between the decoder and the renderer can change size, format or timing: subtitle filters such as DirectVobSub or xy-VSFilter, ffdshow, or AviSynth and VapourSynth scripts.
+Filters between the decoder and the renderer can change size, format or timing. Examples: subtitle filters such as DirectVobSub or xy-VSFilter, ffdshow, AviSynth and VapourSynth scripts.
 
 1. Turn these filters off in the player, or play the file without them.
 2. Repeat the same seek or the same scene.
@@ -146,7 +146,7 @@ Filters between the decoder and the renderer can change size, format or timing: 
 
 The renderer always waits for the display refresh. Tearing therefore comes from outside.
 
-1. In the NVIDIA app or Control Panel, set **Vertical sync** for the player to **Use the 3D application setting**, not **Off** or **Fast**.
+1. In the NVIDIA app or Control Panel, set **Vertical sync** for the player to **Use the 3D application setting**. Do not use **Off** or **Fast**.
 2. On a laptop with two GPUs, see [Laptop with two GPUs](#troubleshooting-hybrid-laptop). Also try turning off **Game Mode** in Windows.
 3. Test fullscreen and window. If it only happens in one of them, mention that in a bug report.
 4. A fixed line that does not move is not tearing. Then send a screenshot or a short phone video.
@@ -158,7 +158,7 @@ The renderer always waits for the display refresh. Tearing therefore comes from 
 | What you see | What to do |
 | --- | --- |
 | Black is gray, colors are flat | Match [RGB Output Levels](General.md#general-output-rgb-output-levels) with the display and the graphics driver. |
-| Black areas are crushed, no shadow detail | Same cause the other way round: the display expects full range, the renderer sends limited, or the opposite. |
+| Black areas are crushed, no shadow detail | Same cause the other way round: the display expects full range and gets limited, or the opposite. |
 | HDR looks pale or gray | Check [HDR Mode](HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-hdr-mode) and whether Windows HDR is on. |
 | Faces too red, grass neon green | Set [Display Gamut](Color-Management.md#color-management-display-display-gamut) to match a wide-gamut display. |
 | Rings or steps in the sky | Turn on [Debanding](Processing.md#processing-debanding-debanding). Steps from the output are handled by [dithering](Processing.md#processing-dithering). |
@@ -193,7 +193,7 @@ The renderer always waits for the display refresh. Tearing therefore comes from 
 
 ## Short stutter on the first start after an update
 
-After an update, the renderer compiles its shaders again once. The first seconds of the first video can show a few repeated frames. The result is stored in `%LOCALAPPDATA%\FrankyRenderer\Cache`. From the second start on it runs smoothly. The same happens once after changing large settings such as the upscaler or shaders.
+After an update, the renderer compiles its shaders again once. The first seconds of the first video can show a few repeated frames. The result is stored in `%LOCALAPPDATA%\FrankyRenderer\Cache`, so it runs smoothly from the second start on. The same happens once after changing large settings such as the upscaler or shaders.
 
 <a id="troubleshooting-settings"></a>
 
@@ -213,7 +213,7 @@ More in [Settings backup and restore](Profiles.md#settings-backup-and-restore).
 
 1. Check the RTX GPU, driver and the **RTX Video HDR** switch in the NVIDIA app.
 2. Turn on Windows HDR for the correct display and play an SDR clip. Check **RTX Video HDR** in the renderer’s HDR menu.
-3. Read the full **RTX Video** line in Ctrl+J. **HDR extension** identifies a failed driver request. **HDR white validation** identifies a failed startup check. VSR can keep working. Try a second clip if the message points to input size or format.
+3. Read the full **RTX Video** line in Ctrl+J. **HDR extension** means the driver request failed. **HDR white validation** means the startup check failed. VSR can keep working. If the message points to input size or format, try a second clip.
 
 <a id="troubleshooting-ctrl-j"></a>
 

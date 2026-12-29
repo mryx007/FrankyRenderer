@@ -2,7 +2,7 @@
 
 [首页](ZH-Home.md) · [使用菜单](ZH-Using-the-menu.md) · [故障排除](ZH-Troubleshooting.md)
 
-Control Channel 是 FrankyRenderer 的 API。同一台电脑上的其他程序可以通过它在播放视频时读取和更改设置，例如遥控应用或自己编写的脚本。它通过 Windows 消息工作，不需要网络，也无需在菜单中开启任何选项。本页面向编写此类程序的用户。
+Control Channel 是 FrankyRenderer 的 API。同一台电脑上的其他程序可以通过它在播放视频时读取和更改设置，例如遥控应用或自己的脚本。它通过 Windows 消息工作，不需要网络，也无需在菜单中开启任何选项。本页面向编写此类程序的用户。
 
 <a id="control-channel-find"></a>
 
@@ -336,7 +336,7 @@ while True:
 
 名称和值与 `Settings.ini` 中相同：节名和键名用点连接，例如 `Renderer.saturation`。文本值需加引号，例如 `Renderer.upscaler="ewa_lanczos"`。开和关分别为 `1` 和 `0`。命令不区分大小写，名称区分大小写。
 
-更改会立即显示，并写入菜单也会保存到的位置：适用于该视频的配置文件；如果没有，则写入显示器的设置。
+更改会立即显示，并保存到与菜单相同的位置：该视频的配置文件；如果没有，则为显示器的设置。
 
 **重要：** 发送 `commit` 才能保留更改。否则关闭播放器时更改会被撤销；如果发生崩溃，则在 FrankyRenderer 下次启动时撤销。`revert` 会恢复到第一次 `set` 之前的状态，包括此后通过快捷键所做的更改。
 
@@ -422,7 +422,7 @@ Peak=1001 nits source · 274 nits scene (DV)
 - 黑边中的字幕不会改变它。
 - 通常整部电影中保持不变。如果需要随 IMAX 场景来回切换，请开启[跟随黑边变化](ZH-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars)。
 
-下面的示例会将该值换算为列表中最接近的比例，并在变化时输出：2.38 变为 2.39，1.77 变为 1.78。请在 `formats` 中填入您自己的比例。2.30 的影片在这里也会变为 2.39，除非您将 2.30 加入列表。请用您自己的操作替换 `print`。它使用 [Python 示例](#control-channel-example)中的 `ask`：
+下面的示例会找出列表中最接近的比例，并在变化时输出。2.38 变为 2.39，1.77 变为 1.78。请在 `formats` 中填入您自己的比例。2.30 的影片在这里也会变为 2.39，除非列表中有 2.30。请用您自己的操作替换 `print`。它使用 [Python 示例](#control-channel-example)中的 `ask`：
 
 ```python
 import time

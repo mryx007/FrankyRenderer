@@ -21,12 +21,12 @@
 
 ## Внешние источники по терминам и алгоритмам
 
-- [Параметры libplacebo](https://libplacebo.org/options/) и [открытые заголовочные файлы](https://github.com/haasn/libplacebo/tree/master/src/include/libplacebo): понятия обработки и фильтров, определения параметров. Версия и интеграция во FrankyRenderer важнее, чем значения по умолчанию исходного проекта.
-- [Руководство mpv](https://mpv.io/manual/master/): временны́е фильтры, дизеринг и шейдеры. Команды mpv не являются автоматически настройками меню FrankyRenderer.
+- [Параметры libplacebo](https://libplacebo.org/options/) и [открытые заголовочные файлы](https://github.com/haasn/libplacebo/tree/master/src/include/libplacebo): обработка, фильтры и параметры. Решают версия и интеграция во FrankyRenderer, а не значения по умолчанию исходного проекта.
+- [Руководство mpv](https://mpv.io/manual/master/): временны́е фильтры, дизеринг и шейдеры. Команды mpv не являются настройками меню FrankyRenderer.
 - [Вопросы и ответы по NVIDIA RTX Video](https://nvidia.custhelp.com/app/answers/detail/a_id/5448): требования к драйверу и приложению. Принятый запрос рендерера ещё не означает, что драйвер включил функцию.
 - [Цели рендеринга ICC от Microsoft](https://learn.microsoft.com/en-us/windows/win32/wcs/rendering-intents): терминология; это не то же самое, что отображение охвата в libplacebo.
 - [AMD FidelityFX CAS](https://gpuopen.com/fidelityfx-cas/): сведения об адаптивном к контрасту повышении резкости.
-- [Руководство по шейдерам PlayKit](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL) и список источников в пакете рендерера: происхождение и конкретные варианты в составе пакета.
+- [Руководство по шейдерам PlayKit](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL) и список источников рендерера: происхождение вариантов шейдеров в пакете.
 - [FSRCNNX](https://github.com/igv/FSRCNN-TensorFlow), [RAVU](https://github.com/bjin/mpv-prescalers), [Anime4K](https://github.com/bloc97/Anime4K), [ArtCNN](https://github.com/Artoriuz/ArtCNN) и [CuNNy](https://github.com/funnyplanter/CuNNy): исходные семейства шейдеров и моделей.
 
-Объяснения и примеры написаны для этого руководства. Проверка кода, автоматический тест и проверка в реальном плеере дают разный уровень уверенности; ни одно из этого само по себе не гарантирует каждое сочетание источника, фильтра и ГП. Для воспроизводимого отчёта используйте страницу [«Устранение неполадок»](RU-Troubleshooting.md).
+Объяснения и примеры написаны для этого руководства. Проверка кода, автоматический тест и проверка в реальном плеере дают разную уверенность. Ни одно из этого не охватывает каждое сочетание источника, фильтра и ГП. Для воспроизводимого отчёта есть страница [«Устранение неполадок»](RU-Troubleshooting.md).

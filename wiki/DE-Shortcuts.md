@@ -19,18 +19,18 @@ Beispiele aus dem Alltag.
 
 ## Taste zuweisen
 
-Öffne **Tastenkürzel**, klappe den Bereich der gewünschten Einstellung auf und wähle eine Taste für die angezeigte Aktion. Je nach Einstellung kannst du schalten, zum nächsten Wert wechseln, einen festen Wert wählen oder einen Zahlenwert in Schritten ändern. Auch einzelne Shader lassen sich umschalten. Bei zugeklappten Gruppen zeigt das Menü die Zahl der belegten Kürzel.
+Öffne **Tastenkürzel**, klappe den Bereich der Einstellung auf und wähle eine Taste für die angezeigte Aktion. Je nach Einstellung kannst du schalten, zum nächsten Wert wechseln, einen festen Wert wählen oder Zahlen in Schritten ändern. Auch einzelne Shader lassen sich umschalten. Zugeklappte Gruppen zeigen die Zahl der belegten Kürzel.
 
-Verwende eine andere Kombination, wenn der Player dieselbe Taste bereits belegt. Teste das Kürzel bei fokussiertem Wiedergabefenster. Eine Meldung im Bild bestätigt die Aktion. Standardmäßig ist nur **Strg+J** belegt.
+Belegt der Player die Taste schon, nimm eine andere Kombination. Teste das Kürzel bei fokussiertem Wiedergabefenster. Eine Meldung im Bild bestätigt die Aktion. Standardmäßig ist nur **Strg+J** belegt.
 
 ## Renderer-Aktionen
 
-In dieser Gruppe findest du Kürzel für die Statistik, das Öffnen der Einstellungen während der Wiedergabe (**Einstellungen öffnen**), das Ausschalten aller Shader, das nächste Qualitäts- oder Inhaltsprofil, das Zurücksetzen der Bildregler und das Zurücksetzen der Statistik.
+Diese Kürzel öffnen die Statistik oder während der Wiedergabe die Einstellungen (**Einstellungen öffnen**). Andere schalten alle Shader aus oder wählen das nächste Qualitäts- oder Inhaltsprofil. Auch Bildregler und Statistik lassen sich so zurücksetzen.
 
 <a id="shortcuts-control-channel"></a>
 
 ## Steuerung durch andere Programme
 
-Andere Programme auf demselben PC können Frankys Einstellungen während der Wiedergabe lesen und ändern, zum Beispiel eine Fernbedienungs-App oder ein eigenes Skript. Sie können auch Profile wechseln, die Renderer-Aktionen von oben auslösen und die Statistik von Strg+J lesen.
+Andere Programme auf demselben PC können Frankys Einstellungen während der Wiedergabe lesen und ändern. Das kann eine Fernbedienungs-App oder ein eigenes Skript sein. Sie können auch Profile wechseln, die Renderer-Aktionen von oben auslösen und die Statistik von Strg+J lesen.
 
 Die vollständige Anleitung mit allen Befehlen und einem Beispiel steht auf der Seite [API (Control Channel)](DE-Control-Channel.md).

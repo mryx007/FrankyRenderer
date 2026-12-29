@@ -41,13 +41,13 @@ Watch for lost detail in black and white when adjusting brightness and contrast.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="color-adjustment-picture-controls-enable-color-adjustment"></a>**Enable Color Adjustment** | **On** applies the picture controls below. **Off** bypasses those brightness and color adjustments. |
-| <a id="color-adjustment-picture-controls-brightness"></a>**Brightness** | Adds an offset to the picture’s signal values. This shifts dark and bright parts together; it is not a physical monitor-backlight control and not the same as HDR target brightness. |
-| <a id="color-adjustment-picture-controls-contrast"></a>**Contrast** | Changes the separation of picture values. One is neutral; values above one increase contrast, while values below one flatten it. |
-| <a id="color-adjustment-picture-controls-saturation"></a>**Saturation** | Scales color intensity. One preserves the source’s saturation, zero removes color, and larger values make colors more intense. |
-| <a id="color-adjustment-picture-controls-gamma"></a>**Gamma** | Changes the tonal response between black and white, primarily altering how intermediate shades are distributed. One is neutral. |
-| <a id="color-adjustment-picture-controls-hue-degrees"></a>**Hue (degrees)** | Rotates the color hue relationship. Zero preserves the original colors. |
-| <a id="color-adjustment-picture-controls-temperature-k"></a>**Temperature (K)** | Moves the renderer’s white balance from warmer toward the unchanged reference. In this menu 6500 K preserves the original image; lower values apply a warmer appearance. |
+| <a id="color-adjustment-picture-controls-enable-color-adjustment"></a>**Enable Color Adjustment** | **On** applies the picture controls below. **Off** skips these brightness and color adjustments. |
+| <a id="color-adjustment-picture-controls-brightness"></a>**Brightness** | Shifts dark and bright parts of the signal together. It is not the monitor's backlight and not the HDR target brightness. |
+| <a id="color-adjustment-picture-controls-contrast"></a>**Contrast** | Spreads or narrows the range between dark and bright. 1 is neutral, higher adds contrast, lower looks flatter. |
+| <a id="color-adjustment-picture-controls-saturation"></a>**Saturation** | Scales color intensity. 1 keeps the source’s saturation, 0 removes color, higher is more intense. |
+| <a id="color-adjustment-picture-controls-gamma"></a>**Gamma** | Changes how the shades between black and white are distributed, mainly the midtones. 1 is neutral. |
+| <a id="color-adjustment-picture-controls-hue-degrees"></a>**Hue (degrees)** | Rotates the hue of all colors. 0 keeps the original colors. |
+| <a id="color-adjustment-picture-controls-temperature-k"></a>**Temperature (K)** | Shifts the white balance. 6500 K keeps the original picture, lower values look warmer. |
 
 ---
 

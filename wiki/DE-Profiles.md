@@ -25,7 +25,7 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 **Haupt** enthält die normalen Einstellungen für Videos ohne Profil. Jeder Bildschirm hat eigene. Wähle auf der Seite **Profile** den Bildschirm, dessen Werte du bearbeiten willst. Die Wiedergabe bleibt auf ihrem Bildschirm. Du kannst jedem Bildschirm einen eigenen Namen geben.
 
-**Gleiche Einstellungen auf allen Displays** kopiert die Einstellungen des ausgewählten Bildschirms auf die anderen und hält sie synchron. Schalte die Option aus, um die Bildschirme wieder einzeln anzupassen.
+**Gleiche Einstellungen auf allen Displays** kopiert die Einstellungen des ausgewählten Bildschirms auf die anderen und hält sie synchron. Schalte die Option aus, um sie wieder einzeln anzupassen.
 
 <a id="profiles-create"></a>
 
@@ -72,7 +72,7 @@ Eine Datei oder ISO gehört zu genau einem Profil und hat Vorrang vor Ordnern un
 
 Prüfe vor Änderungen das Profil neben **Qualität**. Der runde Pfeil und **Alles zurücksetzen** stellen in einem Profil neutrale Werte her, nicht die von Haupt.
 
-**Abbrechen** stellt die Profilnamen, Ordner, Anzeigen und Werte vor der Bearbeitung wieder her. Es stellt auch gelöschte Profile wieder her und verwirft in der Sitzung neu angelegte Profile. **OK** übernimmt die Änderungen. Tastenkürzel werden sofort gespeichert, **Abbrechen** ändert daran nichts.
+**Abbrechen** stellt Profilnamen, Ordner, Anzeigen und Werte wieder her. Gelöschte Profile kommen zurück, in der Sitzung neu angelegte verschwinden. **OK** übernimmt die Änderungen. Tastenkürzel werden sofort gespeichert, **Abbrechen** ändert daran nichts.
 
 <a id="settings-backup-and-restore"></a><a id="einstellungen-sichern-und-wiederherstellen"></a>
 
@@ -82,4 +82,4 @@ FrankyRenderer legt **%APPDATA%\FrankyRenderer\Settings.ini** bei der ersten Än
 
 **Backup Settings.cmd** sichert die Datei als Settings.ini im Installationsordner. **Import Settings.cmd** liest sie von dort ein. Sichere vor einem Import den aktuellen Stand. Bewahre externe ICC-Profile, LUTs und eigene Shader separat auf.
 
-Die kompilierten Shader liegen unter **%LOCALAPPDATA%\FrankyRenderer\Cache**. Bei der Deinstallation wird dieser Cache zusammen mit den Einstellungen entfernt, wenn du das Löschen der Einstellungen auswählst.
+Die kompilierten Shader liegen unter **%LOCALAPPDATA%\FrankyRenderer\Cache**. Die Deinstallation entfernt diesen Cache, wenn du das Löschen der Einstellungen auswählst.

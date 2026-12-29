@@ -2,13 +2,13 @@
 
 [Home](Home.md) · [Using the menu](Using-the-menu.md) · [Troubleshooting](Troubleshooting.md)
 
-The control channel is FrankyRenderer's API. Other programs on the same PC can use it to read and change settings while a video plays, for example a remote app or your own script. It works through Windows messages, without a network. There is nothing to turn on in the menu. This page is for people who write such programs.
+The control channel is FrankyRenderer's API. Other programs on the same PC can use it to read and change settings during playback. This can be a remote app or your own script. It works through Windows messages, without a network. There is nothing to turn on in the menu. This page is for people who write such programs.
 
 <a id="control-channel-find"></a>
 
 ## Find the renderer
 
-While a player has FrankyRenderer loaded, there is a hidden message-only window. Its class is `FrankyRendererControl`, its title is the player's process ID as a decimal number:
+While a player has FrankyRenderer loaded, there is a hidden message-only window. Its class is `FrankyRendererControl`. Its title is the player's process ID as a decimal number:
 
 ```c
 HWND channel = FindWindowExW(HWND_MESSAGE, NULL, L"FrankyRendererControl", L"12345");
@@ -336,7 +336,7 @@ Commands and their replies:
 
 Names and values are the same as in `Settings.ini`: section and key joined with a dot, for example `Renderer.saturation`. Text values go in quotes, as in `Renderer.upscaler="ewa_lanczos"`. On and off are `1` and `0`. Commands are not case sensitive, names are.
 
-A change shows at once. It goes where the menu would save it too: into the profile that applies to the video, otherwise into the display's settings.
+A change shows at once. It goes where the menu saves it too: into the video's profile, otherwise into the display's settings.
 
 **Important:** Send `commit` to keep your changes. Without it, they are undone when the player closes. After a crash, they are undone the next time FrankyRenderer starts. `revert` undoes everything back to the first `set`, including changes made by shortcuts since then.
 
@@ -406,7 +406,7 @@ Peak=1001 nits source · 274 nits scene (DV)
 
 `state` is `running`, `paused` or `stopped`. `profileChoice` is `automatic` or `chosen`. `editing` is `1` while changes wait for `commit` or `revert`.
 
-`position` and `duration` are the place in the film and its length in seconds. `position` is empty when playback is stopped, `duration` for live streams. Both need a build newer than nightly-20261223-2130.
+`position` and `duration` are the place in the film and its length in seconds. `position` is empty when playback is stopped, `duration` for live streams. Both need a build after nightly-20261223-2130.
 
 Only the `[Control]` section is fixed. The other sections are the Ctrl+J rows, also while Ctrl+J is hidden. Their names and contents may change between versions, so your program should not depend on them.
 
@@ -417,12 +417,12 @@ Only the `[Control]` section is fixed. The other sections are the Ctrl+J rows, a
 `ratio` in the status is the aspect ratio of the picture without its black bars, for example `2.39`. Your program can use it to react to the format of the film. This also works when **Detect Hardcoded Black Bars** is off. `ratio` needs a build newer than 1.2.7.
 
 - The value is empty until the bars are measured, usually within the first seconds.
-- It does not jitter, but it can be off by about 0.02, because Franky measures a smaller copy of the picture. A film in 2.39 may be reported as 2.38 or 2.37.
+- It does not jitter, but can be off by about 0.02, because Franky measures a smaller copy of the picture. A film in 2.39 may show as 2.38 or 2.37.
 - Do not compare with an exact number. Use the nearest format that your program knows, as in the example.
 - Subtitles in the black bar do not change it.
 - It normally stays the same for the whole film. If it should follow IMAX scenes and back, turn on [Follow Changing Black Bars](Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars).
 
-This example turns the value into the nearest format of a list and prints it whenever it changes: 2.38 becomes 2.39, and 1.77 becomes 1.78. Put your own formats into `formats`. A film in 2.30 also becomes 2.39 here, unless you add 2.30 to the list. Your own action goes in place of `print`. It uses `ask` from the [Python example](#control-channel-example):
+This example finds the nearest format in a list and prints it whenever it changes. 2.38 becomes 2.39, and 1.77 becomes 1.78. Put your own formats into `formats`. A film in 2.30 also becomes 2.39 here, unless 2.30 is in the list. Your own action goes in place of `print`. It uses `ask` from the [Python example](#control-channel-example):
 
 ```python
 import time

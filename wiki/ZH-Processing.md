@@ -54,7 +54,7 @@
 | 设置 | 作用 |
 | --- | --- |
 | <a id="processing-debanding-debanding"></a>**去色带** | **开启**时平滑天空等渐变中可见的阶梯。设置过强会使纹理变软。**关闭**时跳过此处理。 |
-| <a id="processing-debanding-iterations"></a>**迭代次数** | 控制去色带的处理次数。增加次数可以处理更强或更宽的色带，但会增加计算量，并可能使细节变软。 |
+| <a id="processing-debanding-iterations"></a>**迭代次数** | 去色带的处理次数。更多次数可以处理更强或更宽的色带，但会增加计算量，并可能使细节变软。 |
 | <a id="processing-debanding-threshold"></a>**阈值** | 提高此值可平滑更明显的阶梯。过高会使真实的颜色边界或细纹理变模糊。 |
 | <a id="processing-debanding-radius"></a>**半径** | 提高此值可纳入更远的像素。这能平滑更宽的色带，但会使细微结构变软。 |
 | <a id="processing-debanding-grain"></a>**颗粒** | 平滑后添加噪点，以掩盖残留的阶梯。数值越高，颗粒越明显。 |
@@ -70,7 +70,7 @@
 | 设置 | 作用 |
 | --- | --- |
 | <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**增强边缘与细节** | **开启**时使边缘和细节更清晰。强度过高会突出噪点和光晕。**关闭**时跳过锐化。 |
-| <a id="processing-adaptive-sharpen-strength"></a>**强度** | 设定内置自适应锐化的强度。0 表示没有锐化效果。 |
+| <a id="processing-adaptive-sharpen-strength"></a>**强度** | 内置自适应锐化的强度。0 表示没有效果。 |
 
 <a id="processing-deinterlacing"></a>
 
@@ -87,7 +87,7 @@
 | 设置 | 作用 |
 | --- | --- |
 | <a id="processing-deinterlacing-algorithm"></a>**算法** | Bwdif 和 Yadif 将隔行场合成为完整的帧。旧电视录像在运动时出现梳齿状边缘，请试用 Bwdif。关闭时跳过此处理。 |
-| <a id="processing-deinterlacing-field-order"></a>**场序** | 决定先显示哪一场。推荐**自动 (源标记)**：它读取片源的标记，并与画面核对。如果由画面决定，Ctrl+J 会显示 **(detected)**。**顶场优先**和**底场优先**强制指定顺序。只有在自动模式下运动仍来回抖动时才手动设置。 |
+| <a id="processing-deinterlacing-field-order"></a>**场序** | 先显示哪一场。推荐**自动 (源标记)**：它读取片源的标记，并与画面核对。如果由画面决定，Ctrl+J 会显示 **(detected)**。**顶场优先**和**底场优先**强制指定顺序。只有在自动模式下运动仍来回抖动时才需要。 |
 
 <a id="processing-dithering"></a>
 

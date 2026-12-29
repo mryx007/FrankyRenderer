@@ -77,9 +77,9 @@ Die Bildanalyse bei einem HDR-Sonnenuntergang. Blau ist vor dem Tone Mapping, Ge
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="general-image-analysis-image-analysis"></a>**Bildanalyse** | Bei **Ein** zeigt die Bildanalyse Messbilder wie Wellenform, Histogramm oder Falschfarben über dem Video. **Aus** blendet diese Anzeige aus. |
+| <a id="general-image-analysis-image-analysis"></a>**Bildanalyse** | **Ein** zeigt Messbilder wie Wellenform, Histogramm oder Falschfarben über dem Video. **Aus** blendet sie aus. |
 | <a id="general-image-analysis-statistics-over-top-bar"></a>**Statistik über oberem Balken** | Strg+J darf im schwarzen Balken über dem Bild beginnen, ganz oben im Fenster. Standardmäßig aus, die Statistik beginnt dann im Bild. |
-| <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistik über unterem Balken** | Ctrl+J darf nach unten über den schwarzen Balken unter dem Bild reichen. Standardmäßig ein. Aus hält die Statistik im Bild; bei vielen Zeilen wird die Schrift bei breiten Filmen dann kleiner. Die Schriftgröße ist automatisch. |
+| <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistik über unterem Balken** | Strg+J darf über den schwarzen Balken unter dem Bild reichen. Standardmäßig ein. Aus hält die Statistik im Bild. Bei vielen Zeilen wird die Schrift bei breiten Filmen dann kleiner. Die Schriftgröße ist automatisch. |
 
 <a id="general-display-mode"></a>
 
@@ -97,7 +97,7 @@ Welche Bildwiederholrate zu welchem Video passt. Grün: Jedes Bild steht gleich 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="general-display-mode-switch-display-mode-in-fullscreen"></a>**Anzeigemodus im Vollbild wechseln** | Bei **Ein** wählt FrankyRenderer im Vollbild einen passenden Modus aus „Zulässige Modi“ und stellt ihn danach zurück. Bei **Aus** bleibt der aktuelle Anzeigemodus aktiv. |
+| <a id="general-display-mode-switch-display-mode-in-fullscreen"></a>**Anzeigemodus im Vollbild wechseln** | **Ein** wählt im Vollbild einen passenden Modus aus „Zulässige Modi“ und stellt ihn danach zurück. **Aus** behält den aktuellen Anzeigemodus. |
 | <a id="general-display-mode-allowed-modes"></a>**Zulässige Modi** | Durch Kommas getrennt, z. B. 2160p23. Nur 23 behält die Auflösung bei. 23, 29 und 59 stehen für 23,976, 29,97 und 59,94 Hz. |
 | <a id="general-display-mode-pause-after-switching-seconds"></a>**Pause nach dem Wechsel (Sekunden)** | Pausiert die Wiedergabe, während sich der Bildschirm nach einem Moduswechsel neu synchronisiert. |
 
@@ -107,7 +107,7 @@ Welche Bildwiederholrate zu welchem Video passt. Grün: Jedes Bild steht gleich 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="general-diagnostics-diagnostic-log"></a>**Diagnoseprotokoll** | Bei **Ein** wird der nächste Playerstart für die Fehlersuche protokolliert. Danach schaltet sich die Aufzeichnung selbst aus. Bei **Aus** startet der Player ohne diese Aufzeichnung. |
+| <a id="general-diagnostics-diagnostic-log"></a>**Diagnoseprotokoll** | **Ein** protokolliert den nächsten Playerstart für die Fehlersuche und schaltet sich danach selbst aus. **Aus** protokolliert nicht. |
 | <a id="general-diagnostics-save-report"></a>**Bericht speichern** | Speichert einen Bericht für eine Fehlermeldung auf dem Desktop. |
 
 <a id="general-background-transparency"></a>
@@ -133,15 +133,15 @@ Welche Bildwiederholrate zu welchem Video passt. Grün: Jedes Bild steht gleich 
 | <a id="general-background-transparency-background-blue"></a>**Hintergrund: Blau** | Blauanteil für unbedeckte Ränder und transparente Pixel. |
 | <a id="general-background-transparency-background-transparency"></a>**Hintergrundtransparenz** | 0 ist undurchsichtig, 1 ist transparent. Ändert den gerenderten Alphawert, nicht die Transparenz des Desktops oder Fensters in Windows. |
 | <a id="general-background-transparency-corner-rounding"></a>**Eckenrundung** | Relative Rundung der Videoecken. 0 behält rechteckige Ecken bei, 1 wendet die maximale Rundung an. |
-| <a id="general-background-transparency-skip-target-clearing"></a>**Löschen der Ausgabefläche überspringen** | Bei **Aus (Standard)** wird der Hintergrund um das Video neu gezeichnet. Bei **Ein** können alte Bildreste in den Rändern stehen bleiben. |
-| <a id="general-background-transparency-blend-against-tiles"></a>**Schachbretthintergrund verwenden** | Bei **Ein** siehst du in transparenten Bildbereichen ein Schachbrett. Bei **Aus (Standard)** erscheint dort der normale Hintergrund. |
-| <a id="general-background-transparency-light-tile-red"></a>**Helle Felder: Rot** | Rotanteil der hellen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
-| <a id="general-background-transparency-light-tile-green"></a>**Helle Felder: Grün** | Grünanteil der hellen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
-| <a id="general-background-transparency-light-tile-blue"></a>**Helle Felder: Blau** | Blauanteil der hellen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
-| <a id="general-background-transparency-dark-tile-red"></a>**Dunkle Felder: Rot** | Rotanteil der dunklen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
-| <a id="general-background-transparency-dark-tile-green"></a>**Dunkle Felder: Grün** | Grünanteil der dunklen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
-| <a id="general-background-transparency-dark-tile-blue"></a>**Dunkle Felder: Blau** | Blauanteil der dunklen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
-| <a id="general-background-transparency-tile-size-pixels"></a>**Mustergröße (Pixel)** | Höher macht die einzelnen Felder im Schachbrettmuster größer. |
+| <a id="general-background-transparency-skip-target-clearing"></a>**Löschen der Ausgabefläche überspringen** | **Aus (Standard)** zeichnet den Hintergrund um das Video neu. Bei **Ein** können alte Bildreste in den Rändern bleiben. |
+| <a id="general-background-transparency-blend-against-tiles"></a>**Schachbretthintergrund verwenden** | **Ein** zeigt in transparenten Bildbereichen ein Schachbrett, **Aus (Standard)** den normalen Hintergrund. |
+| <a id="general-background-transparency-light-tile-red"></a>**Helle Felder: Rot** | Rotanteil der hellen Felder im Schachbretthintergrund. |
+| <a id="general-background-transparency-light-tile-green"></a>**Helle Felder: Grün** | Grünanteil der hellen Felder im Schachbretthintergrund. |
+| <a id="general-background-transparency-light-tile-blue"></a>**Helle Felder: Blau** | Blauanteil der hellen Felder im Schachbretthintergrund. |
+| <a id="general-background-transparency-dark-tile-red"></a>**Dunkle Felder: Rot** | Rotanteil der dunklen Felder im Schachbretthintergrund. |
+| <a id="general-background-transparency-dark-tile-green"></a>**Dunkle Felder: Grün** | Grünanteil der dunklen Felder im Schachbretthintergrund. |
+| <a id="general-background-transparency-dark-tile-blue"></a>**Dunkle Felder: Blau** | Blauanteil der dunklen Felder im Schachbretthintergrund. |
+| <a id="general-background-transparency-tile-size-pixels"></a>**Mustergröße (Pixel)** | Höher macht die Felder im Schachbrettmuster größer. |
 
 <a id="general-themes"></a>
 
@@ -151,7 +151,7 @@ Welche Bildwiederholrate zu welchem Video passt. Grün: Jedes Bild steht gleich 
 - **Akzentfarbe** Wähle eine Farbe, mit **Windows** den Systemakzent oder **Theme-Akzent**.
 - **Fensterhintergrund**, **Menüschrift**, **Hervorhebungen** Eigene Farben für das Menü. **Theme-Farben verwenden** stellt die Farben des Designs wieder her.
 - **Sprache** Automatisch folgt der Windows-Anzeigesprache. Die verfügbaren Sprachen hängen vom Build ab.
-- **Letzte Seite merken** Bei **Ein** kehrt das Menü zur letzten Seite, Registerkarte und Scrollposition zurück. Bei **Aus** öffnet es die Startansicht.
+- **Letzte Seite merken** Mit **Ein** öffnet das Menü die letzte Seite, Registerkarte und Scrollposition. Mit **Aus** öffnet es die Startansicht.
 - **Sidebar anzeigen** Zeigt die Seitensymbole links. Bei **Aus** wählst du Seiten über das Seitenmenü im Titel.
 
 ---

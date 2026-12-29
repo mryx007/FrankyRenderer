@@ -19,18 +19,18 @@ Examples from everyday viewing.
 
 ## Assign a key
 
-Open **Shortcuts**, expand the setting and press a key for the action shown. Depending on the setting, you can toggle it, cycle choices, select a value or change a number in steps. You can also toggle individual shaders. A closed group shows how many shortcuts it has.
+Open **Shortcuts**, expand the setting and press a key for the action shown. Depending on the setting, you can toggle it, cycle choices, select a value or change a number in steps. Single shaders can be toggled too. A closed group shows how many shortcuts it has.
 
-Choose a different combination if the player already uses that key. Test with the playback window focused. An on-screen message confirms the action. Only **Ctrl+J** is assigned by default.
+If the player already uses that key, choose another combination. Test with the playback window focused. An on-screen message confirms the action. Only **Ctrl+J** is assigned by default.
 
 ## Renderer actions
 
-These shortcuts open statistics, open the settings while a video plays (**Open Settings**), switch off all shaders, select the next quality preset or content profile, reset picture controls or reset statistics.
+These shortcuts open the statistics or, during playback, the settings (**Open Settings**). Others switch off all shaders or select the next quality preset or content profile. You can also reset picture controls and statistics.
 
 <a id="shortcuts-control-channel"></a>
 
 ## Control from other programs
 
-Other programs on the same PC can read and change Franky's settings while a video plays, for example a remote app or your own script. They can also switch profiles, run the renderer actions above and read the Ctrl+J statistics.
+Other programs on the same PC can read and change Franky's settings during playback. This can be a remote app or your own script. They can also switch profiles, run the renderer actions above and read the Ctrl+J statistics.
 
 The full guide with all commands and an example is on the page [API (Control Channel)](Control-Channel.md).

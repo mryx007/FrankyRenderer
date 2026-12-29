@@ -2,7 +2,7 @@
 
 [Startseite](DE-Home.md) · [Menü bedienen](DE-Using-the-menu.md) · [Fehlerbehebung](DE-Troubleshooting.md)
 
-Der Control Channel ist die API von FrankyRenderer. Andere Programme auf demselben PC können damit während der Wiedergabe Einstellungen lesen und ändern, zum Beispiel eine Fernbedienungs-App oder ein eigenes Skript. Das läuft über Windows-Nachrichten, ohne Netzwerk. Im Menü musst du dafür nichts einschalten. Diese Seite richtet sich an alle, die solche Programme schreiben.
+Der Control Channel ist die API von FrankyRenderer. Andere Programme auf demselben PC können damit während der Wiedergabe Einstellungen lesen und ändern. Das kann eine Fernbedienungs-App oder ein eigenes Skript sein. Es läuft über Windows-Nachrichten, ohne Netzwerk. Im Menü musst du nichts einschalten. Diese Seite richtet sich an alle, die solche Programme schreiben.
 
 <a id="control-channel-find"></a>
 
@@ -336,9 +336,9 @@ Befehle und ihre Antworten:
 
 Namen und Werte sind dieselben wie in der `Settings.ini`: Abschnitt und Schlüssel mit einem Punkt verbunden, zum Beispiel `Renderer.saturation`. Textwerte stehen in Anführungszeichen, etwa `Renderer.upscaler="ewa_lanczos"`. An und aus sind `1` und `0`. Bei Befehlen ist Groß- und Kleinschreibung egal, bei Namen nicht.
 
-Eine Änderung ist sofort sichtbar. Sie landet dort, wo auch das Menü sie speichern würde: im Profil, das für das Video gilt, sonst in den Einstellungen des Bildschirms.
+Eine Änderung ist sofort sichtbar. Sie landet dort, wo auch das Menü sie speichert: im Profil des Videos, sonst in den Einstellungen des Bildschirms.
 
-**Wichtig:** Schicke `commit`, um deine Änderungen zu behalten. Ohne `commit` werden sie beim Schließen des Players rückgängig gemacht, nach einem Absturz beim nächsten Start von FrankyRenderer. `revert` stellt alles auf den Stand vor dem ersten `set` zurück, auch Änderungen, die seitdem per Tastenkürzel gemacht wurden.
+**Wichtig:** Schicke `commit`, um deine Änderungen zu behalten. Sonst werden sie beim Schließen des Players rückgängig gemacht, nach einem Absturz beim nächsten Start von FrankyRenderer. `revert` stellt den Stand vor dem ersten `set` wieder her. Das betrifft auch Änderungen, die seitdem per Tastenkürzel gemacht wurden.
 
 <a id="control-channel-choices"></a>
 
@@ -406,7 +406,7 @@ Peak=1001 nits source · 274 nits scene (DV)
 
 `state` ist `running`, `paused` oder `stopped`. `profileChoice` ist `automatic` oder `chosen`. `editing` ist `1`, solange Änderungen auf `commit` oder `revert` warten.
 
-`position` und `duration` sind die Stelle im Film und seine Länge in Sekunden. `position` ist bei gestoppter Wiedergabe leer, `duration` bei Live-Streams. Beide gibt es erst in Versionen nach nightly-20261223-2130.
+`position` und `duration` sind die Stelle im Film und seine Länge in Sekunden. Bei gestoppter Wiedergabe ist `position` leer, bei Live-Streams `duration`. Beide gibt es erst in Versionen nach nightly-20261223-2130.
 
 Fest ist nur der Abschnitt `[Control]`. Die anderen Abschnitte sind die Zeilen aus Strg+J, auch wenn die Statistik ausgeblendet ist. Ihre Namen und Inhalte können sich mit jeder Version ändern, dein Programm sollte sich also nicht darauf verlassen.
 
@@ -422,7 +422,7 @@ Fest ist nur der Abschnitt `[Control]`. Die anderen Abschnitte sind die Zeilen a
 - Untertitel im schwarzen Balken ändern ihn nicht.
 - Normalerweise bleibt er den ganzen Film über gleich. Soll er IMAX-Szenen hin und zurück folgen, schalte [Wechselnden schwarzen Balken folgen](DE-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-follow-changing-black-bars) ein.
 
-Dieses Beispiel macht aus dem Wert das nächstgelegene Format einer Liste und gibt es bei jedem Wechsel aus: Aus 2.38 wird 2.39, aus 1.77 wird 1.78. Trage bei `formats` deine eigenen Formate ein. Auch ein Film in 2.30 wird hier zu 2.39, außer du nimmst 2.30 in die Liste auf. Deine eigene Aktion kommt an die Stelle von `print`. Es nutzt `ask` aus dem [Python-Beispiel](#control-channel-example):
+Dieses Beispiel sucht zum Wert das nächstgelegene Format einer Liste und gibt es bei jedem Wechsel aus. Aus 2.38 wird 2.39, aus 1.77 wird 1.78. Trage bei `formats` deine eigenen Formate ein. Auch ein Film in 2.30 wird hier zu 2.39, außer 2.30 steht in der Liste. Deine eigene Aktion kommt an die Stelle von `print`. Es nutzt `ask` aus dem [Python-Beispiel](#control-channel-example):
 
 ```python
 import time

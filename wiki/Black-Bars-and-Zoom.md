@@ -69,21 +69,21 @@ How much of the picture is cut off when it fills a 16:9 screen. At 1.85:1 you ha
 
 | Setting | What it does |
 | --- | --- |
-| <a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>**Vertical Image Position** | Aligns the picture at the top or bottom. With **Protect Burned-in Subtitles** enabled, detected subtitles in the bars can stay visible. |
-| <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>**Detect Hardcoded Black Bars** | **On** looks for black bars encoded in the video picture. **Off** leaves automatic bar detection disabled. |
-| <a id="black-bars-zoom-detection-zoom-crop-black-bars"></a>**Crop Black Bars** | **On** crops detected bars. **Off** lets detection identify the picture without applying automatic cropping. Automatic cropping requires bar detection. |
+| <a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>**Vertical Image Position** | Aligns the picture at the top or bottom. With **Protect Burned-in Subtitles** on, detected subtitles in the bars can stay visible. |
+| <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>**Detect Hardcoded Black Bars** | **On** looks for black bars inside the video picture. **Off** does not. |
+| <a id="black-bars-zoom-detection-zoom-crop-black-bars"></a>**Crop Black Bars** | **On** crops detected bars. This needs bar detection. **Off** only identifies the picture area. |
 | <a id="black-bars-zoom-detection-zoom-follow-changing-black-bars"></a><a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**Follow Changing Black Bars** | **On** crops again when bars return during the video, for example in IMAX films or cutscenes. **Off (default)** never tightens the crop again after the start. |
-| <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**Protect Burned-in Subtitles** | **On** can restore detected burned-in subtitles from hidden bars. **Off** leaves subtitles in hidden bars out of view. |
-| <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**Zoom Mode** | **Fit** keeps the whole active picture. **Fill** covers the output area and can crop picture content. **Fill Small Bars Only** fills it if this crops at most about 5%; otherwise it works like **Fit**. The picture is never stretched. |
+| <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**Protect Burned-in Subtitles** | **On** can restore detected burned-in subtitles from hidden bars. **Off** leaves them hidden. |
+| <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**Zoom Mode** | **Fit** keeps the whole active picture. **Fill** covers the output area and can crop the picture. **Fill Small Bars Only** fills it if this crops at most about 5%; otherwise it works like **Fit**. The picture is never stretched. |
 | <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**Black Threshold** | Raise it to detect dark gray bars. Too high can mistake dark picture content for a bar. |
-| <a id="black-bars-zoom-detection-zoom-anamorphic-lens"></a>**Anamorphic Lens** | **On** squeezes the full-screen picture sideways so that it looks right again through the lens. Black bars are cropped even if **Crop Black Bars** is off. In a window the picture stays normal. **Off (default)** is right if you do not have such a lens. |
+| <a id="black-bars-zoom-detection-zoom-anamorphic-lens"></a>**Anamorphic Lens** | **On** squeezes the full-screen picture sideways so that it looks right again through the lens. Black bars are cropped even if **Crop Black Bars** is off. In a window the picture stays normal. Without such a lens, keep **Off (default)**. |
 | <a id="black-bars-zoom-detection-zoom-lens-factor"></a>**Lens Factor** | How much the lens widens the picture. The value is usually in the data sheet of the lens; 1.33 is common. If circles look too wide on the screen, raise it a little. If they look too narrow, lower it. |
 
 <a id="black-bars-zoom-detection-and-changing-aspect-ratios"></a>
 
 ## Detection and changing aspect ratios
 
-Detection looks for bars encoded in the video. It measures them at the start and can correct the crop during the first 30 seconds. After that the crop only opens when more picture appears, so dark scenes do not cause jumps. With **Follow Changing Black Bars** it also crops again when bars return.
+Detection measures the bars inside the video at the start and can correct the crop during the first 30 seconds. After that the crop only opens when more picture appears. Dark scenes therefore cause no jumps. With **Follow Changing Black Bars** it also crops again when bars return.
 
 With a widescreen film on a 16:9 screen, **Fit** keeps the whole picture. **Fill** can crop the sides. Subtitle protection can restore detected text at the edge of the screen. The player handles separate subtitle tracks.
 

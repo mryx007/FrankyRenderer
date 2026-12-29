@@ -37,7 +37,7 @@ Filters for image size, color edges and motion.
 | Almost any movie | Color is enlarged: [Plane Upscaler](#scaling-filters-plane-upscaler-chroma-alpha) | **ewa_lanczos** |
 | A movie that judders during pans | Frames are blended: [Frame Mixer](#scaling-filters-frame-mixer) | Smooth Motion **On**, **oversample** |
 
-Not sure? Press **Ctrl+J** while the video plays. The **Image** row shows **Upscaler** or **Downscaler**. With **native size**, neither is needed.
+Not sure? Press **Ctrl+J** during playback. The **Image** row shows **Upscaler** or **Downscaler**. With **native size**, you need neither.
 
 The settings below are in the same order as in the menu.
 
@@ -58,13 +58,13 @@ Filters compared, measured on a hard edge without Anti-Ringing. Further right is
 
 ## RTX Video Super Resolution
 
-**On** requests AI upscaling from the NVIDIA driver when enlarging video. Super Resolution must also be enabled in the NVIDIA app. **Off** uses the normal scaling filter.
+**On** requests AI upscaling from the NVIDIA driver when enlarging. Super Resolution must also be on in the NVIDIA app. **Off** uses the normal scaling filter.
 
 <a id="scaling-filters-image-upscaler"></a>
 
 ## Image Upscaler (picture gets bigger)
 
-**Setting:** Image Upscaler. It works when the picture gets **bigger**, for example a 1080p movie in fullscreen on a 4K TV.
+**Setting:** Image Upscaler. Only works when the picture gets **bigger**, such as a 1080p movie in fullscreen on a 4K TV.
 
 **Use ewa_lanczos.** On a weaker graphics card use **lanczos**, on a very weak one **bilinear**.
 
@@ -108,7 +108,7 @@ Lettering at double size with the same filters. The sharper the filter, the clea
 
 ## Image Downscaler (picture gets smaller)
 
-**Setting:** Image Downscaler. It works when the picture gets **smaller**, for example a 4K movie on a 1080p monitor or any movie in a small window.
+**Setting:** Image Downscaler. Only works when the picture gets **smaller**, such as 4K on a 1080p monitor or a movie in a small window.
 
 **Use mitchell.** If you want it sharper, use **lanczos**.
 
@@ -144,7 +144,7 @@ Lettering, scaled down from 4K. **hermite** stays clean without outlines. **lanc
 
 ## Downscale in Linear Light
 
-**On (default)** keeps fine bright details when the picture gets smaller, such as stars or small lights at night. **Off** gives fewer halos at hard edges, but these details get darker.
+**On (default)** keeps fine bright details when shrinking, such as stars or small lights at night. **Off** gives fewer halos at hard edges, but darkens these details.
 
 ![Close-up of a night sky, scaled down from 4K](images/linear-light-719x184.webp)
 
@@ -158,7 +158,7 @@ Why **Downscale in Linear Light** exists: fine black and white pixels look like 
 
 ## Plane Upscaler (enlarging color)
 
-**Setting:** Plane Upscaler (Chroma / Alpha). **Chroma** means color. A video stores brightness and color separately, as two planes. Most videos store color at a lower resolution than brightness. This filter enlarges it. You notice it most at the edges of red or blue lettering, and even there the difference is small.
+**Setting:** Plane Upscaler (Chroma / Alpha). **Chroma** means color. Videos store brightness and color separately, as two planes, and usually color at a lower resolution. This filter enlarges it. You notice it most at the edges of red or blue lettering, and even there only a little.
 
 **Use ewa_lanczos.** On a weak graphics card use **bilinear**.
 
@@ -177,7 +177,7 @@ Most videos are **4:2:0**: four pixels share one color. The Plane Upscaler calcu
 | **bilinear** | Red lettering on black looks slightly washed out at the edge. Faces look the same | A laptop, or when playback stutters | very low |
 | **auto** | Whatever you chose under Upscaling also applies to color | Everyone who only wants to set one filter |  |
 
-If Ctrl+J shows **skipped (done by shader)** in the **Chroma** row, a shader does this job and the filter has no effect.
+If Ctrl+J shows **skipped (done by shader)** for **Chroma**, a shader does this job. The filter then has no effect.
 
 <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>
 
@@ -191,7 +191,7 @@ If Ctrl+J shows **skipped (done by shader)** in the **Chroma** row, a shader doe
 
 ## Global Anti-Ringing
 
-Reduces overshoot caused by reconstruction filters. Overshoot can look like a bright outline beside a dark edge, or a dark outline beside a bright one.
+Reduces overshoot from the scaling filters. It looks like a bright outline beside a dark edge, or a dark one beside a bright edge.
 
 ![Close-up of lettering with lanczos](images/anti-ringing-721x204.webp)
 
@@ -205,17 +205,17 @@ A hard edge, enlarged. **lanczos** overshoots, which you see as outlines. With A
 
 ## Enable Smooth Motion
 
-**On** blends neighboring frames to reduce judder from a frame-rate mismatch. Moving edges can show double contours. **Off** presents unmixed frames.
+**On** blends neighboring frames to reduce judder from a frame-rate mismatch. Moving edges can show double contours. **Off** does not blend.
 
 ![Diagram: a movie with 24 frames per second on a 60 Hz screen, each box is one refresh](images/smooth-motion-719x235.webp)
 
-Diagram: a movie with 24 frames per second on a 60 Hz screen, each box is one refresh. With **Off**, frames stay for three or two refreshes in turn, which causes judder. With **On**, two frames are blended at the change, so each one stays equally long.
+Diagram: a movie with 24 frames per second at 60 Hz, each box is one refresh. With **Off**, frames stay for three or two refreshes in turn, which causes judder. With **On**, two frames are blended at the change, so each one stays equally long.
 
 <a id="scaling-filters-frame-mixer"></a>
 
 ## Frame Mixer (motion)
 
-**Setting:** Frame Mixer. It only works with **Enable Smooth Motion** set to **On**. It helps when a 24 fps movie judders on a 60 Hz TV.
+**Setting:** Frame Mixer. Only works with **Enable Smooth Motion** set to **On**. Helps when a 24 fps movie judders on a 60 Hz TV.
 
 **Use oversample.**
 
@@ -234,19 +234,19 @@ Diagram: a ball moves to the right, each box is one refresh. **none** never blen
 
 ## Present in Advance
 
-How many display refreshes ahead pictures are handed to the display. **Automatic** is recommended: it starts low and adds more only after late pictures. **1 Refresh** gives the lowest delay, but every render peak can drop a picture. **2–4 Refreshes** absorb larger peaks, for example with expensive shaders, and add delay.
+How many refreshes ahead pictures go to the display. **Automatic** is recommended: it starts low and adds more only after late pictures. **1 Refresh** gives the lowest delay, but every render peak can drop a picture. **2–4 Refreshes** absorb larger peaks, such as with expensive shaders, but add delay.
 
 <a id="scaling-filters-oversample-threshold"></a>
 
 ## Oversample Threshold
 
-Avoids blending a second source picture when it contributes only a small share of one display refresh. A value of 0 retains all contributions; larger values can reduce double contours at the cost of a less exact blend.
+Does not blend in a second picture that fills only a small share of a refresh. 0 always blends. Higher values reduce double contours but make the blend less exact.
 
 <a id="scaling-filters-skip-downscale-anti-aliasing"></a>
 
 ## Skip Downscale Anti-Aliasing
 
-**Off (default)** keeps anti-aliasing enabled when shrinking the picture. **On** skips it to save GPU time. Fine lines and patterns can then shimmer or show jagged edges.
+**Off (default)** keeps anti-aliasing when shrinking. **On** skips it to save GPU time. Fine lines and patterns can then shimmer or look jagged.
 
 ![Close-up of branches and a roof edge](images/skip-anti-aliasing-719x364.webp)
 
@@ -256,7 +256,7 @@ Close-up of branches and a roof edge. With **On**, thin branches break up and th
 
 ## Preserve Frame Mixer Cache
 
-**Off (default)** recalculates mixed frames after size or setting changes. **On** briefly reuses old frames. Resizing can look smoother with a short drop in sharpness.
+**Off (default)** recalculates mixed frames after size or setting changes. **On** briefly reuses old frames. Resizing looks smoother but can be less sharp for a moment.
 
 <a id="custom-filters"></a>
 
@@ -315,20 +315,20 @@ The curves of some windows. The faster a curve falls, the fewer outlines and the
 
 | Setting | What it does |
 | --- | --- |
-| <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
-| <a id="scaling-custom-image-upscaler-starting-filter"></a>**Starting Filter** | Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one. |
-| <a id="scaling-custom-image-upscaler-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. See [Kernel and window choices](#kernel-window-choices). |
-| <a id="scaling-custom-image-upscaler-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
-| <a id="scaling-custom-image-upscaler-radius"></a>**Radius** | Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. |
-| <a id="scaling-custom-image-upscaler-clamp"></a>**Clamp** | Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. |
-| <a id="scaling-custom-image-upscaler-blur"></a>**Blur** | Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. |
-| <a id="scaling-custom-image-upscaler-taper"></a>**Taper** | Adjusts the flattened central region of a reconstruction kernel. It changes how the innermost samples are weighted relative to the outer part of the filter. |
-| <a id="scaling-custom-image-upscaler-anti-ringing"></a>**Anti-Ringing** | Overrides anti-ringing for this custom filter. A nonzero value applies that filter-specific strength; zero inherits the global anti-ringing behavior in this implementation. |
-| <a id="scaling-custom-image-upscaler-kernel-parameter-1"></a>**Kernel Parameter 1** | Exposes the first parameter declared tunable by the selected kernel. The meaning is kernel-specific, so it is not a generic sharpness percentage. |
-| <a id="scaling-custom-image-upscaler-kernel-parameter-2"></a>**Kernel Parameter 2** | Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. |
-| <a id="scaling-custom-image-upscaler-window-parameter-1"></a>**Window Parameter 1** | Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper. |
-| <a id="scaling-custom-image-upscaler-window-parameter-2"></a>**Window Parameter 2** | Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters. |
-| <a id="scaling-custom-image-upscaler-polar-ewa"></a>**Polar (EWA)** | **On** weights nearby pixels in both directions together (EWA). **Off** filters horizontally and vertically in separate passes. **Inherit Starting Filter** uses the preset’s method. |
+| <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the starting filter. **Off** uses it unchanged. |
+| <a id="scaling-custom-image-upscaler-starting-filter"></a>**Starting Filter** | The preset your filter is based on. Its values apply until you change them. It is not an extra filter pass. |
+| <a id="scaling-custom-image-upscaler-kernel"></a>**Kernel** | The function that weights the samples. Auto uses the one from the starting filter. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-image-upscaler-window"></a>**Window** | Fades out the outer samples of the kernel, which changes sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-image-upscaler-radius"></a>**Radius** | How far from the target position samples count, for resizable kernels. Larger can change the detail, costs more and can increase ringing. |
+| <a id="scaling-custom-image-upscaler-clamp"></a>**Clamp** | Reduces negative filter weights. They help some sharp filters rebuild edges, but can cause overshoot. |
+| <a id="scaling-custom-image-upscaler-blur"></a>**Blur** | Multiplies the filter width. Below 1 is usually crisper, above 1 softer. |
+| <a id="scaling-custom-image-upscaler-taper"></a>**Taper** | Sets how flat the center of the kernel is, so how much the inner samples weigh against the outer ones. |
+| <a id="scaling-custom-image-upscaler-anti-ringing"></a>**Anti-Ringing** | Anti-ringing strength for this filter only. 0 uses the global setting. |
+| <a id="scaling-custom-image-upscaler-kernel-parameter-1"></a>**Kernel Parameter 1** | First adjustable parameter of the kernel. Its meaning depends on the kernel; it is not a sharpness percentage. |
+| <a id="scaling-custom-image-upscaler-kernel-parameter-2"></a>**Kernel Parameter 2** | Second adjustable parameter of the kernel, if it has one. Together with parameter 1 it sets the shape. |
+| <a id="scaling-custom-image-upscaler-window-parameter-1"></a>**Window Parameter 1** | First adjustable parameter of the window. Its meaning depends on the window, for example how fast the outer weights fall. |
+| <a id="scaling-custom-image-upscaler-window-parameter-2"></a>**Window Parameter 2** | Second adjustable parameter of the window, if it has one. Separate from the two kernel parameters. |
+| <a id="scaling-custom-image-upscaler-polar-ewa"></a>**Polar (EWA)** | **On** weights nearby pixels in both directions together (EWA). **Off** filters horizontally and vertically in turn. **Inherit Starting Filter** uses the preset’s method. |
 
 <a id="scaling-custom-image-downscaler"></a>
 
@@ -336,20 +336,20 @@ The curves of some windows. The faster a curve falls, the fewer outlines and the
 
 | Setting | What it does |
 | --- | --- |
-| <a id="scaling-custom-image-downscaler-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
-| <a id="scaling-custom-image-downscaler-starting-filter"></a>**Starting Filter** | Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one. |
-| <a id="scaling-custom-image-downscaler-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. See [Kernel and window choices](#kernel-window-choices). |
-| <a id="scaling-custom-image-downscaler-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
-| <a id="scaling-custom-image-downscaler-radius"></a>**Radius** | Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. |
-| <a id="scaling-custom-image-downscaler-clamp"></a>**Clamp** | Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. |
-| <a id="scaling-custom-image-downscaler-blur"></a>**Blur** | Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. |
-| <a id="scaling-custom-image-downscaler-taper"></a>**Taper** | Adjusts the flattened central region of a reconstruction kernel. It changes how the innermost samples are weighted relative to the outer part of the filter. |
-| <a id="scaling-custom-image-downscaler-anti-ringing"></a>**Anti-Ringing** | Overrides anti-ringing for this custom filter. A nonzero value applies that filter-specific strength; zero inherits the global anti-ringing behavior in this implementation. |
-| <a id="scaling-custom-image-downscaler-kernel-parameter-1"></a>**Kernel Parameter 1** | Exposes the first parameter declared tunable by the selected kernel. The meaning is kernel-specific, so it is not a generic sharpness percentage. |
-| <a id="scaling-custom-image-downscaler-kernel-parameter-2"></a>**Kernel Parameter 2** | Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. |
-| <a id="scaling-custom-image-downscaler-window-parameter-1"></a>**Window Parameter 1** | Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper. |
-| <a id="scaling-custom-image-downscaler-window-parameter-2"></a>**Window Parameter 2** | Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters. |
-| <a id="scaling-custom-image-downscaler-polar-ewa"></a>**Polar (EWA)** | **On** weights nearby pixels in both directions together (EWA). **Off** filters horizontally and vertically in separate passes. **Inherit Starting Filter** uses the preset’s method. |
+| <a id="scaling-custom-image-downscaler-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the starting filter. **Off** uses it unchanged. |
+| <a id="scaling-custom-image-downscaler-starting-filter"></a>**Starting Filter** | The preset your filter is based on. Its values apply until you change them. It is not an extra filter pass. |
+| <a id="scaling-custom-image-downscaler-kernel"></a>**Kernel** | The function that weights the samples. Auto uses the one from the starting filter. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-image-downscaler-window"></a>**Window** | Fades out the outer samples of the kernel, which changes sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-image-downscaler-radius"></a>**Radius** | How far from the target position samples count, for resizable kernels. Larger can change the detail, costs more and can increase ringing. |
+| <a id="scaling-custom-image-downscaler-clamp"></a>**Clamp** | Reduces negative filter weights. They help some sharp filters rebuild edges, but can cause overshoot. |
+| <a id="scaling-custom-image-downscaler-blur"></a>**Blur** | Multiplies the filter width. Below 1 is usually crisper, above 1 softer. |
+| <a id="scaling-custom-image-downscaler-taper"></a>**Taper** | Sets how flat the center of the kernel is, so how much the inner samples weigh against the outer ones. |
+| <a id="scaling-custom-image-downscaler-anti-ringing"></a>**Anti-Ringing** | Anti-ringing strength for this filter only. 0 uses the global setting. |
+| <a id="scaling-custom-image-downscaler-kernel-parameter-1"></a>**Kernel Parameter 1** | First adjustable parameter of the kernel. Its meaning depends on the kernel; it is not a sharpness percentage. |
+| <a id="scaling-custom-image-downscaler-kernel-parameter-2"></a>**Kernel Parameter 2** | Second adjustable parameter of the kernel, if it has one. Together with parameter 1 it sets the shape. |
+| <a id="scaling-custom-image-downscaler-window-parameter-1"></a>**Window Parameter 1** | First adjustable parameter of the window. Its meaning depends on the window, for example how fast the outer weights fall. |
+| <a id="scaling-custom-image-downscaler-window-parameter-2"></a>**Window Parameter 2** | Second adjustable parameter of the window, if it has one. Separate from the two kernel parameters. |
+| <a id="scaling-custom-image-downscaler-polar-ewa"></a>**Polar (EWA)** | **On** weights nearby pixels in both directions together (EWA). **Off** filters horizontally and vertically in turn. **Inherit Starting Filter** uses the preset’s method. |
 
 <a id="scaling-custom-plane-upscaler-chroma-alpha"></a>
 
@@ -357,20 +357,20 @@ The curves of some windows. The faster a curve falls, the fewer outlines and the
 
 | Setting | What it does |
 | --- | --- |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a>**Starting Filter** | Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. See [Kernel and window choices](#kernel-window-choices). |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a>**Radius** | Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-clamp"></a>**Clamp** | Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-blur"></a>**Blur** | Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-taper"></a>**Taper** | Adjusts the flattened central region of a reconstruction kernel. It changes how the innermost samples are weighted relative to the outer part of the filter. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-anti-ringing"></a>**Anti-Ringing** | Overrides anti-ringing for this custom filter. A nonzero value applies that filter-specific strength; zero inherits the global anti-ringing behavior in this implementation. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-1"></a>**Kernel Parameter 1** | Exposes the first parameter declared tunable by the selected kernel. The meaning is kernel-specific, so it is not a generic sharpness percentage. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-2"></a>**Kernel Parameter 2** | Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a>**Window Parameter 1** | Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-2"></a>**Window Parameter 2** | Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | **On** weights nearby pixels in both directions together (EWA). **Off** filters horizontally and vertically in separate passes. **Inherit Starting Filter** uses the preset’s method. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the starting filter. **Off** uses it unchanged. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a>**Starting Filter** | The preset your filter is based on. Its values apply until you change them. It is not an extra filter pass. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a>**Kernel** | The function that weights the samples. Auto uses the one from the starting filter. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>**Window** | Fades out the outer samples of the kernel, which changes sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a>**Radius** | How far from the target position samples count, for resizable kernels. Larger can change the detail, costs more and can increase ringing. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-clamp"></a>**Clamp** | Reduces negative filter weights. They help some sharp filters rebuild edges, but can cause overshoot. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-blur"></a>**Blur** | Multiplies the filter width. Below 1 is usually crisper, above 1 softer. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-taper"></a>**Taper** | Sets how flat the center of the kernel is, so how much the inner samples weigh against the outer ones. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-anti-ringing"></a>**Anti-Ringing** | Anti-ringing strength for this filter only. 0 uses the global setting. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-1"></a>**Kernel Parameter 1** | First adjustable parameter of the kernel. Its meaning depends on the kernel; it is not a sharpness percentage. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-2"></a>**Kernel Parameter 2** | Second adjustable parameter of the kernel, if it has one. Together with parameter 1 it sets the shape. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a>**Window Parameter 1** | First adjustable parameter of the window. Its meaning depends on the window, for example how fast the outer weights fall. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-2"></a>**Window Parameter 2** | Second adjustable parameter of the window, if it has one. Separate from the two kernel parameters. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | **On** weights nearby pixels in both directions together (EWA). **Off** filters horizontally and vertically in turn. **Inherit Starting Filter** uses the preset’s method. |
 
 <a id="scaling-custom-plane-downscaler-chroma-alpha"></a>
 
@@ -378,20 +378,20 @@ The curves of some windows. The faster a curve falls, the fewer outlines and the
 
 | Setting | What it does |
 | --- | --- |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a>**Starting Filter** | Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. See [Kernel and window choices](#kernel-window-choices). |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a>**Radius** | Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-clamp"></a>**Clamp** | Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-blur"></a>**Blur** | Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-taper"></a>**Taper** | Adjusts the flattened central region of a reconstruction kernel. It changes how the innermost samples are weighted relative to the outer part of the filter. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-anti-ringing"></a>**Anti-Ringing** | Overrides anti-ringing for this custom filter. A nonzero value applies that filter-specific strength; zero inherits the global anti-ringing behavior in this implementation. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-1"></a>**Kernel Parameter 1** | Exposes the first parameter declared tunable by the selected kernel. The meaning is kernel-specific, so it is not a generic sharpness percentage. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-2"></a>**Kernel Parameter 2** | Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a>**Window Parameter 1** | Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-2"></a>**Window Parameter 2** | Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | **On** weights nearby pixels in both directions together (EWA). **Off** filters horizontally and vertically in separate passes. **Inherit Starting Filter** uses the preset’s method. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the starting filter. **Off** uses it unchanged. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a>**Starting Filter** | The preset your filter is based on. Its values apply until you change them. It is not an extra filter pass. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a>**Kernel** | The function that weights the samples. Auto uses the one from the starting filter. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>**Window** | Fades out the outer samples of the kernel, which changes sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a>**Radius** | How far from the target position samples count, for resizable kernels. Larger can change the detail, costs more and can increase ringing. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-clamp"></a>**Clamp** | Reduces negative filter weights. They help some sharp filters rebuild edges, but can cause overshoot. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-blur"></a>**Blur** | Multiplies the filter width. Below 1 is usually crisper, above 1 softer. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-taper"></a>**Taper** | Sets how flat the center of the kernel is, so how much the inner samples weigh against the outer ones. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-anti-ringing"></a>**Anti-Ringing** | Anti-ringing strength for this filter only. 0 uses the global setting. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-1"></a>**Kernel Parameter 1** | First adjustable parameter of the kernel. Its meaning depends on the kernel; it is not a sharpness percentage. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-2"></a>**Kernel Parameter 2** | Second adjustable parameter of the kernel, if it has one. Together with parameter 1 it sets the shape. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a>**Window Parameter 1** | First adjustable parameter of the window. Its meaning depends on the window, for example how fast the outer weights fall. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-2"></a>**Window Parameter 2** | Second adjustable parameter of the window, if it has one. Separate from the two kernel parameters. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | **On** weights nearby pixels in both directions together (EWA). **Off** filters horizontally and vertically in turn. **Inherit Starting Filter** uses the preset’s method. |
 
 <a id="scaling-custom-frame-mixer"></a>
 
@@ -399,20 +399,20 @@ The curves of some windows. The faster a curve falls, the fewer outlines and the
 
 | Setting | What it does |
 | --- | --- |
-| <a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
-| <a id="scaling-custom-frame-mixer-starting-filter"></a>**Starting Filter** | Selects the temporal preset from which the custom Frame Mixer settings start. Parameters below override compatible parts of that preset. |
-| <a id="scaling-custom-frame-mixer-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. See [Kernel and window choices](#kernel-window-choices). |
-| <a id="scaling-custom-frame-mixer-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
-| <a id="scaling-custom-frame-mixer-radius"></a>**Radius** | Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. |
-| <a id="scaling-custom-frame-mixer-clamp"></a>**Clamp** | Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. |
-| <a id="scaling-custom-frame-mixer-blur"></a>**Blur** | Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. |
-| <a id="scaling-custom-frame-mixer-taper"></a>**Taper** | Adjusts the flattened central region of a reconstruction kernel. It changes how the innermost samples are weighted relative to the outer part of the filter. |
-| <a id="scaling-custom-frame-mixer-anti-ringing"></a>**Anti-Ringing** | Overrides anti-ringing for this custom filter. A nonzero value applies that filter-specific strength; zero inherits the global anti-ringing behavior in this implementation. |
-| <a id="scaling-custom-frame-mixer-kernel-parameter-1"></a>**Kernel Parameter 1** | Exposes the first parameter declared tunable by the selected kernel. The meaning is kernel-specific, so it is not a generic sharpness percentage. |
-| <a id="scaling-custom-frame-mixer-kernel-parameter-2"></a>**Kernel Parameter 2** | Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. |
-| <a id="scaling-custom-frame-mixer-window-parameter-1"></a>**Window Parameter 1** | Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper. |
-| <a id="scaling-custom-frame-mixer-window-parameter-2"></a>**Window Parameter 2** | Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters. |
-| <a id="scaling-custom-frame-mixer-polar-ewa"></a>**Polar (EWA)** | This choice is disabled for the frame mixer. It remains one-dimensional and blends frames over time. |
+| <a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the starting filter. **Off** uses it unchanged. |
+| <a id="scaling-custom-frame-mixer-starting-filter"></a>**Starting Filter** | The preset for blending frames that you start from. The parameters below override matching parts of it. |
+| <a id="scaling-custom-frame-mixer-kernel"></a>**Kernel** | The function that weights the samples. Auto uses the one from the starting filter. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-frame-mixer-window"></a>**Window** | Fades out the outer samples of the kernel, which changes sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-frame-mixer-radius"></a>**Radius** | How far from the target position samples count, for resizable kernels. Larger can change the detail, costs more and can increase ringing. |
+| <a id="scaling-custom-frame-mixer-clamp"></a>**Clamp** | Reduces negative filter weights. They help some sharp filters rebuild edges, but can cause overshoot. |
+| <a id="scaling-custom-frame-mixer-blur"></a>**Blur** | Multiplies the filter width. Below 1 is usually crisper, above 1 softer. |
+| <a id="scaling-custom-frame-mixer-taper"></a>**Taper** | Sets how flat the center of the kernel is, so how much the inner samples weigh against the outer ones. |
+| <a id="scaling-custom-frame-mixer-anti-ringing"></a>**Anti-Ringing** | Anti-ringing strength for this filter only. 0 uses the global setting. |
+| <a id="scaling-custom-frame-mixer-kernel-parameter-1"></a>**Kernel Parameter 1** | First adjustable parameter of the kernel. Its meaning depends on the kernel; it is not a sharpness percentage. |
+| <a id="scaling-custom-frame-mixer-kernel-parameter-2"></a>**Kernel Parameter 2** | Second adjustable parameter of the kernel, if it has one. Together with parameter 1 it sets the shape. |
+| <a id="scaling-custom-frame-mixer-window-parameter-1"></a>**Window Parameter 1** | First adjustable parameter of the window. Its meaning depends on the window, for example how fast the outer weights fall. |
+| <a id="scaling-custom-frame-mixer-window-parameter-2"></a>**Window Parameter 2** | Second adjustable parameter of the window, if it has one. Separate from the two kernel parameters. |
+| <a id="scaling-custom-frame-mixer-polar-ewa"></a>**Polar (EWA)** | Disabled for the frame mixer. It stays one-dimensional and blends frames over time. |
 
 ---
 

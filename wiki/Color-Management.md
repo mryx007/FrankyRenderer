@@ -52,27 +52,27 @@ How much of BT.2020 the smaller color ranges cover.
 
 ![Calculated dark tones with BT.1886 for three screen contrasts: the lower the contrast, the more dark areas are brightened so that details stay visible](images/display-contrast-719x260.webp)
 
-Calculated dark tones with BT.1886 for three screen contrasts: the lower the contrast, the more dark areas are brightened so that details stay visible.
+Calculated dark tones with BT.1886 for three screen contrasts. The lower the contrast, the more dark areas are brightened. This keeps details visible.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="color-management-display-display-gamut"></a>**Display Gamut** | The colors your display shows. Not available while an ICC profile is used. **BT.709** (default) fits normal monitors and TVs in sRGB mode. **P3-D65 (Display P3)** fits wide-gamut monitors and TVs in their native mode; this keeps colors from looking oversaturated. **BT.2020** only for displays that really cover it. **DCI-P3 (DCI white)** is for cinema projectors; its white looks greenish on a monitor. **SMPTE C** and **EBU / PAL** are for old NTSC and PAL tube displays. |
-| <a id="color-management-display-display-gamma"></a>**Display Gamma** | Describes how the display decodes the SDR signal. The menu includes Auto, gamma values from 1.80 to 2.80 and BT.1886. |
-| <a id="color-management-display-display-contrast"></a>**Display Contrast** | Supplies the display contrast ratio used by the BT.1886 calibration curve. The black level affects the shape of that curve. |
-| <a id="color-management-display-sdr-gamma-processing"></a>**SDR Gamma Processing** | Optionally gives SDR material a chosen gamma appearance on the calibrated display. Off retains the ordinary SDR processing route. |
-| <a id="color-management-display-hdr-to-sdr-gamma-processing"></a>**HDR to SDR Gamma Processing** | The same for HDR shown on an SDR display: the tone mapped picture looks like the chosen gamma. **Off** leaves it as tone mapped, **Like SDR** follows SDR Gamma Processing. |
+| <a id="color-management-display-display-gamut"></a>**Display Gamut** | The colors your display shows. Not available while an ICC profile is used. **BT.709** (default) fits normal monitors and TVs in sRGB mode. **P3-D65 (Display P3)** fits wide-gamut monitors and TVs in their native mode, so colors do not look oversaturated. **BT.2020** is only for displays that really cover it. **DCI-P3 (DCI white)** is for cinema projectors; its white looks greenish on a monitor. **SMPTE C** and **EBU / PAL** are for old NTSC and PAL tube displays. |
+| <a id="color-management-display-display-gamma"></a>**Display Gamma** | How the display decodes the SDR signal. You can choose Auto, 1.80 to 2.80 or BT.1886. |
+| <a id="color-management-display-display-contrast"></a>**Display Contrast** | Contrast ratio of the display for the BT.1886 curve. The black level affects the shape of that curve. |
+| <a id="color-management-display-sdr-gamma-processing"></a>**SDR Gamma Processing** | Makes SDR look like the chosen gamma on the calibrated display. Off keeps the normal SDR processing. |
+| <a id="color-management-display-hdr-to-sdr-gamma-processing"></a>**HDR to SDR Gamma Processing** | The same for HDR on an SDR display: the tone mapped picture looks like the chosen gamma. **Off** leaves it as tone mapped, **Like SDR** follows SDR Gamma Processing. |
 
 <a id="color-management-icc-profile"></a>
 
 ## ICC Profile
 
-An ICC profile describes how the display reproduces color. If several active corrections address the same issue, the effect can become too strong.
+An ICC profile describes how the display reproduces color. If several active corrections fix the same issue, the effect can become too strong.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="color-management-icc-profile-icc-profile-file"></a>**ICC Profile File** | Selects an ICC/ICM profile describing the actual display/color space you want to render to. The profile is a description of color behavior, not an enhancement preset. |
-| <a id="color-management-icc-profile-enable-icc-profile"></a>**Enable ICC Profile** | **On** uses a valid ICC profile to correct colors on the SDR output path. **Off** bypasses that ICC correction. |
-| <a id="color-management-icc-profile-icc-rendering-intent"></a>**ICC Rendering Intent** | Chooses how the profile’s conversion handles colors near or outside the display gamut. Relative Colorimetric aims to retain in-gamut color relationships and fit out-of-gamut colors to a boundary; Perceptual uses the profile’s perceptual treatment of the overall image. |
+| <a id="color-management-icc-profile-icc-profile-file"></a>**ICC Profile File** | The ICC/ICM profile of your display or target color space. It describes color behavior and is not an enhancement preset. |
+| <a id="color-management-icc-profile-enable-icc-profile"></a>**Enable ICC Profile** | **On** corrects colors on SDR output with a valid ICC profile. **Off** skips that correction. |
+| <a id="color-management-icc-profile-icc-rendering-intent"></a>**ICC Rendering Intent** | How the profile handles colors near or outside the display gamut. Relative Colorimetric keeps the relations of colors inside the gamut and moves the others to its boundary. Perceptual uses the profile’s perceptual treatment for the whole picture. |
 
 <a id="color-management-3d-lut"></a>
 
@@ -86,10 +86,10 @@ Example of a 3D LUT that makes bright areas warmer.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="color-management-3d-lut-lut-file"></a>**LUT File** | Selects an external three-dimensional .cube lookup table. A 3D LUT maps combinations of red, green and blue to new combinations, for calibration or an intentional look. |
-| <a id="color-management-3d-lut-enable-3d-lut"></a>**Enable 3D LUT** | **On** applies the 3D LUT at the stage selected by LUT Type. **Off** bypasses the 3D LUT. |
-| <a id="color-management-3d-lut-lut-from-video-folder"></a>**LUT from Video Folder** | **On** looks for a matching .cube file beside the video, then for a single .cube file in the folder. **Off**, or no clear match, uses the chosen LUT file. **Enable 3D LUT** must be on. |
-| <a id="color-management-3d-lut-lut-type"></a>**LUT Type** | Determines where and in which RGB representation a manually typed LUT is applied. Default (SDR Calibration) keeps FrankyRenderer’s normal output-calibration slot. |
+| <a id="color-management-3d-lut-lut-file"></a>**LUT File** | An external .cube 3D LUT. It maps combinations of red, green and blue to new ones, for calibration or a certain look. |
+| <a id="color-management-3d-lut-enable-3d-lut"></a>**Enable 3D LUT** | **On** applies the 3D LUT at the stage set by LUT Type. **Off** skips it. |
+| <a id="color-management-3d-lut-lut-from-video-folder"></a>**LUT from Video Folder** | **On** looks for a matching .cube file beside the video, then for a single one in the folder. With **Off** or no clear match, the chosen LUT file is used. **Enable 3D LUT** must be on. |
+| <a id="color-management-3d-lut-lut-type"></a>**LUT Type** | Where and in which RGB form the LUT is applied. Default (SDR Calibration) keeps FrankyRenderer’s normal output-calibration slot. |
 
 <a id="color-management-hdr-3d-lut"></a>
 
@@ -100,7 +100,7 @@ FrankyRenderer uses this LUT when it outputs HDR, for example to calibrate an HD
 | Setting | What it does |
 | --- | --- |
 | <a id="color-management-hdr-3d-lut-hdr-lut-file"></a>**HDR LUT File** | Selects a .cube 3D LUT for HDR output. It must be made for a PQ BT.2020 signal; a LUT for SDR does not fit here. |
-| <a id="color-management-hdr-3d-lut-enable-hdr-3d-lut"></a>**Enable HDR 3D LUT** | For Windows HDR output: **On** applies the HDR LUT to the final PQ BT.2020 signal. It has no effect on SDR output. For SDR, use the [3D LUT](#color-management-3d-lut) above. |
+| <a id="color-management-hdr-3d-lut-enable-hdr-3d-lut"></a>**Enable HDR 3D LUT** | For Windows HDR output. **On** applies the HDR LUT to the final PQ BT.2020 signal. It does not affect SDR output; use the [3D LUT](#color-management-3d-lut) above for that. |
 
 ---
 

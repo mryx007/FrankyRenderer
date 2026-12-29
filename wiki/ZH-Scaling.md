@@ -58,13 +58,13 @@
 
 ## RTX 视频超分辨率
 
-**开启**时，放大视频会请求 NVIDIA 驱动进行 AI 放大。NVIDIA app 中也必须启用 Super Resolution。**关闭**时使用普通的缩放滤镜。
+**开启**时，放大视频会请求 NVIDIA 驱动进行 AI 放大，NVIDIA app 中也须启用 Super Resolution。**关闭**时使用普通缩放滤镜。
 
 <a id="scaling-filters-image-upscaler"></a>
 
 ## 图像放大器（画面变大）
 
-**设置：** 图像放大器。画面**变大**时起作用，例如在 4K 电视上全屏播放 1080p 电影。
+**设置：** 图像放大器。仅在画面**变大**时起作用，例如在 4K 电视上全屏播放 1080p 电影。
 
 **使用 ewa_lanczos。** 显卡较弱时使用 **lanczos** ，很弱时使用 **bilinear** 。
 
@@ -108,7 +108,7 @@
 
 ## 图像缩小器（画面变小）
 
-**设置：** 图像缩小器。画面**变小**时起作用，例如在 1080p 显示器上看 4K 电影，或在小窗口中播放任何电影。
+**设置：** 图像缩小器。仅在画面**变小**时起作用，例如在 1080p 显示器上看 4K，或在小窗口中看电影。
 
 **使用 mitchell。** 想要更锐利则使用 **lanczos** 。
 
@@ -144,7 +144,7 @@
 
 ## 在线性光中缩小
 
-**开启（默认）** 时，缩小画面会保留细小的明亮细节，例如星星或夜晚的小灯光。 **关闭** 时，硬边缘处的光晕更少，但这些细节会变暗。
+**开启（默认）** 时，缩小画面会保留细小的亮部细节，例如星星或夜晚的小灯光。 **关闭** 时，硬边缘的光晕更少，但这些细节会变暗。
 
 ![从 4K 缩小的夜空特写](images/linear-light-719x184.webp)
 
@@ -158,7 +158,7 @@
 
 ## 平面放大器（放大颜色）
 
-**设置：** 平面放大器 (色度 / Alpha)。**色度**就是颜色。视频将亮度和颜色分开存储，即两个平面。大多数视频的颜色分辨率低于亮度，此滤镜负责将颜色放大。红色或蓝色文字的边缘最容易看出，但差别也很小。
+**设置：** 平面放大器 (色度 / Alpha)。**色度**就是颜色。视频将亮度和颜色分开存储，即两个平面，颜色的分辨率通常较低。此滤镜负责放大颜色。红色或蓝色文字的边缘最容易看出，但差别也很小。
 
 **使用 ewa_lanczos。** 显卡较弱时使用 **bilinear** 。
 
@@ -177,7 +177,7 @@
 | **bilinear** | 黑底红字的边缘略显褪色，人脸看起来没有区别 | 笔记本，或播放卡顿时 | 很低 |
 | **auto** | “放大”中选择的滤镜也用于颜色 | 只想设置一个滤镜的人 |  |
 
-如果 Ctrl+J 的 **Chroma** 一行显示 **skipped (done by shader)** ，说明由着色器完成此工作，该滤镜不起作用。
+如果 Ctrl+J 的 **Chroma** 一行显示 **skipped (done by shader)** ，说明由着色器完成，该滤镜不起作用。
 
 <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>
 
@@ -191,7 +191,7 @@
 
 ## 全局抗振铃
 
-减少重建滤镜引起的过冲。过冲可能表现为暗边旁的亮轮廓，或亮边旁的暗轮廓。
+减少缩放滤镜引起的过冲，即暗边旁的亮轮廓，或亮边旁的暗轮廓。
 
 ![使用 lanczos 的文字特写](images/anti-ringing-721x204.webp)
 
@@ -205,7 +205,7 @@
 
 ## 启用平滑运动
 
-**开启**时混合相邻的帧，以减少帧率不匹配引起的抖动。运动边缘可能出现重影。**关闭**时显示未混合的帧。
+**开启**时混合相邻的帧，减少帧率不匹配引起的抖动，运动边缘可能出现重影。**关闭**时不混合。
 
 ![示意图：每秒 24 帧的电影在 60 Hz 屏幕上播放，每个方框是一次刷新](images/smooth-motion-719x235.webp)
 
@@ -215,7 +215,7 @@
 
 ## 帧混合器（运动）
 
-**设置：** 帧混合器。仅在**启用平滑运动**设为**开启**时起作用。当 24 fps 的电影在 60 Hz 电视上抖动时有帮助。
+**设置：** 帧混合器。仅在**启用平滑运动**设为**开启**时起作用。24 fps 的电影在 60 Hz 电视上抖动时有帮助。
 
 **使用 oversample。**
 
@@ -234,19 +234,19 @@
 
 ## 预呈现帧数
 
-提前多少次显示器刷新将画面交给显示器。推荐**自动**：从较低的值开始，仅在画面迟到后增加。**1 次刷新**延迟最低，但每次渲染峰值都可能丢帧。**2–4 次刷新**能吸收更大的峰值，例如使用高开销着色器时，但会增加延迟。
+提前多少次刷新将画面交给显示器。推荐**自动**：从较低的值开始，仅在画面迟到后增加。**1 次刷新**延迟最低，但每次渲染峰值都可能丢帧。**2–4 次刷新**能吸收更大的峰值，例如使用高开销着色器时，但会增加延迟。
 
 <a id="scaling-filters-oversample-threshold"></a>
 
 ## 过采样阈值
 
-当第二个源画面在一次刷新中只占很小比例时，避免将其混入。0 表示保留所有部分；数值越大，重影越少，但混合的准确度也越低。
+第二个画面在一次刷新中占比很小时，不将其混入。0 表示始终混合；数值越大，重影越少，但混合越不准确。
 
 <a id="scaling-filters-skip-downscale-anti-aliasing"></a>
 
 ## 跳过降采样抗锯齿
 
-**关闭（默认）** 时，缩小画面会保持抗锯齿。**开启**时跳过抗锯齿以节省 GPU 时间，细线和图案可能闪烁或出现锯齿。
+**关闭（默认）** 时，缩小画面会保持抗锯齿。**开启**时跳过以节省 GPU 时间，细线和图案可能闪烁或出现锯齿。
 
 ![树枝和屋檐的特写](images/skip-anti-aliasing-719x364.webp)
 
@@ -256,7 +256,7 @@
 
 ## 保留帧混合器缓存
 
-**关闭（默认）** 时，改变大小或设置后会重新计算混合帧。**开启**时短暂沿用旧帧，调整窗口大小时可能更流畅，但清晰度会短暂下降。
+**关闭（默认）** 时，改变大小或设置后会重新计算混合帧。**开启**时短暂沿用旧帧，调整大小时更流畅，但清晰度会短暂下降。
 
 <a id="custom-filters"></a>
 
@@ -315,19 +315,19 @@
 
 | 设置 | 作用 |
 | --- | --- |
-| <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**启用自定义设置** | **开启**时可以调整所选的起始滤镜。**关闭**时恢复使用起始滤镜本身。 |
-| <a id="scaling-custom-image-upscaler-starting-filter"></a>**起始滤镜** | 选择一个预设，自定义滤镜会继承其属性，直到你更改它们。它是基础配置，不是在自定义滤镜之前额外添加的一次处理。 |
-| <a id="scaling-custom-image-upscaler-kernel"></a>**核函数** | 选择为采样分配权重的重建函数。自动会继承起始预设。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
-| <a id="scaling-custom-image-upscaler-window"></a>**窗函数** | 选择应用于重建核函数的加权包络。窗函数可使核函数外侧的采样逐渐衰减，从而改变锐度和振铃。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
-| <a id="scaling-custom-image-upscaler-radius"></a>**半径** | 设定可调核函数的范围：离目标位置多远的采样仍参与计算。范围越大，可保留或重建的细节会不同，但采样开销更高，振铃也可能增加。 |
-| <a id="scaling-custom-image-upscaler-clamp"></a>**钳制** | 减少负权重的作用。负权重有助于某些锐利的滤镜重建边缘，但也可能产生过冲。 |
-| <a id="scaling-custom-image-upscaler-blur"></a>**模糊** | 缩放滤镜的宽度。小于 1 通常更窄、更清晰；大于 1 更宽、更柔和。 |
-| <a id="scaling-custom-image-upscaler-taper"></a>**锥形衰减** | 调整核函数中心的平坦区域。它改变最内侧采样相对于外侧部分的权重。 |
-| <a id="scaling-custom-image-upscaler-anti-ringing"></a>**抗振铃** | 单独设定此自定义滤镜的抗振铃强度。非零值使用该强度；0 表示沿用全局抗振铃。 |
-| <a id="scaling-custom-image-upscaler-kernel-parameter-1"></a>**核函数参数 1** | 所选核函数的第一个可调参数。其含义取决于核函数，因此不是通用的锐度百分比。 |
-| <a id="scaling-custom-image-upscaler-kernel-parameter-2"></a>**核函数参数 2** | 所选核函数的第二个可调参数（如果有）。它与参数 1 共同决定函数的形状。 |
-| <a id="scaling-custom-image-upscaler-window-parameter-1"></a>**窗函数参数 1** | 所选窗函数的第一个可调参数。其含义取决于该函数，可能改变外侧权重衰减的快慢。 |
-| <a id="scaling-custom-image-upscaler-window-parameter-2"></a>**窗函数参数 2** | 仅当所选窗函数确实提供第二个可调参数时才可用。它与两个核函数参数无关。 |
+| <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**启用自定义设置** | **开启**时可以调整起始滤镜。**关闭**时直接使用起始滤镜。 |
+| <a id="scaling-custom-image-upscaler-starting-filter"></a>**起始滤镜** | 自定义滤镜所依据的预设，其数值在你更改之前一直有效。它不是额外的一次处理。 |
+| <a id="scaling-custom-image-upscaler-kernel"></a>**核函数** | 为采样分配权重的函数。自动会沿用起始滤镜的函数。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
+| <a id="scaling-custom-image-upscaler-window"></a>**窗函数** | 使核函数外侧的采样逐渐衰减，从而改变锐度和振铃。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
+| <a id="scaling-custom-image-upscaler-radius"></a>**半径** | 离目标位置多远的采样仍参与计算（仅限可调核函数）。范围越大，细节会不同，开销更高，振铃也可能增加。 |
+| <a id="scaling-custom-image-upscaler-clamp"></a>**钳制** | 减少负权重。负权重有助于某些锐利的滤镜重建边缘，但可能产生过冲。 |
+| <a id="scaling-custom-image-upscaler-blur"></a>**模糊** | 滤镜宽度的倍数。小于 1 通常更清晰，大于 1 更柔和。 |
+| <a id="scaling-custom-image-upscaler-taper"></a>**锥形衰减** | 调整核函数中心的平坦程度，即内侧采样相对于外侧的权重。 |
+| <a id="scaling-custom-image-upscaler-anti-ringing"></a>**抗振铃** | 仅用于此滤镜的抗振铃强度。0 表示沿用全局设置。 |
+| <a id="scaling-custom-image-upscaler-kernel-parameter-1"></a>**核函数参数 1** | 核函数的第一个可调参数。含义取决于核函数，不是锐度百分比。 |
+| <a id="scaling-custom-image-upscaler-kernel-parameter-2"></a>**核函数参数 2** | 核函数的第二个可调参数（如果有）。与参数 1 共同决定形状。 |
+| <a id="scaling-custom-image-upscaler-window-parameter-1"></a>**窗函数参数 1** | 窗函数的第一个可调参数。含义取决于窗函数，例如外侧权重衰减的快慢。 |
+| <a id="scaling-custom-image-upscaler-window-parameter-2"></a>**窗函数参数 2** | 窗函数的第二个可调参数（如果有）。与两个核函数参数无关。 |
 | <a id="scaling-custom-image-upscaler-polar-ewa"></a>**极坐标 (EWA)** | **开启**时，同时在两个方向上对附近像素加权 (EWA)。**关闭**时，水平和垂直方向分别滤波。**继承起始滤镜**使用预设的方式。 |
 
 <a id="scaling-custom-image-downscaler"></a>
@@ -336,19 +336,19 @@
 
 | 设置 | 作用 |
 | --- | --- |
-| <a id="scaling-custom-image-downscaler-enable-custom-settings"></a>**启用自定义设置** | **开启**时可以调整所选的起始滤镜。**关闭**时恢复使用起始滤镜本身。 |
-| <a id="scaling-custom-image-downscaler-starting-filter"></a>**起始滤镜** | 选择一个预设，自定义滤镜会继承其属性，直到你更改它们。它是基础配置，不是在自定义滤镜之前额外添加的一次处理。 |
-| <a id="scaling-custom-image-downscaler-kernel"></a>**核函数** | 选择为采样分配权重的重建函数。自动会继承起始预设。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
-| <a id="scaling-custom-image-downscaler-window"></a>**窗函数** | 选择应用于重建核函数的加权包络。窗函数可使核函数外侧的采样逐渐衰减，从而改变锐度和振铃。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
-| <a id="scaling-custom-image-downscaler-radius"></a>**半径** | 设定可调核函数的范围：离目标位置多远的采样仍参与计算。范围越大，可保留或重建的细节会不同，但采样开销更高，振铃也可能增加。 |
-| <a id="scaling-custom-image-downscaler-clamp"></a>**钳制** | 减少负权重的作用。负权重有助于某些锐利的滤镜重建边缘，但也可能产生过冲。 |
-| <a id="scaling-custom-image-downscaler-blur"></a>**模糊** | 缩放滤镜的宽度。小于 1 通常更窄、更清晰；大于 1 更宽、更柔和。 |
-| <a id="scaling-custom-image-downscaler-taper"></a>**锥形衰减** | 调整核函数中心的平坦区域。它改变最内侧采样相对于外侧部分的权重。 |
-| <a id="scaling-custom-image-downscaler-anti-ringing"></a>**抗振铃** | 单独设定此自定义滤镜的抗振铃强度。非零值使用该强度；0 表示沿用全局抗振铃。 |
-| <a id="scaling-custom-image-downscaler-kernel-parameter-1"></a>**核函数参数 1** | 所选核函数的第一个可调参数。其含义取决于核函数，因此不是通用的锐度百分比。 |
-| <a id="scaling-custom-image-downscaler-kernel-parameter-2"></a>**核函数参数 2** | 所选核函数的第二个可调参数（如果有）。它与参数 1 共同决定函数的形状。 |
-| <a id="scaling-custom-image-downscaler-window-parameter-1"></a>**窗函数参数 1** | 所选窗函数的第一个可调参数。其含义取决于该函数，可能改变外侧权重衰减的快慢。 |
-| <a id="scaling-custom-image-downscaler-window-parameter-2"></a>**窗函数参数 2** | 仅当所选窗函数确实提供第二个可调参数时才可用。它与两个核函数参数无关。 |
+| <a id="scaling-custom-image-downscaler-enable-custom-settings"></a>**启用自定义设置** | **开启**时可以调整起始滤镜。**关闭**时直接使用起始滤镜。 |
+| <a id="scaling-custom-image-downscaler-starting-filter"></a>**起始滤镜** | 自定义滤镜所依据的预设，其数值在你更改之前一直有效。它不是额外的一次处理。 |
+| <a id="scaling-custom-image-downscaler-kernel"></a>**核函数** | 为采样分配权重的函数。自动会沿用起始滤镜的函数。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
+| <a id="scaling-custom-image-downscaler-window"></a>**窗函数** | 使核函数外侧的采样逐渐衰减，从而改变锐度和振铃。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
+| <a id="scaling-custom-image-downscaler-radius"></a>**半径** | 离目标位置多远的采样仍参与计算（仅限可调核函数）。范围越大，细节会不同，开销更高，振铃也可能增加。 |
+| <a id="scaling-custom-image-downscaler-clamp"></a>**钳制** | 减少负权重。负权重有助于某些锐利的滤镜重建边缘，但可能产生过冲。 |
+| <a id="scaling-custom-image-downscaler-blur"></a>**模糊** | 滤镜宽度的倍数。小于 1 通常更清晰，大于 1 更柔和。 |
+| <a id="scaling-custom-image-downscaler-taper"></a>**锥形衰减** | 调整核函数中心的平坦程度，即内侧采样相对于外侧的权重。 |
+| <a id="scaling-custom-image-downscaler-anti-ringing"></a>**抗振铃** | 仅用于此滤镜的抗振铃强度。0 表示沿用全局设置。 |
+| <a id="scaling-custom-image-downscaler-kernel-parameter-1"></a>**核函数参数 1** | 核函数的第一个可调参数。含义取决于核函数，不是锐度百分比。 |
+| <a id="scaling-custom-image-downscaler-kernel-parameter-2"></a>**核函数参数 2** | 核函数的第二个可调参数（如果有）。与参数 1 共同决定形状。 |
+| <a id="scaling-custom-image-downscaler-window-parameter-1"></a>**窗函数参数 1** | 窗函数的第一个可调参数。含义取决于窗函数，例如外侧权重衰减的快慢。 |
+| <a id="scaling-custom-image-downscaler-window-parameter-2"></a>**窗函数参数 2** | 窗函数的第二个可调参数（如果有）。与两个核函数参数无关。 |
 | <a id="scaling-custom-image-downscaler-polar-ewa"></a>**极坐标 (EWA)** | **开启**时，同时在两个方向上对附近像素加权 (EWA)。**关闭**时，水平和垂直方向分别滤波。**继承起始滤镜**使用预设的方式。 |
 
 <a id="scaling-custom-plane-upscaler-chroma-alpha"></a>
@@ -357,19 +357,19 @@
 
 | 设置 | 作用 |
 | --- | --- |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a>**启用自定义设置** | **开启**时可以调整所选的起始滤镜。**关闭**时恢复使用起始滤镜本身。 |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a>**起始滤镜** | 选择一个预设，自定义滤镜会继承其属性，直到你更改它们。它是基础配置，不是在自定义滤镜之前额外添加的一次处理。 |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a>**核函数** | 选择为采样分配权重的重建函数。自动会继承起始预设。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>**窗函数** | 选择应用于重建核函数的加权包络。窗函数可使核函数外侧的采样逐渐衰减，从而改变锐度和振铃。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a>**半径** | 设定可调核函数的范围：离目标位置多远的采样仍参与计算。范围越大，可保留或重建的细节会不同，但采样开销更高，振铃也可能增加。 |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-clamp"></a>**钳制** | 减少负权重的作用。负权重有助于某些锐利的滤镜重建边缘，但也可能产生过冲。 |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-blur"></a>**模糊** | 缩放滤镜的宽度。小于 1 通常更窄、更清晰；大于 1 更宽、更柔和。 |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-taper"></a>**锥形衰减** | 调整核函数中心的平坦区域。它改变最内侧采样相对于外侧部分的权重。 |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-anti-ringing"></a>**抗振铃** | 单独设定此自定义滤镜的抗振铃强度。非零值使用该强度；0 表示沿用全局抗振铃。 |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-1"></a>**核函数参数 1** | 所选核函数的第一个可调参数。其含义取决于核函数，因此不是通用的锐度百分比。 |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-2"></a>**核函数参数 2** | 所选核函数的第二个可调参数（如果有）。它与参数 1 共同决定函数的形状。 |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a>**窗函数参数 1** | 所选窗函数的第一个可调参数。其含义取决于该函数，可能改变外侧权重衰减的快慢。 |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-2"></a>**窗函数参数 2** | 仅当所选窗函数确实提供第二个可调参数时才可用。它与两个核函数参数无关。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a>**启用自定义设置** | **开启**时可以调整起始滤镜。**关闭**时直接使用起始滤镜。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a>**起始滤镜** | 自定义滤镜所依据的预设，其数值在你更改之前一直有效。它不是额外的一次处理。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a>**核函数** | 为采样分配权重的函数。自动会沿用起始滤镜的函数。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>**窗函数** | 使核函数外侧的采样逐渐衰减，从而改变锐度和振铃。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a>**半径** | 离目标位置多远的采样仍参与计算（仅限可调核函数）。范围越大，细节会不同，开销更高，振铃也可能增加。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-clamp"></a>**钳制** | 减少负权重。负权重有助于某些锐利的滤镜重建边缘，但可能产生过冲。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-blur"></a>**模糊** | 滤镜宽度的倍数。小于 1 通常更清晰，大于 1 更柔和。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-taper"></a>**锥形衰减** | 调整核函数中心的平坦程度，即内侧采样相对于外侧的权重。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-anti-ringing"></a>**抗振铃** | 仅用于此滤镜的抗振铃强度。0 表示沿用全局设置。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-1"></a>**核函数参数 1** | 核函数的第一个可调参数。含义取决于核函数，不是锐度百分比。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-2"></a>**核函数参数 2** | 核函数的第二个可调参数（如果有）。与参数 1 共同决定形状。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a>**窗函数参数 1** | 窗函数的第一个可调参数。含义取决于窗函数，例如外侧权重衰减的快慢。 |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-2"></a>**窗函数参数 2** | 窗函数的第二个可调参数（如果有）。与两个核函数参数无关。 |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a>**极坐标 (EWA)** | **开启**时，同时在两个方向上对附近像素加权 (EWA)。**关闭**时，水平和垂直方向分别滤波。**继承起始滤镜**使用预设的方式。 |
 
 <a id="scaling-custom-plane-downscaler-chroma-alpha"></a>
@@ -378,19 +378,19 @@
 
 | 设置 | 作用 |
 | --- | --- |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a>**启用自定义设置** | **开启**时可以调整所选的起始滤镜。**关闭**时恢复使用起始滤镜本身。 |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a>**起始滤镜** | 选择一个预设，自定义滤镜会继承其属性，直到你更改它们。它是基础配置，不是在自定义滤镜之前额外添加的一次处理。 |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a>**核函数** | 选择为采样分配权重的重建函数。自动会继承起始预设。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>**窗函数** | 选择应用于重建核函数的加权包络。窗函数可使核函数外侧的采样逐渐衰减，从而改变锐度和振铃。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a>**半径** | 设定可调核函数的范围：离目标位置多远的采样仍参与计算。范围越大，可保留或重建的细节会不同，但采样开销更高，振铃也可能增加。 |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-clamp"></a>**钳制** | 减少负权重的作用。负权重有助于某些锐利的滤镜重建边缘，但也可能产生过冲。 |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-blur"></a>**模糊** | 缩放滤镜的宽度。小于 1 通常更窄、更清晰；大于 1 更宽、更柔和。 |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-taper"></a>**锥形衰减** | 调整核函数中心的平坦区域。它改变最内侧采样相对于外侧部分的权重。 |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-anti-ringing"></a>**抗振铃** | 单独设定此自定义滤镜的抗振铃强度。非零值使用该强度；0 表示沿用全局抗振铃。 |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-1"></a>**核函数参数 1** | 所选核函数的第一个可调参数。其含义取决于核函数，因此不是通用的锐度百分比。 |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-2"></a>**核函数参数 2** | 所选核函数的第二个可调参数（如果有）。它与参数 1 共同决定函数的形状。 |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a>**窗函数参数 1** | 所选窗函数的第一个可调参数。其含义取决于该函数，可能改变外侧权重衰减的快慢。 |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-2"></a>**窗函数参数 2** | 仅当所选窗函数确实提供第二个可调参数时才可用。它与两个核函数参数无关。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a>**启用自定义设置** | **开启**时可以调整起始滤镜。**关闭**时直接使用起始滤镜。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a>**起始滤镜** | 自定义滤镜所依据的预设，其数值在你更改之前一直有效。它不是额外的一次处理。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a>**核函数** | 为采样分配权重的函数。自动会沿用起始滤镜的函数。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>**窗函数** | 使核函数外侧的采样逐渐衰减，从而改变锐度和振铃。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a>**半径** | 离目标位置多远的采样仍参与计算（仅限可调核函数）。范围越大，细节会不同，开销更高，振铃也可能增加。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-clamp"></a>**钳制** | 减少负权重。负权重有助于某些锐利的滤镜重建边缘，但可能产生过冲。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-blur"></a>**模糊** | 滤镜宽度的倍数。小于 1 通常更清晰，大于 1 更柔和。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-taper"></a>**锥形衰减** | 调整核函数中心的平坦程度，即内侧采样相对于外侧的权重。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-anti-ringing"></a>**抗振铃** | 仅用于此滤镜的抗振铃强度。0 表示沿用全局设置。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-1"></a>**核函数参数 1** | 核函数的第一个可调参数。含义取决于核函数，不是锐度百分比。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-2"></a>**核函数参数 2** | 核函数的第二个可调参数（如果有）。与参数 1 共同决定形状。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a>**窗函数参数 1** | 窗函数的第一个可调参数。含义取决于窗函数，例如外侧权重衰减的快慢。 |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-2"></a>**窗函数参数 2** | 窗函数的第二个可调参数（如果有）。与两个核函数参数无关。 |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a>**极坐标 (EWA)** | **开启**时，同时在两个方向上对附近像素加权 (EWA)。**关闭**时，水平和垂直方向分别滤波。**继承起始滤镜**使用预设的方式。 |
 
 <a id="scaling-custom-frame-mixer"></a>
@@ -399,20 +399,20 @@
 
 | 设置 | 作用 |
 | --- | --- |
-| <a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**启用自定义设置** | **开启**时可以调整所选的起始滤镜。**关闭**时恢复使用起始滤镜本身。 |
+| <a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**启用自定义设置** | **开启**时可以调整起始滤镜。**关闭**时直接使用起始滤镜。 |
 | <a id="scaling-custom-frame-mixer-starting-filter"></a>**起始滤镜** | 选择自定义帧混合器设置所依据的时间预设。下方的参数会覆盖该预设中兼容的部分。 |
-| <a id="scaling-custom-frame-mixer-kernel"></a>**核函数** | 选择为采样分配权重的重建函数。自动会继承起始预设。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
-| <a id="scaling-custom-frame-mixer-window"></a>**窗函数** | 选择应用于重建核函数的加权包络。窗函数可使核函数外侧的采样逐渐衰减，从而改变锐度和振铃。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
-| <a id="scaling-custom-frame-mixer-radius"></a>**半径** | 设定可调核函数的范围：离目标位置多远的采样仍参与计算。范围越大，可保留或重建的细节会不同，但采样开销更高，振铃也可能增加。 |
-| <a id="scaling-custom-frame-mixer-clamp"></a>**钳制** | 减少负权重的作用。负权重有助于某些锐利的滤镜重建边缘，但也可能产生过冲。 |
-| <a id="scaling-custom-frame-mixer-blur"></a>**模糊** | 缩放滤镜的宽度。小于 1 通常更窄、更清晰；大于 1 更宽、更柔和。 |
-| <a id="scaling-custom-frame-mixer-taper"></a>**锥形衰减** | 调整核函数中心的平坦区域。它改变最内侧采样相对于外侧部分的权重。 |
-| <a id="scaling-custom-frame-mixer-anti-ringing"></a>**抗振铃** | 单独设定此自定义滤镜的抗振铃强度。非零值使用该强度；0 表示沿用全局抗振铃。 |
-| <a id="scaling-custom-frame-mixer-kernel-parameter-1"></a>**核函数参数 1** | 所选核函数的第一个可调参数。其含义取决于核函数，因此不是通用的锐度百分比。 |
-| <a id="scaling-custom-frame-mixer-kernel-parameter-2"></a>**核函数参数 2** | 所选核函数的第二个可调参数（如果有）。它与参数 1 共同决定函数的形状。 |
-| <a id="scaling-custom-frame-mixer-window-parameter-1"></a>**窗函数参数 1** | 所选窗函数的第一个可调参数。其含义取决于该函数，可能改变外侧权重衰减的快慢。 |
-| <a id="scaling-custom-frame-mixer-window-parameter-2"></a>**窗函数参数 2** | 仅当所选窗函数确实提供第二个可调参数时才可用。它与两个核函数参数无关。 |
-| <a id="scaling-custom-frame-mixer-polar-ewa"></a>**极坐标 (EWA)** | 此选项对帧混合器不可用。帧混合器始终是一维的，在时间上混合帧。 |
+| <a id="scaling-custom-frame-mixer-kernel"></a>**核函数** | 为采样分配权重的函数。自动会沿用起始滤镜的函数。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
+| <a id="scaling-custom-frame-mixer-window"></a>**窗函数** | 使核函数外侧的采样逐渐衰减，从而改变锐度和振铃。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
+| <a id="scaling-custom-frame-mixer-radius"></a>**半径** | 离目标位置多远的采样仍参与计算（仅限可调核函数）。范围越大，细节会不同，开销更高，振铃也可能增加。 |
+| <a id="scaling-custom-frame-mixer-clamp"></a>**钳制** | 减少负权重。负权重有助于某些锐利的滤镜重建边缘，但可能产生过冲。 |
+| <a id="scaling-custom-frame-mixer-blur"></a>**模糊** | 滤镜宽度的倍数。小于 1 通常更清晰，大于 1 更柔和。 |
+| <a id="scaling-custom-frame-mixer-taper"></a>**锥形衰减** | 调整核函数中心的平坦程度，即内侧采样相对于外侧的权重。 |
+| <a id="scaling-custom-frame-mixer-anti-ringing"></a>**抗振铃** | 仅用于此滤镜的抗振铃强度。0 表示沿用全局设置。 |
+| <a id="scaling-custom-frame-mixer-kernel-parameter-1"></a>**核函数参数 1** | 核函数的第一个可调参数。含义取决于核函数，不是锐度百分比。 |
+| <a id="scaling-custom-frame-mixer-kernel-parameter-2"></a>**核函数参数 2** | 核函数的第二个可调参数（如果有）。与参数 1 共同决定形状。 |
+| <a id="scaling-custom-frame-mixer-window-parameter-1"></a>**窗函数参数 1** | 窗函数的第一个可调参数。含义取决于窗函数，例如外侧权重衰减的快慢。 |
+| <a id="scaling-custom-frame-mixer-window-parameter-2"></a>**窗函数参数 2** | 窗函数的第二个可调参数（如果有）。与两个核函数参数无关。 |
+| <a id="scaling-custom-frame-mixer-polar-ewa"></a>**极坐标 (EWA)** | 对帧混合器不可用。它始终是一维的，在时间上混合帧。 |
 
 ---
 

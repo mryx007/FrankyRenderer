@@ -42,12 +42,12 @@
 | 设置 | 作用 |
 | --- | --- |
 | <a id="color-adjustment-picture-controls-enable-color-adjustment"></a>**启用色彩调整** | **开启**时应用下方的画面控制。**关闭**时跳过这些亮度和颜色调整。 |
-| <a id="color-adjustment-picture-controls-brightness"></a>**亮度** | 为画面信号值加上一个偏移量，暗部和亮部一起移动。它不控制显示器的背光，也不同于 HDR 的目标亮度。 |
-| <a id="color-adjustment-picture-controls-contrast"></a>**对比度** | 改变画面明暗之间的差距。1 为中性；大于 1 增强对比度，小于 1 使画面变平。 |
-| <a id="color-adjustment-picture-controls-saturation"></a>**饱和度** | 调整颜色强度。1 保留片源的饱和度，0 去除颜色，数值越大颜色越浓。 |
-| <a id="color-adjustment-picture-controls-gamma"></a>**伽马** | 改变黑与白之间的色调响应，主要影响中间亮度的分布。1 为中性。 |
+| <a id="color-adjustment-picture-controls-brightness"></a>**亮度** | 使信号的暗部和亮部一起移动。它不是显示器的背光，也不是 HDR 的目标亮度。 |
+| <a id="color-adjustment-picture-controls-contrast"></a>**对比度** | 改变明暗之间的差距。1 为中性；大于 1 增强对比度，小于 1 使画面变平。 |
+| <a id="color-adjustment-picture-controls-saturation"></a>**饱和度** | 调整颜色强度。1 保留片源的饱和度，0 去除颜色，越大颜色越浓。 |
+| <a id="color-adjustment-picture-controls-gamma"></a>**伽马** | 改变黑与白之间的亮度分布，主要影响中间调。1 为中性。 |
 | <a id="color-adjustment-picture-controls-hue-degrees"></a>**色相 (度)** | 旋转颜色的色相。0 保留原始颜色。 |
-| <a id="color-adjustment-picture-controls-temperature-k"></a>**色温 (K)** | 调整渲染器的白平衡。在此菜单中，6500 K 保留原始画面；数值越低，画面越暖。 |
+| <a id="color-adjustment-picture-controls-temperature-k"></a>**色温 (K)** | 调整白平衡。6500 K 保留原始画面，数值越低，画面越暖。 |
 
 ---
 

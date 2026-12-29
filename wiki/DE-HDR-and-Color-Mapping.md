@@ -60,15 +60,15 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**Modus für HDR** | HDR an das Display weitergeben; HDR behalten, aber Spitzlichter über der Display-Spitze absenken, für Bildschirme ohne eigenes Tone Mapping; oder in SDR umrechnen. **HDR an den Bildschirm weitergeben** nutzt Windows-HDR, wenn es an ist. Ist Windows-HDR aus, schalten NVIDIA-Grafikkarten den Bildschirm direkt auf HDR; die Farben stimmen dann nur im Vollbild. |
-| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Windows-HDR umschalten** | Bei **Nicht ändern** bleibt Windows HDR wie eingestellt. Die Einschaltmodi können es bei HDR-Wiedergabe aktivieren. Die Ein-/Ausschaltmodi können es bei SDR auch abschalten. Vollbildvarianten schalten HDR erst im Vollbild ein. Nach der Wiedergabe wird der ursprüngliche Zustand wiederhergestellt. **Im Vollbild einschalten** passt für die meisten am Desktop. Bleibt Windows HDR immer an, **Nicht ändern** lassen. |
-| <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**Zielspitzenhelligkeit für HDR (0 = automatisch)** | Gibt dem Renderer die Helligkeit vor, bis zu der er HDR-Spitzlichter abbildet. 0 übernimmt die Angabe von Windows. Der Regler ändert die Helligkeit des Panels nicht. |
+| <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**Modus für HDR** | HDR an das Display weitergeben, an seine Spitze anpassen oder in SDR umrechnen. Das Anpassen senkt nur Spitzlichter über der Display-Spitze ab, für Bildschirme ohne eigenes Tone Mapping. **HDR an den Bildschirm weitergeben** nutzt Windows-HDR, wenn es an ist. Ist es aus, schalten NVIDIA-Grafikkarten den Bildschirm direkt auf HDR. Die Farben stimmen dann nur im Vollbild. |
+| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Windows-HDR umschalten** | **Nicht ändern** lässt Windows HDR, wie es ist. Die Einschaltmodi können es bei HDR aktivieren, die Ein-/Ausschaltmodi bei SDR auch abschalten. Vollbildvarianten schalten erst im Vollbild ein. Nach der Wiedergabe gilt wieder der ursprüngliche Zustand. **Im Vollbild einschalten** passt für die meisten am Desktop. Bleibt Windows HDR immer an, nimm **Nicht ändern**. |
+| <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**Zielspitzenhelligkeit für HDR (0 = automatisch)** | Bis zu dieser Helligkeit bildet der Renderer HDR-Spitzlichter ab. 0 übernimmt die Angabe von Windows. Die Helligkeit des Panels ändert sich nicht. |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**Zielhelligkeit für SDR (Nits)** | Zielleuchtdichte für die Umrechnung von HDR in SDR und das Referenzweiß für SDR bei der Ausgabe von HDR. |
-| <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Funktion für Tone Mapping** | Legt fest, wie der Renderer helle Bildteile in den verfügbaren Helligkeitsbereich einpasst. Die [Auswahlhilfe](#choosing-a-tone-mapping-function) erklärt, wann welche Kurve sinnvoll ist. |
-| <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Funktion für Gamut Mapping** | Bringt die Quellfarben in den Farbumfang, den der Bildschirm zeigen kann. Empfohlen ist **Standard (libplacebo)**. Siehe [Welche Gamut-Mapping-Funktion soll ich wählen?](#choosing-a-gamut-mapping-function) |
-| <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | Bei **Ein** fordert der Renderer SDR-zu-HDR-Umwandlung vom NVIDIA-Treiber an. Dafür müssen Windows HDR und RTX Video HDR in der NVIDIA-App aktiv sein. Bei **Aus** entfällt diese Umwandlung durch den Treiber. |
-| <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Dolby Vision verwenden** | Bei **Ein** verarbeitet FrankyRenderer Dolby Vision. Bei **Aus** spielen Profile 7 und 8 ihre kompatible HDR10- oder HLG-Basisschicht ab. Profil 5 nutzt bei beiden Stellungen Dolby Vision. Mit SVP nutzt jedes neue Bild die Werte des nächsten Originalbilds; Profil 7 läuft dann ohne seine Erweiterungsschicht (FEL/MEL). |
-| <a id="hdr-color-mapping-hdr-output-use-hdr10plus"></a>**HDR10+ verwenden** | Bei **Ein** gelten die dynamischen HDR10+-Szenenwerte aus der Datei. Bei **Aus** wird HDR10+ wie normales HDR10 abgespielt, etwa wenn die HDR10+-Daten einer Datei fehlerhaft sind. Die Spitzenhelligkeitserkennung läuft weiter. |
+| <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Funktion für Tone Mapping** | Bestimmt, wie helle Bildteile in den verfügbaren Helligkeitsbereich passen. Die [Auswahlhilfe](#choosing-a-tone-mapping-function) zeigt, wann welche Kurve passt. |
+| <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Funktion für Gamut Mapping** | Bringt die Quellfarben in den Farbumfang des Bildschirms. Empfohlen ist **Standard (libplacebo)**. Siehe [Welche Gamut-Mapping-Funktion soll ich wählen?](#choosing-a-gamut-mapping-function) |
+| <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | **Ein** fordert vom NVIDIA-Treiber die Umwandlung von SDR in HDR an. Windows HDR und RTX Video HDR in der NVIDIA-App müssen aktiv sein. **Aus** lässt sie weg. |
+| <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Dolby Vision verwenden** | **Ein** verarbeitet Dolby Vision. **Aus** spielt bei Profil 7 und 8 die kompatible HDR10- oder HLG-Basisschicht ab. Profil 5 nutzt immer Dolby Vision. Mit SVP nutzt jedes neue Bild die Werte des nächsten Originalbilds. Profil 7 läuft dann ohne Erweiterungsschicht (FEL/MEL). |
+| <a id="hdr-color-mapping-hdr-output-use-hdr10plus"></a>**HDR10+ verwenden** | **Ein** nutzt die dynamischen HDR10+-Szenenwerte der Datei. **Aus** spielt HDR10+ wie normales HDR10 ab, etwa bei fehlerhaften HDR10+-Daten. Die Spitzenhelligkeitserkennung läuft weiter. |
 
 <a id="choosing-a-tone-mapping-function"></a>
 
@@ -95,18 +95,18 @@ So stark dunkelt jede Funktion ab. Je höher die Kurve, desto heller das Bild. *
 | Funktion | Wann sie hilft und was sich ändert |
 | --- | --- |
 | **Automatisch (Metadaten)** | Erste Wahl. Nutzt meist Spline und schaltet bei passenden HDR10+-Metadaten auf ST 2094-40. Unter **Strg+J → Tone mapping** siehst du die gewählte Kurve. |
-| **Spline** | Wenn du eine Kurve fest vorgeben willst, auch bei HDR10+. Glättet helle Übergänge. Mit **Kontrast für Spline** bestimmst du den Kompromiss zwischen kräftigen Mitteltönen und Zeichnung in den Lichtern. |
+| **Spline** | Für eine feste Kurve, auch bei HDR10+. Glättet helle Übergänge. **Kontrast für Spline** wählt zwischen kräftigen Mitteltönen und Zeichnung in den Lichtern. |
 | **BT.2390** | Wenn Wolken oder Reflexe auf deinem HDR-Bildschirm zu hell sind und der Rest schon passt. Senkt helle Spitzen sanft ab. |
 | **BT.2446A** | Für HDR→SDR. Behält Details in hellen Flächen, macht Gesichter und dunkle Szenen aber dunkler als Spline. |
 | **Reinhard** | Für eine gleichmäßige Kompression. Glättet helle Spitzen, kann aber auch Mitteltöne dämpfen. |
-| **Mobius** | Wenn Reinhard zu viel vom Bild verändert. Lässt dunklere Werte bis zum einstellbaren Knickpunkt weitgehend in Ruhe. |
+| **Mobius** | Wenn Reinhard zu viel vom Bild verändert. Lässt dunklere Werte bis zum einstellbaren Knickpunkt weitgehend unverändert. |
 | **Hable** | Für eine filmische Helligkeitskurve. Die Umbildung kann Gesichter und Schatten sichtbar abdunkeln. |
 | **ST 2094-40 (HDR10+)** | Nutzt die mitgelieferte HDR10+-Kurve und passt sie an die Zielhelligkeit an. Fehlt sie, verwendet libplacebo eine Ersatzkurve. |
 | **ST 2094-10** | Alternative für einen Szenenvergleich. Bezieht die mittlere Szenenhelligkeit in die Anpassung ein. |
 | **Abschneiden** | Zum Prüfen, was ohne sanfte Kompression verloren geht. Alles oberhalb der Zielgrenze wird gleich hell. |
 | **Gamma** | Ältere Kurve für einen Vergleich. Der Übergang zur Kompression ist abrupter und das Bild kann flacher wirken. |
 | **Linear** | Skaliert den gesamten Bereich auf der HDR-Helligkeitsskala PQ. Verändert auch die Mitteltöne, oft deutlich. |
-| **Lineares Licht** | Für kleine Änderungen der Zielspitze. Skaliert die tatsächliche Leuchtdichte proportional und kann bei HDR→SDR das ganze Bild stark abdunkeln. |
+| **Lineares Licht** | Für kleine Änderungen der Zielspitze. Skaliert die Leuchtdichte proportional. Kann bei HDR→SDR das ganze Bild stark abdunkeln. |
 
 **Schnelltest:** Halte ein Bild mit einem Gesicht und einem hellen Fenster an. Ändere nur die Kurve. Bleiben Hauttöne natürlich und Details im Fenster sichtbar? [Technische Beschreibung in libplacebo](https://github.com/haasn/libplacebo/blob/29a56f9290bacc3f7c6bd899ac7a64ec4e68c8e2/docs/options.md#tone_mappingfunction)
 
@@ -114,7 +114,7 @@ So stark dunkelt jede Funktion ab. Je höher die Kurve, desto heller das Bild. *
 
 ### Welche Gamut-Mapping-Funktion soll ich wählen?
 
-**Kurz gesagt:** Lass **Standard (libplacebo)** eingestellt, das nutzt Wahrnehmungsorientiert. Gamut Mapping spielt nur eine Rolle, wenn die Quelle mehr Farben hat als der Bildschirm, etwa BT.2020-HDR auf einem normalen Monitor.
+**Kurz gesagt:** Lass **Standard (libplacebo)** eingestellt, das nutzt Wahrnehmungsorientiert. Gamut Mapping zählt nur, wenn die Quelle mehr Farben hat als der Bildschirm, etwa BT.2020-HDR auf einem normalen Monitor.
 
 ![Sehr kräftige HDR-Farben auf einem normalen Bildschirm](images/gamut-mapping-719x181.webp)
 
@@ -142,9 +142,9 @@ Sehr kräftige HDR-Farben auf einem normalen Bildschirm. Bei **Clip** (Abschneid
 
 ## Erkennung der Spitzenhelligkeit für HDR
 
-Die Erkennung misst, wie hell das aktuelle Bild wirklich ist, und nutzt diesen Wert für das Tone Mapping. Viele HDR10-Dateien haben nur einen festen Helligkeitswert für den ganzen Film, oft zu hoch angegeben. Mit der Messung behalten dunkle Szenen ihre Helligkeit und werden nicht wegen Spitzen abgedunkelt, die nie vorkommen.
+Die Erkennung misst, wie hell das aktuelle Bild wirklich ist, und nutzt das für das Tone Mapping. Viele HDR10-Dateien haben nur einen festen Wert für den ganzen Film, oft zu hoch. Mit der Messung behalten dunkle Szenen ihre Helligkeit. Sie werden nicht für Spitzen abgedunkelt, die nie vorkommen.
 
-**Wann sie läuft:** nur, wenn die Helligkeit angepasst werden muss, also bei HDR auf einem SDR-Bildschirm oder auf einem HDR-Bildschirm mit geringerer Spitzenhelligkeit (**HDR in SDR umrechnen** oder **HDR an die Spitzenhelligkeit des Bildschirms anpassen**).
+**Wann sie läuft:** nur, wenn die Helligkeit angepasst werden muss. Das gilt für HDR auf einem SDR-Bildschirm (**HDR in SDR umrechnen**). Es gilt auch für HDR-Bildschirme mit geringerer Spitzenhelligkeit (**HDR an die Spitzenhelligkeit des Bildschirms anpassen**).
 
 **Wann sie nicht läuft:**
 
@@ -155,7 +155,7 @@ Die Erkennung misst, wie hell das aktuelle Bild wirklich ist, und nutzt diesen W
 
 **HDR10+:** Der Renderer bevorzugt die Szenenwerte aus der Datei. Ist [HDR10+ verwenden](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-use-hdr10plus) aus, gilt stattdessen die Messung.
 
-**Strg+J** zeigt den benutzten Wert in der Zeile **Peak**: die Szenenhelligkeit aus den Metadaten von Dolby Vision oder HDR10+, sonst den gemessenen Wert.
+**Strg+J** zeigt den benutzten Wert in der Zeile **Peak**. Das ist die Szenenhelligkeit aus Dolby Vision oder HDR10+, sonst der gemessene Wert.
 
 Glättung und Szenenschwellen bestimmen, wie schnell die gemessene Spitzenhelligkeit auf Änderungen reagiert. Die Standardwerte passen für die meisten Filme.
 
@@ -169,7 +169,7 @@ Glättung und Szenenschwellen bestimmen, wie schnell die gemessene Spitzenhellig
 
 ![Beispiel für den Glättungszeitraum ohne Szenenerkennung: Bei 0 springt der Wert sofort, bei 20 und 60 folgt er immer langsamer](images/peak-smoothing-719x250.webp)
 
-Beispiel für den **Glättungszeitraum** ohne Szenenerkennung: Bei 0 springt der Wert sofort, bei 20 und 60 folgt er immer langsamer.
+Beispiel für den **Glättungszeitraum** ohne Szenenerkennung. Bei 0 springt der Wert sofort, bei 20 und 60 folgt er immer langsamer.
 
 ![Perzentil 100, 99 und 95: Niedriger ignoriert die hellsten Stellen, dadurch wird der Rest heller](images/peak-percentile-722x157.webp)
 
@@ -177,20 +177,20 @@ Beispiel für den **Glättungszeitraum** ohne Szenenerkennung: Bei 0 springt der
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**Spitzenhelligkeitserkennung aktivieren** | Bei **Ein** kann der Renderer die Szenenhelligkeit für das Tone Mapping messen. Bei **Aus** entfällt die Messung. Dann richtet sich das Mapping nach den verfügbaren Metadaten. |
-| <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>**Verzögerte Spitzenhelligkeitserkennung zulassen** | Bei **Ein** darf die Messung ein Bild später einfließen. Das kann GPU-Wartezeit sparen, aber nach einem harten Schnitt kurz die alte Helligkeit verwenden. Bei **Aus** gilt die Messung für das aktuelle Bild. |
-| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Übersteuerung anzeigen** | Bei **Ein** markiert eine Diagnoseanzeige auffällige Pixel außerhalb des verarbeiteten Helligkeits- oder Farbbereichs. Bei **Aus** siehst du das normale Bild. |
-| <a id="hdr-color-mapping-hdr-peak-detection-smoothing-period"></a>**Glättungszeitraum** | Glättet die Messwerte der Spitzenhelligkeit über die Zeit. Höhere Werte verlangsamen die Anpassung. |
-| <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-low"></a>**Untere Szenenwechselschwelle** | Legt fest, ab welchem Helligkeitssprung die Messung schneller reagiert. Niedriger reagiert schon auf kleinere Änderungen. Höher glättet mehr. |
-| <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-high"></a>**Obere Szenenwechselschwelle** | Legt fest, ab welchem Helligkeitssprung die Glättung ganz aussetzt. Niedriger übernimmt die neue Helligkeit schon bei kleineren Szenensprüngen sofort. |
-| <a id="hdr-color-mapping-hdr-peak-detection-percentile"></a>**Perzentil** | Bei 100 zählt die hellste gemessene Stelle. Ein kleinerer Wert gibt winzigen Lichtpunkten weniger Einfluss, etwa einer einzelnen Straßenlaterne in einer Nachtszene. |
-| <a id="hdr-color-mapping-hdr-peak-detection-black-cutoff"></a>**Schwarzuntergrenze** | Schließt sehr dunkle Pixel aus der Statistik zur Erkennung der Spitzenhelligkeit in HDR aus. |
+| <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**Spitzenhelligkeitserkennung aktivieren** | **Ein** misst die Szenenhelligkeit für das Tone Mapping. **Aus** misst nicht und nutzt die vorhandenen Metadaten. |
+| <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>**Verzögerte Spitzenhelligkeitserkennung zulassen** | **Ein** lässt die Messung ein Bild später einfließen. Das kann GPU-Wartezeit sparen, nutzt nach einem harten Schnitt aber kurz die alte Helligkeit. **Aus** misst das aktuelle Bild. |
+| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Übersteuerung anzeigen** | **Ein** markiert zur Diagnose Pixel außerhalb des Helligkeits- oder Farbbereichs. **Aus** zeigt das normale Bild. |
+| <a id="hdr-color-mapping-hdr-peak-detection-smoothing-period"></a>**Glättungszeitraum** | Glättet die gemessene Spitzenhelligkeit über die Zeit. Höher passt sich langsamer an. |
+| <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-low"></a>**Untere Szenenwechselschwelle** | Ab diesem Helligkeitssprung reagiert die Messung schneller. Niedriger reagiert schon auf kleinere Änderungen, höher glättet mehr. |
+| <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-high"></a>**Obere Szenenwechselschwelle** | Ab diesem Helligkeitssprung setzt die Glättung ganz aus. Niedriger übernimmt die neue Helligkeit schon bei kleineren Szenensprüngen sofort. |
+| <a id="hdr-color-mapping-hdr-peak-detection-percentile"></a>**Perzentil** | Bei 100 zählt die hellste gemessene Stelle. Kleinere Werte geben winzigen Lichtpunkten weniger Einfluss, etwa einer Straßenlaterne in einer Nachtszene. |
+| <a id="hdr-color-mapping-hdr-peak-detection-black-cutoff"></a>**Schwarzuntergrenze** | Lässt sehr dunkle Pixel bei der Messung der Spitzenhelligkeit weg. |
 
 <a id="hdr-color-mapping-tone-mapping-knee"></a>
 
 ## Knickpunkt des Tone Mappings
 
-Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. Bei Spline und den adaptiven ST-2094-Kurven kann er von Szene zu Szene wandern. Wenn dir vor allem helle Details fehlen, vergleiche zuerst die [Tone-Mapping-Funktionen](#choosing-a-tone-mapping-function).
+Am Knickpunkt ändert die Kurve ihren Verlauf. Bei Spline und den adaptiven ST-2094-Kurven kann er von Szene zu Szene wandern. Fehlen vor allem helle Details, vergleiche zuerst die [Tone-Mapping-Funktionen](#choosing-a-tone-mapping-function).
 
 ![Knickpunktanpassung mit Spline: Höher macht hier die mittleren Töne dunkler](images/curve-knee-adaptation-719x310.webp)
 
@@ -210,11 +210,11 @@ Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-tone-mapping-knee-knee-adaptation"></a>**Knickpunktanpassung** | Höher passt die Helligkeit um den Knickpunkt stärker an den Zielbereich an. Niedriger hält sie eher nahe an der Quelle. Vergleiche mit Spline ein Gesicht in einer dunklen und einer hellen Szene. |
-| <a id="hdr-color-mapping-tone-mapping-knee-knee-minimum"></a>**Minimaler Knickpunkt** | Begrenzt den Knickpunkt nach unten. Höher hindert dunkle Szenen daran, ihn sehr weit in die Schatten zu verschieben. |
-| <a id="hdr-color-mapping-tone-mapping-knee-knee-maximum"></a>**Maximaler Knickpunkt** | Begrenzt den Knickpunkt nach oben. Niedriger hindert helle Szenen daran, ihn sehr weit in die Lichter zu verschieben. |
-| <a id="hdr-color-mapping-tone-mapping-knee-knee-default"></a>**Standardknickpunkt** | Bestimmt, wo der Knickpunkt liegt, wenn die mittlere Szenenhelligkeit fehlt. Höher verschiebt diesen Ersatzpunkt zu helleren Bildteilen. |
-| <a id="hdr-color-mapping-tone-mapping-knee-bt-2390-knee-offset"></a>**Knickpunktversatz für BT.2390** | Wirkt nur bei BT.2390. Höher lässt die Kompression bei niedrigeren Helligkeiten beginnen. Niedriger lässt mehr mittlere und helle Töne bis zum Übergang näher am Original. |
+| <a id="hdr-color-mapping-tone-mapping-knee-knee-adaptation"></a>**Knickpunktanpassung** | Höher passt die Helligkeit um den Knickpunkt stärker an den Zielbereich an, niedriger bleibt näher an der Quelle. Vergleiche mit Spline ein Gesicht in einer dunklen und einer hellen Szene. |
+| <a id="hdr-color-mapping-tone-mapping-knee-knee-minimum"></a>**Minimaler Knickpunkt** | Untergrenze für den Knickpunkt. Höher verhindert, dass er in dunklen Szenen sehr weit in die Schatten rutscht. |
+| <a id="hdr-color-mapping-tone-mapping-knee-knee-maximum"></a>**Maximaler Knickpunkt** | Obergrenze für den Knickpunkt. Niedriger verhindert, dass er in hellen Szenen sehr weit in die Lichter rutscht. |
+| <a id="hdr-color-mapping-tone-mapping-knee-knee-default"></a>**Standardknickpunkt** | Lage des Knickpunkts, wenn die mittlere Szenenhelligkeit fehlt. Höher verschiebt ihn zu helleren Bildteilen. |
+| <a id="hdr-color-mapping-tone-mapping-knee-bt-2390-knee-offset"></a>**Knickpunktversatz für BT.2390** | Nur bei BT.2390. Höher beginnt die Kompression bei niedrigeren Helligkeiten. Niedriger lässt mehr mittlere und helle Töne nah am Original. |
 
 <a id="hdr-color-mapping-tone-mapping-constants"></a>
 
@@ -234,12 +234,12 @@ Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-tone-mapping-constants-spline-slope-tuning"></a>**Steigungsanpassung für Spline** | Bestimmt mit, wie stark der Unterschied zwischen Quell- und Zielspitze den Kontrast um den Knickpunkt beeinflusst. Die Wirkung hängt vom Bild und der Zielhelligkeit ab. |
-| <a id="hdr-color-mapping-tone-mapping-constants-spline-slope-offset"></a>**Steigungsversatz für Spline** | Verschiebt die Grundanpassung der Spline-Steigung. Das verändert den Kontrast um den Knickpunkt, auch wenn Quell- und Zielspitze nahe beieinanderliegen. |
-| <a id="hdr-color-mapping-tone-mapping-constants-spline-contrast"></a>**Kontrast für Spline** | Höher macht die Mitteltöne kontrastreicher. Niedriger lässt mehr Abstufungen in Lichtern und Tiefen sichtbar. Wirkt bei Spline, auch wenn Automatisch diese Kurve auswählt. |
-| <a id="hdr-color-mapping-tone-mapping-constants-reinhard-contrast"></a>**Kontrast für Reinhard** | Höher hellt mittlere Werte relativ zur Zielspitze auf. Niedriger hält diese Töne dunkler. Wirkt nur bei Reinhard. |
-| <a id="hdr-color-mapping-tone-mapping-constants-mobius-gamma-knee"></a>**Knickpunkt für Mobius / Gamma** | Höher lässt die Kompression erst bei helleren Bildteilen einsetzen. Niedriger bezieht mehr mittlere Töne ein. Wirkt nur bei Mobius und Gamma. |
-| <a id="hdr-color-mapping-tone-mapping-constants-linear-exposure"></a>**Lineare Belichtung** | Ändert die Helligkeit bei Linear und Lineares Licht. Höher hellt auf, niedriger dunkelt ab. Bei 1 greift keine zusätzliche Verstärkung. |
+| <a id="hdr-color-mapping-tone-mapping-constants-spline-slope-tuning"></a>**Steigungsanpassung für Spline** | Wie stark der Unterschied zwischen Quell- und Zielspitze den Kontrast um den Knickpunkt beeinflusst. Die Wirkung hängt von Bild und Zielhelligkeit ab. |
+| <a id="hdr-color-mapping-tone-mapping-constants-spline-slope-offset"></a>**Steigungsversatz für Spline** | Grundwert der Spline-Steigung. Ändert den Kontrast um den Knickpunkt auch dann, wenn Quell- und Zielspitze nah beieinanderliegen. |
+| <a id="hdr-color-mapping-tone-mapping-constants-spline-contrast"></a>**Kontrast für Spline** | Höher gibt kontrastreichere Mitteltöne, niedriger mehr Abstufungen in Lichtern und Tiefen. Wirkt auch, wenn Automatisch Spline auswählt. |
+| <a id="hdr-color-mapping-tone-mapping-constants-reinhard-contrast"></a>**Kontrast für Reinhard** | Nur bei Reinhard. Höher hellt mittlere Werte relativ zur Zielspitze auf, niedriger hält sie dunkler. |
+| <a id="hdr-color-mapping-tone-mapping-constants-mobius-gamma-knee"></a>**Knickpunkt für Mobius / Gamma** | Nur bei Mobius und Gamma. Höher beginnt die Kompression erst bei helleren Bildteilen, niedriger schon bei mehr mittleren Tönen. |
+| <a id="hdr-color-mapping-tone-mapping-constants-linear-exposure"></a>**Lineare Belichtung** | Helligkeit bei Linear und Lineares Licht. Höher hellt auf, niedriger dunkelt ab, 1 ändert nichts. |
 
 <a id="hdr-color-mapping-contrast-recovery"></a>
 
@@ -247,8 +247,8 @@ Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-contrast-recovery-contrast-recovery"></a>**Kontrastwiederherstellung** | Stellt lokalen Kontrast wieder her, der beim Tone Mapping verloren geht. 0 deaktiviert die Wiederherstellung. |
-| <a id="hdr-color-mapping-contrast-recovery-contrast-smoothness"></a>**Kontrastglättung** | Räumlicher Maßstab für die Kontrastwiederherstellung. Wird nur verwendet, wenn die Wiederherstellung über 0 liegt. |
+| <a id="hdr-color-mapping-contrast-recovery-contrast-recovery"></a>**Kontrastwiederherstellung** | Stellt lokalen Kontrast wieder her, der beim Tone Mapping verloren geht. 0 schaltet das aus. |
+| <a id="hdr-color-mapping-contrast-recovery-contrast-smoothness"></a>**Kontrastglättung** | Räumlicher Maßstab der Kontrastwiederherstellung. Wirkt nur, wenn sie über 0 liegt. |
 
 <a id="hdr-color-mapping-expansion-metadata"></a>
 
@@ -256,9 +256,9 @@ Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-expansion-metadata-inverse-tone-mapping"></a>**Inverses Tone Mapping** | Bei **Ein** dürfen geeignete Kurven den Helligkeitsumfang erweitern, wenn der Ausgabebereich größer ist. Bei **Aus** bleibt diese Erweiterung deaktiviert. |
-| <a id="hdr-color-mapping-expansion-metadata-gamut-expansion"></a>**Farbumfangserweiterung** | Bei **Ein** darf eine geeignete Methode die Farben in einen größeren Farbumfang strecken. Bei **Aus** bleibt diese Erweiterung deaktiviert. |
-| <a id="hdr-color-mapping-expansion-metadata-tone-mapping-metadata"></a>**Metadaten für Tone Mapping** | Standard behält die automatische Auswahl der Metadaten für Dolby Vision und HDR10+ bei. Eine manuelle Auswahl überschreibt sie. |
+| <a id="hdr-color-mapping-expansion-metadata-inverse-tone-mapping"></a>**Inverses Tone Mapping** | **Ein** lässt geeignete Kurven den Helligkeitsumfang erweitern, wenn der Ausgabebereich größer ist. **Aus** erweitert nicht. |
+| <a id="hdr-color-mapping-expansion-metadata-gamut-expansion"></a>**Farbumfangserweiterung** | **Ein** lässt eine geeignete Methode die Farben in einen größeren Farbumfang strecken. **Aus** streckt nicht. |
+| <a id="hdr-color-mapping-expansion-metadata-tone-mapping-metadata"></a>**Metadaten für Tone Mapping** | Standard wählt die Metadaten für Dolby Vision und HDR10+ automatisch. Eine eigene Auswahl überschreibt das. |
 
 <a id="hdr-color-mapping-gamut-mapping-constants"></a>
 
@@ -278,7 +278,7 @@ Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-gamut-mapping-constants-perceptual-deadzone"></a>**Wahrnehmungsbezogener Schonbereich** | Schützt Farben, die bereits innerhalb des Zielfarbumfangs liegen, vor wahrnehmungsorientierter Neuzuordnung. |
+| <a id="hdr-color-mapping-gamut-mapping-constants-perceptual-deadzone"></a>**Wahrnehmungsbezogener Schonbereich** | Schützt Farben, die schon im Zielfarbumfang liegen, vor der wahrnehmungsorientierten Anpassung. |
 | <a id="hdr-color-mapping-gamut-mapping-constants-perceptual-strength"></a>**Stärke der Wahrnehmungsanpassung** | Gewichtet die wahrnehmungsorientierte Farbumfangskompression gegenüber der farbmetrischen Zuordnung. |
 | <a id="hdr-color-mapping-gamut-mapping-constants-colorimetric-gamma"></a>**Farbmetrisches Gamma** | Gamma für die farbmetrische Begrenzung. Wirkt auf Relativ und verwandte Umrechnungsverfahren. |
 | <a id="hdr-color-mapping-gamut-mapping-constants-softclip-knee"></a>**Knickpunkt für Softclip** | Sättigungsschwelle, ab der die weiche Begrenzung beginnt. |
@@ -290,17 +290,17 @@ Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-intensity-size"></a>**LUT für den Farbumfang: Auflösung der Intensitätsachse** | Interne Auflösung der LUT für den Farbumfang entlang der Intensitätsachse. 0 verwendet die Vorgabe der Bibliothek. |
-| <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-chroma-size"></a>**LUT für den Farbumfang: Auflösung der Chromaachse** | Interne Auflösung der LUT für den Farbumfang entlang der Chromaachse. 0 verwendet die Vorgabe der Bibliothek. |
-| <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-hue-size"></a>**LUT für den Farbumfang: Auflösung der Farbtonachse** | Interne Auflösung der LUT für den Farbumfang entlang der Farbtonachse. 0 verwendet die Vorgabe der Bibliothek. |
-| <a id="hdr-color-mapping-mapping-lut-quality-tricubic-gamut-interpolation"></a>**Trikubische Interpolation des Farbumfangs** | Bei **Ein** werden Farbwerte zwischen den Einträgen der LUT aufwendiger berechnet. Das kann Farbübergänge glatter machen, kostet aber GPU-Zeit. **Aus** verwendet die einfachere Berechnung. |
-| <a id="hdr-color-mapping-mapping-lut-quality-tone-mapping-lut-size"></a>**Größe der LUT für Tone Mapping** | Interne Auflösung der LUT für die Tonwertkurve. 0 verwendet die Vorgabe der Bibliothek. |
+| <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-intensity-size"></a>**LUT für den Farbumfang: Auflösung der Intensitätsachse** | Auflösung der Farbumfang-LUT auf der Intensitätsachse. 0 nutzt die Vorgabe der Bibliothek. |
+| <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-chroma-size"></a>**LUT für den Farbumfang: Auflösung der Chromaachse** | Auflösung der Farbumfang-LUT auf der Chromaachse. 0 nutzt die Vorgabe der Bibliothek. |
+| <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-hue-size"></a>**LUT für den Farbumfang: Auflösung der Farbtonachse** | Auflösung der Farbumfang-LUT auf der Farbtonachse. 0 nutzt die Vorgabe der Bibliothek. |
+| <a id="hdr-color-mapping-mapping-lut-quality-tricubic-gamut-interpolation"></a>**Trikubische Interpolation des Farbumfangs** | **Ein** berechnet Farbwerte zwischen den LUT-Einträgen genauer. Das kann Farbübergänge glätten, kostet aber GPU-Zeit. **Aus** rechnet einfacher. |
+| <a id="hdr-color-mapping-mapping-lut-quality-tone-mapping-lut-size"></a>**Größe der LUT für Tone Mapping** | Auflösung der LUT für die Tonwertkurve. 0 nutzt die Vorgabe der Bibliothek. |
 
 <a id="hdr-color-mapping-mapping-visualization"></a>
 
 ## Visualisierung der Farbumrechnung
 
-Diese Anzeigen helfen bei der Kontrolle der Zuordnung. Schalte sie für normale Wiedergabe aus.
+Diese Anzeigen helfen, die Zuordnung zu prüfen. Schalte sie für normale Wiedergabe aus.
 
 ![LUT für die Farbumrechnung visualisieren legt diese Grafik über das Video](images/mapping-graphic-720x405.webp)
 
@@ -308,8 +308,8 @@ Diese Anzeigen helfen bei der Kontrolle der Zuordnung. Schalte sie für normale 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-mapping-visualization-force-tone-mapping-lut"></a>**LUT für Tone Mapping erzwingen** | Bei **Ein** rechnet auch eine einfache Helligkeitskurve über eine Wertetabelle (LUT). Bei **Aus** dürfen einfache Kurven direkt berechnet werden. Die Option dient dem Vergleich der Rechenwege. |
-| <a id="hdr-color-mapping-mapping-visualization-visualize-mapping-lut"></a>**LUT für die Farbumrechnung visualisieren** | Bei **Ein** liegt eine Grafik zur Helligkeits- und Farbzuordnung über dem Video. Bei **Aus** bleibt das Video frei von dieser Anzeige. |
+| <a id="hdr-color-mapping-mapping-visualization-force-tone-mapping-lut"></a>**LUT für Tone Mapping erzwingen** | **Ein** nutzt auch für einfache Helligkeitskurven eine Wertetabelle (LUT). **Aus** rechnet sie direkt, wo es geht. Dient dem Vergleich der Rechenwege. |
+| <a id="hdr-color-mapping-mapping-visualization-visualize-mapping-lut"></a>**LUT für die Farbumrechnung visualisieren** | **Ein** legt eine Grafik zur Helligkeits- und Farbzuordnung über das Video. **Aus** blendet sie aus. |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-left"></a>**Visualisierung: Links** | Linker Rand der Visualisierung in normalisierten Ausgabekoordinaten (0 bis 1). |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-top"></a>**Visualisierung: Oben** | Oberer Rand der Visualisierung in normalisierten Ausgabekoordinaten (0 bis 1). |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-right"></a>**Visualisierung: Rechts** | Rechter Rand der Visualisierung in normalisierten Ausgabekoordinaten (0 bis 1). |
@@ -323,9 +323,9 @@ Diese Anzeigen helfen bei der Kontrolle der Zuordnung. Schalte sie für normale 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-shadows-exposure"></a>**Belichtung** | Passt die Helligkeit in diesem Tonwertbereich in HDR in Blendenstufen an. Positive Werte hellen auf, negative dunkeln ab. |
-| <a id="hdr-color-mapping-shadows-contrast"></a>**Kontrast** | Ändert den Kontrast in diesem Tonwertbereich in HDR. 0 ist neutral. |
-| <a id="hdr-color-mapping-shadows-saturation"></a>**Sättigung** | Ändert die Farbintensität in diesem Tonwertbereich in HDR. 0 ist neutral. |
+| <a id="hdr-color-mapping-shadows-exposure"></a>**Belichtung** | Ändert die Helligkeit dieses Tonwertbereichs in Blendenstufen. Positiv hellt auf, negativ dunkelt ab. |
+| <a id="hdr-color-mapping-shadows-contrast"></a>**Kontrast** | Ändert den Kontrast dieses Tonwertbereichs. 0 ist neutral. |
+| <a id="hdr-color-mapping-shadows-saturation"></a>**Sättigung** | Ändert die Farbintensität dieses Tonwertbereichs. 0 ist neutral. |
 
 <a id="hdr-color-mapping-midtones"></a>
 
@@ -333,9 +333,9 @@ Diese Anzeigen helfen bei der Kontrolle der Zuordnung. Schalte sie für normale 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-midtones-exposure"></a>**Belichtung** | Passt die Helligkeit in diesem Tonwertbereich in HDR in Blendenstufen an. Positive Werte hellen auf, negative dunkeln ab. |
-| <a id="hdr-color-mapping-midtones-contrast"></a>**Kontrast** | Ändert den Kontrast in diesem Tonwertbereich in HDR. 0 ist neutral. |
-| <a id="hdr-color-mapping-midtones-saturation"></a>**Sättigung** | Ändert die Farbintensität in diesem Tonwertbereich in HDR. 0 ist neutral. |
+| <a id="hdr-color-mapping-midtones-exposure"></a>**Belichtung** | Ändert die Helligkeit dieses Tonwertbereichs in Blendenstufen. Positiv hellt auf, negativ dunkelt ab. |
+| <a id="hdr-color-mapping-midtones-contrast"></a>**Kontrast** | Ändert den Kontrast dieses Tonwertbereichs. 0 ist neutral. |
+| <a id="hdr-color-mapping-midtones-saturation"></a>**Sättigung** | Ändert die Farbintensität dieses Tonwertbereichs. 0 ist neutral. |
 
 <a id="hdr-color-mapping-highlights"></a>
 
@@ -343,9 +343,9 @@ Diese Anzeigen helfen bei der Kontrolle der Zuordnung. Schalte sie für normale 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-highlights-exposure"></a>**Belichtung** | Passt die Helligkeit in diesem Tonwertbereich in HDR in Blendenstufen an. Positive Werte hellen auf, negative dunkeln ab. |
-| <a id="hdr-color-mapping-highlights-contrast"></a>**Kontrast** | Ändert den Kontrast in diesem Tonwertbereich in HDR. 0 ist neutral. |
-| <a id="hdr-color-mapping-highlights-saturation"></a>**Sättigung** | Ändert die Farbintensität in diesem Tonwertbereich in HDR. 0 ist neutral. |
+| <a id="hdr-color-mapping-highlights-exposure"></a>**Belichtung** | Ändert die Helligkeit dieses Tonwertbereichs in Blendenstufen. Positiv hellt auf, negativ dunkelt ab. |
+| <a id="hdr-color-mapping-highlights-contrast"></a>**Kontrast** | Ändert den Kontrast dieses Tonwertbereichs. 0 ist neutral. |
+| <a id="hdr-color-mapping-highlights-saturation"></a>**Sättigung** | Ändert die Farbintensität dieses Tonwertbereichs. 0 ist neutral. |
 
 <a id="hdr-color-mapping-tone-controls"></a>
 
@@ -355,7 +355,7 @@ Die Regler für [Schatten](#hdr-color-mapping-shadows), [Mitteltöne](#hdr-color
 
 ![Belichtung jeweils nur in einem Bereich geändert: Tiefen (Shadows) ändern Hügel und Wasser, Mitteltöne (Midtones) den Himmel, Lichter (Highlights) Wolken und Sonne](images/tone-controls-719x427.webp)
 
-Belichtung jeweils nur in einem Bereich geändert: Tiefen (Shadows) ändern Hügel und Wasser, Mitteltöne (Midtones) den Himmel, Lichter (Highlights) Wolken und Sonne.
+Belichtung jeweils nur in einem Bereich geändert. Tiefen (Shadows) ändern Hügel und Wasser, Mitteltöne (Midtones) den Himmel. Lichter (Highlights) ändern Wolken und Sonne.
 
 ![Welche Helligkeit zu welchem Regler gehört: Tiefen (Shadows), Mitteltöne (Midtones), Lichter (Highlights)](images/tone-ranges-719x250.webp)
 

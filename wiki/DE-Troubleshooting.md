@@ -52,7 +52,7 @@
 
 ## NVIDIA: Player hinzufügen und maximale Leistung einstellen
 
-Bei wenig Last takten NVIDIA-Karten herunter. Kommt eine aufwendige Szene, braucht die Karte einen Moment, um hochzutakten, und einzelne Bilder kommen zu spät. Das zeigt sich als Ruckeln oder doppelte Bilder.
+Bei wenig Last takten NVIDIA-Karten herunter. Kommt eine aufwendige Szene, brauchen sie einen Moment zum Hochtakten. Einzelne Bilder kommen dann zu spät. Das zeigt sich als Ruckeln oder doppelte Bilder.
 
 1. Öffne die **NVIDIA App** und geh zu **Grafik > Programmeinstellungen**.
 2. Wähle **Programm hinzufügen** und wähle deinen Player, zum Beispiel `mpc-hc64.exe`, `mpc-be64.exe` oder `PotPlayerMini64.exe`.
@@ -72,13 +72,13 @@ Viele Laptops haben eine schwache Onboard-GPU und eine starke Grafikkarte. Windo
 2. Füge deinen Player hinzu und wähle **Hohe Leistung**.
 3. Starte den Player neu. Strg+J zeigt die verwendete GPU.
 
-Der Laptop-Bildschirm hängt oft an der Onboard-GPU. Jedes Bild wird dann hinüberkopiert, was Tearing oder einzelne verspätete Bilder verursachen kann. Ein externer Monitor am Anschluss der Grafikkarte vermeidet diese Kopie.
+Der Laptop-Bildschirm hängt oft an der Onboard-GPU. Jedes Bild wird dann hinüberkopiert. Das kann Tearing oder einzelne verspätete Bilder verursachen. Ein externer Monitor am Anschluss der Grafikkarte vermeidet diese Kopie.
 
 <a id="troubleshooting-stutter"></a><a id="renderzeit-und-bildaussetzer"></a>
 
 ## Ruckeln und Bildaussetzer
 
-1. Öffne Strg+J. Steigende **Drops** heißen, Bilder kommen zu spät. Liegt **Render** nahe an der Zeit pro Bild oder darüber (16,7 ms bei 60 Hz), ist die GPU für die Einstellungen zu langsam.
+1. Öffne Strg+J. Steigende **Drops** heißen, Bilder kommen zu spät. Vergleiche **Render** mit der Zeit pro Bild (16,7 ms bei 60 Hz). Liegt es nahe daran oder darüber, ist die GPU für die Einstellungen zu langsam.
 2. Stelle **Qualität** auf **Schnell** oder schalte die Shader aus. Hilft das, senke die teuren Einstellungen einzeln, etwa Shader, Upscaler oder Fehlerdiffusion.
 3. Stelle den [NVIDIA-Energiemodus](#troubleshooting-nvidia-player) ein und, bei einem Laptop, die [GPU-Wahl](#troubleshooting-hybrid-laptop).
 4. Teste im Vollbild. Im Fenster setzt Windows erst den Desktop zusammen und kann einzelne Bildwiederholungen doppelt zeigen.
@@ -90,7 +90,7 @@ Der Laptop-Bildschirm hängt oft an der Onboard-GPU. Jedes Bild wird dann hinüb
 ## Schwarzes Bild
 
 1. **Schwarz von Anfang an:** Spiele eine andere Datei ab. Ist nur eine Datei schwarz, liegt es am Decoder oder an der Datei. Teste in LAV Video einen anderen Hardware-Decoder oder **None** (Software).
-2. **Schwarz nur im Vollbild oder nach einem Moduswechsel:** Stelle **Windows-HDR umschalten** auf **Nicht ändern**, schalte **Anzeigemodus im Vollbild wechseln** aus und teste erneut.
+2. **Schwarz nur im Vollbild oder nach einem Moduswechsel:** Stelle **Windows-HDR umschalten** auf **Nicht ändern** und schalte **Anzeigemodus im Vollbild wechseln** aus. Teste dann erneut.
 3. **Schwarz nach dem Spulen:** Teste dasselbe Spulen ohne andere Filter (siehe nächster Abschnitt).
 4. Hilft nichts, speichere einen [Diagnosebericht](#troubleshooting-report).
 
@@ -98,9 +98,9 @@ Der Laptop-Bildschirm hängt oft an der Onboard-GPU. Jedes Bild wird dann hinüb
 
 ## Kurzes Schwarzbild, wenn Player-Leiste oder Playlist erscheint
 
-Im Vollbild wird der Bildschirm kurz schwarz, wie bei einer Signal-Neusynchronisierung, wenn die Playlist oder Suchleiste erscheint oder verschwindet oder die Maus auf einen anderen Bildschirm wechselt. Mit madVR passiert dasselbe.
+Im Vollbild wird der Bildschirm kurz schwarz, wie beim Neuaufbau des Signals. Auslöser: Playlist oder Suchleiste erscheint oder verschwindet, oder die Maus wechselt den Bildschirm. Mit madVR passiert dasselbe.
 
-Windows gibt das Video im Vollbild direkt aus. Erscheint ein Bedienelement, setzt Windows das Bild stattdessen selbst zusammen. Steht G-SYNC im NVIDIA-Treiber auf **Fixed Refresh Rate** (feste Aktualisierungsrate), kann der Bildschirm bei diesem Wechsel kurz schwarz werden. Das kann mit jedem Player passieren. Keine Renderer-Einstellung ändert es.
+Windows gibt das Video im Vollbild direkt aus. Erscheint ein Bedienelement, setzt Windows das Bild selbst zusammen. Steht G-SYNC im NVIDIA-Treiber auf **Fixed Refresh Rate** (feste Aktualisierungsrate), kann der Bildschirm bei diesem Wechsel kurz schwarz werden. Das kann mit jedem Player passieren. Keine Renderer-Einstellung ändert es.
 
 **Lösung für NVIDIA:** Stelle G-SYNC auf **Force Off**. Dafür brauchst du den [NVIDIA Profile Inspector](https://github.com/Orbmu2k/nvidiaProfileInspector/releases).
 
@@ -133,7 +133,7 @@ reg delete "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOve
 
 ## Sprünge beim Spulen oder Probleme mit anderen Filtern
 
-Filter zwischen Decoder und Renderer können Größe, Format oder Timing ändern: Untertitelfilter wie DirectVobSub oder xy-VSFilter, ffdshow oder AviSynth- und VapourSynth-Skripte.
+Filter zwischen Decoder und Renderer können Größe, Format oder Timing ändern. Beispiele: Untertitelfilter wie DirectVobSub oder xy-VSFilter, ffdshow, AviSynth- und VapourSynth-Skripte.
 
 1. Schalte diese Filter im Player aus oder spiele die Datei ohne sie ab.
 2. Wiederhole dasselbe Spulen oder dieselbe Szene.
@@ -193,7 +193,7 @@ Der Renderer wartet immer auf die Bildwiederholung des Bildschirms. Tearing komm
 
 ## Kurzes Ruckeln beim ersten Start nach einem Update
 
-Nach einem Update übersetzt der Renderer seine Shader einmal neu. In den ersten Sekunden des ersten Videos können ein paar Bilder doppelt kommen. Das Ergebnis wird in `%LOCALAPPDATA%\FrankyRenderer\Cache` gespeichert. Ab dem zweiten Start läuft es flüssig. Dasselbe passiert einmal nach dem Ändern großer Einstellungen wie Upscaler oder Shader.
+Nach einem Update übersetzt der Renderer seine Shader einmal neu. In den ersten Sekunden des ersten Videos können ein paar Bilder doppelt kommen. Das Ergebnis liegt in `%LOCALAPPDATA%\FrankyRenderer\Cache`, ab dem zweiten Start läuft es flüssig. Dasselbe passiert einmal nach dem Ändern großer Einstellungen wie Upscaler oder Shader.
 
 <a id="troubleshooting-settings"></a>
 

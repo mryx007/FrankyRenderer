@@ -98,9 +98,9 @@
 
 ## 播放器控制栏或播放列表出现时短暂黑屏
 
-全屏时，播放列表或进度条出现或隐藏，或鼠标移到另一个显示器，屏幕会黑一下，好像信号重新同步。madVR 也有同样的现象。
+全屏时，屏幕会黑一下，好像信号重新同步。这发生在播放列表或进度条出现或隐藏，或鼠标移到另一个显示器时。madVR 也有同样的现象。
 
-全屏时，Windows 将视频直接送往显示器。一旦出现控件，Windows 就改为自行合成画面。如果 NVIDIA 驱动中 G-SYNC 设为 **Fixed Refresh Rate**，切换时屏幕可能会黑一下。任何播放器都可能出现，渲染器的设置无法改变这一点。
+全屏时，Windows 将视频直接送往显示器。一旦出现控件，Windows 就自行合成画面。如果 NVIDIA 驱动中 G-SYNC 设为 **Fixed Refresh Rate**，切换时屏幕可能会黑一下。任何播放器都可能出现，渲染器的设置无法改变。
 
 **NVIDIA 的解决办法：** 将 G-SYNC 设为 **Force Off**。为此需要 [NVIDIA Profile Inspector](https://github.com/Orbmu2k/nvidiaProfileInspector/releases)。
 
@@ -133,7 +133,7 @@ reg delete "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOve
 
 ## 跳转时出错，或其他滤镜引起的问题
 
-位于解码器和渲染器之间的滤镜可能改变尺寸、格式或时间：例如 DirectVobSub 或 xy-VSFilter 等字幕滤镜、ffdshow，以及 AviSynth 和 VapourSynth 脚本。
+解码器和渲染器之间的滤镜可能改变尺寸、格式或时间。例如 DirectVobSub 或 xy-VSFilter 等字幕滤镜、ffdshow，以及 AviSynth 和 VapourSynth 脚本。
 
 1. 在播放器中关闭这些滤镜，或在没有它们的情况下播放文件。
 2. 重复同样的跳转或同一场景。
@@ -193,7 +193,7 @@ reg delete "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableOve
 
 ## 更新后首次启动时短暂卡顿
 
-更新后，渲染器会重新编译一次着色器。第一个视频的开头几秒可能出现少量重复帧。结果保存在 `%LOCALAPPDATA%\FrankyRenderer\Cache` 中，从第二次启动起就会流畅。更改放大器或着色器等较大的设置后，也会出现一次同样的情况。
+更新后，渲染器会重新编译一次着色器。第一个视频的开头几秒可能出现少量重复帧。结果保存在 `%LOCALAPPDATA%\FrankyRenderer\Cache` 中，从第二次启动起就会流畅。更改放大器或着色器等较大的设置后，也会出现一次。
 
 <a id="troubleshooting-settings"></a>
 

@@ -53,7 +53,7 @@ Dunkler Abendhimmel, hier aufgehellt, damit man die Stufen sieht. Bei **On** (Ei
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="processing-debanding-debanding"></a>**Debanding** | Bei **Ein** glättet Debanding sichtbare Stufen in Verläufen, etwa im Himmel. Zu hohe Stärke kann Texturen verwischen. **Aus** überspringt diese Glättung. |
+| <a id="processing-debanding-debanding"></a>**Debanding** | **Ein** glättet sichtbare Stufen in Verläufen, etwa im Himmel. Zu hohe Stärke kann Texturen verwischen. **Aus** überspringt das. |
 | <a id="processing-debanding-iterations"></a>**Durchläufe** | Mehr Durchläufe entfernen stärkere Farbabstufungen, können aber Details verlieren lassen. |
 | <a id="processing-debanding-threshold"></a>**Schwellenwert** | Höher glättet auch deutlichere Stufen. Zu hoch kann gewollte Farbgrenzen oder feine Texturen verwischen. |
 | <a id="processing-debanding-radius"></a>**Radius** | Höher bezieht weiter entfernte Bildpunkte ein. Das hilft bei breiten Stufen, kann aber feine Strukturen glätten. |
@@ -69,7 +69,7 @@ Nahaufnahme eines leicht weichen Bildes. **On** (Ein) hier mit Stärke 1.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**Kanten und Details verstärken** | Bei **Ein** werden Konturen und Details deutlicher. Zu hohe Stärke kann Rauschen und Säume betonen. **Aus** überspringt diesen Schärfungsschritt. |
+| <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**Kanten und Details verstärken** | **Ein** macht Konturen und Details deutlicher. Zu hohe Stärke kann Rauschen und Säume betonen. **Aus** überspringt das. |
 | <a id="processing-adaptive-sharpen-strength"></a>**Stärke** | Stärke des adaptiven Nachschärfens. 0 deaktiviert den Schärfungseffekt. |
 
 <a id="processing-deinterlacing"></a>
@@ -87,7 +87,7 @@ Schema: Ein Ball läuft nach rechts. Bei falscher **Halbbildreihenfolge** spring
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="processing-deinterlacing-algorithm"></a>**Algorithmus** | Bwdif und Yadif bauen aus Halbbildern vollständige Bilder. Probier Bwdif zuerst, wenn bei alten TV-Aufnahmen Kammkanten auftreten. Aus lässt die Halbbilder unverarbeitet. |
-| <a id="processing-deinterlacing-field-order"></a>**Halbbildreihenfolge** | Bestimmt, welches Halbbild zuerst gezeigt wird. Empfohlen ist **Automatisch (Quellkennzeichnungen)**: Es liest die Kennzeichnung der Quelle und prüft sie am Bild. Strg+J zeigt **(detected)**, wenn das Bild entschieden hat. **Oberes Halbbild zuerst** und **Unteres Halbbild zuerst** erzwingen eine Reihenfolge. Nur wählen, wenn Bewegungen mit Automatisch weiter vor und zurück springen. |
+| <a id="processing-deinterlacing-field-order"></a>**Halbbildreihenfolge** | Welches Halbbild zuerst kommt. Empfohlen ist **Automatisch (Quellkennzeichnungen)**: Es liest die Kennzeichnung der Quelle und prüft sie am Bild. Strg+J zeigt **(detected)**, wenn das Bild entschieden hat. **Oberes Halbbild zuerst** und **Unteres Halbbild zuerst** erzwingen eine Reihenfolge. Nur nötig, wenn Bewegungen mit Automatisch weiter vor und zurück springen. |
 
 <a id="processing-dithering"></a>
 
@@ -102,7 +102,7 @@ Dunkler Nachthimmel, hier stark aufgehellt, damit man die Stufen sieht. Mit **Bl
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="processing-dithering-algorithm"></a>**Algorithmus** | Bestimmt, wie Rundungsstufen versteckt werden. Empfohlen ist **Blaues Rauschen**. Siehe [Welches Dithering soll ich wählen?](#choosing-dithering) |
-| <a id="processing-dithering-change-dither-for-every-frame"></a>**Dithermuster bei jedem Bild ändern** | Bei **Ein** wechselt das Muster je Bild. Das kaschiert ein festes Raster, kann aber flimmern. Bei **Aus** bleibt das Muster fest. Verfügbar bei blauem Rauschen, geordnetem und zufälligem Dithering. |
+| <a id="processing-dithering-change-dither-for-every-frame"></a>**Dithermuster bei jedem Bild ändern** | **Ein** wechselt das Muster bei jedem Bild. Das kaschiert ein festes Raster, kann aber flimmern. **Aus** lässt das Muster fest. Verfügbar bei blauem Rauschen, geordnetem und zufälligem Dithering. |
 
 <a id="choosing-dithering"></a>
 
