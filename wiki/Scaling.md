@@ -23,22 +23,44 @@ Filters for image size, color edges and motion.
 
 **Start with auto.** To make a change, choose the field that fits what the video is doing.
 
-### First, choose the correct field
+<a id="filter-for-each-field"></a>
 
-| What is happening? | Which field matters? | Example |
-| --- | --- | --- |
-| The picture is enlarged | **Image Upscaler** | A 1920×1080 video filling a 3840×2160 video area. |
-| The picture is reduced | **Image Downscaler** | A 3840×2160 video shown in a 1920×1080 video area. |
-| Subsampled color is reconstructed | **Plane Upscaler (Chroma / Alpha)** | A 4:2:0 movie can need color reconstruction even at the picture's original size. |
-| Frames are mixed across time | **Frame Mixer** | Smooth Motion adapting a 24 fps film to a 60 Hz display. This is separate from spatial sharpness. |
+### Which filter for which field?
 
-Use the **actual video area**. A small window on a 4K screen can still shrink the picture.
+| Field | When does it work? | For example | Recommended | Weak graphics card |
+| --- | --- | --- | --- | --- |
+| **Image Upscaler** | The picture gets bigger | 1080p movie in fullscreen on a 4K TV | **ewa_lanczos**, crisper: **ewa_lanczossharp** | **bicubic** or **bilinear** |
+| **Image Downscaler** | The picture gets smaller | 4K movie in fullscreen on a 1080p monitor | **mitchell** (calm) or **lanczos** (crisper) | **auto** |
+| **Plane Upscaler (Chroma / Alpha)** | With almost every movie, because color is stored at a lower resolution | Red lettering on a black background | **ewa_lanczos** | **bilinear** |
+| **Plane Downscaler (Chroma / Alpha)** | Almost never | Ordinary movies do not need it | **auto** | **auto** |
+| **Frame Mixer** | Only with Smooth Motion | 24 fps movie on a 60 Hz TV | **auto** or **oversample** | **auto** |
+
+**auto** is a good choice too. It uses **lanczos** for enlarging and **hermite** for reducing. Color uses the same filter as the picture.
+
+### See which field is working right now
+
+1. Play the video in the size you normally watch, for example in fullscreen.
+2. Press **Ctrl+J** and look under **Processing**.
+3. **Image** shows **Upscaler**, **Downscaler** or **native size**. **Chroma** shows the filter for color.
+
+Only the field named there changes your picture. With **native size**, neither the Image Upscaler nor the Image Downscaler is working. If it says **skipped (done by shader)**, a shader has taken over the job.
+
+### Examples to try yourself
+
+Pause at a suitable spot, switch the filter and compare the same picture.
+
+| Example | Field | Try this | What you should see |
+| --- | --- | --- | --- |
+| 1080p movie, fullscreen on a 4K TV. Pause on a face with hair. | **Image Upscaler** | **bilinear**, then **ewa_lanczossharp** | Hair and eyelashes are softer with bilinear and clearer with ewa_lanczossharp. |
+| 4K movie, fullscreen on a 1080p monitor. Find a slow pan across a fence or roof tiles and let it play. | **Image Downscaler** | **lanczos**, then **mitchell** | lanczos looks crisper, mitchell calmer. If the fence flickers, keep mitchell. |
+| 1080p movie in a small window on a 1080p monitor. | **Image Downscaler** | Make the window smaller and watch Ctrl+J | It says Downscaler, although the file is “only” 1080p. The size of the picture on the screen counts. |
+| 4K movie, fullscreen on a 4K TV. | **Plane Upscaler (Chroma / Alpha)** | **bilinear**, then **ewa_lanczos** | The picture has its native size, only color is enlarged. Look closely at the edges of red or blue lettering. The difference is small. |
 
 ### Quick starting choices
 
 | Situation | Start by comparing | What to inspect |
 | --- | --- | --- |
-| Ordinary live-action movie, 1080p → 4K | **auto**, then **lanczos** | Hair, clothing, faces and outlines around bright objects. |
+| Ordinary live-action movie, 1080p → 4K | **auto** (this is lanczos), then **ewa_lanczos** | Hair, clothing, faces and outlines around bright objects. |
 | More GPU headroom; looking for a crisper enlargement | **ewa_lanczossharp** against **lanczos** | Whether useful fine structure improves, or noise and outlines merely become stronger. |
 | Low-power GPU, or expensive processing already enabled | **bilinear** or **bicubic** | Whether playback stays smooth and the extra softness is acceptable. |
 | Grainy, compressed or already over-sharpened material | **bicubic** against **lanczos** | Whether the sharper choice emphasizes grain, block edges or existing halos. A scaler is not a denoiser. |
@@ -69,126 +91,126 @@ Window size, frame rate and shaders affect load. Compare render time with **Ctrl
 Expand a filter to see its effect.
 
 <details>
-<summary>auto: let the renderer choose</summary>
+<summary>auto: let the renderer choose (every field)</summary>
 
 A good baseline when you do not want to tune filters. It does not analyze each film and decide which artistic appearance you prefer.
 
 </details>
 
 <details>
-<summary>none: role-dependent bypass or inheritance</summary>
+<summary>none: role-dependent bypass or inheritance (every field)</summary>
 
 This is not a “maximum fidelity” preset. For Image Upscaler it leaves basic GPU sampling; for Image Downscaler it inherits the upscaler; for the plane roles it inherits the corresponding image filter.
 
 </details>
 
 <details>
-<summary>custom: build your own filter</summary>
+<summary>custom: build your own filter (every field)</summary>
 
 Custom is an editing mode, not an automatically superior algorithm. Start from a known preset and change one supported parameter. You turn it on with **Enable Custom Settings** under [Custom Filters](#scaling-custom-image-upscaler), not in the filter list.
 
 </details>
 
 <details>
-<summary>nearest: preserve hard pixel blocks</summary>
+<summary>nearest: preserve hard pixel blocks (for enlarging)</summary>
 
 Each output position takes a nearby source sample rather than smoothly reconstructing a photographic surface. **Use it for:** intentionally pixelated graphics.
 
 </details>
 
 <details>
-<summary>bilinear: inexpensive and smooth, with softer detail</summary>
+<summary>bilinear: inexpensive and smooth, with softer detail (for enlarging and reducing)</summary>
 
 A simple choice when processing cost matters more than crisp reconstruction. **For example:** enlarge a 720p video in a laptop window and compare small lettering with lanczos.
 
 </details>
 
 <details>
-<summary>oversample: a pixel-oriented compromise</summary>
+<summary>oversample: a pixel-oriented compromise (for enlarging)</summary>
 
 In spatial scaling it keeps much of nearest's pixel-grid character, with blending at boundaries when the grids do not line up. **For example:** enlarge pixel art to a window size that is not an exact whole-number multiple.
 
 </details>
 
 <details>
-<summary>bicubic: a smooth, relatively inexpensive comparison</summary>
+<summary>bicubic: a smooth, relatively inexpensive comparison (for enlarging and reducing)</summary>
 
 Useful when a more aggressive reconstruction looks too harsh. The exact cubic preset matters; “bicubic” does not mean every cubic algorithm has the same appearance.
 
 </details>
 
 <details>
-<summary>gaussian: deliberately smooth</summary>
+<summary>gaussian: deliberately smooth (for enlarging and reducing)</summary>
 
 Choose it when you want to explore a softer reconstruction rather than maximize apparent edge crispness. **For example:** compare a poor compressed source with gaussian and lanczos.
 
 </details>
 
 <details>
-<summary>catmull_rom: a crisp cubic alternative</summary>
+<summary>catmull_rom: a crisp cubic alternative (for enlarging and reducing)</summary>
 
 Worth comparing when a smoother cubic choice looks dull, but check high-contrast outlines. **For example:** inspect black lettering against a white sign.
 
 </details>
 
 <details>
-<summary>lanczos: a useful detailed-image baseline</summary>
+<summary>lanczos: a useful detailed-image baseline (for enlarging and reducing)</summary>
 
 A practical first manual comparison for photographic material. **For example:** enlarge a 1080p scene with hair, brickwork and a bright window to a 4K video area.
 
 </details>
 
 <details>
-<summary>spline36, spline64: sharp alternatives to lanczos</summary>
+<summary>spline36, spline64: sharp alternatives to lanczos (for enlarging and reducing)</summary>
 
 Both work for enlarging and reducing. spline36 uses 3 taps, spline64 uses 4 and is sharper and slower. **For example:** compare spline36 with lanczos on hair and thin lines, and look for halos.
 
 </details>
 
 <details>
-<summary>lanczos4: lanczos with 4 taps</summary>
+<summary>lanczos4: lanczos with 4 taps (for enlarging and reducing)</summary>
 
 Takes in more pixels than lanczos (3 taps). Fine detail can look sharper, but edges may show more halos and the GPU has more to do. **For example:** compare both on white lettering against a dark background.
 
 </details>
 
 <details>
-<summary>ewa_lanczos: a more demanding two-dimensional reconstruction</summary>
+<summary>ewa_lanczos: a more demanding two-dimensional reconstruction (for enlarging and color)</summary>
 
 An alternative for enlargement or color-plane reconstruction when you have processing headroom. **For example:** compare it with lanczos on a slowly moving sloped roof and colored diagonal lines.
 
 </details>
 
 <details>
-<summary>ewa_lanczossharp: the crisper EWA comparison</summary>
+<summary>ewa_lanczossharp: the crisper EWA comparison (for enlarging and color)</summary>
 
 Try this when ordinary EWA looks softer than you prefer. **For example:** enlarge a clean 1080p live-action shot to 4K and inspect hair and fine clothing.
 
 </details>
 
 <details>
-<summary>ewa_lanczos4sharpest: an aggressive option to evaluate carefully</summary>
+<summary>ewa_lanczos4sharpest: an aggressive option to evaluate carefully (for enlarging and color)</summary>
 
 This preset includes anti-ringing in libplacebo, but its name is not a promise of the most faithful picture. **For example:** compare it with ewa_lanczossharp on a clean, detailed source and on a grainy one.
 
 </details>
 
 <details>
-<summary>box: a simple reduction reference</summary>
+<summary>box: a simple reduction reference (for reducing)</summary>
 
 Useful as a low-complexity comparison when making an image smaller. **For example:** reduce a 4K scene with fine railings to 1080p, then compare box with mitchell.
 
 </details>
 
 <details>
-<summary>hermite: a fast downscaling baseline</summary>
+<summary>hermite: a fast downscaling baseline (for reducing)</summary>
 
 A useful option when reducing the image and keeping cost low. **For example:** show a 4K video in a smaller window, then compare hermite with mitchell on fine diagonal detail.
 
 </details>
 
 <details>
-<summary>mitchell: a balanced reduction comparison</summary>
+<summary>mitchell: a balanced reduction comparison (for reducing)</summary>
 
 Often a useful starting experiment for 4K → 1080p when you want a compromise between crispness and visible scaling artifacts. **For example:** compare with lanczos on a checked jacket during a camera pan.
 
@@ -255,10 +277,10 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 
 | Setting | What it does |
 | --- | --- |
-| <a id="scaling-filters-image-upscaler"></a>**Image Upscaler** | Selects the filter used when the visible video image is enlarged. It estimates output pixels from the original pixel grid; it does not change the resolution stored in the file. |
-| <a id="scaling-filters-image-downscaler"></a>**Image Downscaler** | Selects the filter for reducing the visible image size. Good downscaling removes detail that cannot be represented by the smaller output grid, instead of letting it turn into shimmering patterns. |
-| <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>**Plane Upscaler (Chroma / Alpha)** | Selects how lower-resolution chroma or alpha planes are reconstructed relative to the image. Many videos have full-resolution brightness but reduced-resolution color, such as 4:2:0. |
-| <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>**Plane Downscaler (Chroma / Alpha)** | Selects filtering for chroma or alpha planes when those planes must be reduced in resolution. It is distinct from shrinking the complete picture, and its visibility depends on the source/output plane layout and processing path. |
+| <a id="scaling-filters-image-upscaler"></a>**Image Upscaler** | Selects the filter used when the visible video image is enlarged. It estimates output pixels from the original pixel grid; it does not change the resolution stored in the file. **Recommended:** **ewa_lanczos**, or **bicubic** on a weak graphics card. [Examples](#filter-for-each-field) |
+| <a id="scaling-filters-image-downscaler"></a>**Image Downscaler** | Selects the filter for reducing the visible image size. Good downscaling removes detail that cannot be represented by the smaller output grid, instead of letting it turn into shimmering patterns. **Recommended:** **mitchell**, or **lanczos** for a crisper picture. [Examples](#filter-for-each-field) |
+| <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>**Plane Upscaler (Chroma / Alpha)** | Selects how lower-resolution chroma or alpha planes are reconstructed relative to the image. Many videos have full-resolution brightness but reduced-resolution color, such as 4:2:0. **Recommended:** **ewa_lanczos**, or **bilinear** on a weak graphics card. [Examples](#filter-for-each-field) |
+| <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>**Plane Downscaler (Chroma / Alpha)** | Selects filtering for chroma or alpha planes when those planes must be reduced in resolution. It is distinct from shrinking the complete picture, and its visibility depends on the source/output plane layout and processing path. **Recommended:** **auto**. Ordinary movies almost never need this field. [Examples](#filter-for-each-field) |
 | <a id="scaling-filters-frame-mixer"></a>**Frame Mixer** | Selects Smooth Motion's temporal filter. It blends existing source pictures across time; it does not generate motion-compensated or AI intermediate frames. |
 | <a id="scaling-filters-global-anti-ringing"></a>**Global Anti-Ringing** | Reduces overshoot caused by reconstruction filters. Overshoot can look like a bright outline beside a dark edge, or a dark outline beside a bright one. |
 | <a id="scaling-filters-enable-smooth-motion"></a>**Enable Smooth Motion** | **On** blends neighboring frames to reduce judder from a frame-rate mismatch. Moving edges can show double contours. **Off** presents unmixed frames. |

@@ -23,22 +23,44 @@
 
 **先使用 auto。** 如需更改，请根据视频的实际情况选择对应的选项。
 
-### 第一步：找到正确的选项
+<a id="filter-for-each-field"></a>
 
-| 实际情况 | 对应选项 | 例子 |
-| --- | --- | --- |
-| 画面被放大 | **图像放大器** | 1920×1080 的视频铺满 3840×2160 的视频区域。 |
-| 画面被缩小 | **图像缩小器** | 3840×2160 的视频显示在 1920×1080 的视频区域中。 |
-| 重建经过子采样的颜色 | **平面放大器 (色度 / Alpha)** | 4:2:0 的电影即使以原始尺寸显示，也可能需要重建颜色。 |
-| 在时间上混合帧 | **帧混合器** | 平滑运动使 24 fps 的电影适应 60 Hz 显示器。这与空间清晰度无关。 |
+### 每个选项该用哪个滤镜？
 
-以**实际视频区域**为准。即使是 4K 屏幕，小窗口中的画面仍可能被缩小。
+| 选项 | 何时起作用 | 例子 | 推荐 | 显卡较弱时 |
+| --- | --- | --- | --- | --- |
+| **图像放大器** | 画面被放大 | 在 4K 电视上全屏播放 1080p 电影 | **ewa_lanczos**，更锐利：**ewa_lanczossharp** | **bicubic** 或 **bilinear** |
+| **图像缩小器** | 画面被缩小 | 在 1080p 显示器上全屏播放 4K 电影 | **mitchell**（稳定）或 **lanczos**（更锐利） | **auto** |
+| **平面放大器 (色度 / Alpha)** | 几乎每部电影，因为颜色以较低的分辨率存储 | 黑色背景上的红色文字 | **ewa_lanczos** | **bilinear** |
+| **平面缩小器 (色度 / Alpha)** | 几乎从不 | 普通电影用不到 | **auto** | **auto** |
+| **帧混合器** | 仅在使用平滑运动时 | 在 60 Hz 电视上播放 24 fps 电影 | **auto** 或 **oversample** | **auto** |
+
+**auto** 也是不错的选择。放大时它使用 **lanczos**，缩小时使用 **hermite**，颜色使用与画面相同的滤镜。
+
+### 查看当前是哪个选项在起作用
+
+1. 以平时观看的尺寸播放视频，例如全屏。
+2. 按 **Ctrl+J**，查看 **Processing** 部分。
+3. **Image** 会显示 **Upscaler**（放大）、**Downscaler**（缩小）或 **native size**（原始尺寸）。**Chroma** 显示用于颜色的滤镜。
+
+只有那里显示的选项会改变画面。显示 **native size** 时，图像放大器和图像缩小器都不起作用。显示 **skipped (done by shader)** 时，表示由着色器代为处理。
+
+### 可以自己尝试的例子
+
+在合适的位置暂停，切换滤镜，对比同一画面。
+
+| 例子 | 选项 | 尝试 | 应该看到的效果 |
+| --- | --- | --- | --- |
+| 在 4K 电视上全屏播放 1080p 电影，在有头发的人脸处暂停。 | **图像放大器** | 先用 **bilinear**，再用 **ewa_lanczossharp** | bilinear 的头发和睫毛较软，ewa_lanczossharp 更清晰。 |
+| 在 1080p 显示器上全屏播放 4K 电影，找一段缓慢扫过栅栏或屋瓦的镜头并保持播放。 | **图像缩小器** | 先用 **lanczos**，再用 **mitchell** | lanczos 更锐利，mitchell 更稳定。如果栅栏闪烁，就用 mitchell。 |
+| 在 1080p 显示器上用小窗口播放 1080p 电影。 | **图像缩小器** | 缩小窗口并观察 Ctrl+J | 虽然文件“只有”1080p，仍会显示 Downscaler。关键是画面在屏幕上的大小。 |
+| 在 4K 电视上全屏播放 4K 电影。 | **平面放大器 (色度 / Alpha)** | 先用 **bilinear**，再用 **ewa_lanczos** | 画面为原始尺寸，只有颜色被放大。请仔细看红色或蓝色文字的边缘，差别很小。 |
 
 ### 快速入门选择
 
 | 情况 | 先对比 | 检查要点 |
 | --- | --- | --- |
-| 普通真人电影，1080p → 4K | 先用 **auto**，再试 **lanczos** | 头发、衣物、人脸以及明亮物体周围的轮廓。 |
+| 普通真人电影，1080p → 4K | 先用 **auto**（即 lanczos），再试 **ewa_lanczos** | 头发、衣物、人脸以及明亮物体周围的轮廓。 |
 | GPU 仍有余力，希望放大后更清晰 | 对比 **ewa_lanczossharp** 与 **lanczos** | 是有用的细节变好了，还是仅仅增强了噪点和轮廓。 |
 | GPU 性能较弱，或已启用高开销的处理 | **bilinear** 或 **bicubic** | 播放是否流畅，画面变软是否可以接受。 |
 | 颗粒较多、压缩严重或已过度锐化的片源 | 对比 **bicubic** 与 **lanczos** | 更锐利的选择是否突出了颗粒、块状边缘或已有的光晕。缩放器不是降噪器。 |
@@ -69,126 +91,126 @@
 展开某个滤镜即可查看其效果。
 
 <details>
-<summary>auto：由渲染器选择</summary>
+<summary>auto：由渲染器选择（所有选项）</summary>
 
 不想调整滤镜时的良好起点。它不会分析每部影片，也不会判断你偏好哪种画面风格。
 
 </details>
 
 <details>
-<summary>none：根据角色跳过或继承</summary>
+<summary>none：根据角色跳过或继承（所有选项）</summary>
 
 这不是“最高保真”预设。对图像放大器，它只使用基础 GPU 采样；对图像缩小器，它继承放大器的滤镜；对平面角色，它继承对应的图像滤镜。
 
 </details>
 
 <details>
-<summary>custom：构建自己的滤镜</summary>
+<summary>custom：构建自己的滤镜（所有选项）</summary>
 
 custom 是一种编辑模式，并不意味着算法更好。请从熟悉的预设开始，每次更改一个受支持的参数。请通过[自定义滤镜](#scaling-custom-image-upscaler)中的**启用自定义设置**开启它，而不是在滤镜列表中选择。
 
 </details>
 
 <details>
-<summary>nearest：保留硬朗的像素块</summary>
+<summary>nearest：保留硬朗的像素块（用于放大）</summary>
 
 每个输出位置直接取附近的源像素，而不是平滑地重建照片般的表面。**适用于：** 刻意像素化的图形。
 
 </details>
 
 <details>
-<summary>bilinear：开销低、平滑，细节较软</summary>
+<summary>bilinear：开销低、平滑，细节较软（用于放大和缩小）</summary>
 
 当处理开销比清晰重建更重要时的简单选择。**例如：** 在笔记本窗口中放大 720p 视频，并与 lanczos 对比小字。
 
 </details>
 
 <details>
-<summary>oversample：面向像素的折中方案</summary>
+<summary>oversample：面向像素的折中方案（用于放大）</summary>
 
 用于空间缩放时，它基本保留 nearest 的像素网格特征，并在网格不对齐时混合边界。**例如：** 将像素画放大到并非整数倍的窗口大小。
 
 </details>
 
 <details>
-<summary>bicubic：平滑且开销较低的对照</summary>
+<summary>bicubic：平滑且开销较低的对照（用于放大和缩小）</summary>
 
 适用于更激进的重建显得太生硬的情况。具体的三次预设很重要；“bicubic”并不表示所有三次算法的观感都相同。
 
 </details>
 
 <details>
-<summary>gaussian：刻意平滑</summary>
+<summary>gaussian：刻意平滑（用于放大和缩小）</summary>
 
 适合想尝试更柔和的重建、而不是追求边缘锐度的情况。**例如：** 在压缩较差的片源上对比 gaussian 与 lanczos。
 
 </details>
 
 <details>
-<summary>catmull_rom：清晰的三次滤镜</summary>
+<summary>catmull_rom：清晰的三次滤镜（用于放大和缩小）</summary>
 
 当较平滑的三次滤镜显得沉闷时值得对比，但请检查高对比度的轮廓。**例如：** 查看白色招牌上的黑字。
 
 </details>
 
 <details>
-<summary>lanczos：适合细节丰富画面的基准</summary>
+<summary>lanczos：适合细节丰富画面的基准（用于放大和缩小）</summary>
 
 对照片类内容，是手动对比的实用首选。**例如：** 将包含头发、砖墙和明亮窗户的 1080p 场景放大到 4K 视频区域。
 
 </details>
 
 <details>
-<summary>spline36、spline64：lanczos 之外的锐利选择</summary>
+<summary>spline36、spline64：lanczos 之外的锐利选择（用于放大和缩小）</summary>
 
 两者都可用于放大和缩小。spline36 使用 3 抽头；spline64 使用 4 抽头，更锐利，也更慢。**例如：** 在头发和细线上对比 spline36 与 lanczos，并留意光晕。
 
 </details>
 
 <details>
-<summary>lanczos4：4 抽头的 lanczos</summary>
+<summary>lanczos4：4 抽头的 lanczos（用于放大和缩小）</summary>
 
 比 lanczos（3 抽头）参考更多像素。细节可能更锐利，但边缘的光晕也可能更多，GPU 开销更高。**例如：** 在深色背景的白色文字上对比两者。
 
 </details>
 
 <details>
-<summary>ewa_lanczos：开销更高的二维重建</summary>
+<summary>ewa_lanczos：开销更高的二维重建（用于放大和颜色）</summary>
 
 GPU 有余力时，可用于放大或颜色平面重建。**例如：** 在缓慢移动的斜屋顶和彩色斜线上与 lanczos 对比。
 
 </details>
 
 <details>
-<summary>ewa_lanczossharp：更清晰的 EWA</summary>
+<summary>ewa_lanczossharp：更清晰的 EWA（用于放大和颜色）</summary>
 
 如果觉得普通 EWA 偏软，请试试它。**例如：** 将干净的 1080p 真人镜头放大到 4K，查看头发和细密的衣料。
 
 </details>
 
 <details>
-<summary>ewa_lanczos4sharpest：需要仔细评估的激进选择</summary>
+<summary>ewa_lanczos4sharpest：需要仔细评估的激进选择（用于放大和颜色）</summary>
 
 此预设在 libplacebo 中包含抗振铃，但名称并不保证画面最忠实。**例如：** 分别在干净细腻和颗粒较多的片源上与 ewa_lanczossharp 对比。
 
 </details>
 
 <details>
-<summary>box：简单的缩小对照</summary>
+<summary>box：简单的缩小对照（用于缩小）</summary>
 
 缩小画面时可作为低复杂度的对照。**例如：** 将带有细栏杆的 4K 场景缩小到 1080p，然后对比 box 与 mitchell。
 
 </details>
 
 <details>
-<summary>hermite：快速的缩小基准</summary>
+<summary>hermite：快速的缩小基准（用于缩小）</summary>
 
 缩小画面并希望保持低开销时很有用。**例如：** 在较小的窗口中播放 4K 视频，然后在细斜线上对比 hermite 与 mitchell。
 
 </details>
 
 <details>
-<summary>mitchell：均衡的缩小滤镜</summary>
+<summary>mitchell：均衡的缩小滤镜（用于缩小）</summary>
 
 如果希望 4K → 1080p 时在清晰度和可见的缩放瑕疵之间折中，它通常是不错的起点。**例如：** 在镜头平移时，用格子外套与 lanczos 对比。
 
@@ -255,10 +277,10 @@ GPU 有余力时，可用于放大或颜色平面重建。**例如：** 在缓�
 
 | 设置 | 作用 |
 | --- | --- |
-| <a id="scaling-filters-image-upscaler"></a>**图像放大器** | 选择放大可见视频画面时使用的滤镜。它根据原始像素网格估算输出像素，不会改变文件本身的分辨率。 |
-| <a id="scaling-filters-image-downscaler"></a>**图像缩小器** | 选择缩小可见画面时使用的滤镜。良好的缩小会去除较小输出网格无法表现的细节，避免其变成闪烁的图案。 |
-| <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>**平面放大器 (色度 / Alpha)** | 选择如何重建分辨率较低的色度或 Alpha 平面。许多视频的亮度为全分辨率，颜色则为较低的分辨率，例如 4:2:0。 |
-| <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>**平面缩小器 (色度 / Alpha)** | 选择需要降低色度或 Alpha 平面分辨率时使用的滤镜。它与缩小整个画面不同，效果是否可见取决于片源、输出的平面布局和处理方式。 |
+| <a id="scaling-filters-image-upscaler"></a>**图像放大器** | 选择放大可见视频画面时使用的滤镜。它根据原始像素网格估算输出像素，不会改变文件本身的分辨率。 **推荐：** **ewa_lanczos**，显卡较弱时用 **bicubic**。 [例子](#filter-for-each-field) |
+| <a id="scaling-filters-image-downscaler"></a>**图像缩小器** | 选择缩小可见画面时使用的滤镜。良好的缩小会去除较小输出网格无法表现的细节，避免其变成闪烁的图案。 **推荐：** **mitchell**，想要更锐利的画面则用 **lanczos**。 [例子](#filter-for-each-field) |
+| <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>**平面放大器 (色度 / Alpha)** | 选择如何重建分辨率较低的色度或 Alpha 平面。许多视频的亮度为全分辨率，颜色则为较低的分辨率，例如 4:2:0。 **推荐：** **ewa_lanczos**，显卡较弱时用 **bilinear**。 [例子](#filter-for-each-field) |
+| <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>**平面缩小器 (色度 / Alpha)** | 选择需要降低色度或 Alpha 平面分辨率时使用的滤镜。它与缩小整个画面不同，效果是否可见取决于片源、输出的平面布局和处理方式。 **推荐：** **auto**。普通电影几乎用不到此选项。 [例子](#filter-for-each-field) |
 | <a id="scaling-filters-frame-mixer"></a>**帧混合器** | 选择平滑运动的时间滤镜。它在时间上混合已有的源画面，不会生成运动补偿帧或 AI 中间帧。 |
 | <a id="scaling-filters-global-anti-ringing"></a>**全局抗振铃** | 减少重建滤镜引起的过冲。过冲可能表现为暗边旁的亮轮廓，或亮边旁的暗轮廓。 |
 | <a id="scaling-filters-enable-smooth-motion"></a>**启用平滑运动** | **开启**时混合相邻的帧，以减少帧率不匹配引起的抖动。运动边缘可能出现重影。**关闭**时显示未混合的帧。 |
