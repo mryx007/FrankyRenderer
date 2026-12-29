@@ -31,7 +31,7 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | Situation | Einstellung | Worauf achten? |
 | --- | --- | --- |
 | HDR-Film auf einem normalen Monitor ohne HDR. | [Modus für HDR](#hdr-color-mapping-hdr-output-hdr-mode) **HDR in SDR umrechnen**. | Gesichter sollen natürlich wirken, helle Fenster Zeichnung behalten. |
-| Bei der Umrechnung in SDR wirken Gesichter zu dunkel. | [Funktion für Tone Mapping](#hdr-color-mapping-hdr-output-tone-mapping-function) **BT.2446A** mit **Automatisch (Metadaten)** vergleichen. | Vergleiche dieselbe angehaltene Szene. |
+| Bei der Umrechnung in SDR wirken Gesichter zu dunkel. | [Funktion für Tone Mapping](#hdr-color-mapping-hdr-output-tone-mapping-function) **BT.2390** mit **Automatisch (Metadaten)** vergleichen. | Vergleiche dieselbe angehaltene Szene. |
 | HDR-Fernseher mit gutem eigenem Tone Mapping, etwa ein OLED-TV. | [Modus für HDR](#hdr-color-mapping-hdr-output-hdr-mode) **HDR an den Bildschirm weitergeben**. | Der Fernseher passt die Helligkeit selbst an. |
 | HDR-Monitor ohne eigenes Tone Mapping: Helle Wolken und Lampen fressen aus. | **HDR an die Spitzenhelligkeit des Bildschirms anpassen**, [Zielspitzenhelligkeit](#hdr-color-mapping-hdr-output-hdr-target-peak-0-auto) 0 oder der Wert des Monitors, etwa 400. | Wolken sollen Struktur zeigen. |
 | Windows HDR soll nur beim Filmschauen eingeschaltet sein. | [Windows-HDR umschalten](#hdr-color-mapping-hdr-output-switch-windows-hdr) **Einschalten** oder **Im Vollbild einschalten**. | Nach der Wiedergabe kehrt Windows zum vorherigen Zustand zurück. |
@@ -41,14 +41,6 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | Die Helligkeit pumpt bei Szenenwechseln sichtbar. | [Glättungszeitraum](#hdr-color-mapping-hdr-peak-detection-smoothing-period) erhöhen. | Die Anpassung wird ruhiger, aber langsamer. |
 | Dunkle HDR-Szenen sind zu finster, der Rest passt. | Unter [Tiefen](#hdr-color-mapping-shadows) die **Belichtung** etwa auf +0,3. | Schwarz soll nicht grau werden. |
 | Ein Dolby-Vision-Film (Profil 7 oder 8) sieht anders aus als erwartet. | [Dolby Vision verwenden](#hdr-color-mapping-hdr-output-use-dolby-vision) zum Vergleich **Aus**. | Dann läuft die HDR10- oder HLG-Basisschicht. |
-
-![Helligkeit von 1 bis 10000 Nits](images/nits-scale-719x140.webp)
-
-Helligkeit von 1 bis 10000 Nits. Die Werte für Fernseher sind Beispiele.
-
-![Nits bei jedem Videopegel: SDR geht bis etwa 100 Nits, HDR bis 10000](images/pq-curve-719x260.webp)
-
-Nits bei jedem Videopegel: SDR geht bis etwa 100 Nits, HDR bis 10000.
 
 <a id="hdr-color-mapping-hdr-output"></a>
 
@@ -82,15 +74,19 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 
 ### Welche Tone-Mapping-Funktion soll ich wählen?
 
-**Kurz gesagt:** Lass **Automatisch (Metadaten)** eingestellt. Für HDR auf einem SDR-Bildschirm lohnt sich ein Vergleich mit **BT.2446A**. Bei HDR-Durchreichung übernimmt der Bildschirm das Tone Mapping.
+**Kurz gesagt:** Lass **Automatisch (Metadaten)** eingestellt. Für HDR auf einem SDR-Bildschirm lohnt sich ein Vergleich mit **BT.2390**, das heller ist. Bei HDR-Durchreichung übernimmt der Bildschirm das Tone Mapping.
 
 ![HDR-Sonnenuntergang auf einem SDR-Bildschirm](images/tone-mapping-719x224.webp)
 
 HDR-Sonnenuntergang auf einem SDR-Bildschirm. Bei **Clip** brennen Wolken und Sonne aus. **Spline** behält die Zeichnung, wirkt aber dunkler.
 
-![Dieselbe Szene: BT.2446A ist am dunkelsten, Reinhard am hellsten, Spline liegt dazwischen](images/tone-mapping-curves-719x147.webp)
+![Ein Zimmer mit Gesicht, Lampe und hellem Fenster](images/curves-room-722x649.webp)
 
-Dieselbe Szene: **BT.2446A** ist am dunkelsten, **Reinhard** am hellsten, **Spline** liegt dazwischen.
+Ein Zimmer mit Gesicht, Lampe und hellem Fenster. Die kleine Grafik zeigt die Form jeder Kurve. **BT.2390**, **Reinhard** und **Mobius** lassen das Gesicht heller, **BT.2446A**, **Hable** und **Linear** machen es dunkler. **Clip** (Abschneiden) lässt Fenster und Lampe ausbrennen, **Linear Light** (Lineares Licht) macht fast alles zu dunkel.
+
+![Dieselben Kurven bei einem Sonnenuntergang](images/curves-sunset-722x649.webp)
+
+Dieselben Kurven bei einem Sonnenuntergang. Vergleiche die Wolken und die Spiegelung im Wasser.
 
 ![So stark dunkelt jede Funktion ab](images/curves-719x310.webp)
 
@@ -101,7 +97,7 @@ So stark dunkelt jede Funktion ab. Je höher die Kurve, desto heller das Bild. *
 | **Automatisch (Metadaten)** | Erste Wahl. Nutzt meist Spline und schaltet bei passenden HDR10+-Metadaten auf ST 2094-40. Unter **Strg+J → Tone mapping** siehst du die gewählte Kurve. |
 | **Spline** | Wenn du eine Kurve fest vorgeben willst, auch bei HDR10+. Glättet helle Übergänge. Mit **Kontrast für Spline** bestimmst du den Kompromiss zwischen kräftigen Mitteltönen und Zeichnung in den Lichtern. |
 | **BT.2390** | Wenn Wolken oder Reflexe auf deinem HDR-Bildschirm zu hell sind und der Rest schon passt. Senkt helle Spitzen sanft ab. |
-| **BT.2446A** | Für HDR→SDR. Vergleiche mit Automatisch, wenn Gesichter zu dunkel wirken oder helle Flächen Details verlieren. |
+| **BT.2446A** | Für HDR→SDR. Behält Details in hellen Flächen, macht Gesichter und dunkle Szenen aber dunkler als Spline. |
 | **Reinhard** | Für eine gleichmäßige Kompression. Glättet helle Spitzen, kann aber auch Mitteltöne dämpfen. |
 | **Mobius** | Wenn Reinhard zu viel vom Bild verändert. Lässt dunklere Werte bis zum einstellbaren Knickpunkt weitgehend in Ruhe. |
 | **Hable** | Für eine filmische Helligkeitskurve. Die Umbildung kann Gesichter und Schatten sichtbar abdunkeln. |

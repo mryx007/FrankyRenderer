@@ -31,7 +31,7 @@
 | 情况 | 设置 | 检查要点 |
 | --- | --- | --- |
 | 在没有 HDR 的普通显示器上播放 HDR 电影。 | [HDR 模式](#hdr-color-mapping-hdr-output-hdr-mode)选择**HDR 色调映射为 SDR**。 | 人脸应当自然，明亮的窗户应保留细节。 |
-| 转换为 SDR 时人脸太暗。 | 对比[色调映射函数](#hdr-color-mapping-hdr-output-tone-mapping-function)的**BT.2446A**与**自动 (元数据)**。 | 请对比同一个暂停的场景。 |
+| 转换为 SDR 时人脸太暗。 | 对比[色调映射函数](#hdr-color-mapping-hdr-output-tone-mapping-function)的**BT.2390**与**自动 (元数据)**。 | 请对比同一个暂停的场景。 |
 | 自带良好色调映射的 HDR 电视，例如 OLED 电视。 | [HDR 模式](#hdr-color-mapping-hdr-output-hdr-mode)选择**将 HDR 直通到显示器**。 | 电视会自行调整亮度。 |
 | 自身没有色调映射的 HDR 显示器：明亮的云层和灯光过曝。 | 选择**HDR 色调映射至显示器峰值**，[HDR 目标峰值](#hdr-color-mapping-hdr-output-hdr-target-peak-0-auto)设为 0 或显示器的数值，例如 400。 | 云层应能看出层次。 |
 | 只想在看电影时开启 Windows HDR。 | [切换 Windows HDR](#hdr-color-mapping-hdr-output-switch-windows-hdr)选择**开启**或**全屏时开启**。 | 播放结束后，Windows 恢复原来的状态。 |
@@ -41,14 +41,6 @@
 | 场景切换时亮度明显忽明忽暗。 | 提高[平滑周期](#hdr-color-mapping-hdr-peak-detection-smoothing-period)。 | 适应过程更平稳，但更慢。 |
 | HDR 暗场景过于昏暗，其余部分正常。 | 在[阴影](#hdr-color-mapping-shadows)中将**曝光度**设为约 +0.3。 | 黑色不应发灰。 |
 | 杜比视界电影（配置文件 7 或 8）的画面与预期不同。 | 将[使用杜比视界](#hdr-color-mapping-hdr-output-use-dolby-vision)设为**关闭**进行对比。 | 此时播放 HDR10 或 HLG 基础层。 |
-
-![从 1 到 10000 尼特的亮度](images/nits-scale-719x140.webp)
-
-从 1 到 10000 尼特的亮度。电视的数值仅为示例。
-
-![各视频电平对应的尼特值：SDR 最高约 100 尼特，HDR 最高 10000 尼特](images/pq-curve-719x260.webp)
-
-各视频电平对应的尼特值：SDR 最高约 100 尼特，HDR 最高 10000 尼特。
 
 <a id="hdr-color-mapping-hdr-output"></a>
 
@@ -82,15 +74,19 @@
 
 ### 该选哪种色调映射函数？
 
-**先使用“自动 (元数据)”。** 在 SDR 显示器上播放 HDR 时，可与**BT.2446A**对比。使用 HDR 直通时，由显示器进行色调映射。
+**先使用“自动 (元数据)”。** 在 SDR 显示器上播放 HDR 时，可与更亮的**BT.2390**对比。使用 HDR 直通时，由显示器进行色调映射。
 
 ![SDR 屏幕上的 HDR 日落](images/tone-mapping-719x224.webp)
 
 SDR 屏幕上的 HDR 日落。 **Clip** 使云和太阳过曝。 **Spline** 保留细节，但画面较暗。
 
-![同一场景： BT.2446A 最暗， Reinhard 最亮， Spline （样条曲线）居中](images/tone-mapping-curves-719x147.webp)
+![有人脸、台灯和明亮窗户的房间](images/curves-room-722x649.webp)
 
-同一场景： **BT.2446A** 最暗， **Reinhard** 最亮， **Spline** （样条曲线）居中。
+有人脸、台灯和明亮窗户的房间。小图显示每条曲线的形状。 **BT.2390** 、 **Reinhard** 和 **Mobius** 使人脸更亮， **BT.2446A** 、 **Hable** 和 **Linear** （线性）使其更暗。 **Clip** （削波）使窗户和台灯过曝， **Linear Light** （线性光）使几乎所有内容过暗。
+
+![同样的曲线用于日落场景](images/curves-sunset-722x649.webp)
+
+同样的曲线用于日落场景。请比较云层和水面倒影。
 
 ![各函数的压暗程度](images/curves-719x310.webp)
 
@@ -101,7 +97,7 @@ SDR 屏幕上的 HDR 日落。 **Clip** 使云和太阳过曝。 **Spline** 保�
 | **自动 (元数据)** | 首选。通常使用样条曲线，遇到合适的 HDR10+ 元数据时切换到 ST 2094-40。可在 **Ctrl+J → Tone mapping** 中查看所选曲线。 |
 | **样条曲线** | 对所有片源（包括 HDR10+）使用同一条曲线。高光过渡平滑。**样条对比度**在更强的中间调与高光、暗部细节之间取舍。 |
 | **BT.2390** | 适用于 HDR 屏幕上云层或反光过亮、其余部分已经合适的情况。它会柔和地压低亮部峰值。 |
-| **BT.2446A** | 用于 HDR→SDR。如果人脸太暗或明亮表面丢失细节，请与自动模式对比。 |
+| **BT.2446A** | 用于 HDR→SDR。保留明亮区域的细节，但人脸和暗场景比样条曲线更暗。 |
 | **Reinhard** | 压缩过程平缓。它会柔化峰值，也可能压低中间调。 |
 | **Mobius** | 适用于 Reinhard 改变画面过多的情况。在可调膝点以下，较暗的数值基本保持不变。 |
 | **Hable** | 具有胶片感的亮度曲线。人脸和暗部可能明显变暗。 |

@@ -31,7 +31,7 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | Situation | Setting | What to check |
 | --- | --- | --- |
 | HDR movie on a normal monitor without HDR. | [HDR Mode](#hdr-color-mapping-hdr-output-hdr-mode) **Tone Map HDR to SDR**. | Faces should look natural and bright windows should keep detail. |
-| When converting to SDR, faces look too dark. | Compare [Tone Mapping Function](#hdr-color-mapping-hdr-output-tone-mapping-function) **BT.2446A** with **Auto (Metadata)**. | Compare the same paused scene. |
+| When converting to SDR, faces look too dark. | Compare [Tone Mapping Function](#hdr-color-mapping-hdr-output-tone-mapping-function) **BT.2390** with **Auto (Metadata)**. | Compare the same paused scene. |
 | HDR TV with good built-in tone mapping, such as an OLED TV. | [HDR Mode](#hdr-color-mapping-hdr-output-hdr-mode) **Passthrough HDR to Display**. | The TV adapts the brightness itself. |
 | HDR monitor without its own tone mapping: bright clouds and lamps blow out. | **Tone Map HDR to Display Peak**, [HDR Target Peak](#hdr-color-mapping-hdr-output-hdr-target-peak-0-auto) 0 or the monitor's value, such as 400. | Clouds should show structure. |
 | Windows HDR should only be on while watching movies. | [Switch Windows HDR](#hdr-color-mapping-hdr-output-switch-windows-hdr) **Turn On** or **Turn On in Fullscreen**. | After playback, Windows returns to its previous state. |
@@ -41,14 +41,6 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | Brightness visibly pumps at scene changes. | Raise [Smoothing Period](#hdr-color-mapping-hdr-peak-detection-smoothing-period). | Adaptation becomes calmer but slower. |
 | Dark HDR scenes are too gloomy, the rest looks right. | Under [Shadows](#hdr-color-mapping-shadows), set **Exposure** to around +0.3. | Black should not turn gray. |
 | A Dolby Vision movie (profile 7 or 8) looks different than expected. | Turn [Use Dolby Vision](#hdr-color-mapping-hdr-output-use-dolby-vision) **Off** to compare. | The HDR10 or HLG base layer then plays. |
-
-![Brightness from 1 to 10000 nits](images/nits-scale-719x140.webp)
-
-Brightness from 1 to 10000 nits. The TV values are examples.
-
-![Nits at each video level: SDR goes up to about 100 nits, HDR up to 10000](images/pq-curve-719x260.webp)
-
-Nits at each video level: SDR goes up to about 100 nits, HDR up to 10000.
 
 <a id="hdr-color-mapping-hdr-output"></a>
 
@@ -82,15 +74,19 @@ HDR shown without conversion looks pale and gray (left). With tone mapping it lo
 
 ### Which tone mapping function should I choose?
 
-**Start with Auto (Metadata).** For HDR on an SDR display, compare it with **BT.2446A**. With HDR passthrough, the display handles tone mapping.
+**Start with Auto (Metadata).** For HDR on an SDR display, compare it with **BT.2390**, which is brighter. With HDR passthrough, the display handles tone mapping.
 
 ![HDR sunset on an SDR screen](images/tone-mapping-719x224.webp)
 
 HDR sunset on an SDR screen. **Clip** burns out the clouds and the sun. **Spline** keeps the detail, but looks darker.
 
-![The same scene: BT.2446A is the darkest, Reinhard the brightest, Spline lies in between](images/tone-mapping-curves-719x147.webp)
+![A room with a face, a lamp and a bright window](images/curves-room-722x649.webp)
 
-The same scene: **BT.2446A** is the darkest, **Reinhard** the brightest, **Spline** lies in between.
+A room with a face, a lamp and a bright window. The small graphic shows the shape of each curve. **BT.2390**, **Reinhard** and **Mobius** keep the face brighter, **BT.2446A**, **Hable** and **Linear** make it darker. **Clip** burns out the window and the lamp, **Linear Light** makes almost everything too dark.
+
+![The same curves with a sunset](images/curves-sunset-722x649.webp)
+
+The same curves with a sunset. Compare the clouds and the reflections on the water.
 
 ![How strongly each function darkens](images/curves-719x310.webp)
 
@@ -101,7 +97,7 @@ How strongly each function darkens. The higher the curve, the brighter the pictu
 | **Auto (Metadata)** | First choice. Usually uses Spline and switches to ST 2094-40 when suitable HDR10+ metadata arrives. Check **Ctrl+J → Tone mapping** for the selected curve. |
 | **Spline** | To use one curve across sources, including HDR10+. It smooths highlight transitions. **Spline Contrast** trades stronger midtones against highlight and shadow detail. |
 | **BT.2390** | When clouds or reflections are too bright on an HDR screen and the rest already looks right. It rolls off bright peaks gently. |
-| **BT.2446A** | For HDR→SDR. Compare with Auto if faces look too dark or bright surfaces lose detail. |
+| **BT.2446A** | For HDR→SDR. Keeps detail in bright areas, but makes faces and dark scenes darker than Spline. |
 | **Reinhard** | For gradual compression. It softens peaks and can subdue midtones. |
 | **Mobius** | If Reinhard changes too much of the image. It largely preserves darker values up to an adjustable knee. |
 | **Hable** | For a filmic brightness curve. It can darken faces and shadows noticeably. |
