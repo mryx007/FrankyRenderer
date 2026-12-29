@@ -41,6 +41,18 @@ Nicht sicher? Drücke beim Abspielen **Strg+J**. In der Zeile **Image** steht **
 
 Die Einstellungen darunter stehen in derselben Reihenfolge wie im Menü.
 
+![Videogrößen im Vergleich](images/resolutions-719x282.webp)
+
+Videogrößen im Vergleich. Ein 4K-Bildschirm hat viermal so viele Pixel wie ein Full-HD-Video.
+
+![Welcher Filter arbeitet](images/scale-factors-719x210.webp)
+
+Welcher Filter arbeitet. Blau nach rechts: Das Bild wird größer. Orange nach links: Es wird kleiner.
+
+![Filter im Vergleich, gemessen an einer harten Kante ohne Anti-Ringing](images/filter-map-719x325.webp)
+
+Filter im Vergleich, gemessen an einer harten Kante ohne Anti-Ringing. Weiter rechts ist schärfer, weiter oben heißt stärkere Ränder.
+
 <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>
 <a id="scaling-rtx-video-super-resolution"></a>
 
@@ -138,6 +150,10 @@ Bei **Ein (Standard)** bleiben feine helle Details beim Verkleinern erhalten, zu
 
 Nahaufnahme eines Nachthimmels, von 4K verkleinert. Bei **Off** (Aus) verschwinden die Sterne fast.
 
+![Warum es In linearem Licht verkleinern gibt: Feine schwarze und weiße Pixel wirken aus der Ferne wie die rechte Fläche](images/linear-average-719x117.webp)
+
+Warum es **In linearem Licht verkleinern** gibt: Feine schwarze und weiße Pixel wirken aus der Ferne wie die rechte Fläche. Ohne die Option werden sie zu dunkel.
+
 <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>
 
 ## Plane Upscaler (Farbe vergrößern)
@@ -149,6 +165,10 @@ Nahaufnahme eines Nachthimmels, von 4K verkleinert. Bei **Off** (Aus) verschwind
 ![Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos](images/chroma-methods-716x307.webp)
 
 Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos. Die normalen Filter unterscheiden sich nur wenig. Die Shader **KrigBilateral** und **CfL Prediction** machen die Kanten sauber.
+
+![Die meisten Videos sind 4:2:0: Vier Pixel teilen sich eine Farbe](images/chroma-formats-719x165.webp)
+
+Die meisten Videos sind **4:2:0**: Vier Pixel teilen sich eine Farbe. Der Plane Upscaler berechnet die fehlenden Farben.
 
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |
@@ -176,6 +196,10 @@ Unterdrückt helle und dunkle Säume an kontrastreichen Kanten, etwa um weiße S
 ![Nahaufnahme von Schrift mit lanczos](images/anti-ringing-721x204.webp)
 
 Nahaufnahme von Schrift mit **lanczos**. Bei 0 haben die Buchstaben dunkle Ränder, bei 1 sind sie weg.
+
+![Eine harte Kante, vergrößert](images/edge-profile-719x310.webp)
+
+Eine harte Kante, vergrößert. **lanczos** schießt über, das siehst du als Ränder. Mit Anti-Ringing (AR) ist das weg, und die Kante bleibt scharf.
 
 <a id="scaling-filters-enable-smooth-motion"></a>
 

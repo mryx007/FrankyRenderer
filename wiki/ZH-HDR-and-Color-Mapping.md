@@ -42,6 +42,14 @@
 | HDR 暗场景过于昏暗，其余部分正常。 | 在[阴影](#hdr-color-mapping-shadows)中将**曝光度**设为约 +0.3。 | 黑色不应发灰。 |
 | 杜比视界电影（配置文件 7 或 8）的画面与预期不同。 | 将[使用杜比视界](#hdr-color-mapping-hdr-output-use-dolby-vision)设为**关闭**进行对比。 | 此时播放 HDR10 或 HLG 基础层。 |
 
+![从 1 到 10000 尼特的亮度](images/nits-scale-719x140.webp)
+
+从 1 到 10000 尼特的亮度。电视的数值仅为示例。
+
+![各视频电平对应的尼特值：SDR 最高约 100 尼特，HDR 最高 10000 尼特](images/pq-curve-719x260.webp)
+
+各视频电平对应的尼特值：SDR 最高约 100 尼特，HDR 最高 10000 尼特。
+
 <a id="hdr-color-mapping-hdr-output"></a>
 
 ## HDR 输出

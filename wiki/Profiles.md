@@ -49,6 +49,10 @@ Videos without a matching profile use Main. A profile without any folder, file, 
 
 All conditions of a profile must match. If several profiles match, the closest folder wins, then the profile with more conditions. The choice is made once at the start of each file and stays until the next file.
 
+![Which profile is used when several match](images/profile-order-719x107.webp)
+
+Which profile is used when several match.
+
 <a id="profiles-shortcut"></a>
 
 ## Switch with a shortcut

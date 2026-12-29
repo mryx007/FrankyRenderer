@@ -54,6 +54,10 @@ With the wrong RGB range, black looks gray (left) or dark and bright details dis
 
 **Start with Auto (Display).** The other choices are for special cases.
 
+![A tiny part of a gradient: 10 bit has four small steps where 8 bit has one large step](images/bit-depth-719x240.webp)
+
+A tiny part of a gradient: 10 bit has four small steps where 8 bit has one large step. That is why 10 bit shows fewer bands.
+
 | Format | When to use it and what changes |
 | --- | --- |
 | **Auto (Display)** | First choice. 8-bit when the display receives 8 bits, otherwise 10-bit. |
@@ -86,6 +90,10 @@ Use only modes your display supports over its current connection. Leaving fullsc
 ![Diagram: a movie with 24 frames per second](images/display-mode-719x163.webp)
 
 Diagram: a movie with 24 frames per second. At 60 Hz the frames stay for different times, which causes judder. At 24 Hz each one stays equally long.
+
+![Which refresh rate fits which video](images/fps-hz-719x172.webp)
+
+Which refresh rate fits which video. Green: every frame stays equally long. Red: some frames stay longer, which can cause judder.
 
 | Setting | What it does |
 | --- | --- |

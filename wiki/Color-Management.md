@@ -46,6 +46,14 @@ The color ranges compared. A larger triangle contains more colors.
 
 The **Display Gamma** curves in the dark half: a higher number makes dark areas darker.
 
+![How much of BT.2020 the smaller color ranges cover](images/gamut-coverage-719x79.webp)
+
+How much of BT.2020 the smaller color ranges cover.
+
+![Calculated dark tones with BT.1886 for three screen contrasts: the lower the contrast, the more dark areas are brightened so that details stay visible](images/display-contrast-719x260.webp)
+
+Calculated dark tones with BT.1886 for three screen contrasts: the lower the contrast, the more dark areas are brightened so that details stay visible.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="color-management-display-display-gamut"></a>**Display Gamut** | The colors your display shows. Not available while an ICC profile is used. **BT.709** (default) fits normal monitors and TVs in sRGB mode. **P3-D65 (Display P3)** fits wide-gamut monitors and TVs in their native mode; this keeps colors from looking oversaturated. **BT.2020** only for displays that really cover it. **DCI-P3 (DCI white)** is for cinema projectors; its white looks greenish on a monitor. **SMPTE C** and **EBU / PAL** are for old NTSC and PAL tube displays. |

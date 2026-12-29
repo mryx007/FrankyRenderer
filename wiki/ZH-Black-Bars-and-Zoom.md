@@ -31,6 +31,14 @@
 | IMAX 电影：全画幅场景之后黑边再次出现，并一直可见。 | 将[跟随黑边变化](#black-bars-zoom-detection-zoom-follow-changing-black-bars)设为**开启**。 | 新的画幅会在几秒后裁剪，而不是立即裁剪。 |
 | 投影机配有变形镜头和宽银幕。 | 将[变形镜头](#black-bars-zoom-detection-zoom-anamorphic-lens)设为**开启**，并填入镜头的[镜头系数](#black-bars-zoom-detection-zoom-lens-factor)。 | 全屏时，银幕上的圆形应当是正圆。 |
 
+![显示完整画面时，屏幕上黑色部分所占的比例](images/aspect-ratios-719x280.webp)
+
+显示完整画面时，屏幕上黑色部分所占的比例。
+
+![画面填满 16:9 屏幕时被裁掉的比例](images/crop-loss-719x148.webp)
+
+画面填满 16:9 屏幕时被裁掉的比例。1.85:1 几乎察觉不到，2.39:1 会少四分之一。
+
 <a id="black-bars-zoom-detection-zoom"></a>
 
 ## 检测与缩放

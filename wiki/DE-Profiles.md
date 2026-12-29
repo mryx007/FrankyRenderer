@@ -49,6 +49,10 @@ Videos ohne passendes Profil nutzen Haupt. Ein Profil ohne Ordner, Datei, Blu-ra
 
 Alle Bedingungen eines Profils müssen zutreffen. Passen mehrere Profile, gewinnt der nächstgelegene Ordner, danach das Profil mit mehr Bedingungen. Die Wahl fällt einmal beim Start jeder Datei und bleibt bis zur nächsten Datei.
 
+![Welches Profil gilt, wenn mehrere passen](images/profile-order-719x107.webp)
+
+Welches Profil gilt, wenn mehrere passen: 1. Datei oder Blu-ray-ISO, 2. nächstgelegener Ordner, 3. die meisten Bedingungen, 4. Haupt.
+
 <a id="profiles-shortcut"></a>
 
 ## Per Tastenkürzel wechseln

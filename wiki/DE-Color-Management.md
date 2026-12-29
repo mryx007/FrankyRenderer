@@ -46,6 +46,14 @@ Die Farbräume im Vergleich. Ein größeres Dreieck enthält mehr Farben.
 
 Die Kurven für **Display-Gamma** in der dunklen Hälfte: Eine höhere Zahl macht dunkle Stellen dunkler.
 
+![So viel von BT.2020 decken die kleineren Farbräume ab](images/gamut-coverage-719x79.webp)
+
+So viel von BT.2020 decken die kleineren Farbräume ab.
+
+![Berechnete dunkle Töne mit BT.1886 bei drei Bildschirmkontrasten: Je kleiner der Kontrast, desto stärker werden dunkle Stellen aufgehellt, damit Details sichtbar bleiben](images/display-contrast-719x260.webp)
+
+Berechnete dunkle Töne mit BT.1886 bei drei Bildschirmkontrasten: Je kleiner der Kontrast, desto stärker werden dunkle Stellen aufgehellt, damit Details sichtbar bleiben.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="color-management-display-display-gamut"></a>**Display-Farbraum** | Die Farben, die dein Bildschirm zeigt. Nicht verfügbar, solange ein ICC-Profil genutzt wird. **BT.709** (Standard) passt für normale Monitore und Fernseher im sRGB-Modus. **P3-D65 (Display P3)** passt für Bildschirme mit großem Farbraum im nativen Modus; so wirken Farben nicht übersättigt. **BT.2020** nur für Bildschirme, die ihn wirklich abdecken. **DCI-P3 (DCI white)** ist für Kinoprojektoren; sein Weiß wirkt auf einem Monitor grünlich. **SMPTE C** und **EBU / PAL** sind für alte NTSC- und PAL-Röhrenbildschirme. |

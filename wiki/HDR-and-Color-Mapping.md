@@ -42,6 +42,14 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | Dark HDR scenes are too gloomy, the rest looks right. | Under [Shadows](#hdr-color-mapping-shadows), set **Exposure** to around +0.3. | Black should not turn gray. |
 | A Dolby Vision movie (profile 7 or 8) looks different than expected. | Turn [Use Dolby Vision](#hdr-color-mapping-hdr-output-use-dolby-vision) **Off** to compare. | The HDR10 or HLG base layer then plays. |
 
+![Brightness from 1 to 10000 nits](images/nits-scale-719x140.webp)
+
+Brightness from 1 to 10000 nits. The TV values are examples.
+
+![Nits at each video level: SDR goes up to about 100 nits, HDR up to 10000](images/pq-curve-719x260.webp)
+
+Nits at each video level: SDR goes up to about 100 nits, HDR up to 10000.
+
 <a id="hdr-color-mapping-hdr-output"></a>
 
 ## HDR Output

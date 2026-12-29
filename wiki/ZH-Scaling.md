@@ -41,6 +41,18 @@
 
 下面的设置与菜单中的顺序相同。
 
+![视频尺寸比较](images/resolutions-719x282.webp)
+
+视频尺寸比较。4K 屏幕的像素是全高清视频的四倍。
+
+![由哪个滤镜工作](images/scale-factors-719x210.webp)
+
+由哪个滤镜工作。向右的蓝色：画面放大。向左的橙色：画面缩小。
+
+![滤镜比较，在硬边缘上测量，未使用抗振铃](images/filter-map-719x325.webp)
+
+滤镜比较，在硬边缘上测量，未使用抗振铃。越靠右越锐利，越靠上边缘光晕越强。
+
 <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>
 <a id="scaling-rtx-video-super-resolution"></a>
 
@@ -138,6 +150,10 @@
 
 从 4K 缩小的夜空特写。选择 **Off** （关闭）时，星星几乎消失。
 
+![为什么需要在线性光中缩小：细小的黑白像素从远处看就像右侧色块](images/linear-average-719x117.webp)
+
+为什么需要 **在线性光中缩小** ：细小的黑白像素从远处看就像右侧色块。不使用时会变得太暗。
+
 <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>
 
 ## 平面放大器（放大颜色）
@@ -149,6 +165,10 @@
 ![红色文字，与大多数视频一样以较低的颜色分辨率保存](images/chroma-methods-716x307.webp)
 
 红色文字，与大多数视频一样以较低的颜色分辨率保存。普通滤镜之间差别很小。着色器 **KrigBilateral** 和 **CfL Prediction** 使边缘干净。
+
+![大多数视频是 4:2:0 ：四个像素共用一种颜色](images/chroma-formats-719x165.webp)
+
+大多数视频是 **4:2:0** ：四个像素共用一种颜色。平面放大器会计算缺失的颜色。
 
 | 滤镜 | 看到的效果 | 例如适合 | GPU 负载 |
 | --- | --- | --- | --- |
@@ -176,6 +196,10 @@
 ![使用 lanczos 的文字特写](images/anti-ringing-721x204.webp)
 
 使用 **lanczos** 的文字特写。为 0 时字母周围有暗边，为 1 时消失。
+
+![放大后的硬边缘](images/edge-profile-719x310.webp)
+
+放大后的硬边缘。 **lanczos** 会过冲，表现为边缘光晕。使用抗振铃（AR）后过冲消失，边缘仍然锐利。
 
 <a id="scaling-filters-enable-smooth-motion"></a>
 

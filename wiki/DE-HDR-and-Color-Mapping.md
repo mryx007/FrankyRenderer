@@ -42,6 +42,14 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | Dunkle HDR-Szenen sind zu finster, der Rest passt. | Unter [Tiefen](#hdr-color-mapping-shadows) die **Belichtung** etwa auf +0,3. | Schwarz soll nicht grau werden. |
 | Ein Dolby-Vision-Film (Profil 7 oder 8) sieht anders aus als erwartet. | [Dolby Vision verwenden](#hdr-color-mapping-hdr-output-use-dolby-vision) zum Vergleich **Aus**. | Dann läuft die HDR10- oder HLG-Basisschicht. |
 
+![Helligkeit von 1 bis 10000 Nits](images/nits-scale-719x140.webp)
+
+Helligkeit von 1 bis 10000 Nits. Die Werte für Fernseher sind Beispiele.
+
+![Nits bei jedem Videopegel: SDR geht bis etwa 100 Nits, HDR bis 10000](images/pq-curve-719x260.webp)
+
+Nits bei jedem Videopegel: SDR geht bis etwa 100 Nits, HDR bis 10000.
+
 <a id="hdr-color-mapping-hdr-output"></a>
 
 ## Ausgabe von HDR

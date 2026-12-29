@@ -31,6 +31,14 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | IMAX films: after a full-height scene the bars return and stay visible. | [Follow Changing Black Bars](#black-bars-zoom-detection-zoom-follow-changing-black-bars) **On**. | A new format is cropped after a few seconds, not at once. |
 | Projector with an anamorphic lens and a wide screen. | [Anamorphic Lens](#black-bars-zoom-detection-zoom-anamorphic-lens) **On**, then enter the [Lens Factor](#black-bars-zoom-detection-zoom-lens-factor) of your lens. | In full screen, circles should look round on the screen. |
 
+![How much of the screen stays black when the whole picture is shown](images/aspect-ratios-719x280.webp)
+
+How much of the screen stays black when the whole picture is shown.
+
+![How much of the picture is cut off when it fills a 16:9 screen](images/crop-loss-719x148.webp)
+
+How much of the picture is cut off when it fills a 16:9 screen. At 1.85:1 you hardly notice it, at 2.39:1 a quarter is missing.
+
 <a id="black-bars-zoom-detection-zoom"></a>
 
 ## Detection & Zoom

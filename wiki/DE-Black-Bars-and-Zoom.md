@@ -31,6 +31,14 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | IMAX-Filme: Nach einer bildfüllenden Szene kommen die Balken zurück und bleiben sichtbar. | [Wechselnden schwarzen Balken folgen](#black-bars-zoom-detection-zoom-follow-changing-black-bars) **Ein**. | Ein neues Format wird erst nach einigen Sekunden zugeschnitten, nicht sofort. |
 | Beamer mit Anamorphot-Linse und Breitbild-Leinwand. | [Anamorphot-Linse](#black-bars-zoom-detection-zoom-anamorphic-lens) **Ein** und den [Linsenfaktor](#black-bars-zoom-detection-zoom-lens-factor) deiner Linse eintragen. | Im Vollbild sollen Kreise auf der Leinwand rund sein. |
 
+![So viel vom Bildschirm bleibt schwarz, wenn das ganze Bild zu sehen ist](images/aspect-ratios-719x280.webp)
+
+So viel vom Bildschirm bleibt schwarz, wenn das ganze Bild zu sehen ist.
+
+![So viel vom Bild fehlt, wenn es einen 16:9-Bildschirm ausfüllt](images/crop-loss-719x148.webp)
+
+So viel vom Bild fehlt, wenn es einen 16:9-Bildschirm ausfüllt. Bei 1,85:1 merkt man es kaum, bei 2,39:1 fehlt ein Viertel.
+
 <a id="black-bars-zoom-detection-zoom"></a>
 
 ## Erkennung und Zoom

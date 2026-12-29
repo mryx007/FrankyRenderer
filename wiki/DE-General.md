@@ -54,6 +54,10 @@ Bei falschem RGB-Bereich wirkt Schwarz grau (links) oder dunkle und helle Detail
 
 **Kurz gesagt:** Lass **Auto (Bildschirm)** eingestellt. Die anderen Formate sind für Sonderfälle.
 
+![Ein winziger Teil eines Verlaufs: 10 Bit hat vier kleine Stufen, wo 8 Bit eine große hat](images/bit-depth-719x240.webp)
+
+Ein winziger Teil eines Verlaufs: 10 Bit hat vier kleine Stufen, wo 8 Bit eine große hat. Deshalb sieht man bei 10 Bit weniger Streifen.
+
 | Format | Wann und was sich ändert |
 | --- | --- |
 | **Auto (Bildschirm)** | Erste Wahl. 8 Bit, wenn der Bildschirm 8 Bit empfängt, sonst 10 Bit. |
@@ -86,6 +90,10 @@ Verwende nur Modi, die dein Bildschirm über den aktuellen Anschluss unterstütz
 ![Schema: ein Film mit 24 Bildern pro Sekunde](images/display-mode-719x163.webp)
 
 Schema: ein Film mit 24 Bildern pro Sekunde. Bei 60 Hz stehen die Bilder verschieden lang, das ruckelt. Bei 24 Hz steht jedes gleich lang.
+
+![Welche Bildwiederholrate zu welchem Video passt](images/fps-hz-719x172.webp)
+
+Welche Bildwiederholrate zu welchem Video passt. Grün: Jedes Bild steht gleich lang. Rot (uneven): Manche Bilder stehen länger, das kann ruckeln.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |

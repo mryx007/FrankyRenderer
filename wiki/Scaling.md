@@ -41,6 +41,18 @@ Not sure? Press **Ctrl+J** while the video plays. The **Image** row shows **Upsc
 
 The settings below are in the same order as in the menu.
 
+![Video sizes compared](images/resolutions-719x282.webp)
+
+Video sizes compared. A 4K screen has four times as many pixels as a Full HD video.
+
+![Which filter does the work](images/scale-factors-719x210.webp)
+
+Which filter does the work. Blue to the right: the picture gets bigger. Orange to the left: it gets smaller.
+
+![Filters compared, measured on a hard edge without Anti-Ringing](images/filter-map-719x325.webp)
+
+Filters compared, measured on a hard edge without Anti-Ringing. Further right is sharper, further up means stronger outlines.
+
 <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>
 <a id="scaling-rtx-video-super-resolution"></a>
 
@@ -138,6 +150,10 @@ Lettering, scaled down from 4K. **hermite** stays clean without outlines. **lanc
 
 Close-up of a night sky, scaled down from 4K. With **Off** the stars almost disappear.
 
+![Why Downscale in Linear Light exists: fine black and white pixels look like the right patch from a distance](images/linear-average-719x117.webp)
+
+Why **Downscale in Linear Light** exists: fine black and white pixels look like the right patch from a distance. Without it they become too dark.
+
 <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>
 
 ## Plane Upscaler (enlarging color)
@@ -149,6 +165,10 @@ Close-up of a night sky, scaled down from 4K. With **Off** the stars almost disa
 ![Red lettering, saved with coarse color as in most videos](images/chroma-methods-716x307.webp)
 
 Red lettering, saved with coarse color as in most videos. The normal filters differ only slightly. The shaders **KrigBilateral** and **CfL Prediction** make the edges clean.
+
+![Most videos are 4:2:0: four pixels share one color](images/chroma-formats-719x165.webp)
+
+Most videos are **4:2:0**: four pixels share one color. The Plane Upscaler calculates the missing colors.
 
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
@@ -176,6 +196,10 @@ Reduces overshoot caused by reconstruction filters. Overshoot can look like a br
 ![Close-up of lettering with lanczos](images/anti-ringing-721x204.webp)
 
 Close-up of lettering with **lanczos**. With 0 there are dark outlines around the letters, with 1 they are gone.
+
+![A hard edge, enlarged](images/edge-profile-719x310.webp)
+
+A hard edge, enlarged. **lanczos** overshoots, which you see as outlines. With Anti-Ringing (AR) the overshoot is gone and the edge stays sharp.
 
 <a id="scaling-filters-enable-smooth-motion"></a>
 
