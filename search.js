@@ -44,6 +44,7 @@ export function indexPage(page, markdown) {
   let section = { title: page.title, anchor: '', lines: [] };
   let current = section;
   let pendingAnchor = '';
+  let row = section;
 
   function add(record) {
     records.push(record);
@@ -69,9 +70,14 @@ export function indexPage(page, markdown) {
     } else if (bare.startsWith('|')) {
       const [title, ...cells] = bare.slice(1, -1).split(/(?<!\\)\|/).map(plain);
       if (!cells.length || /^[: -]+$/.test(title)) continue;
+      if (bare.startsWith('| ![')) {
+        if (cells[0]) row.lines.push(cells[0]);
+        continue;
+      }
       if (anchors.length) {
-        add({ title, anchor: anchors.at(-1), lines: [cells.join(' · ')] });
+        row = add({ title, anchor: anchors.at(-1), lines: [cells.join(' · ')] });
       } else {
+        row = current;
         current.lines.push([title, ...cells].join(' · '));
       }
     } else if (bare.startsWith('<summary>') && !bare.includes('Sources and implementation references')) {

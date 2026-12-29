@@ -332,18 +332,6 @@ Die Kurven einiger Fensterfunktionen. Je schneller eine Kurve fällt, desto weni
 
 ### Custom: Image Upscaler (Hochskalierung des Bildes)
 
-**Radius**
-
-![Radius 2, 3 und 8 mit dem Filterkern sinc: Je größer, desto mehr Ränder entstehen an Kanten](images/custom-radius-719x174.webp)
-
-**Radius** 2, 3 und 8 mit dem Filterkern sinc: Je größer, desto mehr Ränder entstehen an Kanten.
-
-**Unschärfe**
-
-![Unschärfe 0,8, 1,0 und 1,4: niedriger ist schärfer, höher ist weicher](images/custom-blur-719x174.webp)
-
-**Unschärfe** 0,8, 1,0 und 1,4: niedriger ist schärfer, höher ist weicher.
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | **Ein** lässt dich den Ausgangsfilter anpassen. **Aus** nutzt ihn unverändert. |
@@ -351,8 +339,10 @@ Die Kurven einiger Fensterfunktionen. Je schneller eine Kurve fällt, desto weni
 | <a id="scaling-custom-image-upscaler-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt die des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
 | <a id="scaling-custom-image-upscaler-window"></a>**Fensterfunktion** | Fensterfunktion für den Filterkern. Automatisch übernimmt sie, Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
 | <a id="scaling-custom-image-upscaler-radius"></a>**Radius** | Reichweite des Filterkerns, nur bei Kernen mit veränderlicher Größe. Größer tastet mehr Pixel ab. |
+| ![Radius 2, 3 und 8 mit dem Filterkern sinc: Je größer, desto mehr Ränder entstehen an Kanten](images/custom-radius-719x174.webp) | **Radius** 2, 3 und 8 mit dem Filterkern sinc: Je größer, desto mehr Ränder entstehen an Kanten. |
 | <a id="scaling-custom-image-upscaler-clamp"></a>**Begrenzung** | Unterdrückt negative Filtergewichte und damit Ringing. Höher wird weicher. |
 | <a id="scaling-custom-image-upscaler-blur"></a>**Unschärfe** | Multiplikator für die Filterbreite. Unter 1 schärfer, über 1 weicher, 0 ist der Standard des Filters. |
+| ![Unschärfe 0,8, 1,0 und 1,4: niedriger ist schärfer, höher ist weicher](images/custom-blur-719x174.webp) | **Unschärfe** 0,8, 1,0 und 1,4: niedriger ist schärfer, höher ist weicher. |
 | <a id="scaling-custom-image-upscaler-taper"></a>**Abflachung** | Flacht das Zentrum des Filterkerns ab. |
 | <a id="scaling-custom-image-upscaler-anti-ringing"></a>**Unterdrückung von Ringing** | Unterdrückt Überschwinger bei diesem Filter. 0 übernimmt die globale Stärke. |
 | <a id="scaling-custom-image-upscaler-kernel-parameter-1"></a>**Filterkernparameter 1** | Erster Parameter des Filterkerns, falls er einen hat. |

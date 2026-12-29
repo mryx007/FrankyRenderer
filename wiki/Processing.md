@@ -35,77 +35,39 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 Debanding helps with visible steps in skies. [Dithering](#processing-dithering) helps with steps introduced by the output.
 
-**Debanding**
-
-![Dark evening sky, brightened here so that you can see the steps](images/debanding-719x224.webp)
-
-Dark evening sky, brightened here so that you can see the steps. With **On** they disappear.
-
-**Iterations**
-
-![With 1, steps remain](images/deband-iterations-719x144.webp)
-
-With 1, steps remain. With 2 they are faint, with 4 they are gone. Contrast increased here.
-
-**Threshold**
-
-![With 1, steps remain](images/deband-threshold-719x144.webp)
-
-With 1, steps remain. With 6 they are softer, with 12 they are gone. Contrast increased here.
-
-**Radius**
-
-![2 changes hardly anything, 16 softens these wide steps, 32 removes them](images/deband-radius-719x144.webp)
-
-2 changes hardly anything, 16 softens these wide steps, 32 removes them. Contrast increased here.
-
-**Grain**
-
-![0 is smooth, 16 adds fine noise, 40 adds clearly visible noise](images/deband-grain-719x144.webp)
-
-0 is smooth, 16 adds fine noise, 40 adds clearly visible noise. Enlarged and brightened here.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="processing-debanding-debanding"></a>**Debanding** | **On** smooths visible steps in gradients such as skies. Strong settings can soften texture. **Off** skips this smoothing. |
+| ![Dark evening sky, brightened here so that you can see the steps](images/debanding-719x224.webp) | Dark evening sky, brightened here so that you can see the steps. With **On** they disappear. |
 | <a id="processing-debanding-iterations"></a>**Iterations** | Number of debanding passes. More handle stronger or wider steps, but cost more and can soften small details. |
+| ![With 1, steps remain](images/deband-iterations-719x144.webp) | With 1, steps remain. With 2 they are faint, with 4 they are gone. Contrast increased here. |
 | <a id="processing-debanding-threshold"></a>**Threshold** | Raise it to smooth stronger gradient steps. Too high can blur real color boundaries or fine textures. |
+| ![With 1, steps remain](images/deband-threshold-719x144.webp) | With 1, steps remain. With 6 they are softer, with 12 they are gone. Contrast increased here. |
 | <a id="processing-debanding-radius"></a>**Radius** | Raise it to include more distant pixels. This can smooth wider bands and soften fine structures. |
+| ![2 changes hardly anything, 16 softens these wide steps, 32 removes them](images/deband-radius-719x144.webp) | 2 changes hardly anything, 16 softens these wide steps, 32 removes them. Contrast increased here. |
 | <a id="processing-debanding-grain"></a>**Grain** | Adds noise after smoothing to mask remaining steps. Higher values make the grain more visible. |
+| ![0 is smooth, 16 adds fine noise, 40 adds clearly visible noise](images/deband-grain-719x144.webp) | 0 is smooth, 16 adds fine noise, 40 adds clearly visible noise. Enlarged and brightened here. |
 
 <a id="processing-adaptive-sharpen"></a>
 
 ## Adaptive Sharpen
 
-![Close-up of a slightly soft picture](images/sharpening-719x308.webp)
-
-Close-up of a slightly soft picture. **On** here with strength 1.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**Enhance Edges and Details** | **On** makes edges and details clearer. Too much strength can emphasize noise and halos. **Off** skips this sharpening step. |
+| ![Close-up of a slightly soft picture](images/sharpening-719x308.webp) | Close-up of a slightly soft picture. **On** here with strength 1. |
 | <a id="processing-adaptive-sharpen-strength"></a>**Strength** | Strength of the built-in adaptive sharpening. 0 has no effect. |
 
 <a id="processing-deinterlacing"></a>
 
 ## Deinterlacing
 
-**Algorithm**
-
-![Lettering and fine branches during a camera pan](images/deinterlacing-719x268.webp)
-
-Lettering and fine branches during a camera pan. With **Off** you see comb-like edges. **Bwdif** keeps the fine branches whole, with **Yadif** they get gaps.
-
-**Field Order**
-
-![A car drives to the right](images/field-order-719x239.webp)
-
-A car drives to the right. With the wrong **Field Order** it keeps jumping back.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="processing-deinterlacing-algorithm"></a>**Algorithm** | Bwdif and Yadif turn interlaced fields into complete frames. Try Bwdif when movement in old TV recordings shows comb-like edges. Off skips this processing. |
+| ![Lettering and fine branches during a camera pan](images/deinterlacing-719x268.webp) | Lettering and fine branches during a camera pan. With **Off** you see comb-like edges. **Bwdif** keeps the fine branches whole, with **Yadif** they get gaps. |
 | <a id="processing-deinterlacing-field-order"></a>**Field Order** | Which field comes first. **Auto (Source Flags)** is recommended: it reads the source's flags and checks them against the picture. Ctrl+J shows **(detected)** when the picture decided. **Top Field First** and **Bottom Field First** force an order. Only needed when motion still jitters back and forth with Auto. |
+| ![A car drives to the right](images/field-order-719x239.webp) | A car drives to the right. With the wrong **Field Order** it keeps jumping back. |
 
 <a id="processing-dithering"></a>
 
@@ -113,13 +75,10 @@ A car drives to the right. With the wrong **Field Order** it keeps jumping back.
 
 Dithering hides the rounding steps of the output with fine noise. It only changes the last output level (1/255 at 8 bits), so the effect is small. It is mostly visible in smooth, dark gradients such as a night sky.
 
-![Dark night sky, brightened a lot here so that you can see the steps](images/dithering-719x184.webp)
-
-Dark night sky, brightened a lot here so that you can see the steps. With **Blue Noise** they disappear.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="processing-dithering-algorithm"></a>**Algorithm** | Chooses how rounding steps are hidden. **Blue Noise** is recommended. See [Which dithering should I choose?](#choosing-dithering) |
+| ![Dark night sky, brightened a lot here so that you can see the steps](images/dithering-719x184.webp) | Dark night sky, brightened a lot here so that you can see the steps. With **Blue Noise** they disappear. |
 | <a id="processing-dithering-change-dither-for-every-frame"></a>**Change Dither for Every Frame** | **On** changes the pattern every frame. This hides a fixed pattern and can cause shimmer. **Off** keeps the pattern fixed. Available with Blue Noise, Ordered and Random Dithering. |
 
 <a id="choosing-dithering"></a>

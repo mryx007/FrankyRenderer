@@ -34,41 +34,16 @@
 
 **Ctrl+J** 显示片源的伽马；可用时还会显示输出伽马。
 
-**显示器色域**
-
-![在没有启用 sRGB 模式的 P3 屏幕上：选择 BT.709 时颜色过于浓艳，选择 P3-D65 时颜色正确](images/display-gamut-719x219.webp)
-
-在没有启用 sRGB 模式的 P3 屏幕上：选择 **BT.709** 时颜色过于浓艳，选择 **P3-D65** 时颜色正确。
-
-**色域比较**
-
-![色域比较](images/gamut-triangles-629x415.webp)
-
-色域比较。三角形越大，包含的颜色越多。
-
-**显示器伽马**
-
-![显示器伽马 曲线的暗部一半：数值越高，暗部越暗](images/gamma-curves-719x310.webp)
-
-**显示器伽马** 曲线的暗部一半：数值越高，暗部越暗。
-
-**占 BT.2020 的比例**
-
-![较小的色域覆盖 BT.2020 的比例](images/gamut-coverage-719x79.webp)
-
-较小的色域覆盖 BT.2020 的比例。
-
-**BT.1886 与屏幕对比度**
-
-![使用 BT.1886 在三种屏幕对比度下计算出的暗部：对比度越低，暗部提亮越多，以保持细节可见](images/display-contrast-719x260.webp)
-
-使用 BT.1886 在三种屏幕对比度下计算出的暗部：对比度越低，暗部提亮越多，以保持细节可见。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="color-management-display-display-gamut"></a>**显示器色域** | 显示器能显示的颜色范围。使用 ICC 色彩配置时不可用。**BT.709**（默认）适合普通显示器和处于 sRGB 模式的电视。**P3-D65 (Display P3)** 适合处于原生模式的广色域显示器和电视，可避免颜色过饱和。**BT.2020**仅适用于真正覆盖该色域的显示器。**DCI-P3 (DCI 白点)** 用于影院投影机；其白色在显示器上偏绿。**SMPTE C**和**EBU / PAL**用于老式 NTSC 和 PAL 显像管显示器。 |
+| ![在没有启用 sRGB 模式的 P3 屏幕上：选择 BT.709 时颜色过于浓艳，选择 P3-D65 时颜色正确](images/display-gamut-719x219.webp) | 在没有启用 sRGB 模式的 P3 屏幕上：选择 **BT.709** 时颜色过于浓艳，选择 **P3-D65** 时颜色正确。 |
+| ![色域比较](images/gamut-triangles-629x415.webp) | 色域比较。三角形越大，包含的颜色越多。 |
+| ![较小的色域覆盖 BT.2020 的比例](images/gamut-coverage-719x79.webp) | 较小的色域覆盖 BT.2020 的比例。 |
 | <a id="color-management-display-display-gamma"></a>**显示器伽马** | 显示器如何解码 SDR 信号。可选自动、1.80 到 2.80 以及 BT.1886。 |
+| ![显示器伽马 曲线的暗部一半：数值越高，暗部越暗](images/gamma-curves-719x310.webp) | **显示器伽马** 曲线的暗部一半：数值越高，暗部越暗。 |
 | <a id="color-management-display-display-contrast"></a>**显示器对比度** | BT.1886 曲线所用的显示器对比度。黑位会影响曲线的形状。 |
+| ![使用 BT.1886 在三种屏幕对比度下计算出的暗部：对比度越低，暗部提亮越多，以保持细节可见](images/display-contrast-719x260.webp) | 使用 BT.1886 在三种屏幕对比度下计算出的暗部：对比度越低，暗部提亮越多，以保持细节可见。 |
 | <a id="color-management-display-sdr-gamma-processing"></a>**SDR 伽马处理** | 让 SDR 在已校准的显示器上呈现所选的伽马观感。关闭时使用普通的 SDR 处理。 |
 | <a id="color-management-display-hdr-to-sdr-gamma-processing"></a>**HDR 转 SDR 伽马处理** | 对显示在 SDR 显示器上的 HDR 起同样作用：色调映射后的画面呈现所选伽马的观感。**关闭**保持色调映射的结果，**同 SDR**跟随 SDR 伽马处理。 |
 
@@ -90,14 +65,11 @@ ICC 色彩配置描述显示器如何再现颜色。如果多个校正处理同�
 
 3D LUT 将输入颜色映射为新的颜色。使用**使用视频文件夹中的 LUT**时，**Film.cube** 这样的文件对应 **Film.mkv**。
 
-![3D LUT 示例：使明亮区域偏暖](images/lut-719x219.webp)
-
-3D LUT 示例：使明亮区域偏暖。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="color-management-3d-lut-lut-file"></a>**LUT 文件** | 外部 .cube 格式的 3D LUT。它将红、绿、蓝的组合映射为新的组合，用于校准或特定的画面风格。 |
 | <a id="color-management-3d-lut-enable-3d-lut"></a>**启用 3D LUT** | **开启**时在“LUT 类型”指定的阶段应用 3D LUT。**关闭**时跳过。 |
+| ![3D LUT 示例：使明亮区域偏暖](images/lut-719x219.webp) | 3D LUT 示例：使明亮区域偏暖。 |
 | <a id="color-management-3d-lut-lut-from-video-folder"></a>**使用视频文件夹中的 LUT** | **开启**时先查找视频旁边同名的 .cube 文件，再查找文件夹中唯一的 .cube 文件。**关闭**或没有明确匹配时，使用所选的 LUT 文件。必须开启**启用 3D LUT**。 |
 | <a id="color-management-3d-lut-lut-type"></a>**LUT 类型** | 决定 LUT 在哪个阶段、以哪种 RGB 表示方式应用。“默认 (SDR 校准)”使用 FrankyRenderer 常规的输出校准位置。 |
 

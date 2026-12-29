@@ -47,12 +47,6 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 ## HDR Output
 
-**HDR with and without tone mapping**
-
-![HDR shown without conversion looks pale and gray (left)](images/hdr-washed-out-719x224.webp)
-
-HDR shown without conversion looks pale and gray (left). With tone mapping it looks right (right).
-
 | Goal | Mode |
 | --- | --- |
 | Let the display handle HDR | Passthrough HDR to Display |
@@ -64,6 +58,7 @@ HDR shown without conversion looks pale and gray (left). With tone mapping it lo
 | Setting | What it does |
 | --- | --- |
 | <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**HDR Mode** | Passes HDR to the display, fits highlights to its peak brightness, or converts HDR to SDR. **Passthrough** uses Windows HDR when it is on. When it is off, NVIDIA GPUs switch the display to HDR directly. Colours are then only right in fullscreen. |
+| ![HDR shown without conversion looks pale and gray (left)](images/hdr-washed-out-719x224.webp) | HDR shown without conversion looks pale and gray (left). With tone mapping it looks right (right). |
 | <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Switch Windows HDR** | **Do Not Change** leaves Windows HDR as it is. The Turn On modes can enable it for HDR, the Turn On/Off modes can also disable it for SDR. Fullscreen variants only turn it on in fullscreen. The original state returns after playback. **Turn On in Fullscreen** suits most desktop users. If Windows HDR is always on, keep **Do Not Change**. |
 | <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**HDR Target Peak (0 = Auto)** | Peak brightness for HDR tone mapping. 0 uses the value from Windows. The display’s own brightness setting is separate. |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**SDR Target Brightness (nits)** | Reference brightness for SDR and for converting HDR to SDR. One nit is one candela per square metre. |
@@ -170,39 +165,19 @@ Peak detection measures how bright the current picture really is and uses that f
 
 Smoothing and scene thresholds control how fast the measured peak reacts. The defaults suit most films.
 
-**Enable Peak Detection**
-
-![Enable Peak Detection: a dark scene from a file that states 4000 nits](images/peak-detection-719x210.webp)
-
-A dark scene from a file that states 4000 nits. With **Off** it becomes unnecessarily dark.
-
-**Show Clipping**
-
-![Show Clipping with the function Clip: with On, blue and violet mark the areas where detail is lost](images/show-clipping-719x210.webp)
-
-**Show Clipping** with the function **Clip**: with **On**, blue and violet mark the areas where detail is lost.
-
-**Smoothing Period**
-
-![Example of the Smoothing Period without scene detection: with 0 the value jumps at once, with 20 and 60 it follows more and more slowly](images/peak-smoothing-719x250.webp)
-
-Example of the **Smoothing Period** without scene detection: with 0 the value jumps at once, with 20 and 60 it follows more and more slowly.
-
-**Percentile**
-
-![Percentile 100, 99 and 95: lower ignores the brightest spots, so the rest gets brighter](images/peak-percentile-722x157.webp)
-
-**Percentile** 100, 99 and 95: lower ignores the brightest spots, so the rest gets brighter.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**Enable Peak Detection** | **On** measures scene brightness for tone mapping. **Off** uses the available metadata instead. |
+| ![Enable Peak Detection: a dark scene from a file that states 4000 nits](images/peak-detection-719x210.webp) | A dark scene from a file that states 4000 nits. With **Off** it becomes unnecessarily dark. |
 | <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>**Allow Delayed Peak Detection** | **On** lets the measurement arrive one frame late. That can reduce GPU waiting but briefly uses the old brightness after a hard cut. **Off** measures the current frame. |
 | <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Show Clipping** | **On** marks pixels outside the brightness or color range, for diagnostics. **Off** shows the normal picture. |
+| ![Show Clipping with the function Clip: with On, blue and violet mark the areas where detail is lost](images/show-clipping-719x210.webp) | **Show Clipping** with the function **Clip**: with **On**, blue and violet mark the areas where detail is lost. |
 | <a id="hdr-color-mapping-hdr-peak-detection-smoothing-period"></a>**Smoothing Period** | Smooths the measured brightness so that small variations do not keep changing the tone mapping. It counts in frames, not seconds, and is not a fixed delay. |
+| ![Example of the Smoothing Period without scene detection: with 0 the value jumps at once, with 20 and 60 it follows more and more slowly](images/peak-smoothing-719x250.webp) | Example of the **Smoothing Period** without scene detection: with 0 the value jumps at once, with 20 and 60 it follows more and more slowly. |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-low"></a>**Scene Threshold Low** | From this difference between current and average brightness, the smoothing starts to fade out. In percentage points of PQ encoding, not of ordinary RGB values. |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-high"></a>**Scene Threshold High** | Above this brightness difference the smoothing is almost fully bypassed, for a fast reaction to scene changes. |
 | <a id="hdr-color-mapping-hdr-peak-detection-percentile"></a>**Percentile** | Which upper brightness percentile counts as the scene peak. 100 uses the brightest measured pixel. 0 also means maximum, not “no peak”. |
+| ![Percentile 100, 99 and 95: lower ignores the brightest spots, so the rest gets brighter](images/peak-percentile-722x157.webp) | **Percentile** 100, 99 and 95: lower ignores the brightest spots, so the rest gets brighter. |
 | <a id="hdr-color-mapping-hdr-peak-detection-black-cutoff"></a>**Black Cutoff** | Smoothly leaves out values below a very low PQ brightness. This keeps almost-black areas and encoded bars from distorting the result. |
 
 <a id="hdr-color-mapping-tone-mapping-knee"></a>
@@ -211,68 +186,33 @@ Example of the **Smoothing Period** without scene detection: with 0 the value ju
 
 The knee is where the curve changes shape. Spline and the adaptive ST 2094 curves can move it between scenes. If you lose bright detail, first [compare the curves](#choosing-a-tone-mapping-function).
 
-**Knee Adaptation**
-
-![Knee Adaptation with Spline: here, higher makes the middle tones darker](images/curve-knee-adaptation-719x310.webp)
-
-**Knee Adaptation** with Spline: here, higher makes the middle tones darker.
-
-**Knee Minimum**
-
-![Knee Minimum in a very dark scene with Spline: here, higher makes the middle tones brighter](images/curve-knee-minimum-719x310.webp)
-
-**Knee Minimum** in a very dark scene with Spline: here, higher makes the middle tones brighter.
-
-**Knee Default**
-
-![Knee Default with Spline: it moves the point where the curve bends](images/curve-knee-default-719x310.webp)
-
-**Knee Default** with Spline: it moves the point where the curve bends.
-
-**BT.2390 Knee Offset**
-
-![BT.2390 Knee Offset: higher starts the compression earlier, so the picture gets darker](images/curve-knee-offset-719x310.webp)
-
-Higher starts the compression earlier, so the picture gets darker.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="hdr-color-mapping-tone-mapping-knee-knee-adaptation"></a>**Knee Adaptation** | Higher adapts the brightness around the knee more to the target range. Lower keeps it closer to the source. |
+| ![Knee Adaptation with Spline: here, higher makes the middle tones darker](images/curve-knee-adaptation-719x310.webp) | **Knee Adaptation** with Spline: here, higher makes the middle tones darker. |
 | <a id="hdr-color-mapping-tone-mapping-knee-knee-minimum"></a>**Knee Minimum** | Lower limit for the knee. Raise it to keep the knee out of the deep shadows in dark scenes. |
+| ![Knee Minimum in a very dark scene with Spline: here, higher makes the middle tones brighter](images/curve-knee-minimum-719x310.webp) | **Knee Minimum** in a very dark scene with Spline: here, higher makes the middle tones brighter. |
 | <a id="hdr-color-mapping-tone-mapping-knee-knee-maximum"></a>**Knee Maximum** | Upper limit for the knee. Lower it to keep the knee out of the highlights in bright scenes. |
 | <a id="hdr-color-mapping-tone-mapping-knee-knee-default"></a>**Knee Default** | Position of the knee when the average scene brightness is unknown. Higher moves it toward brighter tones. |
+| ![Knee Default with Spline: it moves the point where the curve bends](images/curve-knee-default-719x310.webp) | **Knee Default** with Spline: it moves the point where the curve bends. |
 | <a id="hdr-color-mapping-tone-mapping-knee-bt-2390-knee-offset"></a>**BT.2390 Knee Offset** | Only for BT.2390. Raise it to start compressing at lower brightness. |
+| ![BT.2390 Knee Offset: higher starts the compression earlier, so the picture gets darker](images/curve-knee-offset-719x310.webp) | Higher starts the compression earlier, so the picture gets darker. |
 
 <a id="hdr-color-mapping-tone-mapping-constants"></a>
 
 ## Tone Mapping Constants
-
-**Reinhard Contrast**
-
-![Reinhard Contrast with 0.1, 0.5 and 0.9: higher is brighter](images/reinhard-contrast-719x147.webp)
-
-**Reinhard Contrast** with 0.1, 0.5 and 0.9: higher is brighter.
-
-**Linear Exposure**
-
-![Linear Exposure with 0.5, 1 and 2: higher is brighter](images/linear-exposure-719x147.webp)
-
-**Linear Exposure** with 0.5, 1 and 2: higher is brighter.
-
-**Spline Contrast**
-
-![Spline Contrast: higher makes the curve steeper in the middle and brighter in the highlights](images/curve-spline-contrast-719x310.webp)
-
-Higher makes the curve steeper in the middle and brighter in the highlights.
 
 | Setting | What it does |
 | --- | --- |
 | <a id="hdr-color-mapping-tone-mapping-constants-spline-slope-tuning"></a>**Spline Slope Tuning** | How strongly Spline adapts its slope to the scene. This changes the shape of the curve, not simply the overall brightness. |
 | <a id="hdr-color-mapping-tone-mapping-constants-spline-slope-offset"></a>**Spline Slope Offset** | Fixed part of the Spline slope. It works together with Spline Slope Tuning and the scene statistics, so the effect depends on the scene. |
 | <a id="hdr-color-mapping-tone-mapping-constants-spline-contrast"></a>**Spline Contrast** | Contrast of Spline around the knee. Higher makes the curve steeper and closer to clipping: more midtone contrast, less shadow and highlight detail. Lower compresses more gently. |
+| ![Spline Contrast: higher makes the curve steeper in the middle and brighter in the highlights](images/curve-spline-contrast-719x310.webp) | Higher makes the curve steeper in the middle and brighter in the highlights. |
 | <a id="hdr-color-mapping-tone-mapping-constants-reinhard-contrast"></a>**Reinhard Contrast** | Local contrast of Reinhard around the display peak. It changes how this curve distributes brightness, not the general Contrast control. |
+| ![Reinhard Contrast with 0.1, 0.5 and 0.9: higher is brighter](images/reinhard-contrast-719x147.webp) | **Reinhard Contrast** with 0.1, 0.5 and 0.9: higher is brighter. |
 | <a id="hdr-color-mapping-tone-mapping-constants-mobius-gamma-knee"></a>**Mobius / Gamma Knee** | The point where Mobius and Gamma start to compress the brighter range. |
 | <a id="hdr-color-mapping-tone-mapping-constants-linear-exposure"></a>**Linear Exposure** | Gain for Linear and Linear Light. 1 changes nothing, 2 doubles it. |
+| ![Linear Exposure with 0.5, 1 and 2: higher is brighter](images/linear-exposure-719x147.webp) | **Linear Exposure** with 0.5, 1 and 2: higher is brighter. |
 
 <a id="hdr-color-mapping-contrast-recovery"></a>
 
@@ -297,29 +237,14 @@ Higher makes the curve steeper in the middle and brighter in the highlights.
 
 ## Gamut Mapping Constants
 
-**Perceptual Deadzone**
-
-![With 1 the colors stay stronger, but fine details such as the lines in the flowers are harder to see](images/perceptual-deadzone-719x224.webp)
-
-With 1 the colors stay stronger, but fine details such as the lines in the flowers are harder to see.
-
-**Perceptual Strength**
-
-![With 1 fine details stay visible, but the colors get weaker](images/perceptual-strength-719x224.webp)
-
-With 1 fine details stay visible, but the colors get weaker.
-
-**Colorimetric Gamma**
-
-![With 4 strong colors are brighter, but fine details are harder to see](images/colorimetric-gamma-719x224.webp)
-
-With 4 strong colors are brighter, but fine details are harder to see.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="hdr-color-mapping-gamut-mapping-constants-perceptual-deadzone"></a>**Perceptual Deadzone** | Protects a range of colors in perceptual gamut mapping. Colors that need little remapping stay unchanged, while more extreme ones can still be compressed. |
+| ![With 1 the colors stay stronger, but fine details such as the lines in the flowers are harder to see](images/perceptual-deadzone-719x224.webp) | With 1 the colors stay stronger, but fine details such as the lines in the flowers are harder to see. |
 | <a id="hdr-color-mapping-gamut-mapping-constants-perceptual-strength"></a>**Perceptual Strength** | Strength of the perceptual saturation mapping. It shifts the balance of the compression, not the saturation of every color. |
+| ![With 1 fine details stay visible, but the colors get weaker](images/perceptual-strength-719x224.webp) | With 1 fine details stay visible, but the colors get weaker. |
 | <a id="hdr-color-mapping-gamut-mapping-constants-colorimetric-gamma"></a>**Colorimetric Gamma** | Changes the relation of intensity and chroma for colorimetric clipping. An expert setting for the gamut boundary, not the display’s EOTF or the Gamma control in Color Adjustment. |
+| ![With 4 strong colors are brighter, but fine details are harder to see](images/colorimetric-gamma-719x224.webp) | With 4 strong colors are brighter, but fine details are harder to see. |
 | <a id="hdr-color-mapping-gamut-mapping-constants-softclip-knee"></a>**Softclip Knee** | Where soft clipping or perceptual gamut compression starts. This is the transition at the gamut boundary, not the tone-mapping knee. |
 | <a id="hdr-color-mapping-gamut-mapping-constants-softclip-desaturation"></a>**Softclip Desaturation** | How much Softclip reduces saturation near the gamut boundary. Extreme colors look more muted but fit in more smoothly. |
 
@@ -341,16 +266,11 @@ With 4 strong colors are brighter, but fine details are harder to see.
 
 These overlays help you check the mapping. Switch them off for normal playback.
 
-**Visualize Mapping LUT**
-
-![Visualize Mapping LUT draws this graphic over the video](images/mapping-graphic-720x405.webp)
-
-**Visualize Mapping LUT** draws this graphic over the video. The curved line shows the brightness curve, the colored shape shows the gamut.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="hdr-color-mapping-mapping-visualization-force-tone-mapping-lut"></a>**Force Tone Mapping LUT** | **On** uses a lookup table (LUT) even for simple tone curves. **Off** calculates directly where possible. For comparing the two ways. |
 | <a id="hdr-color-mapping-mapping-visualization-visualize-mapping-lut"></a>**Visualize Mapping LUT** | **On** overlays a graph of the brightness and color mapping. **Off** hides the graph. |
+| ![Visualize Mapping LUT draws this graphic over the video](images/mapping-graphic-720x405.webp) | **Visualize Mapping LUT** draws this graphic over the video. The curved line shows the brightness curve, the colored shape shows the gamut. |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-left"></a>**Visualization Left** | Sets the left edge of the mapping-visualization rectangle in normalized output coordinates. Zero is the corresponding start of the screen dimension and one its far end. |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-top"></a>**Visualization Top** | Sets the top edge of the mapping-visualization rectangle in normalized output coordinates. Zero is the corresponding start of the screen dimension and one its far end. |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-right"></a>**Visualization Right** | Sets the right edge of the mapping-visualization rectangle in normalized output coordinates. Zero is the corresponding start of the screen dimension and one its far end. |

@@ -31,18 +31,6 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 Watch for lost detail in black and white when adjusting brightness and contrast. See [Tone Controls](HDR-and-Color-Mapping.md#hdr-color-mapping-tone-controls) for HDR controls by brightness range and [Color Management](Color-Management.md) for display calibration.
 
-**Gamma**
-
-![Gamma: lower is darker, higher is brighter](images/gamma-719x142.webp)
-
-Lower is darker, higher is brighter. Black and white stay the same.
-
-**Temperature (K)**
-
-![Temperature (K): lower is warmer, higher is cooler](images/temperature-719x142.webp)
-
-Lower is warmer, higher is cooler. 6500 changes nothing.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="color-adjustment-picture-controls-enable-color-adjustment"></a>**Enable Color Adjustment** | **On** applies the picture controls below. **Off** skips these brightness and color adjustments. |
@@ -50,8 +38,10 @@ Lower is warmer, higher is cooler. 6500 changes nothing.
 | <a id="color-adjustment-picture-controls-contrast"></a>**Contrast** | Spreads or narrows the range between dark and bright. 1 is neutral, higher adds contrast, lower looks flatter. |
 | <a id="color-adjustment-picture-controls-saturation"></a>**Saturation** | Scales color intensity. 1 keeps the source’s saturation, 0 removes color, higher is more intense. |
 | <a id="color-adjustment-picture-controls-gamma"></a>**Gamma** | Changes how the shades between black and white are distributed, mainly the midtones. 1 is neutral. |
+| ![Gamma: lower is darker, higher is brighter](images/gamma-719x142.webp) | Lower is darker, higher is brighter. Black and white stay the same. |
 | <a id="color-adjustment-picture-controls-hue-degrees"></a>**Hue (degrees)** | Rotates the hue of all colors. 0 keeps the original colors. |
 | <a id="color-adjustment-picture-controls-temperature-k"></a>**Temperature (K)** | Shifts the white balance. 6500 K keeps the original picture, lower values look warmer. |
+| ![Temperature (K): lower is warmer, higher is cooler](images/temperature-719x142.webp) | Lower is warmer, higher is cooler. 6500 changes nothing. |
 
 ---
 

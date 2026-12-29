@@ -194,17 +194,12 @@ Glättet Rauschen mit Rücksicht auf Helligkeits- oder Farbunterschiede an Kante
 
 Nahaufnahme eines Bildes mit feinem Rauschen. Bei **On** (Ein) wird es ruhiger.
 
-**SR (SR)**
-
-![SR 0,05 und 0,3: Höher entfernt mehr Rauschen, macht aber Kanten weicher](images/bilateral-strength-719x204.webp)
-
-**SR** 0,05 und 0,3: Höher entfernt mehr Rauschen, macht aber Kanten weicher.
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Abtastpunkte (TAP)** | Wie weit der Filter um jedes Pixel sucht. Mehr kann deutlich mehr GPU-Zeit kosten. |
 | <a id="shaders-bilateral-denoise-ss-ss"></a>**SS (SS)** | Höher gibt weiter entfernten Nachbarn mehr Einfluss. Der Filter wirkt dann über eine größere Fläche. |
 | <a id="shaders-bilateral-denoise-sr-sr"></a>**SR (SR)** | Höher mischt auch Pixel mit stärkerem Helligkeitsunterschied. Das kann Rauschen und feine Kanten glätten. |
+| ![SR 0,05 und 0,3: Höher entfernt mehr Rauschen, macht aber Kanten weicher](images/bilateral-strength-719x204.webp) | **SR** 0,05 und 0,3: Höher entfernt mehr Rauschen, macht aber Kanten weicher. |
 
 <a id="shaders-bilateral-denoise-chain-position"></a>
 
@@ -312,15 +307,10 @@ Detailerhaltendes Verkleinern. Prüfe Bewegungen in Bereichen mit regelmäßigem
 
 Nahaufnahme von Schrift, verkleinert. Bei **On** (Ein) sind die Kanten härter und klarer.
 
-**LBD (LBD)**
-
-![LBD 0 und 2,5: Höher macht Kanten härter](images/dpid-detail-721x220.webp)
-
-**LBD** 0 und 2,5: Höher macht Kanten härter.
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | Höher gewichtet auffällige Abweichungen stärker, damit sie beim Verkleinern sichtbar bleiben. |
+| ![LBD 0 und 2,5: Höher macht Kanten härter](images/dpid-detail-721x220.webp) | **LBD** 0 und 2,5: Höher macht Kanten härter. |
 
 <a id="shaders-dpid-chain-position"></a>
 
@@ -410,12 +400,6 @@ Glättet Stufen in Farbverläufen. Prüfe dunkle Übergänge und Filmkorn.
 
 Dunkler Abendhimmel, hier aufgehellt. Bei **On** (Ein) verschwinden die Stufen.
 
-**Radius (RADIUS)**
-
-![Radius 4 und 32: Der größere Radius entfernt breite Stufen](images/hdeband-radius-719x194.webp)
-
-**Radius** 4 und 32: Der größere Radius entfernt breite Stufen. Hier aufgehellt.
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-hdeband-s-s"></a>**S (S)** | Höher gibt weiter entfernten Pixeln weniger Einfluss bei der Glättung. |
@@ -423,6 +407,7 @@ Dunkler Abendhimmel, hier aufgehellt. Bei **On** (Ein) verschwinden die Stufen.
 | <a id="shaders-hdeband-sr-sr"></a>**SR (SR)** | Höher lässt die Suche eher weiterlaufen, wenn ein Pixel nicht zum bisherigen Verlauf passt. |
 | <a id="shaders-hdeband-sw-sw"></a>**SW (SW)** | Höher gewichtet das Originalpixel stärker. Nachbarpixel verändern es dann weniger. |
 | <a id="shaders-hdeband-radius-radius"></a>**Radius (RADIUS)** | Höher erlaubt mehr Suchschritte nach außen. Das kann breitere Stufen glätten und kostet mehr GPU-Zeit. |
+| ![Radius 4 und 32: Der größere Radius entfernt breite Stufen](images/hdeband-radius-719x194.webp) | **Radius** 4 und 32: Der größere Radius entfernt breite Stufen. Hier aufgehellt. |
 | <a id="shaders-hdeband-sparsity-sparsity"></a>**Abtastlücken (SPARSITY)** | Höher setzt die Abtastpunkte weiter auseinander und erreicht einen größeren Bereich. |
 | <a id="shaders-hdeband-directions-directions"></a>**Richtungen (DIRECTIONS)** | Mehr Richtungen prüfen Verläufe gleichmäßiger, brauchen aber mehr GPU-Zeit. |
 | <a id="shaders-hdeband-run-start-run-start"></a>**Startwert der Folge (RUN_START)** | **Ein** nimmt am Anfang der Suche einen gleichmäßigen Verlauf an. **Aus** prüft ihn von den ersten Abtastpunkten an. |
@@ -462,16 +447,11 @@ Alternative zur Reduktion von Banding mit optionalem Korn.
 
 Dunkler Abendhimmel, hier aufgehellt. Bei **On** (Ein) verschwinden die Stufen. Die drei Schwellenwerte stehen hier auf 0,05.
 
-**Körnung (GRAIN)**
-
-![Körnung 0 und 0,04: Höher fügt sichtbares Rauschen hinzu](images/f3kdb-grain-719x194.webp)
-
-**Körnung** 0 und 0,04: Höher fügt sichtbares Rauschen hinzu. Hier aufgehellt.
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-neo-f3kdb-range-range"></a>**Bereich (RANGE)** | Höher sucht weiter entfernt nach Vergleichspixeln. Das kann breite Stufen glätten, aber auch über echte Kanten hinweg greifen. |
 | <a id="shaders-neo-f3kdb-grain-grain"></a>**Körnung (GRAIN)** | Fügt feine künstliche Körnung hinzu, die verbliebene Farbstufen kaschiert. |
+| ![Körnung 0 und 0,04: Höher fügt sichtbares Rauschen hinzu](images/f3kdb-grain-719x194.webp) | **Körnung** 0 und 0,04: Höher fügt sichtbares Rauschen hinzu. Hier aufgehellt. |
 | <a id="shaders-neo-f3kdb-grad-grad"></a>**GRAD (GRAD)** | **Ein** passt die Schwellen an den örtlichen Farbverlauf an. **Aus** nutzt die eingestellten Schwellen direkt. |
 | <a id="shaders-neo-f3kdb-average-threshold-thr-avg"></a>**Mittlerer Schwellenwert (THR_AVG)** | Höher glättet auch größere Abweichungen von der Umgebung. Feine Texturen können dabei verloren gehen. |
 | <a id="shaders-neo-f3kdb-maximum-threshold-thr-max"></a>**Maximaler Schwellenwert (THR_MAX)** | Wie stark ein einzelner Nachbar abweichen darf, bevor er bei der Glättung wegfällt. |

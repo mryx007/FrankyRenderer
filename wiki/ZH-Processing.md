@@ -35,77 +35,39 @@
 
 去色带用于处理天空等处可见的阶梯。输出时产生的阶梯由[抖动](#processing-dithering)处理。
 
-**去色带**
-
-![昏暗的夜空，此处已提亮以便看清色阶](images/debanding-719x224.webp)
-
-昏暗的夜空，此处已提亮以便看清色阶。选择 **On** （开启）后色阶消失。
-
-**迭代次数**
-
-![为 1 时仍有色阶，为 2 时较淡，为 4 时消失](images/deband-iterations-719x144.webp)
-
-为 1 时仍有色阶，为 2 时较淡，为 4 时消失。此处已增强对比度。
-
-**阈值**
-
-![为 1 时仍有色阶，为 6 时更柔和，为 12 时消失](images/deband-threshold-719x144.webp)
-
-为 1 时仍有色阶，为 6 时更柔和，为 12 时消失。此处已增强对比度。
-
-**半径**
-
-![2 几乎没有变化，16 使这些宽色阶变柔和，32 将其消除](images/deband-radius-719x144.webp)
-
-2 几乎没有变化，16 使这些宽色阶变柔和，32 将其消除。此处已增强对比度。
-
-**颗粒**
-
-![0 为平滑，16 加入细微噪点，40 加入明显噪点](images/deband-grain-719x144.webp)
-
-0 为平滑，16 加入细微噪点，40 加入明显噪点。此处已放大并提亮。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="processing-debanding-debanding"></a>**去色带** | **开启**时平滑天空等渐变中可见的阶梯。设置过强会使纹理变软。**关闭**时跳过此处理。 |
+| ![昏暗的夜空，此处已提亮以便看清色阶](images/debanding-719x224.webp) | 昏暗的夜空，此处已提亮以便看清色阶。选择 **On** （开启）后色阶消失。 |
 | <a id="processing-debanding-iterations"></a>**迭代次数** | 去色带的处理次数。更多次数可以处理更强或更宽的色带，但会增加计算量，并可能使细节变软。 |
+| ![为 1 时仍有色阶，为 2 时较淡，为 4 时消失](images/deband-iterations-719x144.webp) | 为 1 时仍有色阶，为 2 时较淡，为 4 时消失。此处已增强对比度。 |
 | <a id="processing-debanding-threshold"></a>**阈值** | 提高此值可平滑更明显的阶梯。过高会使真实的颜色边界或细纹理变模糊。 |
+| ![为 1 时仍有色阶，为 6 时更柔和，为 12 时消失](images/deband-threshold-719x144.webp) | 为 1 时仍有色阶，为 6 时更柔和，为 12 时消失。此处已增强对比度。 |
 | <a id="processing-debanding-radius"></a>**半径** | 提高此值可纳入更远的像素。这能平滑更宽的色带，但会使细微结构变软。 |
+| ![2 几乎没有变化，16 使这些宽色阶变柔和，32 将其消除](images/deband-radius-719x144.webp) | 2 几乎没有变化，16 使这些宽色阶变柔和，32 将其消除。此处已增强对比度。 |
 | <a id="processing-debanding-grain"></a>**颗粒** | 平滑后添加噪点，以掩盖残留的阶梯。数值越高，颗粒越明显。 |
+| ![0 为平滑，16 加入细微噪点，40 加入明显噪点](images/deband-grain-719x144.webp) | 0 为平滑，16 加入细微噪点，40 加入明显噪点。此处已放大并提亮。 |
 
 <a id="processing-adaptive-sharpen"></a>
 
 ## 自适应锐化
 
-![略软画面的特写](images/sharpening-719x308.webp)
-
-略软画面的特写。 **On** （开启）此处强度为 1。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**增强边缘与细节** | **开启**时使边缘和细节更清晰。强度过高会突出噪点和光晕。**关闭**时跳过锐化。 |
+| ![略软画面的特写](images/sharpening-719x308.webp) | 略软画面的特写。 **On** （开启）此处强度为 1。 |
 | <a id="processing-adaptive-sharpen-strength"></a>**强度** | 内置自适应锐化的强度。0 表示没有效果。 |
 
 <a id="processing-deinterlacing"></a>
 
 ## 去隔行扫描
 
-**算法**
-
-![镜头平移时的文字和细树枝](images/deinterlacing-719x268.webp)
-
-镜头平移时的文字和细树枝。选择 **Off** （关闭）时可见梳齿状边缘。 **Bwdif** 保持细树枝完整， **Yadif** 会使其出现断点。
-
-**场序**
-
-![汽车向右行驶](images/field-order-719x239.webp)
-
-汽车向右行驶。 **场序** 错误时，它会不断跳回。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="processing-deinterlacing-algorithm"></a>**算法** | Bwdif 和 Yadif 将隔行场合成为完整的帧。旧电视录像在运动时出现梳齿状边缘，请试用 Bwdif。关闭时跳过此处理。 |
+| ![镜头平移时的文字和细树枝](images/deinterlacing-719x268.webp) | 镜头平移时的文字和细树枝。选择 **Off** （关闭）时可见梳齿状边缘。 **Bwdif** 保持细树枝完整， **Yadif** 会使其出现断点。 |
 | <a id="processing-deinterlacing-field-order"></a>**场序** | 先显示哪一场。推荐**自动 (源标记)**：它读取片源的标记，并与画面核对。如果由画面决定，Ctrl+J 会显示 **(detected)**。**顶场优先**和**底场优先**强制指定顺序。只有在自动模式下运动仍来回抖动时才需要。 |
+| ![汽车向右行驶](images/field-order-719x239.webp) | 汽车向右行驶。 **场序** 错误时，它会不断跳回。 |
 
 <a id="processing-dithering"></a>
 
@@ -113,13 +75,10 @@
 
 抖动用细微的噪点掩盖输出时的舍入阶梯。它只改变最后一级输出（8 位时为 1/255），因此效果很小，主要在夜空等平滑的暗色渐变中可见。
 
-![昏暗的夜空，此处已大幅提亮以便看清色阶](images/dithering-719x184.webp)
-
-昏暗的夜空，此处已大幅提亮以便看清色阶。使用 **Blue Noise** （蓝噪声）后色阶消失。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="processing-dithering-algorithm"></a>**算法** | 选择掩盖舍入阶梯的方式。推荐**蓝噪声**。参见[该选哪种抖动？](#choosing-dithering) |
+| ![昏暗的夜空，此处已大幅提亮以便看清色阶](images/dithering-719x184.webp) | 昏暗的夜空，此处已大幅提亮以便看清色阶。使用 **Blue Noise** （蓝噪声）后色阶消失。 |
 | <a id="processing-dithering-change-dither-for-every-frame"></a>**逐帧变换抖动** | **开启**时每帧更换图案。这能掩盖固定图案，但可能引起闪烁。**关闭**时图案保持固定。适用于蓝噪声、有序抖动和随机抖动。 |
 
 <a id="choosing-dithering"></a>

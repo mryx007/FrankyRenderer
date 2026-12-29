@@ -36,16 +36,11 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 Match the RGB output levels to the display input. A mismatch can wash out blacks or clip shadow and highlight detail.
 
-**RGB Output Levels**
-
-![With the wrong RGB range, black looks gray (left) or dark and bright details disappear (right)](images/rgb-range-719x153.webp)
-
-With the wrong RGB range, black looks gray (left) or dark and bright details disappear (right).
-
 | Setting | What it does |
 | --- | --- |
 | <a id="general-output-output-texture-format"></a>**Output Texture Format** | Precision of the finished picture that goes to the display. **Auto (Display)** is recommended. See [Which output format should I choose?](#choosing-output-format) |
 | <a id="general-output-rgb-output-levels"></a>**RGB Output Levels** | Sets how black and white map to the RGB signal range. PC Levels uses the full range, TV Levels keeps the ends free. |
+| ![With the wrong RGB range, black looks gray (left) or dark and bright details disappear (right)](images/rgb-range-719x153.webp) | With the wrong RGB range, black looks gray (left) or dark and bright details disappear (right). |
 | <a id="general-output-dither-target-bit-depth"></a>**Dither Target Bit Depth** | Tells [dithering](Processing.md#processing-dithering) how many levels the display shows. **Auto (Output Texture)** follows the output format and is recommended. Set **8 Bit** or **10 Bit** only when the display connection uses a different depth. **4–6 Bit** make the dithering clearly visible, only for comparisons. **12 Bit** and **16 Bit** practically turn it off on normal displays. |
 | <a id="general-output-cpu-queue"></a><a id="general-output-max-frames-in-flight"></a>**CPU Queue** | Decoded pictures kept ready (1–32, default 16). More smooths over short decoder hiccups, such as 4K HEVC on a busy CPU, but uses more memory. Keep the default unless you have a reason. |
 | <a id="general-output-gpu-queue"></a>**GPU Queue** | Pictures that Smooth Motion uploads to the GPU ahead (2–16, default 8). More absorbs upload peaks but uses more video memory. On GPUs with little video memory, such as integrated graphics, try 4. |
@@ -56,17 +51,12 @@ With the wrong RGB range, black looks gray (left) or dark and bright details dis
 
 **Start with Auto (Display).** The other choices are for special cases.
 
-**8 bit and 10 bit**
-
-![A tiny part of a gradient: 10 bit has four small steps where 8 bit has one large step](images/bit-depth-719x240.webp)
-
-A tiny part of a gradient: 10 bit has four small steps where 8 bit has one large step. That is why 10 bit shows fewer bands.
-
 | Format | When to use it and what changes |
 | --- | --- |
 | **Auto (Display)** | First choice. 8-bit when the display receives 8 bits, otherwise 10-bit. |
 | **8-bit Integer (SDR)** | Forces 8 bits for SDR. For displays, capture tools or drivers that have trouble with 10 bits. |
 | **Prefer 10-bit Integer** | 10 bits whenever the system allows. Only useful if the display really receives 10 bits; check this in the graphics driver. |
+| ![A tiny part of a gradient: 10 bit has four small steps where 8 bit has one large step](images/bit-depth-719x240.webp) | A tiny part of a gradient: 10 bit has four small steps where 8 bit has one large step. That is why 10 bit shows fewer bands. |
 | **Prefer 16-bit Float** | Highest precision. The picture looks the same as with 10-bit, but it uses more video memory. Mainly for testing. |
 
 <a id="general-image-analysis"></a>
@@ -75,13 +65,10 @@ A tiny part of a gradient: 10 bit has four small steps where 8 bit has one large
 
 The Ctrl+J statistics and image analysis appear directly over the video.
 
-![The image analysis with an HDR sunset](images/image-analysis-720x624.webp)
-
-The image analysis with an HDR sunset. Blue is before tone mapping, yellow after it. At the bottom right, false colors show how bright each area is.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="general-image-analysis-image-analysis"></a>**Image Analysis** | **On** shows overlays such as a waveform, histogram or false color over the video. **Off** hides them. |
+| ![The image analysis with an HDR sunset](images/image-analysis-720x624.webp) | The image analysis with an HDR sunset. Blue is before tone mapping, yellow after it. At the bottom right, false colors show how bright each area is. |
 | <a id="general-image-analysis-statistics-over-top-bar"></a>**Statistics Over Top Bar** | Ctrl+J may start in the black bar above the picture, at the top of the window. Off by default, so the statistics start inside the picture. |
 | <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistics Over Bottom Bar** | Ctrl+J may reach over the black bar below the picture. On by default. Off keeps the statistics inside the picture. With many rows the text then gets smaller on wide movies. The text size is automatic. |
 
@@ -91,21 +78,11 @@ The image analysis with an HDR sunset. Blue is before tone mapping, yellow after
 
 Use only modes your display supports over its current connection. Leaving fullscreen or stopping playback restores the previous mode.
 
-**Switch Display Mode in Fullscreen**
-
-![A car in a movie with 24 frames per second](images/display-mode-719x239.webp)
-
-A car in a movie with 24 frames per second. The wider the box, the longer the frame stays. At 60 Hz the frames stay for different times, which causes judder. At 24 Hz each one stays equally long.
-
-**Which refresh rate fits?**
-
-![Which refresh rate fits which video](images/fps-hz-719x172.webp)
-
-Which refresh rate fits which video. Green: every frame stays equally long. Red: some frames stay longer, which can cause judder.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="general-display-mode-switch-display-mode-in-fullscreen"></a>**Switch Display Mode in Fullscreen** | **On** uses a suitable mode from Allowed Modes in fullscreen and restores the previous one afterwards. **Off** keeps the current display mode. |
+| ![A car in a movie with 24 frames per second](images/display-mode-719x239.webp) | A car in a movie with 24 frames per second. The wider the box, the longer the frame stays. At 60 Hz the frames stay for different times, which causes judder. At 24 Hz each one stays equally long. |
+| ![Which refresh rate fits which video](images/fps-hz-719x172.webp) | Which refresh rate fits which video. Green: every frame stays equally long. Red: some frames stay longer, which can cause judder. |
 | <a id="general-display-mode-allowed-modes"></a>**Allowed Modes** | Display modes that switching in fullscreen may use, such as 2160p23, 2160p24, 2160p50 and 2160p60. Use the resolution of your display. |
 | <a id="general-display-mode-pause-after-switching-seconds"></a>**Pause After Switching (seconds)** | Gives the display time to resynchronise after a mode change before playback continues. |
 
@@ -122,40 +99,25 @@ Which refresh rate fits which video. Green: every frame stays equally long. Red:
 
 ## Background & Transparency
 
-**Background Red / Green / Blue**
-
-![Background Red / Green / Blue: the color of the uncovered borders](images/background-719x156.webp)
-
-The color of the uncovered borders.
-
-**Corner Rounding**
-
-![Corner Rounding with 0, 0.15 and 0.5](images/corner-rounding-719x156.webp)
-
-**Corner Rounding** with 0, 0.15 and 0.5.
-
-**Tile Size (pixels)**
-
-![Tile Size with 16 and 96, behind a picture with transparent corners](images/checkerboard-719x225.webp)
-
-**Tile Size** with 16 and 96, behind a picture with transparent corners.
+The checkerboard shows only behind transparent parts, for example with rounded corners.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="general-background-transparency-background-red"></a>**Background Red** | Red part of the background, from 0 to 1. The background shows in uncovered areas and behind transparent pixels. |
-| <a id="general-background-transparency-background-green"></a>**Background Green** | Green part of the background, from 0 to 1. The background shows in uncovered areas and behind transparent pixels. |
-| <a id="general-background-transparency-background-blue"></a>**Background Blue** | Blue part of the background, from 0 to 1. The background shows in uncovered areas and behind transparent pixels. |
+| <a id="general-background-transparency-background-red"></a><a id="general-background-transparency-background-green"></a><a id="general-background-transparency-background-blue"></a>**Background Red / Green / Blue** | The color of the uncovered borders and behind transparent pixels. Each part goes from 0 to 1. |
+| ![Background Red / Green / Blue](images/background-719x156.webp) | |
 | <a id="general-background-transparency-background-transparency"></a>**Background Transparency** | Transparency of the background. 0 is opaque, 1 is fully transparent. |
 | <a id="general-background-transparency-corner-rounding"></a>**Corner Rounding** | Rounds the corners of the picture. Higher cuts off more of each corner and shows the background or transparent area there. |
+| ![Corner Rounding](images/corner-rounding-719x156.webp) | |
 | <a id="general-background-transparency-skip-target-clearing"></a>**Skip Target Clearing** | **Off (default)** clears the background around the video. **On** skips clearing, so old pixels can remain around the edges. |
+| ![Skip Target Clearing](images/skip-clearing-719x224.webp) | |
 | <a id="general-background-transparency-blend-against-tiles"></a>**Blend Against Tiles** | **On** shows a checkerboard behind transparent parts of the picture. **Off (default)** uses the normal background. |
-| <a id="general-background-transparency-light-tile-red"></a>**Light Tile Red** | Red part of the light tiles in the checkerboard, from 0 to 1. |
-| <a id="general-background-transparency-light-tile-green"></a>**Light Tile Green** | Green part of the light tiles in the checkerboard, from 0 to 1. |
-| <a id="general-background-transparency-light-tile-blue"></a>**Light Tile Blue** | Blue part of the light tiles in the checkerboard, from 0 to 1. |
-| <a id="general-background-transparency-dark-tile-red"></a>**Dark Tile Red** | Red part of the dark tiles in the checkerboard, from 0 to 1. |
-| <a id="general-background-transparency-dark-tile-green"></a>**Dark Tile Green** | Green part of the dark tiles in the checkerboard, from 0 to 1. |
-| <a id="general-background-transparency-dark-tile-blue"></a>**Dark Tile Blue** | Blue part of the dark tiles in the checkerboard, from 0 to 1. |
+| ![Blend Against Tiles](images/blend-tiles-719x224.webp) | |
+| <a id="general-background-transparency-light-tile-red"></a><a id="general-background-transparency-light-tile-green"></a><a id="general-background-transparency-light-tile-blue"></a>**Light Tile Red / Green / Blue** | The color of the light tiles in the checkerboard. Each part goes from 0 to 1. |
+| ![Light Tile Red / Green / Blue](images/light-tile-719x224.webp) | |
+| <a id="general-background-transparency-dark-tile-red"></a><a id="general-background-transparency-dark-tile-green"></a><a id="general-background-transparency-dark-tile-blue"></a>**Dark Tile Red / Green / Blue** | The color of the dark tiles in the checkerboard. Each part goes from 0 to 1. |
+| ![Dark Tile Red / Green / Blue](images/dark-tile-719x224.webp) | |
 | <a id="general-background-transparency-tile-size-pixels"></a>**Tile Size (pixels)** | Size of the checkerboard tiles in output pixels. Smaller gives a finer pattern, larger bigger squares. |
+| ![Tile Size (pixels)](images/checkerboard-719x225.webp) | |
 
 <a id="general-themes"></a>
 

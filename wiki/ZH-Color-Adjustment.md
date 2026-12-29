@@ -31,18 +31,6 @@
 
 调整亮度和对比度时，请注意黑色和白色中的细节是否丢失。按亮度区域调整 HDR 请参见[色调控制](ZH-HDR-and-Color-Mapping.md#hdr-color-mapping-tone-controls)，显示器校准请参见[色彩管理](ZH-Color-Management.md)。
 
-**伽马**
-
-![伽马 ：数值越低越暗，越高越亮](images/gamma-719x142.webp)
-
-数值越低越暗，越高越亮。黑色和白色保持不变。
-
-**色温 (K)**
-
-![色温 (K) ：数值越低越暖，越高越冷](images/temperature-719x142.webp)
-
-数值越低越暖，越高越冷。6500 不改变画面。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="color-adjustment-picture-controls-enable-color-adjustment"></a>**启用色彩调整** | **开启**时应用下方的画面控制。**关闭**时跳过这些亮度和颜色调整。 |
@@ -50,8 +38,10 @@
 | <a id="color-adjustment-picture-controls-contrast"></a>**对比度** | 改变明暗之间的差距。1 为中性；大于 1 增强对比度，小于 1 使画面变平。 |
 | <a id="color-adjustment-picture-controls-saturation"></a>**饱和度** | 调整颜色强度。1 保留片源的饱和度，0 去除颜色，越大颜色越浓。 |
 | <a id="color-adjustment-picture-controls-gamma"></a>**伽马** | 改变黑与白之间的亮度分布，主要影响中间调。1 为中性。 |
+| ![伽马 ：数值越低越暗，越高越亮](images/gamma-719x142.webp) | 数值越低越暗，越高越亮。黑色和白色保持不变。 |
 | <a id="color-adjustment-picture-controls-hue-degrees"></a>**色相 (度)** | 旋转颜色的色相。0 保留原始颜色。 |
 | <a id="color-adjustment-picture-controls-temperature-k"></a>**色温 (K)** | 调整白平衡。6500 K 保留原始画面，数值越低，画面越暖。 |
+| ![色温 (K) ：数值越低越暖，越高越冷](images/temperature-719x142.webp) | 数值越低越暖，越高越冷。6500 不改变画面。 |
 
 ---
 

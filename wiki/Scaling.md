@@ -332,18 +332,6 @@ The curves of some windows. The faster a curve falls, the fewer outlines and the
 
 ### Custom: Image Upscaler
 
-**Radius**
-
-![Radius 2, 3 and 8 with the kernel sinc: the larger it is, the more outlines appear around edges](images/custom-radius-719x174.webp)
-
-**Radius** 2, 3 and 8 with the kernel sinc: the larger it is, the more outlines appear around edges.
-
-**Blur**
-
-![Blur 0.8, 1.0 and 1.4: lower is sharper, higher is softer](images/custom-blur-719x174.webp)
-
-**Blur** 0.8, 1.0 and 1.4: lower is sharper, higher is softer.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the starting filter. **Off** uses it unchanged. |
@@ -351,8 +339,10 @@ The curves of some windows. The faster a curve falls, the fewer outlines and the
 | <a id="scaling-custom-image-upscaler-kernel"></a>**Kernel** | The function that weights the samples. Auto uses the one from the starting filter. See [Kernel and window choices](#kernel-window-choices). |
 | <a id="scaling-custom-image-upscaler-window"></a>**Window** | Fades out the outer samples of the kernel, which changes sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
 | <a id="scaling-custom-image-upscaler-radius"></a>**Radius** | How far from the target position samples count, for resizable kernels. Larger can change the detail, costs more and can increase ringing. |
+| ![Radius 2, 3 and 8 with the kernel sinc: the larger it is, the more outlines appear around edges](images/custom-radius-719x174.webp) | **Radius** 2, 3 and 8 with the kernel sinc: the larger it is, the more outlines appear around edges. |
 | <a id="scaling-custom-image-upscaler-clamp"></a>**Clamp** | Reduces negative filter weights. They help some sharp filters rebuild edges, but can cause overshoot. |
 | <a id="scaling-custom-image-upscaler-blur"></a>**Blur** | Multiplies the filter width. Below 1 is usually crisper, above 1 softer. |
+| ![Blur 0.8, 1.0 and 1.4: lower is sharper, higher is softer](images/custom-blur-719x174.webp) | **Blur** 0.8, 1.0 and 1.4: lower is sharper, higher is softer. |
 | <a id="scaling-custom-image-upscaler-taper"></a>**Taper** | Sets how flat the center of the kernel is, so how much the inner samples weigh against the outer ones. |
 | <a id="scaling-custom-image-upscaler-anti-ringing"></a>**Anti-Ringing** | Anti-ringing strength for this filter only. 0 uses the global setting. |
 | <a id="scaling-custom-image-upscaler-kernel-parameter-1"></a>**Kernel Parameter 1** | First adjustable parameter of the kernel. Its meaning depends on the kernel; it is not a sharpness percentage. |

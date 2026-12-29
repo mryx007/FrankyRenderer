@@ -34,41 +34,16 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 Unter **Strg+J** siehst du das Quellgamma und, soweit verfügbar, das Ausgabegamma.
 
-**Display-Farbraum**
-
-![Auf einem P3-Bildschirm ohne eigenen sRGB-Modus: Mit BT.709 wirken die Farben zu kräftig, mit P3-D65 stimmen sie](images/display-gamut-719x219.webp)
-
-Auf einem P3-Bildschirm ohne eigenen sRGB-Modus: Mit **BT.709** wirken die Farben zu kräftig, mit **P3-D65** stimmen sie.
-
-**Farbräume im Vergleich**
-
-![Die Farbräume im Vergleich](images/gamut-triangles-629x415.webp)
-
-Die Farbräume im Vergleich. Ein größeres Dreieck enthält mehr Farben.
-
-**Display-Gamma**
-
-![Die Kurven für Display-Gamma in der dunklen Hälfte: Eine höhere Zahl macht dunkle Stellen dunkler](images/gamma-curves-719x310.webp)
-
-Die Kurven für **Display-Gamma** in der dunklen Hälfte: Eine höhere Zahl macht dunkle Stellen dunkler.
-
-**Anteil an BT.2020**
-
-![So viel von BT.2020 decken die kleineren Farbräume ab](images/gamut-coverage-719x79.webp)
-
-So viel von BT.2020 decken die kleineren Farbräume ab.
-
-**BT.1886 und Bildschirmkontrast**
-
-![Berechnete dunkle Töne mit BT.1886 bei drei Bildschirmkontrasten: Je kleiner der Kontrast, desto stärker werden dunkle Stellen aufgehellt, damit Details sichtbar bleiben](images/display-contrast-719x260.webp)
-
-Berechnete dunkle Töne mit BT.1886 bei drei Bildschirmkontrasten. Je kleiner der Kontrast, desto stärker werden dunkle Stellen aufgehellt. So bleiben Details sichtbar.
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="color-management-display-display-gamut"></a>**Display-Farbraum** | Die Farben, die dein Bildschirm zeigt. Nicht verfügbar, solange ein ICC-Profil genutzt wird. **BT.709** (Standard) passt für normale Monitore und Fernseher im sRGB-Modus. **P3-D65 (Display P3)** passt für Bildschirme mit großem Farbraum im nativen Modus; so wirken Farben nicht übersättigt. **BT.2020** nur für Bildschirme, die ihn wirklich abdecken. **DCI-P3 (DCI white)** ist für Kinoprojektoren; sein Weiß wirkt auf einem Monitor grünlich. **SMPTE C** und **EBU / PAL** sind für alte NTSC- und PAL-Röhrenbildschirme. |
+| ![Auf einem P3-Bildschirm ohne eigenen sRGB-Modus: Mit BT.709 wirken die Farben zu kräftig, mit P3-D65 stimmen sie](images/display-gamut-719x219.webp) | Auf einem P3-Bildschirm ohne eigenen sRGB-Modus: Mit **BT.709** wirken die Farben zu kräftig, mit **P3-D65** stimmen sie. |
+| ![Die Farbräume im Vergleich](images/gamut-triangles-629x415.webp) | Die Farbräume im Vergleich. Ein größeres Dreieck enthält mehr Farben. |
+| ![So viel von BT.2020 decken die kleineren Farbräume ab](images/gamut-coverage-719x79.webp) | So viel von BT.2020 decken die kleineren Farbräume ab. |
 | <a id="color-management-display-display-gamma"></a>**Display-Gamma** | Wie der Bildschirm das Signal dekodiert, z. B. 2.4 bei vielen TVs. Wird genutzt, wenn HDR auf SDR umgerechnet wird, und von der SDR-Gamma-Verarbeitung. |
+| ![Die Kurven für Display-Gamma in der dunklen Hälfte: Eine höhere Zahl macht dunkle Stellen dunkler](images/gamma-curves-719x310.webp) | Die Kurven für **Display-Gamma** in der dunklen Hälfte: Eine höhere Zahl macht dunkle Stellen dunkler. |
 | <a id="color-management-display-display-contrast"></a>**Display-Kontrast** | Für BT.1886: der gemessene Kontrast des Bildschirms, z. B. 1000 für 1000:1. 0 bedeutet unendlich (OLED), dann entspricht BT.1886 genau 2.40. |
+| ![Berechnete dunkle Töne mit BT.1886 bei drei Bildschirmkontrasten: Je kleiner der Kontrast, desto stärker werden dunkle Stellen aufgehellt, damit Details sichtbar bleiben](images/display-contrast-719x260.webp) | Berechnete dunkle Töne mit BT.1886 bei drei Bildschirmkontrasten. Je kleiner der Kontrast, desto stärker werden dunkle Stellen aufgehellt. So bleiben Details sichtbar. |
 | <a id="color-management-display-sdr-gamma-processing"></a>**SDR-Gamma-Verarbeitung** | Aus lässt SDR unverändert. Sonst sieht SDR auf dem Bildschirm wie diese Gamma aus. |
 | <a id="color-management-display-hdr-to-sdr-gamma-processing"></a>**HDR-zu-SDR-Gamma-Verarbeitung** | Dasselbe für HDR auf einem SDR-Bildschirm: Das tongemappte Bild sieht wie die gewählte Gamma aus. **Aus** lässt es wie tongemappt, **Wie SDR** folgt der SDR-Gamma-Verarbeitung. |
 
@@ -90,14 +65,11 @@ Ein ICC-Profil beschreibt die Farbwiedergabe des Displays. Beheben mehrere aktiv
 
 Eine 3D-LUT ersetzt Eingabefarben durch andere Farben. Bei **LUT aus dem Videoordner** passt etwa **Film.cube** zu **Film.mkv**.
 
-![Beispiel für eine 3D-LUT, die helle Stellen wärmer macht](images/lut-719x219.webp)
-
-Beispiel für eine 3D-LUT, die helle Stellen wärmer macht.
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="color-management-3d-lut-lut-file"></a>**LUT-Datei** | Eine 3D-LUT-Datei im Format .cube. Wähle sie, bevor du die LUT-Verarbeitung aktivierst. |
 | <a id="color-management-3d-lut-enable-3d-lut"></a>**3D-LUT aktivieren** | **Ein** wendet die 3D-LUT an der Stelle an, die der LUT-Typ festlegt. **Aus** überspringt sie. |
+| ![Beispiel für eine 3D-LUT, die helle Stellen wärmer macht](images/lut-719x219.webp) | Beispiel für eine 3D-LUT, die helle Stellen wärmer macht. |
 | <a id="color-management-3d-lut-lut-from-video-folder"></a>**LUT aus dem Videoordner** | **Ein** sucht neben dem Video zuerst eine gleichnamige .cube-Datei, sonst eine einzelne im Ordner. Bei **Aus** oder ohne eindeutigen Treffer gilt die gewählte LUT-Datei. **3D-LUT aktivieren** muss eingeschaltet sein. |
 | <a id="color-management-3d-lut-lut-type"></a>**LUT-Typ** | Standard behält die SDR-Kalibrier-LUT. Normalisiert nutzt lineares RGB; Konvertierung ersetzt Farbumrechnung, Tone Mapping und ICC. Muss zur LUT passen. |
 

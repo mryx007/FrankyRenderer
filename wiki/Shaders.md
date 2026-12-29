@@ -194,17 +194,12 @@ Reduces noise while accounting for differences in brightness or color across edg
 
 Close-up of a picture with fine noise. With **On** it becomes calmer.
 
-**SR (SR)**
-
-![SR 0.05 and 0.3: higher removes more noise, but makes edges softer](images/bilateral-strength-719x204.webp)
-
-**SR** 0.05 and 0.3: higher removes more noise, but makes edges softer.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Sample Taps (TAP)** | How far the shader samples around each pixel, in both directions. A value of 5 therefore means more than five samples. |
 | <a id="shaders-bilateral-denoise-ss-ss"></a>**SS (SS)** | Higher gives distant samples more weight. Lower keeps the effect near the center. |
 | <a id="shaders-bilateral-denoise-sr-sr"></a>**SR (SR)** | Higher also mixes samples with larger brightness differences. |
+| ![SR 0.05 and 0.3: higher removes more noise, but makes edges softer](images/bilateral-strength-719x204.webp) | **SR** 0.05 and 0.3: higher removes more noise, but makes edges softer. |
 
 <a id="shaders-bilateral-denoise-chain-position"></a>
 
@@ -312,15 +307,10 @@ Preserves detail when reducing the image. Check patterns in motion.
 
 Close-up of lettering, scaled down. With **On** the edges are harder and clearer.
 
-**LBD (LBD)**
-
-![LBD 0 and 2.5: higher makes edges harder](images/dpid-detail-721x220.webp)
-
-**LBD** 0 and 2.5: higher makes edges harder.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | How strongly sample differences affect the detail-preserving weights. 0 weights all samples the same here. Higher emphasizes samples that differ more from their surroundings. |
+| ![LBD 0 and 2.5: higher makes edges harder](images/dpid-detail-721x220.webp) | **LBD** 0 and 2.5: higher makes edges harder. |
 
 <a id="shaders-dpid-chain-position"></a>
 
@@ -410,12 +400,6 @@ Smooths steps in gradients. Check dark transitions and film grain.
 
 Dark evening sky, brightened here. With **On** the steps disappear.
 
-**Radius (RADIUS)**
-
-![RADIUS 4 and 32: the larger radius removes wide steps](images/hdeband-radius-719x194.webp)
-
-**RADIUS** 4 and 32: the larger radius removes wide steps. Brightened here.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-hdeband-s-s"></a>**S (S)** | How fast the weight falls with distance. Higher reduces the influence of distant samples more. |
@@ -423,6 +407,7 @@ Dark evening sky, brightened here. With **On** the steps disappear.
 | <a id="shaders-hdeband-sr-sr"></a>**SR (SR)** | Lower limit for continuing the search in a direction. Higher continues more easily past samples that fail the run test. |
 | <a id="shaders-hdeband-sw-sw"></a>**SW (SW)** | Weight of the pixel itself. Higher stays closer to the original, so surrounding samples usually change it less. |
 | <a id="shaders-hdeband-radius-radius"></a>**Radius (RADIUS)** | How many steps the shader searches outward. Sparsity sets the step size, so this is not the maximum distance in pixels. |
+| ![RADIUS 4 and 32: the larger radius removes wide steps](images/hdeband-radius-719x194.webp) | **RADIUS** 4 and 32: the larger radius removes wide steps. Brightened here. |
 | <a id="shaders-hdeband-sparsity-sparsity"></a>**SPARSITY (SPARSITY)** | Gap between the search steps. Larger covers a wider area with the same number of steps, not more samples. |
 | <a id="shaders-hdeband-directions-directions"></a>**DIRECTIONS (DIRECTIONS)** | Number of search directions, up to eight (straight and diagonal). |
 | <a id="shaders-hdeband-run-start-run-start"></a>**RUN START (RUN_START)** | **On** assumes a smooth run at the start of the search. **Off** checks it from the first samples. |
@@ -462,16 +447,11 @@ Another way to reduce banding, with optional grain.
 
 Dark evening sky, brightened here. With **On** the steps disappear. The three thresholds are 0.05 here.
 
-**Grain (GRAIN)**
-
-![GRAIN 0 and 0.04: higher adds visible noise](images/f3kdb-grain-719x194.webp)
-
-**GRAIN** 0 and 0.04: higher adds visible noise. Brightened here.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-neo-f3kdb-range-range"></a>**RANGE (RANGE)** | How far away the random reference samples can be. Larger handles wider bands, but may cross real edges in the picture. |
 | <a id="shaders-neo-f3kdb-grain-grain"></a>**Grain (GRAIN)** | Adds synthetic grain. It can hide remaining steps, but also changes a clean picture. It is not restored film texture. |
+| ![GRAIN 0 and 0.04: higher adds visible noise](images/f3kdb-grain-719x194.webp) | **GRAIN** 0 and 0.04: higher adds visible noise. Brightened here. |
 | <a id="shaders-neo-f3kdb-grad-grad"></a>**GRAD (GRAD)** | **On** adapts the thresholds to the local gradient. **Off** uses the set thresholds directly. |
 | <a id="shaders-neo-f3kdb-average-threshold-thr-avg"></a>**Average Threshold (THR_AVG)** | Limit for the difference between the pixel and the average of its references. Larger corrects more, but risks smoothing texture. |
 | <a id="shaders-neo-f3kdb-maximum-threshold-thr-max"></a>**Maximum Threshold (THR_MAX)** | Limit for the most different reference sample. It keeps a very different neighbor out of the correction. |

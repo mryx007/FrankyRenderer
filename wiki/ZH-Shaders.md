@@ -194,17 +194,12 @@
 
 带有细微噪点的画面特写。选择 **On** （开启）时画面更干净。
 
-**范围 sigma (SR)**
-
-![SR 为 0.05 和 0.3：越高，去除的噪点越多，但边缘越柔和](images/bilateral-strength-719x204.webp)
-
-**SR** 为 0.05 和 0.3：越高，去除的噪点越多，但边缘越柔和。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**采样抽头 (TAP)** | 着色器在每个像素周围两个方向上采样的范围。因此数值 5 表示的采样不止五个。 |
 | <a id="shaders-bilateral-denoise-ss-ss"></a>**空间 sigma (SS)** | 数值越高，较远的采样权重越大；越低，效果越集中在中心附近。 |
 | <a id="shaders-bilateral-denoise-sr-sr"></a>**范围 sigma (SR)** | 数值越高，亮度差异较大的采样也会混合。 |
+| ![SR 为 0.05 和 0.3：越高，去除的噪点越多，但边缘越柔和](images/bilateral-strength-719x204.webp) | **SR** 为 0.05 和 0.3：越高，去除的噪点越多，但边缘越柔和。 |
 
 <a id="shaders-bilateral-denoise-chain-position"></a>
 
@@ -312,15 +307,10 @@
 
 缩小后的文字特写。选择 **On** （开启）时边缘更硬朗清晰。
 
-**LBD (LBD)**
-
-![LBD 为 0 和 2.5：越高，边缘越硬朗](images/dpid-detail-721x220.webp)
-
-**LBD** 为 0 和 2.5：越高，边缘越硬朗。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | 采样差异对保细节权重的影响程度。0 表示此处权重均匀；越大，越突出与周围差异较大的采样。 |
+| ![LBD 为 0 和 2.5：越高，边缘越硬朗](images/dpid-detail-721x220.webp) | **LBD** 为 0 和 2.5：越高，边缘越硬朗。 |
 
 <a id="shaders-dpid-chain-position"></a>
 
@@ -410,12 +400,6 @@
 
 昏暗的夜空，此处已提亮。选择 **On** （开启）时色阶消失。
 
-**半径 (RADIUS)**
-
-![半径 为 4 和 32：较大的半径可消除宽色阶](images/hdeband-radius-719x194.webp)
-
-**半径** 为 4 和 32：较大的半径可消除宽色阶。此处已提亮。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="shaders-hdeband-s-s"></a>**S (S)** | 权重随距离的衰减。越大，远处采样的作用减弱得越多。 |
@@ -423,6 +407,7 @@
 | <a id="shaders-hdeband-sr-sr"></a>**范围 sigma (SR)** | 方向搜索继续进行的下限。越高，搜索越容易越过未通过平坦段测试的采样。 |
 | <a id="shaders-hdeband-sw-sw"></a>**SW (SW)** | 像素自身的权重。越高，结果越接近原始像素，周围采样带来的变化通常越小。 |
 | <a id="shaders-hdeband-radius-radius"></a>**半径 (RADIUS)** | 向外搜索的步数。稀疏性决定步距，因此此数值不是以像素计的最大距离。 |
+| ![半径 为 4 和 32：较大的半径可消除宽色阶](images/hdeband-radius-719x194.webp) | **半径** 为 4 和 32：较大的半径可消除宽色阶。此处已提亮。 |
 | <a id="shaders-hdeband-sparsity-sparsity"></a>**稀疏性 (SPARSITY)** | 搜索步之间的间隔。越大，相同步数覆盖的范围越广，但不会增加采样。 |
 | <a id="shaders-hdeband-directions-directions"></a>**方向 (DIRECTIONS)** | 搜索方向的数量，最多八个（水平、垂直和对角）。 |
 | <a id="shaders-hdeband-run-start-run-start"></a>**运行起始 (RUN_START)** | **开启**时，搜索开始即假定处于平坦段。**关闭**时，根据最初的采样来判断。 |
@@ -462,16 +447,11 @@
 
 昏暗的夜空，此处已提亮。选择 **On** （开启）时色阶消失。此处三个阈值均为 0.05。
 
-**颗粒 (GRAIN)**
-
-![颗粒 为 0 和 0.04：越高，加入的可见噪点越多](images/f3kdb-grain-719x194.webp)
-
-**颗粒** 为 0 和 0.04：越高，加入的可见噪点越多。此处已提亮。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="shaders-neo-f3kdb-range-range"></a>**范围 (RANGE)** | 随机参考采样的范围。越大，可处理越宽的色带，但可能越过真实的图像边界。 |
 | <a id="shaders-neo-f3kdb-grain-grain"></a>**颗粒 (GRAIN)** | 添加合成颗粒。它可以掩盖残留的阶梯，但也会改变干净的画面，并不是恢复原有的胶片纹理。 |
+| ![颗粒 为 0 和 0.04：越高，加入的可见噪点越多](images/f3kdb-grain-719x194.webp) | **颗粒** 为 0 和 0.04：越高，加入的可见噪点越多。此处已提亮。 |
 | <a id="shaders-neo-f3kdb-grad-grad"></a>**梯度 (GRAD)** | **开启**时根据局部梯度调整阈值。**关闭**时直接使用设定的阈值。 |
 | <a id="shaders-neo-f3kdb-average-threshold-thr-avg"></a>**平均阈值 (THR_AVG)** | 像素与参考采样平均值之差的上限。越大，校正越强，纹理被抹平的风险也越高。 |
 | <a id="shaders-neo-f3kdb-maximum-threshold-thr-max"></a>**最大阈值 (THR_MAX)** | 差异最大的参考采样的上限。防止差别很大的相邻像素参与校正。 |

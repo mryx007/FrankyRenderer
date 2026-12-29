@@ -214,6 +214,7 @@ article td:first-child { min-width: 8rem; }
 .entry strong { font-weight: 650; }
 .entry-note, .entry-use { color: var(--muted); font-size: .92rem; }
 .entry-use span { font-weight: 650; }
+.entry .entry-caption { margin-top: .4rem; color: var(--muted); font-size: .94rem; }
 .entry img { display: block; width: 100%; margin-top: .8rem; border-radius: .3rem; }
 article .settings-table :is(th, td):first-child { width: 33%; }
 article .article-source { padding-top: 1.1rem; font-size: .85rem; margin-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); }

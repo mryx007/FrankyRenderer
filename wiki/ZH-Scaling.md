@@ -332,18 +332,6 @@
 
 ### 自定义：图像放大器
 
-**半径**
-
-![使用 sinc 核函数时 半径 为 2、3 和 8：越大，边缘光晕越多](images/custom-radius-719x174.webp)
-
-使用 sinc 核函数时 **半径** 为 2、3 和 8：越大，边缘光晕越多。
-
-**模糊**
-
-![模糊 为 0.8、1.0 和 1.4：越低越锐利，越高越柔和](images/custom-blur-719x174.webp)
-
-**模糊** 为 0.8、1.0 和 1.4：越低越锐利，越高越柔和。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**启用自定义设置** | **开启**时可以调整起始滤镜。**关闭**时直接使用起始滤镜。 |
@@ -351,8 +339,10 @@
 | <a id="scaling-custom-image-upscaler-kernel"></a>**核函数** | 为采样分配权重的函数。自动会沿用起始滤镜的函数。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
 | <a id="scaling-custom-image-upscaler-window"></a>**窗函数** | 使核函数外侧的采样逐渐衰减，从而改变锐度和振铃。参见[核函数与窗函数的选择](#kernel-window-choices)。 |
 | <a id="scaling-custom-image-upscaler-radius"></a>**半径** | 离目标位置多远的采样仍参与计算（仅限可调核函数）。范围越大，细节会不同，开销更高，振铃也可能增加。 |
+| ![使用 sinc 核函数时 半径 为 2、3 和 8：越大，边缘光晕越多](images/custom-radius-719x174.webp) | 使用 sinc 核函数时 **半径** 为 2、3 和 8：越大，边缘光晕越多。 |
 | <a id="scaling-custom-image-upscaler-clamp"></a>**钳制** | 减少负权重。负权重有助于某些锐利的滤镜重建边缘，但可能产生过冲。 |
 | <a id="scaling-custom-image-upscaler-blur"></a>**模糊** | 滤镜宽度的倍数。小于 1 通常更清晰，大于 1 更柔和。 |
+| ![模糊 为 0.8、1.0 和 1.4：越低越锐利，越高越柔和](images/custom-blur-719x174.webp) | **模糊** 为 0.8、1.0 和 1.4：越低越锐利，越高越柔和。 |
 | <a id="scaling-custom-image-upscaler-taper"></a>**锥形衰减** | 调整核函数中心的平坦程度，即内侧采样相对于外侧的权重。 |
 | <a id="scaling-custom-image-upscaler-anti-ringing"></a>**抗振铃** | 仅用于此滤镜的抗振铃强度。0 表示沿用全局设置。 |
 | <a id="scaling-custom-image-upscaler-kernel-parameter-1"></a>**核函数参数 1** | 核函数的第一个可调参数。含义取决于核函数，不是锐度百分比。 |

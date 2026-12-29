@@ -31,18 +31,6 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 Achte bei Helligkeit und Kontrast auf Details in Schwarz und Weiß. Für getrennte HDR-Regler siehe [Tonwertkorrektur](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-tone-controls). Für das Display selbst siehe [Farbmanagement](DE-Color-Management.md).
 
-**Gamma**
-
-![Gamma: niedriger ist dunkler, höher ist heller](images/gamma-719x142.webp)
-
-Niedriger ist dunkler, höher ist heller. Schwarz und Weiß bleiben gleich.
-
-**Farbtemperatur (K)**
-
-![Farbtemperatur (K): niedriger ist wärmer, höher ist kühler](images/temperature-719x142.webp)
-
-Niedriger ist wärmer, höher ist kühler. 6500 ändert nichts.
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="color-adjustment-picture-controls-enable-color-adjustment"></a>**Farbanpassung aktivieren** | **Ein** aktiviert die Bildregler unten. **Aus** überspringt diese Helligkeits- und Farbkorrekturen. |
@@ -50,8 +38,10 @@ Niedriger ist wärmer, höher ist kühler. 6500 ändert nichts.
 | <a id="color-adjustment-picture-controls-contrast"></a>**Kontrast** | Mehr Kontrast spreizt dunkle und helle Töne. Zu viel kann Details in dunkler Kleidung oder hellen Wolken verschwinden lassen. |
 | <a id="color-adjustment-picture-controls-saturation"></a>**Sättigung** | Skaliert die Farbintensität. 0 entfernt die Farbe, 1 erhält die ursprüngliche Sättigung. |
 | <a id="color-adjustment-picture-controls-gamma"></a>**Gamma** | Hellt vor allem mittlere Töne auf oder dunkelt sie ab. Hilft etwa, wenn Gesichter zu dunkel wirken, Schwarz und Weiß aber schon passen. |
+| ![Gamma: niedriger ist dunkler, höher ist heller](images/gamma-719x142.webp) | Niedriger ist dunkler, höher ist heller. Schwarz und Weiß bleiben gleich. |
 | <a id="color-adjustment-picture-controls-hue-degrees"></a>**Farbton (Grad)** | Verschiebt Farben entlang des Farbkreises. Schon kleine Änderungen können Hauttöne sichtbar verfärben. |
 | <a id="color-adjustment-picture-controls-temperature-k"></a>**Farbtemperatur (K)** | Niedrigere Werte machen helle und neutrale Flächen wärmer. 6500 K lässt den Weißabgleich unverändert. |
+| ![Farbtemperatur (K): niedriger ist wärmer, höher ist kühler](images/temperature-719x142.webp) | Niedriger ist wärmer, höher ist kühler. 6500 ändert nichts. |
 
 ---
 

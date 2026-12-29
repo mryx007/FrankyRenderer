@@ -47,12 +47,6 @@
 
 ## HDR 输出
 
-**HDR：无色调映射与有色调映射**
-
-![未经转换的 HDR 显得苍白发灰（左）](images/hdr-washed-out-719x224.webp)
-
-未经转换的 HDR 显得苍白发灰（左）。经过色调映射后画面正常（右）。
-
 | 目的 | 模式 |
 | --- | --- |
 | 由显示器处理 HDR | 将 HDR 直通到显示器 |
@@ -64,6 +58,7 @@
 | 设置 | 作用 |
 | --- | --- |
 | <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**HDR 模式** | 将 HDR 直通到显示器、使高光适应显示器的峰值，或将 HDR 转换为 SDR。**直通**模式在 Windows HDR 开启时使用它。关闭时，NVIDIA 显卡会直接将显示器切换到 HDR，此时只有全屏下颜色才正确。 |
+| ![未经转换的 HDR 显得苍白发灰（左）](images/hdr-washed-out-719x224.webp) | 未经转换的 HDR 显得苍白发灰（左）。经过色调映射后画面正常（右）。 |
 | <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**切换 Windows HDR** | **不更改**保持 Windows HDR 的现状。“开启”类选项可在播放 HDR 时启用它，“开启/关闭”类选项还可在播放 SDR 时将其关闭。带“全屏时”的选项仅在全屏下开启。播放结束后恢复原状。**全屏时开启**适合大多数台式机用户。如果 Windows HDR 一直开启，请保持**不更改**。 |
 | <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**HDR 目标峰值 (0 = 自动)** | HDR 色调映射所用的峰值亮度。0 表示使用 Windows 报告的数值。与显示器自身的亮度设置无关。 |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**SDR 目标亮度 (尼特)** | SDR 以及 HDR 转 SDR 所用的参考亮度。1 尼特等于每平方米 1 坎德拉。 |
@@ -170,39 +165,19 @@
 
 平滑周期和场景阈值控制测得的峰值的反应速度。默认值适合大多数电影。
 
-**启用峰值检测**
-
-![启用峰值检测 ：文件标注为 4000 尼特的昏暗场景](images/peak-detection-719x210.webp)
-
-文件标注为 4000 尼特的昏暗场景。选择 **Off** （关闭）时，画面会不必要地变暗。
-
-**显示削波**
-
-![使用 削波 函数时的 显示削波 ：选择 On （开启）时，蓝色和紫色标出丢失细节的区域](images/show-clipping-719x210.webp)
-
-使用 **削波** 函数时的 **显示削波** ：选择 **On** （开启）时，蓝色和紫色标出丢失细节的区域。
-
-**平滑周期**
-
-![不使用场景检测时的 平滑周期 示例：为 0 时数值立即跳变，为 20 和 60 时跟随得越来越慢](images/peak-smoothing-719x250.webp)
-
-不使用场景检测时的 **平滑周期** 示例：为 0 时数值立即跳变，为 20 和 60 时跟随得越来越慢。
-
-**百分位**
-
-![百分位 为 100、99 和 95：较低的值忽略最亮的点，因此其余部分更亮](images/peak-percentile-722x157.webp)
-
-**百分位** 为 100、99 和 95：较低的值忽略最亮的点，因此其余部分更亮。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**启用峰值检测** | **开启**时测量场景亮度，用于色调映射。**关闭**时使用现有元数据。 |
+| ![启用峰值检测 ：文件标注为 4000 尼特的昏暗场景](images/peak-detection-719x210.webp) | 文件标注为 4000 尼特的昏暗场景。选择 **Off** （关闭）时，画面会不必要地变暗。 |
 | <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>**启用延迟峰值检测** | **开启**时测量结果可晚一帧到达。这可减少 GPU 等待，但硬切换后会短暂沿用旧亮度。**关闭**时测量当前帧。 |
 | <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**显示削波** | **开启**时标出超出亮度或颜色范围的像素，供诊断使用。**关闭**时显示正常画面。 |
+| ![使用 削波 函数时的 显示削波 ：选择 On （开启）时，蓝色和紫色标出丢失细节的区域](images/show-clipping-719x210.webp) | 使用 **削波** 函数时的 **显示削波** ：选择 **On** （开启）时，蓝色和紫色标出丢失细节的区域。 |
 | <a id="hdr-color-mapping-hdr-peak-detection-smoothing-period"></a>**平滑周期** | 平滑测得的亮度，使微小波动不会不断改变色调映射。以帧为单位，不是秒，也不是固定的等待时间。 |
+| ![不使用场景检测时的 平滑周期 示例：为 0 时数值立即跳变，为 20 和 60 时跟随得越来越慢](images/peak-smoothing-719x250.webp) | 不使用场景检测时的 **平滑周期** 示例：为 0 时数值立即跳变，为 20 和 60 时跟随得越来越慢。 |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-low"></a>**场景阈值下限** | 当前亮度与平均亮度之差达到此值时，开始减弱平滑。单位是 PQ 编码的百分点，不是普通 RGB 数值的百分比。 |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-high"></a>**场景阈值上限** | 亮度差超过此值时，基本跳过平滑，以便快速响应场景切换。 |
 | <a id="hdr-color-mapping-hdr-peak-detection-percentile"></a>**百分位** | 用哪个高亮度百分位代表场景峰值。100 使用测得的最亮像素；0 同样表示最大值，而不是“没有峰值”。 |
+| ![百分位 为 100、99 和 95：较低的值忽略最亮的点，因此其余部分更亮](images/peak-percentile-722x157.webp) | **百分位** 为 100、99 和 95：较低的值忽略最亮的点，因此其余部分更亮。 |
 | <a id="hdr-color-mapping-hdr-peak-detection-black-cutoff"></a>**黑色截止** | 平滑地排除低于极低 PQ 亮度的数值，避免接近全黑的区域和已编码的黑边影响结果。 |
 
 <a id="hdr-color-mapping-tone-mapping-knee"></a>
@@ -211,68 +186,33 @@
 
 膝点是曲线改变形状的位置。样条曲线和自适应的 ST 2094 曲线可以随场景移动它。如果丢失亮部细节，请先[对比各种曲线](#choosing-a-tone-mapping-function)。
 
-**膝点自适应**
-
-![使用样条曲线时的 膝点自适应 ：在此例中，越高，中间调越暗](images/curve-knee-adaptation-719x310.webp)
-
-使用样条曲线时的 **膝点自适应** ：在此例中，越高，中间调越暗。
-
-**膝点最小值**
-
-![在非常暗的场景中使用样条曲线时的 膝点最小值 ：在此例中，越高，中间调越亮](images/curve-knee-minimum-719x310.webp)
-
-在非常暗的场景中使用样条曲线时的 **膝点最小值** ：在此例中，越高，中间调越亮。
-
-**膝点默认值**
-
-![使用样条曲线时的 膝点默认值 ：它会移动曲线弯折的位置](images/curve-knee-default-719x310.webp)
-
-使用样条曲线时的 **膝点默认值** ：它会移动曲线弯折的位置。
-
-**BT.2390 膝点偏移**
-
-![BT.2390 膝点偏移 ：越高，压缩开始得越早，画面越暗](images/curve-knee-offset-719x310.webp)
-
-越高，压缩开始得越早，画面越暗。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="hdr-color-mapping-tone-mapping-knee-knee-adaptation"></a>**膝点自适应** | 数值越高，膝点附近的亮度越向目标范围靠拢；越低，越接近片源。 |
+| ![使用样条曲线时的 膝点自适应 ：在此例中，越高，中间调越暗](images/curve-knee-adaptation-719x310.webp) | 使用样条曲线时的 **膝点自适应** ：在此例中，越高，中间调越暗。 |
 | <a id="hdr-color-mapping-tone-mapping-knee-knee-minimum"></a>**膝点最小值** | 膝点的下限。提高此值，可防止它在暗场景中深入暗部。 |
+| ![在非常暗的场景中使用样条曲线时的 膝点最小值 ：在此例中，越高，中间调越亮](images/curve-knee-minimum-719x310.webp) | 在非常暗的场景中使用样条曲线时的 **膝点最小值** ：在此例中，越高，中间调越亮。 |
 | <a id="hdr-color-mapping-tone-mapping-knee-knee-maximum"></a>**膝点最大值** | 膝点的上限。降低此值，可防止它在亮场景中深入高光。 |
 | <a id="hdr-color-mapping-tone-mapping-knee-knee-default"></a>**膝点默认值** | 没有场景平均亮度时膝点的位置。数值越高，越靠近亮部。 |
+| ![使用样条曲线时的 膝点默认值 ：它会移动曲线弯折的位置](images/curve-knee-default-719x310.webp) | 使用样条曲线时的 **膝点默认值** ：它会移动曲线弯折的位置。 |
 | <a id="hdr-color-mapping-tone-mapping-knee-bt-2390-knee-offset"></a>**BT.2390 膝点偏移** | 仅用于 BT.2390。提高此值可从较低的亮度开始压缩。 |
+| ![BT.2390 膝点偏移 ：越高，压缩开始得越早，画面越暗](images/curve-knee-offset-719x310.webp) | 越高，压缩开始得越早，画面越暗。 |
 
 <a id="hdr-color-mapping-tone-mapping-constants"></a>
 
 ## 色调映射常量
-
-**Reinhard 对比度**
-
-![Reinhard 对比度 设为 0.1、0.5 和 0.9：越高越亮](images/reinhard-contrast-719x147.webp)
-
-**Reinhard 对比度** 设为 0.1、0.5 和 0.9：越高越亮。
-
-**线性曝光**
-
-![线性曝光 设为 0.5、1 和 2：越高越亮](images/linear-exposure-719x147.webp)
-
-**线性曝光** 设为 0.5、1 和 2：越高越亮。
-
-**样条对比度**
-
-![样条对比度 ：越高，曲线中段越陡，高光越亮](images/curve-spline-contrast-719x310.webp)
-
-越高，曲线中段越陡，高光越亮。
 
 | 设置 | 作用 |
 | --- | --- |
 | <a id="hdr-color-mapping-tone-mapping-constants-spline-slope-tuning"></a>**样条斜率调整** | 样条曲线根据场景改变斜率的强度。它改变曲线的形状，而不只是整体亮度。 |
 | <a id="hdr-color-mapping-tone-mapping-constants-spline-slope-offset"></a>**Spline 斜率偏移** | 样条斜率的基础量。它与样条斜率调整和场景统计共同作用，因此效果取决于画面内容。 |
 | <a id="hdr-color-mapping-tone-mapping-constants-spline-contrast"></a>**样条对比度** | 样条曲线在膝点附近的对比度。越高，曲线越陡、越接近削波：中间调对比度更多，暗部和高光细节更少。越低，压缩越柔和。 |
+| ![样条对比度 ：越高，曲线中段越陡，高光越亮](images/curve-spline-contrast-719x310.webp) | 越高，曲线中段越陡，高光越亮。 |
 | <a id="hdr-color-mapping-tone-mapping-constants-reinhard-contrast"></a>**Reinhard 对比度** | Reinhard 在显示器峰值附近的局部对比度。它改变这条曲线分配亮度的方式，而不是普通的对比度设置。 |
+| ![Reinhard 对比度 设为 0.1、0.5 和 0.9：越高越亮](images/reinhard-contrast-719x147.webp) | **Reinhard 对比度** 设为 0.1、0.5 和 0.9：越高越亮。 |
 | <a id="hdr-color-mapping-tone-mapping-constants-mobius-gamma-knee"></a>**Mobius / 伽马膝点** | Mobius 和伽马曲线开始压缩较亮范围的位置。 |
 | <a id="hdr-color-mapping-tone-mapping-constants-linear-exposure"></a>**线性曝光** | 线性和线性光的增益倍数。1 不变，2 加倍。 |
+| ![线性曝光 设为 0.5、1 和 2：越高越亮](images/linear-exposure-719x147.webp) | **线性曝光** 设为 0.5、1 和 2：越高越亮。 |
 
 <a id="hdr-color-mapping-contrast-recovery"></a>
 
@@ -297,29 +237,14 @@
 
 ## 色域映射常量
 
-**感知死区**
-
-![为 1 时颜色更浓，但花瓣纹路等细节更难看清](images/perceptual-deadzone-719x224.webp)
-
-为 1 时颜色更浓，但花瓣纹路等细节更难看清。
-
-**感知强度**
-
-![为 1 时细节仍然可见，但颜色变淡](images/perceptual-strength-719x224.webp)
-
-为 1 时细节仍然可见，但颜色变淡。
-
-**色度伽马**
-
-![为 4 时鲜艳的颜色更亮，但细节更难看清](images/colorimetric-gamma-719x224.webp)
-
-为 4 时鲜艳的颜色更亮，但细节更难看清。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="hdr-color-mapping-gamut-mapping-constants-perceptual-deadzone"></a>**感知死区** | 感知色域映射中的颜色保护区域。不需要大幅映射的颜色保持不变，更极端的颜色仍可被压缩。 |
+| ![为 1 时颜色更浓，但花瓣纹路等细节更难看清](images/perceptual-deadzone-719x224.webp) | 为 1 时颜色更浓，但花瓣纹路等细节更难看清。 |
 | <a id="hdr-color-mapping-gamut-mapping-constants-perceptual-strength"></a>**感知强度** | 感知映射中饱和度部分的强度。它改变色域压缩的平衡，而不是所有颜色的饱和度。 |
+| ![为 1 时细节仍然可见，但颜色变淡](images/perceptual-strength-719x224.webp) | 为 1 时细节仍然可见，但颜色变淡。 |
 | <a id="hdr-color-mapping-gamut-mapping-constants-colorimetric-gamma"></a>**色度伽马** | 调整色度截断时亮度与色度的关系。这是色域边界的专家参数，不是显示器的 EOTF，也不是色彩调整中的伽马。 |
+| ![为 4 时鲜艳的颜色更亮，但细节更难看清](images/colorimetric-gamma-719x224.webp) | 为 4 时鲜艳的颜色更亮，但细节更难看清。 |
 | <a id="hdr-color-mapping-gamut-mapping-constants-softclip-knee"></a>**软削波膝点** | 软削波或感知色域压缩从何处开始。它控制色域边界的过渡，与色调映射的膝点无关。 |
 | <a id="hdr-color-mapping-gamut-mapping-constants-softclip-desaturation"></a>**软削波去饱和** | 软削波在色域边界附近降低多少饱和度。极端颜色稍显平淡，但能更平滑地纳入范围。 |
 
@@ -341,16 +266,11 @@
 
 用这些图层检查映射。正常播放时请关闭。
 
-**可视化映射 LUT**
-
-![可视化映射 LUT 会在视频上显示此图形](images/mapping-graphic-720x405.webp)
-
-**可视化映射 LUT** 会在视频上显示此图形。弯曲的线表示亮度曲线，彩色形状表示色域。
-
 | 设置 | 作用 |
 | --- | --- |
 | <a id="hdr-color-mapping-mapping-visualization-force-tone-mapping-lut"></a>**强制色调映射 LUT** | **开启**时，简单的色调曲线也使用查找表 (LUT)。**关闭**时尽可能直接计算。用于对比两种方式。 |
 | <a id="hdr-color-mapping-mapping-visualization-visualize-mapping-lut"></a>**可视化映射 LUT** | **开启**时在画面上叠加亮度和颜色映射的图表。**关闭**时隐藏。 |
+| ![可视化映射 LUT 会在视频上显示此图形](images/mapping-graphic-720x405.webp) | **可视化映射 LUT** 会在视频上显示此图形。弯曲的线表示亮度曲线，彩色形状表示色域。 |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-left"></a>**可视化左边缘** | 设定可视化矩形的左边缘，使用归一化输出坐标。0 为屏幕该方向的起点，1 为终点。 |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-top"></a>**可视化上边缘** | 设定可视化矩形的上边缘，使用归一化输出坐标。0 为屏幕该方向的起点，1 为终点。 |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-right"></a>**可视化右边缘** | 设定可视化矩形的右边缘，使用归一化输出坐标。0 为屏幕该方向的起点，1 为终点。 |

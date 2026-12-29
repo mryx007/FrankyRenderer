@@ -34,41 +34,16 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 **Ctrl+J** shows the source gamma and, when available, the output gamma.
 
-**Display Gamut**
-
-![On a P3 screen without its own sRGB mode: with BT.709 the colors look too strong, with P3-D65 they are right](images/display-gamut-719x219.webp)
-
-On a P3 screen without its own sRGB mode: with **BT.709** the colors look too strong, with **P3-D65** they are right.
-
-**Color ranges compared**
-
-![The color ranges compared](images/gamut-triangles-629x415.webp)
-
-The color ranges compared. A larger triangle contains more colors.
-
-**Display Gamma**
-
-![The Display Gamma curves in the dark half: a higher number makes dark areas darker](images/gamma-curves-719x310.webp)
-
-The **Display Gamma** curves in the dark half: a higher number makes dark areas darker.
-
-**Share of BT.2020**
-
-![How much of BT.2020 the smaller color ranges cover](images/gamut-coverage-719x79.webp)
-
-How much of BT.2020 the smaller color ranges cover.
-
-**BT.1886 and screen contrast**
-
-![Calculated dark tones with BT.1886 for three screen contrasts: the lower the contrast, the more dark areas are brightened so that details stay visible](images/display-contrast-719x260.webp)
-
-Calculated dark tones with BT.1886 for three screen contrasts. The lower the contrast, the more dark areas are brightened. This keeps details visible.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="color-management-display-display-gamut"></a>**Display Gamut** | The colors your display shows. Not available while an ICC profile is used. **BT.709** (default) fits normal monitors and TVs in sRGB mode. **P3-D65 (Display P3)** fits wide-gamut monitors and TVs in their native mode, so colors do not look oversaturated. **BT.2020** is only for displays that really cover it. **DCI-P3 (DCI white)** is for cinema projectors; its white looks greenish on a monitor. **SMPTE C** and **EBU / PAL** are for old NTSC and PAL tube displays. |
+| ![On a P3 screen without its own sRGB mode: with BT.709 the colors look too strong, with P3-D65 they are right](images/display-gamut-719x219.webp) | On a P3 screen without its own sRGB mode: with **BT.709** the colors look too strong, with **P3-D65** they are right. |
+| ![The color ranges compared](images/gamut-triangles-629x415.webp) | The color ranges compared. A larger triangle contains more colors. |
+| ![How much of BT.2020 the smaller color ranges cover](images/gamut-coverage-719x79.webp) | How much of BT.2020 the smaller color ranges cover. |
 | <a id="color-management-display-display-gamma"></a>**Display Gamma** | How the display decodes the SDR signal. You can choose Auto, 1.80 to 2.80 or BT.1886. |
+| ![The Display Gamma curves in the dark half: a higher number makes dark areas darker](images/gamma-curves-719x310.webp) | The **Display Gamma** curves in the dark half: a higher number makes dark areas darker. |
 | <a id="color-management-display-display-contrast"></a>**Display Contrast** | Contrast ratio of the display for the BT.1886 curve. The black level affects the shape of that curve. |
+| ![Calculated dark tones with BT.1886 for three screen contrasts: the lower the contrast, the more dark areas are brightened so that details stay visible](images/display-contrast-719x260.webp) | Calculated dark tones with BT.1886 for three screen contrasts. The lower the contrast, the more dark areas are brightened. This keeps details visible. |
 | <a id="color-management-display-sdr-gamma-processing"></a>**SDR Gamma Processing** | Makes SDR look like the chosen gamma on the calibrated display. Off keeps the normal SDR processing. |
 | <a id="color-management-display-hdr-to-sdr-gamma-processing"></a>**HDR to SDR Gamma Processing** | The same for HDR on an SDR display: the tone mapped picture looks like the chosen gamma. **Off** leaves it as tone mapped, **Like SDR** follows SDR Gamma Processing. |
 
@@ -90,14 +65,11 @@ An ICC profile describes how the display reproduces color. If several active cor
 
 A 3D LUT maps input colors to new colors. With **LUT from Video Folder**, a file such as **Film.cube** matches **Film.mkv**.
 
-![Example of a 3D LUT that makes bright areas warmer](images/lut-719x219.webp)
-
-Example of a 3D LUT that makes bright areas warmer.
-
 | Setting | What it does |
 | --- | --- |
 | <a id="color-management-3d-lut-lut-file"></a>**LUT File** | An external .cube 3D LUT. It maps combinations of red, green and blue to new ones, for calibration or a certain look. |
 | <a id="color-management-3d-lut-enable-3d-lut"></a>**Enable 3D LUT** | **On** applies the 3D LUT at the stage set by LUT Type. **Off** skips it. |
+| ![Example of a 3D LUT that makes bright areas warmer](images/lut-719x219.webp) | Example of a 3D LUT that makes bright areas warmer. |
 | <a id="color-management-3d-lut-lut-from-video-folder"></a>**LUT from Video Folder** | **On** looks for a matching .cube file beside the video, then for a single one in the folder. With **Off** or no clear match, the chosen LUT file is used. **Enable 3D LUT** must be on. |
 | <a id="color-management-3d-lut-lut-type"></a>**LUT Type** | Where and in which RGB form the LUT is applied. Default (SDR Calibration) keeps FrankyRenderer’s normal output-calibration slot. |
 

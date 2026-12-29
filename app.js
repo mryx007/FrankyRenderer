@@ -1,5 +1,5 @@
-import { findResults, languageOf, loadPages, loadWiki, prefixes, readPage } from './search.js?v=10';
-import { renderMarkdown, resolveWikiLink } from './markdown.js?v=14';
+import { findResults, languageOf, loadPages, loadWiki, prefixes, readPage } from './search.js?v=11';
+import { renderMarkdown, resolveWikiLink } from './markdown.js?v=15';
 
 const translations = {
   de: {
@@ -228,7 +228,13 @@ function pictureList(table) {
   const list = element('div', '', 'entries');
   for (const row of table.tBodies[0].rows) {
     if (row.classList.contains('picture-row')) {
-      list.lastElementChild.append(...row.cells[0].childNodes);
+      const [picture, caption] = row.cells;
+      list.lastElementChild.append(...picture.childNodes);
+      if (caption) {
+        const note = element('p', '', 'entry-caption');
+        note.append(...caption.childNodes);
+        list.lastElementChild.append(note);
+      }
       continue;
     }
     const [name, text, use, load] = row.cells;

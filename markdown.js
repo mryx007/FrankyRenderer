@@ -1,5 +1,5 @@
 import MarkdownIt from './vendor/markdown-it-15.0.3.min.mjs';
-import { headingSlug, wikiUrl } from './search.js?v=10';
+import { headingSlug, wikiUrl } from './search.js?v=11';
 
 const markdown = new MarkdownIt({ html: true });
 const expectedTag = /<\/?(?:details|summary)>|<a id="([\p{L}\p{N}_-]+)">|<\/a>/gu;
@@ -41,16 +41,16 @@ markdown.core.ruler.push('picture_title', state => {
   }
 });
 
-// A table row holding only a picture shows it across the table, under the row above.
+// A table row starting with a picture belongs to the row above. Its second cell is the caption.
 markdown.core.ruler.push('picture_row', state => {
   const { tokens } = state;
   for (let index = tokens.length - 1; index >= 0; index--) {
     if (tokens[index].type !== 'tr_open') continue;
     const end = tokens.findIndex((token, at) => at > index && token.type === 'tr_close');
     const cells = tokens.slice(index, end).filter(token => token.type === 'inline');
-    if (cells.length < 2 || cells[0].children?.length !== 1 || cells[0].children[0].type !== 'image'
-      || cells.slice(1).some(cell => cell.content)) continue;
+    if (cells.length < 2 || cells[0].children?.length !== 1 || cells[0].children[0].type !== 'image') continue;
     tokens[index].attrSet('class', 'picture-row');
+    if (cells[1].content) continue;
     tokens[index + 1].attrSet('colspan', String(cells.length));
     tokens.splice(index + 4, end - index - 4);
   }

@@ -47,52 +47,23 @@ So viel vom Bild fehlt, wenn es einen 16:9-Bildschirm ausfüllt. Bei 1,85:1 merk
 
 ## Erkennung und Zoom
 
-**Schwarze Balken abschneiden**
-
-![Schwarze Balken abschneiden auf einem breiten 21:9-Bildschirm, bei einem Film mit Balken im Bild](images/crop-black-bars-719x224.webp)
-
-**Schwarze Balken abschneiden** auf einem breiten 21:9-Bildschirm, bei einem Film mit Balken im Bild. Links aus, rechts ein.
-
-**Zoommodus**
-
-![Zoommodus bei einem Breitbildfilm auf einem 16:9-Bildschirm](images/zoom-mode-719x224.webp)
-
-**Zoommodus** bei einem Breitbildfilm auf einem 16:9-Bildschirm. **Fit** (Einpassen) zeigt alles, **Fill** (Ausfüllen) schneidet die Seiten ab.
-
-**Eingebrannte Untertitel schützen**
-
-![Eingebrannte Untertitel schützen: Der Untertitel steht im schwarzen Balken des Videos](images/protect-subtitles-719x156.webp)
-
-Der Untertitel steht im schwarzen Balken des Videos. Bei **Off** (Aus) wird er mit dem Balken abgeschnitten, bei **On** (Ein) erscheint er im Bild.
-
-**Vertikale Bildposition**
-
-![Vertikale Bildposition bei einem Breitbildfilm auf einem 16:9-Bildschirm: oben, Mitte, unten](images/image-position-719x156.webp)
-
-**Vertikale Bildposition** bei einem Breitbildfilm auf einem 16:9-Bildschirm: oben, Mitte, unten.
-
-**Nur kleine Balken füllen**
-
-![Nur kleine Balken füllen: Die kleinen Balken eines 1,85:1-Films verschwinden](images/small-bars-719x156.webp)
-
-Die kleinen Balken eines 1,85:1-Films verschwinden. Die großen eines 2,39:1-Films bleiben.
-
-**Anamorphot-Linse**
-
-![Anamorphot-Linse: Der Beamer zeigt ein gestauchtes Bild (links), die Linse zieht es wieder auf normale Breite (rechts)](images/lens-719x224.webp)
-
-Der Beamer zeigt ein gestauchtes Bild (links), die Linse zieht es wieder auf normale Breite (rechts).
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>**Vertikale Bildposition** | Richtet das Bild oben oder unten aus. Mit „Eingebrannte Untertitel schützen“ bleiben Untertitel in den Balken sichtbar. |
+| ![Vertikale Bildposition bei einem Breitbildfilm auf einem 16:9-Bildschirm: oben, Mitte, unten](images/image-position-719x156.webp) | **Vertikale Bildposition** bei einem Breitbildfilm auf einem 16:9-Bildschirm: oben, Mitte, unten. |
 | <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>**Im Video enthaltene schwarze Balken erkennen** | **Ein** sucht nach Balken im Videobild. **Aus** sucht nicht. |
 | <a id="black-bars-zoom-detection-zoom-crop-black-bars"></a>**Schwarze Balken abschneiden** | **Ein** schneidet erkannte Balken ab. Dafür muss die Balkenerkennung an sein. **Aus** bestimmt nur den Bildbereich. |
+| ![Schwarze Balken abschneiden auf einem breiten 21:9-Bildschirm, bei einem Film mit Balken im Bild](images/crop-black-bars-719x224.webp) | **Schwarze Balken abschneiden** auf einem breiten 21:9-Bildschirm, bei einem Film mit Balken im Bild. Links aus, rechts ein. |
 | <a id="black-bars-zoom-detection-zoom-follow-changing-black-bars"></a><a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**Wechselnden schwarzen Balken folgen** | **Ein** schneidet neu zu, wenn während des Videos wieder Balken erscheinen, etwa in IMAX-Filmen oder Zwischensequenzen. **Aus (Standard)** macht den Ausschnitt nach dem Start nie wieder enger. |
+| ![Wechselnden schwarzen Balken folgen auf einem 21:9-Bildschirm: Bei Off (Aus) bleibt das Bild nach einer IMAX-Szene klein](images/changing-bars-719x275.webp) | **Wechselnden schwarzen Balken folgen** auf einem 21:9-Bildschirm: Bei **Off** (Aus) bleibt das Bild nach einer IMAX-Szene klein. Bei **On** (Ein) füllt es den Bildschirm wieder. |
 | <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**Eingebrannte Untertitel schützen** | **Ein** kann erkannte eingebrannte Untertitel aus ausgeblendeten Balken wieder anzeigen. **Aus** lässt sie ausgeblendet. |
+| ![Eingebrannte Untertitel schützen: Der Untertitel steht im schwarzen Balken des Videos](images/protect-subtitles-719x156.webp) | Der Untertitel steht im schwarzen Balken des Videos. Bei **Off** (Aus) wird er mit dem Balken abgeschnitten, bei **On** (Ein) erscheint er im Bild. |
 | <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**Zoommodus** | **Einpassen** zeigt das ganze Bild. **Ausfüllen** füllt die Ausgabefläche und kann Bildinhalte abschneiden. **Nur kleine Balken füllen** füllt nur, wenn höchstens etwa 5 % verloren gehen, sonst wirkt es wie **Einpassen**. Das Bild wird nie verzerrt. |
+| ![Zoommodus bei einem Breitbildfilm auf einem 16:9-Bildschirm](images/zoom-mode-719x224.webp) | **Zoommodus** bei einem Breitbildfilm auf einem 16:9-Bildschirm. **Fit** (Einpassen) zeigt alles, **Fill** (Ausfüllen) schneidet die Seiten ab. |
+| ![Nur kleine Balken füllen: Die kleinen Balken eines 1,85:1-Films verschwinden](images/small-bars-719x156.webp) | **Nur kleine Balken füllen:** Die kleinen Balken eines 1,85:1-Films verschwinden. Die großen eines 2,39:1-Films bleiben. |
 | <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**Schwarzschwelle** | Höher erkennt auch dunkelgraue Balken, kann aber dunkle Bildteile für Balken halten. |
 | <a id="black-bars-zoom-detection-zoom-anamorphic-lens"></a>**Anamorphot-Linse** | **Ein** staucht das Bild im Vollbild seitlich, damit es durch die Linse wieder richtig aussieht. Schwarze Balken werden dabei abgeschnitten, auch wenn **Schwarze Balken abschneiden** aus ist. Im Fenster bleibt das Bild normal. Ohne solche Linse ist **Aus (Standard)** richtig. |
+| ![Anamorphot-Linse: Der Beamer zeigt ein gestauchtes Bild (links), die Linse zieht es wieder auf normale Breite (rechts)](images/lens-719x224.webp) | Der Beamer zeigt ein gestauchtes Bild (links), die Linse zieht es wieder auf normale Breite (rechts). |
 | <a id="black-bars-zoom-detection-zoom-lens-factor"></a>**Linsenfaktor** | Wie stark die Linse das Bild verbreitert. Der Wert steht meist in den Daten der Linse, üblich ist 1,33. Sind Kreise auf der Leinwand zu breit, erhöhe ihn etwas. Sind sie zu schmal, senke ihn. |
 
 <a id="black-bars-zoom-detection-and-changing-aspect-ratios"></a>
@@ -102,12 +73,6 @@ Der Beamer zeigt ein gestauchtes Bild (links), die Linse zieht es wieder auf nor
 Die Erkennung misst die Balken im Video am Anfang und kann den Ausschnitt in den ersten 30 Sekunden noch korrigieren. Danach öffnet er sich nur noch, wenn mehr Bild erscheint. So lösen dunkle Szenen keine Sprünge aus. Mit **Wechselnden schwarzen Balken folgen** schneidet sie auch neu zu, wenn die Balken zurückkommen.
 
 Bei einem Breitbildfilm auf 16:9 behält **Einpassen** das ganze Bild. **Ausfüllen** kann links und rechts etwas abschneiden. Der Untertitelschutz kann erkannten Text am Bildschirmrand wieder einblenden. Separate Untertitelspuren laufen über den Player.
-
-**Wechselnden schwarzen Balken folgen**
-
-![Wechselnden schwarzen Balken folgen auf einem 21:9-Bildschirm: Bei Off (Aus) bleibt das Bild nach einer IMAX-Szene klein](images/changing-bars-719x275.webp)
-
-**Wechselnden schwarzen Balken folgen** auf einem 21:9-Bildschirm: Bei **Off** (Aus) bleibt das Bild nach einer IMAX-Szene klein. Bei **On** (Ein) füllt es den Bildschirm wieder.
 
 ---
 

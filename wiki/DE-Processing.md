@@ -35,77 +35,39 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 Bei sichtbaren Stufen im Himmel hilft Debanding. [Dithering](#processing-dithering) hilft bei Stufen durch die Ausgabe.
 
-**Debanding**
-
-![Dunkler Abendhimmel, hier aufgehellt, damit man die Stufen sieht](images/debanding-719x224.webp)
-
-Dunkler Abendhimmel, hier aufgehellt, damit man die Stufen sieht. Bei **On** (Ein) verschwinden sie.
-
-**Durchläufe**
-
-![Bei 1 bleiben Stufen, bei 2 sind sie schwach, bei 4 sind sie weg](images/deband-iterations-719x144.webp)
-
-Bei 1 bleiben Stufen, bei 2 sind sie schwach, bei 4 sind sie weg. Kontrast hier verstärkt.
-
-**Schwellenwert**
-
-![Bei 1 bleiben Stufen, bei 6 sind sie weicher, bei 12 sind sie weg](images/deband-threshold-719x144.webp)
-
-Bei 1 bleiben Stufen, bei 6 sind sie weicher, bei 12 sind sie weg. Kontrast hier verstärkt.
-
-**Radius**
-
-![2 ändert kaum etwas, 16 macht diese breiten Stufen weicher, 32 entfernt sie](images/deband-radius-719x144.webp)
-
-2 ändert kaum etwas, 16 macht diese breiten Stufen weicher, 32 entfernt sie. Kontrast hier verstärkt.
-
-**Körnung**
-
-![0 ist glatt, 16 fügt feines Rauschen hinzu, 40 deutlich sichtbares](images/deband-grain-719x144.webp)
-
-0 ist glatt, 16 fügt feines Rauschen hinzu, 40 deutlich sichtbares. Hier vergrößert und aufgehellt.
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="processing-debanding-debanding"></a>**Debanding** | **Ein** glättet sichtbare Stufen in Verläufen, etwa im Himmel. Zu hohe Stärke kann Texturen verwischen. **Aus** überspringt das. |
+| ![Dunkler Abendhimmel, hier aufgehellt, damit man die Stufen sieht](images/debanding-719x224.webp) | Dunkler Abendhimmel, hier aufgehellt, damit man die Stufen sieht. Bei **On** (Ein) verschwinden sie. |
 | <a id="processing-debanding-iterations"></a>**Durchläufe** | Mehr Durchläufe entfernen stärkere Farbabstufungen, können aber Details verlieren lassen. |
+| ![Bei 1 bleiben Stufen, bei 2 sind sie schwach, bei 4 sind sie weg](images/deband-iterations-719x144.webp) | Bei 1 bleiben Stufen, bei 2 sind sie schwach, bei 4 sind sie weg. Kontrast hier verstärkt. |
 | <a id="processing-debanding-threshold"></a>**Schwellenwert** | Höher glättet auch deutlichere Stufen. Zu hoch kann gewollte Farbgrenzen oder feine Texturen verwischen. |
+| ![Bei 1 bleiben Stufen, bei 6 sind sie weicher, bei 12 sind sie weg](images/deband-threshold-719x144.webp) | Bei 1 bleiben Stufen, bei 6 sind sie weicher, bei 12 sind sie weg. Kontrast hier verstärkt. |
 | <a id="processing-debanding-radius"></a>**Radius** | Höher bezieht weiter entfernte Bildpunkte ein. Das hilft bei breiten Stufen, kann aber feine Strukturen glätten. |
+| ![2 ändert kaum etwas, 16 macht diese breiten Stufen weicher, 32 entfernt sie](images/deband-radius-719x144.webp) | 2 ändert kaum etwas, 16 macht diese breiten Stufen weicher, 32 entfernt sie. Kontrast hier verstärkt. |
 | <a id="processing-debanding-grain"></a>**Körnung** | Fügt nach der Glättung leichtes Rauschen hinzu, das verbliebene Stufen kaschiert. Je höher, desto sichtbarer die Körnung. |
+| ![0 ist glatt, 16 fügt feines Rauschen hinzu, 40 deutlich sichtbares](images/deband-grain-719x144.webp) | 0 ist glatt, 16 fügt feines Rauschen hinzu, 40 deutlich sichtbares. Hier vergrößert und aufgehellt. |
 
 <a id="processing-adaptive-sharpen"></a>
 
 ## Adaptives Nachschärfen
 
-![Nahaufnahme eines leicht weichen Bildes](images/sharpening-719x308.webp)
-
-Nahaufnahme eines leicht weichen Bildes. **On** (Ein) hier mit Stärke 1.
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**Kanten und Details verstärken** | **Ein** macht Konturen und Details deutlicher. Zu hohe Stärke kann Rauschen und Säume betonen. **Aus** überspringt das. |
+| ![Nahaufnahme eines leicht weichen Bildes](images/sharpening-719x308.webp) | Nahaufnahme eines leicht weichen Bildes. **On** (Ein) hier mit Stärke 1. |
 | <a id="processing-adaptive-sharpen-strength"></a>**Stärke** | Stärke des adaptiven Nachschärfens. 0 deaktiviert den Schärfungseffekt. |
 
 <a id="processing-deinterlacing"></a>
 
 ## Deinterlacing
 
-**Algorithmus**
-
-![Schrift und feine Zweige während eines Kameraschwenks](images/deinterlacing-719x268.webp)
-
-Schrift und feine Zweige während eines Kameraschwenks. Bei **Off** (Aus) siehst du Kanten wie bei einem Kamm. **Bwdif** hält die feinen Zweige ganz, bei **Yadif** bekommen sie Lücken.
-
-**Halbbildreihenfolge**
-
-![Ein Auto fährt nach rechts](images/field-order-719x239.webp)
-
-Ein Auto fährt nach rechts. Bei falscher **Halbbildreihenfolge** springt es immer wieder zurück.
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="processing-deinterlacing-algorithm"></a>**Algorithmus** | Bwdif und Yadif bauen aus Halbbildern vollständige Bilder. Probier Bwdif zuerst, wenn bei alten TV-Aufnahmen Kammkanten auftreten. Aus lässt die Halbbilder unverarbeitet. |
+| ![Schrift und feine Zweige während eines Kameraschwenks](images/deinterlacing-719x268.webp) | Schrift und feine Zweige während eines Kameraschwenks. Bei **Off** (Aus) siehst du Kanten wie bei einem Kamm. **Bwdif** hält die feinen Zweige ganz, bei **Yadif** bekommen sie Lücken. |
 | <a id="processing-deinterlacing-field-order"></a>**Halbbildreihenfolge** | Welches Halbbild zuerst kommt. Empfohlen ist **Automatisch (Quellkennzeichnungen)**: Es liest die Kennzeichnung der Quelle und prüft sie am Bild. Strg+J zeigt **(detected)**, wenn das Bild entschieden hat. **Oberes Halbbild zuerst** und **Unteres Halbbild zuerst** erzwingen eine Reihenfolge. Nur nötig, wenn Bewegungen mit Automatisch weiter vor und zurück springen. |
+| ![Ein Auto fährt nach rechts](images/field-order-719x239.webp) | Ein Auto fährt nach rechts. Bei falscher **Halbbildreihenfolge** springt es immer wieder zurück. |
 
 <a id="processing-dithering"></a>
 
@@ -113,13 +75,10 @@ Ein Auto fährt nach rechts. Bei falscher **Halbbildreihenfolge** springt es imm
 
 Dithering versteckt die Rundungsstufen der Ausgabe mit feinem Rauschen. Es ändert nur die letzte Ausgabestufe (1/255 bei 8 Bit), der Effekt ist also klein. Sichtbar ist er vor allem in glatten, dunklen Verläufen wie einem Nachthimmel.
 
-![Dunkler Nachthimmel, hier stark aufgehellt, damit man die Stufen sieht](images/dithering-719x184.webp)
-
-Dunkler Nachthimmel, hier stark aufgehellt, damit man die Stufen sieht. Mit **Blue Noise** (Blaues Rauschen) verschwinden sie.
-
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="processing-dithering-algorithm"></a>**Algorithmus** | Bestimmt, wie Rundungsstufen versteckt werden. Empfohlen ist **Blaues Rauschen**. Siehe [Welches Dithering soll ich wählen?](#choosing-dithering) |
+| ![Dunkler Nachthimmel, hier stark aufgehellt, damit man die Stufen sieht](images/dithering-719x184.webp) | Dunkler Nachthimmel, hier stark aufgehellt, damit man die Stufen sieht. Mit **Blue Noise** (Blaues Rauschen) verschwinden sie. |
 | <a id="processing-dithering-change-dither-for-every-frame"></a>**Dithermuster bei jedem Bild ändern** | **Ein** wechselt das Muster bei jedem Bild. Das kaschiert ein festes Raster, kann aber flimmern. **Aus** lässt das Muster fest. Verfügbar bei blauem Rauschen, geordnetem und zufälligem Dithering. |
 
 <a id="choosing-dithering"></a>
