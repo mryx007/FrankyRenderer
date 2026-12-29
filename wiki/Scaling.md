@@ -7,10 +7,11 @@ Filters for image size, color edges and motion.
 **On this page**
 
 - [What do I use when?](#scaling-filters)
-- [Upscaling](#scaling-filters-image-upscaler)
-- [Downscaling](#scaling-filters-image-downscaler)
-- [Color](#scaling-filters-plane-upscaler-chroma-alpha)
-- [Motion](#scaling-filters-frame-mixer)
+- [Upscaling (Image Upscaler)](#scaling-filters-image-upscaler)
+- [Downscaling (Image Downscaler)](#scaling-filters-image-downscaler)
+- [Enlarging color (Plane Upscaler)](#scaling-filters-plane-upscaler-chroma-alpha)
+- [Shrinking color (Plane Downscaler)](#scaling-filters-plane-downscaler-chroma-alpha)
+- [Motion (Frame Mixer)](#scaling-filters-frame-mixer)
 - [Other settings](#scaling-other-settings)
 - [RTX Video Super Resolution](#scaling-rtx-video-super-resolution)
 - [For advanced users: build your own filter](#custom-filters)
@@ -34,7 +35,7 @@ Not sure? Press **Ctrl+J** while the video plays. The **Image** row shows **Upsc
 
 <a id="scaling-filters-image-upscaler"></a>
 
-## Upscaling
+## Upscaling (Image Upscaler)
 
 **Setting:** Image Upscaler. It works when the picture gets **bigger**, for example a 1080p movie in fullscreen on a 4K TV.
 
@@ -58,7 +59,7 @@ Not sure? Press **Ctrl+J** while the video plays. The **Image** row shows **Upsc
 
 <a id="scaling-filters-image-downscaler"></a>
 
-## Downscaling
+## Downscaling (Image Downscaler)
 
 **Setting:** Image Downscaler. It works when the picture gets **smaller**, for example a 4K movie on a 1080p monitor or any movie in a small window.
 
@@ -78,9 +79,9 @@ Not sure? Press **Ctrl+J** while the video plays. The **Image** row shows **Upsc
 
 <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>
 
-## Color
+## Enlarging color (Plane Upscaler)
 
-**Setting:** Plane Upscaler (Chroma / Alpha). Most videos store color at a lower resolution than brightness. This filter enlarges it. You notice it most at the edges of red or blue lettering, and even there the difference is small.
+**Setting:** Plane Upscaler (Chroma / Alpha). **Chroma** means color. A video stores brightness and color separately, as two planes. Most videos store color at a lower resolution than brightness. This filter enlarges it. You notice it most at the edges of red or blue lettering, and even there the difference is small.
 
 **Use ewa_lanczos.** On a weak graphics card use **bilinear**.
 
@@ -95,11 +96,15 @@ If Ctrl+J shows **skipped (done by shader)** in the **Chroma** row, a shader doe
 
 <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>
 
-**Plane Downscaler (Chroma / Alpha):** leave it on **auto**. Ordinary movies almost never need it.
+## Shrinking color (Plane Downscaler)
+
+**Setting:** Plane Downscaler (Chroma / Alpha). It only works when color has to be made smaller.
+
+**Leave it on auto.** Ordinary movies almost never need it.
 
 <a id="scaling-filters-frame-mixer"></a>
 
-## Motion
+## Motion (Frame Mixer)
 
 **Setting:** Frame Mixer. It only works with **Enable Smooth Motion** set to **On**. It helps when a 24 fps movie judders on a 60 Hz TV.
 

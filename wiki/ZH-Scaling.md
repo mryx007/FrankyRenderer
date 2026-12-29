@@ -7,10 +7,11 @@
 **本页内容**
 
 - [什么情况用什么？](#scaling-filters)
-- [放大](#scaling-filters-image-upscaler)
-- [缩小](#scaling-filters-image-downscaler)
-- [颜色](#scaling-filters-plane-upscaler-chroma-alpha)
-- [运动](#scaling-filters-frame-mixer)
+- [放大（图像放大器）](#scaling-filters-image-upscaler)
+- [缩小（图像缩小器）](#scaling-filters-image-downscaler)
+- [放大颜色（平面放大器）](#scaling-filters-plane-upscaler-chroma-alpha)
+- [缩小颜色（平面缩小器）](#scaling-filters-plane-downscaler-chroma-alpha)
+- [运动（帧混合器）](#scaling-filters-frame-mixer)
 - [其他设置](#scaling-other-settings)
 - [RTX 视频超分辨率](#scaling-rtx-video-super-resolution)
 - [高级用户：构建自己的滤镜](#custom-filters)
@@ -34,7 +35,7 @@
 
 <a id="scaling-filters-image-upscaler"></a>
 
-## 放大
+## 放大（图像放大器）
 
 **设置：** 图像放大器。画面**变大**时起作用，例如在 4K 电视上全屏播放 1080p 电影。
 
@@ -58,7 +59,7 @@
 
 <a id="scaling-filters-image-downscaler"></a>
 
-## 缩小
+## 缩小（图像缩小器）
 
 **设置：** 图像缩小器。画面**变小**时起作用，例如在 1080p 显示器上看 4K 电影，或在小窗口中播放任何电影。
 
@@ -78,9 +79,9 @@
 
 <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>
 
-## 颜色
+## 放大颜色（平面放大器）
 
-**设置：** 平面放大器 (色度 / Alpha)。大多数视频的颜色分辨率低于亮度，此滤镜负责将颜色放大。红色或蓝色文字的边缘最容易看出，但差别也很小。
+**设置：** 平面放大器 (色度 / Alpha)。**色度**就是颜色。视频将亮度和颜色分开存储，即两个平面。大多数视频的颜色分辨率低于亮度，此滤镜负责将颜色放大。红色或蓝色文字的边缘最容易看出，但差别也很小。
 
 **使用 ewa_lanczos。** 显卡较弱时使用 **bilinear** 。
 
@@ -95,11 +96,15 @@
 
 <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>
 
-**平面缩小器 (色度 / Alpha)：** 保持 **auto** 。普通电影几乎用不到。
+## 缩小颜色（平面缩小器）
+
+**设置：** 平面缩小器 (色度 / Alpha)。仅在需要缩小颜色时起作用。
+
+**保持 auto。** 普通电影几乎用不到。
 
 <a id="scaling-filters-frame-mixer"></a>
 
-## 运动
+## 运动（帧混合器）
 
 **设置：** 帧混合器。仅在**启用平滑运动**设为**开启**时起作用。当 24 fps 的电影在 60 Hz 电视上抖动时有帮助。
 

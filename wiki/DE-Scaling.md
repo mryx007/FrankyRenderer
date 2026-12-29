@@ -7,10 +7,11 @@ Filter für Bildgröße, Farbkanten und Bewegung.
 **Auf dieser Seite**
 
 - [Was nehme ich wann?](#scaling-filters)
-- [Upscaling](#scaling-filters-image-upscaler)
-- [Downscaling](#scaling-filters-image-downscaler)
-- [Farbe](#scaling-filters-plane-upscaler-chroma-alpha)
-- [Bewegung](#scaling-filters-frame-mixer)
+- [Upscaling (Image Upscaler)](#scaling-filters-image-upscaler)
+- [Downscaling (Image Downscaler)](#scaling-filters-image-downscaler)
+- [Farbe vergrößern (Plane Upscaler)](#scaling-filters-plane-upscaler-chroma-alpha)
+- [Farbe verkleinern (Plane Downscaler)](#scaling-filters-plane-downscaler-chroma-alpha)
+- [Bewegung (Frame Mixer)](#scaling-filters-frame-mixer)
 - [Weitere Einstellungen](#scaling-other-settings)
 - [RTX Video Super Resolution](#scaling-rtx-video-super-resolution)
 - [Für Fortgeschrittene: eigenen Filter bauen](#custom-filters)
@@ -34,7 +35,7 @@ Nicht sicher? Drücke beim Abspielen **Strg+J**. In der Zeile **Image** steht **
 
 <a id="scaling-filters-image-upscaler"></a>
 
-## Upscaling
+## Upscaling (Image Upscaler)
 
 **Einstellung:** Bild-Hochskalierer (Image Upscaler). Er arbeitet, wenn das Bild **größer** wird, zum Beispiel bei einem 1080p-Film im Vollbild auf einem 4K-Fernseher.
 
@@ -58,7 +59,7 @@ Nicht sicher? Drücke beim Abspielen **Strg+J**. In der Zeile **Image** steht **
 
 <a id="scaling-filters-image-downscaler"></a>
 
-## Downscaling
+## Downscaling (Image Downscaler)
 
 **Einstellung:** Verkleinerung des Bildes (Image Downscaler). Sie arbeitet, wenn das Bild **kleiner** wird, zum Beispiel bei einem 4K-Film auf einem 1080p-Monitor oder bei jedem Film in einem kleinen Fenster.
 
@@ -78,9 +79,9 @@ Nicht sicher? Drücke beim Abspielen **Strg+J**. In der Zeile **Image** steht **
 
 <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>
 
-## Farbe
+## Farbe vergrößern (Plane Upscaler)
 
-**Einstellung:** Hochskalierung der Ebenen (Plane Upscaler). Die meisten Videos speichern Farbe gröber als Helligkeit. Dieser Filter rechnet sie wieder hoch. Am ehesten siehst du es am Rand roter oder blauer Schrift, und selbst da ist der Unterschied klein.
+**Einstellung:** Hochskalierung der Ebenen (Plane Upscaler). **Chroma** heißt Farbe. Ein Video speichert Helligkeit und Farbe getrennt, als zwei Ebenen. Die meisten Videos speichern Farbe gröber als Helligkeit. Dieser Filter rechnet sie wieder hoch. Am ehesten siehst du es am Rand roter oder blauer Schrift, und selbst da ist der Unterschied klein.
 
 **Nimm ewa_lanczos.** Bei schwacher Grafikkarte nimm **bilinear**.
 
@@ -95,11 +96,15 @@ Steht bei Strg+J in der Zeile **Chroma** der Text **skipped (done by shader)**, 
 
 <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>
 
-**Verkleinerung der Ebenen (Plane Downscaler):** Lass sie auf **auto**. Normale Filme brauchen sie fast nie.
+## Farbe verkleinern (Plane Downscaler)
+
+**Einstellung:** Verkleinerung der Ebenen (Plane Downscaler). Sie arbeitet nur, wenn die Farbe kleiner gerechnet werden muss.
+
+**Lass sie auf auto.** Normale Filme brauchen sie fast nie.
 
 <a id="scaling-filters-frame-mixer"></a>
 
-## Bewegung
+## Bewegung (Frame Mixer)
 
 **Einstellung:** Bildmischer (Frame Mixer). Er arbeitet nur, wenn **Smooth Motion aktivieren** auf **Ein** steht. Das hilft, wenn ein Film mit 24 Bildern pro Sekunde auf einem 60-Hz-Fernseher ruckelt.
 
