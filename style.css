@@ -1,7 +1,7 @@
 :root {
   color-scheme: light dark;
   --bg: light-dark(#e9e7ee, #17171b);
-  --surface: light-dark(#f6f5f9, #202026);
+  --surface: light-dark(#efedf4, #201e27);
   --subtle: light-dark(#dfdce7, #28282f);
   --text: light-dark(#25252d, #eeeef2);
   --muted: light-dark(#575563, #aeacb8);
@@ -186,7 +186,7 @@ article code { overflow-wrap: anywhere; background: var(--subtle); border-radius
 article pre { overflow: auto; background: var(--subtle); border-radius: .56rem; padding: .7rem; }
 article pre code { background: none; padding: 0; }
 article a { overflow-wrap: anywhere; }
-article details { padding: .52rem .72rem; margin: .4rem 0; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
+article details { padding: .52rem .72rem; margin: .4rem 0; border: 1px solid light-dark(#c9c2d8, #3d394a); border-radius: .5rem; background: var(--surface); }
 article summary { font-weight: 650; cursor: pointer; }
 article details[open] summary { color: var(--accent-strong); }
 .table-wrap { overflow-x: auto; margin: .85rem 0 1.15rem; border: 1px solid light-dark(#c9c2d8, #3d394a); border-radius: .58rem; background: light-dark(#efedf4, #201e27); }
