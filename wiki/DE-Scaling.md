@@ -328,112 +328,36 @@ Die Kurven einiger Fensterfunktionen. Je schneller eine Kurve fällt, desto weni
 | **blackman, kaiser, bohman** | Weniger Ringing, etwas weicher. |
 | **welch, cosine** | Schärfer, mit mehr Ringing. |
 
-<a id="scaling-custom-image-upscaler"></a>
+<a id="custom-filter-settings"></a>
 
-### Custom: Image Upscaler (Hochskalierung des Bildes)
+### Einstellungen für eigene Filter
+
+Oben auf der Menüseite wählst du bei **Anwendungsbereich des benutzerdefinierten Filters**, wofür dein Filter gilt. Die Einstellungen darunter sind für alle fünf gleich.
+
+- <a id="scaling-custom-image-upscaler"></a>**Bild-Hochskalierer**: wenn das Bild größer wird.
+- <a id="scaling-custom-image-downscaler"></a>**Verkleinerung des Bildes**: wenn das Bild kleiner wird.
+- <a id="scaling-custom-plane-upscaler-chroma-alpha"></a>**Hochskalierung der Ebenen (Chroma / Alpha)**: wenn die Farbe vergrößert wird.
+- <a id="scaling-custom-plane-downscaler-chroma-alpha"></a>**Verkleinerung der Ebenen (Chroma / Alpha)**: wenn die Farbe verkleinert wird.
+- <a id="scaling-custom-frame-mixer"></a>**Bildmischer**: wenn Bilder für flüssige Bewegung gemischt werden.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | **Ein** lässt dich den Ausgangsfilter anpassen. **Aus** nutzt ihn unverändert. |
-| <a id="scaling-custom-image-upscaler-starting-filter"></a>**Ausgangsfilter** | Vorlage für deinen Filter. Ihre Werte gelten, bis du einen Parameter änderst. |
-| <a id="scaling-custom-image-upscaler-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt die des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
-| <a id="scaling-custom-image-upscaler-window"></a>**Fensterfunktion** | Fensterfunktion für den Filterkern. Automatisch übernimmt sie, Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
-| <a id="scaling-custom-image-upscaler-radius"></a>**Radius** | Reichweite des Filterkerns, nur bei Kernen mit veränderlicher Größe. Größer tastet mehr Pixel ab. |
+| <a id="scaling-custom-image-upscaler-enable-custom-settings"></a><a id="scaling-custom-image-downscaler-enable-custom-settings"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a><a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | **Ein** lässt dich den Ausgangsfilter anpassen. **Aus** nutzt ihn unverändert. |
+| <a id="scaling-custom-image-upscaler-starting-filter"></a><a id="scaling-custom-image-downscaler-starting-filter"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a><a id="scaling-custom-frame-mixer-starting-filter"></a>**Ausgangsfilter** | Vorlage für deinen Filter. Ihre Werte gelten, bis du einen Parameter änderst. Beim **Bildmischer** ist es eine Vorlage zum Mischen von Bildern. |
+| <a id="scaling-custom-image-upscaler-kernel"></a><a id="scaling-custom-image-downscaler-kernel"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a><a id="scaling-custom-frame-mixer-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt die des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
+| <a id="scaling-custom-image-upscaler-window"></a><a id="scaling-custom-image-downscaler-window"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a><a id="scaling-custom-frame-mixer-window"></a>**Fensterfunktion** | Fensterfunktion für den Filterkern. Automatisch übernimmt sie, Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
+| <a id="scaling-custom-image-upscaler-radius"></a><a id="scaling-custom-image-downscaler-radius"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a><a id="scaling-custom-frame-mixer-radius"></a>**Radius** | Reichweite des Filterkerns, nur bei Kernen mit veränderlicher Größe. Größer tastet mehr Pixel ab. |
 | ![Radius 2, 3 und 8 mit dem Filterkern sinc: Je größer, desto mehr Ränder entstehen an Kanten](images/custom-radius-719x174.webp) | **Radius** 2, 3 und 8 mit dem Filterkern sinc: Je größer, desto mehr Ränder entstehen an Kanten. |
-| <a id="scaling-custom-image-upscaler-clamp"></a>**Begrenzung** | Unterdrückt negative Filtergewichte und damit Ringing. Höher wird weicher. |
-| <a id="scaling-custom-image-upscaler-blur"></a>**Unschärfe** | Multiplikator für die Filterbreite. Unter 1 schärfer, über 1 weicher, 0 ist der Standard des Filters. |
+| <a id="scaling-custom-image-upscaler-clamp"></a><a id="scaling-custom-image-downscaler-clamp"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-clamp"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-clamp"></a><a id="scaling-custom-frame-mixer-clamp"></a>**Begrenzung** | Unterdrückt negative Filtergewichte und damit Ringing. Höher wird weicher. |
+| <a id="scaling-custom-image-upscaler-blur"></a><a id="scaling-custom-image-downscaler-blur"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-blur"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-blur"></a><a id="scaling-custom-frame-mixer-blur"></a>**Unschärfe** | Multiplikator für die Filterbreite. Unter 1 schärfer, über 1 weicher, 0 ist der Standard des Filters. |
 | ![Unschärfe 0,8, 1,0 und 1,4: niedriger ist schärfer, höher ist weicher](images/custom-blur-719x174.webp) | **Unschärfe** 0,8, 1,0 und 1,4: niedriger ist schärfer, höher ist weicher. |
-| <a id="scaling-custom-image-upscaler-taper"></a>**Abflachung** | Flacht das Zentrum des Filterkerns ab. |
-| <a id="scaling-custom-image-upscaler-anti-ringing"></a>**Unterdrückung von Ringing** | Unterdrückt Überschwinger bei diesem Filter. 0 übernimmt die globale Stärke. |
-| <a id="scaling-custom-image-upscaler-kernel-parameter-1"></a>**Filterkernparameter 1** | Erster Parameter des Filterkerns, falls er einen hat. |
-| <a id="scaling-custom-image-upscaler-kernel-parameter-2"></a>**Filterkernparameter 2** | Zweiter Parameter des Filterkerns, falls er einen hat. |
-| <a id="scaling-custom-image-upscaler-window-parameter-1"></a>**Fensterparameter 1** | Erster Parameter der Fensterfunktion, falls sie einen hat. |
-| <a id="scaling-custom-image-upscaler-window-parameter-2"></a>**Fensterparameter 2** | Zweiter Parameter der Fensterfunktion, falls sie einen hat. |
-| <a id="scaling-custom-image-upscaler-polar-ewa"></a>**Polar (EWA)** | **Ein** gewichtet Nachbarpixel in beiden Richtungen gemeinsam (EWA). **Aus** filtert waagerecht und senkrecht getrennt. **Ausgangsfilter übernehmen** folgt der Vorlage. |
-
-<a id="scaling-custom-image-downscaler"></a>
-
-### Custom: Image Downscaler (Verkleinerung des Bildes)
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="scaling-custom-image-downscaler-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | **Ein** lässt dich den Ausgangsfilter anpassen. **Aus** nutzt ihn unverändert. |
-| <a id="scaling-custom-image-downscaler-starting-filter"></a>**Ausgangsfilter** | Vorlage für deinen Filter. Ihre Werte gelten, bis du einen Parameter änderst. |
-| <a id="scaling-custom-image-downscaler-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt die des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
-| <a id="scaling-custom-image-downscaler-window"></a>**Fensterfunktion** | Fensterfunktion für den Filterkern. Automatisch übernimmt sie, Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
-| <a id="scaling-custom-image-downscaler-radius"></a>**Radius** | Reichweite des Filterkerns, nur bei Kernen mit veränderlicher Größe. Größer tastet mehr Pixel ab. |
-| <a id="scaling-custom-image-downscaler-clamp"></a>**Begrenzung** | Unterdrückt negative Filtergewichte und damit Ringing. Höher wird weicher. |
-| <a id="scaling-custom-image-downscaler-blur"></a>**Unschärfe** | Multiplikator für die Filterbreite. Unter 1 schärfer, über 1 weicher, 0 ist der Standard des Filters. |
-| <a id="scaling-custom-image-downscaler-taper"></a>**Abflachung** | Flacht das Zentrum des Filterkerns ab. |
-| <a id="scaling-custom-image-downscaler-anti-ringing"></a>**Unterdrückung von Ringing** | Unterdrückt Überschwinger bei diesem Filter. 0 übernimmt die globale Stärke. |
-| <a id="scaling-custom-image-downscaler-kernel-parameter-1"></a>**Filterkernparameter 1** | Erster Parameter des Filterkerns, falls er einen hat. |
-| <a id="scaling-custom-image-downscaler-kernel-parameter-2"></a>**Filterkernparameter 2** | Zweiter Parameter des Filterkerns, falls er einen hat. |
-| <a id="scaling-custom-image-downscaler-window-parameter-1"></a>**Fensterparameter 1** | Erster Parameter der Fensterfunktion, falls sie einen hat. |
-| <a id="scaling-custom-image-downscaler-window-parameter-2"></a>**Fensterparameter 2** | Zweiter Parameter der Fensterfunktion, falls sie einen hat. |
-| <a id="scaling-custom-image-downscaler-polar-ewa"></a>**Polar (EWA)** | **Ein** gewichtet Nachbarpixel in beiden Richtungen gemeinsam (EWA). **Aus** filtert waagerecht und senkrecht getrennt. **Ausgangsfilter übernehmen** folgt der Vorlage. |
-
-<a id="scaling-custom-plane-upscaler-chroma-alpha"></a>
-
-### Custom: Plane Upscaler (Hochskalierung der Ebenen)
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | **Ein** lässt dich den Ausgangsfilter anpassen. **Aus** nutzt ihn unverändert. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a>**Ausgangsfilter** | Vorlage für deinen Filter. Ihre Werte gelten, bis du einen Parameter änderst. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt die des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>**Fensterfunktion** | Fensterfunktion für den Filterkern. Automatisch übernimmt sie, Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a>**Radius** | Reichweite des Filterkerns, nur bei Kernen mit veränderlicher Größe. Größer tastet mehr Pixel ab. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-clamp"></a>**Begrenzung** | Unterdrückt negative Filtergewichte und damit Ringing. Höher wird weicher. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-blur"></a>**Unschärfe** | Multiplikator für die Filterbreite. Unter 1 schärfer, über 1 weicher, 0 ist der Standard des Filters. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-taper"></a>**Abflachung** | Flacht das Zentrum des Filterkerns ab. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-anti-ringing"></a>**Unterdrückung von Ringing** | Unterdrückt Überschwinger bei diesem Filter. 0 übernimmt die globale Stärke. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-1"></a>**Filterkernparameter 1** | Erster Parameter des Filterkerns, falls er einen hat. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-2"></a>**Filterkernparameter 2** | Zweiter Parameter des Filterkerns, falls er einen hat. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a>**Fensterparameter 1** | Erster Parameter der Fensterfunktion, falls sie einen hat. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-2"></a>**Fensterparameter 2** | Zweiter Parameter der Fensterfunktion, falls sie einen hat. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | **Ein** gewichtet Nachbarpixel in beiden Richtungen gemeinsam (EWA). **Aus** filtert waagerecht und senkrecht getrennt. **Ausgangsfilter übernehmen** folgt der Vorlage. |
-
-<a id="scaling-custom-plane-downscaler-chroma-alpha"></a>
-
-### Custom: Plane Downscaler (Verkleinerung der Ebenen)
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | **Ein** lässt dich den Ausgangsfilter anpassen. **Aus** nutzt ihn unverändert. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a>**Ausgangsfilter** | Vorlage für deinen Filter. Ihre Werte gelten, bis du einen Parameter änderst. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt die des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>**Fensterfunktion** | Fensterfunktion für den Filterkern. Automatisch übernimmt sie, Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a>**Radius** | Reichweite des Filterkerns, nur bei Kernen mit veränderlicher Größe. Größer tastet mehr Pixel ab. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-clamp"></a>**Begrenzung** | Unterdrückt negative Filtergewichte und damit Ringing. Höher wird weicher. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-blur"></a>**Unschärfe** | Multiplikator für die Filterbreite. Unter 1 schärfer, über 1 weicher, 0 ist der Standard des Filters. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-taper"></a>**Abflachung** | Flacht das Zentrum des Filterkerns ab. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-anti-ringing"></a>**Unterdrückung von Ringing** | Unterdrückt Überschwinger bei diesem Filter. 0 übernimmt die globale Stärke. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-1"></a>**Filterkernparameter 1** | Erster Parameter des Filterkerns, falls er einen hat. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-2"></a>**Filterkernparameter 2** | Zweiter Parameter des Filterkerns, falls er einen hat. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a>**Fensterparameter 1** | Erster Parameter der Fensterfunktion, falls sie einen hat. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-2"></a>**Fensterparameter 2** | Zweiter Parameter der Fensterfunktion, falls sie einen hat. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | **Ein** gewichtet Nachbarpixel in beiden Richtungen gemeinsam (EWA). **Aus** filtert waagerecht und senkrecht getrennt. **Ausgangsfilter übernehmen** folgt der Vorlage. |
-
-<a id="scaling-custom-frame-mixer"></a>
-
-### Custom: Frame Mixer (Bildmischer)
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | **Ein** lässt dich den Ausgangsfilter anpassen. **Aus** nutzt ihn unverändert. |
-| <a id="scaling-custom-frame-mixer-starting-filter"></a>**Ausgangsfilter** | Vorlage für deinen Filter. Ihre Werte gelten, bis du einen Parameter änderst. |
-| <a id="scaling-custom-frame-mixer-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt die des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
-| <a id="scaling-custom-frame-mixer-window"></a>**Fensterfunktion** | Fensterfunktion für den Filterkern. Automatisch übernimmt sie, Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
-| <a id="scaling-custom-frame-mixer-radius"></a>**Radius** | Reichweite des Filterkerns, nur bei Kernen mit veränderlicher Größe. Größer tastet mehr Pixel ab. |
-| <a id="scaling-custom-frame-mixer-clamp"></a>**Begrenzung** | Unterdrückt negative Filtergewichte und damit Ringing. Höher wird weicher. |
-| <a id="scaling-custom-frame-mixer-blur"></a>**Unschärfe** | Multiplikator für die Filterbreite. Unter 1 schärfer, über 1 weicher, 0 ist der Standard des Filters. |
-| <a id="scaling-custom-frame-mixer-taper"></a>**Abflachung** | Flacht das Zentrum des Filterkerns ab. |
-| <a id="scaling-custom-frame-mixer-anti-ringing"></a>**Unterdrückung von Ringing** | Unterdrückt Überschwinger bei diesem Filter. 0 übernimmt die globale Stärke. |
-| <a id="scaling-custom-frame-mixer-kernel-parameter-1"></a>**Filterkernparameter 1** | Erster Parameter des Filterkerns, falls er einen hat. |
-| <a id="scaling-custom-frame-mixer-kernel-parameter-2"></a>**Filterkernparameter 2** | Zweiter Parameter des Filterkerns, falls er einen hat. |
-| <a id="scaling-custom-frame-mixer-window-parameter-1"></a>**Fensterparameter 1** | Erster Parameter der Fensterfunktion, falls sie einen hat. |
-| <a id="scaling-custom-frame-mixer-window-parameter-2"></a>**Fensterparameter 2** | Zweiter Parameter der Fensterfunktion, falls sie einen hat. |
-| <a id="scaling-custom-frame-mixer-polar-ewa"></a>**Polar (EWA)** | Beim Bildmischer ausgegraut. Er bleibt eindimensional und mischt Bilder über die Zeit. |
+| <a id="scaling-custom-image-upscaler-taper"></a><a id="scaling-custom-image-downscaler-taper"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-taper"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-taper"></a><a id="scaling-custom-frame-mixer-taper"></a>**Abflachung** | Flacht das Zentrum des Filterkerns ab. |
+| <a id="scaling-custom-image-upscaler-anti-ringing"></a><a id="scaling-custom-image-downscaler-anti-ringing"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-anti-ringing"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-anti-ringing"></a><a id="scaling-custom-frame-mixer-anti-ringing"></a>**Unterdrückung von Ringing** | Unterdrückt Überschwinger bei diesem Filter. 0 übernimmt die globale Stärke. |
+| <a id="scaling-custom-image-upscaler-kernel-parameter-1"></a><a id="scaling-custom-image-downscaler-kernel-parameter-1"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-1"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-1"></a><a id="scaling-custom-frame-mixer-kernel-parameter-1"></a>**Filterkernparameter 1** | Erster Parameter des Filterkerns, falls er einen hat. |
+| <a id="scaling-custom-image-upscaler-kernel-parameter-2"></a><a id="scaling-custom-image-downscaler-kernel-parameter-2"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-2"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-2"></a><a id="scaling-custom-frame-mixer-kernel-parameter-2"></a>**Filterkernparameter 2** | Zweiter Parameter des Filterkerns, falls er einen hat. |
+| <a id="scaling-custom-image-upscaler-window-parameter-1"></a><a id="scaling-custom-image-downscaler-window-parameter-1"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a><a id="scaling-custom-frame-mixer-window-parameter-1"></a>**Fensterparameter 1** | Erster Parameter der Fensterfunktion, falls sie einen hat. |
+| <a id="scaling-custom-image-upscaler-window-parameter-2"></a><a id="scaling-custom-image-downscaler-window-parameter-2"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-2"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-2"></a><a id="scaling-custom-frame-mixer-window-parameter-2"></a>**Fensterparameter 2** | Zweiter Parameter der Fensterfunktion, falls sie einen hat. |
+| <a id="scaling-custom-image-upscaler-polar-ewa"></a><a id="scaling-custom-image-downscaler-polar-ewa"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a><a id="scaling-custom-frame-mixer-polar-ewa"></a>**Polar (EWA)** | **Ein** gewichtet Nachbarpixel in beiden Richtungen gemeinsam (EWA). **Aus** filtert waagerecht und senkrecht getrennt. **Ausgangsfilter übernehmen** folgt der Vorlage. Beim **Bildmischer** ausgegraut, denn er mischt Bilder über die Zeit. |
 
 ---
 

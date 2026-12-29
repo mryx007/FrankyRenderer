@@ -328,112 +328,36 @@
 | **blackman, kaiser, bohman** | Меньше ореолов, немного мягче. |
 | **welch, cosine** | Резче, но ореолов больше. |
 
-<a id="scaling-custom-image-upscaler"></a>
+<a id="custom-filter-settings"></a>
 
-### Пользовательский: апскейлер изображения
+### Настройки своего фильтра
+
+Вверху страницы меню параметр **Роль пользовательского фильтра** задаёт, для чего нужен ваш фильтр. Настройки ниже одинаковы для всех пяти.
+
+- <a id="scaling-custom-image-upscaler"></a>**Апскейлер изображения**: когда картинка увеличивается.
+- <a id="scaling-custom-image-downscaler"></a>**Даунскейлер изображения**: когда картинка уменьшается.
+- <a id="scaling-custom-plane-upscaler-chroma-alpha"></a>**Апскейлер плоскостей (цветность / альфа)**: когда увеличивается цвет.
+- <a id="scaling-custom-plane-downscaler-chroma-alpha"></a>**Даунскейлер плоскостей (цветность / альфа)**: когда уменьшается цвет.
+- <a id="scaling-custom-frame-mixer"></a>**Смешивание кадров**: когда кадры смешиваются для плавного движения.
 
 | Настройка | Что делает |
 | --- | --- |
-| <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**Включить пользовательские настройки** | **Вкл.** позволяет изменить исходный фильтр. **Выкл.** использует его без изменений. |
-| <a id="scaling-custom-image-upscaler-starting-filter"></a>**Исходный фильтр** | Пресет, на котором основан ваш фильтр. Его значения действуют, пока вы их не измените. Это не дополнительный проход. |
-| <a id="scaling-custom-image-upscaler-kernel"></a>**Ядро** | Функция, которая распределяет веса выборок. Auto берёт её из исходного фильтра. См. [Выбор ядра и окна](#kernel-window-choices). |
-| <a id="scaling-custom-image-upscaler-window"></a>**Окно** | Ослабляет внешние выборки ядра и так меняет резкость и ореолы. См. [Выбор ядра и окна](#kernel-window-choices). |
-| <a id="scaling-custom-image-upscaler-radius"></a>**Радиус** | На каком расстоянии от целевой точки ещё учитываются выборки (для ядер с изменяемым радиусом). Больше: другие детали, выше нагрузка, возможны более сильные ореолы. |
+| <a id="scaling-custom-image-upscaler-enable-custom-settings"></a><a id="scaling-custom-image-downscaler-enable-custom-settings"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a><a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Включить пользовательские настройки** | **Вкл.** позволяет изменить исходный фильтр. **Выкл.** использует его без изменений. |
+| <a id="scaling-custom-image-upscaler-starting-filter"></a><a id="scaling-custom-image-downscaler-starting-filter"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a><a id="scaling-custom-frame-mixer-starting-filter"></a>**Исходный фильтр** | Пресет, на котором основан ваш фильтр. Его значения действуют, пока вы их не измените. Это не дополнительный проход. Для пункта **Смешивание кадров** это пресет для смешивания кадров. |
+| <a id="scaling-custom-image-upscaler-kernel"></a><a id="scaling-custom-image-downscaler-kernel"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a><a id="scaling-custom-frame-mixer-kernel"></a>**Ядро** | Функция, которая распределяет веса выборок. Auto берёт её из исходного фильтра. См. [Выбор ядра и окна](#kernel-window-choices). |
+| <a id="scaling-custom-image-upscaler-window"></a><a id="scaling-custom-image-downscaler-window"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a><a id="scaling-custom-frame-mixer-window"></a>**Окно** | Ослабляет внешние выборки ядра и так меняет резкость и ореолы. См. [Выбор ядра и окна](#kernel-window-choices). |
+| <a id="scaling-custom-image-upscaler-radius"></a><a id="scaling-custom-image-downscaler-radius"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a><a id="scaling-custom-frame-mixer-radius"></a>**Радиус** | На каком расстоянии от целевой точки ещё учитываются выборки (для ядер с изменяемым радиусом). Больше: другие детали, выше нагрузка, возможны более сильные ореолы. |
 | ![Радиус 2, 3 и 8 с ядром sinc: чем больше, тем больше каймы вокруг краёв](images/custom-radius-719x174.webp) | **Радиус** 2, 3 и 8 с ядром sinc: чем больше, тем больше каймы вокруг краёв. |
-| <a id="scaling-custom-image-upscaler-clamp"></a>**Ограничение** | Уменьшает отрицательные веса фильтра. Они помогают резким фильтрам восстанавливать края, но могут создавать выбросы. |
-| <a id="scaling-custom-image-upscaler-blur"></a>**Размытие** | Умножает ширину фильтра. Меньше 1 обычно чётче, больше 1 мягче. |
+| <a id="scaling-custom-image-upscaler-clamp"></a><a id="scaling-custom-image-downscaler-clamp"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-clamp"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-clamp"></a><a id="scaling-custom-frame-mixer-clamp"></a>**Ограничение** | Уменьшает отрицательные веса фильтра. Они помогают резким фильтрам восстанавливать края, но могут создавать выбросы. |
+| <a id="scaling-custom-image-upscaler-blur"></a><a id="scaling-custom-image-downscaler-blur"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-blur"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-blur"></a><a id="scaling-custom-frame-mixer-blur"></a>**Размытие** | Умножает ширину фильтра. Меньше 1 обычно чётче, больше 1 мягче. |
 | ![Размытие 0,8, 1,0 и 1,4: меньше значит резче, больше значит мягче](images/custom-blur-719x174.webp) | **Размытие** 0,8, 1,0 и 1,4: меньше значит резче, больше значит мягче. |
-| <a id="scaling-custom-image-upscaler-taper"></a>**Сужение** | Меняет плоский центр ядра, то есть вес внутренних выборок по отношению к внешним. |
-| <a id="scaling-custom-image-upscaler-anti-ringing"></a>**Подавление ореолов** | Сила подавления ореолов только для этого фильтра. 0 берёт глобальную настройку. |
-| <a id="scaling-custom-image-upscaler-kernel-parameter-1"></a>**Параметр ядра 1** | Первый настраиваемый параметр ядра. Смысл зависит от ядра, это не процент резкости. |
-| <a id="scaling-custom-image-upscaler-kernel-parameter-2"></a>**Параметр ядра 2** | Второй настраиваемый параметр ядра, если он есть. Вместе с параметром 1 задаёт форму. |
-| <a id="scaling-custom-image-upscaler-window-parameter-1"></a>**Параметр окна 1** | Первый настраиваемый параметр окна. Смысл зависит от окна, например скорость спада внешних весов. |
-| <a id="scaling-custom-image-upscaler-window-parameter-2"></a>**Параметр окна 2** | Второй настраиваемый параметр окна, если он есть. Не связан с двумя параметрами ядра. |
-| <a id="scaling-custom-image-upscaler-polar-ewa"></a>**Полярный (EWA)** | **Вкл.** взвешивает соседние пиксели сразу в обоих направлениях (EWA). **Выкл.** фильтрует отдельно по горизонтали и вертикали. **Наследовать исходный фильтр** использует метод пресета. |
-
-<a id="scaling-custom-image-downscaler"></a>
-
-### Пользовательский: даунскейлер изображения
-
-| Настройка | Что делает |
-| --- | --- |
-| <a id="scaling-custom-image-downscaler-enable-custom-settings"></a>**Включить пользовательские настройки** | **Вкл.** позволяет изменить исходный фильтр. **Выкл.** использует его без изменений. |
-| <a id="scaling-custom-image-downscaler-starting-filter"></a>**Исходный фильтр** | Пресет, на котором основан ваш фильтр. Его значения действуют, пока вы их не измените. Это не дополнительный проход. |
-| <a id="scaling-custom-image-downscaler-kernel"></a>**Ядро** | Функция, которая распределяет веса выборок. Auto берёт её из исходного фильтра. См. [Выбор ядра и окна](#kernel-window-choices). |
-| <a id="scaling-custom-image-downscaler-window"></a>**Окно** | Ослабляет внешние выборки ядра и так меняет резкость и ореолы. См. [Выбор ядра и окна](#kernel-window-choices). |
-| <a id="scaling-custom-image-downscaler-radius"></a>**Радиус** | На каком расстоянии от целевой точки ещё учитываются выборки (для ядер с изменяемым радиусом). Больше: другие детали, выше нагрузка, возможны более сильные ореолы. |
-| <a id="scaling-custom-image-downscaler-clamp"></a>**Ограничение** | Уменьшает отрицательные веса фильтра. Они помогают резким фильтрам восстанавливать края, но могут создавать выбросы. |
-| <a id="scaling-custom-image-downscaler-blur"></a>**Размытие** | Умножает ширину фильтра. Меньше 1 обычно чётче, больше 1 мягче. |
-| <a id="scaling-custom-image-downscaler-taper"></a>**Сужение** | Меняет плоский центр ядра, то есть вес внутренних выборок по отношению к внешним. |
-| <a id="scaling-custom-image-downscaler-anti-ringing"></a>**Подавление ореолов** | Сила подавления ореолов только для этого фильтра. 0 берёт глобальную настройку. |
-| <a id="scaling-custom-image-downscaler-kernel-parameter-1"></a>**Параметр ядра 1** | Первый настраиваемый параметр ядра. Смысл зависит от ядра, это не процент резкости. |
-| <a id="scaling-custom-image-downscaler-kernel-parameter-2"></a>**Параметр ядра 2** | Второй настраиваемый параметр ядра, если он есть. Вместе с параметром 1 задаёт форму. |
-| <a id="scaling-custom-image-downscaler-window-parameter-1"></a>**Параметр окна 1** | Первый настраиваемый параметр окна. Смысл зависит от окна, например скорость спада внешних весов. |
-| <a id="scaling-custom-image-downscaler-window-parameter-2"></a>**Параметр окна 2** | Второй настраиваемый параметр окна, если он есть. Не связан с двумя параметрами ядра. |
-| <a id="scaling-custom-image-downscaler-polar-ewa"></a>**Полярный (EWA)** | **Вкл.** взвешивает соседние пиксели сразу в обоих направлениях (EWA). **Выкл.** фильтрует отдельно по горизонтали и вертикали. **Наследовать исходный фильтр** использует метод пресета. |
-
-<a id="scaling-custom-plane-upscaler-chroma-alpha"></a>
-
-### Пользовательский: апскейлер плоскостей (цветность / альфа)
-
-| Настройка | Что делает |
-| --- | --- |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a>**Включить пользовательские настройки** | **Вкл.** позволяет изменить исходный фильтр. **Выкл.** использует его без изменений. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a>**Исходный фильтр** | Пресет, на котором основан ваш фильтр. Его значения действуют, пока вы их не измените. Это не дополнительный проход. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a>**Ядро** | Функция, которая распределяет веса выборок. Auto берёт её из исходного фильтра. См. [Выбор ядра и окна](#kernel-window-choices). |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>**Окно** | Ослабляет внешние выборки ядра и так меняет резкость и ореолы. См. [Выбор ядра и окна](#kernel-window-choices). |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a>**Радиус** | На каком расстоянии от целевой точки ещё учитываются выборки (для ядер с изменяемым радиусом). Больше: другие детали, выше нагрузка, возможны более сильные ореолы. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-clamp"></a>**Ограничение** | Уменьшает отрицательные веса фильтра. Они помогают резким фильтрам восстанавливать края, но могут создавать выбросы. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-blur"></a>**Размытие** | Умножает ширину фильтра. Меньше 1 обычно чётче, больше 1 мягче. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-taper"></a>**Сужение** | Меняет плоский центр ядра, то есть вес внутренних выборок по отношению к внешним. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-anti-ringing"></a>**Подавление ореолов** | Сила подавления ореолов только для этого фильтра. 0 берёт глобальную настройку. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-1"></a>**Параметр ядра 1** | Первый настраиваемый параметр ядра. Смысл зависит от ядра, это не процент резкости. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-2"></a>**Параметр ядра 2** | Второй настраиваемый параметр ядра, если он есть. Вместе с параметром 1 задаёт форму. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a>**Параметр окна 1** | Первый настраиваемый параметр окна. Смысл зависит от окна, например скорость спада внешних весов. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-2"></a>**Параметр окна 2** | Второй настраиваемый параметр окна, если он есть. Не связан с двумя параметрами ядра. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a>**Полярный (EWA)** | **Вкл.** взвешивает соседние пиксели сразу в обоих направлениях (EWA). **Выкл.** фильтрует отдельно по горизонтали и вертикали. **Наследовать исходный фильтр** использует метод пресета. |
-
-<a id="scaling-custom-plane-downscaler-chroma-alpha"></a>
-
-### Пользовательский: даунскейлер плоскостей (цветность / альфа)
-
-| Настройка | Что делает |
-| --- | --- |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a>**Включить пользовательские настройки** | **Вкл.** позволяет изменить исходный фильтр. **Выкл.** использует его без изменений. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a>**Исходный фильтр** | Пресет, на котором основан ваш фильтр. Его значения действуют, пока вы их не измените. Это не дополнительный проход. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a>**Ядро** | Функция, которая распределяет веса выборок. Auto берёт её из исходного фильтра. См. [Выбор ядра и окна](#kernel-window-choices). |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>**Окно** | Ослабляет внешние выборки ядра и так меняет резкость и ореолы. См. [Выбор ядра и окна](#kernel-window-choices). |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a>**Радиус** | На каком расстоянии от целевой точки ещё учитываются выборки (для ядер с изменяемым радиусом). Больше: другие детали, выше нагрузка, возможны более сильные ореолы. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-clamp"></a>**Ограничение** | Уменьшает отрицательные веса фильтра. Они помогают резким фильтрам восстанавливать края, но могут создавать выбросы. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-blur"></a>**Размытие** | Умножает ширину фильтра. Меньше 1 обычно чётче, больше 1 мягче. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-taper"></a>**Сужение** | Меняет плоский центр ядра, то есть вес внутренних выборок по отношению к внешним. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-anti-ringing"></a>**Подавление ореолов** | Сила подавления ореолов только для этого фильтра. 0 берёт глобальную настройку. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-1"></a>**Параметр ядра 1** | Первый настраиваемый параметр ядра. Смысл зависит от ядра, это не процент резкости. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-2"></a>**Параметр ядра 2** | Второй настраиваемый параметр ядра, если он есть. Вместе с параметром 1 задаёт форму. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a>**Параметр окна 1** | Первый настраиваемый параметр окна. Смысл зависит от окна, например скорость спада внешних весов. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-2"></a>**Параметр окна 2** | Второй настраиваемый параметр окна, если он есть. Не связан с двумя параметрами ядра. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a>**Полярный (EWA)** | **Вкл.** взвешивает соседние пиксели сразу в обоих направлениях (EWA). **Выкл.** фильтрует отдельно по горизонтали и вертикали. **Наследовать исходный фильтр** использует метод пресета. |
-
-<a id="scaling-custom-frame-mixer"></a>
-
-### Пользовательский: смешивание кадров
-
-| Настройка | Что делает |
-| --- | --- |
-| <a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Включить пользовательские настройки** | **Вкл.** позволяет изменить исходный фильтр. **Выкл.** использует его без изменений. |
-| <a id="scaling-custom-frame-mixer-starting-filter"></a>**Исходный фильтр** | Выбирает временной пресет, с которого начинаются пользовательские настройки смешивания кадров. Параметры ниже заменяют совместимые части этого пресета. |
-| <a id="scaling-custom-frame-mixer-kernel"></a>**Ядро** | Функция, которая распределяет веса выборок. Auto берёт её из исходного фильтра. См. [Выбор ядра и окна](#kernel-window-choices). |
-| <a id="scaling-custom-frame-mixer-window"></a>**Окно** | Ослабляет внешние выборки ядра и так меняет резкость и ореолы. См. [Выбор ядра и окна](#kernel-window-choices). |
-| <a id="scaling-custom-frame-mixer-radius"></a>**Радиус** | На каком расстоянии от целевой точки ещё учитываются выборки (для ядер с изменяемым радиусом). Больше: другие детали, выше нагрузка, возможны более сильные ореолы. |
-| <a id="scaling-custom-frame-mixer-clamp"></a>**Ограничение** | Уменьшает отрицательные веса фильтра. Они помогают резким фильтрам восстанавливать края, но могут создавать выбросы. |
-| <a id="scaling-custom-frame-mixer-blur"></a>**Размытие** | Умножает ширину фильтра. Меньше 1 обычно чётче, больше 1 мягче. |
-| <a id="scaling-custom-frame-mixer-taper"></a>**Сужение** | Меняет плоский центр ядра, то есть вес внутренних выборок по отношению к внешним. |
-| <a id="scaling-custom-frame-mixer-anti-ringing"></a>**Подавление ореолов** | Сила подавления ореолов только для этого фильтра. 0 берёт глобальную настройку. |
-| <a id="scaling-custom-frame-mixer-kernel-parameter-1"></a>**Параметр ядра 1** | Первый настраиваемый параметр ядра. Смысл зависит от ядра, это не процент резкости. |
-| <a id="scaling-custom-frame-mixer-kernel-parameter-2"></a>**Параметр ядра 2** | Второй настраиваемый параметр ядра, если он есть. Вместе с параметром 1 задаёт форму. |
-| <a id="scaling-custom-frame-mixer-window-parameter-1"></a>**Параметр окна 1** | Первый настраиваемый параметр окна. Смысл зависит от окна, например скорость спада внешних весов. |
-| <a id="scaling-custom-frame-mixer-window-parameter-2"></a>**Параметр окна 2** | Второй настраиваемый параметр окна, если он есть. Не связан с двумя параметрами ядра. |
-| <a id="scaling-custom-frame-mixer-polar-ewa"></a>**Полярный (EWA)** | Для смешивания кадров отключён. Фильтр остаётся одномерным и смешивает кадры во времени. |
+| <a id="scaling-custom-image-upscaler-taper"></a><a id="scaling-custom-image-downscaler-taper"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-taper"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-taper"></a><a id="scaling-custom-frame-mixer-taper"></a>**Сужение** | Меняет плоский центр ядра, то есть вес внутренних выборок по отношению к внешним. |
+| <a id="scaling-custom-image-upscaler-anti-ringing"></a><a id="scaling-custom-image-downscaler-anti-ringing"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-anti-ringing"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-anti-ringing"></a><a id="scaling-custom-frame-mixer-anti-ringing"></a>**Подавление ореолов** | Сила подавления ореолов только для этого фильтра. 0 берёт глобальную настройку. |
+| <a id="scaling-custom-image-upscaler-kernel-parameter-1"></a><a id="scaling-custom-image-downscaler-kernel-parameter-1"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-1"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-1"></a><a id="scaling-custom-frame-mixer-kernel-parameter-1"></a>**Параметр ядра 1** | Первый настраиваемый параметр ядра. Смысл зависит от ядра, это не процент резкости. |
+| <a id="scaling-custom-image-upscaler-kernel-parameter-2"></a><a id="scaling-custom-image-downscaler-kernel-parameter-2"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-2"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-2"></a><a id="scaling-custom-frame-mixer-kernel-parameter-2"></a>**Параметр ядра 2** | Второй настраиваемый параметр ядра, если он есть. Вместе с параметром 1 задаёт форму. |
+| <a id="scaling-custom-image-upscaler-window-parameter-1"></a><a id="scaling-custom-image-downscaler-window-parameter-1"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a><a id="scaling-custom-frame-mixer-window-parameter-1"></a>**Параметр окна 1** | Первый настраиваемый параметр окна. Смысл зависит от окна, например скорость спада внешних весов. |
+| <a id="scaling-custom-image-upscaler-window-parameter-2"></a><a id="scaling-custom-image-downscaler-window-parameter-2"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-2"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-2"></a><a id="scaling-custom-frame-mixer-window-parameter-2"></a>**Параметр окна 2** | Второй настраиваемый параметр окна, если он есть. Не связан с двумя параметрами ядра. |
+| <a id="scaling-custom-image-upscaler-polar-ewa"></a><a id="scaling-custom-image-downscaler-polar-ewa"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a><a id="scaling-custom-frame-mixer-polar-ewa"></a>**Полярный (EWA)** | **Вкл.** взвешивает соседние пиксели сразу в обоих направлениях (EWA). **Выкл.** фильтрует отдельно по горизонтали и вертикали. **Наследовать исходный фильтр** использует метод пресета. Для пункта **Смешивание кадров** отключено: он смешивает кадры во времени. |
 
 ---
 
