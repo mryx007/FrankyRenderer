@@ -47,6 +47,18 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 **Protect Burned-in Subtitles**: the subtitle is in the black bar of the video. With **Off** it is cut away together with the bar, with **On** it appears in the picture.
 
+![Vertical Image Position with a widescreen movie on a 16:9 screen](images/image-position-719x156.webp)
+
+**Vertical Image Position** with a widescreen movie on a 16:9 screen.
+
+![Fill Small Bars Only: the small bars of a 1.85:1 movie disappear](images/small-bars-719x156.webp)
+
+**Fill Small Bars Only**: the small bars of a 1.85:1 movie disappear. The large ones of a 2.39:1 movie stay.
+
+![Anamorphic Lens: the projector shows a squeezed picture (left), the lens stretches it back to normal width (right)](images/lens-719x224.webp)
+
+**Anamorphic Lens**: the projector shows a squeezed picture (left), the lens stretches it back to normal width (right).
+
 | Setting | What it does |
 | --- | --- |
 | <a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>**Vertical Image Position** | Aligns the picture at the top or bottom. With **Protect Burned-in Subtitles** enabled, detected subtitles in the bars can stay visible. |
@@ -66,6 +78,10 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 Detection looks for bars encoded in the video. It measures them at the start and can correct the crop during the first 30 seconds. After that the crop only opens when more picture appears, so dark scenes do not cause jumps. With **Follow Changing Black Bars** it also crops again when bars return.
 
 With a widescreen film on a 16:9 screen, **Fit** keeps the whole picture. **Fill** can crop the sides. Subtitle protection can restore detected text at the edge of the screen. The player handles separate subtitle tracks.
+
+![Follow Changing Black Bars on a 21:9 screen: with Off, the picture stays small after an IMAX scene](images/changing-bars-719x275.webp)
+
+**Follow Changing Black Bars** on a 21:9 screen: with **Off**, the picture stays small after an IMAX scene. With **On** it fills the screen again.
 
 ---
 

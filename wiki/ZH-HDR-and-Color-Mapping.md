@@ -46,6 +46,10 @@
 
 ## HDR 输出
 
+![未经转换的 HDR 显得苍白发灰（左）](images/hdr-washed-out-719x224.webp)
+
+未经转换的 HDR 显得苍白发灰（左）。经过色调映射后画面正常（右）。
+
 | 目的 | 模式 |
 | --- | --- |
 | 由显示器处理 HDR | 将 HDR 直通到显示器 |
@@ -76,6 +80,14 @@
 
 SDR 屏幕上的 HDR 日落。 **Clip** 使云和太阳过曝。 **Spline** 保留细节，但画面较暗。
 
+![同一场景： BT.2446A 最暗， Reinhard 最亮， Spline （样条曲线）居中](images/tone-mapping-curves-719x147.webp)
+
+同一场景： **BT.2446A** 最暗， **Reinhard** 最亮， **Spline** （样条曲线）居中。
+
+![各函数的压暗程度](images/curves-719x310.webp)
+
+各函数的压暗程度。曲线越高，画面越亮。 **Clip** （削波）会切掉 203 尼特以上的所有内容。
+
 | 函数 | 适用情况与效果 |
 | --- | --- |
 | **自动 (元数据)** | 首选。通常使用样条曲线，遇到合适的 HDR10+ 元数据时切换到 ST 2094-40。可在 **Ctrl+J → Tone mapping** 中查看所选曲线。 |
@@ -103,6 +115,10 @@ SDR 屏幕上的 HDR 日落。 **Clip** 使云和太阳过曝。 **Spline** 保�
 ![普通屏幕上非常鲜艳的 HDR 颜色](images/gamut-mapping-719x181.webp)
 
 普通屏幕上非常鲜艳的 HDR 颜色。 **Clip** （削波）使明亮处的纹理变淡， **Perceptual** （感知）保留得更多。
+
+![Darken （压暗）使整个画面变暗](images/gamut-mapping-more-719x156.webp)
+
+**Darken** （压暗）使整个画面变暗。 **Highlight Out-of-Gamut** 用伪彩色标出屏幕无法显示的颜色。
 
 | 函数 | 适用情况与效果 |
 | --- | --- |
@@ -139,6 +155,22 @@ SDR 屏幕上的 HDR 日落。 **Clip** 使云和太阳过曝。 **Spline** 保�
 
 平滑周期和场景阈值控制测得的峰值对亮度变化的反应速度。默认值适合大多数电影。
 
+![启用峰值检测 ：文件标注为 4000 尼特的昏暗场景](images/peak-detection-719x210.webp)
+
+**启用峰值检测** ：文件标注为 4000 尼特的昏暗场景。选择 **Off** （关闭）时，画面会不必要地变暗。
+
+![使用 削波 函数时的 显示削波 ：选择 On （开启）时，蓝色和紫色标出丢失细节的区域](images/show-clipping-719x210.webp)
+
+使用 **削波** 函数时的 **显示削波** ：选择 **On** （开启）时，蓝色和紫色标出丢失细节的区域。
+
+![不使用场景检测时的 平滑周期 示例：为 0 时数值立即跳变，为 20 和 60 时跟随得越来越慢](images/peak-smoothing-719x250.webp)
+
+不使用场景检测时的 **平滑周期** 示例：为 0 时数值立即跳变，为 20 和 60 时跟随得越来越慢。
+
+![百分位 为 100、99 和 95：较低的值忽略最亮的点，因此其余部分更亮](images/peak-percentile-722x157.webp)
+
+**百分位** 为 100、99 和 95：较低的值忽略最亮的点，因此其余部分更亮。
+
 | 设置 | 作用 |
 | --- | --- |
 | <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**启用峰值检测** | **开启**时由渲染器测量场景亮度，用于色调映射。**关闭**时跳过测量，使用现有元数据。 |
@@ -156,6 +188,22 @@ SDR 屏幕上的 HDR 日落。 **Clip** 使云和太阳过曝。 **Spline** 保�
 
 膝点是曲线改变形状的位置。样条曲线和自适应的 ST 2094 曲线可以随场景移动膝点。如果丢失亮部细节，请先[对比各种曲线](#choosing-a-tone-mapping-function)。
 
+![使用样条曲线时的 膝点自适应 ：在此例中，越高，中间调越暗](images/curve-knee-adaptation-719x310.webp)
+
+使用样条曲线时的 **膝点自适应** ：在此例中，越高，中间调越暗。
+
+![在非常暗的场景中使用样条曲线时的 膝点最小值 ：在此例中，越高，中间调越亮](images/curve-knee-minimum-719x310.webp)
+
+在非常暗的场景中使用样条曲线时的 **膝点最小值** ：在此例中，越高，中间调越亮。
+
+![使用样条曲线时的 膝点默认值 ：它会移动曲线弯折的位置](images/curve-knee-default-719x310.webp)
+
+使用样条曲线时的 **膝点默认值** ：它会移动曲线弯折的位置。
+
+![BT.2390 膝点偏移 ：越高，压缩开始得越早，画面越暗](images/curve-knee-offset-719x310.webp)
+
+**BT.2390 膝点偏移** ：越高，压缩开始得越早，画面越暗。
+
 | 设置 | 作用 |
 | --- | --- |
 | <a id="hdr-color-mapping-tone-mapping-knee-knee-adaptation"></a>**膝点自适应** | 数值越高，过渡点附近的亮度越向目标范围靠拢。数值越低，越接近片源。 |
@@ -167,6 +215,18 @@ SDR 屏幕上的 HDR 日落。 **Clip** 使云和太阳过曝。 **Spline** 保�
 <a id="hdr-color-mapping-tone-mapping-constants"></a>
 
 ## 色调映射常量
+
+![Reinhard 对比度 设为 0.1、0.5 和 0.9：越高越亮](images/reinhard-contrast-719x147.webp)
+
+**Reinhard 对比度** 设为 0.1、0.5 和 0.9：越高越亮。
+
+![线性曝光 设为 0.5、1 和 2：越高越亮](images/linear-exposure-719x147.webp)
+
+**线性曝光** 设为 0.5、1 和 2：越高越亮。
+
+![样条对比度 ：越高，曲线中段越陡，高光越亮](images/curve-spline-contrast-719x310.webp)
+
+**样条对比度** ：越高，曲线中段越陡，高光越亮。
 
 | 设置 | 作用 |
 | --- | --- |
@@ -200,6 +260,18 @@ SDR 屏幕上的 HDR 日落。 **Clip** 使云和太阳过曝。 **Spline** 保�
 
 ## 色域映射常量
 
+![感知死区 为 0 和 1：为 1 时颜色更浓，但细小图案更难看清](images/perceptual-deadzone-719x224.webp)
+
+**感知死区** 为 0 和 1：为 1 时颜色更浓，但细小图案更难看清。
+
+![感知强度 为 0 和 1：为 1 时图案仍然可见，但颜色变淡](images/perceptual-strength-719x224.webp)
+
+**感知强度** 为 0 和 1：为 1 时图案仍然可见，但颜色变淡。
+
+![色度伽马 为 0.5 和 4：为 4 时颜色更亮，但图案消失](images/colorimetric-gamma-719x224.webp)
+
+**色度伽马** 为 0.5 和 4：为 4 时颜色更亮，但图案消失。
+
 | 设置 | 作用 |
 | --- | --- |
 | <a id="hdr-color-mapping-gamut-mapping-constants-perceptual-deadzone"></a>**感知死区** | 定义感知色域映射中的颜色保护区域。它有助于避免不需要大幅映射的颜色被改变，而更极端的颜色仍可被压缩。 |
@@ -225,6 +297,10 @@ SDR 屏幕上的 HDR 日落。 **Clip** 使云和太阳过曝。 **Spline** 保�
 ## 映射可视化
 
 用这些图层检查映射。正常播放时请关闭。
+
+![可视化映射 LUT 会在视频上显示此图形](images/mapping-graphic-720x405.webp)
+
+**可视化映射 LUT** 会在视频上显示此图形。弯曲的线表示亮度曲线，彩色形状表示色域。
 
 | 设置 | 作用 |
 | --- | --- |
@@ -272,6 +348,14 @@ SDR 屏幕上的 HDR 日落。 **Clip** 使云和太阳过曝。 **Spline** 保�
 ## 色调控制
 
 [阴影](#hdr-color-mapping-shadows)、[中间调](#hdr-color-mapping-midtones)和[高光](#hdr-color-mapping-highlights)控件分别影响亮度范围的不同部分。
+
+![每次只改变一个范围的曝光度：阴影（Shadows）影响山丘和水面，中间调（Midtones）影响天空，高光（Highlights）影响云和太阳](images/tone-controls-719x427.webp)
+
+每次只改变一个范围的曝光度：阴影（Shadows）影响山丘和水面，中间调（Midtones）影响天空，高光（Highlights）影响云和太阳。
+
+![各亮度分别属于哪个调节项：阴影（Shadows）、中间调（Midtones）、高光（Highlights）](images/tone-ranges-719x250.webp)
+
+各亮度分别属于哪个调节项：阴影（Shadows）、中间调（Midtones）、高光（Highlights）。各范围平滑过渡。
 
 ---
 

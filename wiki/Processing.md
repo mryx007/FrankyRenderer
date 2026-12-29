@@ -39,6 +39,18 @@ Debanding helps with visible steps in skies. [Dithering](#processing-dithering) 
 
 Dark evening sky, brightened here so that you can see the steps. With **On** they disappear.
 
+![Threshold: with 1, steps remain](images/deband-threshold-719x194.webp)
+
+**Threshold**: with 1, steps remain. With 12 they are gone. Brightened here.
+
+![Grain: 0 is smooth, 40 adds visible noise](images/deband-grain-719x194.webp)
+
+**Grain**: 0 is smooth, 40 adds visible noise. Brightened here.
+
+![Radius with 2 and 32: only the large radius removes these wide steps](images/deband-radius-719x194.webp)
+
+**Radius** with 2 and 32: only the large radius removes these wide steps. Brightened here.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="processing-debanding-debanding"></a>**Debanding** | **On** smooths visible steps in gradients such as skies. Strong settings can soften texture. **Off** skips this smoothing. |
@@ -68,6 +80,10 @@ Close-up of a slightly soft picture. **On** here with strength 1.
 
 A sign during a camera pan. With **Off** you see comb-like edges.
 
+![Diagram: a ball moves to the right](images/field-order-719x163.webp)
+
+Diagram: a ball moves to the right. With the wrong **Field Order** it keeps jumping back.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="processing-deinterlacing-algorithm"></a>**Algorithm** | Bwdif and Yadif turn interlaced fields into complete frames. Try Bwdif when movement in old TV recordings shows comb-like edges. Off skips this processing. |
@@ -93,6 +109,14 @@ Dark night sky, brightened a lot here so that you can see the steps. With **Blue
 ### Which dithering should I choose?
 
 **Start with Blue Noise.** Error diffusion is a matter of taste. If you want it, choose **Floyd-Steinberg**.
+
+![Strongly enlarged and brightened](images/dither-patterns-716x144.webp)
+
+Strongly enlarged and brightened. **Ordered** forms a grid, **Random** forms coarse clumps, **Blue Noise** is the finest.
+
+![A gray gradient reduced to four levels, so the patterns are visible](images/error-diffusion-725x174.webp)
+
+A gray gradient reduced to four levels, so the patterns are visible. **Floyd-Steinberg** is fine, **Atkinson** has more contrast, **Simple** shows diagonal lines.
 
 | Algorithm | When to use it and what changes |
 | --- | --- |

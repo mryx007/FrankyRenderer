@@ -36,6 +36,10 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 Match the RGB output levels to the display input. A mismatch can wash out blacks or clip shadow and highlight detail.
 
+![With the wrong RGB range, black looks gray (left) or dark and bright details disappear (right)](images/rgb-range-719x153.webp)
+
+With the wrong RGB range, black looks gray (left) or dark and bright details disappear (right).
+
 | Setting | What it does |
 | --- | --- |
 | <a id="general-output-output-texture-format"></a>**Output Texture Format** | Precision of the finished picture that goes to the display. **Auto (Display)** is recommended. See [Which output format should I choose?](#choosing-output-format) |
@@ -63,6 +67,10 @@ Match the RGB output levels to the display input. A mismatch can wash out blacks
 
 The Ctrl+J statistics and image analysis appear directly over the video.
 
+![The image analysis with an HDR sunset](images/image-analysis-720x624.webp)
+
+The image analysis with an HDR sunset. Blue is before tone mapping, yellow after it. At the bottom right, false colors show how bright each area is.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="general-image-analysis-image-analysis"></a>**Image Analysis** | **On** shows analysis overlays such as a waveform, histogram or false color over the video. **Off** hides the analysis overlay. |
@@ -74,6 +82,10 @@ The Ctrl+J statistics and image analysis appear directly over the video.
 ## Display Mode
 
 Use only modes your display supports over its current connection. Leaving fullscreen or stopping playback restores the previous mode.
+
+![Diagram: a movie with 24 frames per second](images/display-mode-719x163.webp)
+
+Diagram: a movie with 24 frames per second. At 60 Hz the frames stay for different times, which causes judder. At 24 Hz each one stays equally long.
 
 | Setting | What it does |
 | --- | --- |
@@ -93,6 +105,18 @@ Use only modes your display supports over its current connection. Leaving fullsc
 <a id="general-background-transparency"></a>
 
 ## Background & Transparency
+
+![Background Red / Green / Blue: the color of the uncovered borders](images/background-719x156.webp)
+
+**Background Red / Green / Blue**: the color of the uncovered borders.
+
+![Corner Rounding with 0, 0.15 and 0.5](images/corner-rounding-719x156.webp)
+
+**Corner Rounding** with 0, 0.15 and 0.5.
+
+![Tile Size with 16 and 96, behind a picture with transparent corners](images/checkerboard-719x225.webp)
+
+**Tile Size** with 16 and 96, behind a picture with transparent corners.
 
 | Setting | What it does |
 | --- | --- |

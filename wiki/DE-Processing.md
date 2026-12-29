@@ -39,6 +39,18 @@ Bei sichtbaren Stufen im Himmel hilft Debanding. [Dithering](#processing-ditheri
 
 Dunkler Abendhimmel, hier aufgehellt, damit man die Stufen sieht. Bei **On** (Ein) verschwinden sie.
 
+![Schwellenwert: Bei 1 bleiben Stufen, bei 12 sind sie weg](images/deband-threshold-719x194.webp)
+
+**Schwellenwert**: Bei 1 bleiben Stufen, bei 12 sind sie weg. Hier aufgehellt.
+
+![Körnung: 0 ist glatt, 40 fügt sichtbares Rauschen hinzu](images/deband-grain-719x194.webp)
+
+**Körnung**: 0 ist glatt, 40 fügt sichtbares Rauschen hinzu. Hier aufgehellt.
+
+![Radius mit 2 und 32: Erst der große Radius entfernt diese breiten Stufen](images/deband-radius-719x194.webp)
+
+**Radius** mit 2 und 32: Erst der große Radius entfernt diese breiten Stufen. Hier aufgehellt.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="processing-debanding-debanding"></a>**Debanding** | Bei **Ein** glättet Debanding sichtbare Stufen in Verläufen, etwa im Himmel. Zu hohe Stärke kann Texturen verwischen. **Aus** überspringt diese Glättung. |
@@ -68,6 +80,10 @@ Nahaufnahme eines leicht weichen Bildes. **On** (Ein) hier mit Stärke 1.
 
 Ein Schild während eines Kameraschwenks. Bei **Off** (Aus) siehst du Kanten wie bei einem Kamm.
 
+![Schema: Ein Ball läuft nach rechts](images/field-order-719x163.webp)
+
+Schema: Ein Ball läuft nach rechts. Bei falscher **Halbbildreihenfolge** springt er immer wieder zurück.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="processing-deinterlacing-algorithm"></a>**Algorithmus** | Bwdif und Yadif bauen aus Halbbildern vollständige Bilder. Probier Bwdif zuerst, wenn bei alten TV-Aufnahmen Kammkanten auftreten. Aus lässt die Halbbilder unverarbeitet. |
@@ -93,6 +109,14 @@ Dunkler Nachthimmel, hier stark aufgehellt, damit man die Stufen sieht. Mit **Bl
 ### Welches Dithering soll ich wählen?
 
 **Kurz gesagt:** Nimm **Blaues Rauschen**. Fehlerdiffusion ist Geschmackssache. Wenn du sie willst, nimm **Floyd-Steinberg**.
+
+![Stark vergrößert und aufgehellt](images/dither-patterns-716x144.webp)
+
+Stark vergrößert und aufgehellt. **Ordered** (Geordnet) bildet ein Raster, **Random** (Zufällig) grobe Klumpen, **Blue Noise** (Blaues Rauschen) ist am feinsten.
+
+![Ein Grauverlauf mit nur vier Stufen, damit man die Muster sieht](images/error-diffusion-725x174.webp)
+
+Ein Grauverlauf mit nur vier Stufen, damit man die Muster sieht. **Floyd-Steinberg** ist fein, **Atkinson** kontrastreicher, **Simple** zeigt schräge Linien.
 
 | Algorithmus | Wann und was sich ändert |
 | --- | --- |

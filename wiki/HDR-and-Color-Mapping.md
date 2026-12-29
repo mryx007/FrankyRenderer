@@ -46,6 +46,10 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 ## HDR Output
 
+![HDR shown without conversion looks pale and gray (left)](images/hdr-washed-out-719x224.webp)
+
+HDR shown without conversion looks pale and gray (left). With tone mapping it looks right (right).
+
 | Goal | Mode |
 | --- | --- |
 | Let the display handle HDR | Passthrough HDR to Display |
@@ -76,6 +80,14 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 HDR sunset on an SDR screen. **Clip** burns out the clouds and the sun. **Spline** keeps the detail, but looks darker.
 
+![The same scene: BT.2446A is the darkest, Reinhard the brightest, Spline lies in between](images/tone-mapping-curves-719x147.webp)
+
+The same scene: **BT.2446A** is the darkest, **Reinhard** the brightest, **Spline** lies in between.
+
+![How strongly each function darkens](images/curves-719x310.webp)
+
+How strongly each function darkens. The higher the curve, the brighter the picture. **Clip** cuts everything off above 203 nits.
+
 | Function | When to use it and what changes |
 | --- | --- |
 | **Auto (Metadata)** | First choice. Usually uses Spline and switches to ST 2094-40 when suitable HDR10+ metadata arrives. Check **Ctrl+J → Tone mapping** for the selected curve. |
@@ -103,6 +115,10 @@ HDR sunset on an SDR screen. **Clip** burns out the clouds and the sun. **Spline
 ![Very strong HDR colors on a normal screen](images/gamut-mapping-719x181.webp)
 
 Very strong HDR colors on a normal screen. With **Clip** the pattern fades in the bright areas, **Perceptual** keeps more of it.
+
+![Darken makes the whole picture darker](images/gamut-mapping-more-719x156.webp)
+
+**Darken** makes the whole picture darker. **Highlight Out-of-Gamut** marks colors that the screen cannot show with false colors.
 
 | Function | When to use it and what changes |
 | --- | --- |
@@ -139,6 +155,22 @@ Peak detection measures how bright the current picture really is and uses that v
 
 Smoothing and scene thresholds control how quickly the measured peak reacts to brightness changes. The defaults suit most films.
 
+![Enable Peak Detection: a dark scene from a file that states 4000 nits](images/peak-detection-719x210.webp)
+
+**Enable Peak Detection**: a dark scene from a file that states 4000 nits. With **Off** it becomes unnecessarily dark.
+
+![Show Clipping with the function Clip: with On, blue and violet mark the areas where detail is lost](images/show-clipping-719x210.webp)
+
+**Show Clipping** with the function **Clip**: with **On**, blue and violet mark the areas where detail is lost.
+
+![Example of the Smoothing Period without scene detection: with 0 the value jumps at once, with 20 and 60 it follows more and more slowly](images/peak-smoothing-719x250.webp)
+
+Example of the **Smoothing Period** without scene detection: with 0 the value jumps at once, with 20 and 60 it follows more and more slowly.
+
+![Percentile 100, 99 and 95: lower ignores the brightest spots, so the rest gets brighter](images/peak-percentile-722x157.webp)
+
+**Percentile** 100, 99 and 95: lower ignores the brightest spots, so the rest gets brighter.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**Enable Peak Detection** | **On** lets the renderer measure scene brightness for tone mapping. **Off** skips measurement and uses the available metadata. |
@@ -156,6 +188,22 @@ Smoothing and scene thresholds control how quickly the measured peak reacts to b
 
 The knee is where the curve changes shape. Spline and the adaptive ST 2094 curves can move it between scenes. If you are losing bright detail, start by [comparing the curves](#choosing-a-tone-mapping-function).
 
+![Knee Adaptation with Spline: here, higher makes the middle tones darker](images/curve-knee-adaptation-719x310.webp)
+
+**Knee Adaptation** with Spline: here, higher makes the middle tones darker.
+
+![Knee Minimum in a very dark scene with Spline: here, higher makes the middle tones brighter](images/curve-knee-minimum-719x310.webp)
+
+**Knee Minimum** in a very dark scene with Spline: here, higher makes the middle tones brighter.
+
+![Knee Default with Spline: it moves the point where the curve bends](images/curve-knee-default-719x310.webp)
+
+**Knee Default** with Spline: it moves the point where the curve bends.
+
+![BT.2390 Knee Offset: higher starts the compression earlier, so the picture gets darker](images/curve-knee-offset-719x310.webp)
+
+**BT.2390 Knee Offset**: higher starts the compression earlier, so the picture gets darker.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="hdr-color-mapping-tone-mapping-knee-knee-adaptation"></a>**Knee Adaptation** | Higher values adapt the brightness around the transition more strongly to the target range. Lower values keep it closer to the source. |
@@ -167,6 +215,18 @@ The knee is where the curve changes shape. Spline and the adaptive ST 2094 curve
 <a id="hdr-color-mapping-tone-mapping-constants"></a>
 
 ## Tone Mapping Constants
+
+![Reinhard Contrast with 0.1, 0.5 and 0.9: higher is brighter](images/reinhard-contrast-719x147.webp)
+
+**Reinhard Contrast** with 0.1, 0.5 and 0.9: higher is brighter.
+
+![Linear Exposure with 0.5, 1 and 2: higher is brighter](images/linear-exposure-719x147.webp)
+
+**Linear Exposure** with 0.5, 1 and 2: higher is brighter.
+
+![Spline Contrast: higher makes the curve steeper in the middle and brighter in the highlights](images/curve-spline-contrast-719x310.webp)
+
+**Spline Contrast**: higher makes the curve steeper in the middle and brighter in the highlights.
 
 | Setting | What it does |
 | --- | --- |
@@ -200,6 +260,18 @@ The knee is where the curve changes shape. Spline and the adaptive ST 2094 curve
 
 ## Gamut Mapping Constants
 
+![Perceptual Deadzone 0 and 1: with 1 the colors stay stronger, but fine patterns are harder to see](images/perceptual-deadzone-719x224.webp)
+
+**Perceptual Deadzone** 0 and 1: with 1 the colors stay stronger, but fine patterns are harder to see.
+
+![Perceptual Strength 0 and 1: with 1 the patterns stay visible, but the colors get weaker](images/perceptual-strength-719x224.webp)
+
+**Perceptual Strength** 0 and 1: with 1 the patterns stay visible, but the colors get weaker.
+
+![Colorimetric Gamma 0.5 and 4: with 4 the colors are brighter, but patterns disappear](images/colorimetric-gamma-719x224.webp)
+
+**Colorimetric Gamma** 0.5 and 4: with 4 the colors are brighter, but patterns disappear.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="hdr-color-mapping-gamut-mapping-constants-perceptual-deadzone"></a>**Perceptual Deadzone** | Defines a chromaticity protection region for perceptual gamut mapping. It helps keep colors that do not need strong remapping from being changed unnecessarily, while more extreme colors can still be compressed. |
@@ -225,6 +297,10 @@ The knee is where the curve changes shape. Spline and the adaptive ST 2094 curve
 ## Mapping Visualization
 
 Use these overlays to check the mapping. Switch them off for normal playback.
+
+![Visualize Mapping LUT draws this graphic over the video](images/mapping-graphic-720x405.webp)
+
+**Visualize Mapping LUT** draws this graphic over the video. The curved line shows the brightness curve, the colored shape shows the gamut.
 
 | Setting | What it does |
 | --- | --- |
@@ -272,6 +348,14 @@ Use these overlays to check the mapping. Switch them off for normal playback.
 ## Tone Controls
 
 The [shadows](#hdr-color-mapping-shadows), [midtones](#hdr-color-mapping-midtones) and [highlights](#hdr-color-mapping-highlights) controls each affect a different part of the brightness range.
+
+![Exposure changed in one range at a time: shadows change the hill and the water, midtones the sky, highlights the clouds and the sun](images/tone-controls-719x427.webp)
+
+Exposure changed in one range at a time: shadows change the hill and the water, midtones the sky, highlights the clouds and the sun.
+
+![Which brightness belongs to which control](images/tone-ranges-719x250.webp)
+
+Which brightness belongs to which control. The ranges blend into each other.
 
 ---
 

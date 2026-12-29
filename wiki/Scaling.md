@@ -60,6 +60,14 @@ The settings below are in the same order as in the menu.
 
 Close-up of lettering and a roof edge. **nearest** shows steps, **bicubic** is blurry, **ewa_lanczos** is sharp and smooth.
 
+![Close-up of lettering](images/upscaling-soft-719x174.webp)
+
+Close-up of lettering. **catmull_rom** is crisp, **mitchell** softer, **gaussian** the softest of the three.
+
+![Pixel art: nearest and oversample keep the hard pixels, lanczos blurs them](images/pixel-art-722x174.webp)
+
+Pixel art: **nearest** and **oversample** keep the hard pixels, **lanczos** blurs them.
+
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
 | **ewa_lanczos** (recommended) | Single hairs and eyelashes are clear. A slanted roof edge or power line runs smoothly, without small steps | A 1080p Blu-ray or a Netflix series on a 4K TV | high |
@@ -88,6 +96,10 @@ Close-up of lettering and a roof edge. **nearest** shows steps, **bicubic** is b
 
 Close-up of a blind and lettering. **lanczos** has more contrast, but dark outlines around the letters. **mitchell** looks calmer.
 
+![Close-up of lettering, scaled down](images/downscaling-soft-718x164.webp)
+
+Close-up of lettering, scaled down. **catmull_rom** is the sharpest with dark outlines, **hermite** has none, **bicubic** is the softest.
+
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
 | **mitchell** (recommended) | A fence, a striped shirt or roof tiles stay calm when the camera moves. Faces look natural | A 4K movie on a 1080p or 1440p monitor | medium |
@@ -105,6 +117,10 @@ Close-up of a blind and lettering. **lanczos** has more contrast, but dark outli
 ## Downscale in Linear Light
 
 **On (default)** keeps fine bright details when the picture gets smaller, such as stars or small lights at night. **Off** gives fewer halos at hard edges, but these details get darker.
+
+![Close-up of a night sky, scaled down from 4K](images/linear-light-719x184.webp)
+
+Close-up of a night sky, scaled down from 4K. With **Off** the stars almost disappear.
 
 <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>
 
@@ -137,6 +153,10 @@ If Ctrl+J shows **skipped (done by shader)** in the **Chroma** row, a shader doe
 
 Reduces overshoot caused by reconstruction filters. Overshoot can look like a bright outline beside a dark edge, or a dark outline beside a bright one.
 
+![Close-up of lettering with lanczos](images/anti-ringing-721x204.webp)
+
+Close-up of lettering with **lanczos**. With 0 there are dark outlines around the letters, with 1 they are gone.
+
 <a id="scaling-filters-enable-smooth-motion"></a>
 
 ## Enable Smooth Motion
@@ -154,6 +174,10 @@ Diagram: a movie with 24 frames per second on a 60 Hz screen, each box is one re
 **Setting:** Frame Mixer. It only works with **Enable Smooth Motion** set to **On**. It helps when a 24 fps movie judders on a 60 Hz TV.
 
 **Use oversample.**
+
+![Diagram: a ball moves to the right, each box is one refresh](images/frame-mixer-719x333.webp)
+
+Diagram: a ball moves to the right, each box is one refresh. **none** never blends, **oversample** only at the change, **hermite** often and **cubic** always.
 
 | Filter | What you see | Take it, for example, for |
 | --- | --- | --- |
@@ -202,6 +226,10 @@ You do not need this for normal viewing.
 
 **Keep auto** unless you build your own filter. Auto keeps the kernel and window of the starting filter.
 
+![The curves of some kernels](images/filter-kernels-719x310.webp)
+
+The curves of some kernels. Narrow with dips below 0 means sharp with outlines. Wide without dips means soft.
+
 | Kernel | Character |
 | --- | --- |
 | **box, triangle** | Simple averaging. Soft, no ringing. Mainly for downscaling. |
@@ -217,6 +245,10 @@ You do not need this for normal viewing.
 | **oversample** | Keeps hard pixels and blends only at their borders. For pixel art. |
 | **cosine, hann, hamming, welch, kaiser, blackman, bohman** | Classic window functions. As a kernel only for experiments; normally chosen as **Window**. |
 
+![The curves of some windows](images/filter-windows-719x310.webp)
+
+The curves of some windows. The faster a curve falls, the fewer outlines and the softer the picture.
+
 | Window | Character |
 | --- | --- |
 | **none** | No window. The kernel is used as it is, which gives more ringing with sinc and jinc. |
@@ -228,6 +260,14 @@ You do not need this for normal viewing.
 <a id="scaling-custom-image-upscaler"></a>
 
 ### Custom: Image Upscaler
+
+![Radius 2, 3 and 8 with the kernel sinc: the larger it is, the more outlines appear around edges](images/custom-radius-719x174.webp)
+
+**Radius** 2, 3 and 8 with the kernel sinc: the larger it is, the more outlines appear around edges.
+
+![Blur 0.8, 1.0 and 1.4: lower is sharper, higher is softer](images/custom-blur-719x174.webp)
+
+**Blur** 0.8, 1.0 and 1.4: lower is sharper, higher is softer.
 
 | Setting | What it does |
 | --- | --- |

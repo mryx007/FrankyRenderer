@@ -36,6 +36,10 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 Prüfe RGB-Ausgabepegel und Eingangsbereich am Display gemeinsam. Bei einem Pegelkonflikt können Schwarz und Weiß abgeschnitten oder ausgewaschen wirken.
 
+![Bei falschem RGB-Bereich wirkt Schwarz grau (links) oder dunkle und helle Details verschwinden (rechts)](images/rgb-range-719x153.webp)
+
+Bei falschem RGB-Bereich wirkt Schwarz grau (links) oder dunkle und helle Details verschwinden (rechts).
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="general-output-output-texture-format"></a>**Ausgabe-Texturformat** | Genauigkeit des fertigen Bildes, das zum Bildschirm geht. Empfohlen ist **Auto (Bildschirm)**. Siehe [Welches Ausgabeformat soll ich wählen?](#choosing-output-format) |
@@ -63,6 +67,10 @@ Prüfe RGB-Ausgabepegel und Eingangsbereich am Display gemeinsam. Bei einem Pege
 
 Die Strg+J-Statistik und die Bildanalyse erscheinen direkt im Video.
 
+![Die Bildanalyse bei einem HDR-Sonnenuntergang](images/image-analysis-720x624.webp)
+
+Die Bildanalyse bei einem HDR-Sonnenuntergang. Blau ist vor dem Tone Mapping, Gelb danach. Unten rechts zeigen Falschfarben, wie hell jede Stelle ist.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="general-image-analysis-image-analysis"></a>**Bildanalyse** | Bei **Ein** zeigt die Bildanalyse Messbilder wie Wellenform, Histogramm oder Falschfarben über dem Video. **Aus** blendet diese Anzeige aus. |
@@ -74,6 +82,10 @@ Die Strg+J-Statistik und die Bildanalyse erscheinen direkt im Video.
 ## Anzeigemodus
 
 Verwende nur Modi, die dein Bildschirm über den aktuellen Anschluss unterstützt. Nach dem Vollbild oder Anhalten wird der ursprüngliche Modus wiederhergestellt.
+
+![Schema: ein Film mit 24 Bildern pro Sekunde](images/display-mode-719x163.webp)
+
+Schema: ein Film mit 24 Bildern pro Sekunde. Bei 60 Hz stehen die Bilder verschieden lang, das ruckelt. Bei 24 Hz steht jedes gleich lang.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -93,6 +105,18 @@ Verwende nur Modi, die dein Bildschirm über den aktuellen Anschluss unterstütz
 <a id="general-background-transparency"></a>
 
 ## Hintergrund und Transparenz
+
+![Hintergrund: Rot / Grün / Blau: die Farbe der unbedeckten Ränder](images/background-719x156.webp)
+
+**Hintergrund: Rot / Grün / Blau**: die Farbe der unbedeckten Ränder.
+
+![Eckenrundung mit 0, 0,15 und 0,5](images/corner-rounding-719x156.webp)
+
+**Eckenrundung** mit 0, 0,15 und 0,5.
+
+![Mustergröße mit 16 und 96, hinter einem Bild mit durchsichtigen Ecken](images/checkerboard-719x225.webp)
+
+**Mustergröße** mit 16 und 96, hinter einem Bild mit durchsichtigen Ecken.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |

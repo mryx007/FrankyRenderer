@@ -60,6 +60,14 @@ Bei **Ein** fordert FrankyRenderer beim Vergrößern KI-Skalierung vom NVIDIA-Tr
 
 Nahaufnahme von Schrift und Dachkante. **nearest** zeigt Treppen, **bicubic** ist verwaschen, **ewa_lanczos** ist scharf und glatt.
 
+![Nahaufnahme von Schrift](images/upscaling-soft-719x174.webp)
+
+Nahaufnahme von Schrift. **catmull_rom** ist knackig, **mitchell** weicher, **gaussian** am weichsten von den dreien.
+
+![Pixelgrafik: nearest und oversample behalten die harten Pixel, lanczos verwischt sie](images/pixel-art-722x174.webp)
+
+Pixelgrafik: **nearest** und **oversample** behalten die harten Pixel, **lanczos** verwischt sie.
+
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |
 | **ewa_lanczos** (empfohlen) | Einzelne Haare und Wimpern sind klar. Eine schräge Dachkante oder Stromleitung läuft glatt, ohne kleine Treppen | Eine 1080p-Blu-ray oder eine Netflix-Serie auf einem 4K-Fernseher | hoch |
@@ -88,6 +96,10 @@ Nahaufnahme von Schrift und Dachkante. **nearest** zeigt Treppen, **bicubic** is
 
 Nahaufnahme von Rollladen und Schrift. **lanczos** hat mehr Kontrast, aber dunkle Ränder um die Buchstaben. **mitchell** wirkt ruhiger.
 
+![Nahaufnahme von Schrift, verkleinert](images/downscaling-soft-718x164.webp)
+
+Nahaufnahme von Schrift, verkleinert. **catmull_rom** ist am schärfsten mit dunklen Rändern, **hermite** hat keine, **bicubic** ist am weichsten.
+
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |
 | **mitchell** (empfohlen) | Ein Zaun, ein gestreiftes Hemd oder Dachziegel bleiben ruhig, wenn die Kamera schwenkt. Gesichter wirken natürlich | Einen 4K-Film auf einem 1080p- oder 1440p-Monitor | mittel |
@@ -105,6 +117,10 @@ Nahaufnahme von Rollladen und Schrift. **lanczos** hat mehr Kontrast, aber dunkl
 ## Downscale in Linear Light (In linearem Licht verkleinern)
 
 Bei **Ein (Standard)** bleiben feine helle Details beim Verkleinern erhalten, zum Beispiel Sterne oder kleine Lichter in der Nacht. Bei **Aus** gibt es weniger Halos an harten Kanten, aber diese Details werden dunkler.
+
+![Nahaufnahme eines Nachthimmels, von 4K verkleinert](images/linear-light-719x184.webp)
+
+Nahaufnahme eines Nachthimmels, von 4K verkleinert. Bei **Off** (Aus) verschwinden die Sterne fast.
 
 <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>
 
@@ -137,6 +153,10 @@ Steht bei Strg+J in der Zeile **Chroma** der Text **skipped (done by shader)**, 
 
 Unterdrückt helle und dunkle Säume an kontrastreichen Kanten, etwa um weiße Schrift. Hohe Stärke kann Kanten weicher wirken lassen.
 
+![Nahaufnahme von Schrift mit lanczos](images/anti-ringing-721x204.webp)
+
+Nahaufnahme von Schrift mit **lanczos**. Bei 0 haben die Buchstaben dunkle Ränder, bei 1 sind sie weg.
+
 <a id="scaling-filters-enable-smooth-motion"></a>
 
 ## Enable Smooth Motion (Smooth Motion aktivieren)
@@ -154,6 +174,10 @@ Schema: ein Film mit 24 Bildern pro Sekunde auf einem 60-Hz-Bildschirm, jedes K�
 **Im deutschen Menü:** Bildmischer. Er arbeitet nur, wenn **Smooth Motion aktivieren** auf **Ein** steht. Das hilft, wenn ein Film mit 24 Bildern pro Sekunde auf einem 60-Hz-Fernseher ruckelt.
 
 **Nimm oversample.**
+
+![Schema: Ein Ball läuft nach rechts, jedes Kästchen ist eine Bildschirmaktualisierung](images/frame-mixer-719x333.webp)
+
+Schema: Ein Ball läuft nach rechts, jedes Kästchen ist eine Bildschirmaktualisierung. **none** mischt nie, **oversample** nur beim Wechsel, **hermite** oft und **cubic** immer.
 
 | Filter | Das siehst du | Nimm ihn zum Beispiel für |
 | --- | --- | --- |
@@ -202,6 +226,10 @@ Für normales Schauen brauchst du das nicht.
 
 **Lass auto eingestellt**, außer du baust einen eigenen Filter. Auto übernimmt Filterkern und Fensterfunktion des Ausgangsfilters.
 
+![Die Kurven einiger Filterkerne](images/filter-kernels-719x310.webp)
+
+Die Kurven einiger Filterkerne. Schmal mit Dellen unter 0 heißt scharf mit Rändern. Breit ohne Dellen heißt weich.
+
 | Filterkern | Charakter |
 | --- | --- |
 | **box, triangle** | Einfaches Mitteln. Weich, kein Ringing. Vor allem zum Verkleinern. |
@@ -217,6 +245,10 @@ Für normales Schauen brauchst du das nicht.
 | **oversample** | Behält harte Pixel und mischt nur an ihren Rändern. Für Pixelgrafik. |
 | **cosine, hann, hamming, welch, kaiser, blackman, bohman** | Klassische Fensterfunktionen. Als Filterkern nur für Experimente; normalerweise als **Fensterfunktion** gewählt. |
 
+![Die Kurven einiger Fensterfunktionen](images/filter-windows-719x310.webp)
+
+Die Kurven einiger Fensterfunktionen. Je schneller eine Kurve fällt, desto weniger Ränder und desto weicher das Bild.
+
 | Fensterfunktion | Charakter |
 | --- | --- |
 | **none** | Keine Fensterfunktion. Der Filterkern wirkt unverändert, mit sinc und jinc gibt das mehr Ringing. |
@@ -228,6 +260,14 @@ Für normales Schauen brauchst du das nicht.
 <a id="scaling-custom-image-upscaler"></a>
 
 ### Custom: Image Upscaler (Hochskalierung des Bildes)
+
+![Radius 2, 3 und 8 mit dem Filterkern sinc: Je größer, desto mehr Ränder entstehen an Kanten](images/custom-radius-719x174.webp)
+
+**Radius** 2, 3 und 8 mit dem Filterkern sinc: Je größer, desto mehr Ränder entstehen an Kanten.
+
+![Unschärfe 0,8, 1,0 und 1,4: niedriger ist schärfer, höher ist weicher](images/custom-blur-719x174.webp)
+
+**Unschärfe** 0,8, 1,0 und 1,4: niedriger ist schärfer, höher ist weicher.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |

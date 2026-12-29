@@ -34,6 +34,18 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 Unter **Strg+J** siehst du das Quellgamma und, soweit verfügbar, das Ausgabegamma.
 
+![Auf einem P3-Bildschirm ohne eigenen sRGB-Modus: Mit BT.709 wirken die Farben zu kräftig, mit P3-D65 stimmen sie](images/display-gamut-719x219.webp)
+
+Auf einem P3-Bildschirm ohne eigenen sRGB-Modus: Mit **BT.709** wirken die Farben zu kräftig, mit **P3-D65** stimmen sie.
+
+![Die Farbräume im Vergleich](images/gamut-triangles-629x415.webp)
+
+Die Farbräume im Vergleich. Ein größeres Dreieck enthält mehr Farben.
+
+![Die Kurven für Display-Gamma in der dunklen Hälfte: Eine höhere Zahl macht dunkle Stellen dunkler](images/gamma-curves-719x310.webp)
+
+Die Kurven für **Display-Gamma** in der dunklen Hälfte: Eine höhere Zahl macht dunkle Stellen dunkler.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="color-management-display-display-gamut"></a>**Display-Farbraum** | Die Farben, die dein Bildschirm zeigt. Nicht verfügbar, solange ein ICC-Profil genutzt wird. **BT.709** (Standard) passt für normale Monitore und Fernseher im sRGB-Modus. **P3-D65 (Display P3)** passt für Bildschirme mit großem Farbraum im nativen Modus; so wirken Farben nicht übersättigt. **BT.2020** nur für Bildschirme, die ihn wirklich abdecken. **DCI-P3 (DCI white)** ist für Kinoprojektoren; sein Weiß wirkt auf einem Monitor grünlich. **SMPTE C** und **EBU / PAL** sind für alte NTSC- und PAL-Röhrenbildschirme. |
@@ -59,6 +71,10 @@ Ein ICC-Profil beschreibt die Farbwiedergabe des Displays. Wenn mehrere aktive K
 ## 3D-LUT
 
 Eine 3D-LUT ersetzt Eingabefarben durch andere Farben. Bei **LUT aus dem Videoordner** passt etwa **Film.cube** zu **Film.mkv**.
+
+![Beispiel für eine 3D-LUT, die helle Stellen wärmer macht](images/lut-719x219.webp)
+
+Beispiel für eine 3D-LUT, die helle Stellen wärmer macht.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |

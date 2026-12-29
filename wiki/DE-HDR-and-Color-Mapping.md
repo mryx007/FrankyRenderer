@@ -46,6 +46,10 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 ## Ausgabe von HDR
 
+![HDR ohne Umwandlung wirkt blass und grau (links)](images/hdr-washed-out-719x224.webp)
+
+HDR ohne Umwandlung wirkt blass und grau (links). Mit Tone Mapping stimmt das Bild (rechts).
+
 | Ziel | Passender Modus |
 | --- | --- |
 | HDR dem Bildschirm überlassen | HDR an den Bildschirm weitergeben |
@@ -76,6 +80,14 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 
 HDR-Sonnenuntergang auf einem SDR-Bildschirm. Bei **Clip** brennen Wolken und Sonne aus. **Spline** behält die Zeichnung, wirkt aber dunkler.
 
+![Dieselbe Szene: BT.2446A ist am dunkelsten, Reinhard am hellsten, Spline liegt dazwischen](images/tone-mapping-curves-719x147.webp)
+
+Dieselbe Szene: **BT.2446A** ist am dunkelsten, **Reinhard** am hellsten, **Spline** liegt dazwischen.
+
+![So stark dunkelt jede Funktion ab](images/curves-719x310.webp)
+
+So stark dunkelt jede Funktion ab. Je höher die Kurve, desto heller das Bild. **Clip** (Abschneiden) kappt alles über 203 Nits.
+
 | Funktion | Wann sie hilft und was sich ändert |
 | --- | --- |
 | **Automatisch (Metadaten)** | Erste Wahl. Nutzt meist Spline und schaltet bei passenden HDR10+-Metadaten auf ST 2094-40. Unter **Strg+J → Tone mapping** siehst du die gewählte Kurve. |
@@ -103,6 +115,10 @@ HDR-Sonnenuntergang auf einem SDR-Bildschirm. Bei **Clip** brennen Wolken und So
 ![Sehr kräftige HDR-Farben auf einem normalen Bildschirm](images/gamut-mapping-719x181.webp)
 
 Sehr kräftige HDR-Farben auf einem normalen Bildschirm. Bei **Clip** (Abschneiden) verblasst das Muster an hellen Stellen, **Perceptual** (Wahrnehmungsorientiert) erhält mehr davon.
+
+![Darken (Abdunkeln) macht das ganze Bild dunkler](images/gamut-mapping-more-719x156.webp)
+
+**Darken** (Abdunkeln) macht das ganze Bild dunkler. **Highlight Out-of-Gamut** (Farben außerhalb des Farbumfangs hervorheben) markiert nicht darstellbare Farben mit Falschfarben.
 
 | Funktion | Wann und was sich ändert |
 | --- | --- |
@@ -139,6 +155,22 @@ Die Erkennung misst, wie hell das aktuelle Bild wirklich ist, und nutzt diesen W
 
 Glättung und Szenenschwellen bestimmen, wie schnell die gemessene Spitzenhelligkeit auf Änderungen reagiert. Die Standardwerte passen für die meisten Filme.
 
+![Spitzenhelligkeitserkennung aktivieren: eine dunkle Szene aus einer Datei, die 4000 Nits angibt](images/peak-detection-719x210.webp)
+
+**Spitzenhelligkeitserkennung aktivieren**: eine dunkle Szene aus einer Datei, die 4000 Nits angibt. Bei **Off** (Aus) wird sie unnötig dunkel.
+
+![Übersteuerung anzeigen mit der Funktion Abschneiden: Bei On (Ein) markieren Blau und Violett die Stellen, an denen Details verloren gehen](images/show-clipping-719x210.webp)
+
+**Übersteuerung anzeigen** mit der Funktion **Abschneiden**: Bei **On** (Ein) markieren Blau und Violett die Stellen, an denen Details verloren gehen.
+
+![Beispiel für den Glättungszeitraum ohne Szenenerkennung: Bei 0 springt der Wert sofort, bei 20 und 60 folgt er immer langsamer](images/peak-smoothing-719x250.webp)
+
+Beispiel für den **Glättungszeitraum** ohne Szenenerkennung: Bei 0 springt der Wert sofort, bei 20 und 60 folgt er immer langsamer.
+
+![Perzentil 100, 99 und 95: Niedriger ignoriert die hellsten Stellen, dadurch wird der Rest heller](images/peak-percentile-722x157.webp)
+
+**Perzentil** 100, 99 und 95: Niedriger ignoriert die hellsten Stellen, dadurch wird der Rest heller.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**Spitzenhelligkeitserkennung aktivieren** | Bei **Ein** kann der Renderer die Szenenhelligkeit für das Tone Mapping messen. Bei **Aus** entfällt die Messung. Dann richtet sich das Mapping nach den verfügbaren Metadaten. |
@@ -156,6 +188,22 @@ Glättung und Szenenschwellen bestimmen, wie schnell die gemessene Spitzenhellig
 
 Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. Bei Spline und den adaptiven ST-2094-Kurven kann er von Szene zu Szene wandern. Wenn dir vor allem helle Details fehlen, vergleiche zuerst die [Tone-Mapping-Funktionen](#choosing-a-tone-mapping-function).
 
+![Knickpunktanpassung mit Spline: Höher macht hier die mittleren Töne dunkler](images/curve-knee-adaptation-719x310.webp)
+
+**Knickpunktanpassung** mit Spline: Höher macht hier die mittleren Töne dunkler.
+
+![Minimaler Knickpunkt in einer sehr dunklen Szene mit Spline: Höher macht hier die mittleren Töne heller](images/curve-knee-minimum-719x310.webp)
+
+**Minimaler Knickpunkt** in einer sehr dunklen Szene mit Spline: Höher macht hier die mittleren Töne heller.
+
+![Standardknickpunkt mit Spline: Er verschiebt die Stelle, an der die Kurve abknickt](images/curve-knee-default-719x310.webp)
+
+**Standardknickpunkt** mit Spline: Er verschiebt die Stelle, an der die Kurve abknickt.
+
+![Knickpunktversatz für BT.2390: Höher beginnt früher mit der Kompression, das Bild wird dunkler](images/curve-knee-offset-719x310.webp)
+
+**Knickpunktversatz für BT.2390**: Höher beginnt früher mit der Kompression, das Bild wird dunkler.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="hdr-color-mapping-tone-mapping-knee-knee-adaptation"></a>**Knickpunktanpassung** | Höher passt die Helligkeit um den Knickpunkt stärker an den Zielbereich an. Niedriger hält sie eher nahe an der Quelle. Vergleiche mit Spline ein Gesicht in einer dunklen und einer hellen Szene. |
@@ -167,6 +215,18 @@ Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. 
 <a id="hdr-color-mapping-tone-mapping-constants"></a>
 
 ## Konstanten für Tone Mapping
+
+![Kontrast für Reinhard mit 0,1, 0,5 und 0,9: höher ist heller](images/reinhard-contrast-719x147.webp)
+
+**Kontrast für Reinhard** mit 0,1, 0,5 und 0,9: höher ist heller.
+
+![Lineare Belichtung mit 0,5, 1 und 2: höher ist heller](images/linear-exposure-719x147.webp)
+
+**Lineare Belichtung** mit 0,5, 1 und 2: höher ist heller.
+
+![Kontrast für Spline: Höher macht die Kurve in der Mitte steiler und die Lichter heller](images/curve-spline-contrast-719x310.webp)
+
+**Kontrast für Spline**: Höher macht die Kurve in der Mitte steiler und die Lichter heller.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -200,6 +260,18 @@ Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. 
 
 ## Konstanten für Gamut Mapping
 
+![Wahrnehmungsbezogener Schonbereich 0 und 1: Bei 1 bleiben die Farben kräftiger, feine Muster sieht man aber schlechter](images/perceptual-deadzone-719x224.webp)
+
+**Wahrnehmungsbezogener Schonbereich** 0 und 1: Bei 1 bleiben die Farben kräftiger, feine Muster sieht man aber schlechter.
+
+![Stärke der Wahrnehmungsanpassung 0 und 1: Bei 1 bleiben die Muster sichtbar, die Farben werden aber schwächer](images/perceptual-strength-719x224.webp)
+
+**Stärke der Wahrnehmungsanpassung** 0 und 1: Bei 1 bleiben die Muster sichtbar, die Farben werden aber schwächer.
+
+![Farbmetrisches Gamma 0,5 und 4: Bei 4 sind die Farben heller, Muster verschwinden aber](images/colorimetric-gamma-719x224.webp)
+
+**Farbmetrisches Gamma** 0,5 und 4: Bei 4 sind die Farben heller, Muster verschwinden aber.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="hdr-color-mapping-gamut-mapping-constants-perceptual-deadzone"></a>**Wahrnehmungsbezogener Schonbereich** | Schützt Farben, die bereits innerhalb des Zielfarbumfangs liegen, vor wahrnehmungsorientierter Neuzuordnung. |
@@ -225,6 +297,10 @@ Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. 
 ## Visualisierung der Farbumrechnung
 
 Diese Anzeigen helfen bei der Kontrolle der Zuordnung. Schalte sie für normale Wiedergabe aus.
+
+![LUT für die Farbumrechnung visualisieren legt diese Grafik über das Video](images/mapping-graphic-720x405.webp)
+
+**LUT für die Farbumrechnung visualisieren** legt diese Grafik über das Video. Die gebogene Linie zeigt die Helligkeitskurve, die farbige Form den Farbumfang.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -272,6 +348,14 @@ Diese Anzeigen helfen bei der Kontrolle der Zuordnung. Schalte sie für normale 
 ## Tonwertkorrektur
 
 Die Regler für [Schatten](#hdr-color-mapping-shadows), [Mitteltöne](#hdr-color-mapping-midtones) und [Lichter](#hdr-color-mapping-highlights) beeinflussen jeweils einen Teil des Helligkeitsbereichs.
+
+![Belichtung jeweils nur in einem Bereich geändert: Tiefen (Shadows) ändern Hügel und Wasser, Mitteltöne (Midtones) den Himmel, Lichter (Highlights) Wolken und Sonne](images/tone-controls-719x427.webp)
+
+Belichtung jeweils nur in einem Bereich geändert: Tiefen (Shadows) ändern Hügel und Wasser, Mitteltöne (Midtones) den Himmel, Lichter (Highlights) Wolken und Sonne.
+
+![Welche Helligkeit zu welchem Regler gehört: Tiefen (Shadows), Mitteltöne (Midtones), Lichter (Highlights)](images/tone-ranges-719x250.webp)
+
+Welche Helligkeit zu welchem Regler gehört: Tiefen (Shadows), Mitteltöne (Midtones), Lichter (Highlights). Die Bereiche gehen ineinander über.
 
 ---
 

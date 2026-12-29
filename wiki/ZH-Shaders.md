@@ -77,6 +77,10 @@
 
 面向照片类内容的 2 倍放大，可选锐化。
 
+![放大两倍的文字特写](images/shader-aiupscale-719x204.webp)
+
+放大两倍的文字特写。选择 **On** （开启）时边缘更锐利，但会出现暗边。
+
 | 设置 | 作用 |
 | --- | --- |
 | <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**锐化 (SHARP)** | **开启**时在放大过程中加入锐化。文字或皮肤可能显得更生硬。**关闭**时使用普通的放大版本。 |
@@ -125,6 +129,10 @@
 
 减少缩放留下的明亮或暗色轮廓。
 
+![使用 lanczos 缩放的文字特写](images/shader-anti-ringing-721x204.webp)
+
+使用 **lanczos** 缩放的文字特写。选择 **On** （开启）时暗边消失。
+
 | 设置 | 作用 |
 | --- | --- |
 | <a id="shaders-anti-ringing-sample-taps-tap"></a>**采样抽头 (TAP)** | 改变估算局部画面上下限时的采样范围。范围越大，可接受的边缘数值会改变，采样开销也会增加。 |
@@ -158,6 +166,14 @@
 
 在降噪的同时考虑边缘处的亮度或颜色差异。
 
+![带有细微噪点的画面特写](images/shader-bilateral-719x184.webp)
+
+带有细微噪点的画面特写。选择 **On** （开启）时画面更干净。
+
+![SR 为 0.05 和 0.3：越高，去除的噪点越多，但边缘越柔和](images/bilateral-strength-719x204.webp)
+
+**SR** 为 0.05 和 0.3：越高，去除的噪点越多，但边缘越柔和。
+
 | 设置 | 作用 |
 | --- | --- |
 | <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**采样抽头 (TAP)** | 控制采样范围。着色器围绕中心在两个方向上循环；数值 5 并不表示总共只有五个采样。 |
@@ -175,6 +191,10 @@
 <a id="shaders-cfl-prediction-enabled"></a>
 
 重建边缘处的颜色分辨率时，以亮度作为参考。
+
+![红色文字，与大多数视频一样以较低的颜色分辨率保存](images/shader-cfl-719x192.webp)
+
+红色文字，与大多数视频一样以较低的颜色分辨率保存。选择 **On** （开启）时边缘干净。
 
 | 设置 | 作用 |
 | --- | --- |
@@ -236,6 +256,10 @@
 
 神经网络放大。请检查细线和 GPU 时间。
 
+![放大两倍的文字特写](images/shader-cunny-719x204.webp)
+
+放大两倍的文字特写。选择 **On** （开启）时边缘更锐利且干净。
+
 <a id="shaders-cunny-2x12-ds-chain-position"></a>
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
@@ -247,6 +271,14 @@
 <a id="shaders-dpid-enabled"></a>
 
 缩小画面时保留细节。请检查运动中的图案。
+
+![缩小后的文字特写](images/shader-dpid-719x192.webp)
+
+缩小后的文字特写。选择 **On** （开启）时边缘更硬朗清晰。
+
+![LBD 为 0 和 2.5：越高，边缘越硬朗](images/dpid-detail-721x220.webp)
+
+**LBD** 为 0 和 2.5：越高，边缘越硬朗。
 
 | 设置 | 作用 |
 | --- | --- |
@@ -290,6 +322,10 @@
 
 用于 2 倍放大的神经网络放大。
 
+![放大两倍的文字特写](images/shader-fsrcnnx-719x204.webp)
+
+放大两倍的文字特写。选择 **On** （开启）时边缘更锐利。
+
 <a id="shaders-fsrcnnx-2x-chain-position"></a>
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
@@ -322,6 +358,14 @@
 
 平滑渐变中的阶梯。请检查暗部过渡和胶片颗粒。
 
+![昏暗的夜空，此处已提亮](images/shader-hdeband-719x194.webp)
+
+昏暗的夜空，此处已提亮。选择 **On** （开启）时色阶消失。
+
+![半径 为 4 和 32：较大的半径可消除宽色阶](images/hdeband-radius-719x194.webp)
+
+**半径** 为 4 和 32：较大的半径可消除宽色阶。此处已提亮。
+
 | 设置 | 作用 |
 | --- | --- |
 | <a id="shaders-hdeband-s-s"></a>**S (S)** | 设定参考权重的空间衰减。数值越大，远处采样的作用减弱得越多。 |
@@ -346,6 +390,10 @@
 
 以边缘为参考重建颜色分辨率。
 
+![红色文字，与大多数视频一样以较低的颜色分辨率保存](images/shader-krigbilateral-719x192.webp)
+
+红色文字，与大多数视频一样以较低的颜色分辨率保存。选择 **On** （开启）时边缘干净。
+
 <a id="shaders-krigbilateral-chain-position"></a>
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
@@ -357,6 +405,10 @@
 <a id="shaders-neo-f3kdb-enabled"></a>
 
 减少色带的另一种方法，可选择添加颗粒。
+
+![颗粒 为 0 和 0.04：越高，加入的可见噪点越多](images/f3kdb-grain-719x194.webp)
+
+**颗粒** 为 0 和 0.04：越高，加入的可见噪点越多。此处已提亮。
 
 | 设置 | 作用 |
 | --- | --- |
@@ -457,6 +509,10 @@
 <a id="shaders-ssimdownscaler-enabled"></a>
 
 缩小画面时利用局部图像细节。可从 Mitchell 开始。“过度锐化 (THR)”会额外增加锐化。
+
+![缩小后的文字特写](images/shader-ssimdownscaler-719x192.webp)
+
+缩小后的文字特写。选择 **On** （开启）时边缘对比更强。
 
 | 设置 | 作用 |
 | --- | --- |

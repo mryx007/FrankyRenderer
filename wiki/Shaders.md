@@ -77,6 +77,10 @@ The processing stage determines when a shader runs. Some run only when enlarging
 
 2× upscaling for photographic material, with optional sharpening.
 
+![Close-up of lettering at double size](images/shader-aiupscale-719x204.webp)
+
+Close-up of lettering at double size. With **On** the edges are sharper, but get dark outlines.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Sharpen (SHARP)** | **On** adds sharpening during upscaling. Text or skin can look harsher. **Off** uses the normal upscaling variant. |
@@ -125,6 +129,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 Reduces bright or dark outlines left by scaling.
 
+![Close-up of lettering scaled with lanczos](images/shader-anti-ringing-721x204.webp)
+
+Close-up of lettering scaled with **lanczos**. With **On** the dark outlines disappear.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-anti-ringing-sample-taps-tap"></a>**Sample Taps (TAP)** | Changes the neighborhood sampled to estimate local image limits. A larger neighborhood changes what counts as an acceptable edge value and increases sampling work. |
@@ -158,6 +166,14 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 Reduces noise while accounting for differences in brightness or color across edges.
 
+![Close-up of a picture with fine noise](images/shader-bilateral-719x184.webp)
+
+Close-up of a picture with fine noise. With **On** it becomes calmer.
+
+![SR 0.05 and 0.3: higher removes more noise, but makes edges softer](images/bilateral-strength-719x204.webp)
+
+**SR** 0.05 and 0.3: higher removes more noise, but makes edges softer.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Sample Taps (TAP)** | Controls the reach of the sampled neighborhood. The shader loops around the center in both directions; a value of 5 does not mean only five total texture samples. |
@@ -175,6 +191,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 <a id="shaders-cfl-prediction-enabled"></a>
 
 Uses brightness as a guide when reconstructing color resolution at edges.
+
+![Red lettering, saved with coarse color as in most videos](images/shader-cfl-719x192.webp)
+
+Red lettering, saved with coarse color as in most videos. With **On** the edges are clean.
 
 | Setting | What it does |
 | --- | --- |
@@ -236,6 +256,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 Neural upscaling. Check fine lines and GPU time.
 
+![Close-up of lettering at double size](images/shader-cunny-719x204.webp)
+
+Close-up of lettering at double size. With **On** the edges are sharper and stay clean.
+
 <a id="shaders-cunny-2x12-ds-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
@@ -247,6 +271,14 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 <a id="shaders-dpid-enabled"></a>
 
 Preserves detail when reducing the image. Check patterns in motion.
+
+![Close-up of lettering, scaled down](images/shader-dpid-719x192.webp)
+
+Close-up of lettering, scaled down. With **On** the edges are harder and clearer.
+
+![LBD 0 and 2.5: higher makes edges harder](images/dpid-detail-721x220.webp)
+
+**LBD** 0 and 2.5: higher makes edges harder.
 
 | Setting | What it does |
 | --- | --- |
@@ -290,6 +322,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 Neural upscaling for 2× enlargement.
 
+![Close-up of lettering at double size](images/shader-fsrcnnx-719x204.webp)
+
+Close-up of lettering at double size. With **On** the edges are sharper.
+
 <a id="shaders-fsrcnnx-2x-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
@@ -322,6 +358,14 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 Smooths steps in gradients. Check dark transitions and film grain.
 
+![Dark evening sky, brightened here](images/shader-hdeband-719x194.webp)
+
+Dark evening sky, brightened here. With **On** the steps disappear.
+
+![RADIUS 4 and 32: the larger radius removes wide steps](images/hdeband-radius-719x194.webp)
+
+**RADIUS** 4 and 32: the larger radius removes wide steps. Brightened here.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-hdeband-s-s"></a>**S (S)** | Sets the spatial falloff of reference weights. Larger values reduce the contribution of distant samples more strongly. |
@@ -346,6 +390,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 Reconstructs color resolution using edges as a guide.
 
+![Red lettering, saved with coarse color as in most videos](images/shader-krigbilateral-719x192.webp)
+
+Red lettering, saved with coarse color as in most videos. With **On** the edges are clean.
+
 <a id="shaders-krigbilateral-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
@@ -357,6 +405,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 <a id="shaders-neo-f3kdb-enabled"></a>
 
 Another way to reduce banding, with optional grain.
+
+![GRAIN 0 and 0.04: higher adds visible noise](images/f3kdb-grain-719x194.webp)
+
+**GRAIN** 0 and 0.04: higher adds visible noise. Brightened here.
 
 | Setting | What it does |
 | --- | --- |
@@ -457,6 +509,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 <a id="shaders-ssimdownscaler-enabled"></a>
 
 Uses local image detail when reducing size. Try Mitchell as a starting point. Oversharp (THR) adds sharpening.
+
+![Close-up of lettering, scaled down](images/shader-ssimdownscaler-719x192.webp)
+
+Close-up of lettering, scaled down. With **On** the contrast at the edges is higher.
 
 | Setting | What it does |
 | --- | --- |

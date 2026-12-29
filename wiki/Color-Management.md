@@ -34,6 +34,18 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 **Ctrl+J** shows the source gamma and, when available, the output gamma.
 
+![On a P3 screen without its own sRGB mode: with BT.709 the colors look too strong, with P3-D65 they are right](images/display-gamut-719x219.webp)
+
+On a P3 screen without its own sRGB mode: with **BT.709** the colors look too strong, with **P3-D65** they are right.
+
+![The color ranges compared](images/gamut-triangles-629x415.webp)
+
+The color ranges compared. A larger triangle contains more colors.
+
+![The Display Gamma curves in the dark half: a higher number makes dark areas darker](images/gamma-curves-719x310.webp)
+
+The **Display Gamma** curves in the dark half: a higher number makes dark areas darker.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="color-management-display-display-gamut"></a>**Display Gamut** | The colors your display shows. Not available while an ICC profile is used. **BT.709** (default) fits normal monitors and TVs in sRGB mode. **P3-D65 (Display P3)** fits wide-gamut monitors and TVs in their native mode; this keeps colors from looking oversaturated. **BT.2020** only for displays that really cover it. **DCI-P3 (DCI white)** is for cinema projectors; its white looks greenish on a monitor. **SMPTE C** and **EBU / PAL** are for old NTSC and PAL tube displays. |
@@ -59,6 +71,10 @@ An ICC profile describes how the display reproduces color. If several active cor
 ## 3D LUT
 
 A 3D LUT maps input colors to new colors. With **LUT from Video Folder**, a file such as **Film.cube** matches **Film.mkv**.
+
+![Example of a 3D LUT that makes bright areas warmer](images/lut-719x219.webp)
+
+Example of a 3D LUT that makes bright areas warmer.
 
 | Setting | What it does |
 | --- | --- |

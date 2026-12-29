@@ -77,6 +77,10 @@ Bei **Ein** sortiert FrankyRenderer geeignete Shader innerhalb ihrer Verarbeitun
 
 Zweifache Hochskalierung für fotografisches Material mit optionaler Schärfung.
 
+![Nahaufnahme von Schrift in doppelter Größe](images/shader-aiupscale-719x204.webp)
+
+Nahaufnahme von Schrift in doppelter Größe. Bei **On** (Ein) sind die Kanten schärfer, bekommen aber dunkle Ränder.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Nachschärfen (SHARP)** | Bei **Ein** schärft der Shader beim Hochskalieren zusätzlich. Schrift oder Haut kann dadurch härter wirken. Bei **Aus** bleibt es bei der normalen Hochskalierung. |
@@ -125,6 +129,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Dämpft Überschwingen an Kanten nach der Skalierung.
 
+![Nahaufnahme von Schrift, mit lanczos skaliert](images/shader-anti-ringing-721x204.webp)
+
+Nahaufnahme von Schrift, mit **lanczos** skaliert. Bei **On** (Ein) verschwinden die dunklen Ränder.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-anti-ringing-sample-taps-tap"></a>**Abtastpunkte (TAP)** | Bestimmt, wie viele Nachbarpixel der Shader zur Erkennung von Säumen prüft. Mehr kostet GPU-Zeit. |
@@ -158,6 +166,14 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Glättet Rauschen mit Rücksicht auf Helligkeits- oder Farbunterschiede an Kanten.
 
+![Nahaufnahme eines Bildes mit feinem Rauschen](images/shader-bilateral-719x184.webp)
+
+Nahaufnahme eines Bildes mit feinem Rauschen. Bei **On** (Ein) wird es ruhiger.
+
+![SR 0,05 und 0,3: Höher entfernt mehr Rauschen, macht aber Kanten weicher](images/bilateral-strength-719x204.webp)
+
+**SR** 0,05 und 0,3: Höher entfernt mehr Rauschen, macht aber Kanten weicher.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Abtastpunkte (TAP)** | Bestimmt, wie weit der Filter um jedes Pixel sucht. Mehr Abtastpunkte können deutlich mehr GPU-Zeit kosten. |
@@ -175,6 +191,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-cfl-prediction-enabled"></a>
 
 Nutzt Helligkeitsinformationen, um Farbauflösung an Kanten zu rekonstruieren.
+
+![Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos](images/shader-cfl-719x192.webp)
+
+Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos. Bei **On** (Ein) sind die Kanten sauber.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -236,6 +256,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Neuronaler Hochskalierer. Prüfe feine Linien und GPU-Zeit.
 
+![Nahaufnahme von Schrift in doppelter Größe](images/shader-cunny-719x204.webp)
+
+Nahaufnahme von Schrift in doppelter Größe. Bei **On** (Ein) sind die Kanten schärfer und bleiben sauber.
+
 <a id="shaders-cunny-2x12-ds-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
@@ -247,6 +271,14 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-dpid-enabled"></a>
 
 Detailerhaltendes Verkleinern. Prüfe Bewegungen in Bereichen mit regelmäßigem Muster.
+
+![Nahaufnahme von Schrift, verkleinert](images/shader-dpid-719x192.webp)
+
+Nahaufnahme von Schrift, verkleinert. Bei **On** (Ein) sind die Kanten härter und klarer.
+
+![LBD 0 und 2,5: Höher macht Kanten härter](images/dpid-detail-721x220.webp)
+
+**LBD** 0 und 2,5: Höher macht Kanten härter.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -290,6 +322,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Neuronaler Hochskalierer für eine zweifache Vergrößerung.
 
+![Nahaufnahme von Schrift in doppelter Größe](images/shader-fsrcnnx-719x204.webp)
+
+Nahaufnahme von Schrift in doppelter Größe. Bei **On** (Ein) sind die Kanten schärfer.
+
 <a id="shaders-fsrcnnx-2x-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
@@ -322,6 +358,14 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Glättet Stufen in Farbverläufen. Prüfe dunkle Übergänge und Filmkorn.
 
+![Dunkler Abendhimmel, hier aufgehellt](images/shader-hdeband-719x194.webp)
+
+Dunkler Abendhimmel, hier aufgehellt. Bei **On** (Ein) verschwinden die Stufen.
+
+![Radius 4 und 32: Der größere Radius entfernt breite Stufen](images/hdeband-radius-719x194.webp)
+
+**Radius** 4 und 32: Der größere Radius entfernt breite Stufen. Hier aufgehellt.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-hdeband-s-s"></a>**S (S)** | Höher gibt weiter entfernten Pixeln weniger Einfluss bei der Glättung. |
@@ -346,6 +390,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Kantenorientierte Rekonstruktion der Farbauflösung.
 
+![Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos](images/shader-krigbilateral-719x192.webp)
+
+Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos. Bei **On** (Ein) sind die Kanten sauber.
+
 <a id="shaders-krigbilateral-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
@@ -357,6 +405,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-neo-f3kdb-enabled"></a>
 
 Alternative zur Reduktion von Banding mit optionalem Korn.
+
+![Körnung 0 und 0,04: Höher fügt sichtbares Rauschen hinzu](images/f3kdb-grain-719x194.webp)
+
+**Körnung** 0 und 0,04: Höher fügt sichtbares Rauschen hinzu. Hier aufgehellt.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -457,6 +509,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-ssimdownscaler-enabled"></a>
 
 Verfeinert das Verkleinern anhand lokaler Bildstruktur. Mitchell eignet sich als Ausgangspunkt. Überschärfung (THR) ergänzt die Schärfung.
+
+![Nahaufnahme von Schrift, verkleinert](images/shader-ssimdownscaler-719x192.webp)
+
+Nahaufnahme von Schrift, verkleinert. Bei **On** (Ein) ist der Kontrast an den Kanten höher.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
