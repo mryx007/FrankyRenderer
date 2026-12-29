@@ -43,6 +43,8 @@ HWND channel = FindWindowExW(HWND_MESSAGE, NULL, L"FrankyRendererControl", L"123
 | `shortcut` | Перечисляет все действия сочетаний клавиш. |
 | `status` | Показывает состояние воспроизведения, файл, позицию, длительность, профиль, [формат изображения](#control-channel-ratio) (`ratio`) и статистику. |
 
+Для каждой команды есть небольшой скрипт в разделе [Короткие примеры](#control-channel-samples).
+
 <a id="control-channel-settings"></a>
 
 ## Изменить настройки
@@ -246,9 +248,61 @@ if __name__ == '__main__':
 | `shortcut Statistics` | `ok` | Включить или выключить статистику Ctrl+J |
 | `set Renderer.saturation=abc` | `error invalid value` | Не число, ничего не меняется |
 
-Следующие скрипты используют `ask` из примера выше. Сохраните их в одной папке с `franky.py`.
+Ниже для каждой команды есть небольшой скрипт. Все они используют `ask` из [примера на Python](#control-channel-example). Сохраните их в той же папке, что и `franky.py`.
 
-Повысить насыщенность и сохранить:
+<details>
+<summary>get Section.key: прочитать одну настройку</summary>
+
+Выводит насыщенность.
+
+```python
+from franky import ask
+
+value = (ask('get Renderer.saturation') or '').partition('=')[2].strip()
+print('Saturation:', value)
+```
+
+</details>
+
+<details>
+<summary>get: узнать, что меняет щелчок в меню</summary>
+
+Сравнивает все настройки до и после. Так можно найти имя настройки.
+
+```python
+from franky import ask
+
+before = (ask('get') or '').splitlines()
+input('Change something in the menu, then press Enter here.')
+for line in (ask('get') or '').splitlines():
+    if line not in before:
+        print(line)
+```
+
+</details>
+
+<details>
+<summary>set Section.key=value: сравнить два апскейлера</summary>
+
+Каждые 3 секунды переключает **bilinear** и **ewa_lanczos**, затем возвращает всё как было.
+
+```python
+import time
+from franky import ask
+
+for name in ['bilinear', 'ewa_lanczos'] * 3:
+    ask(f'set Scaling.upscaler.filter="{name}"')
+    print(name)
+    time.sleep(3)
+ask('revert')
+```
+
+</details>
+
+<details>
+<summary>commit: сохранить изменение</summary>
+
+Повышает насыщенность и сохраняет её.
 
 ```python
 from franky import ask
@@ -257,7 +311,12 @@ ask('set Renderer.saturation=1.2')
 ask('commit')
 ```
 
-Попробовать дебандинг 10 секунд, затем отменить:
+</details>
+
+<details>
+<summary>revert: отменить изменение</summary>
+
+Включает устранение полос на 10 секунд, затем отменяет его.
 
 ```python
 import time
@@ -268,7 +327,27 @@ time.sleep(10)
 ask('revert')
 ```
 
-С 20 часов использовать свой профиль Evening, в остальное время автоматический выбор:
+</details>
+
+<details>
+<summary>choices Section.key: показать все апскейлеры изображения</summary>
+
+Выводит каждое значение, которое принимает настройка.
+
+```python
+from franky import ask
+
+for line in (ask('choices Scaling.upscaler.filter') or '').splitlines():
+    if line.startswith('option='):
+        print(line.split('\t')[1])
+```
+
+</details>
+
+<details>
+<summary>profile Name: использовать свой профиль вечером</summary>
+
+С 20 часов действует ваш профиль Evening, иначе автоматический выбор.
 
 ```python
 import time
@@ -278,12 +357,105 @@ evening = time.localtime().tm_hour >= 20
 print(ask('profile Evening' if evening else 'profile'))
 ```
 
-Показать, что сейчас воспроизводится:
+</details>
+
+<details>
+<summary>profile: увидеть, что делает профиль</summary>
+
+Показывает видео с основным профилем 5 секунд, затем возвращает автоматический выбор.
+
+```python
+import time
+from franky import ask
+
+ask('profile Main')
+time.sleep(5)
+ask('profile')
+```
+
+</details>
+
+<details>
+<summary>profiles: выбрать профиль из списка</summary>
+
+Показывает все профили с номерами. Введите номер, чтобы переключиться.
 
 ```python
 from franky import ask
 
-for line in (ask('status') or '').splitlines():
-    if line.startswith(('state=', 'file=', 'profile=')):
-        print(line)
+names = [line[8:] for line in (ask('profiles') or '').splitlines()]
+for number, name in enumerate(names, 1):
+    print(number, name)
+choice = int(input('Number: '))
+print(ask('profile ' + names[choice - 1]))
 ```
+
+</details>
+
+<details>
+<summary>shortcut Action: сравнить с шейдерами и без них</summary>
+
+Выключает все шейдеры на 5 секунд, затем снова включает.
+
+```python
+import time
+from franky import ask
+
+ask('shortcut Shaders')
+time.sleep(5)
+ask('shortcut Shaders')
+```
+
+</details>
+
+<details>
+<summary>shortcut: показать все действия сочетаний клавиш</summary>
+
+Выводит имена, которые можно указать после `shortcut`.
+
+```python
+from franky import ask
+
+print((ask('shortcut') or '').replace('shortcut=', ''))
+```
+
+</details>
+
+<details>
+<summary>status: когда закончится фильм</summary>
+
+Выводит файл, оставшиеся минуты и время окончания.
+
+```python
+import time
+from franky import ask
+
+status = dict(line.split('=', 1) for line in (ask('status') or '').splitlines() if '=' in line)
+if status.get('position') and status.get('duration'):
+    left = int(status['duration']) - int(status['position'])
+    print(status['file'])
+    print(left // 60, 'minutes left, ends at', time.strftime('%H:%M', time.localtime(time.time() + left)))
+```
+
+</details>
+
+<details>
+<summary>status: выполнить действие при воспроизведении и паузе</summary>
+
+Выводит строку, когда видео запускается, ставится на паузу или останавливается. Вместо `print` вставьте своё действие, например для освещения. Остановить можно клавишами Ctrl+C.
+
+```python
+import time
+from franky import ask
+
+last = None
+while True:
+    status = ask('status') or 'state=stopped'
+    state = status.partition('state=')[2].partition('\n')[0]
+    if state != last:
+        last = state
+        print('Lights off' if state == 'running' else 'Lights on')
+    time.sleep(1)
+```
+
+</details>

@@ -43,6 +43,8 @@ Eine Antwort ist `ok`, `error` mit einem Grund oder besteht aus Zeilen der Form 
 | `shortcut` | Listet alle Tastenkürzel-Aktionen auf. |
 | `status` | Zeigt Wiedergabezustand, Datei, Position, Länge, Profil, [Bildformat](#control-channel-ratio) (`ratio`) und Statistik. |
 
+Zu jedem Befehl gibt es ein kleines Skript unter [Kurze Beispiele](#control-channel-samples).
+
 <a id="control-channel-settings"></a>
 
 ## Einstellungen ändern
@@ -246,9 +248,61 @@ Befehle und ihre Antworten:
 | `shortcut Statistics` | `ok` | Statistik (Strg+J) ein oder aus |
 | `set Renderer.saturation=abc` | `error invalid value` | Keine Zahl, es ändert sich nichts |
 
-Die folgenden Skripte nutzen `ask` aus dem Beispiel oben. Speichere sie im selben Ordner wie `franky.py`.
+Hier ist zu jedem Befehl ein kleines Skript. Alle nutzen `ask` aus dem [Python-Beispiel](#control-channel-example). Speichere sie im selben Ordner wie `franky.py`.
 
-Sättigung erhöhen und behalten:
+<details>
+<summary>get Section.key: eine Einstellung lesen</summary>
+
+Gibt die Sättigung aus.
+
+```python
+from franky import ask
+
+value = (ask('get Renderer.saturation') or '').partition('=')[2].strip()
+print('Saturation:', value)
+```
+
+</details>
+
+<details>
+<summary>get: sehen, was ein Klick im Menü ändert</summary>
+
+Vergleicht alle Einstellungen vorher und nachher. So findest du den Namen einer Einstellung.
+
+```python
+from franky import ask
+
+before = (ask('get') or '').splitlines()
+input('Change something in the menu, then press Enter here.')
+for line in (ask('get') or '').splitlines():
+    if line not in before:
+        print(line)
+```
+
+</details>
+
+<details>
+<summary>set Section.key=value: zwei Upscaler vergleichen</summary>
+
+Wechselt alle 3 Sekunden zwischen **bilinear** und **ewa_lanczos** und stellt danach alles zurück.
+
+```python
+import time
+from franky import ask
+
+for name in ['bilinear', 'ewa_lanczos'] * 3:
+    ask(f'set Scaling.upscaler.filter="{name}"')
+    print(name)
+    time.sleep(3)
+ask('revert')
+```
+
+</details>
+
+<details>
+<summary>commit: eine Änderung behalten</summary>
+
+Erhöht die Sättigung und behält sie.
 
 ```python
 from franky import ask
@@ -257,7 +311,12 @@ ask('set Renderer.saturation=1.2')
 ask('commit')
 ```
 
-Debanding 10 Sekunden lang ausprobieren, dann zurücksetzen:
+</details>
+
+<details>
+<summary>revert: eine Änderung rückgängig machen</summary>
+
+Schaltet Debanding für 10 Sekunden ein und macht es dann rückgängig.
 
 ```python
 import time
@@ -268,7 +327,27 @@ time.sleep(10)
 ask('revert')
 ```
 
-Ab 20 Uhr ein eigenes Profil Evening verwenden, sonst die automatische Auswahl:
+</details>
+
+<details>
+<summary>choices Section.key: alle Bild-Upscaler auflisten</summary>
+
+Gibt jeden Wert aus, den die Einstellung annimmt.
+
+```python
+from franky import ask
+
+for line in (ask('choices Scaling.upscaler.filter') or '').splitlines():
+    if line.startswith('option='):
+        print(line.split('\t')[1])
+```
+
+</details>
+
+<details>
+<summary>profile Name: abends ein eigenes Profil verwenden</summary>
+
+Ab 20 Uhr gilt dein eigenes Profil Evening, sonst die automatische Auswahl.
 
 ```python
 import time
@@ -278,12 +357,105 @@ evening = time.localtime().tm_hour >= 20
 print(ask('profile Evening' if evening else 'profile'))
 ```
 
-Anzeigen, was gerade läuft:
+</details>
+
+<details>
+<summary>profile: sehen, was ein Profil bewirkt</summary>
+
+Zeigt das Video 5 Sekunden lang mit Haupt und kehrt dann zur automatischen Auswahl zurück.
+
+```python
+import time
+from franky import ask
+
+ask('profile Main')
+time.sleep(5)
+ask('profile')
+```
+
+</details>
+
+<details>
+<summary>profiles: ein Profil aus einer Liste wählen</summary>
+
+Zeigt alle Profile mit Nummern. Gib eine Nummer ein, um umzuschalten.
 
 ```python
 from franky import ask
 
-for line in (ask('status') or '').splitlines():
-    if line.startswith(('state=', 'file=', 'profile=')):
-        print(line)
+names = [line[8:] for line in (ask('profiles') or '').splitlines()]
+for number, name in enumerate(names, 1):
+    print(number, name)
+choice = int(input('Number: '))
+print(ask('profile ' + names[choice - 1]))
 ```
+
+</details>
+
+<details>
+<summary>shortcut Action: mit und ohne Shader vergleichen</summary>
+
+Schaltet alle Shader für 5 Sekunden aus und dann wieder ein.
+
+```python
+import time
+from franky import ask
+
+ask('shortcut Shaders')
+time.sleep(5)
+ask('shortcut Shaders')
+```
+
+</details>
+
+<details>
+<summary>shortcut: alle Tastenkürzel-Aktionen auflisten</summary>
+
+Gibt die Namen aus, die du nach `shortcut` verwenden kannst.
+
+```python
+from franky import ask
+
+print((ask('shortcut') or '').replace('shortcut=', ''))
+```
+
+</details>
+
+<details>
+<summary>status: wann ist der Film zu Ende</summary>
+
+Gibt die Datei, die restlichen Minuten und die Endzeit aus.
+
+```python
+import time
+from franky import ask
+
+status = dict(line.split('=', 1) for line in (ask('status') or '').splitlines() if '=' in line)
+if status.get('position') and status.get('duration'):
+    left = int(status['duration']) - int(status['position'])
+    print(status['file'])
+    print(left // 60, 'minutes left, ends at', time.strftime('%H:%M', time.localtime(time.time() + left)))
+```
+
+</details>
+
+<details>
+<summary>status: bei Wiedergabe und Pause etwas auslösen</summary>
+
+Gibt eine Zeile aus, wenn das Video startet, pausiert oder stoppt. Setze an die Stelle von `print` deine eigene Aktion, zum Beispiel für dein Licht. Mit Strg+C beendest du es.
+
+```python
+import time
+from franky import ask
+
+last = None
+while True:
+    status = ask('status') or 'state=stopped'
+    state = status.partition('state=')[2].partition('\n')[0]
+    if state != last:
+        last = state
+        print('Lights off' if state == 'running' else 'Lights on')
+    time.sleep(1)
+```
+
+</details>

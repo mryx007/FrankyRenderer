@@ -43,6 +43,8 @@ HWND channel = FindWindowExW(HWND_MESSAGE, NULL, L"FrankyRendererControl", L"123
 | `shortcut` | 列出所有快捷键操作。 |
 | `status` | 显示播放状态、文件、播放位置、时长、配置文件、[画面比例](#control-channel-ratio) (`ratio`) 和统计信息。 |
 
+每个命令都有一个小脚本，见[简短示例](#control-channel-samples)。
+
 <a id="control-channel-settings"></a>
 
 ## 更改设置
@@ -246,9 +248,61 @@ if __name__ == '__main__':
 | `shortcut Statistics` | `ok` | 开关 Ctrl+J 统计信息 |
 | `set Renderer.saturation=abc` | `error invalid value` | 不是数字，不会有任何更改 |
 
-以下脚本使用上方示例中的 `ask`。请将它们与 `franky.py` 保存在同一文件夹中。
+下面是每个命令的小脚本。它们都使用 [Python 示例](#control-channel-example)中的 `ask`。请保存在与 `franky.py` 相同的文件夹中。
 
-提高饱和度并保留：
+<details>
+<summary>get Section.key：读取一个设置</summary>
+
+显示饱和度。
+
+```python
+from franky import ask
+
+value = (ask('get Renderer.saturation') or '').partition('=')[2].strip()
+print('Saturation:', value)
+```
+
+</details>
+
+<details>
+<summary>get：查看菜单中的一次点击改变了什么</summary>
+
+比较更改前后的所有设置。这样可以找到某个设置的名称。
+
+```python
+from franky import ask
+
+before = (ask('get') or '').splitlines()
+input('Change something in the menu, then press Enter here.')
+for line in (ask('get') or '').splitlines():
+    if line not in before:
+        print(line)
+```
+
+</details>
+
+<details>
+<summary>set Section.key=value：比较两种放大滤镜</summary>
+
+每 3 秒在 **bilinear** 和 **ewa_lanczos** 之间切换，最后恢复原状。
+
+```python
+import time
+from franky import ask
+
+for name in ['bilinear', 'ewa_lanczos'] * 3:
+    ask(f'set Scaling.upscaler.filter="{name}"')
+    print(name)
+    time.sleep(3)
+ask('revert')
+```
+
+</details>
+
+<details>
+<summary>commit：保留更改</summary>
+
+提高饱和度并保留。
 
 ```python
 from franky import ask
@@ -257,7 +311,12 @@ ask('set Renderer.saturation=1.2')
 ask('commit')
 ```
 
-试用去色带 10 秒，然后撤销：
+</details>
+
+<details>
+<summary>revert：撤销更改</summary>
+
+开启去色带 10 秒，然后撤销。
 
 ```python
 import time
@@ -268,7 +327,27 @@ time.sleep(10)
 ask('revert')
 ```
 
-20 点后使用自己的配置文件 Evening，其他时间使用自动选择：
+</details>
+
+<details>
+<summary>choices Section.key：列出所有图像放大滤镜</summary>
+
+显示该设置接受的每个值。
+
+```python
+from franky import ask
+
+for line in (ask('choices Scaling.upscaler.filter') or '').splitlines():
+    if line.startswith('option='):
+        print(line.split('\t')[1])
+```
+
+</details>
+
+<details>
+<summary>profile Name：晚上使用自己的配置文件</summary>
+
+20 点以后使用自己的配置文件 Evening，否则使用自动选择。
 
 ```python
 import time
@@ -278,12 +357,105 @@ evening = time.localtime().tm_hour >= 20
 print(ask('profile Evening' if evening else 'profile'))
 ```
 
-显示正在播放的内容：
+</details>
+
+<details>
+<summary>profile：查看配置文件的效果</summary>
+
+用主配置显示视频 5 秒，然后恢复自动选择。
+
+```python
+import time
+from franky import ask
+
+ask('profile Main')
+time.sleep(5)
+ask('profile')
+```
+
+</details>
+
+<details>
+<summary>profiles：从列表中选择配置文件</summary>
+
+显示带编号的所有配置文件。输入编号即可切换。
 
 ```python
 from franky import ask
 
-for line in (ask('status') or '').splitlines():
-    if line.startswith(('state=', 'file=', 'profile=')):
-        print(line)
+names = [line[8:] for line in (ask('profiles') or '').splitlines()]
+for number, name in enumerate(names, 1):
+    print(number, name)
+choice = int(input('Number: '))
+print(ask('profile ' + names[choice - 1]))
 ```
+
+</details>
+
+<details>
+<summary>shortcut Action：比较有无着色器的效果</summary>
+
+关闭所有着色器 5 秒，然后重新开启。
+
+```python
+import time
+from franky import ask
+
+ask('shortcut Shaders')
+time.sleep(5)
+ask('shortcut Shaders')
+```
+
+</details>
+
+<details>
+<summary>shortcut：列出所有快捷键操作</summary>
+
+显示可以写在 `shortcut` 后面的名称。
+
+```python
+from franky import ask
+
+print((ask('shortcut') or '').replace('shortcut=', ''))
+```
+
+</details>
+
+<details>
+<summary>status：影片何时结束</summary>
+
+显示文件、剩余分钟数和结束时间。
+
+```python
+import time
+from franky import ask
+
+status = dict(line.split('=', 1) for line in (ask('status') or '').splitlines() if '=' in line)
+if status.get('position') and status.get('duration'):
+    left = int(status['duration']) - int(status['position'])
+    print(status['file'])
+    print(left // 60, 'minutes left, ends at', time.strftime('%H:%M', time.localtime(time.time() + left)))
+```
+
+</details>
+
+<details>
+<summary>status：播放和暂停时执行操作</summary>
+
+视频开始、暂停或停止时显示一行文字。请把 `print` 换成自己的操作，例如控制灯光。按 Ctrl+C 结束。
+
+```python
+import time
+from franky import ask
+
+last = None
+while True:
+    status = ask('status') or 'state=stopped'
+    state = status.partition('state=')[2].partition('\n')[0]
+    if state != last:
+        last = state
+        print('Lights off' if state == 'running' else 'Lights on')
+    time.sleep(1)
+```
+
+</details>
