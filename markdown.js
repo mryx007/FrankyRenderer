@@ -39,6 +39,8 @@ markdown.renderer.rules.image = (tokens, index, options, env, renderer) => {
     token.attrSet('width', size[1]);
     token.attrSet('height', size[2]);
     token.attrSet('loading', 'lazy');
+    token.attrSet('role', 'button');
+    token.attrSet('tabindex', '0');
   }
   token.attrSet('alt', renderer.renderInlineAsText(token.children ?? [], options, env));
   return renderer.renderToken(tokens, index, options);

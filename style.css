@@ -164,6 +164,12 @@ article ul, article ol { padding-inline-start: 1.35rem; margin-block: .55rem .9r
 article li + li { margin-top: .22rem; }
 article hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
 article img { max-width: 100%; height: auto; }
+article img[role="button"] { cursor: zoom-in; }
+.picture { max-width: 98vw; max-height: 98vh; padding: 0; border: 0; border-radius: .5rem; background: #1a1a20; overflow: auto; overscroll-behavior: contain; cursor: zoom-out; }
+.picture::backdrop { background: #000c; }
+.picture img { display: block; max-width: 98vw; max-height: 98vh; }
+/* On a phone the page already shows the whole width: twice as large, to scroll. */
+@media (max-width: 48rem) { .picture img { max-width: none; width: 200vw; max-height: none; } }
 article code { overflow-wrap: anywhere; background: var(--subtle); border-radius: .25rem; padding: .08rem .28rem; font-size: .88em; }
 article pre { overflow: auto; background: var(--subtle); border-radius: .56rem; padding: .7rem; }
 article pre code { background: none; padding: 0; }

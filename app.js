@@ -1,5 +1,5 @@
 import { findResults, languageOf, loadPages, loadWiki, prefixes, readPage } from './search.js?v=10';
-import { renderMarkdown, resolveWikiLink } from './markdown.js?v=10';
+import { renderMarkdown, resolveWikiLink } from './markdown.js?v=11';
 
 const translations = {
   de: {
@@ -80,6 +80,7 @@ const results = byId('results');
 const status = byId('status');
 const retry = byId('retry');
 const more = byId('more');
+const picture = byId('picture');
 const pageSize = 12;
 
 let pages = new Map();
@@ -401,7 +402,25 @@ document.addEventListener('click', event => {
   syncSearchView();
   showRoute(true);
 });
+// The files hold twice the size shown on the page.
+function enlarge(image) {
+  const large = picture.firstElementChild;
+  large.src = image.src;
+  large.alt = image.alt;
+  picture.showModal();
+  picture.scrollTo(0, 0);
+}
+article.addEventListener('click', event => {
+  if (event.target.matches('img[role="button"]')) enlarge(event.target);
+});
+article.addEventListener('keydown', event => {
+  if (!event.target.matches('img[role="button"]') || (event.key !== 'Enter' && event.key !== ' ')) return;
+  event.preventDefault();
+  enlarge(event.target);
+});
+picture.addEventListener('click', () => picture.close());
 window.addEventListener('popstate', () => {
+  picture.close();
   showRoute();
   syncSearchView();
 });
