@@ -203,7 +203,6 @@ function convertHome(doc, page) {
   hero.append(element('h1', 'FrankyRenderer Wiki'), element('p', locale.intro), actions);
   const initial = doc.firstElementChild;
   if (initial?.tagName === 'P' && /^(?:Welcome|Willkommen|欢迎|Добро пожаловать)/.test(initial.textContent)) initial.remove();
-  if (doc.firstElementChild?.tagName === 'P') doc.firstElementChild.className = 'home-intro';
 
   const table = doc.querySelector('table');
   const cards = element('div', '', 'cards');
@@ -281,12 +280,47 @@ function buildSectionList(home) {
   sections.append(element('h2', label), list);
 }
 
+// Marks the section being read. Towards the end of the page the reading line
+// moves down, so the last short sections get their turn as well.
+let jumped = {};
+function markSection() {
+  if (sectionPanel.hidden) return;
+  const top = document.querySelector('.topbar').offsetHeight + 24;
+  const range = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const left = Math.max(0, range - scrollY) / Math.min(range, innerHeight);
+  const line = top + (innerHeight - top) * Math.max(0, 1 - left);
+  let current;
+  for (const link of sections.querySelectorAll('a')) {
+    const anchor = decodeURIComponent(link.hash.slice(1));
+    const target = byId(`doc-${anchor}`);
+    if (!target) continue;
+    if (jumped.anchor === anchor && Math.abs(jumped.y - scrollY) < 2) { current = link; break; }
+    if (!current || target.getBoundingClientRect().top <= line) current = link;
+  }
+  const previous = sections.querySelector('[aria-current]');
+  if (current === previous) return;
+  previous?.removeAttribute('aria-current');
+  if (!current) return;
+  current.setAttribute('aria-current', 'location');
+  const panel = sectionPanel.getBoundingClientRect();
+  const box = current.getBoundingClientRect();
+  if (box.top < panel.top + 40) sectionPanel.scrollTop += box.top - panel.top - 40;
+  else if (box.bottom > panel.bottom - 40) sectionPanel.scrollTop += box.bottom - panel.bottom + 40;
+}
+let marking = 0;
+function markSoon() {
+  marking ||= requestAnimationFrame(() => { marking = 0; markSection(); });
+}
+
 function jump(anchor, focus) {
+  jumped = {};
   if (anchor) {
     const target = byId(`doc-${anchor}`);
     if (target) {
       for (let detail = target.closest('details'); detail; detail = detail.parentElement?.closest('details')) detail.open = true;
       target.scrollIntoView({ block: 'start' });
+      jumped = { anchor, y: scrollY };
+      markSoon();
       if (focus) {
         target.tabIndex = -1;
         target.focus({ preventScroll: true });
@@ -295,6 +329,7 @@ function jump(anchor, focus) {
     }
   }
   window.scrollTo(0, 0);
+  markSoon();
   if (focus) article.focus({ preventScroll: true });
 }
 
@@ -436,6 +471,8 @@ window.addEventListener('popstate', () => {
   showRoute();
   syncSearchView();
 });
+window.addEventListener('scroll', markSoon, { passive: true });
+window.addEventListener('resize', markSoon);
 menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
 byId('return-to-chapter').addEventListener('click', () => history.back());
 document.addEventListener('keydown', event => {

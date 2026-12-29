@@ -9,6 +9,7 @@
 - [常见场景](#hdr-color-mapping-examples)
 - [HDR 输出](#hdr-color-mapping-hdr-output)
   - [该选哪种色调映射函数？](#choosing-a-tone-mapping-function)
+  - [该选哪种色域映射函数？](#choosing-a-gamut-mapping-function)
 - [HDR 峰值检测](#hdr-color-mapping-hdr-peak-detection)
 - [色调映射膝点](#hdr-color-mapping-tone-mapping-knee)
 - [色调映射常量](#hdr-color-mapping-tone-mapping-constants)

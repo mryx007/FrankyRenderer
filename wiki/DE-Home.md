@@ -2,10 +2,6 @@
 
 Willkommen im **FrankyRenderer-Einstellungsleitfaden**.
 
-Die Anleitung orientiert sich am Entwicklungsstand. Neuere Optionen sind in den [Nightly-Builds](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest) verfügbar.
-
-[Menü bedienen](DE-Using-the-menu.md) zeigt, wo du Einstellungen findest und zurücksetzt.
-
 ## Einstellungen und Bedienung
 
 | Leitfaden | Thema |

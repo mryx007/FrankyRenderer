@@ -9,6 +9,7 @@
 - [Everyday examples](#hdr-color-mapping-examples)
 - [HDR Output](#hdr-color-mapping-hdr-output)
   - [Which tone mapping function should I choose?](#choosing-a-tone-mapping-function)
+  - [Which gamut mapping function should I choose?](#choosing-a-gamut-mapping-function)
 - [HDR Peak Detection](#hdr-color-mapping-hdr-peak-detection)
 - [Tone Mapping Knee](#hdr-color-mapping-tone-mapping-knee)
 - [Tone Mapping Constants](#hdr-color-mapping-tone-mapping-constants)

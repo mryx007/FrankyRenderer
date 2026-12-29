@@ -9,6 +9,7 @@
 - [Typische Situationen](#hdr-color-mapping-examples)
 - [Ausgabe von HDR](#hdr-color-mapping-hdr-output)
   - [Welche Tone-Mapping-Funktion soll ich wählen?](#choosing-a-tone-mapping-function)
+  - [Welche Gamut-Mapping-Funktion soll ich wählen?](#choosing-a-gamut-mapping-function)
 - [Erkennung der Spitzenhelligkeit für HDR](#hdr-color-mapping-hdr-peak-detection)
 - [Knickpunkt des Tone Mappings](#hdr-color-mapping-tone-mapping-knee)
 - [Konstanten für Tone Mapping](#hdr-color-mapping-tone-mapping-constants)

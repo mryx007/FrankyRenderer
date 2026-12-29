@@ -9,6 +9,7 @@
 - [Примеры из практики](#hdr-color-mapping-examples)
 - [Вывод HDR](#hdr-color-mapping-hdr-output)
   - [Какую функцию тонального отображения выбрать?](#choosing-a-tone-mapping-function)
+  - [Какую функцию отображения охвата выбрать?](#choosing-a-gamut-mapping-function)
 - [Определение пика HDR](#hdr-color-mapping-hdr-peak-detection)
 - [Колено тонального отображения](#hdr-color-mapping-tone-mapping-knee)
 - [Константы тонального отображения](#hdr-color-mapping-tone-mapping-constants)
