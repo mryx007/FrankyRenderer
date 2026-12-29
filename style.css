@@ -144,7 +144,7 @@ a[id^="doc-"]:target, :is(h2, h3, h4)[id^="doc-"]:target { color: var(--accent-s
   line-height: 1.45;
 }
 .nav-group h2 { color: var(--text); font-size: 1.06rem; letter-spacing: -.01em; text-transform: none; }
-.nav-group a { font-size: .97rem; font-weight: 500; padding: .34rem .55rem .34rem 1.1rem; }
+.nav-group a { font-size: .97rem; font-weight: 600; padding: .34rem .55rem .34rem 1.1rem; }
 .nav-group a:hover, .section-panel a:hover { background: var(--subtle); color: var(--text); }
 .nav-group a[aria-current] { color: var(--accent-strong); background: var(--accent-tint); font-weight: 750; }
 .section-panel { border-left: 1px solid var(--line); padding-left: .75rem; }
