@@ -78,45 +78,41 @@ HDR shown without conversion looks pale and gray (left). With tone mapping it lo
 
 **Start with Auto (Metadata).** For HDR on an SDR display, compare it with **BT.2390**, which is brighter. With HDR passthrough, the display handles tone mapping.
 
-**Clip and Spline**
-
-![HDR sunset on an SDR screen](images/tone-mapping-719x224.webp)
-
-HDR sunset on an SDR screen. **Clip** burns out the clouds and the sun. **Spline** keeps the detail, but looks darker.
-
-**All functions: room**
-
-![A room with a face, a lamp and a bright window](images/curves-room-722x649.webp)
-
-A room with a face, a lamp and a bright window. The small graphic shows the shape of each curve. **BT.2390**, **Reinhard** and **Mobius** keep the face brighter, **BT.2446A**, **Hable** and **Linear** make it darker. **Clip** burns out the window and the lamp, **Linear Light** makes almost everything too dark.
-
-**All functions: sunset**
-
-![The same curves with a sunset](images/curves-sunset-722x649.webp)
-
-The same curves with a sunset. Compare the clouds and the reflections on the water.
-
 **The curves compared**
 
 ![How strongly each function darkens](images/curves-719x310.webp)
 
 How strongly each function darkens. The higher the curve, the brighter the picture. **Clip** cuts everything off above 203 nits.
 
+The pictures show a room and a sunset. **Spline** is always on the left, the function of the row on the right. Under **Spline** you see **Clip** on the left. The small graphic shows the shape of the curve. **Auto** usually looks like **Spline**.
+
 | Function | When to use it and what changes |
 | --- | --- |
 | **Auto (Metadata)** | First choice. Usually uses Spline and switches to ST 2094-40 with suitable HDR10+ metadata. **Ctrl+J → Tone mapping** shows the curve in use. |
 | **Spline** | For one curve on all sources, including HDR10+. Smooths highlight transitions. **Spline Contrast** trades stronger midtones against highlight and shadow detail. |
+| ![Spline compared](images/tone-spline-719x366.webp) | |
 | **BT.2390** | When clouds or reflections are too bright on an HDR screen and the rest already looks right. It rolls off bright peaks gently. |
+| ![BT.2390 compared](images/tone-bt2390-719x366.webp) | |
 | **BT.2446A** | For HDR→SDR. Keeps detail in bright areas, but makes faces and dark scenes darker than Spline. |
+| ![BT.2446A compared](images/tone-bt2446a-719x366.webp) | |
 | **Reinhard** | For gradual compression. It softens peaks and can subdue midtones. |
+| ![Reinhard compared](images/tone-reinhard-719x366.webp) | |
 | **Mobius** | If Reinhard changes too much. Largely keeps darker values up to an adjustable knee. |
+| ![Mobius compared](images/tone-mobius-719x366.webp) | |
 | **Hable** | For a filmic brightness curve. It can darken faces and shadows noticeably. |
+| ![Hable compared](images/tone-hable-719x366.webp) | |
 | **ST 2094-40 (HDR10+)** | Uses the supplied HDR10+ curve and adapts it to the target peak. libplacebo uses a fallback when that curve is missing. |
+| ![ST 2094-40 (HDR10+) compared](images/tone-st-2094-40-719x366.webp) | |
 | **ST 2094-10** | An alternative for scene comparisons. It uses scene-average brightness to shape the curve. |
+| ![ST 2094-10 compared](images/tone-st-2094-10-719x366.webp) | |
 | **Clip** | To see what is lost without a smooth roll-off. Everything above the target limit gets the same brightness. |
+| ![Clip compared](images/tone-clip-719x366.webp) | |
 | **Gamma** | An older comparison curve. It has a more abrupt transition and can make the image look flatter. |
+| ![Gamma compared](images/tone-gamma-719x366.webp) | |
 | **Linear** | Scales the whole range on the perceptual HDR scale (PQ). This can noticeably change midtones too. |
+| ![Linear compared](images/tone-linear-719x366.webp) | |
 | **Linear Light** | For small target-peak changes. Scales luminance proportionally and can make HDR-to-SDR very dark. |
+| ![Linear Light compared](images/tone-linear-light-719x366.webp) | |
 
 **Quick test:** Pause on a face next to a bright window. Change only the curve. Do skin tones look natural, and can you still see detail in the window? [libplacebo tone mapping documentation](https://github.com/haasn/libplacebo/blob/29a56f9290bacc3f7c6bd899ac7a64ec4e68c8e2/docs/options.md#tone_mappingfunction)
 
@@ -126,31 +122,31 @@ How strongly each function darkens. The higher the curve, the brighter the pictu
 
 **Start with Default (libplacebo)**, which uses Perceptual. Gamut mapping only matters when the source has more colors than the display, for example BT.2020 HDR on a normal monitor.
 
-**Clip and Perceptual**
-
-![Very strong HDR colors on a normal screen](images/gamut-mapping-719x181.webp)
-
-Very strong HDR colors on a normal screen. With **Clip** the pattern fades in the bright areas, **Perceptual** keeps more of it.
-
-**Darken and Highlight Out-of-Gamut**
-
-![Darken makes the whole picture darker](images/gamut-mapping-more-719x156.webp)
-
-**Darken** makes the whole picture darker. **Highlight Out-of-Gamut** marks colors that the screen cannot show with false colors.
+The pictures show neon signs and flowers with very strong colors. **Perceptual** is always on the left, the function of the row on the right. Under **Perceptual** you see **Clip** on the left. Watch the signs and the flowers. Face and wall have normal colors and should barely change.
 
 | Function | When to use it and what changes |
 | --- | --- |
 | **Default (libplacebo)** | First choice. Uses Perceptual. |
 | **Perceptual** | Gently pulls colors that are too saturated into range and keeps their look. Colors inside the range barely change. |
+| ![Perceptual compared](images/gamut-perceptual-719x224.webp) | |
 | **Relative Colorimetric** | Keeps all colors inside the range exactly and clips the rest, keeping the hue. Accurate, but strong colors can lose gradation. |
+| ![Relative Colorimetric compared](images/gamut-relative-719x224.webp) | |
 | **Softclip** | Like Perceptual with a soft knee near the edge of the range. Tunable under Gamut Mapping Constants. |
-| **Saturation** | Stretches the source colors over the whole display range. Looks more saturated, but not accurate. |
+| ![Softclip compared](images/gamut-softclip-719x224.webp) | |
+| **Saturation** | Fits the whole range of the source onto the display. All colors shift, even faces, and look paler on a normal monitor. Not accurate. |
+| ![Saturation compared](images/gamut-saturation-719x224.webp) | |
 | **Desaturate** | Fades colors that are too saturated toward white. |
+| ![Desaturate compared](images/gamut-desaturate-719x224.webp) | |
 | **Darken** | Darkens the whole picture slightly so bright colors fit, then clips. |
+| ![Darken compared](images/gamut-darken-719x224.webp) | |
 | **Clip** | Simply cuts off what does not fit. Fastest; strong colors can shift in hue. |
+| ![Clip compared](images/gamut-clip-719x224.webp) | |
 | **Absolute Colorimetric** | Like Relative Colorimetric, but without adapting the white point. Whites can look tinted. Only for comparisons. |
+| ![Absolute Colorimetric compared](images/gamut-absolute-719x224.webp) | |
 | **Highlight Out-of-Gamut** | Diagnostic: marks the pixels that are outside the display's range. |
+| ![Highlight Out-of-Gamut compared](images/gamut-highlight-719x224.webp) | |
 | **Linear** | Reduces the saturation of the whole picture evenly until everything fits. |
+| ![Linear compared](images/gamut-linear-719x224.webp) | |
 
 <a id="hdr-color-mapping-hdr-peak-detection"></a>
 
@@ -302,21 +298,21 @@ Higher makes the curve steeper in the middle and brighter in the highlights.
 
 **Perceptual Deadzone**
 
-![Perceptual Deadzone 0 and 1: with 1 the colors stay stronger, but fine patterns are harder to see](images/perceptual-deadzone-719x224.webp)
+![With 1 the colors stay stronger, but fine details such as the lines in the flowers are harder to see](images/perceptual-deadzone-719x224.webp)
 
-**Perceptual Deadzone** 0 and 1: with 1 the colors stay stronger, but fine patterns are harder to see.
+With 1 the colors stay stronger, but fine details such as the lines in the flowers are harder to see.
 
 **Perceptual Strength**
 
-![Perceptual Strength 0 and 1: with 1 the patterns stay visible, but the colors get weaker](images/perceptual-strength-719x224.webp)
+![With 1 fine details stay visible, but the colors get weaker](images/perceptual-strength-719x224.webp)
 
-**Perceptual Strength** 0 and 1: with 1 the patterns stay visible, but the colors get weaker.
+With 1 fine details stay visible, but the colors get weaker.
 
 **Colorimetric Gamma**
 
-![Colorimetric Gamma 0.5 and 4: with 4 the colors are brighter, but patterns disappear](images/colorimetric-gamma-719x224.webp)
+![With 4 strong colors are brighter, but fine details are harder to see](images/colorimetric-gamma-719x224.webp)
 
-**Colorimetric Gamma** 0.5 and 4: with 4 the colors are brighter, but patterns disappear.
+With 4 strong colors are brighter, but fine details are harder to see.
 
 | Setting | What it does |
 | --- | --- |

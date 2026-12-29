@@ -74,49 +74,36 @@ Filter im Vergleich, gemessen an einer harten Kante ohne Anti-Ringing. Weiter re
 
 **Nimm ewa_lanczos.** Bei schwächerer Grafikkarte nimm **lanczos**, bei sehr schwacher **bilinear**.
 
-**nearest, bicubic, ewa_lanczos**
-
-![Nahaufnahme von Schrift und Dachkante](images/upscaling-719x335.webp)
-
-Nahaufnahme von Schrift und Dachkante. **nearest** zeigt Treppen, **bicubic** ist verwaschen, **ewa_lanczos** ist scharf und glatt.
-
-**catmull_rom, mitchell, gaussian**
-
-![Nahaufnahme von Schrift](images/upscaling-soft-719x174.webp)
-
-Nahaufnahme von Schrift. **catmull_rom** ist knackig, **mitchell** weicher, **gaussian** am weichsten von den dreien.
-
-**Pixelgrafik**
-
-![Pixelgrafik: nearest und oversample behalten die harten Pixel, lanczos verwischt sie](images/pixel-art-722x174.webp)
-
-Pixelgrafik: **nearest** und **oversample** behalten die harten Pixel, **lanczos** verwischt sie.
-
-**Alle Filter: Zweige**
-
-![Feine Äste in doppelter Größe mit neun Filtern](images/upscaling-branches-719x536.webp)
-
-Feine Äste in doppelter Größe mit neun Filtern. **bicubic** ist am weichsten. **spline36** und **lanczos** zeigen die meisten Details.
-
-**Alle Filter: Schrift**
-
-![Schrift in doppelter Größe mit denselben Filtern](images/upscaling-lettering-719x536.webp)
-
-Schrift in doppelter Größe mit denselben Filtern. Je schärfer der Filter, desto deutlicher die dunklen Ränder um die Buchstaben.
+Die Bilder zeigen Äste und Schrift in doppelter Größe, rechts steht der Filter der Zeile. **nearest** und **oversample** zeigen Pixelgrafik.
 
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |
 | **ewa_lanczos** (empfohlen) | Einzelne Haare und Wimpern sind klar. Eine schräge Dachkante oder Stromleitung läuft glatt, ohne kleine Treppen | Eine 1080p-Blu-ray oder eine Netflix-Serie auf einem 4K-Fernseher | hoch |
+| ![ewa_lanczos im Vergleich](images/up-ewa-lanczos-719x174.webp) | | | |
 | **ewa_lanczossharp** | Barthaare, Strickpullover und Hautporen treten stärker hervor als mit ewa_lanczos. Filmkorn und Blöcke aber auch | Eine saubere 1080p-Blu-ray, die dir etwas zu weich aussieht | hoch |
+| ![ewa_lanczossharp im Vergleich](images/up-ewa-lanczossharp-719x174.webp) | | | |
 | **ewa_lanczos4sharpest** | Kleine Schrift und feine Haare sind so scharf wie möglich. Dunkle Äste vor hellem Himmel können einen dünnen hellen Rand bekommen | Ein sehr gutes 1080p-Video auf einem großen 4K-Fernseher, wenn du nah dran sitzt und eine schnelle Grafikkarte hast | sehr hoch |
+| ![ewa_lanczos4sharpest im Vergleich](images/up-ewa-lanczos4sharpest-719x174.webp) | | | |
 | **lanczos** (das ist **auto**) | Etwa so klar wie ewa_lanczos. Schräge Linien wirken etwas rauer, weiße Schrift kann einen leichten Schatten bekommen | Einen 1080p-Film auf einem Laptop oder einer älteren Grafikkarte, wenn es mit ewa_lanczos ruckelt | mittel |
-| **spline36**, **spline64**, **lanczos4** | Einen Unterschied zu lanczos siehst du nur, wenn du anhältst und genau hinschaust, etwa bei Haaren oder Gras | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
+| ![lanczos im Vergleich](images/up-lanczos-719x174.webp) | | | |
+| **spline36** | Einen Unterschied zu lanczos siehst du nur, wenn du anhältst und genau hinschaust, etwa bei Haaren oder Gras | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
+| ![spline36 im Vergleich](images/up-spline36-719x174.webp) | | | |
+| **spline64** | Einen Unterschied zu lanczos siehst du nur, wenn du anhältst und genau hinschaust, etwa bei Haaren oder Gras | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
+| ![spline64 im Vergleich](images/up-spline64-719x174.webp) | | | |
+| **lanczos4** | Einen Unterschied zu lanczos siehst du nur, wenn du anhältst und genau hinschaust, etwa bei Haaren oder Gras | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
+| ![lanczos4 im Vergleich](images/up-lanczos4-719x174.webp) | | | |
 | **catmull_rom** | Gesichter und Kleidung wirken natürlich, feine Haare etwas weniger scharf als mit lanczos | Eine 720p-Serie, wenn dir lanczos zu hart aussieht | mittel |
+| ![catmull_rom im Vergleich](images/up-catmull-rom-719x174.webp) | | | |
 | **bicubic** | Der weichste Filter von allen. Haare und Schrift sind verwaschen, mehr als mit **bilinear**. Körnung und Blöcke fallen viel weniger auf | Ein altes Video mit viel Rauschen oder Blöcken, wenn dich das mehr stört als die Unschärfe | gering |
+| ![bicubic im Vergleich](images/up-bicubic-719x174.webp) | | | |
 | **bilinear** | Haare und kleine Schrift, etwa auf einem Straßenschild, wirken etwas weich | Einen alten Büro-Laptop, wenn alles andere ruckelt | sehr gering |
+| ![bilinear im Vergleich](images/up-bilinear-719x174.webp) | | | |
 | **gaussian** | Das ganze Bild sieht aus wie durch leichten Nebel. Blöcke verschwinden fast, Details aber auch | Ein sehr altes Internetvideo voller Blöcke, wenn dich die Blöcke mehr stören als die Unschärfe | gering |
+| ![gaussian im Vergleich](images/up-gaussian-719x174.webp) | | | |
 | **nearest** | Jeder Bildpunkt wird ein sichtbares Quadrat. Runde Formen bekommen Stufen wie eine Treppe | Die Aufnahme eines Game-Boy- oder Super-Nintendo-Spiels. Nicht für Filme | sehr gering |
+| ![nearest im Vergleich](images/up-nearest-715x183.webp) | | | |
 | **oversample** | Wie nearest, aber alle Quadrate wirken gleich groß, auch wenn das Bild nicht genau auf den Bildschirm passt | Eine Retro-Spielaufnahme im Vollbild, wenn mit nearest manche Pixel breiter aussehen als andere | sehr gering |
+| ![oversample im Vergleich](images/up-oversample-715x183.webp) | | | |
 
 **none** heißt: einfache Skalierung durch die Grafikkarte ohne Filter. **custom** ist dein eigener Filter, siehe [unten](#custom-filters).
 
@@ -128,41 +115,34 @@ Schrift in doppelter Größe mit denselben Filtern. Je schärfer der Filter, des
 
 **Nimm mitchell.** Willst du es schärfer, nimm **lanczos**.
 
-**mitchell, lanczos**
-
-![Nahaufnahme von Rollladen und Schrift](images/downscaling-719x364.webp)
-
-Nahaufnahme von Rollladen und Schrift. **lanczos** hat mehr Kontrast, aber dunkle Ränder um die Buchstaben. **mitchell** wirkt ruhiger.
-
-**catmull_rom, hermite, bicubic**
-
-![Nahaufnahme von Schrift, verkleinert](images/downscaling-soft-718x164.webp)
-
-Nahaufnahme von Schrift, verkleinert. **catmull_rom** ist am schärfsten mit dunklen Rändern, **hermite** hat keine, **bicubic** ist am weichsten.
-
-**Alle Filter: Zweige**
-
-![Feine Äste, von 4K verkleinert](images/downscaling-branches-719x536.webp)
-
-Feine Äste, von 4K verkleinert. **gaussian**, **bilinear** und **bicubic** verwischen sie. **spline36** und **lanczos** halten sie klar.
-
-**Alle Filter: Schrift**
-
-![Schrift, von 4K verkleinert](images/downscaling-lettering-718x506.webp)
-
-Schrift, von 4K verkleinert. **hermite** bleibt sauber und ohne Ränder. **lanczos** und **ewa_lanczos** sind schärfer, zeigen aber dunkle Ränder.
+Die Bilder zeigen Äste und Schrift, verkleinert aus 4K. Rechts steht der Filter der Zeile.
 
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |
 | **mitchell** (empfohlen) | Ein Zaun, ein gestreiftes Hemd oder Dachziegel bleiben ruhig, wenn die Kamera schwenkt. Gesichter wirken natürlich | Einen 4K-Film auf einem 1080p- oder 1440p-Monitor | mittel |
+| ![mitchell im Vergleich](images/down-mitchell-719x174.webp) | | | |
 | **lanczos** | Schrift und Haare sind schärfer als mit mitchell. Ein Zaun oder ein gestreiftes Hemd kann beim Schwenk flimmern | Einen 4K-Film mit vielen Nahaufnahmen von Gesichtern oder eine Talkshow | mittel |
+| ![lanczos im Vergleich](images/down-lanczos-719x174.webp) | | | |
 | **catmull_rom** | Haare sind schärfer als mit mitchell, und ein Zaun bleibt ruhiger als mit lanczos | Einen 4K-Film, wenn dir mitchell zu weich und lanczos zu unruhig ist | mittel |
-| **spline36**, **spline64**, **lanczos4** | Ohne anzuhalten siehst du kaum einen Unterschied zu lanczos | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
+| ![catmull_rom im Vergleich](images/down-catmull-rom-719x174.webp) | | | |
+| **spline36** | Ohne anzuhalten siehst du kaum einen Unterschied zu lanczos | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
+| ![spline36 im Vergleich](images/down-spline36-719x174.webp) | | | |
+| **spline64** | Ohne anzuhalten siehst du kaum einen Unterschied zu lanczos | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
+| ![spline64 im Vergleich](images/down-spline64-719x174.webp) | | | |
+| **lanczos4** | Ohne anzuhalten siehst du kaum einen Unterschied zu lanczos | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
+| ![lanczos4 im Vergleich](images/down-lanczos4-719x174.webp) | | | |
 | **hermite** (das ist **auto**) | Sehr ähnlich wie mitchell: ruhig und ohne helle Ränder um Schrift | Einen 4K-Film auf einem Laptop. Du musst nichts einstellen, auto nimmt ihn schon | gering |
-| **bicubic**, **bilinear** | Feine Haare und kleine Schrift verschwimmen, dafür flimmert kaum etwas. **bicubic** ist der weichere von beiden | Ein 4K-Video in einem kleinen Fenster neben der Arbeit oder einen schwachen Laptop | gering |
+| ![hermite im Vergleich](images/down-hermite-719x174.webp) | | | |
+| **bicubic** | Feine Haare und kleine Schrift verschwimmen, dafür flimmert kaum etwas. **bicubic** ist der weichere von beiden | Ein 4K-Video in einem kleinen Fenster neben der Arbeit oder einen schwachen Laptop | gering |
+| ![bicubic im Vergleich](images/down-bicubic-719x174.webp) | | | |
+| **bilinear** | Feine Haare und kleine Schrift verschwimmen, dafür flimmert kaum etwas. **bicubic** ist der weichere von beiden | Ein 4K-Video in einem kleinen Fenster neben der Arbeit oder einen schwachen Laptop | gering |
+| ![bilinear im Vergleich](images/down-bilinear-719x174.webp) | | | |
 | **box** | Dünne Linien können mal dicker und mal dünner aussehen, zum Beispiel an einem Geländer | Ein Bild, das genau halb so groß wird, etwa 4K auf einem 1080p-Monitor, mit sehr schwacher Grafikkarte | sehr gering |
+| ![box im Vergleich](images/down-box-719x174.webp) | | | |
 | **gaussian** | Das ganze Bild wirkt leicht unscharf | Kaum etwas. mitchell ist fast immer besser | gering |
+| ![gaussian im Vergleich](images/down-gaussian-719x174.webp) | | | |
 | **ewa_lanczos** und andere ewa-Filter | Scharf wie lanczos. Den Mehraufwand siehst du im Bild kaum | Zum Ausprobieren mit einer schnellen Grafikkarte. Sonst nimm mitchell | hoch |
+| ![ewa_lanczos im Vergleich](images/down-ewa-lanczos-719x174.webp) | | | |
 
 <a id="scaling-filters-downscale-in-linear-light"></a>
 
@@ -192,9 +172,9 @@ Warum es **In linearem Licht verkleinern** gibt: Feine schwarze und weiße Pixel
 
 **Filter und Shader im Vergleich**
 
-![Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos](images/chroma-methods-716x307.webp)
+![Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos](images/chroma-methods-716x150.webp)
 
-Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos. Die normalen Filter unterscheiden sich nur wenig. Die Shader **KrigBilateral** und **CfL Prediction** machen die Kanten sauber.
+Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos. Die Shader **KrigBilateral** und **CfL Prediction** machen die Kanten sauberer als ein normaler Filter.
 
 **Was ist 4:2:0?**
 
@@ -202,11 +182,16 @@ Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos. Die normal
 
 Die meisten Videos sind **4:2:0**: Vier Pixel teilen sich eine Farbe. Der Plane Upscaler berechnet die fehlenden Farben.
 
+Die Bilder unter den Zeilen zeigen rote Schrift, rechts steht der Filter der Zeile. Die normalen Filter unterscheiden sich nur wenig.
+
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |
 | **ewa_lanczos** (empfohlen) | Ein rotes Neonschild oder ein rotes Trikot hat einen sauberen Rand, die Farbe läuft nicht in den Hintergrund | Filme, Serien und Anime | hoch |
+| ![ewa_lanczos im Vergleich](images/plane-ewa-lanczos-719x200.webp) | | | |
 | **lanczos** | Ohne anzuhalten siehst du kaum einen Unterschied zu ewa_lanczos | Eine Grafikkarte, die mit anderen Filtern oder Shadern schon viel zu tun hat | mittel |
+| ![lanczos im Vergleich](images/plane-lanczos-719x200.webp) | | | |
 | **bilinear** | Rote Schrift auf Schwarz wirkt am Rand leicht ausgewaschen. Gesichter sehen gleich aus | Einen Laptop oder wenn die Wiedergabe ruckelt | sehr gering |
+| ![bilinear im Vergleich](images/plane-bilinear-719x200.webp) | | | |
 | **auto** | Was du beim Upscaling gewählt hast, gilt auch für die Farbe | Alle, die nur einen Filter einstellen wollen |  |
 
 Zeigt Strg+J bei **Chroma** **skipped (done by shader)**, übernimmt das ein Shader. Der Filter wirkt dann nicht.
@@ -243,9 +228,9 @@ Eine harte Kante, vergrößert. **lanczos** schießt über, das siehst du als R�
 
 **Ein** mischt benachbarte Bilder. Das kann Ruckeln bei unpassender Bildrate verringern, aber Doppelkonturen erzeugen. **Aus** mischt nicht.
 
-![Schema: ein Film mit 24 Bildern pro Sekunde auf einem 60-Hz-Bildschirm, jedes Kästchen ist eine Bildschirmaktualisierung](images/smooth-motion-719x235.webp)
+![Ein Auto in einem Film mit 24 Bildern pro Sekunde auf 60 Hz](images/smooth-motion-719x239.webp)
 
-Schema: ein Film mit 24 Bildern pro Sekunde auf 60 Hz, jedes Kästchen ist eine Bildschirmaktualisierung. Bei **Off** (Aus) stehen die Bilder abwechselnd drei und zwei Takte, das ruckelt. Bei **On** (Ein) werden beim Wechsel zwei Bilder gemischt, so steht jedes gleich lang.
+Ein Auto in einem Film mit 24 Bildern pro Sekunde auf 60 Hz. Jedes Kästchen ist eine Bildschirmaktualisierung, die Zahl ist das Filmbild. Bei **Off** (Aus) stehen die Bilder abwechselnd drei und zwei Takte, das ruckelt. Bei **On** (Ein) werden beim Wechsel zwei Bilder gemischt, so steht jedes gleich lang.
 
 <a id="scaling-filters-frame-mixer"></a>
 
@@ -257,9 +242,9 @@ Schema: ein Film mit 24 Bildern pro Sekunde auf 60 Hz, jedes Kästchen ist eine 
 
 **none, oversample, hermite, cubic**
 
-![Schema: Ein Ball läuft nach rechts, jedes Kästchen ist eine Bildschirmaktualisierung](images/frame-mixer-719x333.webp)
+![Ein Auto fährt nach rechts, jedes Kästchen ist eine Bildschirmaktualisierung](images/frame-mixer-719x377.webp)
 
-Schema: Ein Ball läuft nach rechts, jedes Kästchen ist eine Bildschirmaktualisierung. **none** mischt nie, **oversample** nur beim Wechsel, **hermite** oft und **cubic** immer.
+Ein Auto fährt nach rechts, jedes Kästchen ist eine Bildschirmaktualisierung. **none** mischt nie, **oversample** nur beim Wechsel, **hermite** oft und **cubic** immer.
 
 | Filter | Das siehst du | Nimm ihn zum Beispiel für |
 | --- | --- | --- |

@@ -98,9 +98,9 @@ Lettering and fine branches during a camera pan. With **Off** you see comb-like 
 
 **Field Order**
 
-![Diagram: a ball moves to the right](images/field-order-719x163.webp)
+![A car drives to the right](images/field-order-719x239.webp)
 
-Diagram: a ball moves to the right. With the wrong **Field Order** it keeps jumping back.
+A car drives to the right. With the wrong **Field Order** it keeps jumping back.
 
 | Setting | What it does |
 | --- | --- |

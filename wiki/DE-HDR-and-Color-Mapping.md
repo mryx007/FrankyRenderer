@@ -78,45 +78,41 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 
 **Kurz gesagt:** Lass **Automatisch (Metadaten)** eingestellt. Für HDR auf einem SDR-Bildschirm lohnt sich ein Vergleich mit **BT.2390**, das heller ist. Bei HDR-Durchreichung übernimmt der Bildschirm das Tone Mapping.
 
-**Clip und Spline**
-
-![HDR-Sonnenuntergang auf einem SDR-Bildschirm](images/tone-mapping-719x224.webp)
-
-HDR-Sonnenuntergang auf einem SDR-Bildschirm. Bei **Clip** brennen Wolken und Sonne aus. **Spline** behält die Zeichnung, wirkt aber dunkler.
-
-**Alle Funktionen: Zimmer**
-
-![Ein Zimmer mit Gesicht, Lampe und hellem Fenster](images/curves-room-722x649.webp)
-
-Ein Zimmer mit Gesicht, Lampe und hellem Fenster. Die kleine Grafik zeigt die Form jeder Kurve. **BT.2390**, **Reinhard** und **Mobius** lassen das Gesicht heller, **BT.2446A**, **Hable** und **Linear** machen es dunkler. **Clip** (Abschneiden) lässt Fenster und Lampe ausbrennen, **Linear Light** (Lineares Licht) macht fast alles zu dunkel.
-
-**Alle Funktionen: Sonnenuntergang**
-
-![Dieselben Kurven bei einem Sonnenuntergang](images/curves-sunset-722x649.webp)
-
-Dieselben Kurven bei einem Sonnenuntergang. Vergleiche die Wolken und die Spiegelung im Wasser.
-
 **Die Kurven im Vergleich**
 
 ![So stark dunkelt jede Funktion ab](images/curves-719x310.webp)
 
 So stark dunkelt jede Funktion ab. Je höher die Kurve, desto heller das Bild. **Clip** (Abschneiden) kappt alles über 203 Nits.
 
+Die Bilder zeigen ein Zimmer und einen Sonnenuntergang. Links steht immer **Spline**, rechts die Funktion der Zeile. Unter **Spline** steht links **Clip** (Abschneiden). Die kleine Grafik zeigt die Form der Kurve. **Automatisch** sieht meist aus wie **Spline**.
+
 | Funktion | Wann sie hilft und was sich ändert |
 | --- | --- |
 | **Automatisch (Metadaten)** | Erste Wahl. Nutzt meist Spline und schaltet bei passenden HDR10+-Metadaten auf ST 2094-40. Unter **Strg+J → Tone mapping** siehst du die gewählte Kurve. |
 | **Spline** | Für eine feste Kurve, auch bei HDR10+. Glättet helle Übergänge. **Kontrast für Spline** wählt zwischen kräftigen Mitteltönen und Zeichnung in den Lichtern. |
+| ![Spline im Vergleich](images/tone-spline-719x366.webp) | |
 | **BT.2390** | Wenn Wolken oder Reflexe auf deinem HDR-Bildschirm zu hell sind und der Rest schon passt. Senkt helle Spitzen sanft ab. |
+| ![BT.2390 im Vergleich](images/tone-bt2390-719x366.webp) | |
 | **BT.2446A** | Für HDR→SDR. Behält Details in hellen Flächen, macht Gesichter und dunkle Szenen aber dunkler als Spline. |
+| ![BT.2446A im Vergleich](images/tone-bt2446a-719x366.webp) | |
 | **Reinhard** | Für eine gleichmäßige Kompression. Glättet helle Spitzen, kann aber auch Mitteltöne dämpfen. |
+| ![Reinhard im Vergleich](images/tone-reinhard-719x366.webp) | |
 | **Mobius** | Wenn Reinhard zu viel vom Bild verändert. Lässt dunklere Werte bis zum einstellbaren Knickpunkt weitgehend unverändert. |
+| ![Mobius im Vergleich](images/tone-mobius-719x366.webp) | |
 | **Hable** | Für eine filmische Helligkeitskurve. Die Umbildung kann Gesichter und Schatten sichtbar abdunkeln. |
+| ![Hable im Vergleich](images/tone-hable-719x366.webp) | |
 | **ST 2094-40 (HDR10+)** | Nutzt die mitgelieferte HDR10+-Kurve und passt sie an die Zielhelligkeit an. Fehlt sie, verwendet libplacebo eine Ersatzkurve. |
+| ![ST 2094-40 (HDR10+) im Vergleich](images/tone-st-2094-40-719x366.webp) | |
 | **ST 2094-10** | Alternative für einen Szenenvergleich. Bezieht die mittlere Szenenhelligkeit in die Anpassung ein. |
+| ![ST 2094-10 im Vergleich](images/tone-st-2094-10-719x366.webp) | |
 | **Abschneiden** | Zum Prüfen, was ohne sanfte Kompression verloren geht. Alles oberhalb der Zielgrenze wird gleich hell. |
+| ![Abschneiden im Vergleich](images/tone-clip-719x366.webp) | |
 | **Gamma** | Ältere Kurve für einen Vergleich. Der Übergang zur Kompression ist abrupter und das Bild kann flacher wirken. |
+| ![Gamma im Vergleich](images/tone-gamma-719x366.webp) | |
 | **Linear** | Skaliert den gesamten Bereich auf der HDR-Helligkeitsskala PQ. Verändert auch die Mitteltöne, oft deutlich. |
+| ![Linear im Vergleich](images/tone-linear-719x366.webp) | |
 | **Lineares Licht** | Für kleine Änderungen der Zielspitze. Skaliert die Leuchtdichte proportional. Kann bei HDR→SDR das ganze Bild stark abdunkeln. |
+| ![Lineares Licht im Vergleich](images/tone-linear-light-719x366.webp) | |
 
 **Schnelltest:** Halte ein Bild mit einem Gesicht und einem hellen Fenster an. Ändere nur die Kurve. Bleiben Hauttöne natürlich und Details im Fenster sichtbar? [Technische Beschreibung in libplacebo](https://github.com/haasn/libplacebo/blob/29a56f9290bacc3f7c6bd899ac7a64ec4e68c8e2/docs/options.md#tone_mappingfunction)
 
@@ -126,31 +122,31 @@ So stark dunkelt jede Funktion ab. Je höher die Kurve, desto heller das Bild. *
 
 **Kurz gesagt:** Lass **Standard (libplacebo)** eingestellt, das nutzt Wahrnehmungsorientiert. Gamut Mapping zählt nur, wenn die Quelle mehr Farben hat als der Bildschirm, etwa BT.2020-HDR auf einem normalen Monitor.
 
-**Clip und Perceptual**
-
-![Sehr kräftige HDR-Farben auf einem normalen Bildschirm](images/gamut-mapping-719x181.webp)
-
-Sehr kräftige HDR-Farben auf einem normalen Bildschirm. Bei **Clip** (Abschneiden) verblasst das Muster an hellen Stellen, **Perceptual** (Wahrnehmungsorientiert) erhält mehr davon.
-
-**Darken und Highlight Out-of-Gamut**
-
-![Darken (Abdunkeln) macht das ganze Bild dunkler](images/gamut-mapping-more-719x156.webp)
-
-**Darken** (Abdunkeln) macht das ganze Bild dunkler. **Highlight Out-of-Gamut** (Farben außerhalb des Farbumfangs hervorheben) markiert nicht darstellbare Farben mit Falschfarben.
+Die Bilder zeigen Leuchtschrift und Blumen mit sehr kräftigen Farben. Links steht immer **Perceptual** (Wahrnehmungsorientiert), rechts die Funktion der Zeile. Unter **Wahrnehmungsorientiert** steht links **Clip** (Abschneiden). Achte auf Schrift und Blumen. Gesicht und Wand haben normale Farben und sollten sich kaum ändern.
 
 | Funktion | Wann und was sich ändert |
 | --- | --- |
 | **Standard (libplacebo)** | Erste Wahl. Nutzt Wahrnehmungsorientiert. |
 | **Wahrnehmungsorientiert** | Holt zu gesättigte Farben sanft in den Farbumfang und erhält ihren Eindruck. Farben innerhalb des Umfangs ändern sich kaum. |
+| ![Wahrnehmungsorientiert im Vergleich](images/gamut-perceptual-719x224.webp) | |
 | **Relativ farbmetrisch** | Lässt alle Farben im Farbumfang exakt und schneidet den Rest ab, mit gleichem Farbton. Genau, aber kräftige Farben können Abstufungen verlieren. |
+| ![Relativ farbmetrisch im Vergleich](images/gamut-relative-719x224.webp) | |
 | **Softclip** | Wie Wahrnehmungsorientiert, mit weichem Übergang am Rand des Farbumfangs. Einstellbar unter Konstanten für Gamut Mapping. |
-| **Sättigung** | Dehnt die Quellfarben über den ganzen Farbumfang des Bildschirms. Wirkt satter, ist aber nicht farbgetreu. |
+| ![Softclip im Vergleich](images/gamut-softclip-719x224.webp) | |
+| **Sättigung** | Passt den ganzen Farbumfang der Quelle an den Bildschirm an. Dabei verschieben sich alle Farben, auch Gesichter, und wirken auf einem normalen Monitor blasser. Nicht farbgetreu. |
+| ![Sättigung im Vergleich](images/gamut-saturation-719x224.webp) | |
 | **Entsättigen** | Bleicht zu gesättigte Farben Richtung Weiß aus. |
+| ![Entsättigen im Vergleich](images/gamut-desaturate-719x224.webp) | |
 | **Abdunkeln** | Dunkelt das ganze Bild leicht ab, damit helle Farben passen, und schneidet dann ab. |
+| ![Abdunkeln im Vergleich](images/gamut-darken-719x224.webp) | |
 | **Abschneiden** | Schneidet einfach ab, was nicht passt. Am schnellsten; kräftige Farben können im Farbton kippen. |
+| ![Abschneiden im Vergleich](images/gamut-clip-719x224.webp) | |
 | **Absolut farbmetrisch** | Wie Relativ farbmetrisch, aber ohne Anpassung des Weißpunkts. Weiß kann einen Farbstich bekommen. Nur zum Vergleich. |
+| ![Absolut farbmetrisch im Vergleich](images/gamut-absolute-719x224.webp) | |
 | **Farben außerhalb des Farbumfangs hervorheben** | Diagnose: markiert die Pixel, die außerhalb des Farbumfangs liegen. |
+| ![Farben außerhalb des Farbumfangs hervorheben im Vergleich](images/gamut-highlight-719x224.webp) | |
 | **Linear** | Senkt die Sättigung des ganzen Bildes gleichmäßig, bis alles passt. |
+| ![Linear im Vergleich](images/gamut-linear-719x224.webp) | |
 
 <a id="hdr-color-mapping-hdr-peak-detection"></a>
 
@@ -302,21 +298,21 @@ Höher macht die Kurve in der Mitte steiler und die Lichter heller.
 
 **Wahrnehmungsbezogener Schonbereich**
 
-![Wahrnehmungsbezogener Schonbereich 0 und 1: Bei 1 bleiben die Farben kräftiger, feine Muster sieht man aber schlechter](images/perceptual-deadzone-719x224.webp)
+![Bei 1 bleiben die Farben kräftiger, feine Details wie die Linien in den Blüten sieht man aber schlechter](images/perceptual-deadzone-719x224.webp)
 
-**Wahrnehmungsbezogener Schonbereich** 0 und 1: Bei 1 bleiben die Farben kräftiger, feine Muster sieht man aber schlechter.
+Bei 1 bleiben die Farben kräftiger, feine Details wie die Linien in den Blüten sieht man aber schlechter.
 
 **Stärke der Wahrnehmungsanpassung**
 
-![Stärke der Wahrnehmungsanpassung 0 und 1: Bei 1 bleiben die Muster sichtbar, die Farben werden aber schwächer](images/perceptual-strength-719x224.webp)
+![Bei 1 bleiben feine Details sichtbar, die Farben werden aber schwächer](images/perceptual-strength-719x224.webp)
 
-**Stärke der Wahrnehmungsanpassung** 0 und 1: Bei 1 bleiben die Muster sichtbar, die Farben werden aber schwächer.
+Bei 1 bleiben feine Details sichtbar, die Farben werden aber schwächer.
 
 **Farbmetrisches Gamma**
 
-![Farbmetrisches Gamma 0,5 und 4: Bei 4 sind die Farben heller, Muster verschwinden aber](images/colorimetric-gamma-719x224.webp)
+![Bei 4 sind kräftige Farben heller, feine Details sieht man aber schlechter](images/colorimetric-gamma-719x224.webp)
 
-**Farbmetrisches Gamma** 0,5 und 4: Bei 4 sind die Farben heller, Muster verschwinden aber.
+Bei 4 sind kräftige Farben heller, feine Details sieht man aber schlechter.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |

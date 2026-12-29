@@ -74,49 +74,36 @@ Filters compared, measured on a hard edge without Anti-Ringing. Further right is
 
 **Use ewa_lanczos.** On a weaker graphics card use **lanczos**, on a very weak one **bilinear**.
 
-**nearest, bicubic, ewa_lanczos**
-
-![Close-up of lettering and a roof edge](images/upscaling-719x335.webp)
-
-Close-up of lettering and a roof edge. **nearest** shows steps, **bicubic** is blurry, **ewa_lanczos** is sharp and smooth.
-
-**catmull_rom, mitchell, gaussian**
-
-![Close-up of lettering](images/upscaling-soft-719x174.webp)
-
-Close-up of lettering. **catmull_rom** is crisp, **mitchell** softer, **gaussian** the softest of the three.
-
-**Pixel art**
-
-![Pixel art: nearest and oversample keep the hard pixels, lanczos blurs them](images/pixel-art-722x174.webp)
-
-Pixel art: **nearest** and **oversample** keep the hard pixels, **lanczos** blurs them.
-
-**All filters: branches**
-
-![Fine branches at double size with nine filters](images/upscaling-branches-719x536.webp)
-
-Fine branches at double size with nine filters. **bicubic** is the softest. **spline36** and **lanczos** show the most detail.
-
-**All filters: lettering**
-
-![Lettering at double size with the same filters](images/upscaling-lettering-719x536.webp)
-
-Lettering at double size with the same filters. The sharper the filter, the clearer the dark outlines around the letters.
+The pictures show branches and lettering at double size, the filter of the row is on the right. **nearest** and **oversample** use pixel art.
 
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
 | **ewa_lanczos** (recommended) | Single hairs and eyelashes are clear. A slanted roof edge or power line runs smoothly, without small steps | A 1080p Blu-ray or a Netflix series on a 4K TV | high |
+| ![ewa_lanczos compared](images/up-ewa-lanczos-719x174.webp) | | | |
 | **ewa_lanczossharp** | Beard hair, knitwear and skin pores stand out more than with ewa_lanczos. Film grain and compression blocks stand out more too | A clean 1080p Blu-ray that looks a bit too soft to you | high |
+| ![ewa_lanczossharp compared](images/up-ewa-lanczossharp-719x174.webp) | | | |
 | **ewa_lanczos4sharpest** | Small lettering and fine hair are as crisp as possible. Dark branches against a bright sky can get a thin bright outline | A very good 1080p source on a big 4K TV, when you sit close and have a fast graphics card | very high |
+| ![ewa_lanczos4sharpest compared](images/up-ewa-lanczos4sharpest-719x174.webp) | | | |
 | **lanczos** (this is **auto**) | About as clear as ewa_lanczos. Slanted lines look slightly rougher, and white lettering can get a faint shadow around it | A 1080p movie on a laptop or an older graphics card, when ewa_lanczos makes playback stutter | medium |
-| **spline36**, **spline64**, **lanczos4** | You need to pause and look closely to see a difference from lanczos, for example in hair or grass | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
+| ![lanczos compared](images/up-lanczos-719x174.webp) | | | |
+| **spline36** | You need to pause and look closely to see a difference from lanczos, for example in hair or grass | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
+| ![spline36 compared](images/up-spline36-719x174.webp) | | | |
+| **spline64** | You need to pause and look closely to see a difference from lanczos, for example in hair or grass | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
+| ![spline64 compared](images/up-spline64-719x174.webp) | | | |
+| **lanczos4** | You need to pause and look closely to see a difference from lanczos, for example in hair or grass | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
+| ![lanczos4 compared](images/up-lanczos4-719x174.webp) | | | |
 | **catmull_rom** | Faces and clothing look natural, fine hair a little less crisp than with lanczos | A 720p series, when lanczos looks too hard to you | medium |
+| ![catmull_rom compared](images/up-catmull-rom-719x174.webp) | | | |
 | **bicubic** | The softest filter of all. Hair and lettering are blurry, more than with **bilinear**. Grain and blocks are much less noticeable | An old, very noisy or blocky video, when the noise bothers you more than the blur | low |
+| ![bicubic compared](images/up-bicubic-719x174.webp) | | | |
 | **bilinear** | Hair and small lettering, such as a street sign, look a little soft | An old office laptop, when everything else stutters | very low |
+| ![bilinear compared](images/up-bilinear-719x174.webp) | | | |
 | **gaussian** | The whole picture looks as if seen through a light haze. Blocks almost disappear, but so do details | A very blocky old web video, when the blocks bother you more than the blur | low |
+| ![gaussian compared](images/up-gaussian-719x174.webp) | | | |
 | **nearest** | Every pixel becomes a visible square. Round shapes get steps like a staircase | A recording of a Game Boy or Super Nintendo game. Not for movies | very low |
+| ![nearest compared](images/up-nearest-715x183.webp) | | | |
 | **oversample** | Like nearest, but all squares look equally big, even if the picture does not fit the screen exactly | A retro game recording in fullscreen, when some pixels look wider than others with nearest | very low |
+| ![oversample compared](images/up-oversample-715x183.webp) | | | |
 
 **none** means simple scaling by the graphics card without a filter. **custom** is your own filter, see [below](#custom-filters).
 
@@ -128,41 +115,34 @@ Lettering at double size with the same filters. The sharper the filter, the clea
 
 **Use mitchell.** If you want it sharper, use **lanczos**.
 
-**mitchell, lanczos**
-
-![Close-up of a blind and lettering](images/downscaling-719x364.webp)
-
-Close-up of a blind and lettering. **lanczos** has more contrast, but dark outlines around the letters. **mitchell** looks calmer.
-
-**catmull_rom, hermite, bicubic**
-
-![Close-up of lettering, scaled down](images/downscaling-soft-718x164.webp)
-
-Close-up of lettering, scaled down. **catmull_rom** is the sharpest with dark outlines, **hermite** has none, **bicubic** is the softest.
-
-**All filters: branches**
-
-![Fine branches, scaled down from 4K](images/downscaling-branches-719x536.webp)
-
-Fine branches, scaled down from 4K. **gaussian**, **bilinear** and **bicubic** blur them. **spline36** and **lanczos** keep them clear.
-
-**All filters: lettering**
-
-![Lettering, scaled down from 4K](images/downscaling-lettering-718x506.webp)
-
-Lettering, scaled down from 4K. **hermite** stays clean without outlines. **lanczos** and **ewa_lanczos** are sharper, but show dark outlines.
+The pictures show branches and lettering, scaled down from 4K. The filter of the row is on the right.
 
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
 | **mitchell** (recommended) | A fence, a striped shirt or roof tiles stay calm when the camera moves. Faces look natural | A 4K movie on a 1080p or 1440p monitor | medium |
+| ![mitchell compared](images/down-mitchell-719x174.webp) | | | |
 | **lanczos** | Lettering and hair are crisper than with mitchell. A fence or a striped shirt can shimmer when the camera moves | A 4K movie with many close-ups of faces, or a talk show | medium |
+| ![lanczos compared](images/down-lanczos-719x174.webp) | | | |
 | **catmull_rom** | Hair is crisper than with mitchell, and a fence stays calmer than with lanczos | A 4K movie, when mitchell looks too soft and lanczos too restless | medium |
-| **spline36**, **spline64**, **lanczos4** | You will hardly see a difference from lanczos without pausing | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
+| ![catmull_rom compared](images/down-catmull-rom-719x174.webp) | | | |
+| **spline36** | You will hardly see a difference from lanczos without pausing | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
+| ![spline36 compared](images/down-spline36-719x174.webp) | | | |
+| **spline64** | You will hardly see a difference from lanczos without pausing | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
+| ![spline64 compared](images/down-spline64-719x174.webp) | | | |
+| **lanczos4** | You will hardly see a difference from lanczos without pausing | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
+| ![lanczos4 compared](images/down-lanczos4-719x174.webp) | | | |
 | **hermite** (this is **auto**) | Very similar to mitchell: calm, with no bright outlines around lettering | A 4K movie on a laptop. You do not have to set anything, auto already uses it | low |
-| **bicubic**, **bilinear** | Fine hair and small lettering blur, but hardly anything shimmers. **bicubic** is the softer of the two | A 4K video in a small window while you work, or a weak laptop | low |
+| ![hermite compared](images/down-hermite-719x174.webp) | | | |
+| **bicubic** | Fine hair and small lettering blur, but hardly anything shimmers. **bicubic** is the softer of the two | A 4K video in a small window while you work, or a weak laptop | low |
+| ![bicubic compared](images/down-bicubic-719x174.webp) | | | |
+| **bilinear** | Fine hair and small lettering blur, but hardly anything shimmers. **bicubic** is the softer of the two | A 4K video in a small window while you work, or a weak laptop | low |
+| ![bilinear compared](images/down-bilinear-719x174.webp) | | | |
 | **box** | Thin lines can be thick in one place and thin in another, for example on railings | A picture that is exactly half as big, such as 4K on a 1080p monitor, on a very weak graphics card | very low |
+| ![box compared](images/down-box-719x174.webp) | | | |
 | **gaussian** | The whole picture looks slightly blurred | Hardly ever. mitchell is almost always better | low |
+| ![gaussian compared](images/down-gaussian-719x174.webp) | | | |
 | **ewa_lanczos** and other ewa filters | Crisp like lanczos. You will hardly notice the extra work in the picture | Trying it out on a fast graphics card. Otherwise use mitchell | high |
+| ![ewa_lanczos compared](images/down-ewa-lanczos-719x174.webp) | | | |
 
 <a id="scaling-filters-downscale-in-linear-light"></a>
 
@@ -192,9 +172,9 @@ Why **Downscale in Linear Light** exists: fine black and white pixels look like 
 
 **Filters and shaders compared**
 
-![Red lettering, saved with coarse color as in most videos](images/chroma-methods-716x307.webp)
+![Red lettering, saved with coarse color as in most videos](images/chroma-methods-716x150.webp)
 
-Red lettering, saved with coarse color as in most videos. The normal filters differ only slightly. The shaders **KrigBilateral** and **CfL Prediction** make the edges clean.
+Red lettering, saved with coarse color as in most videos. The shaders **KrigBilateral** and **CfL Prediction** make the edges cleaner than a normal filter.
 
 **What is 4:2:0?**
 
@@ -202,11 +182,16 @@ Red lettering, saved with coarse color as in most videos. The normal filters dif
 
 Most videos are **4:2:0**: four pixels share one color. The Plane Upscaler calculates the missing colors.
 
+The pictures under the rows show red lettering, the filter of the row is on the right. The normal filters differ only slightly.
+
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
 | **ewa_lanczos** (recommended) | A red neon sign or a red jersey has a clean edge, the color does not run into the background | Movies, series and anime | high |
+| ![ewa_lanczos compared](images/plane-ewa-lanczos-719x200.webp) | | | |
 | **lanczos** | Without pausing, you will hardly see a difference from ewa_lanczos | A graphics card that is already busy with other filters or shaders | medium |
+| ![lanczos compared](images/plane-lanczos-719x200.webp) | | | |
 | **bilinear** | Red lettering on black looks slightly washed out at the edge. Faces look the same | A laptop, or when playback stutters | very low |
+| ![bilinear compared](images/plane-bilinear-719x200.webp) | | | |
 | **auto** | Whatever you chose under Upscaling also applies to color | Everyone who only wants to set one filter |  |
 
 If Ctrl+J shows **skipped (done by shader)** for **Chroma**, a shader does this job. The filter then has no effect.
@@ -243,9 +228,9 @@ A hard edge, enlarged. **lanczos** overshoots, which you see as outlines. With A
 
 **On** blends neighboring frames to reduce judder from a frame-rate mismatch. Moving edges can show double contours. **Off** does not blend.
 
-![Diagram: a movie with 24 frames per second on a 60 Hz screen, each box is one refresh](images/smooth-motion-719x235.webp)
+![A car in a movie with 24 frames per second at 60 Hz](images/smooth-motion-719x239.webp)
 
-Diagram: a movie with 24 frames per second at 60 Hz, each box is one refresh. With **Off**, frames stay for three or two refreshes in turn, which causes judder. With **On**, two frames are blended at the change, so each one stays equally long.
+A car in a movie with 24 frames per second at 60 Hz. Each box is one refresh, the number is the movie frame. With **Off**, frames stay for three or two refreshes in turn, which causes judder. With **On**, two frames are blended at the change, so each one stays equally long.
 
 <a id="scaling-filters-frame-mixer"></a>
 
@@ -257,9 +242,9 @@ Diagram: a movie with 24 frames per second at 60 Hz, each box is one refresh. Wi
 
 **none, oversample, hermite, cubic**
 
-![Diagram: a ball moves to the right, each box is one refresh](images/frame-mixer-719x333.webp)
+![A car drives to the right, each box is one refresh](images/frame-mixer-719x377.webp)
 
-Diagram: a ball moves to the right, each box is one refresh. **none** never blends, **oversample** only at the change, **hermite** often and **cubic** always.
+A car drives to the right, each box is one refresh. **none** never blends, **oversample** only at the change, **hermite** often and **cubic** always.
 
 | Filter | What you see | Take it, for example, for |
 | --- | --- | --- |

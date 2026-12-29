@@ -93,9 +93,9 @@ Verwende nur Modi, die dein Bildschirm über den aktuellen Anschluss unterstütz
 
 **Anzeigemodus im Vollbild wechseln**
 
-![Schema: ein Film mit 24 Bildern pro Sekunde](images/display-mode-719x163.webp)
+![Ein Auto in einem Film mit 24 Bildern pro Sekunde](images/display-mode-719x239.webp)
 
-Schema: ein Film mit 24 Bildern pro Sekunde. Bei 60 Hz stehen die Bilder verschieden lang, das ruckelt. Bei 24 Hz steht jedes gleich lang.
+Ein Auto in einem Film mit 24 Bildern pro Sekunde. Je breiter das Kästchen, desto länger steht das Bild. Bei 60 Hz stehen die Bilder verschieden lang, das ruckelt. Bei 24 Hz steht jedes gleich lang.
 
 **Welche Bildwiederholrate passt?**
 

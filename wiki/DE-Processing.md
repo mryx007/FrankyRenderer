@@ -98,9 +98,9 @@ Schrift und feine Zweige während eines Kameraschwenks. Bei **Off** (Aus) siehst
 
 **Halbbildreihenfolge**
 
-![Schema: Ein Ball läuft nach rechts](images/field-order-719x163.webp)
+![Ein Auto fährt nach rechts](images/field-order-719x239.webp)
 
-Schema: Ein Ball läuft nach rechts. Bei falscher **Halbbildreihenfolge** springt er immer wieder zurück.
+Ein Auto fährt nach rechts. Bei falscher **Halbbildreihenfolge** springt es immer wieder zurück.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |

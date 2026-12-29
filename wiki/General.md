@@ -93,9 +93,9 @@ Use only modes your display supports over its current connection. Leaving fullsc
 
 **Switch Display Mode in Fullscreen**
 
-![Diagram: a movie with 24 frames per second](images/display-mode-719x163.webp)
+![A car in a movie with 24 frames per second](images/display-mode-719x239.webp)
 
-Diagram: a movie with 24 frames per second. At 60 Hz the frames stay for different times, which causes judder. At 24 Hz each one stays equally long.
+A car in a movie with 24 frames per second. The wider the box, the longer the frame stays. At 60 Hz the frames stay for different times, which causes judder. At 24 Hz each one stays equally long.
 
 **Which refresh rate fits?**
 
