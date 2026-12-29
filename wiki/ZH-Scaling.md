@@ -7,14 +7,20 @@
 **本页内容**
 
 - [什么情况用什么？](#scaling-filters)
-- [放大（图像放大器）](#scaling-filters-image-upscaler)
-- [缩小（图像缩小器）](#scaling-filters-image-downscaler)
-- [放大颜色（平面放大器）](#scaling-filters-plane-upscaler-chroma-alpha)
-- [缩小颜色（平面缩小器）](#scaling-filters-plane-downscaler-chroma-alpha)
-- [运动（帧混合器）](#scaling-filters-frame-mixer)
-- [其他设置](#scaling-other-settings)
 - [RTX 视频超分辨率](#scaling-rtx-video-super-resolution)
-- [高级用户：构建自己的滤镜](#custom-filters)
+- [图像放大器（画面变大）](#scaling-filters-image-upscaler)
+- [图像缩小器（画面变小）](#scaling-filters-image-downscaler)
+- [在线性光中缩小](#scaling-filters-downscale-in-linear-light)
+- [平面放大器（放大颜色）](#scaling-filters-plane-upscaler-chroma-alpha)
+- [平面缩小器（缩小颜色）](#scaling-filters-plane-downscaler-chroma-alpha)
+- [全局抗振铃](#scaling-filters-global-anti-ringing)
+- [启用平滑运动](#scaling-filters-enable-smooth-motion)
+- [帧混合器（运动）](#scaling-filters-frame-mixer)
+- [预呈现帧数](#scaling-filters-present-in-advance)
+- [过采样阈值](#scaling-filters-oversample-threshold)
+- [跳过降采样抗锯齿](#scaling-filters-skip-downscale-anti-aliasing)
+- [保留帧混合器缓存](#scaling-filters-preserve-frame-mixer-cache)
+- [自定义滤镜（高级用户）](#custom-filters)
 
 ---
 
@@ -26,16 +32,25 @@
 
 | 观看内容 | 发生了什么 | 使用 |
 | --- | --- | --- |
-| 在 4K 电视上看 1080p 电影 | 画面被放大：[放大](#scaling-filters-image-upscaler) | **ewa_lanczos** |
-| 在 1080p 显示器上看 4K 电影 | 画面被缩小：[缩小](#scaling-filters-image-downscaler) | **mitchell** |
-| 几乎所有电影 | 颜色被放大：[颜色](#scaling-filters-plane-upscaler-chroma-alpha) | **ewa_lanczos** |
-| 镜头平移时抖动的电影 | 帧被混合：[运动](#scaling-filters-frame-mixer) | 平滑运动 **开启**，**oversample** |
+| 在 4K 电视上看 1080p 电影 | 画面被放大：[图像放大器](#scaling-filters-image-upscaler) | **ewa_lanczos** |
+| 在 1080p 显示器上看 4K 电影 | 画面被缩小：[图像缩小器](#scaling-filters-image-downscaler) | **mitchell** |
+| 几乎所有电影 | 颜色被放大：[平面放大器](#scaling-filters-plane-upscaler-chroma-alpha) | **ewa_lanczos** |
+| 镜头平移时抖动的电影 | 帧被混合：[帧混合器](#scaling-filters-frame-mixer) | 平滑运动 **开启**，**oversample** |
 
 不确定？播放时按 **Ctrl+J**，**Image** 一行会显示 **Upscaler**（放大）或 **Downscaler**（缩小）。显示 **native size** 时，两者都不需要。
 
+下面的设置与菜单中的顺序相同。
+
+<a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>
+<a id="scaling-rtx-video-super-resolution"></a>
+
+## RTX 视频超分辨率
+
+**开启**时，放大视频会请求 NVIDIA 驱动进行 AI 放大。NVIDIA app 中也必须启用 Super Resolution。**关闭**时使用普通的缩放滤镜。
+
 <a id="scaling-filters-image-upscaler"></a>
 
-## 放大（图像放大器）
+## 图像放大器（画面变大）
 
 **设置：** 图像放大器。画面**变大**时起作用，例如在 4K 电视上全屏播放 1080p 电影。
 
@@ -59,7 +74,7 @@
 
 <a id="scaling-filters-image-downscaler"></a>
 
-## 缩小（图像缩小器）
+## 图像缩小器（画面变小）
 
 **设置：** 图像缩小器。画面**变小**时起作用，例如在 1080p 显示器上看 4K 电影，或在小窗口中播放任何电影。
 
@@ -77,9 +92,15 @@
 | **gaussian** | 整个画面略显模糊 | 几乎用不到，mitchell 基本上总是更好 | 低 |
 | **ewa_lanczos** 及其他 ewa 滤镜 | 像 lanczos 一样锐利，但画面上几乎看不出多花的开销 | 在高性能显卡上尝试，否则使用 mitchell | 高 |
 
+<a id="scaling-filters-downscale-in-linear-light"></a>
+
+## 在线性光中缩小
+
+**开启（默认）** 时，缩小画面会保留细小的明亮细节，例如星星或夜晚的小灯光。 **关闭** 时，硬边缘处的光晕更少，但这些细节会变暗。
+
 <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>
 
-## 放大颜色（平面放大器）
+## 平面放大器（放大颜色）
 
 **设置：** 平面放大器 (色度 / Alpha)。**色度**就是颜色。视频将亮度和颜色分开存储，即两个平面。大多数视频的颜色分辨率低于亮度，此滤镜负责将颜色放大。红色或蓝色文字的边缘最容易看出，但差别也很小。
 
@@ -96,15 +117,27 @@
 
 <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>
 
-## 缩小颜色（平面缩小器）
+## 平面缩小器（缩小颜色）
 
 **设置：** 平面缩小器 (色度 / Alpha)。仅在需要缩小颜色时起作用。
 
 **保持 auto。** 普通电影几乎用不到。
 
+<a id="scaling-filters-global-anti-ringing"></a>
+
+## 全局抗振铃
+
+减少重建滤镜引起的过冲。过冲可能表现为暗边旁的亮轮廓，或亮边旁的暗轮廓。
+
+<a id="scaling-filters-enable-smooth-motion"></a>
+
+## 启用平滑运动
+
+**开启**时混合相邻的帧，以减少帧率不匹配引起的抖动。运动边缘可能出现重影。**关闭**时显示未混合的帧。
+
 <a id="scaling-filters-frame-mixer"></a>
 
-## 运动（帧混合器）
+## 帧混合器（运动）
 
 **设置：** 帧混合器。仅在**启用平滑运动**设为**开启**时起作用。当 24 fps 的电影在 60 Hz 电视上抖动时有帮助。
 
@@ -117,30 +150,33 @@
 | **cubic**、**mitchell_clamp** | 运动非常柔和流畅，但移动的人脸会失去清晰度 | 缓慢的风景镜头。不适合动作片 |
 | **none** | 每一帧都清晰，没有重影，但长时间平移会轻微抖动 | 介意重影时的动作片或体育节目 |
 
-<a id="scaling-other-settings"></a>
+<a id="scaling-filters-present-in-advance"></a>
 
-## 其他设置
+## 预呈现帧数
 
-| 设置 | 作用 |
-| --- | --- |
-| <a id="scaling-filters-global-anti-ringing"></a>**全局抗振铃** | 减少重建滤镜引起的过冲。过冲可能表现为暗边旁的亮轮廓，或亮边旁的暗轮廓。 |
-| <a id="scaling-filters-enable-smooth-motion"></a>**启用平滑运动** | **开启**时混合相邻的帧，以减少帧率不匹配引起的抖动。运动边缘可能出现重影。**关闭**时显示未混合的帧。 |
-| <a id="scaling-filters-skip-downscale-anti-aliasing"></a>**跳过降采样抗锯齿** | **关闭（默认）** 时，缩小画面会保持抗锯齿。**开启**时跳过抗锯齿以节省 GPU 时间，细线和图案可能闪烁或出现锯齿。 |
-| <a id="scaling-filters-preserve-frame-mixer-cache"></a>**保留帧混合器缓存** | **关闭（默认）** 时，改变大小或设置后会重新计算混合帧。**开启**时短暂沿用旧帧，调整窗口大小时可能更流畅，但清晰度会短暂下降。 |
-| <a id="scaling-filters-present-in-advance"></a>**预呈现帧数** | 提前多少次显示器刷新将画面交给显示器。推荐**自动**：从较低的值开始，仅在画面迟到后增加。**1 次刷新**延迟最低，但每次渲染峰值都可能丢帧。**2–4 次刷新**能吸收更大的峰值，例如使用高开销着色器时，但会增加延迟。 |
-| <a id="scaling-filters-oversample-threshold"></a>**过采样阈值** | 当第二个源画面在一次刷新中只占很小比例时，避免将其混入。0 表示保留所有部分；数值越大，重影越少，但混合的准确度也越低。 |
+提前多少次显示器刷新将画面交给显示器。推荐**自动**：从较低的值开始，仅在画面迟到后增加。**1 次刷新**延迟最低，但每次渲染峰值都可能丢帧。**2–4 次刷新**能吸收更大的峰值，例如使用高开销着色器时，但会增加延迟。
 
-<a id="scaling-rtx-video-super-resolution"></a>
+<a id="scaling-filters-oversample-threshold"></a>
 
-## RTX 视频超分辨率
+## 过采样阈值
 
-| 设置 | 作用 |
-| --- | --- |
-| <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>**RTX 视频超分辨率** | **开启**时，放大视频会请求 NVIDIA 驱动进行 AI 放大。NVIDIA app 中也必须启用 Super Resolution。**关闭**时使用普通的缩放滤镜。 |
+当第二个源画面在一次刷新中只占很小比例时，避免将其混入。0 表示保留所有部分；数值越大，重影越少，但混合的准确度也越低。
+
+<a id="scaling-filters-skip-downscale-anti-aliasing"></a>
+
+## 跳过降采样抗锯齿
+
+**关闭（默认）** 时，缩小画面会保持抗锯齿。**开启**时跳过抗锯齿以节省 GPU 时间，细线和图案可能闪烁或出现锯齿。
+
+<a id="scaling-filters-preserve-frame-mixer-cache"></a>
+
+## 保留帧混合器缓存
+
+**关闭（默认）** 时，改变大小或设置后会重新计算混合帧。**开启**时短暂沿用旧帧，调整窗口大小时可能更流畅，但清晰度会短暂下降。
 
 <a id="custom-filters"></a>
 
-## 高级用户：构建自己的滤镜
+## 自定义滤镜（高级用户）
 
 正常观看不需要这些。
 
@@ -280,4 +316,4 @@
 
 ---
 
-[← 处理](ZH-Processing.md) · [黑边与缩放 →](ZH-Black-Bars-and-Zoom.md)
+[← 黑边与缩放](ZH-Black-Bars-and-Zoom.md) · [色彩调整 →](ZH-Color-Adjustment.md)

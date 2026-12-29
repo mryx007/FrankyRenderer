@@ -95,4 +95,4 @@
 
 ---
 
-[← Общие](RU-General.md) · [Масштабирование →](RU-Scaling.md)
+[← Общие](RU-General.md) · [Чёрные полосы и масштаб →](RU-Black-Bars-and-Zoom.md)

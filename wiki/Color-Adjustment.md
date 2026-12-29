@@ -43,4 +43,4 @@ Watch for lost detail in black and white when adjusting brightness and contrast.
 
 ---
 
-[← Black Bars / Zoom](Black-Bars-and-Zoom.md) · [HDR & Color Mapping →](HDR-and-Color-Mapping.md)
+[← Scaling](Scaling.md) · [Color Management →](Color-Management.md)

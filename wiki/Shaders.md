@@ -8,29 +8,29 @@ Bundled and custom shaders and the order they run in.
 
 - [Everyday examples](#shaders-examples)
 - [Chain Controls](#shaders-chain-controls)
-- [AMD CAS](#shaders-amd-cas)
-- [FineDehalo](#shaders-finedehalo)
-- [Anti-Ringing](#shaders-anti-ringing)
-- [PixelClipper](#shaders-pixelclipper)
-- [KrigBilateral](#shaders-krigbilateral)
-- [CfL Prediction](#shaders-cfl-prediction)
-- [NLMeans](#shaders-nlmeans)
-- [Bilateral Denoise](#shaders-bilateral-denoise)
-- [Chroma Denoise](#shaders-chroma-denoise)
-- [hdeband](#shaders-hdeband)
-- [neo-f3kdb](#shaders-neo-f3kdb)
-- [Guided Detail Enhance](#shaders-guided-detail-enhance)
-- [Clarity](#shaders-clarity)
-- [FSRCNNX 2x](#shaders-fsrcnnx-2x)
 - [AiUpscale Photo 2x](#shaders-aiupscale-photo-2x)
-- [RAVU Zoom AR R2](#shaders-ravu-zoom-ar-r2)
+- [AMD CAS](#shaders-amd-cas)
 - [Anime4K CNN 2x M](#shaders-anime4k-cnn-2x-m)
+- [Anti-Ringing](#shaders-anti-ringing)
 - [ArtCNN C4F16](#shaders-artcnn-c4f16)
+- [Bilateral Denoise](#shaders-bilateral-denoise)
+- [CfL Prediction](#shaders-cfl-prediction)
+- [Chroma Denoise](#shaders-chroma-denoise)
+- [Clarity](#shaders-clarity)
 - [CuNNy 2x12 DS](#shaders-cunny-2x12-ds)
-- [SSimDownscaler](#shaders-ssimdownscaler)
 - [DPID](#shaders-dpid)
-- [RAVU Zoom R3](#shaders-ravu-zoom-r3)
+- [FineDehalo](#shaders-finedehalo)
+- [FSRCNNX 2x](#shaders-fsrcnnx-2x)
+- [Guided Detail Enhance](#shaders-guided-detail-enhance)
+- [hdeband](#shaders-hdeband)
+- [KrigBilateral](#shaders-krigbilateral)
+- [neo-f3kdb](#shaders-neo-f3kdb)
+- [NLMeans](#shaders-nlmeans)
+- [PixelClipper](#shaders-pixelclipper)
+- [RAVU Zoom AR R2](#shaders-ravu-zoom-ar-r2)
 - [RAVU Zoom AR R3](#shaders-ravu-zoom-ar-r3)
+- [RAVU Zoom R3](#shaders-ravu-zoom-r3)
+- [SSimDownscaler](#shaders-ssimdownscaler)
 - [Shader list and custom files](#shaders-shader-list-and-custom-files)
 
 <a id="shaders-examples"></a>
@@ -67,7 +67,23 @@ The processing stage determines when a shader runs. Some run only when enlarging
 
 ### Automatic Order
 
-**On** orders compatible shaders within their processing stage. **Off** lets you choose the positions of enabled shaders manually.
+**On** orders compatible shaders within their processing stage. **Off** lets you choose the positions of enabled shaders manually. For this, use **Chain Position** in the shader's settings.
+
+<a id="shaders-aiupscale-photo-2x"></a>
+
+## AiUpscale Photo 2x
+
+<a id="shaders-aiupscale-photo-2x-enabled"></a>
+
+2× upscaling for photographic material, with optional sharpening.
+
+| Setting | What it does |
+| --- | --- |
+| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Sharpen (SHARP)** | **On** adds sharpening during upscaling. Text or skin can look harsher. **Off** uses the normal upscaling variant. |
+
+<a id="shaders-aiupscale-photo-2x-chain-position"></a>
+
+The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
 <a id="shaders-amd-cas"></a>
 
@@ -82,6 +98,153 @@ Contrast-adaptive sharpening. Compare fine texture and hard edges.
 | <a id="shaders-amd-cas-strength-str"></a>**Strength (STR)** | Higher strength makes edges and textures clearer. Too much accentuates noise and creates halos. |
 
 <a id="shaders-amd-cas-chain-position"></a>
+
+The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+
+<a id="shaders-anime4k-cnn-2x-m"></a>
+
+## Anime4K CNN 2x M
+
+<a id="shaders-anime4k-cnn-2x-m-enabled"></a>
+
+Neural upscaling for drawn or animated material.
+
+<a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
+
+The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+
+<a id="shaders-anti-ringing"></a>
+
+## Anti-Ringing
+
+<a id="shaders-anti-ringing-enabled"></a>
+
+Reduces bright or dark outlines left by scaling.
+
+| Setting | What it does |
+| --- | --- |
+| <a id="shaders-anti-ringing-sample-taps-tap"></a>**Sample Taps (TAP)** | Changes the neighborhood sampled to estimate local image limits. A larger neighborhood changes what counts as an acceptable edge value and increases sampling work. |
+| <a id="shaders-anti-ringing-strength-str"></a>**Strength (STR)** | Blends the anti-ringing correction into the image. Higher values constrain overshoot more strongly, potentially reducing the crispness produced by the scaler. |
+
+<a id="shaders-anti-ringing-chain-position"></a>
+
+The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+
+<a id="shaders-artcnn-c4f16"></a>
+
+## ArtCNN C4F16
+
+<a id="shaders-artcnn-c4f16-enabled"></a>
+
+Neural upscaling. Check line art, color edges and GPU time.
+
+<a id="shaders-artcnn-c4f16-chain-position"></a>
+
+The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+
+<a id="shaders-bilateral-denoise"></a>
+
+## Bilateral Denoise
+
+<a id="shaders-bilateral-denoise-enabled"></a>
+
+Reduces noise while accounting for differences in brightness or color across edges.
+
+| Setting | What it does |
+| --- | --- |
+| <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Sample Taps (TAP)** | Controls the reach of the sampled neighborhood. The shader loops around the center in both directions; a value of 5 does not mean only five total texture samples. |
+| <a id="shaders-bilateral-denoise-ss-ss"></a>**SS (SS)** | Spatial similarity width. Higher values allow farther samples to retain more weight; lower values concentrate the effect near the center. |
+| <a id="shaders-bilateral-denoise-sr-sr"></a>**SR (SR)** | Range/intensity similarity width. Higher values let samples with larger brightness differences mix together. |
+
+<a id="shaders-bilateral-denoise-chain-position"></a>
+
+The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+
+<a id="shaders-cfl-prediction"></a>
+
+## CfL Prediction
+
+<a id="shaders-cfl-prediction-enabled"></a>
+
+Uses brightness as a guide when reconstructing color resolution at edges.
+
+| Setting | What it does |
+| --- | --- |
+| <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>**chroma offset x (chroma_offset_x)** | Offsets the luma reference in the horizontal direction when predicting chroma. This can compensate for a real alignment mismatch, but also introduces a mismatch if the source was already correct. |
+| <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>**chroma offset y (chroma_offset_y)** | Offsets the luma reference in the vertical direction when predicting chroma. This can compensate for a real alignment mismatch, but also introduces a mismatch if the source was already correct. |
+| <a id="shaders-cfl-prediction-distance-coeff-distance-coeff"></a>**distance coeff (distance_coeff)** | Controls how quickly reference weight falls with spatial distance. Higher values favor nearby samples more strongly; lower values let more distant samples contribute. |
+| <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>**intensity coeff (intensity_coeff)** | Controls how strongly a brightness mismatch reduces reference weight. Higher values make the prediction more selective about luma similarity, which can help protect boundaries but changes how much evidence is averaged. |
+
+<a id="shaders-cfl-prediction-chain-position"></a>
+
+The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+
+<a id="shaders-chroma-denoise"></a>
+
+## Chroma Denoise
+
+<a id="shaders-chroma-denoise-enabled"></a>
+
+Reduces color noise. Check fine color transitions.
+
+| Setting | What it does |
+| --- | --- |
+| <a id="shaders-chroma-denoise-threshold-thr"></a>**Threshold (THR)** | Controls the chroma-noise threshold in the shader’s 0–255 convention. It is intended for unwanted color speckles or color variation, rather than primarily removing monochrome grain. |
+
+<a id="shaders-chroma-denoise-chain-position"></a>
+
+The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+
+<a id="shaders-clarity"></a>
+
+## Clarity
+
+<a id="shaders-clarity-enabled"></a>
+
+Enhances local contrast. Shadows and highlights have separate strength controls.
+
+| Setting | What it does |
+| --- | --- |
+| <a id="shaders-clarity-radius-rad"></a>**Radius (RAD)** | Selects the blur-neighborhood preset used to isolate local contrast detail. The integer is a shader preset rather than a direct physical pixel radius. |
+| <a id="shaders-clarity-shift-shift"></a>**SHIFT (SHIFT)** | Multiplies sample offsets in the blur calculation, changing the spatial scale of the local-contrast effect. Larger offsets reach farther from each pixel. |
+| <a id="shaders-clarity-strength-str"></a>**Strength (STR)** | Overall amount of local contrast enhancement. Clarity can make shapes and texture stand out, but strong settings can alter the intended soft appearance and emphasize compression. |
+| <a id="shaders-clarity-shadow-strength-strd"></a>**Shadow Strength (STRD)** | Controls the clarity contribution in darker regions. More correction can expose noise and disturb smooth dark gradients. |
+| <a id="shaders-clarity-highlight-strength-strl"></a>**Highlight Strength (STRL)** | Controls the contribution in bright regions. Highlights can show halos or excessive texture if local contrast is pushed too far. |
+| <a id="shaders-clarity-bm-bm"></a>**BM (BM)** | Selects the blend formula: 1 Soft Light, 2 Overlay, 3 Hard Light, 4 Multiply, 5 Vivid Light, 6 Linear Light, 7 Addition. The numbers are modes, not levels of quality or strength. |
+| <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | Dark-side tonal-protection boundary in the shader’s 0–255 convention. The mask fades the effect in dark values relative to this boundary. |
+| <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | Light-side tonal-protection boundary. Values toward the bright end receive a faded effect relative to this boundary. |
+| <a id="shaders-clarity-debug-view-debug"></a>**Debug View (DEBUG)** | Selects 0 for the normal picture, 1 for the extracted clarity/detail intermediate, or 2 for the protection mask. A gray or unusual image in these modes is expected. |
+| <a id="shaders-clarity-halo-guard-halo-guard"></a>**Halo Guard (HALO_GUARD)** | Limits the effect beside hard edges, so that flat areas next to them get no bright or dark halos. 1 is full protection and the default, 0 turns it off. |
+
+<a id="shaders-clarity-chain-position"></a>
+
+The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+
+<a id="shaders-cunny-2x12-ds"></a>
+
+## CuNNy 2x12 DS
+
+<a id="shaders-cunny-2x12-ds-enabled"></a>
+
+Neural upscaling. Check fine lines and GPU time.
+
+<a id="shaders-cunny-2x12-ds-chain-position"></a>
+
+The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+
+<a id="shaders-dpid"></a>
+
+## DPID
+
+<a id="shaders-dpid-enabled"></a>
+
+Preserves detail when reducing the image. Check patterns in motion.
+
+| Setting | What it does |
+| --- | --- |
+| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | Exponent controlling how strongly sample differences affect the detail-preserving weights. Zero gives uniform weights in this part of the calculation; larger values emphasize samples that differ more from the local reference. |
+
+<a id="shaders-dpid-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
@@ -111,121 +274,35 @@ Reduces halos at edges. Check light outlines around dark objects.
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
-<a id="shaders-anti-ringing"></a>
+<a id="shaders-fsrcnnx-2x"></a>
 
-## Anti-Ringing
+## FSRCNNX 2x
 
-<a id="shaders-anti-ringing-enabled"></a>
+<a id="shaders-fsrcnnx-2x-enabled"></a>
 
-Reduces bright or dark outlines left by scaling.
+Neural upscaling for 2× enlargement.
 
-| Setting | What it does |
-| --- | --- |
-| <a id="shaders-anti-ringing-sample-taps-tap"></a>**Sample Taps (TAP)** | Changes the neighborhood sampled to estimate local image limits. A larger neighborhood changes what counts as an acceptable edge value and increases sampling work. |
-| <a id="shaders-anti-ringing-strength-str"></a>**Strength (STR)** | Blends the anti-ringing correction into the image. Higher values constrain overshoot more strongly, potentially reducing the crispness produced by the scaler. |
-
-<a id="shaders-anti-ringing-chain-position"></a>
+<a id="shaders-fsrcnnx-2x-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
-<a id="shaders-pixelclipper"></a>
+<a id="shaders-guided-detail-enhance"></a>
 
-## PixelClipper
+## Guided Detail Enhance
 
-<a id="shaders-pixelclipper-enabled"></a>
+<a id="shaders-guided-detail-enhance-enabled"></a>
 
-Limits local pixel overshoot. Check fine edges and highlights.
-
-| Setting | What it does |
-| --- | --- |
-| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Image Sampling Mode (TAPS_scale)** | **Off** uses four samples to estimate image-edge limits. **On** uses twelve to cover a larger area at extra GPU cost. |
-| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Chroma Sampling Mode (TAPS_cscale)** | **Off** uses four samples to estimate color-edge limits. **On** uses twelve and costs more GPU time. |
-| <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**Upscaling Limit (CLIP_scale)** | Controls the clipping correction for image enlargement. It constrains scaling overshoot relative to a sampled local neighborhood. |
-| <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**Chroma Limit (CLIP_cscale)** | Controls the clipping correction for chroma enlargement. It constrains scaling overshoot relative to a sampled local neighborhood. |
-| <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**Downscaling Limit (CLIP_dscale)** | Controls the clipping correction for image reduction. It constrains scaling overshoot relative to a sampled local neighborhood. |
-
-<a id="shaders-pixelclipper-chain-position"></a>
-
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
-
-<a id="shaders-krigbilateral"></a>
-
-## KrigBilateral
-
-<a id="shaders-krigbilateral-enabled"></a>
-
-Reconstructs color resolution using edges as a guide.
-
-<a id="shaders-krigbilateral-chain-position"></a>
-
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
-
-<a id="shaders-cfl-prediction"></a>
-
-## CfL Prediction
-
-<a id="shaders-cfl-prediction-enabled"></a>
-
-Uses brightness as a guide when reconstructing color resolution at edges.
+Brings out local detail. Watch for changes to textures and outlines.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>**chroma offset x (chroma_offset_x)** | Offsets the luma reference in the horizontal direction when predicting chroma. This can compensate for a real alignment mismatch, but also introduces a mismatch if the source was already correct. |
-| <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>**chroma offset y (chroma_offset_y)** | Offsets the luma reference in the vertical direction when predicting chroma. This can compensate for a real alignment mismatch, but also introduces a mismatch if the source was already correct. |
-| <a id="shaders-cfl-prediction-distance-coeff-distance-coeff"></a>**distance coeff (distance_coeff)** | Controls how quickly reference weight falls with spatial distance. Higher values favor nearby samples more strongly; lower values let more distant samples contribute. |
-| <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>**intensity coeff (intensity_coeff)** | Controls how strongly a brightness mismatch reduces reference weight. Higher values make the prediction more selective about luma similarity, which can help protect boundaries but changes how much evidence is averaged. |
+| <a id="shaders-guided-detail-enhance-radius-rad"></a>**Radius (RAD)** | Sets the neighborhood of the guided-filter base. A wider base changes the scale of detail separated from it and increases the region considered. |
+| <a id="shaders-guided-detail-enhance-regularization-eps"></a>**Regularization (EPS)** | Controls how strongly the guided base follows local edges. A larger regularization makes the base smoother and less responsive to small variations, changing the extracted detail. |
+| <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**Subsampling (SUBSAM)** | Changes the subsampling used in the guided-filter computation. Higher values trade spatial precision for less work in parts of the calculation. |
+| <a id="shaders-guided-detail-enhance-strength-str"></a>**Strength (STR)** | Controls how much extracted detail is added back. Higher values can emphasize texture, noise and halos together. |
+| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**Halo Guard (HALO_GUARD)** | Limits the effect beside hard edges, so that flat areas next to them get no bright or dark halos. 1 is full protection and the default, 0 turns it off. |
 
-<a id="shaders-cfl-prediction-chain-position"></a>
-
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
-
-<a id="shaders-nlmeans"></a>
-
-## NLMeans
-
-<a id="shaders-nlmeans-enabled"></a>
-
-Reduces noise using similar image areas. Check whether grain and fine textures survive.
-
-| Setting | What it does |
-| --- | --- |
-| <a id="shaders-nlmeans-reference-mode-ref"></a>**Reference Mode (REF)** | **Off** uses the basic NLMeans method. **On** adds an internal reference calculation to guide denoising. |
-
-<a id="shaders-nlmeans-chain-position"></a>
-
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
-
-<a id="shaders-bilateral-denoise"></a>
-
-## Bilateral Denoise
-
-<a id="shaders-bilateral-denoise-enabled"></a>
-
-Reduces noise while accounting for differences in brightness or color across edges.
-
-| Setting | What it does |
-| --- | --- |
-| <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Sample Taps (TAP)** | Controls the reach of the sampled neighborhood. The shader loops around the center in both directions; a value of 5 does not mean only five total texture samples. |
-| <a id="shaders-bilateral-denoise-ss-ss"></a>**SS (SS)** | Spatial similarity width. Higher values allow farther samples to retain more weight; lower values concentrate the effect near the center. |
-| <a id="shaders-bilateral-denoise-sr-sr"></a>**SR (SR)** | Range/intensity similarity width. Higher values let samples with larger brightness differences mix together. |
-
-<a id="shaders-bilateral-denoise-chain-position"></a>
-
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
-
-<a id="shaders-chroma-denoise"></a>
-
-## Chroma Denoise
-
-<a id="shaders-chroma-denoise-enabled"></a>
-
-Reduces color noise. Check fine color transitions.
-
-| Setting | What it does |
-| --- | --- |
-| <a id="shaders-chroma-denoise-threshold-thr"></a>**Threshold (THR)** | Controls the chroma-noise threshold in the shader’s 0–255 convention. It is intended for unwanted color speckles or color variation, rather than primarily removing monochrome grain. |
-
-<a id="shaders-chroma-denoise-chain-position"></a>
+<a id="shaders-guided-detail-enhance-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
@@ -253,6 +330,18 @@ Smooths steps in gradients. Check dark transitions and film grain.
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
+<a id="shaders-krigbilateral"></a>
+
+## KrigBilateral
+
+<a id="shaders-krigbilateral-enabled"></a>
+
+Reconstructs color resolution using edges as a guide.
+
+<a id="shaders-krigbilateral-chain-position"></a>
+
+The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
+
 <a id="shaders-neo-f3kdb"></a>
 
 ## neo-f3kdb
@@ -277,76 +366,39 @@ Another way to reduce banding, with optional grain.
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
-<a id="shaders-guided-detail-enhance"></a>
+<a id="shaders-nlmeans"></a>
 
-## Guided Detail Enhance
+## NLMeans
 
-<a id="shaders-guided-detail-enhance-enabled"></a>
+<a id="shaders-nlmeans-enabled"></a>
 
-Brings out local detail. Watch for changes to textures and outlines.
-
-| Setting | What it does |
-| --- | --- |
-| <a id="shaders-guided-detail-enhance-radius-rad"></a>**Radius (RAD)** | Sets the neighborhood of the guided-filter base. A wider base changes the scale of detail separated from it and increases the region considered. |
-| <a id="shaders-guided-detail-enhance-regularization-eps"></a>**Regularization (EPS)** | Controls how strongly the guided base follows local edges. A larger regularization makes the base smoother and less responsive to small variations, changing the extracted detail. |
-| <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**Subsampling (SUBSAM)** | Changes the subsampling used in the guided-filter computation. Higher values trade spatial precision for less work in parts of the calculation. |
-| <a id="shaders-guided-detail-enhance-strength-str"></a>**Strength (STR)** | Controls how much extracted detail is added back. Higher values can emphasize texture, noise and halos together. |
-| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**Halo Guard (HALO_GUARD)** | Limits the effect beside hard edges, so that flat areas next to them get no bright or dark halos. 1 is full protection and the default, 0 turns it off. |
-
-<a id="shaders-guided-detail-enhance-chain-position"></a>
-
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
-
-<a id="shaders-clarity"></a>
-
-## Clarity
-
-<a id="shaders-clarity-enabled"></a>
-
-Enhances local contrast. Shadows and highlights have separate strength controls.
+Reduces noise using similar image areas. Check whether grain and fine textures survive.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-clarity-radius-rad"></a>**Radius (RAD)** | Selects the blur-neighborhood preset used to isolate local contrast detail. The integer is a shader preset rather than a direct physical pixel radius. |
-| <a id="shaders-clarity-shift-shift"></a>**SHIFT (SHIFT)** | Multiplies sample offsets in the blur calculation, changing the spatial scale of the local-contrast effect. Larger offsets reach farther from each pixel. |
-| <a id="shaders-clarity-strength-str"></a>**Strength (STR)** | Overall amount of local contrast enhancement. Clarity can make shapes and texture stand out, but strong settings can alter the intended soft appearance and emphasize compression. |
-| <a id="shaders-clarity-shadow-strength-strd"></a>**Shadow Strength (STRD)** | Controls the clarity contribution in darker regions. More correction can expose noise and disturb smooth dark gradients. |
-| <a id="shaders-clarity-highlight-strength-strl"></a>**Highlight Strength (STRL)** | Controls the contribution in bright regions. Highlights can show halos or excessive texture if local contrast is pushed too far. |
-| <a id="shaders-clarity-bm-bm"></a>**BM (BM)** | Selects the blend formula: 1 Soft Light, 2 Overlay, 3 Hard Light, 4 Multiply, 5 Vivid Light, 6 Linear Light, 7 Addition. The numbers are modes, not levels of quality or strength. |
-| <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | Dark-side tonal-protection boundary in the shader’s 0–255 convention. The mask fades the effect in dark values relative to this boundary. |
-| <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | Light-side tonal-protection boundary. Values toward the bright end receive a faded effect relative to this boundary. |
-| <a id="shaders-clarity-debug-view-debug"></a>**Debug View (DEBUG)** | Selects 0 for the normal picture, 1 for the extracted clarity/detail intermediate, or 2 for the protection mask. A gray or unusual image in these modes is expected. |
-| <a id="shaders-clarity-halo-guard-halo-guard"></a>**Halo Guard (HALO_GUARD)** | Limits the effect beside hard edges, so that flat areas next to them get no bright or dark halos. 1 is full protection and the default, 0 turns it off. |
+| <a id="shaders-nlmeans-reference-mode-ref"></a>**Reference Mode (REF)** | **Off** uses the basic NLMeans method. **On** adds an internal reference calculation to guide denoising. |
 
-<a id="shaders-clarity-chain-position"></a>
+<a id="shaders-nlmeans-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
-<a id="shaders-fsrcnnx-2x"></a>
+<a id="shaders-pixelclipper"></a>
 
-## FSRCNNX 2x
+## PixelClipper
 
-<a id="shaders-fsrcnnx-2x-enabled"></a>
+<a id="shaders-pixelclipper-enabled"></a>
 
-Neural upscaling for 2× enlargement.
-
-<a id="shaders-fsrcnnx-2x-chain-position"></a>
-
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
-
-<a id="shaders-aiupscale-photo-2x"></a>
-
-## AiUpscale Photo 2x
-
-<a id="shaders-aiupscale-photo-2x-enabled"></a>
-
-2× upscaling for photographic material, with optional sharpening.
+Limits local pixel overshoot. Check fine edges and highlights.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Sharpen (SHARP)** | **On** adds sharpening during upscaling. Text or skin can look harsher. **Off** uses the normal upscaling variant. |
+| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Image Sampling Mode (TAPS_scale)** | **Off** uses four samples to estimate image-edge limits. **On** uses twelve to cover a larger area at extra GPU cost. |
+| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Chroma Sampling Mode (TAPS_cscale)** | **Off** uses four samples to estimate color-edge limits. **On** uses twelve and costs more GPU time. |
+| <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**Upscaling Limit (CLIP_scale)** | Controls the clipping correction for image enlargement. It constrains scaling overshoot relative to a sampled local neighborhood. |
+| <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**Chroma Limit (CLIP_cscale)** | Controls the clipping correction for chroma enlargement. It constrains scaling overshoot relative to a sampled local neighborhood. |
+| <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**Downscaling Limit (CLIP_dscale)** | Controls the clipping correction for image reduction. It constrains scaling overshoot relative to a sampled local neighborhood. |
 
-<a id="shaders-aiupscale-photo-2x-chain-position"></a>
+<a id="shaders-pixelclipper-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
@@ -366,39 +418,23 @@ Upscales with edge protection. Check fine outlines for halos.
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
-<a id="shaders-anime4k-cnn-2x-m"></a>
+<a id="shaders-ravu-zoom-ar-r3"></a>
 
-## Anime4K CNN 2x M
+## RAVU Zoom AR R3
 
-<a id="shaders-anime4k-cnn-2x-m-enabled"></a>
+RAVU upscaling with a radius of 3 and anti-ringing.
 
-Neural upscaling for drawn or animated material.
-
-<a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
+<a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
-<a id="shaders-artcnn-c4f16"></a>
+<a id="shaders-ravu-zoom-r3"></a>
 
-## ArtCNN C4F16
+## RAVU Zoom R3
 
-<a id="shaders-artcnn-c4f16-enabled"></a>
+RAVU upscaling with a radius of 3.
 
-Neural upscaling. Check line art, color edges and GPU time.
-
-<a id="shaders-artcnn-c4f16-chain-position"></a>
-
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
-
-<a id="shaders-cunny-2x12-ds"></a>
-
-## CuNNy 2x12 DS
-
-<a id="shaders-cunny-2x12-ds-enabled"></a>
-
-Neural upscaling. Check fine lines and GPU time.
-
-<a id="shaders-cunny-2x12-ds-chain-position"></a>
+<a id="shaders-ravu-zoom-r3-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
@@ -420,42 +456,6 @@ Uses local image detail when reducing size. Try Mitchell as a starting point. Ov
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
 
-<a id="shaders-dpid"></a>
-
-## DPID
-
-<a id="shaders-dpid-enabled"></a>
-
-Preserves detail when reducing the image. Check patterns in motion.
-
-| Setting | What it does |
-| --- | --- |
-| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | Exponent controlling how strongly sample differences affect the detail-preserving weights. Zero gives uniform weights in this part of the calculation; larger values emphasize samples that differ more from the local reference. |
-
-<a id="shaders-dpid-chain-position"></a>
-
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
-
-<a id="shaders-ravu-zoom-r3"></a>
-
-## RAVU Zoom R3
-
-RAVU upscaling with a radius of 3.
-
-<a id="shaders-ravu-zoom-r3-chain-position"></a>
-
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
-
-<a id="shaders-ravu-zoom-ar-r3"></a>
-
-## RAVU Zoom AR R3
-
-RAVU upscaling with a radius of 3 and anti-ringing.
-
-<a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
-
-The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
-
 <a id="shaders-shader-list-and-custom-files"></a>
 
 ## Shader list and custom files
@@ -472,4 +472,4 @@ Bundled shaders are in **shaders\PlayKit**. Removing a file from that folder rem
 
 ---
 
-[← Color Management](Color-Management.md) · [Sources →](Sources.md)
+[← HDR & Color Mapping](HDR-and-Color-Mapping.md) · [Profiles →](Profiles.md)

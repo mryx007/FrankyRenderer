@@ -7,14 +7,20 @@ Filter für Bildgröße, Farbkanten und Bewegung.
 **Auf dieser Seite**
 
 - [Was nehme ich wann?](#scaling-filters)
-- [Upscaling (Image Upscaler)](#scaling-filters-image-upscaler)
-- [Downscaling (Image Downscaler)](#scaling-filters-image-downscaler)
-- [Farbe vergrößern (Plane Upscaler)](#scaling-filters-plane-upscaler-chroma-alpha)
-- [Farbe verkleinern (Plane Downscaler)](#scaling-filters-plane-downscaler-chroma-alpha)
-- [Bewegung (Frame Mixer)](#scaling-filters-frame-mixer)
-- [Weitere Einstellungen](#scaling-other-settings)
 - [RTX Video Super Resolution](#scaling-rtx-video-super-resolution)
-- [Für Fortgeschrittene: eigenen Filter bauen](#custom-filters)
+- [Image Upscaler (Bild wird größer)](#scaling-filters-image-upscaler)
+- [Image Downscaler (Bild wird kleiner)](#scaling-filters-image-downscaler)
+- [Downscale in Linear Light (In linearem Licht verkleinern)](#scaling-filters-downscale-in-linear-light)
+- [Plane Upscaler (Farbe vergrößern)](#scaling-filters-plane-upscaler-chroma-alpha)
+- [Plane Downscaler (Farbe verkleinern)](#scaling-filters-plane-downscaler-chroma-alpha)
+- [Global Anti-Ringing (Globale Unterdrückung von Ringing)](#scaling-filters-global-anti-ringing)
+- [Enable Smooth Motion (Smooth Motion aktivieren)](#scaling-filters-enable-smooth-motion)
+- [Frame Mixer (Bewegung)](#scaling-filters-frame-mixer)
+- [Present in Advance (Bilder im Voraus ausgeben)](#scaling-filters-present-in-advance)
+- [Oversample Threshold (Schwellenwert für Oversampling)](#scaling-filters-oversample-threshold)
+- [Skip Downscale Anti-Aliasing (Kantenglättung beim Herunterskalieren überspringen)](#scaling-filters-skip-downscale-anti-aliasing)
+- [Preserve Frame Mixer Cache (Zwischenspeicher des Bildmischers beibehalten)](#scaling-filters-preserve-frame-mixer-cache)
+- [Custom Filters (eigene Filter, für Fortgeschrittene)](#custom-filters)
 
 ---
 
@@ -26,18 +32,27 @@ Filter für Bildgröße, Farbkanten und Bewegung.
 
 | Du schaust | Was passiert | Nimm das |
 | --- | --- | --- |
-| Einen 1080p-Film auf einem 4K-Fernseher | Das Bild wird größer: [Upscaling](#scaling-filters-image-upscaler) | **ewa_lanczos** |
-| Einen 4K-Film auf einem 1080p-Monitor | Das Bild wird kleiner: [Downscaling](#scaling-filters-image-downscaler) | **mitchell** |
-| Fast jeden Film | Die Farbe wird vergrößert: [Farbe](#scaling-filters-plane-upscaler-chroma-alpha) | **ewa_lanczos** |
-| Einen Film, der bei Schwenks ruckelt | Bilder werden gemischt: [Bewegung](#scaling-filters-frame-mixer) | Smooth Motion **Ein**, **oversample** |
+| Einen 1080p-Film auf einem 4K-Fernseher | Das Bild wird größer: [Image Upscaler](#scaling-filters-image-upscaler) | **ewa_lanczos** |
+| Einen 4K-Film auf einem 1080p-Monitor | Das Bild wird kleiner: [Image Downscaler](#scaling-filters-image-downscaler) | **mitchell** |
+| Fast jeden Film | Die Farbe wird vergrößert: [Plane Upscaler](#scaling-filters-plane-upscaler-chroma-alpha) | **ewa_lanczos** |
+| Einen Film, der bei Schwenks ruckelt | Bilder werden gemischt: [Frame Mixer](#scaling-filters-frame-mixer) | Smooth Motion **Ein**, **oversample** |
 
 Nicht sicher? Drücke beim Abspielen **Strg+J**. In der Zeile **Image** steht **Upscaler** oder **Downscaler**. Steht dort **native size**, brauchst du keins von beiden.
 
+Die Einstellungen darunter stehen in derselben Reihenfolge wie im Menü.
+
+<a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>
+<a id="scaling-rtx-video-super-resolution"></a>
+
+## RTX Video Super Resolution
+
+Bei **Ein** fordert FrankyRenderer beim Vergrößern KI-Skalierung vom NVIDIA-Treiber an. Super Resolution muss auch in der NVIDIA-App aktiv sein. Bei **Aus** greift der normale Skalierungsfilter.
+
 <a id="scaling-filters-image-upscaler"></a>
 
-## Upscaling (Image Upscaler)
+## Image Upscaler (Bild wird größer)
 
-**Einstellung:** Bild-Hochskalierer (Image Upscaler). Er arbeitet, wenn das Bild **größer** wird, zum Beispiel bei einem 1080p-Film im Vollbild auf einem 4K-Fernseher.
+**Im deutschen Menü:** Bild-Hochskalierer. Er arbeitet, wenn das Bild **größer** wird, zum Beispiel bei einem 1080p-Film im Vollbild auf einem 4K-Fernseher.
 
 **Nimm ewa_lanczos.** Bei schwacher Grafikkarte nimm **bicubic**.
 
@@ -59,9 +74,9 @@ Nicht sicher? Drücke beim Abspielen **Strg+J**. In der Zeile **Image** steht **
 
 <a id="scaling-filters-image-downscaler"></a>
 
-## Downscaling (Image Downscaler)
+## Image Downscaler (Bild wird kleiner)
 
-**Einstellung:** Verkleinerung des Bildes (Image Downscaler). Sie arbeitet, wenn das Bild **kleiner** wird, zum Beispiel bei einem 4K-Film auf einem 1080p-Monitor oder bei jedem Film in einem kleinen Fenster.
+**Im deutschen Menü:** Verkleinerung des Bildes. Sie arbeitet, wenn das Bild **kleiner** wird, zum Beispiel bei einem 4K-Film auf einem 1080p-Monitor oder bei jedem Film in einem kleinen Fenster.
 
 **Nimm mitchell.** Willst du es schärfer, nimm **lanczos**.
 
@@ -77,11 +92,17 @@ Nicht sicher? Drücke beim Abspielen **Strg+J**. In der Zeile **Image** steht **
 | **gaussian** | Das ganze Bild wirkt leicht unscharf | Kaum etwas. mitchell ist fast immer besser | gering |
 | **ewa_lanczos** und andere ewa-Filter | Scharf wie lanczos. Den Mehraufwand siehst du im Bild kaum | Zum Ausprobieren mit einer schnellen Grafikkarte. Sonst nimm mitchell | hoch |
 
+<a id="scaling-filters-downscale-in-linear-light"></a>
+
+## Downscale in Linear Light (In linearem Licht verkleinern)
+
+Bei **Ein (Standard)** bleiben feine helle Details beim Verkleinern erhalten, zum Beispiel Sterne oder kleine Lichter in der Nacht. Bei **Aus** gibt es weniger Halos an harten Kanten, aber diese Details werden dunkler.
+
 <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>
 
-## Farbe vergrößern (Plane Upscaler)
+## Plane Upscaler (Farbe vergrößern)
 
-**Einstellung:** Hochskalierung der Ebenen (Plane Upscaler). **Chroma** heißt Farbe. Ein Video speichert Helligkeit und Farbe getrennt, als zwei Ebenen. Die meisten Videos speichern Farbe gröber als Helligkeit. Dieser Filter rechnet sie wieder hoch. Am ehesten siehst du es am Rand roter oder blauer Schrift, und selbst da ist der Unterschied klein.
+**Im deutschen Menü:** Hochskalierung der Ebenen (Chroma / Alpha). **Chroma** heißt Farbe. Ein Video speichert Helligkeit und Farbe getrennt, als zwei Ebenen. Die meisten Videos speichern Farbe gröber als Helligkeit. Dieser Filter rechnet sie wieder hoch. Am ehesten siehst du es am Rand roter oder blauer Schrift, und selbst da ist der Unterschied klein.
 
 **Nimm ewa_lanczos.** Bei schwacher Grafikkarte nimm **bilinear**.
 
@@ -96,17 +117,29 @@ Steht bei Strg+J in der Zeile **Chroma** der Text **skipped (done by shader)**, 
 
 <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>
 
-## Farbe verkleinern (Plane Downscaler)
+## Plane Downscaler (Farbe verkleinern)
 
-**Einstellung:** Verkleinerung der Ebenen (Plane Downscaler). Sie arbeitet nur, wenn die Farbe kleiner gerechnet werden muss.
+**Im deutschen Menü:** Verkleinerung der Ebenen (Chroma / Alpha). Sie arbeitet nur, wenn die Farbe kleiner gerechnet werden muss.
 
 **Lass sie auf auto.** Normale Filme brauchen sie fast nie.
 
+<a id="scaling-filters-global-anti-ringing"></a>
+
+## Global Anti-Ringing (Globale Unterdrückung von Ringing)
+
+Unterdrückt helle und dunkle Säume an kontrastreichen Kanten, etwa um weiße Schrift. Hohe Stärke kann Kanten weicher wirken lassen.
+
+<a id="scaling-filters-enable-smooth-motion"></a>
+
+## Enable Smooth Motion (Smooth Motion aktivieren)
+
+Bei **Ein** mischt der Renderer benachbarte Bilder. Das kann Ruckeln bei unpassender Bildrate verringern, aber Doppelkonturen erzeugen. Bei **Aus** bleiben die Bilder ungemischt.
+
 <a id="scaling-filters-frame-mixer"></a>
 
-## Bewegung (Frame Mixer)
+## Frame Mixer (Bewegung)
 
-**Einstellung:** Bildmischer (Frame Mixer). Er arbeitet nur, wenn **Smooth Motion aktivieren** auf **Ein** steht. Das hilft, wenn ein Film mit 24 Bildern pro Sekunde auf einem 60-Hz-Fernseher ruckelt.
+**Im deutschen Menü:** Bildmischer. Er arbeitet nur, wenn **Smooth Motion aktivieren** auf **Ein** steht. Das hilft, wenn ein Film mit 24 Bildern pro Sekunde auf einem 60-Hz-Fernseher ruckelt.
 
 **Nimm oversample.**
 
@@ -117,30 +150,33 @@ Steht bei Strg+J in der Zeile **Chroma** der Text **skipped (done by shader)**, 
 | **cubic**, **mitchell_clamp** | Bewegung wirkt sehr weich und fließend, bewegte Gesichter verlieren Schärfe | Langsame Landschaftsaufnahmen. Nicht für Actionfilme |
 | **none** | Jedes Bild bleibt scharf, nichts wirkt doppelt. Lange Schwenks ruckeln leicht | Einen Actionfilm oder Sport, wenn dich Doppelkanten stören |
 
-<a id="scaling-other-settings"></a>
+<a id="scaling-filters-present-in-advance"></a>
 
-## Weitere Einstellungen
+## Present in Advance (Bilder im Voraus ausgeben)
 
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="scaling-filters-global-anti-ringing"></a>**Globale Unterdrückung von Ringing** | Unterdrückt helle und dunkle Säume an kontrastreichen Kanten, etwa um weiße Schrift. Hohe Stärke kann Kanten weicher wirken lassen. |
-| <a id="scaling-filters-enable-smooth-motion"></a>**Smooth Motion aktivieren** | Bei **Ein** mischt der Renderer benachbarte Bilder. Das kann Ruckeln bei unpassender Bildrate verringern, aber Doppelkonturen erzeugen. Bei **Aus** bleiben die Bilder ungemischt. |
-| <a id="scaling-filters-skip-downscale-anti-aliasing"></a>**Kantenglättung beim Herunterskalieren überspringen** | Bei **Aus (Standard)** bleibt die Kantenglättung beim Verkleinern aktiv. Bei **Ein** wird sie übersprungen, um GPU-Zeit zu sparen. Feine Linien und Muster können dann flimmern oder Treppenkanten zeigen. |
-| <a id="scaling-filters-preserve-frame-mixer-cache"></a>**Zwischenspeicher des Bildmischers beibehalten** | Bei **Aus (Standard)** berechnet der Bildmischer nach Änderungen die Bilder neu. Bei **Ein** nutzt er alte Bilder kurz weiter. Größenwechsel wirken flüssiger, können aber kurz unschärfer sein. |
-| <a id="scaling-filters-present-in-advance"></a>**Bilder im Voraus ausgeben** | Wie viele Bildwiederholungen im Voraus Bilder an den Bildschirm gehen. Empfohlen ist **Automatisch**: Es beginnt niedrig und erhöht erst nach verspäteten Bildern. **1 Bildwiederholung** gibt die kleinste Verzögerung, aber jede Renderspitze kann ein Bild kosten. **2–4 Bildwiederholungen** fangen größere Spitzen ab, etwa bei aufwendigen Shadern, und erhöhen die Verzögerung. |
-| <a id="scaling-filters-oversample-threshold"></a>**Schwellenwert für Oversampling** | Zeigt ein ganzes Bild statt einer Mischung, wenn das andere weniger als diesen Anteil einer Bildwiederholung abdeckt. Weniger Doppelkanten; 0 mischt immer. |
+Wie viele Bildwiederholungen im Voraus Bilder an den Bildschirm gehen. Empfohlen ist **Automatisch**: Es beginnt niedrig und erhöht erst nach verspäteten Bildern. **1 Bildwiederholung** gibt die kleinste Verzögerung, aber jede Renderspitze kann ein Bild kosten. **2–4 Bildwiederholungen** fangen größere Spitzen ab, etwa bei aufwendigen Shadern, und erhöhen die Verzögerung.
 
-<a id="scaling-rtx-video-super-resolution"></a>
+<a id="scaling-filters-oversample-threshold"></a>
 
-## RTX Video Super Resolution
+## Oversample Threshold (Schwellenwert für Oversampling)
 
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>**RTX Video Super Resolution** | Bei **Ein** fordert FrankyRenderer beim Vergrößern KI-Skalierung vom NVIDIA-Treiber an. Super Resolution muss auch in der NVIDIA-App aktiv sein. Bei **Aus** greift der normale Skalierungsfilter. |
+Zeigt ein ganzes Bild statt einer Mischung, wenn das andere weniger als diesen Anteil einer Bildwiederholung abdeckt. Weniger Doppelkanten; 0 mischt immer.
+
+<a id="scaling-filters-skip-downscale-anti-aliasing"></a>
+
+## Skip Downscale Anti-Aliasing (Kantenglättung beim Herunterskalieren überspringen)
+
+Bei **Aus (Standard)** bleibt die Kantenglättung beim Verkleinern aktiv. Bei **Ein** wird sie übersprungen, um GPU-Zeit zu sparen. Feine Linien und Muster können dann flimmern oder Treppenkanten zeigen.
+
+<a id="scaling-filters-preserve-frame-mixer-cache"></a>
+
+## Preserve Frame Mixer Cache (Zwischenspeicher des Bildmischers beibehalten)
+
+Bei **Aus (Standard)** berechnet der Bildmischer nach Änderungen die Bilder neu. Bei **Ein** nutzt er alte Bilder kurz weiter. Größenwechsel wirken flüssiger, können aber kurz unschärfer sein.
 
 <a id="custom-filters"></a>
 
-## Für Fortgeschrittene: eigenen Filter bauen
+## Custom Filters (eigene Filter, für Fortgeschrittene)
 
 Für normales Schauen brauchst du das nicht.
 
@@ -175,7 +211,7 @@ Für normales Schauen brauchst du das nicht.
 
 <a id="scaling-custom-image-upscaler"></a>
 
-### Benutzerdefiniert: Hochskalierung des Bildes
+### Custom: Image Upscaler (Hochskalierung des Bildes)
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -196,7 +232,7 @@ Für normales Schauen brauchst du das nicht.
 
 <a id="scaling-custom-image-downscaler"></a>
 
-### Benutzerdefiniert: Verkleinerung des Bildes
+### Custom: Image Downscaler (Verkleinerung des Bildes)
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -217,7 +253,7 @@ Für normales Schauen brauchst du das nicht.
 
 <a id="scaling-custom-plane-upscaler-chroma-alpha"></a>
 
-### Benutzerdefiniert: Hochskalierung der Ebenen (Chroma / Alpha)
+### Custom: Plane Upscaler (Hochskalierung der Ebenen)
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -238,7 +274,7 @@ Für normales Schauen brauchst du das nicht.
 
 <a id="scaling-custom-plane-downscaler-chroma-alpha"></a>
 
-### Benutzerdefiniert: Verkleinerung der Ebenen (Chroma / Alpha)
+### Custom: Plane Downscaler (Verkleinerung der Ebenen)
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -259,7 +295,7 @@ Für normales Schauen brauchst du das nicht.
 
 <a id="scaling-custom-frame-mixer"></a>
 
-### Benutzerdefiniert: Bildmischer
+### Custom: Frame Mixer (Bildmischer)
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -280,4 +316,4 @@ Für normales Schauen brauchst du das nicht.
 
 ---
 
-[← Verarbeitung](DE-Processing.md) · [Schwarze Balken / Zoom →](DE-Black-Bars-and-Zoom.md)
+[← Schwarze Balken / Zoom](DE-Black-Bars-and-Zoom.md) · [Farbanpassung →](DE-Color-Adjustment.md)

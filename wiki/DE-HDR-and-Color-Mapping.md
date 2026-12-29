@@ -13,14 +13,14 @@
 - [Knickpunkt des Tone Mappings](#hdr-color-mapping-tone-mapping-knee)
 - [Konstanten für Tone Mapping](#hdr-color-mapping-tone-mapping-constants)
 - [Kontrastwiederherstellung](#hdr-color-mapping-contrast-recovery)
+- [Erweiterung und Metadaten](#hdr-color-mapping-expansion-metadata)
 - [Konstanten für Gamut Mapping](#hdr-color-mapping-gamut-mapping-constants)
 - [Qualität der LUTs für die Farbumrechnung](#hdr-color-mapping-mapping-lut-quality)
 - [Visualisierung der Farbumrechnung](#hdr-color-mapping-mapping-visualization)
-- [Erweiterung und Metadaten](#hdr-color-mapping-expansion-metadata)
 - [Tiefen](#hdr-color-mapping-shadows)
 - [Mitteltöne](#hdr-color-mapping-midtones)
 - [Lichter](#hdr-color-mapping-highlights)
-- [Tonwertregler](#hdr-color-mapping-tone-controls)
+- [Tonwertkorrektur](#hdr-color-mapping-tone-controls)
 
 <a id="hdr-color-mapping-examples"></a>
 
@@ -48,7 +48,7 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 | Ziel | Passender Modus |
 | --- | --- |
-| HDR dem Bildschirm überlassen | HDR durchreichen |
+| HDR dem Bildschirm überlassen | HDR an den Bildschirm weitergeben |
 | HDR-Spitzen an die Helligkeit des Bildschirms anpassen | HDR an die Spitzenhelligkeit des Bildschirms anpassen |
 | HDR auf einem SDR-Bildschirm ansehen | HDR in SDR umrechnen |
 
@@ -57,11 +57,11 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**Modus für HDR** | HDR an das Display weitergeben; HDR behalten, aber Spitzlichter über der Display-Spitze absenken, für Bildschirme ohne eigenes Tone Mapping; oder in SDR umrechnen. **HDR an den Bildschirm weitergeben** nutzt Windows-HDR, wenn es an ist. Ist Windows-HDR aus, schalten NVIDIA-Grafikkarten den Bildschirm direkt auf HDR; die Farben stimmen dann nur im Vollbild. |
+| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Windows-HDR umschalten** | Bei **Nicht ändern** bleibt Windows HDR wie eingestellt. Die Einschaltmodi können es bei HDR-Wiedergabe aktivieren. Die Ein-/Ausschaltmodi können es bei SDR auch abschalten. Vollbildvarianten schalten HDR erst im Vollbild ein. Nach der Wiedergabe wird der ursprüngliche Zustand wiederhergestellt. **Im Vollbild einschalten** passt für die meisten am Desktop. Bleibt Windows HDR immer an, **Nicht ändern** lassen. |
+| <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**Zielspitzenhelligkeit für HDR (0 = automatisch)** | Gibt dem Renderer die Helligkeit vor, bis zu der er HDR-Spitzlichter abbildet. 0 übernimmt die Angabe von Windows. Der Regler ändert die Helligkeit des Panels nicht. |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**Zielhelligkeit für SDR (Nits)** | Zielleuchtdichte für die Umrechnung von HDR in SDR und das Referenzweiß für SDR bei der Ausgabe von HDR. |
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Funktion für Tone Mapping** | Legt fest, wie der Renderer helle Bildteile in den verfügbaren Helligkeitsbereich einpasst. Die [Auswahlhilfe](#choosing-a-tone-mapping-function) erklärt, wann welche Kurve sinnvoll ist. |
 | <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Funktion für Gamut Mapping** | Bringt die Quellfarben in den Farbumfang, den der Bildschirm zeigen kann. Empfohlen ist **Standard (libplacebo)**. Siehe [Welche Gamut-Mapping-Funktion soll ich wählen?](#choosing-a-gamut-mapping-function) |
-| <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**Zielspitzenhelligkeit für HDR (0 = automatisch)** | Gibt dem Renderer die Helligkeit vor, bis zu der er HDR-Spitzlichter abbildet. 0 übernimmt die Angabe von Windows. Der Regler ändert die Helligkeit des Panels nicht. |
-| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Windows-HDR umschalten** | Bei **Nicht ändern** bleibt Windows HDR wie eingestellt. Die Einschaltmodi können es bei HDR-Wiedergabe aktivieren. Die Ein-/Ausschaltmodi können es bei SDR auch abschalten. Vollbildvarianten schalten HDR erst im Vollbild ein. Nach der Wiedergabe wird der ursprüngliche Zustand wiederhergestellt. **Im Vollbild einschalten** passt für die meisten am Desktop. Bleibt Windows HDR immer an, **Nicht ändern** lassen. |
 | <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | Bei **Ein** fordert der Renderer SDR-zu-HDR-Umwandlung vom NVIDIA-Treiber an. Dafür müssen Windows HDR und RTX Video HDR in der NVIDIA-App aktiv sein. Bei **Aus** entfällt diese Umwandlung durch den Treiber. |
 | <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Dolby Vision verwenden** | Bei **Ein** verarbeitet FrankyRenderer Dolby Vision. Bei **Aus** spielen Profile 7 und 8 ihre kompatible HDR10- oder HLG-Basisschicht ab. Profil 5 nutzt bei beiden Stellungen Dolby Vision. Mit SVP nutzt jedes neue Bild die Werte des nächsten Originalbilds; Profil 7 läuft dann ohne seine Erweiterungsschicht (FEL/MEL). |
 | <a id="hdr-color-mapping-hdr-output-use-hdr10plus"></a>**HDR10+ verwenden** | Bei **Ein** gelten die dynamischen HDR10+-Szenenwerte aus der Datei. Bei **Aus** wird HDR10+ wie normales HDR10 abgespielt, etwa wenn die HDR10+-Daten einer Datei fehlerhaft sind. Die Spitzenhelligkeitserkennung läuft weiter. |
@@ -133,9 +133,9 @@ Glättung und Szenenschwellen bestimmen, wie schnell die gemessene Spitzenhellig
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Übersteuerung anzeigen** | Bei **Ein** markiert eine Diagnoseanzeige auffällige Pixel außerhalb des verarbeiteten Helligkeits- oder Farbbereichs. Bei **Aus** siehst du das normale Bild. |
 | <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**Spitzenhelligkeitserkennung aktivieren** | Bei **Ein** kann der Renderer die Szenenhelligkeit für das Tone Mapping messen. Bei **Aus** entfällt die Messung. Dann richtet sich das Mapping nach den verfügbaren Metadaten. |
 | <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>**Verzögerte Spitzenhelligkeitserkennung zulassen** | Bei **Ein** darf die Messung ein Bild später einfließen. Das kann GPU-Wartezeit sparen, aber nach einem harten Schnitt kurz die alte Helligkeit verwenden. Bei **Aus** gilt die Messung für das aktuelle Bild. |
+| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Übersteuerung anzeigen** | Bei **Ein** markiert eine Diagnoseanzeige auffällige Pixel außerhalb des verarbeiteten Helligkeits- oder Farbbereichs. Bei **Aus** siehst du das normale Bild. |
 | <a id="hdr-color-mapping-hdr-peak-detection-smoothing-period"></a>**Glättungszeitraum** | Glättet die Messwerte der Spitzenhelligkeit über die Zeit. Höhere Werte verlangsamen die Anpassung. |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-low"></a>**Untere Szenenwechselschwelle** | Legt fest, ab welchem Helligkeitssprung die Messung schneller reagiert. Niedriger reagiert schon auf kleinere Änderungen. Höher glättet mehr. |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-high"></a>**Obere Szenenwechselschwelle** | Legt fest, ab welchem Helligkeitssprung die Glättung ganz aussetzt. Niedriger übernimmt die neue Helligkeit schon bei kleineren Szenensprüngen sofort. |
@@ -178,6 +178,16 @@ Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. 
 | <a id="hdr-color-mapping-contrast-recovery-contrast-recovery"></a>**Kontrastwiederherstellung** | Stellt lokalen Kontrast wieder her, der beim Tone Mapping verloren geht. 0 deaktiviert die Wiederherstellung. |
 | <a id="hdr-color-mapping-contrast-recovery-contrast-smoothness"></a>**Kontrastglättung** | Räumlicher Maßstab für die Kontrastwiederherstellung. Wird nur verwendet, wenn die Wiederherstellung über 0 liegt. |
 
+<a id="hdr-color-mapping-expansion-metadata"></a>
+
+## Erweiterung und Metadaten
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="hdr-color-mapping-expansion-metadata-inverse-tone-mapping"></a>**Inverses Tone Mapping** | Bei **Ein** dürfen geeignete Kurven den Helligkeitsumfang erweitern, wenn der Ausgabebereich größer ist. Bei **Aus** bleibt diese Erweiterung deaktiviert. |
+| <a id="hdr-color-mapping-expansion-metadata-gamut-expansion"></a>**Farbumfangserweiterung** | Bei **Ein** darf eine geeignete Methode die Farben in einen größeren Farbumfang strecken. Bei **Aus** bleibt diese Erweiterung deaktiviert. |
+| <a id="hdr-color-mapping-expansion-metadata-tone-mapping-metadata"></a>**Metadaten für Tone Mapping** | Standard behält die automatische Auswahl der Metadaten für Dolby Vision und HDR10+ bei. Eine manuelle Auswahl überschreibt sie. |
+
 <a id="hdr-color-mapping-gamut-mapping-constants"></a>
 
 ## Konstanten für Gamut Mapping
@@ -219,16 +229,6 @@ Diese Anzeigen helfen bei der Kontrolle der Zuordnung. Schalte sie für normale 
 | <a id="hdr-color-mapping-mapping-visualization-visualization-hue-radians"></a>**Visualisierung: Farbton (Radiant)** | Farbtonschnitt der Farbumfangsvisualisierung von -pi bis pi. |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-rotation-radians"></a>**Visualisierung: Drehung (Radiant)** | Winkel der Farbumfangsvisualisierung von 0 bis pi/2. |
 
-<a id="hdr-color-mapping-expansion-metadata"></a>
-
-## Erweiterung und Metadaten
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="hdr-color-mapping-expansion-metadata-inverse-tone-mapping"></a>**Inverses Tone Mapping** | Bei **Ein** dürfen geeignete Kurven den Helligkeitsumfang erweitern, wenn der Ausgabebereich größer ist. Bei **Aus** bleibt diese Erweiterung deaktiviert. |
-| <a id="hdr-color-mapping-expansion-metadata-gamut-expansion"></a>**Farbumfangserweiterung** | Bei **Ein** darf eine geeignete Methode die Farben in einen größeren Farbumfang strecken. Bei **Aus** bleibt diese Erweiterung deaktiviert. |
-| <a id="hdr-color-mapping-expansion-metadata-tone-mapping-metadata"></a>**Metadaten für Tone Mapping** | Standard behält die automatische Auswahl der Metadaten für Dolby Vision und HDR10+ bei. Eine manuelle Auswahl überschreibt sie. |
-
 <a id="hdr-color-mapping-shadows"></a>
 
 ## Tiefen
@@ -261,10 +261,10 @@ Diese Anzeigen helfen bei der Kontrolle der Zuordnung. Schalte sie für normale 
 
 <a id="hdr-color-mapping-tone-controls"></a>
 
-## Tonwertregler
+## Tonwertkorrektur
 
 Die Regler für [Schatten](#hdr-color-mapping-shadows), [Mitteltöne](#hdr-color-mapping-midtones) und [Lichter](#hdr-color-mapping-highlights) beeinflussen jeweils einen Teil des Helligkeitsbereichs.
 
 ---
 
-[← Farbanpassung](DE-Color-Adjustment.md) · [Farbmanagement →](DE-Color-Management.md)
+[← Farbmanagement](DE-Color-Management.md) · [Shader →](DE-Shaders.md)

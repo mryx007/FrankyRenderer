@@ -8,29 +8,29 @@
 
 - [常见场景](#shaders-examples)
 - [滤镜链控制](#shaders-chain-controls)
-- [AMD CAS](#shaders-amd-cas)
-- [FineDehalo](#shaders-finedehalo)
-- [抗振铃](#shaders-anti-ringing)
-- [PixelClipper](#shaders-pixelclipper)
-- [KrigBilateral](#shaders-krigbilateral)
-- [CfL Prediction](#shaders-cfl-prediction)
-- [NLMeans](#shaders-nlmeans)
-- [双边降噪](#shaders-bilateral-denoise)
-- [色度降噪](#shaders-chroma-denoise)
-- [hdeband](#shaders-hdeband)
-- [neo-f3kdb](#shaders-neo-f3kdb)
-- [引导细节增强](#shaders-guided-detail-enhance)
-- [清晰度](#shaders-clarity)
-- [FSRCNNX 2x](#shaders-fsrcnnx-2x)
 - [AiUpscale Photo 2x](#shaders-aiupscale-photo-2x)
-- [RAVU Zoom AR R2](#shaders-ravu-zoom-ar-r2)
+- [AMD CAS](#shaders-amd-cas)
 - [Anime4K CNN 2x M](#shaders-anime4k-cnn-2x-m)
+- [抗振铃](#shaders-anti-ringing)
 - [ArtCNN C4F16](#shaders-artcnn-c4f16)
+- [双边降噪](#shaders-bilateral-denoise)
+- [CfL Prediction](#shaders-cfl-prediction)
+- [色度降噪](#shaders-chroma-denoise)
+- [清晰度](#shaders-clarity)
 - [CuNNy 2x12 DS](#shaders-cunny-2x12-ds)
-- [SSimDownscaler](#shaders-ssimdownscaler)
 - [DPID](#shaders-dpid)
-- [RAVU Zoom R3](#shaders-ravu-zoom-r3)
+- [FineDehalo](#shaders-finedehalo)
+- [FSRCNNX 2x](#shaders-fsrcnnx-2x)
+- [引导细节增强](#shaders-guided-detail-enhance)
+- [hdeband](#shaders-hdeband)
+- [KrigBilateral](#shaders-krigbilateral)
+- [neo-f3kdb](#shaders-neo-f3kdb)
+- [NLMeans](#shaders-nlmeans)
+- [PixelClipper](#shaders-pixelclipper)
+- [RAVU Zoom AR R2](#shaders-ravu-zoom-ar-r2)
 - [RAVU Zoom AR R3](#shaders-ravu-zoom-ar-r3)
+- [RAVU Zoom R3](#shaders-ravu-zoom-r3)
+- [SSimDownscaler](#shaders-ssimdownscaler)
 - [着色器列表与自定义文件](#shaders-shader-list-and-custom-files)
 
 <a id="shaders-examples"></a>
@@ -67,7 +67,23 @@
 
 ### 自动排序
 
-**开启**时，自动排列同一处理阶段内的兼容着色器。**关闭**时，可手动选择已启用着色器的位置。
+**开启**时，自动排列同一处理阶段内的兼容着色器。**关闭**时，可手动选择已启用着色器的位置。为此请使用着色器设置中的 **链位置** 。
+
+<a id="shaders-aiupscale-photo-2x"></a>
+
+## AiUpscale Photo 2x
+
+<a id="shaders-aiupscale-photo-2x-enabled"></a>
+
+面向照片类内容的 2 倍放大，可选锐化。
+
+| 设置 | 作用 |
+| --- | --- |
+| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**锐化 (SHARP)** | **开启**时在放大过程中加入锐化。文字或皮肤可能显得更生硬。**关闭**时使用普通的放大版本。 |
+
+<a id="shaders-aiupscale-photo-2x-chain-position"></a>
+
+[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
 <a id="shaders-amd-cas"></a>
 
@@ -82,6 +98,153 @@
 | <a id="shaders-amd-cas-strength-str"></a>**强度 (STR)** | 强度越高，边缘和纹理越清晰。过强会突出噪点并产生光晕。 |
 
 <a id="shaders-amd-cas-chain-position"></a>
+
+[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
+
+<a id="shaders-anime4k-cnn-2x-m"></a>
+
+## Anime4K CNN 2x M
+
+<a id="shaders-anime4k-cnn-2x-m-enabled"></a>
+
+面向手绘或动画内容的神经网络放大。
+
+<a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
+
+[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
+
+<a id="shaders-anti-ringing"></a>
+
+## 抗振铃
+
+<a id="shaders-anti-ringing-enabled"></a>
+
+减少缩放留下的明亮或暗色轮廓。
+
+| 设置 | 作用 |
+| --- | --- |
+| <a id="shaders-anti-ringing-sample-taps-tap"></a>**采样抽头 (TAP)** | 改变估算局部画面上下限时的采样范围。范围越大，可接受的边缘数值会改变，采样开销也会增加。 |
+| <a id="shaders-anti-ringing-strength-str"></a>**强度 (STR)** | 将抗振铃校正混入画面。数值越高，对过冲的限制越强，也可能降低缩放器带来的清晰度。 |
+
+<a id="shaders-anti-ringing-chain-position"></a>
+
+[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
+
+<a id="shaders-artcnn-c4f16"></a>
+
+## ArtCNN C4F16
+
+<a id="shaders-artcnn-c4f16-enabled"></a>
+
+神经网络放大。请检查线条、颜色边缘和 GPU 时间。
+
+<a id="shaders-artcnn-c4f16-chain-position"></a>
+
+[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
+
+<a id="shaders-bilateral-denoise"></a>
+
+## 双边降噪
+
+<a id="shaders-bilateral-denoise-enabled"></a>
+
+在降噪的同时考虑边缘处的亮度或颜色差异。
+
+| 设置 | 作用 |
+| --- | --- |
+| <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**采样抽头 (TAP)** | 控制采样范围。着色器围绕中心在两个方向上循环；数值 5 并不表示总共只有五个采样。 |
+| <a id="shaders-bilateral-denoise-ss-ss"></a>**空间 sigma (SS)** | 空间相似性的宽度。数值越高，较远的采样保留越多权重；数值越低，效果越集中在中心附近。 |
+| <a id="shaders-bilateral-denoise-sr-sr"></a>**范围 sigma (SR)** | 亮度相似性的宽度。数值越高，亮度差异较大的采样也会混合在一起。 |
+
+<a id="shaders-bilateral-denoise-chain-position"></a>
+
+[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
+
+<a id="shaders-cfl-prediction"></a>
+
+## CfL Prediction
+
+<a id="shaders-cfl-prediction-enabled"></a>
+
+重建边缘处的颜色分辨率时，以亮度作为参考。
+
+| 设置 | 作用 |
+| --- | --- |
+| <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>**色度 X 偏移 (chroma_offset_x)** | 预测色度时，在水平方向上偏移亮度参考。它可以补偿真实的错位；如果片源本来正确，则会造成错位。 |
+| <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>**色度 Y 偏移 (chroma_offset_y)** | 预测色度时，在垂直方向上偏移亮度参考。它可以补偿真实的错位；如果片源本来正确，则会造成错位。 |
+| <a id="shaders-cfl-prediction-distance-coeff-distance-coeff"></a>**距离系数 (distance_coeff)** | 控制参考权重随空间距离衰减的速度。数值越高，越偏重附近的采样；数值越低，较远的采样也会参与。 |
+| <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>**强度系数 (intensity_coeff)** | 控制亮度差异降低参考权重的程度。数值越高，预测对亮度相似性的要求越严格，有助于保护边界，但参与平均的采样会减少。 |
+
+<a id="shaders-cfl-prediction-chain-position"></a>
+
+[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
+
+<a id="shaders-chroma-denoise"></a>
+
+## 色度降噪
+
+<a id="shaders-chroma-denoise-enabled"></a>
+
+减少颜色噪声。请检查细微的颜色过渡。
+
+| 设置 | 作用 |
+| --- | --- |
+| <a id="shaders-chroma-denoise-threshold-thr"></a>**阈值 (THR)** | 控制色度噪声的阈值，采用着色器的 0–255 刻度。它针对不想要的彩色斑点或颜色波动，而不是主要用于去除单色颗粒。 |
+
+<a id="shaders-chroma-denoise-chain-position"></a>
+
+[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
+
+<a id="shaders-clarity"></a>
+
+## 清晰度
+
+<a id="shaders-clarity-enabled"></a>
+
+增强局部对比度。阴影和高光有各自的强度控制。
+
+| 设置 | 作用 |
+| --- | --- |
+| <a id="shaders-clarity-radius-rad"></a>**半径 (RAD)** | 选择用于分离局部对比度细节的模糊范围预设。此整数是着色器预设，不直接等于像素半径。 |
+| <a id="shaders-clarity-shift-shift"></a>**位移 (SHIFT)** | 在模糊计算中放大采样偏移，改变局部对比度效果的空间尺度。偏移越大，离每个像素越远。 |
+| <a id="shaders-clarity-strength-str"></a>**强度 (STR)** | 局部对比度增强的总体强度。它可以突出形状和纹理，但过强会改变原本柔和的观感，并突出压缩痕迹。 |
+| <a id="shaders-clarity-shadow-strength-strd"></a>**阴影强度 (STRD)** | 控制较暗区域的效果强度。校正越多，越可能暴露噪点并破坏平滑的暗部渐变。 |
+| <a id="shaders-clarity-highlight-strength-strl"></a>**高光强度 (STRL)** | 控制明亮区域的效果强度。局部对比度过强时，高光可能出现光晕或过多纹理。 |
+| <a id="shaders-clarity-bm-bm"></a>**BM (BM)** | 选择混合公式：1 柔光、2 叠加、3 强光、4 正片叠底、5 亮光、6 线性光、7 相加。数字表示模式，不代表质量或强度等级。 |
+| <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | 暗部的色调保护边界，采用着色器的 0–255 刻度。遮罩以此边界为准，使暗部的效果逐渐减弱。 |
+| <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | 亮部的色调保护边界。接近亮端的数值以此边界为准，效果逐渐减弱。 |
+| <a id="shaders-clarity-debug-view-debug"></a>**调试视图 (DEBUG)** | 0 为正常画面，1 为提取的清晰度细节中间结果，2 为保护遮罩。在这些模式下出现灰色或异常画面属于正常现象。 |
+| <a id="shaders-clarity-halo-guard-halo-guard"></a>**光晕抑制 (HALO_GUARD)** | 限制硬边缘旁边的效果，避免旁边的平坦区域出现亮或暗的光晕。1 为完全抑制，也是默认值；0 为关闭。 |
+
+<a id="shaders-clarity-chain-position"></a>
+
+[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
+
+<a id="shaders-cunny-2x12-ds"></a>
+
+## CuNNy 2x12 DS
+
+<a id="shaders-cunny-2x12-ds-enabled"></a>
+
+神经网络放大。请检查细线和 GPU 时间。
+
+<a id="shaders-cunny-2x12-ds-chain-position"></a>
+
+[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
+
+<a id="shaders-dpid"></a>
+
+## DPID
+
+<a id="shaders-dpid-enabled"></a>
+
+缩小画面时保留细节。请检查运动中的图案。
+
+| 设置 | 作用 |
+| --- | --- |
+| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | 控制采样差异对保细节权重影响程度的指数。0 表示这部分计算使用均匀权重；数值越大，越突出与局部参考差异较大的采样。 |
+
+<a id="shaders-dpid-chain-position"></a>
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
@@ -111,121 +274,35 @@
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
-<a id="shaders-anti-ringing"></a>
+<a id="shaders-fsrcnnx-2x"></a>
 
-## 抗振铃
+## FSRCNNX 2x
 
-<a id="shaders-anti-ringing-enabled"></a>
+<a id="shaders-fsrcnnx-2x-enabled"></a>
 
-减少缩放留下的明亮或暗色轮廓。
+用于 2 倍放大的神经网络放大。
 
-| 设置 | 作用 |
-| --- | --- |
-| <a id="shaders-anti-ringing-sample-taps-tap"></a>**采样抽头 (TAP)** | 改变估算局部画面上下限时的采样范围。范围越大，可接受的边缘数值会改变，采样开销也会增加。 |
-| <a id="shaders-anti-ringing-strength-str"></a>**强度 (STR)** | 将抗振铃校正混入画面。数值越高，对过冲的限制越强，也可能降低缩放器带来的清晰度。 |
-
-<a id="shaders-anti-ringing-chain-position"></a>
+<a id="shaders-fsrcnnx-2x-chain-position"></a>
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
-<a id="shaders-pixelclipper"></a>
+<a id="shaders-guided-detail-enhance"></a>
 
-## PixelClipper
+## 引导细节增强
 
-<a id="shaders-pixelclipper-enabled"></a>
+<a id="shaders-guided-detail-enhance-enabled"></a>
 
-限制局部像素过冲。请检查细边缘和高光。
-
-| 设置 | 作用 |
-| --- | --- |
-| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**图像采样模式 (TAPS_scale)** | **关闭**时用四个采样估算图像边缘的上下限。**开启**时用十二个采样覆盖更大的范围，GPU 开销更高。 |
-| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**色度采样模式 (TAPS_cscale)** | **关闭**时用四个采样估算颜色边缘的上下限。**开启**时用十二个采样，GPU 开销更高。 |
-| <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**放大限制 (CLIP_scale)** | 控制图像放大时的截断校正。它根据局部采样范围限制缩放过冲。 |
-| <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**色度限制 (CLIP_cscale)** | 控制色度放大时的截断校正。它根据局部采样范围限制缩放过冲。 |
-| <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**缩小限制 (CLIP_dscale)** | 控制图像缩小时的截断校正。它根据局部采样范围限制缩放过冲。 |
-
-<a id="shaders-pixelclipper-chain-position"></a>
-
-[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
-
-<a id="shaders-krigbilateral"></a>
-
-## KrigBilateral
-
-<a id="shaders-krigbilateral-enabled"></a>
-
-以边缘为参考重建颜色分辨率。
-
-<a id="shaders-krigbilateral-chain-position"></a>
-
-[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
-
-<a id="shaders-cfl-prediction"></a>
-
-## CfL Prediction
-
-<a id="shaders-cfl-prediction-enabled"></a>
-
-重建边缘处的颜色分辨率时，以亮度作为参考。
+突出局部细节。请留意纹理和轮廓的变化。
 
 | 设置 | 作用 |
 | --- | --- |
-| <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>**色度 X 偏移 (chroma_offset_x)** | 预测色度时，在水平方向上偏移亮度参考。它可以补偿真实的错位；如果片源本来正确，则会造成错位。 |
-| <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>**色度 Y 偏移 (chroma_offset_y)** | 预测色度时，在垂直方向上偏移亮度参考。它可以补偿真实的错位；如果片源本来正确，则会造成错位。 |
-| <a id="shaders-cfl-prediction-distance-coeff-distance-coeff"></a>**距离系数 (distance_coeff)** | 控制参考权重随空间距离衰减的速度。数值越高，越偏重附近的采样；数值越低，较远的采样也会参与。 |
-| <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>**强度系数 (intensity_coeff)** | 控制亮度差异降低参考权重的程度。数值越高，预测对亮度相似性的要求越严格，有助于保护边界，但参与平均的采样会减少。 |
+| <a id="shaders-guided-detail-enhance-radius-rad"></a>**半径 (RAD)** | 设定引导滤波基础层的范围。范围越大，分离出的细节尺度会改变，参与计算的区域也越大。 |
+| <a id="shaders-guided-detail-enhance-regularization-eps"></a>**正则化 (EPS)** | 控制基础层跟随局部边缘的程度。正则化越大，基础层越平滑，对微小变化越不敏感，提取的细节也随之改变。 |
+| <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**子采样 (SUBSAM)** | 改变引导滤波计算中的子采样。数值越高，部分计算的工作量越小，但空间精度也越低。 |
+| <a id="shaders-guided-detail-enhance-strength-str"></a>**强度 (STR)** | 控制将多少提取的细节加回画面。数值越高，纹理、噪点和光晕可能一起被突出。 |
+| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**光晕抑制 (HALO_GUARD)** | 限制硬边缘旁边的效果，避免旁边的平坦区域出现亮或暗的光晕。1 为完全抑制，也是默认值；0 为关闭。 |
 
-<a id="shaders-cfl-prediction-chain-position"></a>
-
-[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
-
-<a id="shaders-nlmeans"></a>
-
-## NLMeans
-
-<a id="shaders-nlmeans-enabled"></a>
-
-利用相似的图像区域降噪。请检查颗粒和细纹理是否保留。
-
-| 设置 | 作用 |
-| --- | --- |
-| <a id="shaders-nlmeans-reference-mode-ref"></a>**参考模式 (REF)** | **关闭**时使用基本的 NLMeans 方法。**开启**时增加内部参考计算来引导降噪。 |
-
-<a id="shaders-nlmeans-chain-position"></a>
-
-[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
-
-<a id="shaders-bilateral-denoise"></a>
-
-## 双边降噪
-
-<a id="shaders-bilateral-denoise-enabled"></a>
-
-在降噪的同时考虑边缘处的亮度或颜色差异。
-
-| 设置 | 作用 |
-| --- | --- |
-| <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**采样抽头 (TAP)** | 控制采样范围。着色器围绕中心在两个方向上循环；数值 5 并不表示总共只有五个采样。 |
-| <a id="shaders-bilateral-denoise-ss-ss"></a>**空间 sigma (SS)** | 空间相似性的宽度。数值越高，较远的采样保留越多权重；数值越低，效果越集中在中心附近。 |
-| <a id="shaders-bilateral-denoise-sr-sr"></a>**范围 sigma (SR)** | 亮度相似性的宽度。数值越高，亮度差异较大的采样也会混合在一起。 |
-
-<a id="shaders-bilateral-denoise-chain-position"></a>
-
-[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
-
-<a id="shaders-chroma-denoise"></a>
-
-## 色度降噪
-
-<a id="shaders-chroma-denoise-enabled"></a>
-
-减少颜色噪声。请检查细微的颜色过渡。
-
-| 设置 | 作用 |
-| --- | --- |
-| <a id="shaders-chroma-denoise-threshold-thr"></a>**阈值 (THR)** | 控制色度噪声的阈值，采用着色器的 0–255 刻度。它针对不想要的彩色斑点或颜色波动，而不是主要用于去除单色颗粒。 |
-
-<a id="shaders-chroma-denoise-chain-position"></a>
+<a id="shaders-guided-detail-enhance-chain-position"></a>
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
@@ -253,6 +330,18 @@
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
+<a id="shaders-krigbilateral"></a>
+
+## KrigBilateral
+
+<a id="shaders-krigbilateral-enabled"></a>
+
+以边缘为参考重建颜色分辨率。
+
+<a id="shaders-krigbilateral-chain-position"></a>
+
+[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
+
 <a id="shaders-neo-f3kdb"></a>
 
 ## neo-f3kdb
@@ -277,76 +366,39 @@
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
-<a id="shaders-guided-detail-enhance"></a>
+<a id="shaders-nlmeans"></a>
 
-## 引导细节增强
+## NLMeans
 
-<a id="shaders-guided-detail-enhance-enabled"></a>
+<a id="shaders-nlmeans-enabled"></a>
 
-突出局部细节。请留意纹理和轮廓的变化。
-
-| 设置 | 作用 |
-| --- | --- |
-| <a id="shaders-guided-detail-enhance-radius-rad"></a>**半径 (RAD)** | 设定引导滤波基础层的范围。范围越大，分离出的细节尺度会改变，参与计算的区域也越大。 |
-| <a id="shaders-guided-detail-enhance-regularization-eps"></a>**正则化 (EPS)** | 控制基础层跟随局部边缘的程度。正则化越大，基础层越平滑，对微小变化越不敏感，提取的细节也随之改变。 |
-| <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**子采样 (SUBSAM)** | 改变引导滤波计算中的子采样。数值越高，部分计算的工作量越小，但空间精度也越低。 |
-| <a id="shaders-guided-detail-enhance-strength-str"></a>**强度 (STR)** | 控制将多少提取的细节加回画面。数值越高，纹理、噪点和光晕可能一起被突出。 |
-| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**光晕抑制 (HALO_GUARD)** | 限制硬边缘旁边的效果，避免旁边的平坦区域出现亮或暗的光晕。1 为完全抑制，也是默认值；0 为关闭。 |
-
-<a id="shaders-guided-detail-enhance-chain-position"></a>
-
-[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
-
-<a id="shaders-clarity"></a>
-
-## 清晰度
-
-<a id="shaders-clarity-enabled"></a>
-
-增强局部对比度。阴影和高光有各自的强度控制。
+利用相似的图像区域降噪。请检查颗粒和细纹理是否保留。
 
 | 设置 | 作用 |
 | --- | --- |
-| <a id="shaders-clarity-radius-rad"></a>**半径 (RAD)** | 选择用于分离局部对比度细节的模糊范围预设。此整数是着色器预设，不直接等于像素半径。 |
-| <a id="shaders-clarity-shift-shift"></a>**位移 (SHIFT)** | 在模糊计算中放大采样偏移，改变局部对比度效果的空间尺度。偏移越大，离每个像素越远。 |
-| <a id="shaders-clarity-strength-str"></a>**强度 (STR)** | 局部对比度增强的总体强度。它可以突出形状和纹理，但过强会改变原本柔和的观感，并突出压缩痕迹。 |
-| <a id="shaders-clarity-shadow-strength-strd"></a>**阴影强度 (STRD)** | 控制较暗区域的效果强度。校正越多，越可能暴露噪点并破坏平滑的暗部渐变。 |
-| <a id="shaders-clarity-highlight-strength-strl"></a>**高光强度 (STRL)** | 控制明亮区域的效果强度。局部对比度过强时，高光可能出现光晕或过多纹理。 |
-| <a id="shaders-clarity-bm-bm"></a>**BM (BM)** | 选择混合公式：1 柔光、2 叠加、3 强光、4 正片叠底、5 亮光、6 线性光、7 相加。数字表示模式，不代表质量或强度等级。 |
-| <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | 暗部的色调保护边界，采用着色器的 0–255 刻度。遮罩以此边界为准，使暗部的效果逐渐减弱。 |
-| <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | 亮部的色调保护边界。接近亮端的数值以此边界为准，效果逐渐减弱。 |
-| <a id="shaders-clarity-debug-view-debug"></a>**调试视图 (DEBUG)** | 0 为正常画面，1 为提取的清晰度细节中间结果，2 为保护遮罩。在这些模式下出现灰色或异常画面属于正常现象。 |
-| <a id="shaders-clarity-halo-guard-halo-guard"></a>**光晕抑制 (HALO_GUARD)** | 限制硬边缘旁边的效果，避免旁边的平坦区域出现亮或暗的光晕。1 为完全抑制，也是默认值；0 为关闭。 |
+| <a id="shaders-nlmeans-reference-mode-ref"></a>**参考模式 (REF)** | **关闭**时使用基本的 NLMeans 方法。**开启**时增加内部参考计算来引导降噪。 |
 
-<a id="shaders-clarity-chain-position"></a>
+<a id="shaders-nlmeans-chain-position"></a>
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
-<a id="shaders-fsrcnnx-2x"></a>
+<a id="shaders-pixelclipper"></a>
 
-## FSRCNNX 2x
+## PixelClipper
 
-<a id="shaders-fsrcnnx-2x-enabled"></a>
+<a id="shaders-pixelclipper-enabled"></a>
 
-用于 2 倍放大的神经网络放大。
-
-<a id="shaders-fsrcnnx-2x-chain-position"></a>
-
-[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
-
-<a id="shaders-aiupscale-photo-2x"></a>
-
-## AiUpscale Photo 2x
-
-<a id="shaders-aiupscale-photo-2x-enabled"></a>
-
-面向照片类内容的 2 倍放大，可选锐化。
+限制局部像素过冲。请检查细边缘和高光。
 
 | 设置 | 作用 |
 | --- | --- |
-| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**锐化 (SHARP)** | **开启**时在放大过程中加入锐化。文字或皮肤可能显得更生硬。**关闭**时使用普通的放大版本。 |
+| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**图像采样模式 (TAPS_scale)** | **关闭**时用四个采样估算图像边缘的上下限。**开启**时用十二个采样覆盖更大的范围，GPU 开销更高。 |
+| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**色度采样模式 (TAPS_cscale)** | **关闭**时用四个采样估算颜色边缘的上下限。**开启**时用十二个采样，GPU 开销更高。 |
+| <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**放大限制 (CLIP_scale)** | 控制图像放大时的截断校正。它根据局部采样范围限制缩放过冲。 |
+| <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**色度限制 (CLIP_cscale)** | 控制色度放大时的截断校正。它根据局部采样范围限制缩放过冲。 |
+| <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**缩小限制 (CLIP_dscale)** | 控制图像缩小时的截断校正。它根据局部采样范围限制缩放过冲。 |
 
-<a id="shaders-aiupscale-photo-2x-chain-position"></a>
+<a id="shaders-pixelclipper-chain-position"></a>
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
@@ -366,39 +418,23 @@
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
-<a id="shaders-anime4k-cnn-2x-m"></a>
+<a id="shaders-ravu-zoom-ar-r3"></a>
 
-## Anime4K CNN 2x M
+## RAVU Zoom AR R3
 
-<a id="shaders-anime4k-cnn-2x-m-enabled"></a>
+半径为 3 并带抗振铃的 RAVU 放大。
 
-面向手绘或动画内容的神经网络放大。
-
-<a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
+<a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
-<a id="shaders-artcnn-c4f16"></a>
+<a id="shaders-ravu-zoom-r3"></a>
 
-## ArtCNN C4F16
+## RAVU Zoom R3
 
-<a id="shaders-artcnn-c4f16-enabled"></a>
+半径为 3 的 RAVU 放大。
 
-神经网络放大。请检查线条、颜色边缘和 GPU 时间。
-
-<a id="shaders-artcnn-c4f16-chain-position"></a>
-
-[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
-
-<a id="shaders-cunny-2x12-ds"></a>
-
-## CuNNy 2x12 DS
-
-<a id="shaders-cunny-2x12-ds-enabled"></a>
-
-神经网络放大。请检查细线和 GPU 时间。
-
-<a id="shaders-cunny-2x12-ds-chain-position"></a>
+<a id="shaders-ravu-zoom-r3-chain-position"></a>
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
@@ -420,42 +456,6 @@
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
 
-<a id="shaders-dpid"></a>
-
-## DPID
-
-<a id="shaders-dpid-enabled"></a>
-
-缩小画面时保留细节。请检查运动中的图案。
-
-| 设置 | 作用 |
-| --- | --- |
-| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | 控制采样差异对保细节权重影响程度的指数。0 表示这部分计算使用均匀权重；数值越大，越突出与局部参考差异较大的采样。 |
-
-<a id="shaders-dpid-chain-position"></a>
-
-[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
-
-<a id="shaders-ravu-zoom-r3"></a>
-
-## RAVU Zoom R3
-
-半径为 3 的 RAVU 放大。
-
-<a id="shaders-ravu-zoom-r3-chain-position"></a>
-
-[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
-
-<a id="shaders-ravu-zoom-ar-r3"></a>
-
-## RAVU Zoom AR R3
-
-半径为 3 并带抗振铃的 RAVU 放大。
-
-<a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
-
-[链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
-
 <a id="shaders-shader-list-and-custom-files"></a>
 
 ## 着色器列表与自定义文件
@@ -472,4 +472,4 @@
 
 ---
 
-[← 色彩管理](ZH-Color-Management.md) · [来源 →](ZH-Sources.md)
+[← HDR 与色彩映射](ZH-HDR-and-Color-Mapping.md) · [配置文件 →](ZH-Profiles.md)

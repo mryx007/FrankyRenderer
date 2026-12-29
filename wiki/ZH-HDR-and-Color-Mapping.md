@@ -13,10 +13,10 @@
 - [色调映射膝点](#hdr-color-mapping-tone-mapping-knee)
 - [色调映射常量](#hdr-color-mapping-tone-mapping-constants)
 - [对比度恢复](#hdr-color-mapping-contrast-recovery)
+- [扩展与元数据](#hdr-color-mapping-expansion-metadata)
 - [色域映射常量](#hdr-color-mapping-gamut-mapping-constants)
 - [映射 LUT 质量](#hdr-color-mapping-mapping-lut-quality)
 - [映射可视化](#hdr-color-mapping-mapping-visualization)
-- [扩展与元数据](#hdr-color-mapping-expansion-metadata)
 - [阴影](#hdr-color-mapping-shadows)
 - [中间调](#hdr-color-mapping-midtones)
 - [高光](#hdr-color-mapping-highlights)
@@ -57,11 +57,11 @@
 | 设置 | 作用 |
 | --- | --- |
 | <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**HDR 模式** | 将 HDR 直通到显示器、使高光适应显示器的峰值亮度，或将 HDR 转换为 SDR。**直通**模式在 Windows HDR 开启时使用 Windows HDR。Windows HDR 关闭时，NVIDIA 显卡会直接将显示器切换到 HDR；此时只有全屏下颜色才正确。 |
+| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**切换 Windows HDR** | **不更改**保持 Windows HDR 的现有状态。“开启”类选项可在播放 HDR 时启用它。“开启/关闭”类选项还可在播放 SDR 时将其关闭。带“全屏时”的选项仅在全屏下开启。播放结束后恢复原来的状态。**全屏时开启**适合大多数台式机用户。如果 Windows HDR 一直开启，请保持**不更改**。 |
+| <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**HDR 目标峰值 (0 = 自动)** | 设定 HDR 色调映射所用的峰值亮度。0 表示使用 Windows 报告的数值。显示器自身的亮度设置与此无关。 |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**SDR 目标亮度 (尼特)** | 设定 SDR 渲染以及 HDR 转 SDR 映射所用的参考亮度。1 尼特等于每平方米 1 坎德拉。 |
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**色调映射函数** | 控制明亮区域如何适应目标亮度范围。[下方的指南](#choosing-a-tone-mapping-function)说明何时选择哪种曲线。 |
 | <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**色域映射函数** | 使片源颜色适应显示器能够再现的范围。推荐**默认 (libplacebo)**。参见[该选哪种色域映射函数？](#choosing-a-gamut-mapping-function) |
-| <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**HDR 目标峰值 (0 = 自动)** | 设定 HDR 色调映射所用的峰值亮度。0 表示使用 Windows 报告的数值。显示器自身的亮度设置与此无关。 |
-| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**切换 Windows HDR** | **不更改**保持 Windows HDR 的现有状态。“开启”类选项可在播放 HDR 时启用它。“开启/关闭”类选项还可在播放 SDR 时将其关闭。带“全屏时”的选项仅在全屏下开启。播放结束后恢复原来的状态。**全屏时开启**适合大多数台式机用户。如果 Windows HDR 一直开启，请保持**不更改**。 |
 | <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX 视频 HDR** | **开启**时请求 NVIDIA 驱动将 SDR 转换为 HDR。必须启用 Windows HDR 以及 NVIDIA app 中的 RTX Video HDR。**关闭**时跳过此转换。 |
 | <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**使用杜比视界** | **开启**时处理杜比视界。**关闭**时播放配置文件 7 和 8 中兼容的 HDR10 或 HLG 基础层。配置文件 5 在两种状态下都使用杜比视界。使用 SVP 时，每个新生成的画面采用最接近的原始画面的数值；此时配置文件 7 播放时不使用增强层 (FEL/MEL)。 |
 | <a id="hdr-color-mapping-hdr-output-use-hdr10plus"></a>**使用 HDR10+** | **开启**时使用文件中 HDR10+ 的动态场景数值。**关闭**时将 HDR10+ 作为普通 HDR10 播放，例如文件的 HDR10+ 数据有误时。峰值检测仍然有效。 |
@@ -133,9 +133,9 @@
 
 | 设置 | 作用 |
 | --- | --- |
-| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**显示削波** | **开启**时用诊断图层标出超出亮度或颜色范围的像素。**关闭**时显示正常画面。 |
 | <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**启用峰值检测** | **开启**时由渲染器测量场景亮度，用于色调映射。**关闭**时跳过测量，使用现有元数据。 |
 | <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>**启用延迟峰值检测** | **开启**时允许测量结果晚一帧到达。这可减少 GPU 等待，但在硬切换后会短暂沿用旧亮度。**关闭**时使用当前帧的测量值。 |
+| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**显示削波** | **开启**时用诊断图层标出超出亮度或颜色范围的像素。**关闭**时显示正常画面。 |
 | <a id="hdr-color-mapping-hdr-peak-detection-smoothing-period"></a>**平滑周期** | 平滑各帧之间测得亮度的变化，使微小波动不会不断改变色调映射。周期以帧为单位表示，不是秒，也不是固定的等待时间。 |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-low"></a>**场景阈值下限** | 当前亮度与平均亮度之差达到此下限时，开始减弱峰值测量的平滑。单位是 PQ 编码中的百分点，不是普通 RGB 像素值的百分比。 |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-high"></a>**场景阈值上限** | 设定平滑过渡到快速场景切换响应的上限。亮度差超过此值时，基本跳过常规平滑。 |
@@ -178,6 +178,16 @@
 | <a id="hdr-color-mapping-contrast-recovery-contrast-recovery"></a>**对比度恢复** | 恢复色调映射可能削弱的局部对比度。它尽量保留局部的明暗差异，而不是简单地让整个画面更陡。 |
 | <a id="hdr-color-mapping-contrast-recovery-contrast-smoothness"></a>**对比度平滑度** | 设定对比度恢复所用的空间尺度，即多大的局部亮度结构参与恢复。 |
 
+<a id="hdr-color-mapping-expansion-metadata"></a>
+
+## 扩展与元数据
+
+| 设置 | 作用 |
+| --- | --- |
+| <a id="hdr-color-mapping-expansion-metadata-inverse-tone-mapping"></a>**逆色调映射** | **开启**时允许兼容的曲线将亮度扩展到更大的输出范围。**关闭**时不进行扩展。 |
+| <a id="hdr-color-mapping-expansion-metadata-gamut-expansion"></a>**色域扩展** | **开启**时允许兼容的方法将颜色拉伸到更宽的色域。**关闭**时不进行扩展。 |
+| <a id="hdr-color-mapping-expansion-metadata-tone-mapping-metadata"></a>**色调映射元数据** | 控制色调映射使用哪些元数据或统计数据。“自动”由渲染器选择；“无”不使用此类元数据；HDR10 使用静态的母版和内容亮度信息；HDR10+ 使用可用的动态信息；CIE Y 使用适用的亮度统计。 |
+
 <a id="hdr-color-mapping-gamut-mapping-constants"></a>
 
 ## 色域映射常量
@@ -219,16 +229,6 @@
 | <a id="hdr-color-mapping-mapping-visualization-visualization-hue-radians"></a>**可视化色相 (弧度)** | 选择色域可视化显示的色相切片。弧度是角度单位；π 弧度等于 180 度。 |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-rotation-radians"></a>**可视化旋转 (弧度)** | 在允许的角度范围内旋转诊断视图。它只改变查看图表的角度，不会旋转视频画面。 |
 
-<a id="hdr-color-mapping-expansion-metadata"></a>
-
-## 扩展与元数据
-
-| 设置 | 作用 |
-| --- | --- |
-| <a id="hdr-color-mapping-expansion-metadata-inverse-tone-mapping"></a>**逆色调映射** | **开启**时允许兼容的曲线将亮度扩展到更大的输出范围。**关闭**时不进行扩展。 |
-| <a id="hdr-color-mapping-expansion-metadata-gamut-expansion"></a>**色域扩展** | **开启**时允许兼容的方法将颜色拉伸到更宽的色域。**关闭**时不进行扩展。 |
-| <a id="hdr-color-mapping-expansion-metadata-tone-mapping-metadata"></a>**色调映射元数据** | 控制色调映射使用哪些元数据或统计数据。“自动”由渲染器选择；“无”不使用此类元数据；HDR10 使用静态的母版和内容亮度信息；HDR10+ 使用可用的动态信息；CIE Y 使用适用的亮度统计。 |
-
 <a id="hdr-color-mapping-shadows"></a>
 
 ## 阴影
@@ -267,4 +267,4 @@
 
 ---
 
-[← 色彩调整](ZH-Color-Adjustment.md) · [色彩管理 →](ZH-Color-Management.md)
+[← 色彩管理](ZH-Color-Management.md) · [着色器 →](ZH-Shaders.md)

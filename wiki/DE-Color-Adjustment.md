@@ -29,7 +29,7 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 ## Bildeinstellungen
 
-Achte bei Helligkeit und Kontrast auf Details in Schwarz und Weiß. Für getrennte HDR-Regler siehe [Tonwertregler](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-tone-controls). Für das Display selbst siehe [Farbmanagement](DE-Color-Management.md).
+Achte bei Helligkeit und Kontrast auf Details in Schwarz und Weiß. Für getrennte HDR-Regler siehe [Tonwertkorrektur](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-tone-controls). Für das Display selbst siehe [Farbmanagement](DE-Color-Management.md).
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -43,4 +43,4 @@ Achte bei Helligkeit und Kontrast auf Details in Schwarz und Weiß. Für getrenn
 
 ---
 
-[← Schwarze Balken / Zoom](DE-Black-Bars-and-Zoom.md) · [HDR und Farbzuordnung →](DE-HDR-and-Color-Mapping.md)
+[← Skalierung](DE-Scaling.md) · [Farbmanagement →](DE-Color-Management.md)

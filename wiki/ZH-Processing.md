@@ -95,4 +95,4 @@
 
 ---
 
-[← 常规](ZH-General.md) · [图像缩放 →](ZH-Scaling.md)
+[← 常规](ZH-General.md) · [黑边与缩放 →](ZH-Black-Bars-and-Zoom.md)

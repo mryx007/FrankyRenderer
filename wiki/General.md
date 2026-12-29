@@ -9,9 +9,9 @@ Output, image analysis, background, display modes and menu appearance.
 - [Everyday examples](#general-examples)
 - [Output](#general-output)
 - [Image Analysis](#general-image-analysis)
-- [Background & Transparency](#general-background-transparency)
 - [Display Mode](#general-display-mode)
 - [Diagnostics](#general-diagnostics)
+- [Background & Transparency](#general-background-transparency)
 - [Appearance](#general-themes)
 
 <a id="general-examples"></a>
@@ -69,27 +69,6 @@ The Ctrl+J statistics and image analysis appear directly over the video.
 | <a id="general-image-analysis-statistics-over-top-bar"></a>**Statistics Over Top Bar** | Ctrl+J may start in the black bar above the picture, at the top of the window. Off by default, so the statistics start inside the picture. |
 | <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistics Over Bottom Bar** | Ctrl+J may reach down over the black bar below the picture. On by default. Off keeps the statistics inside the picture; with many rows the text then gets smaller on wide movies. The text size is automatic. |
 
-<a id="general-background-transparency"></a>
-
-## Background & Transparency
-
-| Setting | What it does |
-| --- | --- |
-| <a id="general-background-transparency-background-red"></a>**Background Red** | Sets the red component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. |
-| <a id="general-background-transparency-background-green"></a>**Background Green** | Sets the green component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. |
-| <a id="general-background-transparency-background-blue"></a>**Background Blue** | Sets the blue component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. |
-| <a id="general-background-transparency-background-transparency"></a>**Background Transparency** | Sets the alpha/transparency of the rendered background. Zero is opaque and one is fully transparent. |
-| <a id="general-background-transparency-corner-rounding"></a>**Corner Rounding** | Rounds the corners of the rendered image. Increasing the value removes a larger curved area at each corner and exposes the background or transparent region there. |
-| <a id="general-background-transparency-skip-target-clearing"></a>**Skip Target Clearing** | **Off (default)** clears the background around the video. **On** skips clearing, so old pixels can remain around the edges. |
-| <a id="general-background-transparency-blend-against-tiles"></a>**Blend Against Tiles** | **On** shows a checkerboard behind transparent parts of the picture. **Off (default)** uses the normal background. |
-| <a id="general-background-transparency-light-tile-red"></a>**Light Tile Red** | Sets the red channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
-| <a id="general-background-transparency-light-tile-green"></a>**Light Tile Green** | Sets the green channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
-| <a id="general-background-transparency-light-tile-blue"></a>**Light Tile Blue** | Sets the blue channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
-| <a id="general-background-transparency-dark-tile-red"></a>**Dark Tile Red** | Sets the red channel of the dark squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
-| <a id="general-background-transparency-dark-tile-green"></a>**Dark Tile Green** | Sets the green channel of the dark squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
-| <a id="general-background-transparency-dark-tile-blue"></a>**Dark Tile Blue** | Sets the blue channel of the dark squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
-| <a id="general-background-transparency-tile-size-pixels"></a>**Tile Size (pixels)** | Sets the size/repeat scale of the transparency checkerboard in output pixels. Smaller values create a fine pattern; larger values create larger squares. |
-
 <a id="general-display-mode"></a>
 
 ## Display Mode
@@ -110,6 +89,27 @@ Use only modes your display supports over its current connection. Leaving fullsc
 | --- | --- |
 | <a id="general-diagnostics-diagnostic-log"></a>**Diagnostic Log** | **On** logs the next player start for troubleshooting, then resets to Off. **Off** leaves the next player start unlogged. |
 | <a id="general-diagnostics-save-report"></a>**Save Report** | Saves a diagnostic text report on the desktop. It combines renderer settings, system/player information and the available session log. |
+
+<a id="general-background-transparency"></a>
+
+## Background & Transparency
+
+| Setting | What it does |
+| --- | --- |
+| <a id="general-background-transparency-background-red"></a>**Background Red** | Sets the red component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. |
+| <a id="general-background-transparency-background-green"></a>**Background Green** | Sets the green component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. |
+| <a id="general-background-transparency-background-blue"></a>**Background Blue** | Sets the blue component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. |
+| <a id="general-background-transparency-background-transparency"></a>**Background Transparency** | Sets the alpha/transparency of the rendered background. Zero is opaque and one is fully transparent. |
+| <a id="general-background-transparency-corner-rounding"></a>**Corner Rounding** | Rounds the corners of the rendered image. Increasing the value removes a larger curved area at each corner and exposes the background or transparent region there. |
+| <a id="general-background-transparency-skip-target-clearing"></a>**Skip Target Clearing** | **Off (default)** clears the background around the video. **On** skips clearing, so old pixels can remain around the edges. |
+| <a id="general-background-transparency-blend-against-tiles"></a>**Blend Against Tiles** | **On** shows a checkerboard behind transparent parts of the picture. **Off (default)** uses the normal background. |
+| <a id="general-background-transparency-light-tile-red"></a>**Light Tile Red** | Sets the red channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
+| <a id="general-background-transparency-light-tile-green"></a>**Light Tile Green** | Sets the green channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
+| <a id="general-background-transparency-light-tile-blue"></a>**Light Tile Blue** | Sets the blue channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
+| <a id="general-background-transparency-dark-tile-red"></a>**Dark Tile Red** | Sets the red channel of the dark squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
+| <a id="general-background-transparency-dark-tile-green"></a>**Dark Tile Green** | Sets the green channel of the dark squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
+| <a id="general-background-transparency-dark-tile-blue"></a>**Dark Tile Blue** | Sets the blue channel of the dark squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
+| <a id="general-background-transparency-tile-size-pixels"></a>**Tile Size (pixels)** | Sets the size/repeat scale of the transparency checkerboard in output pixels. Smaller values create a fine pattern; larger values create larger squares. |
 
 <a id="general-themes"></a>
 

@@ -38,7 +38,7 @@ Die Seiten sind **Allgemein, Verarbeitung, Skalierung, Farbe, HDR, Shader, Profi
 | Verarbeitung | Bildbereinigung, Deinterlacing, Dithering sowie schwarze Balken und Zoom |
 | Skalierung | Fertige Filter und eigene Filter nach Rolle |
 | Farbe | Bildregler und Kalibrierung |
-| HDR | Ausgabe, Spitzenerkennung, Tone Mapping, Gamut Mapping und Tonwertregler |
+| HDR | Ausgabe, Spitzenerkennung, Tone Mapping, Gamut Mapping und Tonwertkorrektur |
 | Shader | Shaderliste, Reihenfolge und Einstellungen je Shader |
 | Profile | Haupt und Bildschirme, Profile für Ordner, Dateien und Videoarten, Einstellungsdatei |
 | Tastenkürzel | Tasten für Einstellungen und Renderer-Aktionen |

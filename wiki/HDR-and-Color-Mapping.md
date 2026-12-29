@@ -13,10 +13,10 @@
 - [Tone Mapping Knee](#hdr-color-mapping-tone-mapping-knee)
 - [Tone Mapping Constants](#hdr-color-mapping-tone-mapping-constants)
 - [Contrast Recovery](#hdr-color-mapping-contrast-recovery)
+- [Expansion & Metadata](#hdr-color-mapping-expansion-metadata)
 - [Gamut Mapping Constants](#hdr-color-mapping-gamut-mapping-constants)
 - [Mapping LUT Quality](#hdr-color-mapping-mapping-lut-quality)
 - [Mapping Visualization](#hdr-color-mapping-mapping-visualization)
-- [Expansion & Metadata](#hdr-color-mapping-expansion-metadata)
 - [Shadows](#hdr-color-mapping-shadows)
 - [Midtones](#hdr-color-mapping-midtones)
 - [Highlights](#hdr-color-mapping-highlights)
@@ -48,7 +48,7 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 | Goal | Mode |
 | --- | --- |
-| Let the display handle HDR | Pass HDR Through |
+| Let the display handle HDR | Passthrough HDR to Display |
 | Fit HDR highlights to the display’s peak | Tone Map HDR to Display Peak |
 | View HDR on an SDR screen | Tone Map HDR to SDR |
 
@@ -57,11 +57,11 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | Setting | What it does |
 | --- | --- |
 | <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**HDR Mode** | Passes HDR to the display, fits highlights to the display’s peak brightness, or converts HDR to SDR. **Passthrough** uses Windows HDR when it is on. With Windows HDR off, NVIDIA GPUs switch the display to HDR directly; colours are only right in fullscreen. |
+| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Switch Windows HDR** | **Do Not Change** leaves Windows HDR as set. The Turn On modes can enable it for HDR playback. The Turn On/Off modes can also disable it for SDR. The fullscreen variants only turn it on in fullscreen. The original state is restored after playback. **Turn On in Fullscreen** suits most desktop users. Keep **Do Not Change** if Windows HDR is always on. |
+| <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**HDR Target Peak (0 = Auto)** | Sets the peak brightness used by HDR tone mapping. 0 uses the value reported by Windows. The display’s own brightness setting is separate. |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**SDR Target Brightness (nits)** | Sets the nominal target/reference luminance used for SDR rendering and HDR-to-SDR mapping. A nit is one candela per square metre. |
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Tone Mapping Function** | Controls how bright areas fit into the target brightness range. The [guide below](#choosing-a-tone-mapping-function) shows when to choose each curve. |
 | <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Gamut Mapping Function** | Fits source colors into the range the display can reproduce. **Default (libplacebo)** is recommended. See [Which gamut mapping function should I choose?](#choosing-a-gamut-mapping-function) |
-| <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**HDR Target Peak (0 = Auto)** | Sets the peak brightness used by HDR tone mapping. 0 uses the value reported by Windows. The display’s own brightness setting is separate. |
-| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Switch Windows HDR** | **Do Not Change** leaves Windows HDR as set. The Turn On modes can enable it for HDR playback. The Turn On/Off modes can also disable it for SDR. The fullscreen variants only turn it on in fullscreen. The original state is restored after playback. **Turn On in Fullscreen** suits most desktop users. Keep **Do Not Change** if Windows HDR is always on. |
 | <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | **On** requests SDR-to-HDR conversion from the NVIDIA driver. Windows HDR and RTX Video HDR in the NVIDIA app must be enabled. **Off** skips this driver conversion. |
 | <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Use Dolby Vision** | **On** processes Dolby Vision. **Off** plays the compatible HDR10 or HLG base layer of Profiles 7 and 8. Profile 5 uses Dolby Vision in both states. With SVP, each new picture uses the values of the nearest original picture; Profile 7 then plays without its enhancement layer (FEL/MEL). |
 | <a id="hdr-color-mapping-hdr-output-use-hdr10plus"></a>**Use HDR10+** | **On** uses the dynamic HDR10+ scene values from the file. **Off** plays HDR10+ as plain HDR10, for example when a file's HDR10+ data is faulty. Peak detection keeps working. |
@@ -133,9 +133,9 @@ Smoothing and scene thresholds control how quickly the measured peak reacts to b
 
 | Setting | What it does |
 | --- | --- |
-| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Show Clipping** | **On** marks pixels outside the brightness or color range as a diagnostic overlay. **Off** shows the normal picture. |
 | <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**Enable Peak Detection** | **On** lets the renderer measure scene brightness for tone mapping. **Off** skips measurement and uses the available metadata. |
 | <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>**Allow Delayed Peak Detection** | **On** lets the measurement arrive one frame late. That can reduce GPU waiting but briefly use the old brightness after a hard cut. **Off** uses the current frame’s measurement. |
+| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Show Clipping** | **On** marks pixels outside the brightness or color range as a diagnostic overlay. **Off** shows the normal picture. |
 | <a id="hdr-color-mapping-hdr-peak-detection-smoothing-period"></a>**Smoothing Period** | Smooths frame-to-frame changes in measured brightness so small variations do not continually change tone mapping. The library expresses its smoothing period in frames/filter terms, not seconds and not a fixed waiting delay. |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-low"></a>**Scene Threshold Low** | Sets the lower boundary at which a difference between current and averaged brightness begins to disable peak-measurement smoothing. The units are percentage points in PQ encoding, not a percentage of ordinary RGB pixel values. |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-high"></a>**Scene Threshold High** | Sets the upper boundary of the smooth transition into fast scene-change response. Above this brightness difference, the normal smoothing is bypassed more fully. |
@@ -178,6 +178,16 @@ The knee is where the curve changes shape. Spline and the adaptive ST 2094 curve
 | <a id="hdr-color-mapping-contrast-recovery-contrast-recovery"></a>**Contrast Recovery** | Reintroduces local contrast that can be reduced by tone mapping. Instead of simply steepening the entire image, it attempts to retain more local separation. |
 | <a id="hdr-color-mapping-contrast-recovery-contrast-smoothness"></a>**Contrast Smoothness** | Sets the spatial scale used by Contrast Recovery. It changes which size of local brightness structure participates in the recovery process. |
 
+<a id="hdr-color-mapping-expansion-metadata"></a>
+
+## Expansion & Metadata
+
+| Setting | What it does |
+| --- | --- |
+| <a id="hdr-color-mapping-expansion-metadata-inverse-tone-mapping"></a>**Inverse Tone Mapping** | **On** allows compatible curves to expand brightness into a larger output range. **Off** disables that expansion. |
+| <a id="hdr-color-mapping-expansion-metadata-gamut-expansion"></a>**Gamut Expansion** | **On** allows a compatible method to stretch colors into a wider gamut. **Off** disables that expansion. |
+| <a id="hdr-color-mapping-expansion-metadata-tone-mapping-metadata"></a>**Tone Mapping Metadata** | Controls which available metadata/statistics are used for tone mapping. Auto keeps renderer selection; None suppresses that metadata source; HDR10 selects static mastering/content-light information; HDR10+ selects available dynamic information; CIE Y uses applicable luminance statistics. |
+
 <a id="hdr-color-mapping-gamut-mapping-constants"></a>
 
 ## Gamut Mapping Constants
@@ -219,16 +229,6 @@ Use these overlays to check the mapping. Switch them off for normal playback.
 | <a id="hdr-color-mapping-mapping-visualization-visualization-hue-radians"></a>**Visualization Hue (radians)** | Chooses the hue slice shown by the gamut visualization. Radians measure angle; π radians corresponds to 180 degrees. |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-rotation-radians"></a>**Visualization Rotation (radians)** | Rotates the diagnostic mapping view within its allowed angular range. It changes how you inspect the visualization, not the orientation of the video frame. |
 
-<a id="hdr-color-mapping-expansion-metadata"></a>
-
-## Expansion & Metadata
-
-| Setting | What it does |
-| --- | --- |
-| <a id="hdr-color-mapping-expansion-metadata-inverse-tone-mapping"></a>**Inverse Tone Mapping** | **On** allows compatible curves to expand brightness into a larger output range. **Off** disables that expansion. |
-| <a id="hdr-color-mapping-expansion-metadata-gamut-expansion"></a>**Gamut Expansion** | **On** allows a compatible method to stretch colors into a wider gamut. **Off** disables that expansion. |
-| <a id="hdr-color-mapping-expansion-metadata-tone-mapping-metadata"></a>**Tone Mapping Metadata** | Controls which available metadata/statistics are used for tone mapping. Auto keeps renderer selection; None suppresses that metadata source; HDR10 selects static mastering/content-light information; HDR10+ selects available dynamic information; CIE Y uses applicable luminance statistics. |
-
 <a id="hdr-color-mapping-shadows"></a>
 
 ## Shadows
@@ -267,4 +267,4 @@ The [shadows](#hdr-color-mapping-shadows), [midtones](#hdr-color-mapping-midtone
 
 ---
 
-[← Color Adjustment](Color-Adjustment.md) · [Color Management →](Color-Management.md)
+[← Color Management](Color-Management.md) · [Shaders →](Shaders.md)

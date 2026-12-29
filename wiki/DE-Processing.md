@@ -95,4 +95,4 @@ Dithering versteckt die Rundungsstufen der Ausgabe mit feinem Rauschen. Es ände
 
 ---
 
-[← Allgemein](DE-General.md) · [Skalierung →](DE-Scaling.md)
+[← Allgemein](DE-General.md) · [Schwarze Balken / Zoom →](DE-Black-Bars-and-Zoom.md)

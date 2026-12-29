@@ -8,29 +8,29 @@ Mitgelieferte und eigene Shader sowie ihre Reihenfolge.
 
 - [Typische Situationen](#shaders-examples)
 - [Shaderkette](#shaders-chain-controls)
-- [AMD CAS](#shaders-amd-cas)
-- [FineDehalo](#shaders-finedehalo)
-- [Unterdrückung von Ringing](#shaders-anti-ringing)
-- [PixelClipper](#shaders-pixelclipper)
-- [KrigBilateral](#shaders-krigbilateral)
-- [CfL Prediction](#shaders-cfl-prediction)
-- [NLMeans](#shaders-nlmeans)
-- [Bilateral Denoise](#shaders-bilateral-denoise)
-- [Chroma Denoise](#shaders-chroma-denoise)
-- [hdeband](#shaders-hdeband)
-- [neo-f3kdb](#shaders-neo-f3kdb)
-- [Guided Detail Enhance](#shaders-guided-detail-enhance)
-- [Clarity](#shaders-clarity)
-- [FSRCNNX 2x](#shaders-fsrcnnx-2x)
 - [AiUpscale Photo 2x](#shaders-aiupscale-photo-2x)
-- [RAVU Zoom AR R2](#shaders-ravu-zoom-ar-r2)
+- [AMD CAS](#shaders-amd-cas)
 - [Anime4K CNN 2x M](#shaders-anime4k-cnn-2x-m)
+- [Unterdrückung von Ringing](#shaders-anti-ringing)
 - [ArtCNN C4F16](#shaders-artcnn-c4f16)
+- [Bilateral Denoise](#shaders-bilateral-denoise)
+- [CfL Prediction](#shaders-cfl-prediction)
+- [Chroma Denoise](#shaders-chroma-denoise)
+- [Clarity](#shaders-clarity)
 - [CuNNy 2x12 DS](#shaders-cunny-2x12-ds)
-- [SSimDownscaler](#shaders-ssimdownscaler)
 - [DPID](#shaders-dpid)
-- [RAVU Zoom R3](#shaders-ravu-zoom-r3)
+- [FineDehalo](#shaders-finedehalo)
+- [FSRCNNX 2x](#shaders-fsrcnnx-2x)
+- [Guided Detail Enhance](#shaders-guided-detail-enhance)
+- [hdeband](#shaders-hdeband)
+- [KrigBilateral](#shaders-krigbilateral)
+- [neo-f3kdb](#shaders-neo-f3kdb)
+- [NLMeans](#shaders-nlmeans)
+- [PixelClipper](#shaders-pixelclipper)
+- [RAVU Zoom AR R2](#shaders-ravu-zoom-ar-r2)
 - [RAVU Zoom AR R3](#shaders-ravu-zoom-ar-r3)
+- [RAVU Zoom R3](#shaders-ravu-zoom-r3)
+- [SSimDownscaler](#shaders-ssimdownscaler)
 - [Shaderliste und eigene Dateien](#shaders-shader-list-and-custom-files)
 
 <a id="shaders-examples"></a>
@@ -67,7 +67,23 @@ Die Verarbeitungsstufe legt fest, wann ein Shader greift. Manche wirken nur beim
 
 ### Automatische Reihenfolge
 
-Bei **Ein** sortiert FrankyRenderer geeignete Shader innerhalb ihrer Verarbeitungsstufe. Bei **Aus** kannst du die Position aktiver Shader manuell festlegen.
+Bei **Ein** sortiert FrankyRenderer geeignete Shader innerhalb ihrer Verarbeitungsstufe. Bei **Aus** kannst du die Position aktiver Shader manuell festlegen. Dafür gibt es bei jedem Shader die Einstellung **Position in der Shaderkette**.
+
+<a id="shaders-aiupscale-photo-2x"></a>
+
+## AiUpscale Photo 2x
+
+<a id="shaders-aiupscale-photo-2x-enabled"></a>
+
+Zweifache Hochskalierung für fotografisches Material mit optionaler Schärfung.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Nachschärfen (SHARP)** | Bei **Ein** schärft der Shader beim Hochskalieren zusätzlich. Schrift oder Haut kann dadurch härter wirken. Bei **Aus** bleibt es bei der normalen Hochskalierung. |
+
+<a id="shaders-aiupscale-photo-2x-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
 <a id="shaders-amd-cas"></a>
 
@@ -82,6 +98,153 @@ Kontrastadaptive Schärfung. Vergleiche feine Texturen und harte Konturen.
 | <a id="shaders-amd-cas-strength-str"></a>**Stärke (STR)** | Mehr Stärke macht Konturen und Texturen klarer. Zu viel betont Rauschen und erzeugt Säume. |
 
 <a id="shaders-amd-cas-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-anime4k-cnn-2x-m"></a>
+
+## Anime4K CNN 2x M
+
+<a id="shaders-anime4k-cnn-2x-m-enabled"></a>
+
+Neuronale Hochskalierung für gezeichnete Inhalte.
+
+<a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-anti-ringing"></a>
+
+## Unterdrückung von Ringing
+
+<a id="shaders-anti-ringing-enabled"></a>
+
+Dämpft Überschwingen an Kanten nach der Skalierung.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-anti-ringing-sample-taps-tap"></a>**Abtastpunkte (TAP)** | Bestimmt, wie viele Nachbarpixel der Shader zur Erkennung von Säumen prüft. Mehr kostet GPU-Zeit. |
+| <a id="shaders-anti-ringing-strength-str"></a>**Stärke (STR)** | Mehr Stärke unterdrückt auffällige Säume. Zu viel kann die Kanten weicher wirken lassen. |
+
+<a id="shaders-anti-ringing-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-artcnn-c4f16"></a>
+
+## ArtCNN C4F16
+
+<a id="shaders-artcnn-c4f16-enabled"></a>
+
+Neuronale Hochskalierung. Prüfe Linien, Farbkanten und GPU-Zeit.
+
+<a id="shaders-artcnn-c4f16-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-bilateral-denoise"></a>
+
+## Bilateral Denoise
+
+<a id="shaders-bilateral-denoise-enabled"></a>
+
+Glättet Rauschen mit Rücksicht auf Helligkeits- oder Farbunterschiede an Kanten.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Abtastpunkte (TAP)** | Bestimmt, wie weit der Filter um jedes Pixel sucht. Mehr Abtastpunkte können deutlich mehr GPU-Zeit kosten. |
+| <a id="shaders-bilateral-denoise-ss-ss"></a>**SS (SS)** | Höher gibt weiter entfernten Nachbarn mehr Einfluss. Der Rauschfilter wirkt dadurch über eine größere Fläche. |
+| <a id="shaders-bilateral-denoise-sr-sr"></a>**SR (SR)** | Höher lässt auch Pixel mit stärkerem Helligkeitsunterschied zusammenfließen. Das kann Rauschen und feine Kanten glätten. |
+
+<a id="shaders-bilateral-denoise-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-cfl-prediction"></a>
+
+## CfL Prediction
+
+<a id="shaders-cfl-prediction-enabled"></a>
+
+Nutzt Helligkeitsinformationen, um Farbauflösung an Kanten zu rekonstruieren.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>**Chromaversatz X (chroma_offset_x)** | Verschiebt die Referenz für die Farbrekonstruktion seitlich. Hilft bei seitlich versetzten Farbkanten. |
+| <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>**Chromaversatz Y (chroma_offset_y)** | Verschiebt die Referenz für die Farbrekonstruktion nach oben oder unten. Hilft bei vertikal versetzten Farbkanten. |
+| <a id="shaders-cfl-prediction-distance-coeff-distance-coeff"></a>**Abstandskoeffizient (distance_coeff)** | Höher gewichtet nahe Pixel stärker. Niedriger lässt weiter entfernte Pixel mehr mitbestimmen. |
+| <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>**Intensitätskoeffizient (intensity_coeff)** | Höher gewichtet Pixel mit ähnlicher Helligkeit stärker. Das kann Farbübergänge an Kanten sauberer halten. |
+
+<a id="shaders-cfl-prediction-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-chroma-denoise"></a>
+
+## Chroma Denoise
+
+<a id="shaders-chroma-denoise-enabled"></a>
+
+Dämpft Farbrauschen. Prüfe besonders feine Farbübergänge.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-chroma-denoise-threshold-thr"></a>**Schwellenwert (THR)** | Steuert, welche Farbabweichungen als Rauschen behandelt werden. Starke Korrektur kann kleine farbige Details verwischen. |
+
+<a id="shaders-chroma-denoise-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-clarity"></a>
+
+## Clarity
+
+<a id="shaders-clarity-enabled"></a>
+
+Verstärkt lokalen Kontrast. Schatten und Lichter haben eigene Stärkeregler.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-clarity-radius-rad"></a>**Radius (RAD)** | Wählt, wie groß die Strukturen sind, deren Kontrast der Shader bearbeitet. |
+| <a id="shaders-clarity-shift-shift"></a>**Verschiebung (SHIFT)** | Höher tastet weiter vom Pixel entfernt ab. Der lokale Kontrast wirkt dadurch auf größere Strukturen. |
+| <a id="shaders-clarity-strength-str"></a>**Stärke (STR)** | Höher betont Strukturen und Texturen. Zu viel lässt das Bild hart wirken. |
+| <a id="shaders-clarity-shadow-strength-strd"></a>**Stärke in den Tiefen (STRD)** | Verstärkt den lokalen Kontrast in Schatten. Zu viel macht dunkles Rauschen sichtbarer. |
+| <a id="shaders-clarity-highlight-strength-strl"></a>**Stärke in den Lichtern (STRL)** | Verstärkt den lokalen Kontrast in Lichtern. Zu viel erzeugt Säume oder überzeichnet Texturen. |
+| <a id="shaders-clarity-bm-bm"></a>**BM (BM)** | Wählt die Art der Überblendung, etwa Weiches Licht oder Multiplizieren. Die Zahl steht für einen Modus. |
+| <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | Bestimmt, in welchen dunklen Tönen die Maske den Clarity-Effekt abschwächt. |
+| <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | Bestimmt, in welchen hellen Tönen die Maske den Clarity-Effekt abschwächt. |
+| <a id="shaders-clarity-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Zeigt die herausgearbeiteten Details oder die Schutzmaske. 0 zeigt das normale Bild. |
+| <a id="shaders-clarity-halo-guard-halo-guard"></a>**Säumeschutz (HALO_GUARD)** | Begrenzt die Wirkung neben harten Kanten, damit glatte Flächen dort keine hellen oder dunklen Säume bekommen. 1 ist voller Schutz und der Standard, 0 schaltet ihn aus. |
+
+<a id="shaders-clarity-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-cunny-2x12-ds"></a>
+
+## CuNNy 2x12 DS
+
+<a id="shaders-cunny-2x12-ds-enabled"></a>
+
+Neuronaler Hochskalierer. Prüfe feine Linien und GPU-Zeit.
+
+<a id="shaders-cunny-2x12-ds-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-dpid"></a>
+
+## DPID
+
+<a id="shaders-dpid-enabled"></a>
+
+Detailerhaltendes Verkleinern. Prüfe Bewegungen in Bereichen mit regelmäßigem Muster.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | Höher gewichtet auffällige Abweichungen stärker, damit sie beim Verkleinern sichtbar bleiben. |
+
+<a id="shaders-dpid-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
@@ -111,121 +274,35 @@ Reduziert Säume an Kanten. Prüfe helle Ränder an dunklen Objekten.
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
-<a id="shaders-anti-ringing"></a>
+<a id="shaders-fsrcnnx-2x"></a>
 
-## Unterdrückung von Ringing
+## FSRCNNX 2x
 
-<a id="shaders-anti-ringing-enabled"></a>
+<a id="shaders-fsrcnnx-2x-enabled"></a>
 
-Dämpft Überschwingen an Kanten nach der Skalierung.
+Neuronaler Hochskalierer für eine zweifache Vergrößerung.
 
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="shaders-anti-ringing-sample-taps-tap"></a>**Abtastpunkte (TAP)** | Bestimmt, wie viele Nachbarpixel der Shader zur Erkennung von Säumen prüft. Mehr kostet GPU-Zeit. |
-| <a id="shaders-anti-ringing-strength-str"></a>**Stärke (STR)** | Mehr Stärke unterdrückt auffällige Säume. Zu viel kann die Kanten weicher wirken lassen. |
-
-<a id="shaders-anti-ringing-chain-position"></a>
+<a id="shaders-fsrcnnx-2x-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
-<a id="shaders-pixelclipper"></a>
+<a id="shaders-guided-detail-enhance"></a>
 
-## PixelClipper
+## Guided Detail Enhance
 
-<a id="shaders-pixelclipper-enabled"></a>
+<a id="shaders-guided-detail-enhance-enabled"></a>
 
-Begrenzt lokal auffällige Pixelabweichungen. Prüfe feine Kanten und Spitzlichter.
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Abtastmodus für das Bild (TAPS_scale)** | Bei **Aus** prüft PixelClipper vier Abtastpunkte für Bildkanten. Bei **Ein** prüft er zwölf. Das erfasst eine größere Umgebung und braucht mehr GPU-Zeit. |
-| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Abtastmodus für Chroma (TAPS_cscale)** | Bei **Aus** prüft PixelClipper vier Abtastpunkte für Farbkanten. Bei **Ein** prüft er zwölf. Das kostet mehr GPU-Zeit. |
-| <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**Begrenzung beim Hochskalieren (CLIP_scale)** | Begrenzt Ausreißer beim Vergrößern. Stärkere Begrenzung kann Säume entfernen und feine Konturen glätten. |
-| <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**Chromabegrenzung (CLIP_cscale)** | Begrenzt Farbsäume beim Vergrößern der Farbebene. Zu viel kann farbige Kanten weicher machen. |
-| <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**Begrenzung beim Herunterskalieren (CLIP_dscale)** | Begrenzt Ausreißer an Kanten beim Verkleinern. Zu viel schwächt feine Konturen ab. |
-
-<a id="shaders-pixelclipper-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-krigbilateral"></a>
-
-## KrigBilateral
-
-<a id="shaders-krigbilateral-enabled"></a>
-
-Kantenorientierte Rekonstruktion der Farbauflösung.
-
-<a id="shaders-krigbilateral-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-cfl-prediction"></a>
-
-## CfL Prediction
-
-<a id="shaders-cfl-prediction-enabled"></a>
-
-Nutzt Helligkeitsinformationen, um Farbauflösung an Kanten zu rekonstruieren.
+Verstärkt lokale Details. Prüfe Textur und zusätzliche Säume.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>**Chromaversatz X (chroma_offset_x)** | Verschiebt die Referenz für die Farbrekonstruktion seitlich. Hilft bei seitlich versetzten Farbkanten. |
-| <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>**Chromaversatz Y (chroma_offset_y)** | Verschiebt die Referenz für die Farbrekonstruktion nach oben oder unten. Hilft bei vertikal versetzten Farbkanten. |
-| <a id="shaders-cfl-prediction-distance-coeff-distance-coeff"></a>**Abstandskoeffizient (distance_coeff)** | Höher gewichtet nahe Pixel stärker. Niedriger lässt weiter entfernte Pixel mehr mitbestimmen. |
-| <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>**Intensitätskoeffizient (intensity_coeff)** | Höher gewichtet Pixel mit ähnlicher Helligkeit stärker. Das kann Farbübergänge an Kanten sauberer halten. |
+| <a id="shaders-guided-detail-enhance-radius-rad"></a>**Radius (RAD)** | Höher vergrößert die Umgebung, aus der der Shader Details ableitet. Dadurch werden größere Strukturen erfasst. |
+| <a id="shaders-guided-detail-enhance-regularization-eps"></a>**Regularisierung (EPS)** | Höher glättet die Basis stärker. Dadurch ändert sich, welche feinen Strukturen als Details hervorgehoben werden. |
+| <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**Unterabtastung (SUBSAM)** | Höher rechnet mit weniger Abtastpunkten. Das spart GPU-Zeit, kann aber feine Details ungenauer erfassen. |
+| <a id="shaders-guided-detail-enhance-strength-str"></a>**Stärke (STR)** | Höher hebt Texturen stärker hervor. Rauschen und Säume können ebenfalls deutlicher werden. |
+| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**Säumeschutz (HALO_GUARD)** | Begrenzt die Wirkung neben harten Kanten, damit glatte Flächen dort keine hellen oder dunklen Säume bekommen. 1 ist voller Schutz und der Standard, 0 schaltet ihn aus. |
 
-<a id="shaders-cfl-prediction-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-nlmeans"></a>
-
-## NLMeans
-
-<a id="shaders-nlmeans-enabled"></a>
-
-Rauschminderung anhand ähnlicher Bildbereiche. Prüfe, ob Filmkorn und feine Texturen erhalten bleiben.
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="shaders-nlmeans-reference-mode-ref"></a>**Referenzmodus (REF)** | Bei **Aus** nutzt NLMeans seine Grundmethode. Bei **Ein** rechnet der Rauschfilter mit einer zusätzlichen internen Referenz. |
-
-<a id="shaders-nlmeans-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-bilateral-denoise"></a>
-
-## Bilateral Denoise
-
-<a id="shaders-bilateral-denoise-enabled"></a>
-
-Glättet Rauschen mit Rücksicht auf Helligkeits- oder Farbunterschiede an Kanten.
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Abtastpunkte (TAP)** | Bestimmt, wie weit der Filter um jedes Pixel sucht. Mehr Abtastpunkte können deutlich mehr GPU-Zeit kosten. |
-| <a id="shaders-bilateral-denoise-ss-ss"></a>**SS (SS)** | Höher gibt weiter entfernten Nachbarn mehr Einfluss. Der Rauschfilter wirkt dadurch über eine größere Fläche. |
-| <a id="shaders-bilateral-denoise-sr-sr"></a>**SR (SR)** | Höher lässt auch Pixel mit stärkerem Helligkeitsunterschied zusammenfließen. Das kann Rauschen und feine Kanten glätten. |
-
-<a id="shaders-bilateral-denoise-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-chroma-denoise"></a>
-
-## Chroma Denoise
-
-<a id="shaders-chroma-denoise-enabled"></a>
-
-Dämpft Farbrauschen. Prüfe besonders feine Farbübergänge.
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="shaders-chroma-denoise-threshold-thr"></a>**Schwellenwert (THR)** | Steuert, welche Farbabweichungen als Rauschen behandelt werden. Starke Korrektur kann kleine farbige Details verwischen. |
-
-<a id="shaders-chroma-denoise-chain-position"></a>
+<a id="shaders-guided-detail-enhance-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
@@ -253,6 +330,18 @@ Glättet Stufen in Farbverläufen. Prüfe dunkle Übergänge und Filmkorn.
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
+<a id="shaders-krigbilateral"></a>
+
+## KrigBilateral
+
+<a id="shaders-krigbilateral-enabled"></a>
+
+Kantenorientierte Rekonstruktion der Farbauflösung.
+
+<a id="shaders-krigbilateral-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
 <a id="shaders-neo-f3kdb"></a>
 
 ## neo-f3kdb
@@ -277,76 +366,39 @@ Alternative zur Reduktion von Banding mit optionalem Korn.
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
-<a id="shaders-guided-detail-enhance"></a>
+<a id="shaders-nlmeans"></a>
 
-## Guided Detail Enhance
+## NLMeans
 
-<a id="shaders-guided-detail-enhance-enabled"></a>
+<a id="shaders-nlmeans-enabled"></a>
 
-Verstärkt lokale Details. Prüfe Textur und zusätzliche Säume.
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="shaders-guided-detail-enhance-radius-rad"></a>**Radius (RAD)** | Höher vergrößert die Umgebung, aus der der Shader Details ableitet. Dadurch werden größere Strukturen erfasst. |
-| <a id="shaders-guided-detail-enhance-regularization-eps"></a>**Regularisierung (EPS)** | Höher glättet die Basis stärker. Dadurch ändert sich, welche feinen Strukturen als Details hervorgehoben werden. |
-| <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**Unterabtastung (SUBSAM)** | Höher rechnet mit weniger Abtastpunkten. Das spart GPU-Zeit, kann aber feine Details ungenauer erfassen. |
-| <a id="shaders-guided-detail-enhance-strength-str"></a>**Stärke (STR)** | Höher hebt Texturen stärker hervor. Rauschen und Säume können ebenfalls deutlicher werden. |
-| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**Säumeschutz (HALO_GUARD)** | Begrenzt die Wirkung neben harten Kanten, damit glatte Flächen dort keine hellen oder dunklen Säume bekommen. 1 ist voller Schutz und der Standard, 0 schaltet ihn aus. |
-
-<a id="shaders-guided-detail-enhance-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-clarity"></a>
-
-## Clarity
-
-<a id="shaders-clarity-enabled"></a>
-
-Verstärkt lokalen Kontrast. Schatten und Lichter haben eigene Stärkeregler.
+Rauschminderung anhand ähnlicher Bildbereiche. Prüfe, ob Filmkorn und feine Texturen erhalten bleiben.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="shaders-clarity-radius-rad"></a>**Radius (RAD)** | Wählt, wie groß die Strukturen sind, deren Kontrast der Shader bearbeitet. |
-| <a id="shaders-clarity-shift-shift"></a>**Verschiebung (SHIFT)** | Höher tastet weiter vom Pixel entfernt ab. Der lokale Kontrast wirkt dadurch auf größere Strukturen. |
-| <a id="shaders-clarity-strength-str"></a>**Stärke (STR)** | Höher betont Strukturen und Texturen. Zu viel lässt das Bild hart wirken. |
-| <a id="shaders-clarity-shadow-strength-strd"></a>**Stärke in den Tiefen (STRD)** | Verstärkt den lokalen Kontrast in Schatten. Zu viel macht dunkles Rauschen sichtbarer. |
-| <a id="shaders-clarity-highlight-strength-strl"></a>**Stärke in den Lichtern (STRL)** | Verstärkt den lokalen Kontrast in Lichtern. Zu viel erzeugt Säume oder überzeichnet Texturen. |
-| <a id="shaders-clarity-bm-bm"></a>**BM (BM)** | Wählt die Art der Überblendung, etwa Weiches Licht oder Multiplizieren. Die Zahl steht für einen Modus. |
-| <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | Bestimmt, in welchen dunklen Tönen die Maske den Clarity-Effekt abschwächt. |
-| <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | Bestimmt, in welchen hellen Tönen die Maske den Clarity-Effekt abschwächt. |
-| <a id="shaders-clarity-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Zeigt die herausgearbeiteten Details oder die Schutzmaske. 0 zeigt das normale Bild. |
-| <a id="shaders-clarity-halo-guard-halo-guard"></a>**Säumeschutz (HALO_GUARD)** | Begrenzt die Wirkung neben harten Kanten, damit glatte Flächen dort keine hellen oder dunklen Säume bekommen. 1 ist voller Schutz und der Standard, 0 schaltet ihn aus. |
+| <a id="shaders-nlmeans-reference-mode-ref"></a>**Referenzmodus (REF)** | Bei **Aus** nutzt NLMeans seine Grundmethode. Bei **Ein** rechnet der Rauschfilter mit einer zusätzlichen internen Referenz. |
 
-<a id="shaders-clarity-chain-position"></a>
+<a id="shaders-nlmeans-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
-<a id="shaders-fsrcnnx-2x"></a>
+<a id="shaders-pixelclipper"></a>
 
-## FSRCNNX 2x
+## PixelClipper
 
-<a id="shaders-fsrcnnx-2x-enabled"></a>
+<a id="shaders-pixelclipper-enabled"></a>
 
-Neuronaler Hochskalierer für eine zweifache Vergrößerung.
-
-<a id="shaders-fsrcnnx-2x-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-aiupscale-photo-2x"></a>
-
-## AiUpscale Photo 2x
-
-<a id="shaders-aiupscale-photo-2x-enabled"></a>
-
-Zweifache Hochskalierung für fotografisches Material mit optionaler Schärfung.
+Begrenzt lokal auffällige Pixelabweichungen. Prüfe feine Kanten und Spitzlichter.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Nachschärfen (SHARP)** | Bei **Ein** schärft der Shader beim Hochskalieren zusätzlich. Schrift oder Haut kann dadurch härter wirken. Bei **Aus** bleibt es bei der normalen Hochskalierung. |
+| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Abtastmodus für das Bild (TAPS_scale)** | Bei **Aus** prüft PixelClipper vier Abtastpunkte für Bildkanten. Bei **Ein** prüft er zwölf. Das erfasst eine größere Umgebung und braucht mehr GPU-Zeit. |
+| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Abtastmodus für Chroma (TAPS_cscale)** | Bei **Aus** prüft PixelClipper vier Abtastpunkte für Farbkanten. Bei **Ein** prüft er zwölf. Das kostet mehr GPU-Zeit. |
+| <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**Begrenzung beim Hochskalieren (CLIP_scale)** | Begrenzt Ausreißer beim Vergrößern. Stärkere Begrenzung kann Säume entfernen und feine Konturen glätten. |
+| <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**Chromabegrenzung (CLIP_cscale)** | Begrenzt Farbsäume beim Vergrößern der Farbebene. Zu viel kann farbige Kanten weicher machen. |
+| <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**Begrenzung beim Herunterskalieren (CLIP_dscale)** | Begrenzt Ausreißer an Kanten beim Verkleinern. Zu viel schwächt feine Konturen ab. |
 
-<a id="shaders-aiupscale-photo-2x-chain-position"></a>
+<a id="shaders-pixelclipper-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
@@ -366,39 +418,23 @@ Hochskalierung mit Kantenbegrenzung. Prüfe feine Konturen und Halos.
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
-<a id="shaders-anime4k-cnn-2x-m"></a>
+<a id="shaders-ravu-zoom-ar-r3"></a>
 
-## Anime4K CNN 2x M
+## RAVU Zoom AR R3
 
-<a id="shaders-anime4k-cnn-2x-m-enabled"></a>
+RAVU-Hochskalierung mit Radius 3 und Anti-Ringing.
 
-Neuronale Hochskalierung für gezeichnete Inhalte.
-
-<a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
+<a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
-<a id="shaders-artcnn-c4f16"></a>
+<a id="shaders-ravu-zoom-r3"></a>
 
-## ArtCNN C4F16
+## RAVU Zoom R3
 
-<a id="shaders-artcnn-c4f16-enabled"></a>
+RAVU-Hochskalierung mit Radius 3.
 
-Neuronale Hochskalierung. Prüfe Linien, Farbkanten und GPU-Zeit.
-
-<a id="shaders-artcnn-c4f16-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-cunny-2x12-ds"></a>
-
-## CuNNy 2x12 DS
-
-<a id="shaders-cunny-2x12-ds-enabled"></a>
-
-Neuronaler Hochskalierer. Prüfe feine Linien und GPU-Zeit.
-
-<a id="shaders-cunny-2x12-ds-chain-position"></a>
+<a id="shaders-ravu-zoom-r3-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
@@ -420,42 +456,6 @@ Verfeinert das Verkleinern anhand lokaler Bildstruktur. Mitchell eignet sich als
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
-<a id="shaders-dpid"></a>
-
-## DPID
-
-<a id="shaders-dpid-enabled"></a>
-
-Detailerhaltendes Verkleinern. Prüfe Bewegungen in Bereichen mit regelmäßigem Muster.
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | Höher gewichtet auffällige Abweichungen stärker, damit sie beim Verkleinern sichtbar bleiben. |
-
-<a id="shaders-dpid-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-ravu-zoom-r3"></a>
-
-## RAVU Zoom R3
-
-RAVU-Hochskalierung mit Radius 3.
-
-<a id="shaders-ravu-zoom-r3-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-ravu-zoom-ar-r3"></a>
-
-## RAVU Zoom AR R3
-
-RAVU-Hochskalierung mit Radius 3 und Anti-Ringing.
-
-<a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
 <a id="shaders-shader-list-and-custom-files"></a>
 
 ## Shaderliste und eigene Dateien
@@ -472,4 +472,4 @@ Die mitgelieferten PlayKit-Shader stehen in **shaders\PlayKit**. Wenn du einen d
 
 ---
 
-[← Farbmanagement](DE-Color-Management.md) · [Quellen →](DE-Sources.md)
+[← HDR und Farbzuordnung](DE-HDR-and-Color-Mapping.md) · [Profile →](DE-Profiles.md)

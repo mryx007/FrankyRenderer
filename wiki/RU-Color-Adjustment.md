@@ -43,4 +43,4 @@
 
 ---
 
-[← Чёрные полосы и масштаб](RU-Black-Bars-and-Zoom.md) · [HDR и отображение цвета →](RU-HDR-and-Color-Mapping.md)
+[← Масштабирование](RU-Scaling.md) · [Управление цветом →](RU-Color-Management.md)

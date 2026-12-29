@@ -95,4 +95,4 @@ Dithering hides the rounding steps of the output with fine noise. It only change
 
 ---
 
-[← General](General.md) · [Scaling →](Scaling.md)
+[← General](General.md) · [Black Bars / Zoom →](Black-Bars-and-Zoom.md)

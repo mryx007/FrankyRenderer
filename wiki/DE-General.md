@@ -9,9 +9,9 @@ Ausgabe, Bildanalyse, Hintergrund, Anzeigemodus und Darstellung des Menüs.
 - [Typische Situationen](#general-examples)
 - [Ausgabe](#general-output)
 - [Bildanalyse](#general-image-analysis)
-- [Hintergrund und Transparenz](#general-background-transparency)
 - [Anzeigemodus](#general-display-mode)
 - [Diagnose](#general-diagnostics)
+- [Hintergrund und Transparenz](#general-background-transparency)
 - [Darstellung](#general-themes)
 
 <a id="general-examples"></a>
@@ -69,27 +69,6 @@ Die Strg+J-Statistik und die Bildanalyse erscheinen direkt im Video.
 | <a id="general-image-analysis-statistics-over-top-bar"></a>**Statistik über oberem Balken** | Strg+J darf im schwarzen Balken über dem Bild beginnen, ganz oben im Fenster. Standardmäßig aus, die Statistik beginnt dann im Bild. |
 | <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistik über unterem Balken** | Ctrl+J darf nach unten über den schwarzen Balken unter dem Bild reichen. Standardmäßig ein. Aus hält die Statistik im Bild; bei vielen Zeilen wird die Schrift bei breiten Filmen dann kleiner. Die Schriftgröße ist automatisch. |
 
-<a id="general-background-transparency"></a>
-
-## Hintergrund und Transparenz
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="general-background-transparency-background-red"></a>**Hintergrund: Rot** | Rotanteil für unbedeckte Ränder und transparente Pixel. |
-| <a id="general-background-transparency-background-green"></a>**Hintergrund: Grün** | Grünanteil für unbedeckte Ränder und transparente Pixel. |
-| <a id="general-background-transparency-background-blue"></a>**Hintergrund: Blau** | Blauanteil für unbedeckte Ränder und transparente Pixel. |
-| <a id="general-background-transparency-background-transparency"></a>**Hintergrundtransparenz** | 0 ist undurchsichtig, 1 ist transparent. Ändert den gerenderten Alphawert, nicht die Transparenz des Desktops oder Fensters in Windows. |
-| <a id="general-background-transparency-corner-rounding"></a>**Eckenrundung** | Relative Rundung der Videoecken. 0 behält rechteckige Ecken bei, 1 wendet die maximale Rundung an. |
-| <a id="general-background-transparency-skip-target-clearing"></a>**Löschen der Ausgabefläche überspringen** | Bei **Aus (Standard)** wird der Hintergrund um das Video neu gezeichnet. Bei **Ein** können alte Bildreste in den Rändern stehen bleiben. |
-| <a id="general-background-transparency-blend-against-tiles"></a>**Schachbretthintergrund verwenden** | Bei **Ein** siehst du in transparenten Bildbereichen ein Schachbrett. Bei **Aus (Standard)** erscheint dort der normale Hintergrund. |
-| <a id="general-background-transparency-light-tile-red"></a>**Helle Felder: Rot** | Rotanteil der hellen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
-| <a id="general-background-transparency-light-tile-green"></a>**Helle Felder: Grün** | Grünanteil der hellen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
-| <a id="general-background-transparency-light-tile-blue"></a>**Helle Felder: Blau** | Blauanteil der hellen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
-| <a id="general-background-transparency-dark-tile-red"></a>**Dunkle Felder: Rot** | Rotanteil der dunklen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
-| <a id="general-background-transparency-dark-tile-green"></a>**Dunkle Felder: Grün** | Grünanteil der dunklen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
-| <a id="general-background-transparency-dark-tile-blue"></a>**Dunkle Felder: Blau** | Blauanteil der dunklen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
-| <a id="general-background-transparency-tile-size-pixels"></a>**Mustergröße (Pixel)** | Höher macht die einzelnen Felder im Schachbrettmuster größer. |
-
 <a id="general-display-mode"></a>
 
 ## Anzeigemodus
@@ -110,6 +89,27 @@ Verwende nur Modi, die dein Bildschirm über den aktuellen Anschluss unterstütz
 | --- | --- |
 | <a id="general-diagnostics-diagnostic-log"></a>**Diagnoseprotokoll** | Bei **Ein** wird der nächste Playerstart für die Fehlersuche protokolliert. Danach schaltet sich die Aufzeichnung selbst aus. Bei **Aus** startet der Player ohne diese Aufzeichnung. |
 | <a id="general-diagnostics-save-report"></a>**Bericht speichern** | Speichert einen Bericht für eine Fehlermeldung auf dem Desktop. |
+
+<a id="general-background-transparency"></a>
+
+## Hintergrund und Transparenz
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="general-background-transparency-background-red"></a>**Hintergrund: Rot** | Rotanteil für unbedeckte Ränder und transparente Pixel. |
+| <a id="general-background-transparency-background-green"></a>**Hintergrund: Grün** | Grünanteil für unbedeckte Ränder und transparente Pixel. |
+| <a id="general-background-transparency-background-blue"></a>**Hintergrund: Blau** | Blauanteil für unbedeckte Ränder und transparente Pixel. |
+| <a id="general-background-transparency-background-transparency"></a>**Hintergrundtransparenz** | 0 ist undurchsichtig, 1 ist transparent. Ändert den gerenderten Alphawert, nicht die Transparenz des Desktops oder Fensters in Windows. |
+| <a id="general-background-transparency-corner-rounding"></a>**Eckenrundung** | Relative Rundung der Videoecken. 0 behält rechteckige Ecken bei, 1 wendet die maximale Rundung an. |
+| <a id="general-background-transparency-skip-target-clearing"></a>**Löschen der Ausgabefläche überspringen** | Bei **Aus (Standard)** wird der Hintergrund um das Video neu gezeichnet. Bei **Ein** können alte Bildreste in den Rändern stehen bleiben. |
+| <a id="general-background-transparency-blend-against-tiles"></a>**Schachbretthintergrund verwenden** | Bei **Ein** siehst du in transparenten Bildbereichen ein Schachbrett. Bei **Aus (Standard)** erscheint dort der normale Hintergrund. |
+| <a id="general-background-transparency-light-tile-red"></a>**Helle Felder: Rot** | Rotanteil der hellen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
+| <a id="general-background-transparency-light-tile-green"></a>**Helle Felder: Grün** | Grünanteil der hellen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
+| <a id="general-background-transparency-light-tile-blue"></a>**Helle Felder: Blau** | Blauanteil der hellen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
+| <a id="general-background-transparency-dark-tile-red"></a>**Dunkle Felder: Rot** | Rotanteil der dunklen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
+| <a id="general-background-transparency-dark-tile-green"></a>**Dunkle Felder: Grün** | Grünanteil der dunklen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
+| <a id="general-background-transparency-dark-tile-blue"></a>**Dunkle Felder: Blau** | Blauanteil der dunklen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
+| <a id="general-background-transparency-tile-size-pixels"></a>**Mustergröße (Pixel)** | Höher macht die einzelnen Felder im Schachbrettmuster größer. |
 
 <a id="general-themes"></a>
 

@@ -7,10 +7,10 @@
 **Auf dieser Seite**
 
 - [Typische Situationen](#color-management-examples)
+- [Bildschirm](#color-management-display)
 - [ICC-Profil](#color-management-icc-profile)
 - [3D-LUT](#color-management-3d-lut)
 - [HDR-3D-LUT](#color-management-hdr-3d-lut)
-- [Bildschirm](#color-management-display)
 
 <a id="color-management-examples"></a>
 
@@ -27,6 +27,20 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | Der Monitor arbeitet mit Gamma 2.2, Filme sollen wie auf einem 2.4-Bildschirm wirken. | [Display-Gamma](#color-management-display-display-gamma) **2.20**, [SDR-Gamma-Verarbeitung](#color-management-display-sdr-gamma-processing) **2.40**. | Dunkle Szenen werden etwas satter. |
 | HDR-Filme auf einem SDR-Monitor sollen im dunklen Raum kräftiger wirken. | [HDR-zu-SDR-Gamma-Verarbeitung](#color-management-display-hdr-to-sdr-gamma-processing) **2.40**, oder **Wie SDR**, um den SDR-Wert zu übernehmen. | Derselbe Wert wie Display-Gamma ändert nichts. |
 | Ein Film soll mit einer eigenen Farb-LUT laufen. | [LUT aus dem Videoordner](#color-management-3d-lut-lut-from-video-folder) **Ein**, **Film.cube** neben **Film.mkv** legen. | [3D-LUT aktivieren](#color-management-3d-lut-enable-3d-lut) muss eingeschaltet sein. |
+
+<a id="color-management-display"></a>
+
+## Bildschirm
+
+Unter **Strg+J** siehst du das Quellgamma und, soweit verfügbar, das Ausgabegamma.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="color-management-display-display-gamut"></a>**Display-Farbraum** | Die Farben, die dein Bildschirm zeigt. Nicht verfügbar, solange ein ICC-Profil genutzt wird. **BT.709** (Standard) passt für normale Monitore und Fernseher im sRGB-Modus. **P3-D65 (Display P3)** passt für Bildschirme mit großem Farbraum im nativen Modus; so wirken Farben nicht übersättigt. **BT.2020** nur für Bildschirme, die ihn wirklich abdecken. **DCI-P3 (DCI white)** ist für Kinoprojektoren; sein Weiß wirkt auf einem Monitor grünlich. **SMPTE C** und **EBU / PAL** sind für alte NTSC- und PAL-Röhrenbildschirme. |
+| <a id="color-management-display-display-gamma"></a>**Display-Gamma** | Wie der Bildschirm das Signal dekodiert, z. B. 2.4 bei vielen TVs. Wird genutzt, wenn HDR auf SDR umgerechnet wird, und von der SDR-Gamma-Verarbeitung. |
+| <a id="color-management-display-display-contrast"></a>**Display-Kontrast** | Für BT.1886: der gemessene Kontrast des Bildschirms, z. B. 1000 für 1000:1. 0 bedeutet unendlich (OLED), dann entspricht BT.1886 genau 2.40. |
+| <a id="color-management-display-sdr-gamma-processing"></a>**SDR-Gamma-Verarbeitung** | Aus lässt SDR unverändert. Sonst sieht SDR auf dem Bildschirm wie diese Gamma aus. |
+| <a id="color-management-display-hdr-to-sdr-gamma-processing"></a>**HDR-zu-SDR-Gamma-Verarbeitung** | Dasselbe für HDR auf einem SDR-Bildschirm: Das tongemappte Bild sieht wie die gewählte Gamma aus. **Aus** lässt es wie tongemappt, **Wie SDR** folgt der SDR-Gamma-Verarbeitung. |
 
 <a id="color-management-icc-profile"></a>
 
@@ -50,8 +64,8 @@ Eine 3D-LUT ersetzt Eingabefarben durch andere Farben. Bei **LUT aus dem Videoor
 | --- | --- |
 | <a id="color-management-3d-lut-lut-file"></a>**LUT-Datei** | Vor dem Aktivieren der LUT-Verarbeitung eine 3D-LUT-Datei im Format .cube auswählen. |
 | <a id="color-management-3d-lut-enable-3d-lut"></a>**3D-LUT aktivieren** | Bei **Ein** wirkt die 3D-LUT an der Stelle, die der LUT-Typ festlegt. Bei **Aus** bleibt die 3D-LUT wirkungslos. |
-| <a id="color-management-3d-lut-lut-type"></a>**LUT-Typ** | Standard behält die SDR-Kalibrier-LUT. Normalisiert nutzt lineares RGB; Konvertierung ersetzt Farbumrechnung, Tone Mapping und ICC. Muss zur LUT passen. |
 | <a id="color-management-3d-lut-lut-from-video-folder"></a>**LUT aus dem Videoordner** | Bei **Ein** sucht FrankyRenderer neben dem Video zuerst eine gleichnamige .cube-Datei, sonst eine einzelne .cube-Datei im Ordner. Bei **Aus** oder ohne eindeutigen Treffer gilt die gewählte LUT-Datei. **3D-LUT aktivieren** muss eingeschaltet sein. |
+| <a id="color-management-3d-lut-lut-type"></a>**LUT-Typ** | Standard behält die SDR-Kalibrier-LUT. Normalisiert nutzt lineares RGB; Konvertierung ersetzt Farbumrechnung, Tone Mapping und ICC. Muss zur LUT passen. |
 
 <a id="color-management-hdr-3d-lut"></a>
 
@@ -64,20 +78,6 @@ Diese LUT gilt, wenn FrankyRenderer HDR ausgibt, zum Beispiel zum Kalibrieren ei
 | <a id="color-management-hdr-3d-lut-hdr-lut-file"></a>**HDR-LUT-Datei** | Wählt eine 3D-LUT im Format .cube für die HDR-Ausgabe. Sie muss für ein PQ-BT.2020-Signal gemacht sein; eine LUT für SDR passt hier nicht. |
 | <a id="color-management-hdr-3d-lut-enable-hdr-3d-lut"></a>**HDR-3D-LUT aktivieren** | Für Windows-HDR-Ausgabe: Bei **Ein** wirkt die HDR-LUT auf das fertige PQ-BT.2020-Signal. Auf SDR-Ausgabe hat sie keinen Einfluss. Für SDR ist die [3D-LUT](#color-management-3d-lut) oben zuständig. |
 
-<a id="color-management-display"></a>
-
-## Bildschirm
-
-Unter **Strg+J** siehst du das Quellgamma und, soweit verfügbar, das Ausgabegamma.
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="color-management-display-display-gamut"></a>**Display-Farbraum** | Die Farben, die dein Bildschirm zeigt. Nicht verfügbar, solange ein ICC-Profil genutzt wird. **BT.709** (Standard) passt für normale Monitore und Fernseher im sRGB-Modus. **P3-D65 (Display P3)** passt für Bildschirme mit großem Farbraum im nativen Modus; so wirken Farben nicht übersättigt. **BT.2020** nur für Bildschirme, die ihn wirklich abdecken. **DCI-P3 (DCI white)** ist für Kinoprojektoren; sein Weiß wirkt auf einem Monitor grünlich. **SMPTE C** und **EBU / PAL** sind für alte NTSC- und PAL-Röhrenbildschirme. |
-| <a id="color-management-display-display-gamma"></a>**Display-Gamma** | Wie der Bildschirm das Signal dekodiert, z. B. 2.4 bei vielen TVs. Wird genutzt, wenn HDR auf SDR umgerechnet wird, und von der SDR-Gamma-Verarbeitung. |
-| <a id="color-management-display-display-contrast"></a>**Display-Kontrast** | Für BT.1886: der gemessene Kontrast des Bildschirms, z. B. 1000 für 1000:1. 0 bedeutet unendlich (OLED), dann entspricht BT.1886 genau 2.40. |
-| <a id="color-management-display-sdr-gamma-processing"></a>**SDR-Gamma-Verarbeitung** | Aus lässt SDR unverändert. Sonst sieht SDR auf dem Bildschirm wie diese Gamma aus. |
-| <a id="color-management-display-hdr-to-sdr-gamma-processing"></a>**HDR-zu-SDR-Gamma-Verarbeitung** | Dasselbe für HDR auf einem SDR-Bildschirm: Das tongemappte Bild sieht wie die gewählte Gamma aus. **Aus** lässt es wie tongemappt, **Wie SDR** folgt der SDR-Gamma-Verarbeitung. |
-
 ---
 
-[← HDR und Farbzuordnung](DE-HDR-and-Color-Mapping.md) · [Shader →](DE-Shaders.md)
+[← Farbanpassung](DE-Color-Adjustment.md) · [HDR und Farbzuordnung →](DE-HDR-and-Color-Mapping.md)

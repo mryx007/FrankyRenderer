@@ -8,29 +8,29 @@
 
 - [Примеры из практики](#shaders-examples)
 - [Цепочка шейдеров](#shaders-chain-controls)
-- [AMD CAS](#shaders-amd-cas)
-- [FineDehalo](#shaders-finedehalo)
-- [Подавление ореолов](#shaders-anti-ringing)
-- [PixelClipper](#shaders-pixelclipper)
-- [KrigBilateral](#shaders-krigbilateral)
-- [CfL Prediction](#shaders-cfl-prediction)
-- [NLMeans](#shaders-nlmeans)
-- [Bilateral Denoise](#shaders-bilateral-denoise)
-- [Chroma Denoise](#shaders-chroma-denoise)
-- [hdeband](#shaders-hdeband)
-- [neo-f3kdb](#shaders-neo-f3kdb)
-- [Guided Detail Enhance](#shaders-guided-detail-enhance)
-- [Clarity](#shaders-clarity)
-- [FSRCNNX 2x](#shaders-fsrcnnx-2x)
 - [AiUpscale Photo 2x](#shaders-aiupscale-photo-2x)
-- [RAVU Zoom AR R2](#shaders-ravu-zoom-ar-r2)
+- [AMD CAS](#shaders-amd-cas)
 - [Anime4K CNN 2x M](#shaders-anime4k-cnn-2x-m)
+- [Подавление ореолов](#shaders-anti-ringing)
 - [ArtCNN C4F16](#shaders-artcnn-c4f16)
+- [Bilateral Denoise](#shaders-bilateral-denoise)
+- [CfL Prediction](#shaders-cfl-prediction)
+- [Chroma Denoise](#shaders-chroma-denoise)
+- [Clarity](#shaders-clarity)
 - [CuNNy 2x12 DS](#shaders-cunny-2x12-ds)
-- [SSimDownscaler](#shaders-ssimdownscaler)
 - [DPID](#shaders-dpid)
-- [RAVU Zoom R3](#shaders-ravu-zoom-r3)
+- [FineDehalo](#shaders-finedehalo)
+- [FSRCNNX 2x](#shaders-fsrcnnx-2x)
+- [Guided Detail Enhance](#shaders-guided-detail-enhance)
+- [hdeband](#shaders-hdeband)
+- [KrigBilateral](#shaders-krigbilateral)
+- [neo-f3kdb](#shaders-neo-f3kdb)
+- [NLMeans](#shaders-nlmeans)
+- [PixelClipper](#shaders-pixelclipper)
+- [RAVU Zoom AR R2](#shaders-ravu-zoom-ar-r2)
 - [RAVU Zoom AR R3](#shaders-ravu-zoom-ar-r3)
+- [RAVU Zoom R3](#shaders-ravu-zoom-r3)
+- [SSimDownscaler](#shaders-ssimdownscaler)
 - [Список шейдеров и свои файлы](#shaders-shader-list-and-custom-files)
 
 <a id="shaders-examples"></a>
@@ -67,7 +67,23 @@
 
 ### Автоматический порядок
 
-**Вкл.** сам упорядочивает совместимые шейдеры внутри их этапа обработки. **Выкл.** позволяет вручную выбрать позиции включённых шейдеров.
+**Вкл.** сам упорядочивает совместимые шейдеры внутри их этапа обработки. **Выкл.** позволяет вручную выбрать позиции включённых шейдеров. Для этого у каждого шейдера есть настройка **Позиция в цепочке**.
+
+<a id="shaders-aiupscale-photo-2x"></a>
+
+## AiUpscale Photo 2x
+
+<a id="shaders-aiupscale-photo-2x-enabled"></a>
+
+Увеличение в 2 раза для съёмочного материала, при желании с повышением резкости.
+
+| Настройка | Что делает |
+| --- | --- |
+| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Резкость (SHARP)** | **Вкл.** повышает резкость при увеличении. Текст или кожа могут выглядеть жёстче. **Выкл.** использует обычный вариант увеличения. |
+
+<a id="shaders-aiupscale-photo-2x-chain-position"></a>
+
+[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
 <a id="shaders-amd-cas"></a>
 
@@ -82,6 +98,153 @@
 | <a id="shaders-amd-cas-strength-str"></a>**Сила (STR)** | Чем больше сила, тем чётче края и текстуры. Избыток подчёркивает шум и создаёт ореолы. |
 
 <a id="shaders-amd-cas-chain-position"></a>
+
+[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
+
+<a id="shaders-anime4k-cnn-2x-m"></a>
+
+## Anime4K CNN 2x M
+
+<a id="shaders-anime4k-cnn-2x-m-enabled"></a>
+
+Нейросетевое увеличение для рисованного или анимационного материала.
+
+<a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
+
+[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
+
+<a id="shaders-anti-ringing"></a>
+
+## Подавление ореолов
+
+<a id="shaders-anti-ringing-enabled"></a>
+
+Уменьшает светлые и тёмные контуры, оставшиеся после масштабирования.
+
+| Настройка | Что делает |
+| --- | --- |
+| <a id="shaders-anti-ringing-sample-taps-tap"></a>**Число выборок (TAP)** | Меняет область, по которой оцениваются локальные границы яркости. Большая область меняет представление о допустимом значении края и увеличивает число выборок. |
+| <a id="shaders-anti-ringing-strength-str"></a>**Сила (STR)** | Подмешивает коррекцию ореолов в картинку. Большие значения сильнее ограничивают выбросы и могут снизить чёткость, созданную масштабированием. |
+
+<a id="shaders-anti-ringing-chain-position"></a>
+
+[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
+
+<a id="shaders-artcnn-c4f16"></a>
+
+## ArtCNN C4F16
+
+<a id="shaders-artcnn-c4f16-enabled"></a>
+
+Нейросетевое увеличение. Проверьте контурные рисунки, цветные края и время ГП.
+
+<a id="shaders-artcnn-c4f16-chain-position"></a>
+
+[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
+
+<a id="shaders-bilateral-denoise"></a>
+
+## Bilateral Denoise
+
+<a id="shaders-bilateral-denoise-enabled"></a>
+
+Уменьшает шум с учётом различий яркости или цвета на краях.
+
+| Настройка | Что делает |
+| --- | --- |
+| <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Число выборок (TAP)** | Задаёт размер области выборки. Шейдер обходит центр в обоих направлениях; значение 5 не означает всего пять выборок. |
+| <a id="shaders-bilateral-denoise-ss-ss"></a>**SS (SS)** | Ширина пространственного сходства. Большие значения оставляют больше веса далёким точкам, малые сосредоточивают эффект у центра. |
+| <a id="shaders-bilateral-denoise-sr-sr"></a>**SR (SR)** | Ширина сходства по яркости. При больших значениях смешиваются точки с большей разницей яркости. |
+
+<a id="shaders-bilateral-denoise-chain-position"></a>
+
+[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
+
+<a id="shaders-cfl-prediction"></a>
+
+## CfL Prediction
+
+<a id="shaders-cfl-prediction-enabled"></a>
+
+Использует яркость как ориентир при восстановлении разрешения цвета на краях.
+
+| Настройка | Что делает |
+| --- | --- |
+| <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>**смещение цветности x (chroma_offset_x)** | Сдвигает опорную яркость по горизонтали при предсказании цветности. Может исправить настоящее смещение цвета, но создаёт его, если источник был правильным. |
+| <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>**смещение цветности y (chroma_offset_y)** | Сдвигает опорную яркость по вертикали при предсказании цветности. Может исправить настоящее смещение цвета, но создаёт его, если источник был правильным. |
+| <a id="shaders-cfl-prediction-distance-coeff-distance-coeff"></a>**коэфф. расстояния (distance_coeff)** | Определяет, как быстро вес опорных точек падает с расстоянием. Большие значения сильнее предпочитают близкие точки, малые дают больше веса далёким. |
+| <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>**коэфф. интенсивности (intensity_coeff)** | Определяет, насколько разница яркости снижает вес опорных точек. При больших значениях предсказание строже отбирает точки похожей яркости; это помогает защитить границы, но усредняется меньше данных. |
+
+<a id="shaders-cfl-prediction-chain-position"></a>
+
+[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
+
+<a id="shaders-chroma-denoise"></a>
+
+## Chroma Denoise
+
+<a id="shaders-chroma-denoise-enabled"></a>
+
+Уменьшает цветовой шум. Проверьте тонкие цветовые переходы.
+
+| Настройка | Что делает |
+| --- | --- |
+| <a id="shaders-chroma-denoise-threshold-thr"></a>**Порог (THR)** | Задаёт порог цветового шума по шкале шейдера 0–255. Предназначен для нежелательных цветных точек и пятен, а не для удаления чёрно-белого зерна. |
+
+<a id="shaders-chroma-denoise-chain-position"></a>
+
+[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
+
+<a id="shaders-clarity"></a>
+
+## Clarity
+
+<a id="shaders-clarity-enabled"></a>
+
+Усиливает локальный контраст. Для теней и светов есть отдельные настройки силы.
+
+| Настройка | Что делает |
+| --- | --- |
+| <a id="shaders-clarity-radius-rad"></a>**Радиус (RAD)** | Выбирает пресет размытия, с помощью которого выделяется локальный контраст. Число обозначает пресет шейдера, а не радиус в пикселях. |
+| <a id="shaders-clarity-shift-shift"></a>**SHIFT (SHIFT)** | Умножает смещения точек при расчёте размытия и так меняет пространственный масштаб эффекта. Большие смещения захватывают более далёкие пиксели. |
+| <a id="shaders-clarity-strength-str"></a>**Сила (STR)** | Общая сила локального контраста. Clarity может подчеркнуть формы и текстуры, но сильные настройки меняют задуманную мягкость и выделяют артефакты сжатия. |
+| <a id="shaders-clarity-shadow-strength-strd"></a>**Сила в тенях (STRD)** | Определяет силу эффекта в тёмных областях. Избыток может проявить шум и нарушить плавные тёмные градиенты. |
+| <a id="shaders-clarity-highlight-strength-strl"></a>**Сила в светах (STRL)** | Определяет силу эффекта в светлых областях. При слишком сильном локальном контрасте в светах появляются ореолы или лишняя текстура. |
+| <a id="shaders-clarity-bm-bm"></a>**BM (BM)** | Выбирает формулу смешивания: 1 Soft Light, 2 Overlay, 3 Hard Light, 4 Multiply, 5 Vivid Light, 6 Linear Light, 7 Addition. Числа обозначают режимы, а не уровни качества или силы. |
+| <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | Граница защиты тёмных тонов по шкале шейдера 0–255. Маска плавно ослабляет эффект в тёмных значениях относительно этой границы. |
+| <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | Граница защиты светлых тонов. Значения у светлого края получают ослабленный эффект относительно этой границы. |
+| <a id="shaders-clarity-debug-view-debug"></a>**Отладочный вид (DEBUG)** | 0: обычная картинка, 1: выделенные детали Clarity, 2: защитная маска. Серая или необычная картинка в этих режимах нормальна. |
+| <a id="shaders-clarity-halo-guard-halo-guard"></a>**Защита от ореолов (HALO_GUARD)** | Ограничивает эффект рядом с резкими краями, чтобы на соседних ровных участках не появлялись светлые или тёмные ореолы. 1 даёт полную защиту и стоит по умолчанию, 0 отключает её. |
+
+<a id="shaders-clarity-chain-position"></a>
+
+[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
+
+<a id="shaders-cunny-2x12-ds"></a>
+
+## CuNNy 2x12 DS
+
+<a id="shaders-cunny-2x12-ds-enabled"></a>
+
+Нейросетевое увеличение. Проверьте тонкие линии и время ГП.
+
+<a id="shaders-cunny-2x12-ds-chain-position"></a>
+
+[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
+
+<a id="shaders-dpid"></a>
+
+## DPID
+
+<a id="shaders-dpid-enabled"></a>
+
+Сохраняет детали при уменьшении изображения. Проверьте узоры в движении.
+
+| Настройка | Что делает |
+| --- | --- |
+| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | Показатель степени: насколько различия точек влияют на веса, сохраняющие детали. 0 даёт одинаковые веса в этой части расчёта; большие значения выделяют точки, сильнее отличающиеся от локального среднего. |
+
+<a id="shaders-dpid-chain-position"></a>
 
 [Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
@@ -111,121 +274,35 @@
 
 [Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
-<a id="shaders-anti-ringing"></a>
+<a id="shaders-fsrcnnx-2x"></a>
 
-## Подавление ореолов
+## FSRCNNX 2x
 
-<a id="shaders-anti-ringing-enabled"></a>
+<a id="shaders-fsrcnnx-2x-enabled"></a>
 
-Уменьшает светлые и тёмные контуры, оставшиеся после масштабирования.
+Нейросетевое увеличение в 2 раза.
 
-| Настройка | Что делает |
-| --- | --- |
-| <a id="shaders-anti-ringing-sample-taps-tap"></a>**Число выборок (TAP)** | Меняет область, по которой оцениваются локальные границы яркости. Большая область меняет представление о допустимом значении края и увеличивает число выборок. |
-| <a id="shaders-anti-ringing-strength-str"></a>**Сила (STR)** | Подмешивает коррекцию ореолов в картинку. Большие значения сильнее ограничивают выбросы и могут снизить чёткость, созданную масштабированием. |
-
-<a id="shaders-anti-ringing-chain-position"></a>
+<a id="shaders-fsrcnnx-2x-chain-position"></a>
 
 [Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
-<a id="shaders-pixelclipper"></a>
+<a id="shaders-guided-detail-enhance"></a>
 
-## PixelClipper
+## Guided Detail Enhance
 
-<a id="shaders-pixelclipper-enabled"></a>
+<a id="shaders-guided-detail-enhance-enabled"></a>
 
-Ограничивает локальные выбросы пикселей. Проверьте тонкие края и света.
-
-| Настройка | Что делает |
-| --- | --- |
-| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Режим выборки изображения (TAPS_scale)** | **Выкл.** берёт четыре выборки для оценки границ у краёв изображения. **Вкл.** берёт двенадцать и охватывает большую область, но сильнее нагружает ГП. |
-| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Режим выборки цветности (TAPS_cscale)** | **Выкл.** берёт четыре выборки для оценки границ у цветных краёв. **Вкл.** берёт двенадцать и требует больше времени ГП. |
-| <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**Предел увеличения (CLIP_scale)** | Управляет ограничением при увеличении изображения. Выбросы масштабирования ограничиваются относительно соседних пикселей. |
-| <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**Предел цветности (CLIP_cscale)** | Управляет ограничением при увеличении цветности. Выбросы масштабирования ограничиваются относительно соседних пикселей. |
-| <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**Предел уменьшения (CLIP_dscale)** | Управляет ограничением при уменьшении изображения. Выбросы масштабирования ограничиваются относительно соседних пикселей. |
-
-<a id="shaders-pixelclipper-chain-position"></a>
-
-[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
-
-<a id="shaders-krigbilateral"></a>
-
-## KrigBilateral
-
-<a id="shaders-krigbilateral-enabled"></a>
-
-Восстанавливает разрешение цвета, ориентируясь на края.
-
-<a id="shaders-krigbilateral-chain-position"></a>
-
-[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
-
-<a id="shaders-cfl-prediction"></a>
-
-## CfL Prediction
-
-<a id="shaders-cfl-prediction-enabled"></a>
-
-Использует яркость как ориентир при восстановлении разрешения цвета на краях.
+Выделяет локальные детали. Следите за изменениями текстур и контуров.
 
 | Настройка | Что делает |
 | --- | --- |
-| <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>**смещение цветности x (chroma_offset_x)** | Сдвигает опорную яркость по горизонтали при предсказании цветности. Может исправить настоящее смещение цвета, но создаёт его, если источник был правильным. |
-| <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>**смещение цветности y (chroma_offset_y)** | Сдвигает опорную яркость по вертикали при предсказании цветности. Может исправить настоящее смещение цвета, но создаёт его, если источник был правильным. |
-| <a id="shaders-cfl-prediction-distance-coeff-distance-coeff"></a>**коэфф. расстояния (distance_coeff)** | Определяет, как быстро вес опорных точек падает с расстоянием. Большие значения сильнее предпочитают близкие точки, малые дают больше веса далёким. |
-| <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>**коэфф. интенсивности (intensity_coeff)** | Определяет, насколько разница яркости снижает вес опорных точек. При больших значениях предсказание строже отбирает точки похожей яркости; это помогает защитить границы, но усредняется меньше данных. |
+| <a id="shaders-guided-detail-enhance-radius-rad"></a>**Радиус (RAD)** | Задаёт область для основы управляемого фильтра. Более широкая основа меняет масштаб отделяемых деталей и увеличивает учитываемую область. |
+| <a id="shaders-guided-detail-enhance-regularization-eps"></a>**Регуляризация (EPS)** | Определяет, насколько точно основа следует локальным краям. При большей регуляризации основа ровнее и слабее реагирует на мелкие различия, поэтому меняются выделенные детали. |
+| <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**Субдискретизация (SUBSAM)** | Меняет субдискретизацию при расчёте управляемого фильтра. Большие значения снижают пространственную точность ради меньшей нагрузки в части расчёта. |
+| <a id="shaders-guided-detail-enhance-strength-str"></a>**Сила (STR)** | Определяет, сколько выделенных деталей добавляется обратно. Большие значения подчёркивают вместе текстуры, шум и ореолы. |
+| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**Защита от ореолов (HALO_GUARD)** | Ограничивает эффект рядом с резкими краями, чтобы на соседних ровных участках не появлялись светлые или тёмные ореолы. 1 даёт полную защиту и стоит по умолчанию, 0 отключает её. |
 
-<a id="shaders-cfl-prediction-chain-position"></a>
-
-[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
-
-<a id="shaders-nlmeans"></a>
-
-## NLMeans
-
-<a id="shaders-nlmeans-enabled"></a>
-
-Уменьшает шум, используя похожие участки изображения. Проверьте, сохраняются ли зерно и тонкие текстуры.
-
-| Настройка | Что делает |
-| --- | --- |
-| <a id="shaders-nlmeans-reference-mode-ref"></a>**Режим опорного кадра (REF)** | **Выкл.** использует базовый метод NLMeans. **Вкл.** добавляет внутренний опорный расчёт, который направляет шумоподавление. |
-
-<a id="shaders-nlmeans-chain-position"></a>
-
-[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
-
-<a id="shaders-bilateral-denoise"></a>
-
-## Bilateral Denoise
-
-<a id="shaders-bilateral-denoise-enabled"></a>
-
-Уменьшает шум с учётом различий яркости или цвета на краях.
-
-| Настройка | Что делает |
-| --- | --- |
-| <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Число выборок (TAP)** | Задаёт размер области выборки. Шейдер обходит центр в обоих направлениях; значение 5 не означает всего пять выборок. |
-| <a id="shaders-bilateral-denoise-ss-ss"></a>**SS (SS)** | Ширина пространственного сходства. Большие значения оставляют больше веса далёким точкам, малые сосредоточивают эффект у центра. |
-| <a id="shaders-bilateral-denoise-sr-sr"></a>**SR (SR)** | Ширина сходства по яркости. При больших значениях смешиваются точки с большей разницей яркости. |
-
-<a id="shaders-bilateral-denoise-chain-position"></a>
-
-[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
-
-<a id="shaders-chroma-denoise"></a>
-
-## Chroma Denoise
-
-<a id="shaders-chroma-denoise-enabled"></a>
-
-Уменьшает цветовой шум. Проверьте тонкие цветовые переходы.
-
-| Настройка | Что делает |
-| --- | --- |
-| <a id="shaders-chroma-denoise-threshold-thr"></a>**Порог (THR)** | Задаёт порог цветового шума по шкале шейдера 0–255. Предназначен для нежелательных цветных точек и пятен, а не для удаления чёрно-белого зерна. |
-
-<a id="shaders-chroma-denoise-chain-position"></a>
+<a id="shaders-guided-detail-enhance-chain-position"></a>
 
 [Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
@@ -253,6 +330,18 @@
 
 [Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
+<a id="shaders-krigbilateral"></a>
+
+## KrigBilateral
+
+<a id="shaders-krigbilateral-enabled"></a>
+
+Восстанавливает разрешение цвета, ориентируясь на края.
+
+<a id="shaders-krigbilateral-chain-position"></a>
+
+[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
+
 <a id="shaders-neo-f3kdb"></a>
 
 ## neo-f3kdb
@@ -277,76 +366,39 @@
 
 [Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
-<a id="shaders-guided-detail-enhance"></a>
+<a id="shaders-nlmeans"></a>
 
-## Guided Detail Enhance
+## NLMeans
 
-<a id="shaders-guided-detail-enhance-enabled"></a>
+<a id="shaders-nlmeans-enabled"></a>
 
-Выделяет локальные детали. Следите за изменениями текстур и контуров.
-
-| Настройка | Что делает |
-| --- | --- |
-| <a id="shaders-guided-detail-enhance-radius-rad"></a>**Радиус (RAD)** | Задаёт область для основы управляемого фильтра. Более широкая основа меняет масштаб отделяемых деталей и увеличивает учитываемую область. |
-| <a id="shaders-guided-detail-enhance-regularization-eps"></a>**Регуляризация (EPS)** | Определяет, насколько точно основа следует локальным краям. При большей регуляризации основа ровнее и слабее реагирует на мелкие различия, поэтому меняются выделенные детали. |
-| <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**Субдискретизация (SUBSAM)** | Меняет субдискретизацию при расчёте управляемого фильтра. Большие значения снижают пространственную точность ради меньшей нагрузки в части расчёта. |
-| <a id="shaders-guided-detail-enhance-strength-str"></a>**Сила (STR)** | Определяет, сколько выделенных деталей добавляется обратно. Большие значения подчёркивают вместе текстуры, шум и ореолы. |
-| <a id="shaders-guided-detail-enhance-halo-guard-halo-guard"></a>**Защита от ореолов (HALO_GUARD)** | Ограничивает эффект рядом с резкими краями, чтобы на соседних ровных участках не появлялись светлые или тёмные ореолы. 1 даёт полную защиту и стоит по умолчанию, 0 отключает её. |
-
-<a id="shaders-guided-detail-enhance-chain-position"></a>
-
-[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
-
-<a id="shaders-clarity"></a>
-
-## Clarity
-
-<a id="shaders-clarity-enabled"></a>
-
-Усиливает локальный контраст. Для теней и светов есть отдельные настройки силы.
+Уменьшает шум, используя похожие участки изображения. Проверьте, сохраняются ли зерно и тонкие текстуры.
 
 | Настройка | Что делает |
 | --- | --- |
-| <a id="shaders-clarity-radius-rad"></a>**Радиус (RAD)** | Выбирает пресет размытия, с помощью которого выделяется локальный контраст. Число обозначает пресет шейдера, а не радиус в пикселях. |
-| <a id="shaders-clarity-shift-shift"></a>**SHIFT (SHIFT)** | Умножает смещения точек при расчёте размытия и так меняет пространственный масштаб эффекта. Большие смещения захватывают более далёкие пиксели. |
-| <a id="shaders-clarity-strength-str"></a>**Сила (STR)** | Общая сила локального контраста. Clarity может подчеркнуть формы и текстуры, но сильные настройки меняют задуманную мягкость и выделяют артефакты сжатия. |
-| <a id="shaders-clarity-shadow-strength-strd"></a>**Сила в тенях (STRD)** | Определяет силу эффекта в тёмных областях. Избыток может проявить шум и нарушить плавные тёмные градиенты. |
-| <a id="shaders-clarity-highlight-strength-strl"></a>**Сила в светах (STRL)** | Определяет силу эффекта в светлых областях. При слишком сильном локальном контрасте в светах появляются ореолы или лишняя текстура. |
-| <a id="shaders-clarity-bm-bm"></a>**BM (BM)** | Выбирает формулу смешивания: 1 Soft Light, 2 Overlay, 3 Hard Light, 4 Multiply, 5 Vivid Light, 6 Linear Light, 7 Addition. Числа обозначают режимы, а не уровни качества или силы. |
-| <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | Граница защиты тёмных тонов по шкале шейдера 0–255. Маска плавно ослабляет эффект в тёмных значениях относительно этой границы. |
-| <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | Граница защиты светлых тонов. Значения у светлого края получают ослабленный эффект относительно этой границы. |
-| <a id="shaders-clarity-debug-view-debug"></a>**Отладочный вид (DEBUG)** | 0: обычная картинка, 1: выделенные детали Clarity, 2: защитная маска. Серая или необычная картинка в этих режимах нормальна. |
-| <a id="shaders-clarity-halo-guard-halo-guard"></a>**Защита от ореолов (HALO_GUARD)** | Ограничивает эффект рядом с резкими краями, чтобы на соседних ровных участках не появлялись светлые или тёмные ореолы. 1 даёт полную защиту и стоит по умолчанию, 0 отключает её. |
+| <a id="shaders-nlmeans-reference-mode-ref"></a>**Режим опорного кадра (REF)** | **Выкл.** использует базовый метод NLMeans. **Вкл.** добавляет внутренний опорный расчёт, который направляет шумоподавление. |
 
-<a id="shaders-clarity-chain-position"></a>
+<a id="shaders-nlmeans-chain-position"></a>
 
 [Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
-<a id="shaders-fsrcnnx-2x"></a>
+<a id="shaders-pixelclipper"></a>
 
-## FSRCNNX 2x
+## PixelClipper
 
-<a id="shaders-fsrcnnx-2x-enabled"></a>
+<a id="shaders-pixelclipper-enabled"></a>
 
-Нейросетевое увеличение в 2 раза.
-
-<a id="shaders-fsrcnnx-2x-chain-position"></a>
-
-[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
-
-<a id="shaders-aiupscale-photo-2x"></a>
-
-## AiUpscale Photo 2x
-
-<a id="shaders-aiupscale-photo-2x-enabled"></a>
-
-Увеличение в 2 раза для съёмочного материала, при желании с повышением резкости.
+Ограничивает локальные выбросы пикселей. Проверьте тонкие края и света.
 
 | Настройка | Что делает |
 | --- | --- |
-| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Резкость (SHARP)** | **Вкл.** повышает резкость при увеличении. Текст или кожа могут выглядеть жёстче. **Выкл.** использует обычный вариант увеличения. |
+| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Режим выборки изображения (TAPS_scale)** | **Выкл.** берёт четыре выборки для оценки границ у краёв изображения. **Вкл.** берёт двенадцать и охватывает большую область, но сильнее нагружает ГП. |
+| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Режим выборки цветности (TAPS_cscale)** | **Выкл.** берёт четыре выборки для оценки границ у цветных краёв. **Вкл.** берёт двенадцать и требует больше времени ГП. |
+| <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**Предел увеличения (CLIP_scale)** | Управляет ограничением при увеличении изображения. Выбросы масштабирования ограничиваются относительно соседних пикселей. |
+| <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**Предел цветности (CLIP_cscale)** | Управляет ограничением при увеличении цветности. Выбросы масштабирования ограничиваются относительно соседних пикселей. |
+| <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**Предел уменьшения (CLIP_dscale)** | Управляет ограничением при уменьшении изображения. Выбросы масштабирования ограничиваются относительно соседних пикселей. |
 
-<a id="shaders-aiupscale-photo-2x-chain-position"></a>
+<a id="shaders-pixelclipper-chain-position"></a>
 
 [Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
@@ -366,39 +418,23 @@
 
 [Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
-<a id="shaders-anime4k-cnn-2x-m"></a>
+<a id="shaders-ravu-zoom-ar-r3"></a>
 
-## Anime4K CNN 2x M
+## RAVU Zoom AR R3
 
-<a id="shaders-anime4k-cnn-2x-m-enabled"></a>
+Увеличение RAVU с радиусом 3 и подавлением ореолов.
 
-Нейросетевое увеличение для рисованного или анимационного материала.
-
-<a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
+<a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
 
 [Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
-<a id="shaders-artcnn-c4f16"></a>
+<a id="shaders-ravu-zoom-r3"></a>
 
-## ArtCNN C4F16
+## RAVU Zoom R3
 
-<a id="shaders-artcnn-c4f16-enabled"></a>
+Увеличение RAVU с радиусом 3.
 
-Нейросетевое увеличение. Проверьте контурные рисунки, цветные края и время ГП.
-
-<a id="shaders-artcnn-c4f16-chain-position"></a>
-
-[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
-
-<a id="shaders-cunny-2x12-ds"></a>
-
-## CuNNy 2x12 DS
-
-<a id="shaders-cunny-2x12-ds-enabled"></a>
-
-Нейросетевое увеличение. Проверьте тонкие линии и время ГП.
-
-<a id="shaders-cunny-2x12-ds-chain-position"></a>
+<a id="shaders-ravu-zoom-r3-chain-position"></a>
 
 [Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
@@ -420,42 +456,6 @@
 
 [Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
 
-<a id="shaders-dpid"></a>
-
-## DPID
-
-<a id="shaders-dpid-enabled"></a>
-
-Сохраняет детали при уменьшении изображения. Проверьте узоры в движении.
-
-| Настройка | Что делает |
-| --- | --- |
-| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | Показатель степени: насколько различия точек влияют на веса, сохраняющие детали. 0 даёт одинаковые веса в этой части расчёта; большие значения выделяют точки, сильнее отличающиеся от локального среднего. |
-
-<a id="shaders-dpid-chain-position"></a>
-
-[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
-
-<a id="shaders-ravu-zoom-r3"></a>
-
-## RAVU Zoom R3
-
-Увеличение RAVU с радиусом 3.
-
-<a id="shaders-ravu-zoom-r3-chain-position"></a>
-
-[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
-
-<a id="shaders-ravu-zoom-ar-r3"></a>
-
-## RAVU Zoom AR R3
-
-Увеличение RAVU с радиусом 3 и подавлением ореолов.
-
-<a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
-
-[Порядок в цепочке](#shaders-chain-controls-automatic-order) определяет, где включённый шейдер работает внутри своего этапа обработки.
-
 <a id="shaders-shader-list-and-custom-files"></a>
 
 ## Список шейдеров и свои файлы
@@ -472,4 +472,4 @@
 
 ---
 
-[← Управление цветом](RU-Color-Management.md) · [Источники →](RU-Sources.md)
+[← HDR и отображение цвета](RU-HDR-and-Color-Mapping.md) · [Профили →](RU-Profiles.md)

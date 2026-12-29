@@ -9,9 +9,9 @@
 - [常见场景](#general-examples)
 - [输出](#general-output)
 - [图像分析](#general-image-analysis)
-- [背景与透明度](#general-background-transparency)
 - [显示模式](#general-display-mode)
 - [诊断](#general-diagnostics)
+- [背景与透明度](#general-background-transparency)
 - [外观](#general-themes)
 
 <a id="general-examples"></a>
@@ -69,27 +69,6 @@ Ctrl+J 统计信息和图像分析直接显示在视频上方。
 | <a id="general-image-analysis-statistics-over-top-bar"></a>**统计信息覆盖顶部黑边** | Ctrl+J 可以从画面上方的黑边内、窗口顶部开始显示。默认关闭，此时统计信息从画面内开始。 |
 | <a id="general-image-analysis-statistics-over-bottom-bar"></a><a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**统计信息覆盖底部黑边** | Ctrl+J 可以向下延伸到画面下方的黑边上。默认开启。关闭时统计信息保持在画面内；行数较多时，宽银幕电影上的文字会变小。文字大小自动调整。 |
 
-<a id="general-background-transparency"></a>
-
-## 背景与透明度
-
-| 设置 | 作用 |
-| --- | --- |
-| <a id="general-background-transparency-background-red"></a>**红色背景** | 设定渲染器背景的红色分量，范围为 0 到 1。背景用于未被画面覆盖的输出区域和透明像素。 |
-| <a id="general-background-transparency-background-green"></a>**绿色背景** | 设定渲染器背景的绿色分量，范围为 0 到 1。背景用于未被画面覆盖的输出区域和透明像素。 |
-| <a id="general-background-transparency-background-blue"></a>**蓝色背景** | 设定渲染器背景的蓝色分量，范围为 0 到 1。背景用于未被画面覆盖的输出区域和透明像素。 |
-| <a id="general-background-transparency-background-transparency"></a>**背景透明度** | 设定背景的透明度。0 为不透明，1 为完全透明。 |
-| <a id="general-background-transparency-corner-rounding"></a>**圆角** | 将画面的四角变圆。数值越大，切去的圆角区域越大，露出背景或透明区域。 |
-| <a id="general-background-transparency-skip-target-clearing"></a>**跳过目标清除** | **关闭（默认）** 时会清除视频周围的背景。**开启**时跳过清除，边缘可能残留旧像素。 |
-| <a id="general-background-transparency-blend-against-tiles"></a>**棋盘格混合** | **开启**时在画面的透明部分后面显示棋盘格。**关闭（默认）** 时使用普通背景。 |
-| <a id="general-background-transparency-light-tile-red"></a>**浅色方格：红色** | 设定“棋盘格混合”中浅色方格的红色通道，范围为 0 到 1。 |
-| <a id="general-background-transparency-light-tile-green"></a>**浅色方格：绿色** | 设定“棋盘格混合”中浅色方格的绿色通道，范围为 0 到 1。 |
-| <a id="general-background-transparency-light-tile-blue"></a>**浅色方格：蓝色** | 设定“棋盘格混合”中浅色方格的蓝色通道，范围为 0 到 1。 |
-| <a id="general-background-transparency-dark-tile-red"></a>**深色方格：红色** | 设定“棋盘格混合”中深色方格的红色通道，范围为 0 到 1。 |
-| <a id="general-background-transparency-dark-tile-green"></a>**深色方格：绿色** | 设定“棋盘格混合”中深色方格的绿色通道，范围为 0 到 1。 |
-| <a id="general-background-transparency-dark-tile-blue"></a>**深色方格：蓝色** | 设定“棋盘格混合”中深色方格的蓝色通道，范围为 0 到 1。 |
-| <a id="general-background-transparency-tile-size-pixels"></a>**方格大小 (像素)** | 以输出像素为单位设定棋盘格的大小。数值越小，图案越细；数值越大，方格越大。 |
-
 <a id="general-display-mode"></a>
 
 ## 显示模式
@@ -110,6 +89,27 @@ Ctrl+J 统计信息和图像分析直接显示在视频上方。
 | --- | --- |
 | <a id="general-diagnostics-diagnostic-log"></a>**诊断日志** | **开启**时记录下一次播放器启动以便排查问题，之后自动恢复为关闭。**关闭**时不记录。 |
 | <a id="general-diagnostics-save-report"></a>**保存报告** | 将文本格式的诊断报告保存到桌面，内容包括渲染器设置、系统和播放器信息，以及可用的会话日志。 |
+
+<a id="general-background-transparency"></a>
+
+## 背景与透明度
+
+| 设置 | 作用 |
+| --- | --- |
+| <a id="general-background-transparency-background-red"></a>**红色背景** | 设定渲染器背景的红色分量，范围为 0 到 1。背景用于未被画面覆盖的输出区域和透明像素。 |
+| <a id="general-background-transparency-background-green"></a>**绿色背景** | 设定渲染器背景的绿色分量，范围为 0 到 1。背景用于未被画面覆盖的输出区域和透明像素。 |
+| <a id="general-background-transparency-background-blue"></a>**蓝色背景** | 设定渲染器背景的蓝色分量，范围为 0 到 1。背景用于未被画面覆盖的输出区域和透明像素。 |
+| <a id="general-background-transparency-background-transparency"></a>**背景透明度** | 设定背景的透明度。0 为不透明，1 为完全透明。 |
+| <a id="general-background-transparency-corner-rounding"></a>**圆角** | 将画面的四角变圆。数值越大，切去的圆角区域越大，露出背景或透明区域。 |
+| <a id="general-background-transparency-skip-target-clearing"></a>**跳过目标清除** | **关闭（默认）** 时会清除视频周围的背景。**开启**时跳过清除，边缘可能残留旧像素。 |
+| <a id="general-background-transparency-blend-against-tiles"></a>**棋盘格混合** | **开启**时在画面的透明部分后面显示棋盘格。**关闭（默认）** 时使用普通背景。 |
+| <a id="general-background-transparency-light-tile-red"></a>**浅色方格：红色** | 设定“棋盘格混合”中浅色方格的红色通道，范围为 0 到 1。 |
+| <a id="general-background-transparency-light-tile-green"></a>**浅色方格：绿色** | 设定“棋盘格混合”中浅色方格的绿色通道，范围为 0 到 1。 |
+| <a id="general-background-transparency-light-tile-blue"></a>**浅色方格：蓝色** | 设定“棋盘格混合”中浅色方格的蓝色通道，范围为 0 到 1。 |
+| <a id="general-background-transparency-dark-tile-red"></a>**深色方格：红色** | 设定“棋盘格混合”中深色方格的红色通道，范围为 0 到 1。 |
+| <a id="general-background-transparency-dark-tile-green"></a>**深色方格：绿色** | 设定“棋盘格混合”中深色方格的绿色通道，范围为 0 到 1。 |
+| <a id="general-background-transparency-dark-tile-blue"></a>**深色方格：蓝色** | 设定“棋盘格混合”中深色方格的蓝色通道，范围为 0 到 1。 |
+| <a id="general-background-transparency-tile-size-pixels"></a>**方格大小 (像素)** | 以输出像素为单位设定棋盘格的大小。数值越小，图案越细；数值越大，方格越大。 |
 
 <a id="general-themes"></a>
 

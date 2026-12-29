@@ -43,4 +43,4 @@
 
 ---
 
-[← 黑边与缩放](ZH-Black-Bars-and-Zoom.md) · [HDR 与色彩映射 →](ZH-HDR-and-Color-Mapping.md)
+[← 图像缩放](ZH-Scaling.md) · [色彩管理 →](ZH-Color-Management.md)

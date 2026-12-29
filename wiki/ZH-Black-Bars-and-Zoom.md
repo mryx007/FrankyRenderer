@@ -40,10 +40,10 @@
 | <a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>**垂直画面位置** | 将画面对齐到顶部或底部。启用**保护内嵌字幕**后，黑边中检测到的字幕可以保持可见。 |
 | <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>**检测硬编码黑边** | **开启**时查找视频画面中已编码的黑边。**关闭**时不自动检测黑边。 |
 | <a id="black-bars-zoom-detection-zoom-crop-black-bars"></a>**裁剪黑边** | **开启**时裁剪检测到的黑边。**关闭**时只识别画面区域，不自动裁剪。自动裁剪需要先启用黑边检测。 |
+| <a id="black-bars-zoom-detection-zoom-follow-changing-black-bars"></a><a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**跟随黑边变化** | **开启**时，如果播放过程中黑边再次出现，会重新裁剪，例如 IMAX 电影或过场动画。**关闭（默认）** 时，开头之后不会再把裁剪收紧。 |
 | <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**保护内嵌字幕** | **开启**时可从隐藏的黑边中恢复检测到的内嵌字幕。**关闭**时，隐藏黑边中的字幕不可见。 |
 | <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**缩放模式** | **适应**保留全部有效画面。**填充**会覆盖整个输出区域，可能裁掉部分画面。**仅填充小黑边**仅在裁剪不超过约 5% 时填满屏幕，否则与**适应**相同。画面不会被拉伸变形。 |
 | <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**黑色阈值** | 提高此值可检测深灰色的黑边。过高可能把暗部画面误认为黑边。 |
-| <a id="black-bars-zoom-detection-zoom-follow-changing-black-bars"></a><a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**跟随黑边变化** | **开启**时，如果播放过程中黑边再次出现，会重新裁剪，例如 IMAX 电影或过场动画。**关闭（默认）** 时，开头之后不会再把裁剪收紧。 |
 | <a id="black-bars-zoom-detection-zoom-anamorphic-lens"></a>**变形镜头** | **开启**时，全屏画面会被横向压缩，经过镜头后恢复正常比例。即使裁剪黑边的选项已关闭，黑边也会被裁剪。窗口中的画面保持正常。如果没有这种镜头，请保持**关闭（默认）**。 |
 | <a id="black-bars-zoom-detection-zoom-lens-factor"></a>**镜头系数** | 镜头将画面横向拉宽的倍数。该数值通常可以在镜头的规格中找到，常见值为 1.33。如果银幕上的圆形偏宽，请略微调高；如果偏窄，请调低。 |
 
@@ -57,4 +57,4 @@
 
 ---
 
-[← 图像缩放](ZH-Scaling.md) · [色彩调整 →](ZH-Color-Adjustment.md)
+[← 处理](ZH-Processing.md) · [图像缩放 →](ZH-Scaling.md)

@@ -7,10 +7,10 @@
 **On this page**
 
 - [Everyday examples](#color-management-examples)
+- [Display](#color-management-display)
 - [ICC Profile](#color-management-icc-profile)
 - [3D LUT](#color-management-3d-lut)
 - [HDR 3D LUT](#color-management-hdr-3d-lut)
-- [Display](#color-management-display)
 
 <a id="color-management-examples"></a>
 
@@ -27,6 +27,20 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | The monitor uses gamma 2.2, but movies should look like on a 2.4 display. | [Display Gamma](#color-management-display-display-gamma) **2.20**, [SDR Gamma Processing](#color-management-display-sdr-gamma-processing) **2.40**. | Dark scenes become slightly richer. |
 | HDR movies on an SDR monitor should look richer in a dark room. | [HDR to SDR Gamma Processing](#color-management-display-hdr-to-sdr-gamma-processing) **2.40**, or **Like SDR** to use the SDR value. | The same value as Display Gamma changes nothing. |
 | A movie should play with its own color LUT. | [LUT from Video Folder](#color-management-3d-lut-lut-from-video-folder) **On**, put **Movie.cube** next to **Movie.mkv**. | [Enable 3D LUT](#color-management-3d-lut-enable-3d-lut) must be on. |
+
+<a id="color-management-display"></a>
+
+## Display
+
+**Ctrl+J** shows the source gamma and, when available, the output gamma.
+
+| Setting | What it does |
+| --- | --- |
+| <a id="color-management-display-display-gamut"></a>**Display Gamut** | The colors your display shows. Not available while an ICC profile is used. **BT.709** (default) fits normal monitors and TVs in sRGB mode. **P3-D65 (Display P3)** fits wide-gamut monitors and TVs in their native mode; this keeps colors from looking oversaturated. **BT.2020** only for displays that really cover it. **DCI-P3 (DCI white)** is for cinema projectors; its white looks greenish on a monitor. **SMPTE C** and **EBU / PAL** are for old NTSC and PAL tube displays. |
+| <a id="color-management-display-display-gamma"></a>**Display Gamma** | Describes how the display decodes the SDR signal. The menu includes Auto, gamma values from 1.80 to 2.80 and BT.1886. |
+| <a id="color-management-display-display-contrast"></a>**Display Contrast** | Supplies the display contrast ratio used by the BT.1886 calibration curve. The black level affects the shape of that curve. |
+| <a id="color-management-display-sdr-gamma-processing"></a>**SDR Gamma Processing** | Optionally gives SDR material a chosen gamma appearance on the calibrated display. Off retains the ordinary SDR processing route. |
+| <a id="color-management-display-hdr-to-sdr-gamma-processing"></a>**HDR to SDR Gamma Processing** | The same for HDR shown on an SDR display: the tone mapped picture looks like the chosen gamma. **Off** leaves it as tone mapped, **Like SDR** follows SDR Gamma Processing. |
 
 <a id="color-management-icc-profile"></a>
 
@@ -50,8 +64,8 @@ A 3D LUT maps input colors to new colors. With **LUT from Video Folder**, a file
 | --- | --- |
 | <a id="color-management-3d-lut-lut-file"></a>**LUT File** | Selects an external three-dimensional .cube lookup table. A 3D LUT maps combinations of red, green and blue to new combinations, for calibration or an intentional look. |
 | <a id="color-management-3d-lut-enable-3d-lut"></a>**Enable 3D LUT** | **On** applies the 3D LUT at the stage selected by LUT Type. **Off** bypasses the 3D LUT. |
-| <a id="color-management-3d-lut-lut-type"></a>**LUT Type** | Determines where and in which RGB representation a manually typed LUT is applied. Default (SDR Calibration) keeps FrankyRenderer’s normal output-calibration slot. |
 | <a id="color-management-3d-lut-lut-from-video-folder"></a>**LUT from Video Folder** | **On** looks for a matching .cube file beside the video, then for a single .cube file in the folder. **Off**, or no clear match, uses the chosen LUT file. **Enable 3D LUT** must be on. |
+| <a id="color-management-3d-lut-lut-type"></a>**LUT Type** | Determines where and in which RGB representation a manually typed LUT is applied. Default (SDR Calibration) keeps FrankyRenderer’s normal output-calibration slot. |
 
 <a id="color-management-hdr-3d-lut"></a>
 
@@ -64,20 +78,6 @@ FrankyRenderer uses this LUT when it outputs HDR, for example to calibrate an HD
 | <a id="color-management-hdr-3d-lut-hdr-lut-file"></a>**HDR LUT File** | Selects a .cube 3D LUT for HDR output. It must be made for a PQ BT.2020 signal; a LUT for SDR does not fit here. |
 | <a id="color-management-hdr-3d-lut-enable-hdr-3d-lut"></a>**Enable HDR 3D LUT** | For Windows HDR output: **On** applies the HDR LUT to the final PQ BT.2020 signal. It has no effect on SDR output. For SDR, use the [3D LUT](#color-management-3d-lut) above. |
 
-<a id="color-management-display"></a>
-
-## Display
-
-**Ctrl+J** shows the source gamma and, when available, the output gamma.
-
-| Setting | What it does |
-| --- | --- |
-| <a id="color-management-display-display-gamut"></a>**Display Gamut** | The colors your display shows. Not available while an ICC profile is used. **BT.709** (default) fits normal monitors and TVs in sRGB mode. **P3-D65 (Display P3)** fits wide-gamut monitors and TVs in their native mode; this keeps colors from looking oversaturated. **BT.2020** only for displays that really cover it. **DCI-P3 (DCI white)** is for cinema projectors; its white looks greenish on a monitor. **SMPTE C** and **EBU / PAL** are for old NTSC and PAL tube displays. |
-| <a id="color-management-display-display-gamma"></a>**Display Gamma** | Describes how the display decodes the SDR signal. The menu includes Auto, gamma values from 1.80 to 2.80 and BT.1886. |
-| <a id="color-management-display-display-contrast"></a>**Display Contrast** | Supplies the display contrast ratio used by the BT.1886 calibration curve. The black level affects the shape of that curve. |
-| <a id="color-management-display-sdr-gamma-processing"></a>**SDR Gamma Processing** | Optionally gives SDR material a chosen gamma appearance on the calibrated display. Off retains the ordinary SDR processing route. |
-| <a id="color-management-display-hdr-to-sdr-gamma-processing"></a>**HDR to SDR Gamma Processing** | The same for HDR shown on an SDR display: the tone mapped picture looks like the chosen gamma. **Off** leaves it as tone mapped, **Like SDR** follows SDR Gamma Processing. |
-
 ---
 
-[← HDR & Color Mapping](HDR-and-Color-Mapping.md) · [Shaders →](Shaders.md)
+[← Color Adjustment](Color-Adjustment.md) · [HDR & Color Mapping →](HDR-and-Color-Mapping.md)

@@ -7,14 +7,20 @@ Filters for image size, color edges and motion.
 **On this page**
 
 - [What do I use when?](#scaling-filters)
-- [Upscaling (Image Upscaler)](#scaling-filters-image-upscaler)
-- [Downscaling (Image Downscaler)](#scaling-filters-image-downscaler)
-- [Enlarging color (Plane Upscaler)](#scaling-filters-plane-upscaler-chroma-alpha)
-- [Shrinking color (Plane Downscaler)](#scaling-filters-plane-downscaler-chroma-alpha)
-- [Motion (Frame Mixer)](#scaling-filters-frame-mixer)
-- [Other settings](#scaling-other-settings)
 - [RTX Video Super Resolution](#scaling-rtx-video-super-resolution)
-- [For advanced users: build your own filter](#custom-filters)
+- [Image Upscaler (picture gets bigger)](#scaling-filters-image-upscaler)
+- [Image Downscaler (picture gets smaller)](#scaling-filters-image-downscaler)
+- [Downscale in Linear Light](#scaling-filters-downscale-in-linear-light)
+- [Plane Upscaler (enlarging color)](#scaling-filters-plane-upscaler-chroma-alpha)
+- [Plane Downscaler (shrinking color)](#scaling-filters-plane-downscaler-chroma-alpha)
+- [Global Anti-Ringing](#scaling-filters-global-anti-ringing)
+- [Enable Smooth Motion](#scaling-filters-enable-smooth-motion)
+- [Frame Mixer (motion)](#scaling-filters-frame-mixer)
+- [Present in Advance](#scaling-filters-present-in-advance)
+- [Oversample Threshold](#scaling-filters-oversample-threshold)
+- [Skip Downscale Anti-Aliasing](#scaling-filters-skip-downscale-anti-aliasing)
+- [Preserve Frame Mixer Cache](#scaling-filters-preserve-frame-mixer-cache)
+- [Custom Filters (for advanced users)](#custom-filters)
 
 ---
 
@@ -26,16 +32,25 @@ Filters for image size, color edges and motion.
 
 | You are watching | What happens | Use this |
 | --- | --- | --- |
-| A 1080p movie on a 4K TV | The picture gets bigger: [Upscaling](#scaling-filters-image-upscaler) | **ewa_lanczos** |
-| A 4K movie on a 1080p monitor | The picture gets smaller: [Downscaling](#scaling-filters-image-downscaler) | **mitchell** |
-| Almost any movie | Color is enlarged: [Color](#scaling-filters-plane-upscaler-chroma-alpha) | **ewa_lanczos** |
-| A movie that judders during pans | Frames are blended: [Motion](#scaling-filters-frame-mixer) | Smooth Motion **On**, **oversample** |
+| A 1080p movie on a 4K TV | The picture gets bigger: [Image Upscaler](#scaling-filters-image-upscaler) | **ewa_lanczos** |
+| A 4K movie on a 1080p monitor | The picture gets smaller: [Image Downscaler](#scaling-filters-image-downscaler) | **mitchell** |
+| Almost any movie | Color is enlarged: [Plane Upscaler](#scaling-filters-plane-upscaler-chroma-alpha) | **ewa_lanczos** |
+| A movie that judders during pans | Frames are blended: [Frame Mixer](#scaling-filters-frame-mixer) | Smooth Motion **On**, **oversample** |
 
 Not sure? Press **Ctrl+J** while the video plays. The **Image** row shows **Upscaler** or **Downscaler**. With **native size**, neither is needed.
 
+The settings below are in the same order as in the menu.
+
+<a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>
+<a id="scaling-rtx-video-super-resolution"></a>
+
+## RTX Video Super Resolution
+
+**On** requests AI upscaling from the NVIDIA driver when enlarging video. Super Resolution must also be enabled in the NVIDIA app. **Off** uses the normal scaling filter.
+
 <a id="scaling-filters-image-upscaler"></a>
 
-## Upscaling (Image Upscaler)
+## Image Upscaler (picture gets bigger)
 
 **Setting:** Image Upscaler. It works when the picture gets **bigger**, for example a 1080p movie in fullscreen on a 4K TV.
 
@@ -59,7 +74,7 @@ Not sure? Press **Ctrl+J** while the video plays. The **Image** row shows **Upsc
 
 <a id="scaling-filters-image-downscaler"></a>
 
-## Downscaling (Image Downscaler)
+## Image Downscaler (picture gets smaller)
 
 **Setting:** Image Downscaler. It works when the picture gets **smaller**, for example a 4K movie on a 1080p monitor or any movie in a small window.
 
@@ -77,9 +92,15 @@ Not sure? Press **Ctrl+J** while the video plays. The **Image** row shows **Upsc
 | **gaussian** | The whole picture looks slightly blurred | Hardly ever. mitchell is almost always better | low |
 | **ewa_lanczos** and other ewa filters | Crisp like lanczos. You will hardly notice the extra work in the picture | Trying it out on a fast graphics card. Otherwise use mitchell | high |
 
+<a id="scaling-filters-downscale-in-linear-light"></a>
+
+## Downscale in Linear Light
+
+**On (default)** keeps fine bright details when the picture gets smaller, such as stars or small lights at night. **Off** gives fewer halos at hard edges, but these details get darker.
+
 <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>
 
-## Enlarging color (Plane Upscaler)
+## Plane Upscaler (enlarging color)
 
 **Setting:** Plane Upscaler (Chroma / Alpha). **Chroma** means color. A video stores brightness and color separately, as two planes. Most videos store color at a lower resolution than brightness. This filter enlarges it. You notice it most at the edges of red or blue lettering, and even there the difference is small.
 
@@ -96,15 +117,27 @@ If Ctrl+J shows **skipped (done by shader)** in the **Chroma** row, a shader doe
 
 <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>
 
-## Shrinking color (Plane Downscaler)
+## Plane Downscaler (shrinking color)
 
 **Setting:** Plane Downscaler (Chroma / Alpha). It only works when color has to be made smaller.
 
 **Leave it on auto.** Ordinary movies almost never need it.
 
+<a id="scaling-filters-global-anti-ringing"></a>
+
+## Global Anti-Ringing
+
+Reduces overshoot caused by reconstruction filters. Overshoot can look like a bright outline beside a dark edge, or a dark outline beside a bright one.
+
+<a id="scaling-filters-enable-smooth-motion"></a>
+
+## Enable Smooth Motion
+
+**On** blends neighboring frames to reduce judder from a frame-rate mismatch. Moving edges can show double contours. **Off** presents unmixed frames.
+
 <a id="scaling-filters-frame-mixer"></a>
 
-## Motion (Frame Mixer)
+## Frame Mixer (motion)
 
 **Setting:** Frame Mixer. It only works with **Enable Smooth Motion** set to **On**. It helps when a 24 fps movie judders on a 60 Hz TV.
 
@@ -117,30 +150,33 @@ If Ctrl+J shows **skipped (done by shader)** in the **Chroma** row, a shader doe
 | **cubic**, **mitchell_clamp** | Motion looks very soft and flowing, and moving faces lose sharpness | Slow landscape shots. Not for action movies |
 | **none** | Every picture stays sharp, nothing looks double. Long pans judder slightly | An action movie or sports, when double edges bother you |
 
-<a id="scaling-other-settings"></a>
+<a id="scaling-filters-present-in-advance"></a>
 
-## Other settings
+## Present in Advance
 
-| Setting | What it does |
-| --- | --- |
-| <a id="scaling-filters-global-anti-ringing"></a>**Global Anti-Ringing** | Reduces overshoot caused by reconstruction filters. Overshoot can look like a bright outline beside a dark edge, or a dark outline beside a bright one. |
-| <a id="scaling-filters-enable-smooth-motion"></a>**Enable Smooth Motion** | **On** blends neighboring frames to reduce judder from a frame-rate mismatch. Moving edges can show double contours. **Off** presents unmixed frames. |
-| <a id="scaling-filters-skip-downscale-anti-aliasing"></a>**Skip Downscale Anti-Aliasing** | **Off (default)** keeps anti-aliasing enabled when shrinking the picture. **On** skips it to save GPU time. Fine lines and patterns can then shimmer or show jagged edges. |
-| <a id="scaling-filters-preserve-frame-mixer-cache"></a>**Preserve Frame Mixer Cache** | **Off (default)** recalculates mixed frames after size or setting changes. **On** briefly reuses old frames. Resizing can look smoother with a short drop in sharpness. |
-| <a id="scaling-filters-present-in-advance"></a>**Present in Advance** | How many display refreshes ahead pictures are handed to the display. **Automatic** is recommended: it starts low and adds more only after late pictures. **1 Refresh** gives the lowest delay, but every render peak can drop a picture. **2–4 Refreshes** absorb larger peaks, for example with expensive shaders, and add delay. |
-| <a id="scaling-filters-oversample-threshold"></a>**Oversample Threshold** | Avoids blending a second source picture when it contributes only a small share of one display refresh. A value of 0 retains all contributions; larger values can reduce double contours at the cost of a less exact blend. |
+How many display refreshes ahead pictures are handed to the display. **Automatic** is recommended: it starts low and adds more only after late pictures. **1 Refresh** gives the lowest delay, but every render peak can drop a picture. **2–4 Refreshes** absorb larger peaks, for example with expensive shaders, and add delay.
 
-<a id="scaling-rtx-video-super-resolution"></a>
+<a id="scaling-filters-oversample-threshold"></a>
 
-## RTX Video Super Resolution
+## Oversample Threshold
 
-| Setting | What it does |
-| --- | --- |
-| <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>**RTX Video Super Resolution** | **On** requests AI upscaling from the NVIDIA driver when enlarging video. Super Resolution must also be enabled in the NVIDIA app. **Off** uses the normal scaling filter. |
+Avoids blending a second source picture when it contributes only a small share of one display refresh. A value of 0 retains all contributions; larger values can reduce double contours at the cost of a less exact blend.
+
+<a id="scaling-filters-skip-downscale-anti-aliasing"></a>
+
+## Skip Downscale Anti-Aliasing
+
+**Off (default)** keeps anti-aliasing enabled when shrinking the picture. **On** skips it to save GPU time. Fine lines and patterns can then shimmer or show jagged edges.
+
+<a id="scaling-filters-preserve-frame-mixer-cache"></a>
+
+## Preserve Frame Mixer Cache
+
+**Off (default)** recalculates mixed frames after size or setting changes. **On** briefly reuses old frames. Resizing can look smoother with a short drop in sharpness.
 
 <a id="custom-filters"></a>
 
-## For advanced users: build your own filter
+## Custom Filters (for advanced users)
 
 You do not need this for normal viewing.
 
@@ -280,4 +316,4 @@ You do not need this for normal viewing.
 
 ---
 
-[← Processing](Processing.md) · [Black Bars / Zoom →](Black-Bars-and-Zoom.md)
+[← Black Bars / Zoom](Black-Bars-and-Zoom.md) · [Color Adjustment →](Color-Adjustment.md)
