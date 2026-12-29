@@ -85,7 +85,7 @@ HDR shown without conversion looks pale and gray (left). With tone mapping it lo
 
 How strongly each function darkens. The higher the curve, the brighter the picture. **Clip** cuts everything off above 203 nits.
 
-The pictures show a room and a sunset. **Spline** is always on the left, the function of the row on the right. Under **Spline** you see **Clip** on the left. The small graphic shows the shape of the curve. **Auto** usually looks like **Spline**.
+The pictures show a room and a sunset. **Spline** is always on the left, the described function on the right. Under **Spline** you see **Clip** on the left. The small graphic shows the shape of the curve. **Auto** usually looks like **Spline**.
 
 | Function | When to use it and what changes |
 | --- | --- |
@@ -123,7 +123,7 @@ The pictures show a room and a sunset. **Spline** is always on the left, the fun
 
 **Start with Default (libplacebo)**, which uses Perceptual. Gamut mapping only matters when the source has more colors than the display, for example BT.2020 HDR on a normal monitor.
 
-The pictures show neon signs and flowers with very strong colors. **Perceptual** is always on the left, the function of the row on the right. Under **Perceptual** you see **Clip** on the left. Watch the signs and the flowers. Face and wall have normal colors and should barely change.
+The pictures show neon signs and flowers with very strong colors. **Perceptual** is always on the left, the described function on the right. Under **Perceptual** you see **Clip** on the left. Watch the signs and the flowers. Face and wall have normal colors and should barely change.
 
 | Function | When to use it and what changes |
 | --- | --- |

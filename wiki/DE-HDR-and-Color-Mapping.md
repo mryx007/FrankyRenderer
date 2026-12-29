@@ -85,7 +85,7 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 
 So stark dunkelt jede Funktion ab. Je höher die Kurve, desto heller das Bild. **Clip** (Abschneiden) kappt alles über 203 Nits.
 
-Die Bilder zeigen ein Zimmer und einen Sonnenuntergang. Links steht immer **Spline**, rechts die Funktion der Zeile. Unter **Spline** steht links **Clip** (Abschneiden). Die kleine Grafik zeigt die Form der Kurve. **Automatisch** sieht meist aus wie **Spline**.
+Die Bilder zeigen ein Zimmer und einen Sonnenuntergang. Links steht immer **Spline**, rechts die jeweilige Funktion. Unter **Spline** steht links **Clip** (Abschneiden). Die kleine Grafik zeigt die Form der Kurve. **Automatisch** sieht meist aus wie **Spline**.
 
 | Funktion | Wann sie hilft und was sich ändert |
 | --- | --- |
@@ -123,7 +123,7 @@ Die Bilder zeigen ein Zimmer und einen Sonnenuntergang. Links steht immer **Spli
 
 **Kurz gesagt:** Lass **Standard (libplacebo)** eingestellt, das nutzt Wahrnehmungsorientiert. Gamut Mapping zählt nur, wenn die Quelle mehr Farben hat als der Bildschirm, etwa BT.2020-HDR auf einem normalen Monitor.
 
-Die Bilder zeigen Leuchtschrift und Blumen mit sehr kräftigen Farben. Links steht immer **Perceptual** (Wahrnehmungsorientiert), rechts die Funktion der Zeile. Unter **Wahrnehmungsorientiert** steht links **Clip** (Abschneiden). Achte auf Schrift und Blumen. Gesicht und Wand haben normale Farben und sollten sich kaum ändern.
+Die Bilder zeigen Leuchtschrift und Blumen mit sehr kräftigen Farben. Links steht immer **Perceptual** (Wahrnehmungsorientiert), rechts die jeweilige Funktion. Unter **Wahrnehmungsorientiert** steht links **Clip** (Abschneiden). Achte auf Schrift und Blumen. Gesicht und Wand haben normale Farben und sollten sich kaum ändern.
 
 | Funktion | Wann und was sich ändert |
 | --- | --- |

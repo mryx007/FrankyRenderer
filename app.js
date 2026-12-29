@@ -221,6 +221,36 @@ function convertHome(doc, page) {
   doc.prepend(hero);
 }
 
+// A table with pictures becomes a list: name, text and picture below each other.
+// A fourth column is short and stands beside the name.
+function pictureList(table) {
+  const labels = [...table.tHead.rows[0].cells].map(cell => cell.textContent.trim());
+  const list = element('div', '', 'entries');
+  for (const row of table.tBodies[0].rows) {
+    if (row.classList.contains('picture-row')) {
+      list.lastElementChild.append(...row.cells[0].childNodes);
+      continue;
+    }
+    const [name, text, use, load] = row.cells;
+    const entry = element('section', '', 'entry');
+    const head = element('div', '', 'entry-head');
+    const title = element('h4');
+    title.append(...name.childNodes);
+    head.append(title);
+    if (load?.textContent) head.append(element('span', `${labels[3]}: ${load.textContent}`, 'entry-note'));
+    const copy = element('p');
+    copy.append(...text.childNodes);
+    entry.append(head, copy);
+    if (use?.textContent) {
+      const line = element('p', '', 'entry-use');
+      line.append(element('span', `${labels[2]}: `), ...use.childNodes);
+      entry.append(line);
+    }
+    list.append(entry);
+  }
+  return list;
+}
+
 function renderChapter(page, source) {
   const doc = document.createElement('template');
   doc.innerHTML = renderMarkdown(source);
@@ -236,6 +266,10 @@ function renderChapter(page, source) {
   else doc.content.prepend(element('h1', page.title));
 
   for (const table of doc.content.querySelectorAll('table')) {
+    if (table.querySelector('.picture-row')) {
+      table.replaceWith(pictureList(table));
+      continue;
+    }
     const wrapper = element('div', '', 'table-wrap');
     if (['Einstellung', 'Setting', '设置', 'Настройка'].includes(table.tHead?.rows[0]?.cells[0]?.textContent.trim())) {
       table.classList.add('settings-table');

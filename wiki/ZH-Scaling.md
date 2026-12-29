@@ -74,35 +74,35 @@
 
 **使用 ewa_lanczos。** 显卡较弱时使用 **lanczos** ，很弱时使用 **bilinear** 。
 
-图片展示放大两倍的树枝和文字，右侧为该行的滤镜。 **nearest** 和 **oversample** 使用像素画。
+图片展示放大两倍的树枝和文字，右侧为对应的滤镜。 **nearest** 和 **oversample** 使用像素画。
 
 | 滤镜 | 看到的效果 | 例如适合 | GPU 负载 |
 | --- | --- | --- | --- |
-| **ewa_lanczos**（推荐） | 一根根头发和睫毛都很清晰，倾斜的屋檐或电线平滑，没有小台阶 | 在 4K 电视上看 1080p 蓝光或 Netflix 剧集 | 高 |
+| **ewa_lanczos**（推荐） | 一根根头发和睫毛都很清晰，倾斜的屋檐或电线平滑，没有小台阶。 | 在 4K 电视上看 1080p 蓝光或 Netflix 剧集 | 高 |
 | ![ewa_lanczos 对比](images/up-ewa-lanczos-719x174.webp) | | | |
-| **ewa_lanczossharp** | 胡须、针织衫和毛孔比 ewa_lanczos 更突出，但胶片颗粒和压缩色块也更明显 | 觉得画面略软的干净 1080p 蓝光 | 高 |
+| **ewa_lanczossharp** | 胡须、针织衫和毛孔比 ewa_lanczos 更突出，但胶片颗粒和压缩色块也更明显。 | 觉得画面略软的干净 1080p 蓝光 | 高 |
 | ![ewa_lanczossharp 对比](images/up-ewa-lanczossharp-719x174.webp) | | | |
-| **ewa_lanczos4sharpest** | 小字和细发达到最清晰。明亮天空前的深色树枝可能出现细细的亮边 | 在大尺寸 4K 电视上近距离看高质量 1080p 视频，且显卡性能强 | 很高 |
+| **ewa_lanczos4sharpest** | 小字和细发达到最清晰。明亮天空前的深色树枝可能出现细细的亮边。 | 在大尺寸 4K 电视上近距离看高质量 1080p 视频，且显卡性能强 | 很高 |
 | ![ewa_lanczos4sharpest 对比](images/up-ewa-lanczos4sharpest-719x174.webp) | | | |
-| **lanczos**（即 **auto** ） | 与 ewa_lanczos 差不多清晰。斜线略显粗糙，白色文字周围可能有淡淡的阴影 | 用 ewa_lanczos 会卡顿时，在笔记本或较旧显卡上看 1080p 电影 | 中 |
+| **lanczos**（即 **auto** ） | 与 ewa_lanczos 差不多清晰。斜线略显粗糙，白色文字周围可能有淡淡的阴影。 | 用 ewa_lanczos 会卡顿时，在笔记本或较旧显卡上看 1080p 电影 | 中 |
 | ![lanczos 对比](images/up-lanczos-719x174.webp) | | | |
-| **spline36** | 只有暂停并仔细看头发或草地等处，才能看出与 lanczos 的差别 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
+| **spline36** | 只有暂停并仔细看头发或草地等处，才能看出与 lanczos 的差别。 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
 | ![spline36 对比](images/up-spline36-719x174.webp) | | | |
-| **spline64** | 只有暂停并仔细看头发或草地等处，才能看出与 lanczos 的差别 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
+| **spline64** | 只有暂停并仔细看头发或草地等处，才能看出与 lanczos 的差别。 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
 | ![spline64 对比](images/up-spline64-719x174.webp) | | | |
-| **lanczos4** | 只有暂停并仔细看头发或草地等处，才能看出与 lanczos 的差别 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
+| **lanczos4** | 只有暂停并仔细看头发或草地等处，才能看出与 lanczos 的差别。 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
 | ![lanczos4 对比](images/up-lanczos4-719x174.webp) | | | |
-| **catmull_rom** | 人脸和衣物自然，细发比 lanczos 稍欠锐利 | 觉得 lanczos 太硬时的 720p 剧集 | 中 |
+| **catmull_rom** | 人脸和衣物自然，细发比 lanczos 稍欠锐利。 | 觉得 lanczos 太硬时的 720p 剧集 | 中 |
 | ![catmull_rom 对比](images/up-catmull-rom-719x174.webp) | | | |
-| **bicubic** | 所有滤镜中最软的。头发和文字比 **bilinear** 更模糊，颗粒和色块则明显减弱 | 噪点或色块很多的老视频，且噪点比模糊更让人在意时 | 低 |
+| **bicubic** | 所有滤镜中最软的。头发和文字比 **bilinear** 更模糊，颗粒和色块则明显减弱。 | 噪点或色块很多的老视频，且噪点比模糊更让人在意时 | 低 |
 | ![bicubic 对比](images/up-bicubic-719x174.webp) | | | |
-| **bilinear** | 头发和路牌等小字略显柔和 | 其他滤镜都卡顿的旧办公笔记本 | 很低 |
+| **bilinear** | 头发和路牌等小字略显柔和。 | 其他滤镜都卡顿的旧办公笔记本 | 很低 |
 | ![bilinear 对比](images/up-bilinear-719x174.webp) | | | |
-| **gaussian** | 整个画面像隔着薄雾。色块几乎消失，但细节也消失了 | 色块很多的老旧网络视频，且色块比模糊更让人在意时 | 低 |
+| **gaussian** | 整个画面像隔着薄雾。色块几乎消失，但细节也消失了。 | 色块很多的老旧网络视频，且色块比模糊更让人在意时 | 低 |
 | ![gaussian 对比](images/up-gaussian-719x174.webp) | | | |
-| **nearest** | 每个像素都变成可见的方块，圆形边缘像楼梯一样 | Game Boy 或超级任天堂游戏的录像。不适合电影 | 很低 |
+| **nearest** | 每个像素都变成可见的方块，圆形边缘像楼梯一样。 | Game Boy 或超级任天堂游戏的录像。不适合电影 | 很低 |
 | ![nearest 对比](images/up-nearest-715x183.webp) | | | |
-| **oversample** | 与 nearest 类似，但即使画面与屏幕不成整数倍，所有方块看起来也一样大 | 用 nearest 全屏播放复古游戏录像时，有些像素显得更宽的情况 | 很低 |
+| **oversample** | 与 nearest 类似，但即使画面与屏幕不成整数倍，所有方块看起来也一样大。 | 用 nearest 全屏播放复古游戏录像时，有些像素显得更宽的情况 | 很低 |
 | ![oversample 对比](images/up-oversample-715x183.webp) | | | |
 
 **none** 表示不使用滤镜，由显卡简单缩放。 **custom** 是您自己的滤镜，见[下文](#custom-filters)。
@@ -115,33 +115,33 @@
 
 **使用 mitchell。** 想要更锐利则使用 **lanczos** 。
 
-图片展示从 4K 缩小的树枝和文字，右侧为该行的滤镜。
+图片展示从 4K 缩小的树枝和文字，右侧为对应的滤镜。
 
 | 滤镜 | 看到的效果 | 例如适合 | GPU 负载 |
 | --- | --- | --- | --- |
-| **mitchell**（推荐） | 镜头移动时，栅栏、条纹衬衫或屋瓦保持稳定，人脸自然 | 在 1080p 或 1440p 显示器上看 4K 电影 | 中 |
+| **mitchell**（推荐） | 镜头移动时，栅栏、条纹衬衫或屋瓦保持稳定，人脸自然。 | 在 1080p 或 1440p 显示器上看 4K 电影 | 中 |
 | ![mitchell 对比](images/down-mitchell-719x174.webp) | | | |
-| **lanczos** | 文字和头发比 mitchell 更锐利，但镜头移动时栅栏或条纹衬衫可能闪烁 | 人脸特写较多的 4K 电影或谈话节目 | 中 |
+| **lanczos** | 文字和头发比 mitchell 更锐利，但镜头移动时栅栏或条纹衬衫可能闪烁。 | 人脸特写较多的 4K 电影或谈话节目 | 中 |
 | ![lanczos 对比](images/down-lanczos-719x174.webp) | | | |
-| **catmull_rom** | 头发比 mitchell 更锐利，栅栏比 lanczos 更稳定 | 觉得 mitchell 太软、lanczos 太躁动时的 4K 电影 | 中 |
+| **catmull_rom** | 头发比 mitchell 更锐利，栅栏比 lanczos 更稳定。 | 觉得 mitchell 太软、lanczos 太躁动时的 4K 电影 | 中 |
 | ![catmull_rom 对比](images/down-catmull-rom-719x174.webp) | | | |
-| **spline36** | 不暂停几乎看不出与 lanczos 的差别 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
+| **spline36** | 不暂停几乎看不出与 lanczos 的差别。 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
 | ![spline36 对比](images/down-spline36-719x174.webp) | | | |
-| **spline64** | 不暂停几乎看不出与 lanczos 的差别 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
+| **spline64** | 不暂停几乎看不出与 lanczos 的差别。 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
 | ![spline64 对比](images/down-spline64-719x174.webp) | | | |
-| **lanczos4** | 不暂停几乎看不出与 lanczos 的差别 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
+| **lanczos4** | 不暂停几乎看不出与 lanczos 的差别。 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
 | ![lanczos4 对比](images/down-lanczos4-719x174.webp) | | | |
-| **hermite**（即 **auto** ） | 与 mitchell 非常相似：稳定，文字周围没有亮边 | 在笔记本上看 4K 电影。无需设置，auto 已经使用它 | 低 |
+| **hermite**（即 **auto** ） | 与 mitchell 非常相似：稳定，文字周围没有亮边。 | 在笔记本上看 4K 电影。无需设置，auto 已经使用它 | 低 |
 | ![hermite 对比](images/down-hermite-719x174.webp) | | | |
-| **bicubic** | 细发和小字变得模糊，但几乎没有闪烁。两者中 **bicubic** 更软 | 工作时在小窗口中播放 4K 视频，或较弱的笔记本 | 低 |
+| **bicubic** | 细发和小字变得模糊，但几乎没有闪烁。两者中 **bicubic** 更软。 | 工作时在小窗口中播放 4K 视频，或较弱的笔记本 | 低 |
 | ![bicubic 对比](images/down-bicubic-719x174.webp) | | | |
-| **bilinear** | 细发和小字变得模糊，但几乎没有闪烁。两者中 **bicubic** 更软 | 工作时在小窗口中播放 4K 视频，或较弱的笔记本 | 低 |
+| **bilinear** | 细发和小字变得模糊，但几乎没有闪烁。两者中 **bicubic** 更软。 | 工作时在小窗口中播放 4K 视频，或较弱的笔记本 | 低 |
 | ![bilinear 对比](images/down-bilinear-719x174.webp) | | | |
-| **box** | 细线可能粗细不一，例如栏杆 | 画面正好缩小一半时，例如在 1080p 显示器上看 4K，且显卡很弱 | 很低 |
+| **box** | 细线可能粗细不一，例如栏杆。 | 画面正好缩小一半时，例如在 1080p 显示器上看 4K，且显卡很弱 | 很低 |
 | ![box 对比](images/down-box-719x174.webp) | | | |
-| **gaussian** | 整个画面略显模糊 | 几乎用不到，mitchell 基本上总是更好 | 低 |
+| **gaussian** | 整个画面略显模糊。 | 几乎用不到，mitchell 基本上总是更好 | 低 |
 | ![gaussian 对比](images/down-gaussian-719x174.webp) | | | |
-| **ewa_lanczos** 及其他 ewa 滤镜 | 像 lanczos 一样锐利，但画面上几乎看不出多花的开销 | 在高性能显卡上尝试，否则使用 mitchell | 高 |
+| **ewa_lanczos** 及其他 ewa 滤镜 | 像 lanczos 一样锐利，但画面上几乎看不出多花的开销。 | 在高性能显卡上尝试，否则使用 mitchell | 高 |
 | ![ewa_lanczos 对比](images/down-ewa-lanczos-719x174.webp) | | | |
 
 <a id="scaling-filters-downscale-in-linear-light"></a>
@@ -182,15 +182,15 @@
 
 大多数视频是 **4:2:0** ：四个像素共用一种颜色。平面放大器会计算缺失的颜色。
 
-各行下方的图片展示红色文字，右侧为该行的滤镜。普通滤镜之间差别很小。
+图片展示红色文字，右侧为对应的滤镜。普通滤镜之间差别很小。
 
 | 滤镜 | 看到的效果 | 例如适合 | GPU 负载 |
 | --- | --- | --- | --- |
-| **ewa_lanczos**（推荐） | 红色霓虹灯招牌或红色球衣边缘干净，颜色不会渗入背景 | 电影、剧集和动画 | 高 |
+| **ewa_lanczos**（推荐） | 红色霓虹灯招牌或红色球衣边缘干净，颜色不会渗入背景。 | 电影、剧集和动画 | 高 |
 | ![ewa_lanczos 对比](images/plane-ewa-lanczos-719x200.webp) | | | |
-| **lanczos** | 不暂停几乎看不出与 ewa_lanczos 的差别 | 已经忙于其他滤镜或着色器的显卡 | 中 |
+| **lanczos** | 不暂停几乎看不出与 ewa_lanczos 的差别。 | 已经忙于其他滤镜或着色器的显卡 | 中 |
 | ![lanczos 对比](images/plane-lanczos-719x200.webp) | | | |
-| **bilinear** | 黑底红字的边缘略显褪色，人脸看起来没有区别 | 笔记本，或播放卡顿时 | 很低 |
+| **bilinear** | 黑底红字的边缘略显褪色，人脸看起来没有区别。 | 笔记本，或播放卡顿时 | 很低 |
 | ![bilinear 对比](images/plane-bilinear-719x200.webp) | | | |
 | **auto** | “放大”中选择的滤镜也用于颜色 | 只想设置一个滤镜的人 |  |
 
