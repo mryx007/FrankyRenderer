@@ -9,8 +9,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' https:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>FrankyRenderer Wiki</title>
-  <link rel="stylesheet" href="style.css?v=13">
-  <script type="module" src="app.js?v=16"></script>
+  <link rel="stylesheet" href="style.css?v=14">
+  <script src="theme.js?v=1"></script>
+  <script type="module" src="app.js?v=17"></script>
 </head>
 <body>
   <a id="skip" class="skip" href="#article">Zum Inhalt</a>
@@ -35,6 +36,10 @@
           <a id="lang-zh" href="?lang=zh" lang="zh-Hans" aria-label="中文" data-route>中文</a>
           <a id="lang-ru" href="?lang=ru" lang="ru" aria-label="Русский" data-route>RU</a>
         </div>
+        <button id="theme" class="theme icon-button" type="button">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></svg>
+        </button>
       </div>
     </div>
   </header>

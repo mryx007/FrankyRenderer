@@ -3,7 +3,7 @@ import { renderMarkdown, resolveWikiLink } from './markdown.js?v=11';
 
 const translations = {
   de: {
-    name: 'Deutsch', tag: 'de',
+    name: 'Deutsch', tag: 'de', darkTheme: 'Dunkles Design', lightTheme: 'Helles Design',
     home: 'Startseite', chapters: 'Kapitel', sections: 'Auf dieser Seite', menu: 'Kapitel öffnen',
     skip: 'Zum Inhalt', language: 'Sprache', search: 'Wiki durchsuchen', submit: 'Suchen',
     searchResults: 'Suchergebnisse', returnToChapter: 'Zurück zum Kapitel',
@@ -17,7 +17,7 @@ const translations = {
     count: (shown, total) => shown < total ? `${shown} von ${total} Treffern` : `${total} Treffer`,
   },
   en: {
-    name: 'English', tag: 'en',
+    name: 'English', tag: 'en', darkTheme: 'Dark theme', lightTheme: 'Light theme',
     home: 'Home', chapters: 'Chapters', sections: 'On this page', menu: 'Open chapters',
     skip: 'Skip to content', language: 'Language', search: 'Search the wiki', submit: 'Search',
     searchResults: 'Search results', returnToChapter: 'Back to chapter',
@@ -31,7 +31,7 @@ const translations = {
     count: (shown, total) => shown < total ? `${shown} of ${total} results` : `${total} ${total === 1 ? 'result' : 'results'}`,
   },
   zh: {
-    name: '中文', tag: 'zh-Hans',
+    name: '中文', tag: 'zh-Hans', darkTheme: '深色主题', lightTheme: '浅色主题',
     home: '首页', chapters: '章节', sections: '本页内容', menu: '打开章节',
     skip: '跳到正文', language: '语言', search: '搜索 Wiki', submit: '搜索',
     searchResults: '搜索结果', returnToChapter: '返回章节',
@@ -45,7 +45,7 @@ const translations = {
     count: (shown, total) => shown < total ? `${shown} / ${total} 条结果` : `${total} 条结果`,
   },
   ru: {
-    name: 'Русский', tag: 'ru',
+    name: 'Русский', tag: 'ru', darkTheme: 'Тёмная тема', lightTheme: 'Светлая тема',
     home: 'Главная', chapters: 'Разделы', sections: 'На этой странице', menu: 'Открыть разделы',
     skip: 'К содержимому', language: 'Язык', search: 'Поиск по вики', submit: 'Найти',
     searchResults: 'Результаты поиска', returnToChapter: 'Назад к разделу',
@@ -81,6 +81,7 @@ const status = byId('status');
 const retry = byId('retry');
 const more = byId('more');
 const picture = byId('picture');
+const themeButton = byId('theme');
 const pageSize = 12;
 
 let pages = new Map();
@@ -153,6 +154,14 @@ function setLanguage() {
     if (language === active.language) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
+}
+
+function showTheme() {
+  const dark = siteTheme.dark();
+  const locale = translations[active.language];
+  themeButton.dataset.shown = dark ? 'dark' : 'light';
+  themeButton.title = dark ? locale.lightTheme : locale.darkTheme;
+  themeButton.setAttribute('aria-label', themeButton.title);
 }
 
 function buildNavigation() {
@@ -303,6 +312,7 @@ function message(text, handler) {
 async function showRoute(focus = false) {
   active = readRoute();
   setLanguage();
+  showTheme();
   buildNavigation();
   const id = active.id;
   const version = ++routeVersion;
@@ -419,6 +429,8 @@ article.addEventListener('keydown', event => {
   enlarge(event.target);
 });
 picture.addEventListener('click', () => picture.close());
+themeButton.addEventListener('click', () => siteTheme.toggle());
+siteTheme.changed = showTheme;
 window.addEventListener('popstate', () => {
   picture.close();
   showRoute();
