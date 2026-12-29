@@ -128,30 +128,38 @@ Dark night sky, brightened a lot here so that you can see the steps. With **Blue
 
 **Start with Blue Noise.** Error diffusion is a matter of taste. If you want it, choose **Floyd-Steinberg**.
 
-**Off, Blue Noise, Ordered and Random**
-
-![An evening sky with only 4 bits, so the effect is easy to see](images/dither-patterns-719x455.webp)
-
-An evening sky with only 4 bits, so the effect is easy to see. With **Off** the sky breaks into patches. **Blue Noise** makes it smooth again, **Ordered** shows a fine grid, **Random** is grainy. With 8 or 10 bits the difference is much smaller.
-
-**Error diffusion**
-
-![The same sky with 4 bits, Blue Noise for comparison](images/error-diffusion-719x455.webp)
-
-The same sky with 4 bits, **Blue Noise** for comparison. All are smooth and look very similar. **Atkinson** shows a faint ring around the sun, **Simple** fine slanted lines. The other methods hardly differ from these, so you do not need to try them all.
+The pictures show an evening sky with only 4 bits, strongly enlarged, with **Off** on the left. With 8 or 10 bits the difference is much smaller. The error diffusion methods look very similar, so you do not need to try them all.
 
 | Algorithm | When to use it and what changes |
 | --- | --- |
 | **Blue Noise (recommended)** | First choice. Very fine, even noise that the eye barely notices. Low GPU cost. |
+| ![Evening sky: Off and Blue Noise](images/dither-blue-noise-719x174.webp) | |
 | **Ordered Dithering** | Lowest cost. A regular pattern that can show as a fine grid in gradients. |
+| ![Evening sky: Off and Ordered](images/dither-ordered-719x174.webp) | |
 | **Random Dithering** | White noise. Coarser and more visible than Blue Noise. Only for comparison. |
+| ![Evening sky: Off and Random](images/dither-random-719x174.webp) | |
 | **Off** | No dithering. Gradients can show steps, especially at 8 bits. Only for testing. |
-| **Error Diffusion: Floyd-Steinberg** | The usual error diffusion. Each rounding error is passed on to the neighbouring pixels. Some viewers find it slightly crisper than Blue Noise. Costs a little more. |
+| ![Evening sky: Off and Blue Noise](images/dither-off-719x174.webp) | |
+| **Error Diffusion: Simple** | The cheapest error diffusion. Shows fine slanted lines. Not recommended. |
+| ![Evening sky: Off and Simple](images/dither-simple-719x174.webp) | |
+| **Error Diffusion: False Floyd-Steinberg** | A simplified Floyd-Steinberg with coarser, more visible patterns. Not recommended. |
+| ![Evening sky: Off and False Floyd-Steinberg](images/dither-false-floyd-steinberg-719x174.webp) | |
 | **Error Diffusion: Sierra Lite** | Almost like Floyd-Steinberg and slightly cheaper. Good for weak GPUs. |
-| **Error Diffusion: Sierra 3, Jarvis-Judice-Ninke, Stucki** | Large kernels. Slightly smoother, with fewer worm-like patterns in gradients. About five times the cost of Floyd-Steinberg. |
-| **Error Diffusion: Sierra 2, Burkes** | Between Floyd-Steinberg and the large kernels. No clear advantage. |
-| **Error Diffusion: Simple, False Floyd-Steinberg** | The cheapest error diffusion, with coarser, more visible patterns. Not recommended. |
+| ![Evening sky: Off and Sierra Lite](images/dither-sierra-lite-719x174.webp) | |
+| **Error Diffusion: Floyd-Steinberg** | The usual error diffusion. Each rounding error is passed on to the neighbouring pixels. Some viewers find it slightly crisper than Blue Noise. Costs a little more. |
+| ![Evening sky: Off and Floyd-Steinberg](images/dither-floyd-steinberg-719x174.webp) | |
 | **Error Diffusion: Atkinson** | Passes on only 75 % of the error. This slightly changes contrast in shadows and highlights. Made for graphics, not video. |
+| ![Evening sky: Off and Atkinson](images/dither-atkinson-719x174.webp) | |
+| **Error Diffusion: Jarvis-Judice-Ninke** | Large kernel. Slightly smoother, with fewer worm-like patterns in gradients. About five times the cost of Floyd-Steinberg. |
+| ![Evening sky: Off and Jarvis-Judice-Ninke](images/dither-jarvis-judice-ninke-719x174.webp) | |
+| **Error Diffusion: Stucki** | Large kernel. Slightly smoother, with fewer worm-like patterns in gradients. About five times the cost of Floyd-Steinberg. |
+| ![Evening sky: Off and Stucki](images/dither-stucki-719x174.webp) | |
+| **Error Diffusion: Burkes** | Between Floyd-Steinberg and the large kernels. No clear advantage. |
+| ![Evening sky: Off and Burkes](images/dither-burkes-719x174.webp) | |
+| **Error Diffusion: Sierra 2** | Between Floyd-Steinberg and the large kernels. No clear advantage. |
+| ![Evening sky: Off and Sierra 2](images/dither-sierra-2-719x174.webp) | |
+| **Error Diffusion: Sierra 3** | Large kernel. Slightly smoother, with fewer worm-like patterns in gradients. About five times the cost of Floyd-Steinberg. |
+| ![Evening sky: Off and Sierra 3](images/dither-sierra-3-719x174.webp) | |
 
 **Quick test:** Pause on a dark sky or a fade to black. Move close to the screen and switch between Blue Noise and Floyd-Steinberg. From the normal viewing distance most people see no difference.
 

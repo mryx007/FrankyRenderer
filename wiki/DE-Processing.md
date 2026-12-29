@@ -128,30 +128,38 @@ Dunkler Nachthimmel, hier stark aufgehellt, damit man die Stufen sieht. Mit **Bl
 
 **Kurz gesagt:** Nimm **Blaues Rauschen**. Fehlerdiffusion ist Geschmackssache. Wenn du sie willst, nimm **Floyd-Steinberg**.
 
-**Off, Blue Noise, Ordered und Random**
-
-![Ein Abendhimmel mit nur 4 Bit, damit man die Wirkung gut sieht](images/dither-patterns-719x455.webp)
-
-Ein Abendhimmel mit nur 4 Bit, damit man die Wirkung gut sieht. Bei **Off** (Aus) zerfällt der Himmel in Flecken. **Blue Noise** (Blaues Rauschen) macht ihn wieder glatt, **Ordered** (Geordnet) zeigt ein feines Raster, **Random** (Zufällig) ist körnig. Bei 8 oder 10 Bit ist der Unterschied viel kleiner.
-
-**Fehlerdiffusion**
-
-![Derselbe Himmel mit 4 Bit, zum Vergleich Blue Noise (Blaues Rauschen)](images/error-diffusion-719x455.webp)
-
-Derselbe Himmel mit 4 Bit, zum Vergleich **Blue Noise** (Blaues Rauschen). Alle sind glatt und sehen sich sehr ähnlich. **Atkinson** zeigt einen schwachen Ring um die Sonne, **Simple** feine schräge Linien. Die übrigen Verfahren unterscheiden sich davon kaum, du musst also nicht alle ausprobieren.
+Die Bilder zeigen einen Abendhimmel mit nur 4 Bit, stark vergrößert, links immer **Off** (Aus). Bei 8 oder 10 Bit ist der Unterschied viel kleiner. Die Verfahren der Fehlerdiffusion sehen sich sehr ähnlich, du musst also nicht alle ausprobieren.
 
 | Algorithmus | Wann und was sich ändert |
 | --- | --- |
 | **Blaues Rauschen (empfohlen)** | Erste Wahl. Sehr feines, gleichmäßiges Rauschen, das das Auge kaum bemerkt. Wenig GPU-Last. |
+| ![Abendhimmel: Off und Blue Noise](images/dither-blue-noise-719x174.webp) | |
 | **Geordnetes Dithering** | Am günstigsten. Ein regelmäßiges Muster, das in Verläufen als feines Raster sichtbar sein kann. |
+| ![Abendhimmel: Off und Ordered](images/dither-ordered-719x174.webp) | |
 | **Zufälliges Dithering** | Weißes Rauschen. Gröber und sichtbarer als blaues Rauschen. Nur zum Vergleich. |
+| ![Abendhimmel: Off und Random](images/dither-random-719x174.webp) | |
 | **Aus** | Kein Dithering. Verläufe können Stufen zeigen, besonders bei 8 Bit. Nur zum Testen. |
-| **Fehlerdiffusion: Floyd-Steinberg** | Die übliche Fehlerdiffusion. Jeder Rundungsfehler wird an die Nachbarpixel weitergegeben. Manche finden das Bild etwas knackiger als mit blauem Rauschen. Kostet etwas mehr. |
+| ![Abendhimmel: Off und Blue Noise](images/dither-off-719x174.webp) | |
+| **Fehlerdiffusion: Simple** | Die günstigste Fehlerdiffusion. Zeigt feine schräge Linien. Nicht empfohlen. |
+| ![Abendhimmel: Off und Simple](images/dither-simple-719x174.webp) | |
+| **Fehlerdiffusion: False Floyd-Steinberg** | Ein vereinfachtes Floyd-Steinberg mit gröberen, sichtbareren Mustern. Nicht empfohlen. |
+| ![Abendhimmel: Off und False Floyd-Steinberg](images/dither-false-floyd-steinberg-719x174.webp) | |
 | **Fehlerdiffusion: Sierra Lite** | Fast wie Floyd-Steinberg und etwas günstiger. Gut für schwache GPUs. |
-| **Fehlerdiffusion: Sierra 3, Jarvis-Judice-Ninke, Stucki** | Große Filterkerne. Etwas glatter, mit weniger wurmartigen Mustern in Verläufen. Etwa fünfmal so teuer wie Floyd-Steinberg. |
-| **Fehlerdiffusion: Sierra 2, Burkes** | Zwischen Floyd-Steinberg und den großen Filterkernen. Kein klarer Vorteil. |
-| **Fehlerdiffusion: Simple, False Floyd-Steinberg** | Die günstigste Fehlerdiffusion, mit gröberen, sichtbareren Mustern. Nicht empfohlen. |
+| ![Abendhimmel: Off und Sierra Lite](images/dither-sierra-lite-719x174.webp) | |
+| **Fehlerdiffusion: Floyd-Steinberg** | Die übliche Fehlerdiffusion. Jeder Rundungsfehler wird an die Nachbarpixel weitergegeben. Manche finden das Bild etwas knackiger als mit blauem Rauschen. Kostet etwas mehr. |
+| ![Abendhimmel: Off und Floyd-Steinberg](images/dither-floyd-steinberg-719x174.webp) | |
 | **Fehlerdiffusion: Atkinson** | Gibt nur 75 % des Fehlers weiter. Das verändert den Kontrast in Schatten und Lichtern leicht. Für Grafiken gedacht, nicht für Video. |
+| ![Abendhimmel: Off und Atkinson](images/dither-atkinson-719x174.webp) | |
+| **Fehlerdiffusion: Jarvis-Judice-Ninke** | Großer Filterkern. Etwas glatter, mit weniger wurmartigen Mustern in Verläufen. Etwa fünfmal so teuer wie Floyd-Steinberg. |
+| ![Abendhimmel: Off und Jarvis-Judice-Ninke](images/dither-jarvis-judice-ninke-719x174.webp) | |
+| **Fehlerdiffusion: Stucki** | Großer Filterkern. Etwas glatter, mit weniger wurmartigen Mustern in Verläufen. Etwa fünfmal so teuer wie Floyd-Steinberg. |
+| ![Abendhimmel: Off und Stucki](images/dither-stucki-719x174.webp) | |
+| **Fehlerdiffusion: Burkes** | Zwischen Floyd-Steinberg und den großen Filterkernen. Kein klarer Vorteil. |
+| ![Abendhimmel: Off und Burkes](images/dither-burkes-719x174.webp) | |
+| **Fehlerdiffusion: Sierra 2** | Zwischen Floyd-Steinberg und den großen Filterkernen. Kein klarer Vorteil. |
+| ![Abendhimmel: Off und Sierra 2](images/dither-sierra-2-719x174.webp) | |
+| **Fehlerdiffusion: Sierra 3** | Großer Filterkern. Etwas glatter, mit weniger wurmartigen Mustern in Verläufen. Etwa fünfmal so teuer wie Floyd-Steinberg. |
+| ![Abendhimmel: Off und Sierra 3](images/dither-sierra-3-719x174.webp) | |
 
 **Schnelltest:** Halte bei einem dunklen Himmel oder einer Abblende an. Geh nah an den Bildschirm und wechsle zwischen blauem Rauschen und Floyd-Steinberg. Aus normalem Abstand sehen die meisten keinen Unterschied.
 

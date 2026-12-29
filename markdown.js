@@ -41,6 +41,19 @@ markdown.core.ruler.push('picture_title', state => {
   }
 });
 
+// A table row holding only a picture shows it across the table, under the row above.
+markdown.core.ruler.push('picture_row', state => {
+  const { tokens } = state;
+  for (let index = tokens.length - 7; index >= 0; index--) {
+    const cell = tokens[index + 2];
+    if (tokens[index].type !== 'tr_open' || cell.children?.length !== 1 || cell.children[0].type !== 'image'
+      || tokens[index + 5].content || tokens[index + 7]?.type !== 'tr_close') continue;
+    tokens[index].attrSet('class', 'picture-row');
+    tokens[index + 1].attrSet('colspan', '2');
+    tokens.splice(index + 4, 3);
+  }
+});
+
 // Wiki pictures lie beside the pages. Their size is part of the file name, so links
 // to a section land in the right place before the pictures have loaded.
 markdown.renderer.rules.image = (tokens, index, options, env, renderer) => {

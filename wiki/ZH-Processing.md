@@ -128,30 +128,38 @@
 
 **先使用蓝噪声。** 误差扩散属于个人喜好。如果想用，请选择 **Floyd-Steinberg**。
 
-**Off、Blue Noise、Ordered 与 Random**
-
-![仅用 4 位显示的傍晚天空，以便看清效果](images/dither-patterns-719x455.webp)
-
-仅用 4 位显示的傍晚天空，以便看清效果。选择 **Off** （关闭）时天空分裂成色块。 **Blue Noise** （蓝噪声）使其恢复平滑， **Ordered** （有序）显出细网格， **Random** （随机）有颗粒感。在 8 位或 10 位时差别要小得多。
-
-**误差扩散**
-
-![同样以 4 位显示的天空，并附 Blue Noise （蓝噪声）作比较](images/error-diffusion-719x455.webp)
-
-同样以 4 位显示的天空，并附 **Blue Noise** （蓝噪声）作比较。所有画面都很平滑，看起来非常相似。 **Atkinson** 在太阳周围显出淡淡的光环， **Simple** 有细斜线。其余算法与这些几乎没有差别，因此无需逐一尝试。
+图片展示仅用 4 位显示并大幅放大的傍晚天空，左侧始终为 **Off** （关闭）。在 8 位或 10 位时差别要小得多。各种误差扩散算法看起来非常相似，因此无需逐一尝试。
 
 | 算法 | 适用情况与效果 |
 | --- | --- |
 | **蓝噪声 (推荐)** | 首选。噪点非常细密均匀，肉眼几乎察觉不到。GPU 开销低。 |
+| ![傍晚天空：Off 与 Blue Noise](images/dither-blue-noise-719x174.webp) | |
 | **有序抖动** | 开销最低。规则的图案可能在渐变中显现为细网格。 |
+| ![傍晚天空：Off 与 Ordered](images/dither-ordered-719x174.webp) | |
 | **随机抖动** | 白噪声。比蓝噪声更粗、更明显。仅用于对比。 |
+| ![傍晚天空：Off 与 Random](images/dither-random-719x174.webp) | |
 | **关闭** | 不使用抖动。渐变可能出现阶梯，尤其在 8 位时。仅用于测试。 |
-| **误差扩散：Floyd-Steinberg** | 最常用的误差扩散。每个舍入误差会传递给相邻像素。有些人觉得比蓝噪声略微清晰。开销稍高。 |
+| ![傍晚天空：Off 与 Blue Noise](images/dither-off-719x174.webp) | |
+| **误差扩散：Simple** | 开销最低的误差扩散，会出现细斜线。不推荐。 |
+| ![傍晚天空：Off 与 Simple](images/dither-simple-719x174.webp) | |
+| **误差扩散：False Floyd-Steinberg** | 简化版 Floyd-Steinberg，图案较粗、较明显。不推荐。 |
+| ![傍晚天空：Off 与 False Floyd-Steinberg](images/dither-false-floyd-steinberg-719x174.webp) | |
 | **误差扩散：Sierra Lite** | 几乎与 Floyd-Steinberg 相同，开销略低。适合性能较弱的 GPU。 |
-| **误差扩散：Sierra 3、Jarvis-Judice-Ninke、Stucki** | 使用较大的核。渐变略微更平滑，虫状纹理更少。开销约为 Floyd-Steinberg 的五倍。 |
-| **误差扩散：Sierra 2、Burkes** | 介于 Floyd-Steinberg 与大核之间。没有明显优势。 |
-| **误差扩散：Simple、False Floyd-Steinberg** | 开销最低的误差扩散，图案较粗、较明显。不推荐。 |
+| ![傍晚天空：Off 与 Sierra Lite](images/dither-sierra-lite-719x174.webp) | |
+| **误差扩散：Floyd-Steinberg** | 最常用的误差扩散。每个舍入误差会传递给相邻像素。有些人觉得比蓝噪声略微清晰。开销稍高。 |
+| ![傍晚天空：Off 与 Floyd-Steinberg](images/dither-floyd-steinberg-719x174.webp) | |
 | **误差扩散：Atkinson** | 只传递 75 % 的误差，因此会略微改变暗部和高光的对比度。为图形而非视频设计。 |
+| ![傍晚天空：Off 与 Atkinson](images/dither-atkinson-719x174.webp) | |
+| **误差扩散：Jarvis-Judice-Ninke** | 使用较大的核。渐变略微更平滑，虫状纹理更少。开销约为 Floyd-Steinberg 的五倍。 |
+| ![傍晚天空：Off 与 Jarvis-Judice-Ninke](images/dither-jarvis-judice-ninke-719x174.webp) | |
+| **误差扩散：Stucki** | 使用较大的核。渐变略微更平滑，虫状纹理更少。开销约为 Floyd-Steinberg 的五倍。 |
+| ![傍晚天空：Off 与 Stucki](images/dither-stucki-719x174.webp) | |
+| **误差扩散：Burkes** | 介于 Floyd-Steinberg 与大核之间。没有明显优势。 |
+| ![傍晚天空：Off 与 Burkes](images/dither-burkes-719x174.webp) | |
+| **误差扩散：Sierra 2** | 介于 Floyd-Steinberg 与大核之间。没有明显优势。 |
+| ![傍晚天空：Off 与 Sierra 2](images/dither-sierra-2-719x174.webp) | |
+| **误差扩散：Sierra 3** | 使用较大的核。渐变略微更平滑，虫状纹理更少。开销约为 Floyd-Steinberg 的五倍。 |
+| ![傍晚天空：Off 与 Sierra 3](images/dither-sierra-3-719x174.webp) | |
 
 **快速测试：** 在暗色天空或淡出到黑的画面处暂停。靠近屏幕，在蓝噪声和 Floyd-Steinberg 之间切换。在正常观看距离下，大多数人看不出区别。
 
