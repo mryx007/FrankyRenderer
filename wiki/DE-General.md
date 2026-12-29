@@ -103,18 +103,18 @@ Das Schachbrett sieht man nur hinter durchsichtigen Stellen, zum Beispiel bei ru
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="general-background-transparency-background-red"></a><a id="general-background-transparency-background-green"></a><a id="general-background-transparency-background-blue"></a>**Hintergrund: Rot / Grün / Blau** | Die Farbe der unbedeckten Ränder und hinter transparenten Pixeln. Jeder Anteil geht von 0 bis 1. |
+| <a id="general-background-transparency-background-red"></a><a id="general-background-transparency-background-green"></a><a id="general-background-transparency-background-blue"></a>**Hintergrund: Rot / Grün / Blau** | Die Farbe der unbedeckten Ränder und hinter transparenten Pixeln. Jede Farbe hat einen eigenen Regler von 0 (nichts) bis 1.0 (volle Stärke). Alle drei auf 0 ergibt Schwarz, alle drei auf 1.0 ergibt Weiß. |
 | ![Hintergrund: Rot / Grün / Blau](images/background-719x156.webp) | |
-| <a id="general-background-transparency-background-transparency"></a>**Hintergrundtransparenz** | 0 ist undurchsichtig, 1 ist transparent. Ändert den gerenderten Alphawert, nicht die Transparenz des Desktops oder Fensters in Windows. |
-| <a id="general-background-transparency-corner-rounding"></a>**Eckenrundung** | Relative Rundung der Videoecken. 0 behält rechteckige Ecken bei, 1 wendet die maximale Rundung an. |
+| <a id="general-background-transparency-background-transparency"></a>**Hintergrundtransparenz** | 0 ist undurchsichtig, 1.0 ist ganz durchsichtig. Der Desktop oder das Fenster in Windows wird dadurch nicht durchsichtig. |
+| <a id="general-background-transparency-corner-rounding"></a>**Eckenrundung** | Rundet die Ecken des Bildes. Höher schneidet mehr von jeder Ecke ab. 0 lässt die Ecken eckig, 1.0 rundet am stärksten. |
 | ![Eckenrundung](images/corner-rounding-719x156.webp) | |
 | <a id="general-background-transparency-skip-target-clearing"></a>**Löschen der Ausgabefläche überspringen** | **Aus (Standard)** zeichnet den Hintergrund um das Video neu. Bei **Ein** können alte Bildreste in den Rändern bleiben. |
 | ![Löschen der Ausgabefläche überspringen](images/skip-clearing-719x224.webp) | |
 | <a id="general-background-transparency-blend-against-tiles"></a>**Schachbretthintergrund verwenden** | **Ein** zeigt in transparenten Bildbereichen ein Schachbrett, **Aus (Standard)** den normalen Hintergrund. |
 | ![Schachbretthintergrund verwenden](images/blend-tiles-719x224.webp) | |
-| <a id="general-background-transparency-light-tile-red"></a><a id="general-background-transparency-light-tile-green"></a><a id="general-background-transparency-light-tile-blue"></a>**Helle Felder: Rot / Grün / Blau** | Die Farbe der hellen Felder im Schachbretthintergrund. Jeder Anteil geht von 0 bis 1. |
-| ![Helle Felder: Rot / Grün / Blau](images/light-tile-719x224.webp) | |
-| <a id="general-background-transparency-dark-tile-red"></a><a id="general-background-transparency-dark-tile-green"></a><a id="general-background-transparency-dark-tile-blue"></a>**Dunkle Felder: Rot / Grün / Blau** | Die Farbe der dunklen Felder im Schachbretthintergrund. Jeder Anteil geht von 0 bis 1. |
+| <a id="general-background-transparency-light-tile-red"></a><a id="general-background-transparency-light-tile-green"></a><a id="general-background-transparency-light-tile-blue"></a>**Helle Felder: Rot / Grün / Blau** | Die Farbe der hellen Felder im Schachbretthintergrund. Jede Farbe hat einen eigenen Regler von 0 (nichts) bis 1.0 (volle Stärke). |
+| ![Helle Felder: Rot / Grün / Blau](images/light-tiles-719x224.webp) | |
+| <a id="general-background-transparency-dark-tile-red"></a><a id="general-background-transparency-dark-tile-green"></a><a id="general-background-transparency-dark-tile-blue"></a>**Dunkle Felder: Rot / Grün / Blau** | Die Farbe der dunklen Felder im Schachbretthintergrund. Jede Farbe hat einen eigenen Regler von 0 (nichts) bis 1.0 (volle Stärke). |
 | ![Dunkle Felder: Rot / Grün / Blau](images/dark-tile-719x224.webp) | |
 | <a id="general-background-transparency-tile-size-pixels"></a>**Mustergröße (Pixel)** | Höher macht die Felder im Schachbrettmuster größer. |
 | ![Mustergröße (Pixel)](images/checkerboard-719x225.webp) | |

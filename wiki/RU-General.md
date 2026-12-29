@@ -103,18 +103,18 @@
 
 | Настройка | Что делает |
 | --- | --- |
-| <a id="general-background-transparency-background-red"></a><a id="general-background-transparency-background-green"></a><a id="general-background-transparency-background-blue"></a>**Фон: красный / зелёный / синий** | Цвет незакрытых краёв и фона за прозрачными пикселями. Каждая часть от 0 до 1. |
+| <a id="general-background-transparency-background-red"></a><a id="general-background-transparency-background-green"></a><a id="general-background-transparency-background-blue"></a>**Фон: красный / зелёный / синий** | Цвет незакрытых краёв и фона за прозрачными пикселями. У каждого цвета свой ползунок от 0 (нет) до 1.0 (полная сила). Все три на 0 дают чёрный, все три на 1.0 дают белый. |
 | ![Фон: красный / зелёный / синий](images/background-719x156.webp) | |
-| <a id="general-background-transparency-background-transparency"></a>**Прозрачность фона** | Прозрачность фона. 0: непрозрачный, 1: полностью прозрачный. |
+| <a id="general-background-transparency-background-transparency"></a>**Прозрачность фона** | Прозрачность фона. 0: непрозрачный, 1.0: полностью прозрачный. |
 | <a id="general-background-transparency-corner-rounding"></a>**Скругление углов** | Скругляет углы изображения. Чем больше значение, тем больше срезается, и там видно фон или прозрачную область. |
 | ![Скругление углов](images/corner-rounding-719x156.webp) | |
 | <a id="general-background-transparency-skip-target-clearing"></a>**Пропускать очистку** | **Выкл. (по умолчанию)** очищает фон вокруг видео. **Вкл.** пропускает очистку, поэтому по краям могут оставаться старые пиксели. |
 | ![Пропускать очистку](images/skip-clearing-719x224.webp) | |
 | <a id="general-background-transparency-blend-against-tiles"></a>**Смешивание с шахматным фоном** | **Вкл.** показывает шахматный узор за прозрачными частями картинки. **Выкл. (по умолчанию)** использует обычный фон. |
 | ![Смешивание с шахматным фоном](images/blend-tiles-719x224.webp) | |
-| <a id="general-background-transparency-light-tile-red"></a><a id="general-background-transparency-light-tile-green"></a><a id="general-background-transparency-light-tile-blue"></a>**Светлая плитка: красный / зелёный / синий** | Цвет светлых клеток шахматного фона. Каждая часть от 0 до 1. |
-| ![Светлая плитка: красный / зелёный / синий](images/light-tile-719x224.webp) | |
-| <a id="general-background-transparency-dark-tile-red"></a><a id="general-background-transparency-dark-tile-green"></a><a id="general-background-transparency-dark-tile-blue"></a>**Тёмная плитка: красный / зелёный / синий** | Цвет тёмных клеток шахматного фона. Каждая часть от 0 до 1. |
+| <a id="general-background-transparency-light-tile-red"></a><a id="general-background-transparency-light-tile-green"></a><a id="general-background-transparency-light-tile-blue"></a>**Светлая плитка: красный / зелёный / синий** | Цвет светлых клеток шахматного фона. У каждого цвета свой ползунок от 0 (нет) до 1.0 (полная сила). |
+| ![Светлая плитка: красный / зелёный / синий](images/light-tiles-719x224.webp) | |
+| <a id="general-background-transparency-dark-tile-red"></a><a id="general-background-transparency-dark-tile-green"></a><a id="general-background-transparency-dark-tile-blue"></a>**Тёмная плитка: красный / зелёный / синий** | Цвет тёмных клеток шахматного фона. У каждого цвета свой ползунок от 0 (нет) до 1.0 (полная сила). |
 | ![Тёмная плитка: красный / зелёный / синий](images/dark-tile-719x224.webp) | |
 | <a id="general-background-transparency-tile-size-pixels"></a>**Размер плитки (пиксели)** | Размер клеток шахматного фона в пикселях вывода. Меньше даёт мелкий узор, больше крупные клетки. |
 | ![Размер плитки (пиксели)](images/checkerboard-719x225.webp) | |

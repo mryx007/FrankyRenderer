@@ -271,10 +271,10 @@ Diese Anzeigen helfen, die Zuordnung zu prüfen. Schalte sie für normale Wieder
 | <a id="hdr-color-mapping-mapping-visualization-force-tone-mapping-lut"></a>**LUT für Tone Mapping erzwingen** | **Ein** nutzt auch für einfache Helligkeitskurven eine Wertetabelle (LUT). **Aus** rechnet sie direkt, wo es geht. Dient dem Vergleich der Rechenwege. |
 | <a id="hdr-color-mapping-mapping-visualization-visualize-mapping-lut"></a>**LUT für die Farbumrechnung visualisieren** | **Ein** legt eine Grafik zur Helligkeits- und Farbzuordnung über das Video. **Aus** blendet sie aus. |
 | ![LUT für die Farbumrechnung visualisieren legt diese Grafik über das Video](images/mapping-graphic-720x405.webp) | **LUT für die Farbumrechnung visualisieren** legt diese Grafik über das Video. Die gebogene Linie zeigt die Helligkeitskurve, die farbige Form den Farbumfang. |
-| <a id="hdr-color-mapping-mapping-visualization-visualization-left"></a>**Visualisierung: Links** | Linker Rand der Visualisierung in normalisierten Ausgabekoordinaten (0 bis 1). |
-| <a id="hdr-color-mapping-mapping-visualization-visualization-top"></a>**Visualisierung: Oben** | Oberer Rand der Visualisierung in normalisierten Ausgabekoordinaten (0 bis 1). |
-| <a id="hdr-color-mapping-mapping-visualization-visualization-right"></a>**Visualisierung: Rechts** | Rechter Rand der Visualisierung in normalisierten Ausgabekoordinaten (0 bis 1). |
-| <a id="hdr-color-mapping-mapping-visualization-visualization-bottom"></a>**Visualisierung: Unten** | Unterer Rand der Visualisierung in normalisierten Ausgabekoordinaten (0 bis 1). |
+| <a id="hdr-color-mapping-mapping-visualization-visualization-left"></a>**Visualisierung: Links** | Linker Rand der Grafik. 0 ist der linke Bildschirmrand, 1.0 der rechte. |
+| <a id="hdr-color-mapping-mapping-visualization-visualization-top"></a>**Visualisierung: Oben** | Oberer Rand der Grafik. 0 ist der obere Bildschirmrand, 1.0 der untere. |
+| <a id="hdr-color-mapping-mapping-visualization-visualization-right"></a>**Visualisierung: Rechts** | Rechter Rand der Grafik. 0 ist der linke Bildschirmrand, 1.0 der rechte. |
+| <a id="hdr-color-mapping-mapping-visualization-visualization-bottom"></a>**Visualisierung: Unten** | Unterer Rand der Grafik. 0 ist der obere Bildschirmrand, 1.0 der untere. |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-hue-radians"></a>**Visualisierung: Farbton (Radiant)** | Farbtonschnitt der Farbumfangsvisualisierung von -pi bis pi. |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-rotation-radians"></a>**Visualisierung: Drehung (Radiant)** | Winkel der Farbumfangsvisualisierung von 0 bis pi/2. |
 

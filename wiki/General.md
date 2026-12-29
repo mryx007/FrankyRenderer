@@ -103,18 +103,18 @@ The checkerboard shows only behind transparent parts, for example with rounded c
 
 | Setting | What it does |
 | --- | --- |
-| <a id="general-background-transparency-background-red"></a><a id="general-background-transparency-background-green"></a><a id="general-background-transparency-background-blue"></a>**Background Red / Green / Blue** | The color of the uncovered borders and behind transparent pixels. Each part goes from 0 to 1. |
+| <a id="general-background-transparency-background-red"></a><a id="general-background-transparency-background-green"></a><a id="general-background-transparency-background-blue"></a>**Background Red / Green / Blue** | The color of the uncovered borders and behind transparent pixels. Each color has its own slider from 0 (none) to 1.0 (full strength). All three at 0 give black, all three at 1.0 give white. |
 | ![Background Red / Green / Blue](images/background-719x156.webp) | |
-| <a id="general-background-transparency-background-transparency"></a>**Background Transparency** | Transparency of the background. 0 is opaque, 1 is fully transparent. |
+| <a id="general-background-transparency-background-transparency"></a>**Background Transparency** | Transparency of the background. 0 is opaque, 1.0 is fully transparent. |
 | <a id="general-background-transparency-corner-rounding"></a>**Corner Rounding** | Rounds the corners of the picture. Higher cuts off more of each corner and shows the background or transparent area there. |
 | ![Corner Rounding](images/corner-rounding-719x156.webp) | |
 | <a id="general-background-transparency-skip-target-clearing"></a>**Skip Target Clearing** | **Off (default)** clears the background around the video. **On** skips clearing, so old pixels can remain around the edges. |
 | ![Skip Target Clearing](images/skip-clearing-719x224.webp) | |
 | <a id="general-background-transparency-blend-against-tiles"></a>**Blend Against Tiles** | **On** shows a checkerboard behind transparent parts of the picture. **Off (default)** uses the normal background. |
 | ![Blend Against Tiles](images/blend-tiles-719x224.webp) | |
-| <a id="general-background-transparency-light-tile-red"></a><a id="general-background-transparency-light-tile-green"></a><a id="general-background-transparency-light-tile-blue"></a>**Light Tile Red / Green / Blue** | The color of the light tiles in the checkerboard. Each part goes from 0 to 1. |
-| ![Light Tile Red / Green / Blue](images/light-tile-719x224.webp) | |
-| <a id="general-background-transparency-dark-tile-red"></a><a id="general-background-transparency-dark-tile-green"></a><a id="general-background-transparency-dark-tile-blue"></a>**Dark Tile Red / Green / Blue** | The color of the dark tiles in the checkerboard. Each part goes from 0 to 1. |
+| <a id="general-background-transparency-light-tile-red"></a><a id="general-background-transparency-light-tile-green"></a><a id="general-background-transparency-light-tile-blue"></a>**Light Tile Red / Green / Blue** | The color of the light tiles in the checkerboard. Each color has its own slider from 0 (none) to 1.0 (full strength). |
+| ![Light Tile Red / Green / Blue](images/light-tiles-719x224.webp) | |
+| <a id="general-background-transparency-dark-tile-red"></a><a id="general-background-transparency-dark-tile-green"></a><a id="general-background-transparency-dark-tile-blue"></a>**Dark Tile Red / Green / Blue** | The color of the dark tiles in the checkerboard. Each color has its own slider from 0 (none) to 1.0 (full strength). |
 | ![Dark Tile Red / Green / Blue](images/dark-tile-719x224.webp) | |
 | <a id="general-background-transparency-tile-size-pixels"></a>**Tile Size (pixels)** | Size of the checkerboard tiles in output pixels. Smaller gives a finer pattern, larger bigger squares. |
 | ![Tile Size (pixels)](images/checkerboard-719x225.webp) | |

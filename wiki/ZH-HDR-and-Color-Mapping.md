@@ -271,10 +271,10 @@
 | <a id="hdr-color-mapping-mapping-visualization-force-tone-mapping-lut"></a>**强制色调映射 LUT** | **开启**时，简单的色调曲线也使用查找表 (LUT)。**关闭**时尽可能直接计算。用于对比两种方式。 |
 | <a id="hdr-color-mapping-mapping-visualization-visualize-mapping-lut"></a>**可视化映射 LUT** | **开启**时在画面上叠加亮度和颜色映射的图表。**关闭**时隐藏。 |
 | ![可视化映射 LUT 会在视频上显示此图形](images/mapping-graphic-720x405.webp) | **可视化映射 LUT** 会在视频上显示此图形。弯曲的线表示亮度曲线，彩色形状表示色域。 |
-| <a id="hdr-color-mapping-mapping-visualization-visualization-left"></a>**可视化左边缘** | 设定可视化矩形的左边缘，使用归一化输出坐标。0 为屏幕该方向的起点，1 为终点。 |
-| <a id="hdr-color-mapping-mapping-visualization-visualization-top"></a>**可视化上边缘** | 设定可视化矩形的上边缘，使用归一化输出坐标。0 为屏幕该方向的起点，1 为终点。 |
-| <a id="hdr-color-mapping-mapping-visualization-visualization-right"></a>**可视化右边缘** | 设定可视化矩形的右边缘，使用归一化输出坐标。0 为屏幕该方向的起点，1 为终点。 |
-| <a id="hdr-color-mapping-mapping-visualization-visualization-bottom"></a>**可视化下边缘** | 设定可视化矩形的下边缘，使用归一化输出坐标。0 为屏幕该方向的起点，1 为终点。 |
+| <a id="hdr-color-mapping-mapping-visualization-visualization-left"></a>**可视化左边缘** | 图形的左边缘。0 为屏幕左侧，1.0 为右侧。 |
+| <a id="hdr-color-mapping-mapping-visualization-visualization-top"></a>**可视化上边缘** | 图形的上边缘。0 为屏幕顶部，1.0 为底部。 |
+| <a id="hdr-color-mapping-mapping-visualization-visualization-right"></a>**可视化右边缘** | 图形的右边缘。0 为屏幕左侧，1.0 为右侧。 |
+| <a id="hdr-color-mapping-mapping-visualization-visualization-bottom"></a>**可视化下边缘** | 图形的下边缘。0 为屏幕顶部，1.0 为底部。 |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-hue-radians"></a>**可视化色相 (弧度)** | 选择色域可视化显示的色相切片。弧度是角度单位；π 弧度等于 180 度。 |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-rotation-radians"></a>**可视化旋转 (弧度)** | 在允许的角度范围内旋转诊断视图。它只改变查看图表的角度，不会旋转视频画面。 |
 

@@ -103,18 +103,18 @@ Ctrl+J 统计信息和图像分析直接显示在视频上方。
 
 | 设置 | 作用 |
 | --- | --- |
-| <a id="general-background-transparency-background-red"></a><a id="general-background-transparency-background-green"></a><a id="general-background-transparency-background-blue"></a>**红色背景 / 绿色背景 / 蓝色背景** | 未覆盖的边缘以及透明像素后面的颜色。每个分量的范围为 0 到 1。 |
+| <a id="general-background-transparency-background-red"></a><a id="general-background-transparency-background-green"></a><a id="general-background-transparency-background-blue"></a>**红色背景 / 绿色背景 / 蓝色背景** | 未覆盖的边缘以及透明像素后面的颜色。每种颜色都有单独的滑块，从 0（无）到 1.0（最强）。三个都为 0 时是黑色，三个都为 1.0 时是白色。 |
 | ![红色背景 / 绿色背景 / 蓝色背景](images/background-719x156.webp) | |
-| <a id="general-background-transparency-background-transparency"></a>**背景透明度** | 背景的透明度。0 为不透明，1 为完全透明。 |
+| <a id="general-background-transparency-background-transparency"></a>**背景透明度** | 背景的透明度。0 为不透明，1.0 为完全透明。 |
 | <a id="general-background-transparency-corner-rounding"></a>**圆角** | 将画面的四角变圆。数值越大，切去的部分越大，露出背景或透明区域。 |
 | ![圆角](images/corner-rounding-719x156.webp) | |
 | <a id="general-background-transparency-skip-target-clearing"></a>**跳过目标清除** | **关闭（默认）** 时会清除视频周围的背景。**开启**时跳过清除，边缘可能残留旧像素。 |
 | ![跳过目标清除](images/skip-clearing-719x224.webp) | |
 | <a id="general-background-transparency-blend-against-tiles"></a>**棋盘格混合** | **开启**时在画面的透明部分后面显示棋盘格。**关闭（默认）** 时使用普通背景。 |
 | ![棋盘格混合](images/blend-tiles-719x224.webp) | |
-| <a id="general-background-transparency-light-tile-red"></a><a id="general-background-transparency-light-tile-green"></a><a id="general-background-transparency-light-tile-blue"></a>**浅色方格：红色 / 绿色 / 蓝色** | 棋盘格中浅色方格的颜色。每个分量的范围为 0 到 1。 |
-| ![浅色方格：红色 / 绿色 / 蓝色](images/light-tile-719x224.webp) | |
-| <a id="general-background-transparency-dark-tile-red"></a><a id="general-background-transparency-dark-tile-green"></a><a id="general-background-transparency-dark-tile-blue"></a>**深色方格：红色 / 绿色 / 蓝色** | 棋盘格中深色方格的颜色。每个分量的范围为 0 到 1。 |
+| <a id="general-background-transparency-light-tile-red"></a><a id="general-background-transparency-light-tile-green"></a><a id="general-background-transparency-light-tile-blue"></a>**浅色方格：红色 / 绿色 / 蓝色** | 棋盘格中浅色方格的颜色。每种颜色都有单独的滑块，从 0（无）到 1.0（最强）。 |
+| ![浅色方格：红色 / 绿色 / 蓝色](images/light-tiles-719x224.webp) | |
+| <a id="general-background-transparency-dark-tile-red"></a><a id="general-background-transparency-dark-tile-green"></a><a id="general-background-transparency-dark-tile-blue"></a>**深色方格：红色 / 绿色 / 蓝色** | 棋盘格中深色方格的颜色。每种颜色都有单独的滑块，从 0（无）到 1.0（最强）。 |
 | ![深色方格：红色 / 绿色 / 蓝色](images/dark-tile-719x224.webp) | |
 | <a id="general-background-transparency-tile-size-pixels"></a>**方格大小 (像素)** | 棋盘格的大小，以输出像素为单位。越小图案越细，越大方格越大。 |
 | ![方格大小 (像素)](images/checkerboard-719x225.webp) | |
