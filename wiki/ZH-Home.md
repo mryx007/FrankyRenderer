@@ -2,7 +2,7 @@
 
 欢迎阅读 **FrankyRenderer 设置指南**。
 
-更新于 **2026 年 12 月 21 日**。本指南以开发版为准。较新的选项可在 [Nightly 版本](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest)中使用。
+本指南以开发版为准。较新的选项可在 [Nightly 版本](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest)中使用。
 
 [使用菜单](ZH-Using-the-menu.md)介绍如何查找设置以及如何重置设置。
 

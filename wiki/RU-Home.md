@@ -2,7 +2,7 @@
 
 Добро пожаловать в **руководство по настройкам FrankyRenderer**.
 
-По состоянию на **21 декабря 2026 года**. Руководство описывает версию для разработки. Новые настройки доступны в [сборках Nightly](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest).
+Руководство описывает версию для разработки. Новые настройки доступны в [сборках Nightly](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest).
 
 На странице [«Работа с меню»](RU-Using-the-menu.md) показано, где искать настройки и как их сбрасывать.
 
