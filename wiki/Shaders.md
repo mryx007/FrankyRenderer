@@ -39,6 +39,18 @@ Bundled and custom shaders and the order they run in.
 
 Examples from everyday viewing. Change one setting at a time and compare the same scene.
 
+![Enlarging shaders compared with two normal filters, fine branches at double size](images/shader-upscalers-719x355.webp)
+
+Enlarging shaders compared with two normal filters, fine branches at double size. **bilinear** and **ewa_lanczos** are softer, the shaders bring out the branches.
+
+![The same comparison with lettering](images/shader-upscalers-lettering-719x355.webp)
+
+The same comparison with lettering. The shaders have sharper edges than **ewa_lanczos**.
+
+![Shaders for scaling down, fine branches from 4K](images/shader-downscalers-719x174.webp)
+
+Shaders for scaling down, fine branches from 4K. **SSimDownscaler** has the most contrast, **DPID** keeps many fine twigs, **mitchell** without a shader is the softest.
+
 | Situation | Setting | What to check |
 | --- | --- | --- |
 | Old anime DVD on a large screen. | [Anime4K CNN 2x M](#shaders-anime4k-cnn-2x-m) or [ArtCNN C4F16](#shaders-artcnn-c4f16). | Lines should be clean. Check the render time with Ctrl+J. |
@@ -96,6 +108,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 <a id="shaders-amd-cas-enabled"></a>
 
 Contrast-adaptive sharpening. Compare fine texture and hard edges.
+
+![Close-up of soft leaves](images/shader-cas-717x224.webp)
+
+Close-up of soft leaves. With **On** the edges are clearer. **Strength (STR)** is 1 here.
 
 | Setting | What it does |
 | --- | --- |
@@ -215,6 +231,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 Reduces color noise. Check fine color transitions.
 
+![Close-up of a picture with color noise](images/shader-chroma-denoise-717x224.webp)
+
+Close-up of a picture with color noise. With **On** the color spots disappear. **Threshold (THR)** is 25 here.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-chroma-denoise-threshold-thr"></a>**Threshold (THR)** | Controls the chroma-noise threshold in the shader’s 0–255 convention. It is intended for unwanted color speckles or color variation, rather than primarily removing monochrome grain. |
@@ -230,6 +250,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 <a id="shaders-clarity-enabled"></a>
 
 Enhances local contrast. Shadows and highlights have separate strength controls.
+
+![A hazy picture](images/shader-clarity-719x224.webp)
+
+A hazy picture. With **On** leaves and bricks stand out more. **Strength (STR)** and **Shadow Strength (STRD)** are 1 here.
 
 | Setting | What it does |
 | --- | --- |
@@ -296,6 +320,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 Reduces halos at edges. Check light outlines around dark objects.
 
+![Close-up of a drawn eye with bright halos](images/shader-finedehalo-717x224.webp)
+
+Close-up of a drawn eye with bright halos. With **On** they are almost gone. **Bright Halo Strength (STR_B)** is 2, both radii are 3 here.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-finedehalo-horizontal-radius-rx"></a>**Horizontal Radius (RX)** | Sets the horizontal neighborhood used to identify and reduce halos around edges. Larger values address wider halos and can affect a wider area of genuine detail. |
@@ -337,6 +365,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 <a id="shaders-guided-detail-enhance-enabled"></a>
 
 Brings out local detail. Watch for changes to textures and outlines.
+
+![Close-up of soft leaves](images/shader-guided-detail-717x224.webp)
+
+Close-up of soft leaves. With **On** leaf veins and edges stand out more. **Strength (STR)** is 2 here.
 
 | Setting | What it does |
 | --- | --- |
@@ -406,6 +438,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 Another way to reduce banding, with optional grain.
 
+![Dark evening sky, brightened here](images/shader-neo-f3kdb-719x194.webp)
+
+Dark evening sky, brightened here. With **On** the steps disappear. The three thresholds are 0.05 here.
+
 ![GRAIN 0 and 0.04: higher adds visible noise](images/f3kdb-grain-719x194.webp)
 
 **GRAIN** 0 and 0.04: higher adds visible noise. Brightened here.
@@ -454,6 +490,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 Limits local pixel overshoot. Check fine edges and highlights.
 
+![Close-up of lettering enlarged with lanczos](images/shader-pixelclipper-717x214.webp)
+
+Close-up of lettering enlarged with **lanczos**. With **On** the dark outlines disappear.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Image Sampling Mode (TAPS_scale)** | **Off** uses four samples to estimate image-edge limits. **On** uses twelve to cover a larger area at extra GPU cost. |
@@ -469,6 +509,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 <a id="shaders-ravu-zoom-ar-r2"></a>
 
 ## RAVU Zoom AR R2
+
+![Fine branches at double size](images/shader-ravu-zoom-ar-r2-721x222.webp)
+
+Fine branches at double size. With **Off**, **ewa_lanczos** enlarges the picture. With **On** the branches are clearer.
 
 <a id="shaders-ravu-zoom-enabled"></a>
 
@@ -488,6 +532,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 RAVU upscaling with a radius of 3 and anti-ringing.
 
+![Fine branches at double size](images/shader-ravu-zoom-ar-r3-721x222.webp)
+
+Fine branches at double size. With **Off**, **ewa_lanczos** enlarges the picture. With **On** the branches are clearer.
+
 <a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
@@ -497,6 +545,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 ## RAVU Zoom R3
 
 RAVU upscaling with a radius of 3.
+
+![Fine branches at double size, without anti-ringing](images/shader-ravu-zoom-r3-721x222.webp)
+
+Fine branches at double size, without anti-ringing. With **On** the branches have the most contrast, but also bright outlines.
 
 <a id="shaders-ravu-zoom-r3-chain-position"></a>
 

@@ -68,6 +68,14 @@ Nahaufnahme von Schrift. **catmull_rom** ist knackig, **mitchell** weicher, **ga
 
 Pixelgrafik: **nearest** und **oversample** behalten die harten Pixel, **lanczos** verwischt sie.
 
+![Feine Äste in doppelter Größe mit neun Filtern](images/upscaling-branches-719x536.webp)
+
+Feine Äste in doppelter Größe mit neun Filtern. **bicubic** ist am weichsten. **spline36** und **lanczos** zeigen die meisten Details.
+
+![Schrift in doppelter Größe mit denselben Filtern](images/upscaling-lettering-719x536.webp)
+
+Schrift in doppelter Größe mit denselben Filtern. Je schärfer der Filter, desto deutlicher die dunklen Ränder um die Buchstaben.
+
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |
 | **ewa_lanczos** (empfohlen) | Einzelne Haare und Wimpern sind klar. Eine schräge Dachkante oder Stromleitung läuft glatt, ohne kleine Treppen | Eine 1080p-Blu-ray oder eine Netflix-Serie auf einem 4K-Fernseher | hoch |
@@ -100,6 +108,14 @@ Nahaufnahme von Rollladen und Schrift. **lanczos** hat mehr Kontrast, aber dunkl
 
 Nahaufnahme von Schrift, verkleinert. **catmull_rom** ist am schärfsten mit dunklen Rändern, **hermite** hat keine, **bicubic** ist am weichsten.
 
+![Feine Äste, von 4K verkleinert](images/downscaling-branches-719x536.webp)
+
+Feine Äste, von 4K verkleinert. **gaussian**, **bilinear** und **bicubic** verwischen sie. **spline36** und **lanczos** halten sie klar.
+
+![Schrift, von 4K verkleinert](images/downscaling-lettering-718x506.webp)
+
+Schrift, von 4K verkleinert. **hermite** bleibt sauber und ohne Ränder. **lanczos** und **ewa_lanczos** sind schärfer, zeigen aber dunkle Ränder.
+
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |
 | **mitchell** (empfohlen) | Ein Zaun, ein gestreiftes Hemd oder Dachziegel bleiben ruhig, wenn die Kamera schwenkt. Gesichter wirken natürlich | Einen 4K-Film auf einem 1080p- oder 1440p-Monitor | mittel |
@@ -129,6 +145,10 @@ Nahaufnahme eines Nachthimmels, von 4K verkleinert. Bei **Off** (Aus) verschwind
 **Im deutschen Menü:** Hochskalierung der Ebenen (Chroma / Alpha). **Chroma** heißt Farbe. Ein Video speichert Helligkeit und Farbe getrennt, als zwei Ebenen. Die meisten Videos speichern Farbe gröber als Helligkeit. Dieser Filter rechnet sie wieder hoch. Am ehesten siehst du es am Rand roter oder blauer Schrift, und selbst da ist der Unterschied klein.
 
 **Nimm ewa_lanczos.** Bei schwacher Grafikkarte nimm **bilinear**.
+
+![Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos](images/chroma-methods-716x307.webp)
+
+Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos. Die normalen Filter unterscheiden sich nur wenig. Die Shader **KrigBilateral** und **CfL Prediction** machen die Kanten sauber.
 
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |

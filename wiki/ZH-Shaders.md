@@ -39,6 +39,18 @@
 
 以下是日常观看中的例子。每次只更改一项设置，并对比同一场景。
 
+![放大着色器与两种普通滤镜的比较，细树枝放大两倍](images/shader-upscalers-719x355.webp)
+
+放大着色器与两种普通滤镜的比较，细树枝放大两倍。 **bilinear** 和 **ewa_lanczos** 较柔和，着色器使树枝更突出。
+
+![同样的比较，使用文字](images/shader-upscalers-lettering-719x355.webp)
+
+同样的比较，使用文字。着色器的边缘比 **ewa_lanczos** 更锐利。
+
+![缩小着色器，从 4K 缩小的细树枝](images/shader-downscalers-719x174.webp)
+
+缩小着色器，从 4K 缩小的细树枝。 **SSimDownscaler** 对比最强， **DPID** 保留许多细枝，不使用着色器的 **mitchell** 最柔和。
+
 | 情况 | 设置 | 检查要点 |
 | --- | --- | --- |
 | 在大屏幕上播放旧动漫 DVD。 | [Anime4K CNN 2x M](#shaders-anime4k-cnn-2x-m)或 [ArtCNN C4F16](#shaders-artcnn-c4f16)。 | 线条应当干净。用 Ctrl+J 检查渲染时间。 |
@@ -96,6 +108,10 @@
 <a id="shaders-amd-cas-enabled"></a>
 
 对比度自适应锐化。请对比细纹理和硬边缘。
+
+![柔和树叶的特写](images/shader-cas-717x224.webp)
+
+柔和树叶的特写。选择 **On** （开启）时边缘更清晰。此处 **强度 (STR)** 为 1。
 
 | 设置 | 作用 |
 | --- | --- |
@@ -215,6 +231,10 @@
 
 减少颜色噪声。请检查细微的颜色过渡。
 
+![带有彩色噪点的画面特写](images/shader-chroma-denoise-717x224.webp)
+
+带有彩色噪点的画面特写。选择 **On** （开启）时色斑消失。此处 **阈值 (THR)** 为 25。
+
 | 设置 | 作用 |
 | --- | --- |
 | <a id="shaders-chroma-denoise-threshold-thr"></a>**阈值 (THR)** | 控制色度噪声的阈值，采用着色器的 0–255 刻度。它针对不想要的彩色斑点或颜色波动，而不是主要用于去除单色颗粒。 |
@@ -230,6 +250,10 @@
 <a id="shaders-clarity-enabled"></a>
 
 增强局部对比度。阴影和高光有各自的强度控制。
+
+![灰蒙蒙的画面](images/shader-clarity-719x224.webp)
+
+灰蒙蒙的画面。选择 **On** （开启）时树叶和砖块更突出。此处 **强度 (STR)** 和 **阴影强度 (STRD)** 为 1。
 
 | 设置 | 作用 |
 | --- | --- |
@@ -296,6 +320,10 @@
 
 减少边缘处的光晕。请检查暗色物体周围的亮轮廓。
 
+![带有亮光晕的手绘眼睛特写](images/shader-finedehalo-717x224.webp)
+
+带有亮光晕的手绘眼睛特写。选择 **On** （开启）时光晕几乎消失。此处 **亮光晕强度 (STR_B)** 为 2，两个半径为 3。
+
 | 设置 | 作用 |
 | --- | --- |
 | <a id="shaders-finedehalo-horizontal-radius-rx"></a>**水平半径 (RX)** | 设定用于识别和减少边缘光晕的水平范围。数值越大，可处理越宽的光晕，但也可能影响更大范围的真实细节。 |
@@ -337,6 +365,10 @@
 <a id="shaders-guided-detail-enhance-enabled"></a>
 
 突出局部细节。请留意纹理和轮廓的变化。
+
+![柔和树叶的特写](images/shader-guided-detail-717x224.webp)
+
+柔和树叶的特写。选择 **On** （开启）时叶脉和边缘更突出。此处 **强度 (STR)** 为 2。
 
 | 设置 | 作用 |
 | --- | --- |
@@ -406,6 +438,10 @@
 
 减少色带的另一种方法，可选择添加颗粒。
 
+![昏暗的夜空，此处已提亮](images/shader-neo-f3kdb-719x194.webp)
+
+昏暗的夜空，此处已提亮。选择 **On** （开启）时色阶消失。此处三个阈值均为 0.05。
+
 ![颗粒 为 0 和 0.04：越高，加入的可见噪点越多](images/f3kdb-grain-719x194.webp)
 
 **颗粒** 为 0 和 0.04：越高，加入的可见噪点越多。此处已提亮。
@@ -454,6 +490,10 @@
 
 限制局部像素过冲。请检查细边缘和高光。
 
+![使用 lanczos 放大的文字特写](images/shader-pixelclipper-717x214.webp)
+
+使用 **lanczos** 放大的文字特写。选择 **On** （开启）时暗边消失。
+
 | 设置 | 作用 |
 | --- | --- |
 | <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**图像采样模式 (TAPS_scale)** | **关闭**时用四个采样估算图像边缘的上下限。**开启**时用十二个采样覆盖更大的范围，GPU 开销更高。 |
@@ -469,6 +509,10 @@
 <a id="shaders-ravu-zoom-ar-r2"></a>
 
 ## RAVU Zoom AR R2
+
+![放大两倍的细树枝](images/shader-ravu-zoom-ar-r2-721x222.webp)
+
+放大两倍的细树枝。选择 **Off** （关闭）时由 **ewa_lanczos** 放大。选择 **On** （开启）时树枝更清晰。
 
 <a id="shaders-ravu-zoom-enabled"></a>
 
@@ -488,6 +532,10 @@
 
 半径为 3 并带抗振铃的 RAVU 放大。
 
+![放大两倍的细树枝](images/shader-ravu-zoom-ar-r3-721x222.webp)
+
+放大两倍的细树枝。选择 **Off** （关闭）时由 **ewa_lanczos** 放大。选择 **On** （开启）时树枝更清晰。
+
 <a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
@@ -497,6 +545,10 @@
 ## RAVU Zoom R3
 
 半径为 3 的 RAVU 放大。
+
+![放大两倍的细树枝，无抗振铃](images/shader-ravu-zoom-r3-721x222.webp)
+
+放大两倍的细树枝，无抗振铃。选择 **On** （开启）时树枝对比最强，但也会出现亮边。
 
 <a id="shaders-ravu-zoom-r3-chain-position"></a>
 

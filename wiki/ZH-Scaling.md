@@ -68,6 +68,14 @@
 
 像素画： **nearest** 和 **oversample** 保留硬朗的像素， **lanczos** 会使其模糊。
 
+![使用九种滤镜放大两倍的细树枝](images/upscaling-branches-719x536.webp)
+
+使用九种滤镜放大两倍的细树枝。 **bicubic** 最柔和， **spline36** 和 **lanczos** 细节最多。
+
+![使用相同滤镜放大两倍的文字](images/upscaling-lettering-719x536.webp)
+
+使用相同滤镜放大两倍的文字。滤镜越锐利，字母周围的暗边越明显。
+
 | 滤镜 | 看到的效果 | 例如适合 | GPU 负载 |
 | --- | --- | --- | --- |
 | **ewa_lanczos**（推荐） | 一根根头发和睫毛都很清晰，倾斜的屋檐或电线平滑，没有小台阶 | 在 4K 电视上看 1080p 蓝光或 Netflix 剧集 | 高 |
@@ -100,6 +108,14 @@
 
 缩小后的文字特写。 **catmull_rom** 最锐利但有暗边， **hermite** 没有暗边， **bicubic** 最柔和。
 
+![从 4K 缩小的细树枝](images/downscaling-branches-719x536.webp)
+
+从 4K 缩小的细树枝。 **gaussian** 、 **bilinear** 和 **bicubic** 会使其模糊， **spline36** 和 **lanczos** 保持清晰。
+
+![从 4K 缩小的文字](images/downscaling-lettering-718x506.webp)
+
+从 4K 缩小的文字。 **hermite** 干净且没有暗边。 **lanczos** 和 **ewa_lanczos** 更锐利，但会出现暗边。
+
 | 滤镜 | 看到的效果 | 例如适合 | GPU 负载 |
 | --- | --- | --- | --- |
 | **mitchell**（推荐） | 镜头移动时，栅栏、条纹衬衫或屋瓦保持稳定，人脸自然 | 在 1080p 或 1440p 显示器上看 4K 电影 | 中 |
@@ -129,6 +145,10 @@
 **设置：** 平面放大器 (色度 / Alpha)。**色度**就是颜色。视频将亮度和颜色分开存储，即两个平面。大多数视频的颜色分辨率低于亮度，此滤镜负责将颜色放大。红色或蓝色文字的边缘最容易看出，但差别也很小。
 
 **使用 ewa_lanczos。** 显卡较弱时使用 **bilinear** 。
+
+![红色文字，与大多数视频一样以较低的颜色分辨率保存](images/chroma-methods-716x307.webp)
+
+红色文字，与大多数视频一样以较低的颜色分辨率保存。普通滤镜之间差别很小。着色器 **KrigBilateral** 和 **CfL Prediction** 使边缘干净。
 
 | 滤镜 | 看到的效果 | 例如适合 | GPU 负载 |
 | --- | --- | --- | --- |

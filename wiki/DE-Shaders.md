@@ -39,6 +39,18 @@ Mitgelieferte und eigene Shader sowie ihre Reihenfolge.
 
 Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche dieselbe Szene.
 
+![Shader fürs Vergrößern neben zwei normalen Filtern, feine Äste in doppelter Größe](images/shader-upscalers-719x355.webp)
+
+Shader fürs Vergrößern neben zwei normalen Filtern, feine Äste in doppelter Größe. **bilinear** und **ewa_lanczos** sind weicher, die Shader arbeiten die Äste heraus.
+
+![Derselbe Vergleich mit Schrift](images/shader-upscalers-lettering-719x355.webp)
+
+Derselbe Vergleich mit Schrift. Die Shader haben schärfere Kanten als **ewa_lanczos**.
+
+![Shader fürs Verkleinern, feine Äste von 4K](images/shader-downscalers-719x174.webp)
+
+Shader fürs Verkleinern, feine Äste von 4K. **SSimDownscaler** hat den meisten Kontrast, **DPID** behält viele feine Zweige, **mitchell** ohne Shader ist am weichsten.
+
 | Situation | Einstellung | Worauf achten? |
 | --- | --- | --- |
 | Alte Anime-DVD auf einem großen Bildschirm. | [Anime4K CNN 2x M](#shaders-anime4k-cnn-2x-m) oder [ArtCNN C4F16](#shaders-artcnn-c4f16). | Linien sollen klar sein. Prüfe die Renderzeit mit Strg+J. |
@@ -96,6 +108,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-amd-cas-enabled"></a>
 
 Kontrastadaptive Schärfung. Vergleiche feine Texturen und harte Konturen.
+
+![Nahaufnahme weicher Blätter](images/shader-cas-717x224.webp)
+
+Nahaufnahme weicher Blätter. Bei **On** (Ein) sind die Kanten klarer. **Stärke (STR)** steht hier auf 1.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -215,6 +231,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Dämpft Farbrauschen. Prüfe besonders feine Farbübergänge.
 
+![Nahaufnahme eines Bildes mit Farbrauschen](images/shader-chroma-denoise-717x224.webp)
+
+Nahaufnahme eines Bildes mit Farbrauschen. Bei **On** (Ein) verschwinden die Farbflecken. **Schwellenwert (THR)** steht hier auf 25.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-chroma-denoise-threshold-thr"></a>**Schwellenwert (THR)** | Steuert, welche Farbabweichungen als Rauschen behandelt werden. Starke Korrektur kann kleine farbige Details verwischen. |
@@ -230,6 +250,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-clarity-enabled"></a>
 
 Verstärkt lokalen Kontrast. Schatten und Lichter haben eigene Stärkeregler.
+
+![Ein flaues Bild](images/shader-clarity-719x224.webp)
+
+Ein flaues Bild. Bei **On** (Ein) treten Blätter und Ziegel stärker hervor. **Stärke (STR)** und **Stärke in den Tiefen (STRD)** stehen hier auf 1.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -296,6 +320,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Reduziert Säume an Kanten. Prüfe helle Ränder an dunklen Objekten.
 
+![Nahaufnahme eines gezeichneten Auges mit hellen Säumen](images/shader-finedehalo-717x224.webp)
+
+Nahaufnahme eines gezeichneten Auges mit hellen Säumen. Bei **On** (Ein) sind sie fast weg. **Stärke heller Säume (STR_B)** steht hier auf 2, beide Radien auf 3.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-finedehalo-horizontal-radius-rx"></a>**Horizontaler Radius (RX)** | Höher erfasst breitere Säume links und rechts von Kanten. Feine Details können weicher werden. |
@@ -337,6 +365,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-guided-detail-enhance-enabled"></a>
 
 Verstärkt lokale Details. Prüfe Textur und zusätzliche Säume.
+
+![Nahaufnahme weicher Blätter](images/shader-guided-detail-717x224.webp)
+
+Nahaufnahme weicher Blätter. Bei **On** (Ein) treten Blattadern und Kanten stärker hervor. **Stärke (STR)** steht hier auf 2.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -406,6 +438,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Alternative zur Reduktion von Banding mit optionalem Korn.
 
+![Dunkler Abendhimmel, hier aufgehellt](images/shader-neo-f3kdb-719x194.webp)
+
+Dunkler Abendhimmel, hier aufgehellt. Bei **On** (Ein) verschwinden die Stufen. Die drei Schwellenwerte stehen hier auf 0,05.
+
 ![Körnung 0 und 0,04: Höher fügt sichtbares Rauschen hinzu](images/f3kdb-grain-719x194.webp)
 
 **Körnung** 0 und 0,04: Höher fügt sichtbares Rauschen hinzu. Hier aufgehellt.
@@ -454,6 +490,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Begrenzt lokal auffällige Pixelabweichungen. Prüfe feine Kanten und Spitzlichter.
 
+![Nahaufnahme von Schrift, mit lanczos vergrößert](images/shader-pixelclipper-717x214.webp)
+
+Nahaufnahme von Schrift, mit **lanczos** vergrößert. Bei **On** (Ein) verschwinden die dunklen Ränder.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Abtastmodus für das Bild (TAPS_scale)** | Bei **Aus** prüft PixelClipper vier Abtastpunkte für Bildkanten. Bei **Ein** prüft er zwölf. Das erfasst eine größere Umgebung und braucht mehr GPU-Zeit. |
@@ -469,6 +509,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-ravu-zoom-ar-r2"></a>
 
 ## RAVU Zoom AR R2
+
+![Feine Äste in doppelter Größe](images/shader-ravu-zoom-ar-r2-721x222.webp)
+
+Feine Äste in doppelter Größe. Bei **Off** (Aus) vergrößert **ewa_lanczos** das Bild. Bei **On** (Ein) sind die Äste klarer.
 
 <a id="shaders-ravu-zoom-enabled"></a>
 
@@ -488,6 +532,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 RAVU-Hochskalierung mit Radius 3 und Anti-Ringing.
 
+![Feine Äste in doppelter Größe](images/shader-ravu-zoom-ar-r3-721x222.webp)
+
+Feine Äste in doppelter Größe. Bei **Off** (Aus) vergrößert **ewa_lanczos** das Bild. Bei **On** (Ein) sind die Äste klarer.
+
 <a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
@@ -497,6 +545,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 ## RAVU Zoom R3
 
 RAVU-Hochskalierung mit Radius 3.
+
+![Feine Äste in doppelter Größe, ohne Anti-Ringing](images/shader-ravu-zoom-r3-721x222.webp)
+
+Feine Äste in doppelter Größe, ohne Anti-Ringing. Bei **On** (Ein) haben die Äste den meisten Kontrast, aber auch helle Ränder.
 
 <a id="shaders-ravu-zoom-r3-chain-position"></a>
 

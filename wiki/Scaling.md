@@ -68,6 +68,14 @@ Close-up of lettering. **catmull_rom** is crisp, **mitchell** softer, **gaussian
 
 Pixel art: **nearest** and **oversample** keep the hard pixels, **lanczos** blurs them.
 
+![Fine branches at double size with nine filters](images/upscaling-branches-719x536.webp)
+
+Fine branches at double size with nine filters. **bicubic** is the softest. **spline36** and **lanczos** show the most detail.
+
+![Lettering at double size with the same filters](images/upscaling-lettering-719x536.webp)
+
+Lettering at double size with the same filters. The sharper the filter, the clearer the dark outlines around the letters.
+
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
 | **ewa_lanczos** (recommended) | Single hairs and eyelashes are clear. A slanted roof edge or power line runs smoothly, without small steps | A 1080p Blu-ray or a Netflix series on a 4K TV | high |
@@ -100,6 +108,14 @@ Close-up of a blind and lettering. **lanczos** has more contrast, but dark outli
 
 Close-up of lettering, scaled down. **catmull_rom** is the sharpest with dark outlines, **hermite** has none, **bicubic** is the softest.
 
+![Fine branches, scaled down from 4K](images/downscaling-branches-719x536.webp)
+
+Fine branches, scaled down from 4K. **gaussian**, **bilinear** and **bicubic** blur them. **spline36** and **lanczos** keep them clear.
+
+![Lettering, scaled down from 4K](images/downscaling-lettering-718x506.webp)
+
+Lettering, scaled down from 4K. **hermite** stays clean without outlines. **lanczos** and **ewa_lanczos** are sharper, but show dark outlines.
+
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
 | **mitchell** (recommended) | A fence, a striped shirt or roof tiles stay calm when the camera moves. Faces look natural | A 4K movie on a 1080p or 1440p monitor | medium |
@@ -129,6 +145,10 @@ Close-up of a night sky, scaled down from 4K. With **Off** the stars almost disa
 **Setting:** Plane Upscaler (Chroma / Alpha). **Chroma** means color. A video stores brightness and color separately, as two planes. Most videos store color at a lower resolution than brightness. This filter enlarges it. You notice it most at the edges of red or blue lettering, and even there the difference is small.
 
 **Use ewa_lanczos.** On a weak graphics card use **bilinear**.
+
+![Red lettering, saved with coarse color as in most videos](images/chroma-methods-716x307.webp)
+
+Red lettering, saved with coarse color as in most videos. The normal filters differ only slightly. The shaders **KrigBilateral** and **CfL Prediction** make the edges clean.
 
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
