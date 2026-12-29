@@ -233,7 +233,7 @@ def main():
         print('Native test PID', process.pid, flush=True)
         timed_out = False
         try:
-            timeout = 6 if options.flush_race else 90 if options.test == 'test_quality_benchmark' else 60 if options.hiccup else 35
+            timeout = 6 if options.flush_race else 90 if options.test == 'test_quality_benchmark' else 60 if options.hiccup or options.test == 'test_output_consistency' else 35
             if options.test == 'test_resize_shaders':
                 # Cold shader compiles (ArtCNN) on the worker, twice.
                 timeout = 240

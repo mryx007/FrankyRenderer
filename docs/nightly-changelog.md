@@ -13,3 +13,4 @@
 - Auto tone mapping: HDR10+ films with a straight-line curve are no longer too dark ([#124](https://github.com/mryx007/FrankyRenderer/issues/124))
 - Switch Display Mode in Fullscreen: no stuttering when a listed mode is not available on the display
 - PixelClipper: colors no longer turn grey at the top and bottom when black bars are cropped
+- SDR video in BT.2020 or P3 keeps its strong colors when Windows HDR is on ([#127](https://github.com/mryx007/FrankyRenderer/issues/127))

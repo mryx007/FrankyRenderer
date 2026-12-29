@@ -2045,17 +2045,48 @@ struct PlaceboBackend::State
     // integer signal, as sRGB times gain (Windows' SDR white / 80); HDR10 as PQ
     // BT.2020 to linear BT.709 nits / 80, colours outside BT.709 kept as
     // negative values.
-    bool ConvertFloatStage(pl_tex output, bool hdr10, float gain, int ditherBits)
+    // wide: the stage holds SDR in BT.2020 primaries instead of BT.709. An
+    // integer output is then PQ BT.2020, dithered to ditherBits as stored.
+    bool ConvertFloatStage(pl_tex output, bool hdr10, bool wide, float gain, int ditherBits)
     {
         if (!floatDispatch)
             floatDispatch = pl_dispatch_create(log, d3d->gpu);
         if (!floatDispatch)
             return false;
-        if (hdr10)
+        const pl_matrix3x3 m = pl_get_color_mapping_matrix(pl_raw_primaries_get(PL_COLOR_PRIM_BT_2020),
+                                                           pl_raw_primaries_get(PL_COLOR_PRIM_BT_709),
+                                                           PL_INTENT_RELATIVE_COLORIMETRIC);
+        const bool pq = wide && output->params.format->type != PL_FMT_FLOAT;
+        if (pq)
         {
-            const pl_matrix3x3 m = pl_get_color_mapping_matrix(pl_raw_primaries_get(PL_COLOR_PRIM_BT_2020),
-                                                               pl_raw_primaries_get(PL_COLOR_PRIM_BT_709),
-                                                               PL_INTENT_RELATIVE_COLORIMETRIC);
+            const bool limited = settings.outputLevels == 2;
+            sprintf_s(floatBody,
+                      "{ const float m1 = 2610.0 / 16384.0, m2 = 2523.0 / 32.0, c1 = 3424.0 / 4096.0,"
+                      " c2 = 2413.0 / 128.0, c3 = 2392.0 / 128.0;"
+                      " vec3 c = clamp(color.rgb, vec3(0.0), vec3(1.0));"
+                      " c = mix(c / 12.92, pow((c + vec3(0.055)) / 1.055, vec3(2.4)), step(vec3(0.04045), c));"
+                      " vec3 y = pow(c * %.9f, vec3(m1));"
+                      " color.rgb = pow((vec3(c1) + c2 * y) / (vec3(1.0) + c3 * y), vec3(m2)) * %.9f + vec3(%.9f); }",
+                      double(gain) * 80 / 10000,
+                      limited ? 876. / 1023 : 1.,
+                      limited ? 64. / 1023 : 0.);
+        }
+        else if (wide)
+            sprintf_s(floatBody,
+                      "{ vec3 c = clamp(color.rgb, vec3(0.0), vec3(1.0));"
+                      " c = mix(c / 12.92, pow((c + vec3(0.055)) / 1.055, vec3(2.4)), step(vec3(0.04045), c));"
+                      " color.rgb = mat3(%.9f, %.9f, %.9f, %.9f, %.9f, %.9f, %.9f, %.9f, %.9f) * c * %.9f; }",
+                      m.m[0][0],
+                      m.m[1][0],
+                      m.m[2][0],
+                      m.m[0][1],
+                      m.m[1][1],
+                      m.m[2][1],
+                      m.m[0][2],
+                      m.m[1][2],
+                      m.m[2][2],
+                      double(gain));
+        else if (hdr10)
             sprintf_s(floatBody,
                       "{ const float m1 = 2610.0 / 16384.0, m2 = 2523.0 / 32.0, c1 = 3424.0 / 4096.0,"
                       " c2 = 2413.0 / 128.0, c3 = 2392.0 / 128.0;"
@@ -2071,7 +2102,6 @@ struct PlaceboBackend::State
                       m.m[0][2],
                       m.m[1][2],
                       m.m[2][2]);
-        }
         else
             sprintf_s(floatBody,
                       "{ vec3 c = clamp(color.rgb, vec3(0.0), vec3(1.0));"
@@ -2088,8 +2118,13 @@ struct PlaceboBackend::State
         }
         // Dither the integer-like signal to the depth the display receives,
         // with the chosen method (error diffusion falls back to blue noise).
-        if (ditherBits && options && options->params.dither_params)
-            pl_shader_dither(sh, ditherBits, &floatDither, options->params.dither_params);
+        const auto dither = [&]
+        {
+            if (ditherBits && options && options->params.dither_params)
+                pl_shader_dither(sh, ditherBits, &floatDither, options->params.dither_params);
+        };
+        if (!pq)
+            dither();
         pl_custom_shader custom = {};
         custom.description = "16-bit float output";
         custom.input = custom.output = PL_SHADER_SIG_COLOR;
@@ -2099,6 +2134,8 @@ struct PlaceboBackend::State
             pl_dispatch_abort(floatDispatch, &sh);
             return false;
         }
+        if (pq)
+            dither();
         pl_dispatch_params params = {};
         params.shader = &sh;
         params.target = output;
@@ -4285,6 +4322,12 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
                         !pl_color_space_is_hdr(&s.image.color) && s.rtx.HdrUsable() && s.image.num_planes;
     const bool hdr = rtxHdr || (s.settings.hdrMode != 2 && s.settings.hdrPassthrough && s.HdrActive() &&
                                 pl_color_space_is_hdr(&s.image.color));
+    // SDR with colours beyond BT.709 keeps them on a Windows HDR output, which
+    // carries BT.2020, at the brightness Windows gives SDR (issue #127). An ICC
+    // profile or a 3D LUT describes the normal SDR output and leaves it as is.
+    bool wideSdr = !hdr && s.HdrActive() && !pl_color_space_is_hdr(&s.image.color) &&
+                   pl_color_primaries_is_wide_gamut(s.image.color.primaries) && !s.settings.iccEnabled &&
+                   !(s.colors && s.colors->lut);
     // SDR mapped to a BT.2020 display gamut (see the render target below).
     s.nativeHdr.SignalBt2020(monitor,
                              !hdr && !s.HdrActive() && s.settings.displayPrimaries == 3 && !s.settings.iccEnabled);
@@ -4299,7 +4342,13 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
         const float peak = s.DisplayPeak();
         hint.hdr.max_luma = peak > 0 ? peak : 1000;
     }
-    if (!hdr)
+    const float sdrWhite = s.SdrWhite() > 0 ? s.SdrWhite() : PL_COLOR_SDR_WHITE;
+    if (wideSdr && s.settings.outputFormat != 3)
+    {
+        hint = pl_color_space_hdr10;
+        hint.hdr.max_luma = sdrWhite;
+    }
+    else if (!hdr)
         hint.hdr.max_luma = PL_COLOR_SDR_WHITE;
     if (hdr && s.settings.hdrMode == 3)
     {
@@ -4324,10 +4373,12 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
     // subtitles and statistics. The last pass converts that picture as Windows
     // converts the 10-bit output: SDR as sRGB at Windows' SDR content
     // brightness (with Windows HDR off: white 1.0), HDR10 as PQ BT.2020.
+    // Wide SDR takes the same way, also into a 10-bit HDR10 output.
     pl_tex swapTexture = nullptr;
     float floatGain = 1;
     int floatDitherBits = 0;
-    if (target.color.transfer == PL_COLOR_TRC_SCRGB)
+    const bool scRgb = target.color.transfer == PL_COLOR_TRC_SCRGB;
+    if (scRgb || (wideSdr && target.color.transfer == PL_COLOR_TRC_PQ))
     {
         const auto& planeTex = target.planes[0].texture->params;
         if (!s.floatStage || s.floatStage->params.w != planeTex.w || s.floatStage->params.h != planeTex.h)
@@ -4336,7 +4387,7 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
             pl_tex_params stage = {};
             stage.w = planeTex.w;
             stage.h = planeTex.h;
-            stage.format = planeTex.format;
+            stage.format = scRgb ? planeTex.format : pl_find_named_fmt(s.d3d->gpu, "rgba16f");
             stage.renderable = stage.sampleable = true;
             // libplacebo clears the black bars with a texture clear; without it
             // host subtitles there stay from frame to frame (issue #47).
@@ -4357,7 +4408,7 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
                 target.color.hdr.prim = {};
             }
             if (!hdr && s.HdrActive())
-                floatGain = (s.SdrWhite() > 0 ? s.SdrWhite() : PL_COLOR_SDR_WHITE) / 80.f;
+                floatGain = sdrWhite / 80.f;
             // Windows rounds the float picture to what the display receives,
             // without dithering: the conversion pass dithers to that depth
             // (Dither Target Bit Depth Auto, else its setting), in the signal
@@ -4365,6 +4416,12 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
             floatDitherBits = s.settings.displayDepth ? s.settings.displayDepth : s.displayBits;
             if (floatDitherBits < 4 || floatDitherBits >= 16)
                 floatDitherBits = 0;
+            if (!scRgb)
+            {
+                const int depth = planeTex.format->component_depth[0];
+                floatDitherBits = s.settings.displayDepth ? std::min(s.settings.displayDepth, depth) : depth;
+                target.repr.bits = {};
+            }
         }
     }
     if (!hdr)
@@ -4388,6 +4445,10 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
                                                               PL_COLOR_PRIM_DISPLAY_P3};
     if (sdrTarget && s.settings.displayPrimaries > 0)
         target.color.primaries = DisplayPrimaries[s.settings.displayPrimaries];
+    // Without a stage (no memory) the picture stays as before.
+    wideSdr = wideSdr && swapTexture;
+    if (wideSdr)
+        target.color.primaries = PL_COLOR_PRIM_BT_2020;
     // A pure-power display gamma is encoded with the nearest of libplacebo's
     // curves (1.8 to 2.8 in steps of 0.2), then raised to the exact gamma.
     static constexpr pl_color_transfer PowerCurves[] = {PL_COLOR_TRC_GAMMA18,
@@ -4431,7 +4492,7 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
     if (s.presentColorProbe)
         s.presentColorProbe(target.color);
 #endif
-    const auto format = target.planes[0].texture->params.format;
+    const auto format = (swapTexture ? swapTexture : target.planes[0].texture)->params.format;
     const int textureFormat = format->component_depth[0] * (format->type == PL_FMT_FLOAT ? -1 : 1);
     LARGE_INTEGER begin = {}, end = {}, frequency = {};
     QueryPerformanceFrequency(&frequency);
@@ -4441,7 +4502,9 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
     bool rendered = s.Render(target, hdr, false, true, s.lensShown);
     if (rendered && swapTexture)
     {
-        rendered = s.ConvertFloatStage(swapTexture, hdr, floatGain, floatDitherBits);
+        rendered = s.ConvertFloatStage(swapTexture, hdr, wideSdr, floatGain, floatDitherBits);
+        if (wideSdr && !scRgb)
+            s.outputLevels = s.settings.outputLevels == 2 ? 2 : 1;
         // Ctrl+J: the depth the conversion dithered to.
         if (floatDitherBits && s.options && s.options->params.dither_params)
             s.outputDitherDepth = floatDitherBits;

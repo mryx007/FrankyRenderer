@@ -85,15 +85,19 @@ struct Case
     int hdrMode = 2;
     bool dither = false; // the default Blue Noise dithering instead of none
     float layer = -1;    // opacity of a subtitle layer over the whole picture, -1: none
+    // SDR source with wide colours, in a BT.2020 matrix; unknown: BT.709.
+    pl_color_primaries wide = PL_COLOR_PRIM_UNKNOWN;
+    bool greyLayer = false;  // a neutral subtitle layer instead of a brown one
+    bool afterOther = false; // the same window showed SDR of the other gamut before
     RenderSettings settings;
 };
 
 HWND g_window = nullptr;
 
-std::vector<uint8_t> Picture(bool hdr)
+std::vector<uint8_t> Picture(bool bt2020)
 {
-    // NV12, limited range, BT.709 (SDR) or BT.2020 NCL (HDR) matrix.
-    const double kr = hdr ? .2627 : .2126, kb = hdr ? .0593 : .0722, kg = 1 - kr - kb;
+    // NV12, limited range, BT.709 or BT.2020 NCL matrix.
+    const double kr = bt2020 ? .2627 : .2126, kb = bt2020 ? .0593 : .0722, kg = 1 - kr - kb;
     std::vector<uint8_t> data(Width * Height * 3 / 2);
     for (int p = 0; p < PatchCount; ++p)
     {
@@ -113,6 +117,29 @@ std::vector<uint8_t> Picture(bool hdr)
             }
     }
     return data;
+}
+
+// What an SDR picture in wide primaries should show with Windows HDR on: its
+// own colours, white at Windows' SDR brightness.
+Output Faithful(const Case& test, float windowsWhite)
+{
+    Output out;
+    out.ok = out.hdrOn = true;
+    out.windowsWhite = windowsWhite;
+    const double white = windowsWhite > 0 ? windowsWhite : 203, kr = .2627, kb = .0593, kg = 1 - kr - kb;
+    const pl_matrix3x3 toXyz = pl_get_rgb2xyz_matrix(pl_raw_primaries_get(test.wide));
+    const auto data = Picture(true);
+    for (int p = 0; p < PatchCount; ++p)
+    {
+        const auto* uv = &data[Width * Height + p * PatchWidth];
+        const double y = (data[p * PatchWidth] - 16) / 219.0, cb = (uv[0] - 128) / 224.0, cr = (uv[1] - 128) / 224.0;
+        const double red = y + 2 * (1 - kr) * cr, blue = y + 2 * (1 - kb) * cb;
+        const double rgb[3] = {red, (y - kr * red - kb * blue) / kg, blue};
+        for (int r = 0; r < 3; ++r)
+            for (int c = 0; c < 3; ++c)
+                out.light[p].c[r] += toXyz.m[r][c] * SrgbDecode(rgb[c]) * white;
+    }
+    return out;
 }
 
 Output Render(const Case& test, int outputFormat)
@@ -144,10 +171,22 @@ Output Render(const Case& test, int outputFormat)
     }
     else
     {
-        f.matrix = PL_COLOR_SYSTEM_BT_709;
+        f.matrix = test.wide ? PL_COLOR_SYSTEM_BT_2020_NC : PL_COLOR_SYSTEM_BT_709;
         f.color = pl_color_space_bt709;
+        if (test.wide)
+            f.color.primaries = test.wide;
     }
-    const auto data = Picture(test.hdrSource);
+    if (test.afterOther)
+    {
+        VideoFrame other = f;
+        other.matrix = test.wide ? PL_COLOR_SYSTEM_BT_709 : PL_COLOR_SYSTEM_BT_2020_NC;
+        other.color.primaries = test.wide ? PL_COLOR_PRIM_BT_709 : PL_COLOR_PRIM_BT_2020;
+        const auto before = Picture(!test.wide);
+        for (int i = 0; i < 2; ++i)
+            if (FAILED(b.Upload(other, before.data(), before.size())) || FAILED(b.Present()))
+                return out;
+    }
+    const auto data = Picture(test.hdrSource || test.wide);
     if (FAILED(b.Upload(f, data.data(), data.size())))
         return out;
     if (test.layer >= 0)
@@ -158,7 +197,9 @@ Output Render(const Case& test, int outputFormat)
                 context->OMGetRenderTargets(1, &view, nullptr);
                 if (!view)
                     return E_FAIL;
-                const float a = test.layer, colour[4] = {.6f * a, .4f * a, .2f * a, a}; // premultiplied
+                const float a = test.layer; // premultiplied
+                const float colour[4] = {
+                    .6f * a, (test.greyLayer ? .6f : .4f) * a, (test.greyLayer ? .6f : .2f) * a, a};
                 context->ClearRenderTargetView(view.Get(), colour);
                 return S_OK;
             });
@@ -242,7 +283,8 @@ Output Render(const Case& test, int outputFormat)
                 }
             }
         });
-    if (FAILED(b.Present()) || out.format == DXGI_FORMAT_UNKNOWN)
+    // The swapchain takes a new signal format with the second frame.
+    if (FAILED(b.Present()) || FAILED(b.Present()) || out.format == DXGI_FORMAT_UNKNOWN)
         return out;
     const bool fp16 = out.format == DXGI_FORMAT_R16G16B16A16_FLOAT;
     if (GetEnvironmentVariableW(L"OUTPUT_CONSISTENCY_TRACE", nullptr, 0))
@@ -251,7 +293,9 @@ Output Render(const Case& test, int outputFormat)
                int(out.format),
                int(target.transfer),
                int(target.primaries));
-    out.pq = !fp16 && target.transfer == PL_COLOR_TRC_PQ;
+    // Wide SDR is rendered as sRGB in BT.2020 first; its HDR output is PQ.
+    out.pq = !fp16 && (target.transfer == PL_COLOR_TRC_PQ ||
+                       (out.hdrOn && test.wide && target.primaries == PL_COLOR_PRIM_BT_2020));
     const bool limited = !fp16 && test.settings.outputLevels == 2;
     const double white = out.windowsWhite > 0 ? out.windowsWhite : 203;
     for (int p = 0; p < PatchCount; ++p)
@@ -404,6 +448,88 @@ int main()
             failures += Compare(test, "10-bit", ten, "8-bit", eight);
         failures += Compare(test, "10-bit", ten, "16-bit", sixteen);
     }
+
+    // SDR in BT.2020 or P3 keeps its colours with Windows HDR on (issue 127).
+    for (const bool p3 : {false, true})
+        for (const int change : {0, 1, 2, 3, 4})
+        {
+            if (p3 && change)
+                break;
+            Case wide;
+            wide.name = std::string("SDR in ") + (p3 ? "P3" : "BT.2020");
+            wide.wide = p3 ? PL_COLOR_PRIM_DISPLAY_P3 : PL_COLOR_PRIM_BT_2020;
+            if (change == 1)
+                wide.name += ", RGB Levels TV", wide.settings.outputLevels = 2;
+            if (change == 2)
+                wide.name += ", Display Gamut P3", wide.settings.displayPrimaries = 5;
+            if (change == 3)
+                wide.name += ", SDR Gamma Processing 2.40", wide.settings.sdrGammaCurve = 240;
+            if (change == 4)
+                wide.name += ", dithered", wide.dither = true;
+            const auto eight = Render(wide, 1), ten = Render(wide, 2), sixteen = Render(wide, 3);
+            if (!eight.ok || !ten.ok || !sixteen.ok)
+            {
+                printf("FAIL %-44s could not render\n", wide.name.c_str());
+                ++failures;
+                continue;
+            }
+            failures += Compare(wide, "10-bit", ten, "8-bit", eight);
+            failures += Compare(wide, "10-bit", ten, "16-bit", sixteen);
+            if (ten.hdrOn && change != 3)
+                failures += Compare(wide, "source", Faithful(wide, ten.windowsWhite), "10-bit", ten);
+            else if (!ten.hdrOn && !change)
+            {
+                printf("SKIP %-44s colours of the source need Windows HDR on\n", wide.name.c_str());
+                ++skipped;
+            }
+        }
+    // The next file switches the output back and forth.
+    for (const auto primaries : {PL_COLOR_PRIM_UNKNOWN, PL_COLOR_PRIM_BT_2020})
+        for (const int format : {1, 2, 3})
+        {
+            Case fresh;
+            fresh.wide = primaries;
+            fresh.name = std::string(primaries ? "BT.2020 after BT.709 SDR, " : "BT.709 after BT.2020 SDR, ") +
+                         (format == 1   ? "8-bit"
+                          : format == 2 ? "10-bit"
+                                        : "16-bit");
+            Case next = fresh;
+            next.afterOther = true;
+            const auto a = Render(fresh, format), b = Render(next, format);
+            if (a.ok && b.ok && a.format == b.format)
+                failures += Compare(next, "new window", a, "same window", b);
+            else
+            {
+                printf("FAIL %-44s formats %d and %d\n", next.name.c_str(), int(a.format), int(b.format));
+                ++failures;
+            }
+        }
+    // Subtitles over it look as over any other SDR video.
+    for (const float layer : {.5f, 1.f})
+        for (const int format : {2, 3})
+        {
+            if (layer < 1 && format == 3)
+                break;
+            Case normal, wide;
+            normal.layer = wide.layer = layer;
+            // Colours blend slightly differently in another gamut, grey must not.
+            normal.greyLayer = wide.greyLayer = layer < 1;
+            wide.wide = PL_COLOR_PRIM_BT_2020;
+            wide.name = "Subtitles on BT.2020 SDR, " + std::to_string(int(layer * 100)) + " % opaque, " +
+                        (format == 2 ? "10-bit" : "16-bit");
+            auto a = Render(normal, format), b = Render(wide, format);
+            // Half transparent, only the grey patches have the same picture below.
+            for (int p = 0; p < PatchCount; ++p)
+                if (layer < 1 && (Patches[p].r != Patches[p].g || Patches[p].g != Patches[p].b))
+                    a.light[p] = b.light[p] = {};
+            if (a.ok && b.ok)
+                failures += Compare(wide, "over BT.709", a, "over BT.2020", b);
+            else
+            {
+                printf("FAIL %-44s could not render\n", wide.name.c_str());
+                ++failures;
+            }
+        }
 
     // A subtitle layer must look the same with TV and PC levels: its transparent
     // parts once raised black from 16 to 32 (issue 121).
