@@ -157,6 +157,11 @@ a[id^="doc-"]:target, :is(h2, h3, h4)[id^="doc-"]:target { color: var(--accent-s
 }
 
 main { min-width: 0; }
+/* Slightly stronger text. Firefox has no font weight between 400 and 600 here. */
+article { color: light-dark(#403f4c, #d3d1dc); -webkit-text-stroke: .25px; }
+article :where(h1, h2, h3, h4, summary, td:first-child) { color: var(--text); }
+/* Bold text keeps its own weight. */
+article :is(h1, h2, h3, h4, th, td:first-child, strong, summary, .card-title, .hero-actions a, .entry-use span) { -webkit-text-stroke: 0; }
 .breadcrumb { color: var(--muted); font-size: .83rem; margin-bottom: .55rem; }
 .breadcrumb a { color: var(--muted); }
 article:focus, .search-view:focus { outline: none; }
