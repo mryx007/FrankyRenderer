@@ -117,7 +117,6 @@ a[id^="doc-"]:target, :is(h2, h3, h4)[id^="doc-"]:target { color: var(--accent-s
   padding: 1.75rem clamp(1rem, 2.4vw, 2.5rem) 3.5rem;
 }
 .layout:is(.home, .searching) { grid-template-columns: minmax(11.5rem, 15rem) minmax(0, 1fr); }
-.layout.home main { max-width: 71rem; }
 .sidebar, .section-panel { position: sticky; top: calc(var(--header-height) + 1.75rem); align-self: start; max-height: calc(100dvh - var(--header-height) - 2.25rem); overflow: auto; scrollbar-width: thin; padding: 0 .22rem .25rem; }
 .sidebar nav, .section-panel nav { display: grid; align-content: start; }
 .nav-group + .nav-group { margin-top: .95rem; }
@@ -209,20 +208,20 @@ article .article-source { padding-top: 1.1rem; font-size: .85rem; margin-top: 1.
 .hero-actions a:first-child { background: var(--accent-tint); color: var(--accent-strong); }
 .hero-actions a:hover { border-color: var(--accent); color: var(--accent-strong); }
 .home-intro { color: var(--muted); font-size: .9rem; }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.1rem; }
 .card {
   position: relative;
-  padding: .8rem .9rem;
-  min-height: 6.6rem;
+  padding: 1.4rem 1.5rem;
+  min-height: 8.75rem;
   border: 1px solid var(--line);
   border-radius: .63rem;
   background: var(--surface);
 }
 .card:focus-within, .card:hover { border-color: var(--line-strong); }
-.card .card-title { display: inline-flex; align-items: baseline; gap: .43rem; color: var(--text); font-weight: 720; line-height: 1.35; text-decoration: none; }
+.card .card-title { display: inline-flex; align-items: baseline; gap: .43rem; color: var(--text); font-size: 1.2rem; font-weight: 720; line-height: 1.35; text-decoration: none; }
 .card .card-title:hover { color: var(--accent-strong); text-decoration: underline; }
 .card .card-title::after { content: " →" / ""; color: var(--muted); font-size: .77em; }
-.card p { color: var(--muted); font-size: .87rem; line-height: 1.5; margin: .48rem 0 0; }
+.card p { color: var(--muted); font-size: 1rem; line-height: 1.5; margin: .48rem 0 0; }
 
 .searching :is(#article, .breadcrumb, .section-panel) { display: none; }
 .search-view { max-width: 53rem; }
@@ -277,8 +276,9 @@ article .article-source { padding-top: 1.1rem; font-size: .85rem; margin-top: 1.
   .brand small { display: none; }
   .language a { padding-inline: .35rem; }
   .cards { gap: .5rem; }
-  .card { padding: .61rem; min-height: 6.25rem; }
+  .card { padding: .7rem; min-height: 7rem; }
   .card .card-title { font-size: .86rem; }
+  .card p { font-size: .87rem; }
 }
 
 /* Chinese: no tightened headings. */

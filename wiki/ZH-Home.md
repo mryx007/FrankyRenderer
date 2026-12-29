@@ -23,20 +23,4 @@
 | [API (Control Channel)](ZH-Control-Channel.md) | 用其他程序控制 FrankyRenderer |
 | [故障排除](ZH-Troubleshooting.md) | 统计信息、RTX 故障与诊断报告 |
 
-## 近期变化
-
-- 新增：[HDR 3D LUT](ZH-Color-Management.md#color-management-hdr-3d-lut)、[统计信息覆盖顶部黑边](ZH-General.md#general-image-analysis-statistics-over-top-bar)、[图像缩放](ZH-Scaling.md#scaling-filters)中的 spline36、spline64 和 lanczos4 滤镜，以及用于打开设置的[快捷键](ZH-Shortcuts.md)。
-- [垂直画面位置](ZH-Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-vertical-image-position)可将画面对齐到顶部或底部；启用字幕保护后，被裁剪的黑边中检测到的内嵌字幕仍会显示。
-- [使用杜比视界](ZH-HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-use-dolby-vision)设为**关闭**时，配置文件 7 和 8 使用 HDR10 或 HLG 基础层播放。
-- [使用视频文件夹中的 LUT](ZH-Color-Management.md#color-management-3d-lut-lut-from-video-folder)会选用视频旁边的 .cube 文件。
-- [外观与统计信息](ZH-General.md#general-themes)、[着色器排序](ZH-Shaders.md#shaders-chain-controls-automatic-order)、[设置备份](ZH-Profiles.md#settings-backup-and-restore)和 [Ctrl+J 时间数据](ZH-Troubleshooting.md#rendering-time-and-drops)的说明已更新。
-
 请先选好显示器和配置文件，每次只更改一项设置。对比同一场景，并按 **Ctrl+J** 查看当前实际生效的处理。
-
-## 播放器与参考资料
-
-请使用兼容的 64 位播放器。在 **MPC-BE 1.9.3 或更新版本**、带原生支持的 **PotPlayer 261030 Beta 64 位或更新版本**，或 **MPC-HC 2.8.5.14 或更新版本**的“选项 > 回放 > 输出”中选择 FrankyRenderer。
-
-从 1.2.1 或更早版本升级到较新的 Nightly 时，请以管理员身份运行一次 Install.cmd，以清除旧的安装脚本和注册表备份。
-
-[来源](ZH-Sources.md)说明本指南所依据的代码和文档。[下载稳定版](https://github.com/mryx007/FrankyRenderer/releases/latest) · [下载 Nightly 版](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest) · [报告问题](https://github.com/mryx007/FrankyRenderer/issues)

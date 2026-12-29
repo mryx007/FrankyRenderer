@@ -23,20 +23,4 @@ This guide follows the development version. Newer options are available in the [
 | [API (Control Channel)](Control-Channel.md) | Control FrankyRenderer from other programs |
 | [Troubleshooting](Troubleshooting.md) | Statistics, RTX failures and diagnostic reports |
 
-## Recent changes
-
-- New: [HDR 3D LUT](Color-Management.md#color-management-hdr-3d-lut), [Statistics Over Top Bar](General.md#general-image-analysis-statistics-over-top-bar), the filters spline36, spline64 and lanczos4 under [Scaling](Scaling.md#scaling-filters), and a [shortcut](Shortcuts.md) that opens the settings.
-- [Vertical Image Position](Black-Bars-and-Zoom.md#black-bars-zoom-detection-zoom-vertical-image-position) aligns the active picture and keeps detected burned-in subtitles visible in cropped bars with subtitle protection enabled.
-- [Use Dolby Vision](HDR-and-Color-Mapping.md#hdr-color-mapping-hdr-output-use-dolby-vision) uses the HDR10 or HLG base layer of Profiles 7 and 8 when set to **Off**.
-- [LUT from Video Folder](Color-Management.md#color-management-3d-lut-lut-from-video-folder) selects a .cube file alongside the video.
-- [Appearance and statistics](General.md#general-themes), [shader order](Shaders.md#shaders-chain-controls-automatic-order), [settings backups](Profiles.md#settings-backup-and-restore) and [Ctrl+J timing](Troubleshooting.md#rendering-time-and-drops) have updated instructions.
-
 Change one setting at a time on the selected display and profile. Compare the same scene and press **Ctrl+J** to see what processing is active.
-
-## Players and references
-
-Use a compatible 64-bit player. Select FrankyRenderer in **MPC-BE 1.9.3 or newer**, **PotPlayer 261030 Beta 64-bit or newer** with native support, or **MPC-HC 2.8.5.14 or newer** under Options > Playback > Output.
-
-When upgrading to a recent Nightly from 1.2.1 or earlier, run Install.cmd once as administrator to remove the legacy setup script and registration backup.
-
-[Sources](Sources.md) explains the code/documentation basis. [Stable downloads](https://github.com/mryx007/FrankyRenderer/releases/latest) · [Nightly downloads](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest) · [Report a bug](https://github.com/mryx007/FrankyRenderer/issues)
