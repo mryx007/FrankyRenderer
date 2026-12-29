@@ -4,6 +4,7 @@
 #include <windowsx.h>
 #include <algorithm>
 #include <cmath>
+#include <functional>
 #include <string>
 #include <vector>
 #include "UI/MenuTheme.h"
@@ -20,6 +21,14 @@ class ChoicePopup
     int checkWidth = 32;
     int width = 320, wheel = 0, dragOffset = -1;
     bool done = false, tracking = false;
+    // Escape, unlike a click outside, takes back what keys() applied.
+    bool escaped = false;
+    // Closed by a click elsewhere: neither on the list nor on its box.
+    bool clickedAway = false;
+    RECT box = {};
+    // Set: Up, Down and the other keys choose at once and the list stays open.
+    // Returns the entry that is now in effect.
+    std::function<int(int)> keys;
     HFONT font = nullptr;
 
     void Scroll(int amount)
@@ -37,6 +46,19 @@ class ChoicePopup
         if (active >= first + rows)
             first = active - rows + 1;
         Scroll(0);
+    }
+
+    // Starts at the chosen entry, not at the one under the mouse.
+    void KeyMove(int offset)
+    {
+        const int from = keys && selected >= 0 ? selected : active;
+        Move(from + offset);
+        if (keys && active != selected)
+        {
+            selected = keys(active);
+            if (selected >= 0)
+                Move(selected);
+        }
     }
 
     RECT Thumb() const
@@ -139,6 +161,7 @@ class ChoicePopup
             switch (wp)
             {
             case VK_ESCAPE:
+                self->escaped = true;
                 self->selected = -1;
                 self->done = true;
                 break;
@@ -147,22 +170,22 @@ class ChoicePopup
                 self->done = true;
                 break;
             case VK_UP:
-                self->Move(self->active - 1);
+                self->KeyMove(-1);
                 break;
             case VK_DOWN:
-                self->Move(self->active + 1);
+                self->KeyMove(1);
                 break;
             case VK_HOME:
-                self->Move(0);
+                self->KeyMove(-int(self->labels.size()));
                 break;
             case VK_END:
-                self->Move(int(self->labels.size()) - 1);
+                self->KeyMove(int(self->labels.size()));
                 break;
             case VK_PRIOR:
-                self->Move(self->active - self->rows);
+                self->KeyMove(-self->rows);
                 break;
             case VK_NEXT:
-                self->Move(self->active + self->rows);
+                self->KeyMove(self->rows);
                 break;
             }
             return 0;
@@ -173,6 +196,9 @@ class ChoicePopup
             GetClientRect(hwnd, &client);
             if (!PtInRect(&client, point))
             {
+                POINT screen = point;
+                ClientToScreen(hwnd, &screen);
+                self->clickedAway = !PtInRect(&self->box, screen);
                 self->selected = -1;
                 self->done = true;
             }
@@ -239,6 +265,7 @@ class ChoicePopup
     {
         if (labels.empty())
             return -1;
+        box = anchor;
         HMODULE module = nullptr;
         GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
                            reinterpret_cast<LPCWSTR>(&Proc),

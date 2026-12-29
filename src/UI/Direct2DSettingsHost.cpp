@@ -19,6 +19,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <ranges>
 #include <unordered_map>
 #include <type_traits>
 #include <commdlg.h>
@@ -628,6 +629,7 @@ class Direct2DHostWindow
     void SelectProfileMenu(const D2D1_RECT_F& rect);
     void SyncProfiles();
     void ResetControl(D2DControl& c);
+    void StepList(int direction);
     bool HandleProfileRequests();
     HWND m_edit = nullptr;
     bool m_renamingDisplay = false;
@@ -637,6 +639,8 @@ class Direct2DHostWindow
     std::wstring m_error;
     bool m_pending = false;
     int m_keyboardIndex = -1;
+    // The list that Up and Down switch: the last one used or reached with Tab.
+    D2DControl* m_arrowList = nullptr;
     float m_editOriginal = 0;
     bool m_editAdjusted = false;
     // Popups and file dialogs run nested message loops in which the player
@@ -707,6 +711,7 @@ class Direct2DHostWindow
     HHOOK m_profileHook = nullptr;
     static inline HWND s_profileWindow = nullptr;
     static constexpr UINT ProfileKeyMessage = WM_APP + 0x5c2;
+    static constexpr UINT ListKeyMessage = WM_APP + 0x5c3;
     static LRESULT CALLBACK ProfileKeyProc(int, WPARAM, LPARAM);
     void OnProfileKey(int shortcut);
     void BeginEdit(D2DControl*, const D2D1_RECT_F&, bool renameDisplay = false);
@@ -1242,6 +1247,7 @@ void Direct2DHostWindow::InitPages()
     // new addresses, some of them those of other switches: carry the state
     // over by name, or switches flicker after a change on the Profiles page.
     std::map<std::wstring, ToggleTween> tweens;
+    std::wstring arrowList;
     const auto visit = [this](auto&& each)
     {
         for (auto& page : m_pages)
@@ -1260,15 +1266,20 @@ void Direct2DHostWindow::InitPages()
         {
             if (const auto found = m_toggleTweens.find(&control); found != m_toggleTweens.end())
                 tweens[key] = found->second;
+            if (&control == m_arrowList)
+                arrowList = key;
         });
     m_toggleTweens.clear();
+    m_arrowList = nullptr;
     m_pages = PreviewPages(*m_pSettings);
     TranslatePages(m_pages);
     visit(
-        [&](const std::wstring& key, const D2DControl& control)
+        [&](const std::wstring& key, D2DControl& control)
         {
             if (const auto found = tweens.find(key); found != tweens.end())
                 m_toggleTweens[&control] = found->second;
+            if (!arrowList.empty() && key == arrowList)
+                m_arrowList = &control;
         });
     CountUnsaved();
 }
@@ -2836,6 +2847,15 @@ void Direct2DHostWindow::Render()
                   size.height,
                   -1);
 
+    // A changed value can add or remove rows and buttons: find the list again.
+    if (m_arrowList)
+    {
+        const auto list =
+            std::ranges::find_if(m_hitRegions,
+                                 [this](const HitRegion& hit)
+                                 { return hit.type == HitRegion::DropdownHeader && hit.pControl == m_arrowList; });
+        m_keyboardIndex = list == m_hitRegions.end() ? -1 : int(list - m_hitRegions.begin());
+    }
     if (m_keyboardIndex >= 0 && m_keyboardIndex < int(m_hitRegions.size()) &&
         m_hitRegions[m_keyboardIndex].type != HitRegion::StepAtLimit)
         m_pRenderTarget->DrawRoundedRectangle(
@@ -3930,6 +3950,7 @@ void Direct2DHostWindow::EditChanged()
             m_searchQuery = m_searchQuery.substr(first, m_searchQuery.find_last_not_of(L" \t\r\n") - first + 1);
         m_scrollY = 0;
         m_keyboardIndex = -1;
+        m_arrowList = nullptr;
         InvalidateRect(m_hwnd, nullptr, FALSE);
         return;
     }
@@ -4343,13 +4364,36 @@ void Direct2DHostWindow::OnLButtonDown(float x, float y)
                                int(h.rect.right * Scale()),
                                int(h.rect.bottom * Scale())};
                 MapWindowPoints(m_hwnd, nullptr, reinterpret_cast<POINT*>(&anchor), 2);
+                // A click marks the list: Up and Down switch it at once, open or closed.
+                // A change can rebuild the menu, so use the mark, not the old control.
+                m_arrowList = c;
+                const float opening = c->Value();
+                const auto apply = [&](float value)
+                {
+                    if (!*alive || !m_arrowList || m_arrowList->Value() == value)
+                        return;
+                    m_arrowList->set(value);
+                    Changed();
+                    InvalidateRect(m_hwnd, nullptr, FALSE);
+                };
+                popup.keys = [&](int index)
+                {
+                    apply(float(choices[size_t(index)].value));
+                    const int now = *alive && m_arrowList ? int(m_arrowList->Value()) : -1;
+                    const auto entry = std::ranges::find(choices, now, &ChoiceItem::value);
+                    return entry == choices.end() ? -1 : int(entry - choices.begin());
+                };
                 const int selected = popup.Show(m_hwnd, anchor, Scale());
                 if (!*alive)
                     return;
                 if (selected >= 0)
+                    apply(float(choices[size_t(selected)].value));
+                else if (popup.escaped)
+                    apply(opening);
+                if (popup.clickedAway)
                 {
-                    c->set(float(choices[selected].value));
-                    Changed();
+                    m_arrowList = nullptr;
+                    m_keyboardIndex = -1;
                 }
             }
         }
@@ -4538,6 +4582,23 @@ void Direct2DHostWindow::StartShortcutCapture(int action)
 LRESULT CALLBACK Direct2DHostWindow::ProfileKeyProc(int code, WPARAM w, LPARAM l)
 {
     auto& message = *reinterpret_cast<MSG*>(l);
+    // Up and Down belong to the marked list, wherever the keyboard is in this
+    // window: a click does not take it from the host's buttons.
+    if (code >= 0 && w == PM_REMOVE && s_profileWindow && !s_captureWindow && message.message == WM_KEYDOWN &&
+        (message.wParam == VK_UP || message.wParam == VK_DOWN) &&
+        GetAncestor(message.hwnd, GA_ROOT) == GetAncestor(s_profileWindow, GA_ROOT))
+    {
+        const auto* menu = reinterpret_cast<Direct2DHostWindow*>(GetWindowLongPtrW(s_profileWindow, GWLP_USERDATA));
+        wchar_t kind[16] = {};
+        const bool typing = GetClassNameW(GetFocus(), kind, 16) && !_wcsicmp(kind, L"Edit");
+        const bool modified = (GetKeyState(VK_CONTROL) | GetKeyState(VK_MENU) | GetKeyState(VK_SHIFT)) & 0x8000;
+        if (menu && menu->m_arrowList && menu->m_keyboardIndex >= 0 && !typing && !modified)
+        {
+            PostMessageW(s_profileWindow, ListKeyMessage, message.wParam, 0);
+            message.message = WM_NULL;
+            message.wParam = message.lParam = 0;
+        }
+    }
     if (code >= 0 && w == PM_REMOVE && s_profileWindow && !s_captureWindow &&
         (message.message == WM_KEYDOWN || message.message == WM_SYSKEYDOWN) && !(message.lParam & (1 << 30)) &&
         !Shortcuts::ModifierKey(UINT(message.wParam)) &&
@@ -4652,6 +4713,24 @@ void Direct2DHostWindow::OnShortcutKey(UINT key, bool control, bool alt, bool sh
     StopShortcutCapture();
 }
 
+// Switches the marked list to its previous or next entry without opening it.
+void Direct2DHostWindow::StepList(int direction)
+{
+    auto* c = m_arrowList;
+    if (!c->Enabled())
+        return;
+    auto choices = c->choices;
+    std::erase_if(choices, [](const ChoiceItem& item) { return !item.listed; });
+    const auto current = std::ranges::find(choices, int(c->Value()), &ChoiceItem::value);
+    const int index = current == choices.end() ? -1 : int(current - choices.begin());
+    const int next = std::clamp(index + direction, 0, std::max(0, int(choices.size()) - 1));
+    if (choices.empty() || next == index)
+        return;
+    c->set(float(choices[size_t(next)].value));
+    Changed();
+    InvalidateRect(m_hwnd, nullptr, FALSE);
+}
+
 void Direct2DHostWindow::OnKeyDown(WPARAM key)
 {
     if (!m_deleteTab.empty())
@@ -4690,10 +4769,19 @@ void Direct2DHostWindow::OnKeyDown(WPARAM key)
             if (m_hitRegions[next].type != HitRegion::StepAtLimit)
             {
                 m_keyboardIndex = next;
+                m_arrowList =
+                    m_hitRegions[next].type == HitRegion::DropdownHeader ? m_hitRegions[next].pControl : nullptr;
                 break;
             }
         }
         InvalidateRect(m_hwnd, nullptr, FALSE);
+        return;
+    }
+    if ((key == VK_UP || key == VK_DOWN) && m_arrowList)
+    {
+        // Only while its frame is visible, so nothing changes unseen.
+        if (m_keyboardIndex >= 0)
+            StepList(key == VK_UP ? -1 : 1);
         return;
     }
     if (m_keyboardIndex >= 0 && m_keyboardIndex < int(m_hitRegions.size()))
@@ -4830,8 +4918,16 @@ LRESULT CALLBACK Direct2DHostWindow::WndProc(HWND hwnd, UINT msg, WPARAM wParam,
     case WM_LBUTTONDOWN:
     {
         if (pThis)
+        {
+            // A click moves the keyboard frame away; using a list marks it again.
+            // Drawn right away: a click on an empty place redraws nothing else.
+            if (pThis->m_keyboardIndex >= 0)
+                InvalidateRect(hwnd, nullptr, FALSE);
+            pThis->m_arrowList = nullptr;
+            pThis->m_keyboardIndex = -1;
             pThis->OnLButtonDown(float(GET_X_LPARAM(lParam)) / pThis->Scale(),
                                  float(GET_Y_LPARAM(lParam)) / pThis->Scale());
+        }
         return 0;
     }
     case WM_LBUTTONDBLCLK:
@@ -4976,6 +5072,10 @@ LRESULT CALLBACK Direct2DHostWindow::WndProc(HWND hwnd, UINT msg, WPARAM wParam,
         InvalidateRect(hwnd, nullptr, FALSE);
         return 0;
     }
+    case Direct2DHostWindow::ListKeyMessage:
+        if (pThis)
+            pThis->OnKeyDown(wParam);
+        return 0;
     case Direct2DHostWindow::ProfileKeyMessage:
         if (pThis)
             pThis->OnProfileKey(int(wParam));
