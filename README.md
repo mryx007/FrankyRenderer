@@ -27,13 +27,15 @@ Click a preview to open the full-size image. The screenshots show example settin
   </tr>
 </table>
 
+## Wiki
+
 <a href="https://mryx007.github.io/FrankyRenderer/?lang=en"><img src="docs/screenshots/wiki.webp" alt="FrankyRenderer Wiki: the settings explained in simple words, with pictures"></a>
 
-<a href="https://mryx007.github.io/FrankyRenderer/?lang=en"><img src="https://img.shields.io/badge/Wiki-555555?style=for-the-badge" width="87" alt="Wiki"></a>&ensp;
-<a href="https://mryx007.github.io/FrankyRenderer/?lang=en"><img src="https://img.shields.io/badge/English-57458C?style=for-the-badge" width="125" alt="English"></a>&ensp;
-<a href="https://mryx007.github.io/FrankyRenderer/?lang=de"><img src="https://img.shields.io/badge/Deutsch-80530C?style=for-the-badge" width="128" alt="Deutsch"></a>&ensp;
-<a href="https://mryx007.github.io/FrankyRenderer/?lang=zh"><img src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87-9B2F3F?style=for-the-badge" width="71" alt="中文"></a>&ensp;
-<a href="https://mryx007.github.io/FrankyRenderer/?lang=ru"><img src="https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-1F6F6F?style=for-the-badge" width="129" alt="Русский"></a>
+<a href="https://mryx007.github.io/FrankyRenderer/?lang=en"><img src="https://img.shields.io/badge/Wiki-555555?style=for-the-badge" alt="Wiki"></a>&ensp;
+<a href="https://mryx007.github.io/FrankyRenderer/?lang=en"><img src="https://img.shields.io/badge/English-57458C?style=for-the-badge" alt="English"></a>&ensp;
+<a href="https://mryx007.github.io/FrankyRenderer/?lang=de"><img src="https://img.shields.io/badge/Deutsch-80530C?style=for-the-badge" alt="Deutsch"></a>&ensp;
+<a href="https://mryx007.github.io/FrankyRenderer/?lang=zh"><img src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87-9B2F3F?style=for-the-badge" alt="中文"></a>&ensp;
+<a href="https://mryx007.github.io/FrankyRenderer/?lang=ru"><img src="https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-1F6F6F?style=for-the-badge" alt="Русский"></a>
 
 ## Features
 
