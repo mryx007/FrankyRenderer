@@ -28,6 +28,19 @@ markdown.renderer.rules.heading_open = (tokens, index, options, env, renderer) =
   return renderer.renderToken(tokens, index, options);
 };
 
+// A bold line right above a picture is its title.
+markdown.core.ruler.push('picture_title', state => {
+  const { tokens } = state;
+  const parts = token => (token.children ?? []).filter(child => child.type !== 'text' || child.content);
+  for (let index = 0; index + 4 < tokens.length; index++) {
+    const line = parts(tokens[index + 1]);
+    const next = parts(tokens[index + 4]);
+    if (tokens[index].type === 'paragraph_open' && line.at(0)?.type === 'strong_open'
+      && line.findIndex(token => token.type === 'strong_close') === line.length - 1
+      && next.length === 1 && next[0].type === 'image') tokens[index].attrSet('class', 'picture-title');
+  }
+});
+
 // Wiki pictures lie beside the pages. Their size is part of the file name, so links
 // to a section land in the right place before the pictures have loaded.
 markdown.renderer.rules.image = (tokens, index, options, env, renderer) => {

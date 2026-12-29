@@ -41,13 +41,19 @@
 
 下面的设置与菜单中的顺序相同。
 
+**视频尺寸比较**
+
 ![视频尺寸比较](images/resolutions-719x282.webp)
 
 视频尺寸比较。4K 屏幕的像素是全高清视频的四倍。
 
+**放大还是缩小？**
+
 ![由哪个滤镜工作](images/scale-factors-719x210.webp)
 
 由哪个滤镜工作。向右的蓝色：画面放大。向左的橙色：画面缩小。
+
+**锐度与边缘光晕**
 
 ![滤镜比较，在硬边缘上测量，未使用抗振铃](images/filter-map-719x325.webp)
 
@@ -68,21 +74,31 @@
 
 **使用 ewa_lanczos。** 显卡较弱时使用 **lanczos** ，很弱时使用 **bilinear** 。
 
+**nearest, bicubic, ewa_lanczos**
+
 ![文字和屋檐的特写](images/upscaling-719x335.webp)
 
 文字和屋檐的特写。 **nearest** 有锯齿， **bicubic** 模糊， **ewa_lanczos** 锐利平滑。
+
+**catmull_rom, mitchell, gaussian**
 
 ![文字特写](images/upscaling-soft-719x174.webp)
 
 文字特写。 **catmull_rom** 清晰， **mitchell** 较柔和， **gaussian** 是三者中最柔和的。
 
+**像素画**
+
 ![像素画： nearest 和 oversample 保留硬朗的像素， lanczos 会使其模糊](images/pixel-art-722x174.webp)
 
 像素画： **nearest** 和 **oversample** 保留硬朗的像素， **lanczos** 会使其模糊。
 
+**所有滤镜：树枝**
+
 ![使用九种滤镜放大两倍的细树枝](images/upscaling-branches-719x536.webp)
 
 使用九种滤镜放大两倍的细树枝。 **bicubic** 最柔和， **spline36** 和 **lanczos** 细节最多。
+
+**所有滤镜：文字**
 
 ![使用相同滤镜放大两倍的文字](images/upscaling-lettering-719x536.webp)
 
@@ -112,17 +128,25 @@
 
 **使用 mitchell。** 想要更锐利则使用 **lanczos** 。
 
+**mitchell, lanczos**
+
 ![百叶窗和文字的特写](images/downscaling-719x364.webp)
 
 百叶窗和文字的特写。 **lanczos** 对比更强，但字母周围有暗边。 **mitchell** 更稳定。
+
+**catmull_rom, hermite, bicubic**
 
 ![缩小后的文字特写](images/downscaling-soft-718x164.webp)
 
 缩小后的文字特写。 **catmull_rom** 最锐利但有暗边， **hermite** 没有暗边， **bicubic** 最柔和。
 
+**所有滤镜：树枝**
+
 ![从 4K 缩小的细树枝](images/downscaling-branches-719x536.webp)
 
 从 4K 缩小的细树枝。 **gaussian** 、 **bilinear** 和 **bicubic** 会使其模糊， **spline36** 和 **lanczos** 保持清晰。
+
+**所有滤镜：文字**
 
 ![从 4K 缩小的文字](images/downscaling-lettering-718x506.webp)
 
@@ -146,9 +170,13 @@
 
 **开启（默认）** 时，缩小画面会保留细小的亮部细节，例如星星或夜晚的小灯光。 **关闭** 时，硬边缘的光晕更少，但这些细节会变暗。
 
+**关闭与开启**
+
 ![从 4K 缩小的夜空特写](images/linear-light-719x184.webp)
 
 从 4K 缩小的夜空特写。选择 **Off** （关闭）时，星星几乎消失。
+
+**为什么需要它**
 
 ![为什么需要在线性光中缩小：细小的黑白像素从远处看就像右侧色块](images/linear-average-719x117.webp)
 
@@ -162,9 +190,13 @@
 
 **使用 ewa_lanczos。** 显卡较弱时使用 **bilinear** 。
 
+**滤镜与着色器比较**
+
 ![红色文字，与大多数视频一样以较低的颜色分辨率保存](images/chroma-methods-716x307.webp)
 
 红色文字，与大多数视频一样以较低的颜色分辨率保存。普通滤镜之间差别很小。着色器 **KrigBilateral** 和 **CfL Prediction** 使边缘干净。
+
+**什么是 4:2:0？**
 
 ![大多数视频是 4:2:0 ：四个像素共用一种颜色](images/chroma-formats-719x165.webp)
 
@@ -193,9 +225,13 @@
 
 减少缩放滤镜引起的过冲，即暗边旁的亮轮廓，或亮边旁的暗轮廓。
 
+**关闭与开启**
+
 ![使用 lanczos 的文字特写](images/anti-ringing-721x204.webp)
 
 使用 **lanczos** 的文字特写。为 0 时字母周围有暗边，为 1 时消失。
+
+**边缘处发生了什么**
 
 ![放大后的硬边缘](images/edge-profile-719x310.webp)
 
@@ -218,6 +254,8 @@
 **设置：** 帧混合器。仅在**启用平滑运动**设为**开启**时起作用。24 fps 的电影在 60 Hz 电视上抖动时有帮助。
 
 **使用 oversample。**
+
+**none, oversample, hermite, cubic**
 
 ![示意图：小球向右移动，每个方框是一次刷新](images/frame-mixer-719x333.webp)
 
@@ -270,6 +308,8 @@
 
 除非要构建自己的滤镜，否则请**保持自动**。自动会沿用起始滤镜的核函数和窗函数。
 
+**核函数**
+
 ![部分核函数的曲线](images/filter-kernels-719x310.webp)
 
 部分核函数的曲线。窄且低于 0 表示锐利但有边缘光晕；宽且不低于 0 表示柔和。
@@ -289,6 +329,8 @@
 | **oversample** | 保留硬朗的像素，仅在边界处混合。适合像素画。 |
 | **cosine、hann、hamming、welch、kaiser、blackman、bohman** | 经典的窗函数。作为核函数仅用于实验；通常在**窗函数**中选择。 |
 
+**窗函数**
+
 ![部分窗函数的曲线](images/filter-windows-719x310.webp)
 
 部分窗函数的曲线。曲线下降越快，边缘光晕越少，画面越柔和。
@@ -305,9 +347,13 @@
 
 ### 自定义：图像放大器
 
+**半径**
+
 ![使用 sinc 核函数时 半径 为 2、3 和 8：越大，边缘光晕越多](images/custom-radius-719x174.webp)
 
 使用 sinc 核函数时 **半径** 为 2、3 和 8：越大，边缘光晕越多。
+
+**模糊**
 
 ![模糊 为 0.8、1.0 和 1.4：越低越锐利，越高越柔和](images/custom-blur-719x174.webp)
 

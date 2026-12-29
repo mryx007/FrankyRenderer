@@ -41,13 +41,19 @@ Not sure? Press **Ctrl+J** during playback. The **Image** row shows **Upscaler**
 
 The settings below are in the same order as in the menu.
 
+**Video sizes compared**
+
 ![Video sizes compared](images/resolutions-719x282.webp)
 
 Video sizes compared. A 4K screen has four times as many pixels as a Full HD video.
 
+**Bigger or smaller?**
+
 ![Which filter does the work](images/scale-factors-719x210.webp)
 
 Which filter does the work. Blue to the right: the picture gets bigger. Orange to the left: it gets smaller.
+
+**Sharpness and outlines**
 
 ![Filters compared, measured on a hard edge without Anti-Ringing](images/filter-map-719x325.webp)
 
@@ -68,21 +74,31 @@ Filters compared, measured on a hard edge without Anti-Ringing. Further right is
 
 **Use ewa_lanczos.** On a weaker graphics card use **lanczos**, on a very weak one **bilinear**.
 
+**nearest, bicubic, ewa_lanczos**
+
 ![Close-up of lettering and a roof edge](images/upscaling-719x335.webp)
 
 Close-up of lettering and a roof edge. **nearest** shows steps, **bicubic** is blurry, **ewa_lanczos** is sharp and smooth.
+
+**catmull_rom, mitchell, gaussian**
 
 ![Close-up of lettering](images/upscaling-soft-719x174.webp)
 
 Close-up of lettering. **catmull_rom** is crisp, **mitchell** softer, **gaussian** the softest of the three.
 
+**Pixel art**
+
 ![Pixel art: nearest and oversample keep the hard pixels, lanczos blurs them](images/pixel-art-722x174.webp)
 
 Pixel art: **nearest** and **oversample** keep the hard pixels, **lanczos** blurs them.
 
+**All filters: branches**
+
 ![Fine branches at double size with nine filters](images/upscaling-branches-719x536.webp)
 
 Fine branches at double size with nine filters. **bicubic** is the softest. **spline36** and **lanczos** show the most detail.
+
+**All filters: lettering**
 
 ![Lettering at double size with the same filters](images/upscaling-lettering-719x536.webp)
 
@@ -112,17 +128,25 @@ Lettering at double size with the same filters. The sharper the filter, the clea
 
 **Use mitchell.** If you want it sharper, use **lanczos**.
 
+**mitchell, lanczos**
+
 ![Close-up of a blind and lettering](images/downscaling-719x364.webp)
 
 Close-up of a blind and lettering. **lanczos** has more contrast, but dark outlines around the letters. **mitchell** looks calmer.
+
+**catmull_rom, hermite, bicubic**
 
 ![Close-up of lettering, scaled down](images/downscaling-soft-718x164.webp)
 
 Close-up of lettering, scaled down. **catmull_rom** is the sharpest with dark outlines, **hermite** has none, **bicubic** is the softest.
 
+**All filters: branches**
+
 ![Fine branches, scaled down from 4K](images/downscaling-branches-719x536.webp)
 
 Fine branches, scaled down from 4K. **gaussian**, **bilinear** and **bicubic** blur them. **spline36** and **lanczos** keep them clear.
+
+**All filters: lettering**
 
 ![Lettering, scaled down from 4K](images/downscaling-lettering-718x506.webp)
 
@@ -146,9 +170,13 @@ Lettering, scaled down from 4K. **hermite** stays clean without outlines. **lanc
 
 **On (default)** keeps fine bright details when shrinking, such as stars or small lights at night. **Off** gives fewer halos at hard edges, but darkens these details.
 
+**Off and On**
+
 ![Close-up of a night sky, scaled down from 4K](images/linear-light-719x184.webp)
 
 Close-up of a night sky, scaled down from 4K. With **Off** the stars almost disappear.
+
+**Why it exists**
 
 ![Why Downscale in Linear Light exists: fine black and white pixels look like the right patch from a distance](images/linear-average-719x117.webp)
 
@@ -162,9 +190,13 @@ Why **Downscale in Linear Light** exists: fine black and white pixels look like 
 
 **Use ewa_lanczos.** On a weak graphics card use **bilinear**.
 
+**Filters and shaders compared**
+
 ![Red lettering, saved with coarse color as in most videos](images/chroma-methods-716x307.webp)
 
 Red lettering, saved with coarse color as in most videos. The normal filters differ only slightly. The shaders **KrigBilateral** and **CfL Prediction** make the edges clean.
+
+**What is 4:2:0?**
 
 ![Most videos are 4:2:0: four pixels share one color](images/chroma-formats-719x165.webp)
 
@@ -193,9 +225,13 @@ If Ctrl+J shows **skipped (done by shader)** for **Chroma**, a shader does this 
 
 Reduces overshoot from the scaling filters. It looks like a bright outline beside a dark edge, or a dark one beside a bright edge.
 
+**Off and On**
+
 ![Close-up of lettering with lanczos](images/anti-ringing-721x204.webp)
 
 Close-up of lettering with **lanczos**. With 0 there are dark outlines around the letters, with 1 they are gone.
+
+**What happens at an edge**
 
 ![A hard edge, enlarged](images/edge-profile-719x310.webp)
 
@@ -218,6 +254,8 @@ Diagram: a movie with 24 frames per second at 60 Hz, each box is one refresh. Wi
 **Setting:** Frame Mixer. Only works with **Enable Smooth Motion** set to **On**. Helps when a 24 fps movie judders on a 60 Hz TV.
 
 **Use oversample.**
+
+**none, oversample, hermite, cubic**
 
 ![Diagram: a ball moves to the right, each box is one refresh](images/frame-mixer-719x333.webp)
 
@@ -270,6 +308,8 @@ You do not need this for normal viewing.
 
 **Keep auto** unless you build your own filter. Auto keeps the kernel and window of the starting filter.
 
+**Kernel**
+
 ![The curves of some kernels](images/filter-kernels-719x310.webp)
 
 The curves of some kernels. Narrow with dips below 0 means sharp with outlines. Wide without dips means soft.
@@ -289,6 +329,8 @@ The curves of some kernels. Narrow with dips below 0 means sharp with outlines. 
 | **oversample** | Keeps hard pixels and blends only at their borders. For pixel art. |
 | **cosine, hann, hamming, welch, kaiser, blackman, bohman** | Classic window functions. As a kernel only for experiments; normally chosen as **Window**. |
 
+**Window**
+
 ![The curves of some windows](images/filter-windows-719x310.webp)
 
 The curves of some windows. The faster a curve falls, the fewer outlines and the softer the picture.
@@ -305,9 +347,13 @@ The curves of some windows. The faster a curve falls, the fewer outlines and the
 
 ### Custom: Image Upscaler
 
+**Radius**
+
 ![Radius 2, 3 and 8 with the kernel sinc: the larger it is, the more outlines appear around edges](images/custom-radius-719x174.webp)
 
 **Radius** 2, 3 and 8 with the kernel sinc: the larger it is, the more outlines appear around edges.
+
+**Blur**
 
 ![Blur 0.8, 1.0 and 1.4: lower is sharper, higher is softer](images/custom-blur-719x174.webp)
 

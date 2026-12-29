@@ -31,13 +31,17 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 Watch for lost detail in black and white when adjusting brightness and contrast. See [Tone Controls](HDR-and-Color-Mapping.md#hdr-color-mapping-tone-controls) for HDR controls by brightness range and [Color Management](Color-Management.md) for display calibration.
 
+**Gamma**
+
 ![Gamma: lower is darker, higher is brighter](images/gamma-719x142.webp)
 
-**Gamma**: lower is darker, higher is brighter. Black and white stay the same.
+Lower is darker, higher is brighter. Black and white stay the same.
+
+**Temperature (K)**
 
 ![Temperature (K): lower is warmer, higher is cooler](images/temperature-719x142.webp)
 
-**Temperature (K)**: lower is warmer, higher is cooler. 6500 changes nothing.
+Lower is warmer, higher is cooler. 6500 changes nothing.
 
 | Setting | What it does |
 | --- | --- |

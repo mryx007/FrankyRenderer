@@ -35,21 +35,35 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 Debanding helps with visible steps in skies. [Dithering](#processing-dithering) helps with steps introduced by the output.
 
+**Debanding**
+
 ![Dark evening sky, brightened here so that you can see the steps](images/debanding-719x224.webp)
 
 Dark evening sky, brightened here so that you can see the steps. With **On** they disappear.
 
-![Threshold: with 1, steps remain](images/deband-threshold-719x194.webp)
+**Iterations**
 
-**Threshold**: with 1, steps remain. With 12 they are gone. Brightened here.
+![With 1, steps remain](images/deband-iterations-719x144.webp)
 
-![Grain: 0 is smooth, 40 adds visible noise](images/deband-grain-719x194.webp)
+With 1, steps remain. With 2 they are faint, with 4 they are gone. Contrast increased here.
 
-**Grain**: 0 is smooth, 40 adds visible noise. Brightened here.
+**Threshold**
 
-![Radius with 2 and 32: only the large radius removes these wide steps](images/deband-radius-719x194.webp)
+![With 1, steps remain](images/deband-threshold-719x144.webp)
 
-**Radius** with 2 and 32: only the large radius removes these wide steps. Brightened here.
+With 1, steps remain. With 6 they are softer, with 12 they are gone. Contrast increased here.
+
+**Radius**
+
+![2 changes hardly anything, 16 softens these wide steps, 32 removes them](images/deband-radius-719x144.webp)
+
+2 changes hardly anything, 16 softens these wide steps, 32 removes them. Contrast increased here.
+
+**Grain**
+
+![0 is smooth, 16 adds fine noise, 40 adds clearly visible noise](images/deband-grain-719x144.webp)
+
+0 is smooth, 16 adds fine noise, 40 adds clearly visible noise. Enlarged and brightened here.
 
 | Setting | What it does |
 | --- | --- |
@@ -76,9 +90,13 @@ Close-up of a slightly soft picture. **On** here with strength 1.
 
 ## Deinterlacing
 
-![A sign during a camera pan](images/deinterlacing-719x214.webp)
+**Algorithm**
 
-A sign during a camera pan. With **Off** you see comb-like edges.
+![Lettering and fine branches during a camera pan](images/deinterlacing-719x268.webp)
+
+Lettering and fine branches during a camera pan. With **Off** you see comb-like edges. **Bwdif** keeps the fine branches whole, with **Yadif** they get gaps.
+
+**Field Order**
 
 ![Diagram: a ball moves to the right](images/field-order-719x163.webp)
 
@@ -110,9 +128,13 @@ Dark night sky, brightened a lot here so that you can see the steps. With **Blue
 
 **Start with Blue Noise.** Error diffusion is a matter of taste. If you want it, choose **Floyd-Steinberg**.
 
+**Ordered, Random and Blue Noise**
+
 ![Strongly enlarged and brightened](images/dither-patterns-716x144.webp)
 
 Strongly enlarged and brightened. **Ordered** forms a grid, **Random** forms coarse clumps, **Blue Noise** is the finest.
+
+**Error diffusion**
 
 ![A gray gradient reduced to four levels, so the patterns are visible](images/error-diffusion-725x174.webp)
 

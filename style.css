@@ -153,6 +153,9 @@ article ul, article ol { padding-inline-start: 1.35rem; margin-block: .55rem .9r
 article li + li { margin-top: .22rem; }
 article hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
 article img { max-width: 100%; height: auto; }
+article .picture-title { margin: 1.9rem 0 .4rem; font-size: 1.06rem; }
+article .picture-title + p { margin: 0 0 .35rem; }
+article .picture-title + p + p { margin-top: 0; }
 article img[role="button"] { cursor: pointer; }
 .picture { max-width: 98vw; max-height: 98vh; padding: 0; border: 0; border-radius: .5rem; background: #1a1a20; overflow: auto; overscroll-behavior: contain; cursor: pointer; }
 .picture::backdrop { background: #000c; }

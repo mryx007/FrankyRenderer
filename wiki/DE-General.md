@@ -36,6 +36,8 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 Prüfe RGB-Ausgabepegel und Eingangsbereich am Display gemeinsam. Bei einem Pegelkonflikt können Schwarz und Weiß abgeschnitten oder ausgewaschen wirken.
 
+**Ausgabebereich für RGB**
+
 ![Bei falschem RGB-Bereich wirkt Schwarz grau (links) oder dunkle und helle Details verschwinden (rechts)](images/rgb-range-719x153.webp)
 
 Bei falschem RGB-Bereich wirkt Schwarz grau (links) oder dunkle und helle Details verschwinden (rechts).
@@ -53,6 +55,8 @@ Bei falschem RGB-Bereich wirkt Schwarz grau (links) oder dunkle und helle Detail
 ### Welches Ausgabeformat soll ich wählen?
 
 **Kurz gesagt:** Lass **Auto (Bildschirm)** eingestellt. Die anderen Formate sind für Sonderfälle.
+
+**8 Bit und 10 Bit**
 
 ![Ein winziger Teil eines Verlaufs: 10 Bit hat vier kleine Stufen, wo 8 Bit eine große hat](images/bit-depth-719x240.webp)
 
@@ -87,9 +91,13 @@ Die Bildanalyse bei einem HDR-Sonnenuntergang. Blau ist vor dem Tone Mapping, Ge
 
 Verwende nur Modi, die dein Bildschirm über den aktuellen Anschluss unterstützt. Nach dem Vollbild oder Anhalten wird der ursprüngliche Modus wiederhergestellt.
 
+**Anzeigemodus im Vollbild wechseln**
+
 ![Schema: ein Film mit 24 Bildern pro Sekunde](images/display-mode-719x163.webp)
 
 Schema: ein Film mit 24 Bildern pro Sekunde. Bei 60 Hz stehen die Bilder verschieden lang, das ruckelt. Bei 24 Hz steht jedes gleich lang.
+
+**Welche Bildwiederholrate passt?**
 
 ![Welche Bildwiederholrate zu welchem Video passt](images/fps-hz-719x172.webp)
 
@@ -114,13 +122,19 @@ Welche Bildwiederholrate zu welchem Video passt. Grün: Jedes Bild steht gleich 
 
 ## Hintergrund und Transparenz
 
+**Hintergrund: Rot / Grün / Blau**
+
 ![Hintergrund: Rot / Grün / Blau: die Farbe der unbedeckten Ränder](images/background-719x156.webp)
 
-**Hintergrund: Rot / Grün / Blau**: die Farbe der unbedeckten Ränder.
+Die Farbe der unbedeckten Ränder.
+
+**Eckenrundung**
 
 ![Eckenrundung mit 0, 0,15 und 0,5](images/corner-rounding-719x156.webp)
 
 **Eckenrundung** mit 0, 0,15 und 0,5.
+
+**Mustergröße (Pixel)**
 
 ![Mustergröße mit 16 und 96, hinter einem Bild mit durchsichtigen Ecken](images/checkerboard-719x225.webp)
 

@@ -39,13 +39,19 @@ Bundled and custom shaders and the order they run in.
 
 Examples from everyday viewing. Change one setting at a time and compare the same scene.
 
+**Shaders for enlarging: branches**
+
 ![Enlarging shaders compared with two normal filters, fine branches at double size](images/shader-upscalers-719x355.webp)
 
 Enlarging shaders compared with two normal filters, fine branches at double size. **bilinear** and **ewa_lanczos** are softer, the shaders bring out the branches.
 
+**Shaders for enlarging: lettering**
+
 ![The same comparison with lettering](images/shader-upscalers-lettering-719x355.webp)
 
 The same comparison with lettering. The shaders have sharper edges than **ewa_lanczos**.
+
+**Shaders for scaling down**
 
 ![Shaders for scaling down, fine branches from 4K](images/shader-downscalers-719x174.webp)
 
@@ -182,9 +188,13 @@ The [chain order](#shaders-chain-controls-automatic-order) sets when the shader 
 
 Reduces noise while accounting for differences in brightness or color across edges.
 
+**Off and On**
+
 ![Close-up of a picture with fine noise](images/shader-bilateral-719x184.webp)
 
 Close-up of a picture with fine noise. With **On** it becomes calmer.
+
+**SR (SR)**
 
 ![SR 0.05 and 0.3: higher removes more noise, but makes edges softer](images/bilateral-strength-719x204.webp)
 
@@ -296,9 +306,13 @@ The [chain order](#shaders-chain-controls-automatic-order) sets when the shader 
 
 Preserves detail when reducing the image. Check patterns in motion.
 
+**Off and On**
+
 ![Close-up of lettering, scaled down](images/shader-dpid-719x192.webp)
 
 Close-up of lettering, scaled down. With **On** the edges are harder and clearer.
+
+**LBD (LBD)**
 
 ![LBD 0 and 2.5: higher makes edges harder](images/dpid-detail-721x220.webp)
 
@@ -390,9 +404,13 @@ The [chain order](#shaders-chain-controls-automatic-order) sets when the shader 
 
 Smooths steps in gradients. Check dark transitions and film grain.
 
+**Off and On**
+
 ![Dark evening sky, brightened here](images/shader-hdeband-719x194.webp)
 
 Dark evening sky, brightened here. With **On** the steps disappear.
+
+**Radius (RADIUS)**
 
 ![RADIUS 4 and 32: the larger radius removes wide steps](images/hdeband-radius-719x194.webp)
 
@@ -438,9 +456,13 @@ The [chain order](#shaders-chain-controls-automatic-order) sets when the shader 
 
 Another way to reduce banding, with optional grain.
 
+**Off and On**
+
 ![Dark evening sky, brightened here](images/shader-neo-f3kdb-719x194.webp)
 
 Dark evening sky, brightened here. With **On** the steps disappear. The three thresholds are 0.05 here.
+
+**Grain (GRAIN)**
 
 ![GRAIN 0 and 0.04: higher adds visible noise](images/f3kdb-grain-719x194.webp)
 

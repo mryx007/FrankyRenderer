@@ -34,21 +34,31 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 **Ctrl+J** shows the source gamma and, when available, the output gamma.
 
+**Display Gamut**
+
 ![On a P3 screen without its own sRGB mode: with BT.709 the colors look too strong, with P3-D65 they are right](images/display-gamut-719x219.webp)
 
 On a P3 screen without its own sRGB mode: with **BT.709** the colors look too strong, with **P3-D65** they are right.
+
+**Color ranges compared**
 
 ![The color ranges compared](images/gamut-triangles-629x415.webp)
 
 The color ranges compared. A larger triangle contains more colors.
 
+**Display Gamma**
+
 ![The Display Gamma curves in the dark half: a higher number makes dark areas darker](images/gamma-curves-719x310.webp)
 
 The **Display Gamma** curves in the dark half: a higher number makes dark areas darker.
 
+**Share of BT.2020**
+
 ![How much of BT.2020 the smaller color ranges cover](images/gamut-coverage-719x79.webp)
 
 How much of BT.2020 the smaller color ranges cover.
+
+**BT.1886 and screen contrast**
 
 ![Calculated dark tones with BT.1886 for three screen contrasts: the lower the contrast, the more dark areas are brightened so that details stay visible](images/display-contrast-719x260.webp)
 

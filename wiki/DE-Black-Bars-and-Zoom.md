@@ -31,9 +31,13 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 | IMAX-Filme: Nach einer bildfüllenden Szene kommen die Balken zurück und bleiben sichtbar. | [Wechselnden schwarzen Balken folgen](#black-bars-zoom-detection-zoom-follow-changing-black-bars) **Ein**. | Ein neues Format wird erst nach einigen Sekunden zugeschnitten, nicht sofort. |
 | Beamer mit Anamorphot-Linse und Breitbild-Leinwand. | [Anamorphot-Linse](#black-bars-zoom-detection-zoom-anamorphic-lens) **Ein** und den [Linsenfaktor](#black-bars-zoom-detection-zoom-lens-factor) deiner Linse eintragen. | Im Vollbild sollen Kreise auf der Leinwand rund sein. |
 
+**Wie groß sind die schwarzen Balken?**
+
 ![So viel vom Bildschirm bleibt schwarz, wenn das ganze Bild zu sehen ist](images/aspect-ratios-719x280.webp)
 
 So viel vom Bildschirm bleibt schwarz, wenn das ganze Bild zu sehen ist.
+
+**Wie viel wird abgeschnitten?**
 
 ![So viel vom Bild fehlt, wenn es einen 16:9-Bildschirm ausfüllt](images/crop-loss-719x148.webp)
 
@@ -43,29 +47,41 @@ So viel vom Bild fehlt, wenn es einen 16:9-Bildschirm ausfüllt. Bei 1,85:1 merk
 
 ## Erkennung und Zoom
 
+**Schwarze Balken abschneiden**
+
 ![Schwarze Balken abschneiden auf einem breiten 21:9-Bildschirm, bei einem Film mit Balken im Bild](images/crop-black-bars-719x224.webp)
 
 **Schwarze Balken abschneiden** auf einem breiten 21:9-Bildschirm, bei einem Film mit Balken im Bild. Links aus, rechts ein.
+
+**Zoommodus**
 
 ![Zoommodus bei einem Breitbildfilm auf einem 16:9-Bildschirm](images/zoom-mode-719x224.webp)
 
 **Zoommodus** bei einem Breitbildfilm auf einem 16:9-Bildschirm. **Fit** (Einpassen) zeigt alles, **Fill** (Ausfüllen) schneidet die Seiten ab.
 
+**Eingebrannte Untertitel schützen**
+
 ![Eingebrannte Untertitel schützen: Der Untertitel steht im schwarzen Balken des Videos](images/protect-subtitles-719x156.webp)
 
-**Eingebrannte Untertitel schützen**: Der Untertitel steht im schwarzen Balken des Videos. Bei **Off** (Aus) wird er mit dem Balken abgeschnitten, bei **On** (Ein) erscheint er im Bild.
+Der Untertitel steht im schwarzen Balken des Videos. Bei **Off** (Aus) wird er mit dem Balken abgeschnitten, bei **On** (Ein) erscheint er im Bild.
+
+**Vertikale Bildposition**
 
 ![Vertikale Bildposition bei einem Breitbildfilm auf einem 16:9-Bildschirm: oben, Mitte, unten](images/image-position-719x156.webp)
 
 **Vertikale Bildposition** bei einem Breitbildfilm auf einem 16:9-Bildschirm: oben, Mitte, unten.
 
+**Nur kleine Balken füllen**
+
 ![Nur kleine Balken füllen: Die kleinen Balken eines 1,85:1-Films verschwinden](images/small-bars-719x156.webp)
 
-**Nur kleine Balken füllen**: Die kleinen Balken eines 1,85:1-Films verschwinden. Die großen eines 2,39:1-Films bleiben.
+Die kleinen Balken eines 1,85:1-Films verschwinden. Die großen eines 2,39:1-Films bleiben.
+
+**Anamorphot-Linse**
 
 ![Anamorphot-Linse: Der Beamer zeigt ein gestauchtes Bild (links), die Linse zieht es wieder auf normale Breite (rechts)](images/lens-719x224.webp)
 
-**Anamorphot-Linse**: Der Beamer zeigt ein gestauchtes Bild (links), die Linse zieht es wieder auf normale Breite (rechts).
+Der Beamer zeigt ein gestauchtes Bild (links), die Linse zieht es wieder auf normale Breite (rechts).
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -86,6 +102,8 @@ So viel vom Bild fehlt, wenn es einen 16:9-Bildschirm ausfüllt. Bei 1,85:1 merk
 Die Erkennung misst die Balken im Video am Anfang und kann den Ausschnitt in den ersten 30 Sekunden noch korrigieren. Danach öffnet er sich nur noch, wenn mehr Bild erscheint. So lösen dunkle Szenen keine Sprünge aus. Mit **Wechselnden schwarzen Balken folgen** schneidet sie auch neu zu, wenn die Balken zurückkommen.
 
 Bei einem Breitbildfilm auf 16:9 behält **Einpassen** das ganze Bild. **Ausfüllen** kann links und rechts etwas abschneiden. Der Untertitelschutz kann erkannten Text am Bildschirmrand wieder einblenden. Separate Untertitelspuren laufen über den Player.
+
+**Wechselnden schwarzen Balken folgen**
 
 ![Wechselnden schwarzen Balken folgen auf einem 21:9-Bildschirm: Bei Off (Aus) bleibt das Bild nach einer IMAX-Szene klein](images/changing-bars-719x275.webp)
 

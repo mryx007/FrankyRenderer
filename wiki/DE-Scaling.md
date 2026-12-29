@@ -41,13 +41,19 @@ Nicht sicher? Drücke beim Abspielen **Strg+J**. In der Zeile **Image** steht **
 
 Die Reihenfolge unten ist dieselbe wie im Menü.
 
+**Videogrößen im Vergleich**
+
 ![Videogrößen im Vergleich](images/resolutions-719x282.webp)
 
 Videogrößen im Vergleich. Ein 4K-Bildschirm hat viermal so viele Pixel wie ein Full-HD-Video.
 
+**Größer oder kleiner?**
+
 ![Welcher Filter arbeitet](images/scale-factors-719x210.webp)
 
 Welcher Filter arbeitet. Blau nach rechts: Das Bild wird größer. Orange nach links: Es wird kleiner.
+
+**Schärfe und Ränder**
 
 ![Filter im Vergleich, gemessen an einer harten Kante ohne Anti-Ringing](images/filter-map-719x325.webp)
 
@@ -68,21 +74,31 @@ Filter im Vergleich, gemessen an einer harten Kante ohne Anti-Ringing. Weiter re
 
 **Nimm ewa_lanczos.** Bei schwächerer Grafikkarte nimm **lanczos**, bei sehr schwacher **bilinear**.
 
+**nearest, bicubic, ewa_lanczos**
+
 ![Nahaufnahme von Schrift und Dachkante](images/upscaling-719x335.webp)
 
 Nahaufnahme von Schrift und Dachkante. **nearest** zeigt Treppen, **bicubic** ist verwaschen, **ewa_lanczos** ist scharf und glatt.
+
+**catmull_rom, mitchell, gaussian**
 
 ![Nahaufnahme von Schrift](images/upscaling-soft-719x174.webp)
 
 Nahaufnahme von Schrift. **catmull_rom** ist knackig, **mitchell** weicher, **gaussian** am weichsten von den dreien.
 
+**Pixelgrafik**
+
 ![Pixelgrafik: nearest und oversample behalten die harten Pixel, lanczos verwischt sie](images/pixel-art-722x174.webp)
 
 Pixelgrafik: **nearest** und **oversample** behalten die harten Pixel, **lanczos** verwischt sie.
 
+**Alle Filter: Zweige**
+
 ![Feine Äste in doppelter Größe mit neun Filtern](images/upscaling-branches-719x536.webp)
 
 Feine Äste in doppelter Größe mit neun Filtern. **bicubic** ist am weichsten. **spline36** und **lanczos** zeigen die meisten Details.
+
+**Alle Filter: Schrift**
 
 ![Schrift in doppelter Größe mit denselben Filtern](images/upscaling-lettering-719x536.webp)
 
@@ -112,17 +128,25 @@ Schrift in doppelter Größe mit denselben Filtern. Je schärfer der Filter, des
 
 **Nimm mitchell.** Willst du es schärfer, nimm **lanczos**.
 
+**mitchell, lanczos**
+
 ![Nahaufnahme von Rollladen und Schrift](images/downscaling-719x364.webp)
 
 Nahaufnahme von Rollladen und Schrift. **lanczos** hat mehr Kontrast, aber dunkle Ränder um die Buchstaben. **mitchell** wirkt ruhiger.
+
+**catmull_rom, hermite, bicubic**
 
 ![Nahaufnahme von Schrift, verkleinert](images/downscaling-soft-718x164.webp)
 
 Nahaufnahme von Schrift, verkleinert. **catmull_rom** ist am schärfsten mit dunklen Rändern, **hermite** hat keine, **bicubic** ist am weichsten.
 
+**Alle Filter: Zweige**
+
 ![Feine Äste, von 4K verkleinert](images/downscaling-branches-719x536.webp)
 
 Feine Äste, von 4K verkleinert. **gaussian**, **bilinear** und **bicubic** verwischen sie. **spline36** und **lanczos** halten sie klar.
+
+**Alle Filter: Schrift**
 
 ![Schrift, von 4K verkleinert](images/downscaling-lettering-718x506.webp)
 
@@ -146,9 +170,13 @@ Schrift, von 4K verkleinert. **hermite** bleibt sauber und ohne Ränder. **lancz
 
 **Ein (Standard)** erhält beim Verkleinern feine helle Details, z. B. Sterne oder kleine Lichter in der Nacht. **Aus** gibt weniger Halos an harten Kanten, macht diese Details aber dunkler.
 
+**Aus und Ein**
+
 ![Nahaufnahme eines Nachthimmels, von 4K verkleinert](images/linear-light-719x184.webp)
 
 Nahaufnahme eines Nachthimmels, von 4K verkleinert. Bei **Off** (Aus) verschwinden die Sterne fast.
+
+**Warum es das gibt**
 
 ![Warum es In linearem Licht verkleinern gibt: Feine schwarze und weiße Pixel wirken aus der Ferne wie die rechte Fläche](images/linear-average-719x117.webp)
 
@@ -162,9 +190,13 @@ Warum es **In linearem Licht verkleinern** gibt: Feine schwarze und weiße Pixel
 
 **Nimm ewa_lanczos.** Bei schwacher Grafikkarte nimm **bilinear**.
 
+**Filter und Shader im Vergleich**
+
 ![Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos](images/chroma-methods-716x307.webp)
 
 Rote Schrift, mit grober Farbe gespeichert wie in den meisten Videos. Die normalen Filter unterscheiden sich nur wenig. Die Shader **KrigBilateral** und **CfL Prediction** machen die Kanten sauber.
+
+**Was ist 4:2:0?**
 
 ![Die meisten Videos sind 4:2:0: Vier Pixel teilen sich eine Farbe](images/chroma-formats-719x165.webp)
 
@@ -193,9 +225,13 @@ Zeigt Strg+J bei **Chroma** **skipped (done by shader)**, übernimmt das ein Sha
 
 Unterdrückt helle und dunkle Säume an kontrastreichen Kanten, etwa um weiße Schrift. Hohe Stärke kann Kanten weicher machen.
 
+**Aus und Ein**
+
 ![Nahaufnahme von Schrift mit lanczos](images/anti-ringing-721x204.webp)
 
 Nahaufnahme von Schrift mit **lanczos**. Bei 0 haben die Buchstaben dunkle Ränder, bei 1 sind sie weg.
+
+**Was an einer Kante passiert**
 
 ![Eine harte Kante, vergrößert](images/edge-profile-719x310.webp)
 
@@ -218,6 +254,8 @@ Schema: ein Film mit 24 Bildern pro Sekunde auf 60 Hz, jedes Kästchen ist eine 
 **Im deutschen Menü:** Bildmischer. Arbeitet nur mit **Smooth Motion aktivieren** auf **Ein**. Hilft, wenn ein Film mit 24 Bildern pro Sekunde auf einem 60-Hz-Fernseher ruckelt.
 
 **Nimm oversample.**
+
+**none, oversample, hermite, cubic**
 
 ![Schema: Ein Ball läuft nach rechts, jedes Kästchen ist eine Bildschirmaktualisierung](images/frame-mixer-719x333.webp)
 
@@ -270,6 +308,8 @@ Für normales Schauen brauchst du das nicht.
 
 **Lass auto eingestellt**, außer du baust einen eigenen Filter. Auto übernimmt Filterkern und Fensterfunktion des Ausgangsfilters.
 
+**Filterkern**
+
 ![Die Kurven einiger Filterkerne](images/filter-kernels-719x310.webp)
 
 Die Kurven einiger Filterkerne. Schmal mit Dellen unter 0 heißt scharf mit Rändern. Breit ohne Dellen heißt weich.
@@ -289,6 +329,8 @@ Die Kurven einiger Filterkerne. Schmal mit Dellen unter 0 heißt scharf mit Rän
 | **oversample** | Behält harte Pixel und mischt nur an ihren Rändern. Für Pixelgrafik. |
 | **cosine, hann, hamming, welch, kaiser, blackman, bohman** | Klassische Fensterfunktionen. Als Filterkern nur für Experimente; normalerweise als **Fensterfunktion** gewählt. |
 
+**Fensterfunktion**
+
 ![Die Kurven einiger Fensterfunktionen](images/filter-windows-719x310.webp)
 
 Die Kurven einiger Fensterfunktionen. Je schneller eine Kurve fällt, desto weniger Ränder und desto weicher das Bild.
@@ -305,9 +347,13 @@ Die Kurven einiger Fensterfunktionen. Je schneller eine Kurve fällt, desto weni
 
 ### Custom: Image Upscaler (Hochskalierung des Bildes)
 
+**Radius**
+
 ![Radius 2, 3 und 8 mit dem Filterkern sinc: Je größer, desto mehr Ränder entstehen an Kanten](images/custom-radius-719x174.webp)
 
 **Radius** 2, 3 und 8 mit dem Filterkern sinc: Je größer, desto mehr Ränder entstehen an Kanten.
+
+**Unschärfe**
 
 ![Unschärfe 0,8, 1,0 und 1,4: niedriger ist schärfer, höher ist weicher](images/custom-blur-719x174.webp)
 

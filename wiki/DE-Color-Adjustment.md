@@ -31,13 +31,17 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 Achte bei Helligkeit und Kontrast auf Details in Schwarz und Weiß. Für getrennte HDR-Regler siehe [Tonwertkorrektur](DE-HDR-and-Color-Mapping.md#hdr-color-mapping-tone-controls). Für das Display selbst siehe [Farbmanagement](DE-Color-Management.md).
 
+**Gamma**
+
 ![Gamma: niedriger ist dunkler, höher ist heller](images/gamma-719x142.webp)
 
-**Gamma**: niedriger ist dunkler, höher ist heller. Schwarz und Weiß bleiben gleich.
+Niedriger ist dunkler, höher ist heller. Schwarz und Weiß bleiben gleich.
+
+**Farbtemperatur (K)**
 
 ![Farbtemperatur (K): niedriger ist wärmer, höher ist kühler](images/temperature-719x142.webp)
 
-**Farbtemperatur (K)**: niedriger ist wärmer, höher ist kühler. 6500 ändert nichts.
+Niedriger ist wärmer, höher ist kühler. 6500 ändert nichts.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |

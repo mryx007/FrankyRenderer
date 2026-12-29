@@ -39,13 +39,19 @@ Mitgelieferte und eigene Shader sowie ihre Reihenfolge.
 
 Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche dieselbe Szene.
 
+**Shader zum Vergrößern: Zweige**
+
 ![Shader fürs Vergrößern neben zwei normalen Filtern, feine Äste in doppelter Größe](images/shader-upscalers-719x355.webp)
 
 Shader fürs Vergrößern neben zwei normalen Filtern, feine Äste in doppelter Größe. **bilinear** und **ewa_lanczos** sind weicher, die Shader arbeiten die Äste heraus.
 
+**Shader zum Vergrößern: Schrift**
+
 ![Derselbe Vergleich mit Schrift](images/shader-upscalers-lettering-719x355.webp)
 
 Derselbe Vergleich mit Schrift. Die Shader haben schärfere Kanten als **ewa_lanczos**.
+
+**Shader zum Verkleinern**
 
 ![Shader fürs Verkleinern, feine Äste von 4K](images/shader-downscalers-719x174.webp)
 
@@ -182,9 +188,13 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der S
 
 Glättet Rauschen mit Rücksicht auf Helligkeits- oder Farbunterschiede an Kanten.
 
+**Aus und Ein**
+
 ![Nahaufnahme eines Bildes mit feinem Rauschen](images/shader-bilateral-719x184.webp)
 
 Nahaufnahme eines Bildes mit feinem Rauschen. Bei **On** (Ein) wird es ruhiger.
+
+**SR (SR)**
 
 ![SR 0,05 und 0,3: Höher entfernt mehr Rauschen, macht aber Kanten weicher](images/bilateral-strength-719x204.webp)
 
@@ -296,9 +306,13 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der S
 
 Detailerhaltendes Verkleinern. Prüfe Bewegungen in Bereichen mit regelmäßigem Muster.
 
+**Aus und Ein**
+
 ![Nahaufnahme von Schrift, verkleinert](images/shader-dpid-719x192.webp)
 
 Nahaufnahme von Schrift, verkleinert. Bei **On** (Ein) sind die Kanten härter und klarer.
+
+**LBD (LBD)**
 
 ![LBD 0 und 2,5: Höher macht Kanten härter](images/dpid-detail-721x220.webp)
 
@@ -390,9 +404,13 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der S
 
 Glättet Stufen in Farbverläufen. Prüfe dunkle Übergänge und Filmkorn.
 
+**Aus und Ein**
+
 ![Dunkler Abendhimmel, hier aufgehellt](images/shader-hdeband-719x194.webp)
 
 Dunkler Abendhimmel, hier aufgehellt. Bei **On** (Ein) verschwinden die Stufen.
+
+**Radius (RADIUS)**
 
 ![Radius 4 und 32: Der größere Radius entfernt breite Stufen](images/hdeband-radius-719x194.webp)
 
@@ -438,9 +456,13 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der S
 
 Alternative zur Reduktion von Banding mit optionalem Korn.
 
+**Aus und Ein**
+
 ![Dunkler Abendhimmel, hier aufgehellt](images/shader-neo-f3kdb-719x194.webp)
 
 Dunkler Abendhimmel, hier aufgehellt. Bei **On** (Ein) verschwinden die Stufen. Die drei Schwellenwerte stehen hier auf 0,05.
+
+**Körnung (GRAIN)**
 
 ![Körnung 0 und 0,04: Höher fügt sichtbares Rauschen hinzu](images/f3kdb-grain-719x194.webp)
 

@@ -31,9 +31,13 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | IMAX films: after a full-height scene the bars return and stay visible. | [Follow Changing Black Bars](#black-bars-zoom-detection-zoom-follow-changing-black-bars) **On**. | A new format is cropped after a few seconds, not at once. |
 | Projector with an anamorphic lens and a wide screen. | [Anamorphic Lens](#black-bars-zoom-detection-zoom-anamorphic-lens) **On**, then enter the [Lens Factor](#black-bars-zoom-detection-zoom-lens-factor) of your lens. | In full screen, circles should look round on the screen. |
 
+**How large are the black bars?**
+
 ![How much of the screen stays black when the whole picture is shown](images/aspect-ratios-719x280.webp)
 
 How much of the screen stays black when the whole picture is shown.
+
+**How much is cut off?**
 
 ![How much of the picture is cut off when it fills a 16:9 screen](images/crop-loss-719x148.webp)
 
@@ -43,29 +47,41 @@ How much of the picture is cut off when it fills a 16:9 screen. At 1.85:1 you ha
 
 ## Detection & Zoom
 
+**Crop Black Bars**
+
 ![Crop Black Bars on a wide 21:9 screen, with a movie that has bars encoded in the picture](images/crop-black-bars-719x224.webp)
 
 **Crop Black Bars** on a wide 21:9 screen, with a movie that has bars encoded in the picture.
+
+**Zoom Mode**
 
 ![Zoom Mode with a widescreen movie on a 16:9 screen](images/zoom-mode-719x224.webp)
 
 **Zoom Mode** with a widescreen movie on a 16:9 screen. **Fit** shows everything, **Fill** cuts off the sides.
 
+**Protect Burned-in Subtitles**
+
 ![Protect Burned-in Subtitles: the subtitle is in the black bar of the video](images/protect-subtitles-719x156.webp)
 
-**Protect Burned-in Subtitles**: the subtitle is in the black bar of the video. With **Off** it is cut away together with the bar, with **On** it appears in the picture.
+The subtitle is in the black bar of the video. With **Off** it is cut away together with the bar, with **On** it appears in the picture.
+
+**Vertical Image Position**
 
 ![Vertical Image Position with a widescreen movie on a 16:9 screen](images/image-position-719x156.webp)
 
 **Vertical Image Position** with a widescreen movie on a 16:9 screen.
 
+**Fill Small Bars Only**
+
 ![Fill Small Bars Only: the small bars of a 1.85:1 movie disappear](images/small-bars-719x156.webp)
 
-**Fill Small Bars Only**: the small bars of a 1.85:1 movie disappear. The large ones of a 2.39:1 movie stay.
+The small bars of a 1.85:1 movie disappear. The large ones of a 2.39:1 movie stay.
+
+**Anamorphic Lens**
 
 ![Anamorphic Lens: the projector shows a squeezed picture (left), the lens stretches it back to normal width (right)](images/lens-719x224.webp)
 
-**Anamorphic Lens**: the projector shows a squeezed picture (left), the lens stretches it back to normal width (right).
+The projector shows a squeezed picture (left), the lens stretches it back to normal width (right).
 
 | Setting | What it does |
 | --- | --- |
@@ -86,6 +102,8 @@ How much of the picture is cut off when it fills a 16:9 screen. At 1.85:1 you ha
 Detection measures the bars inside the video at the start and can correct the crop during the first 30 seconds. After that the crop only opens when more picture appears. Dark scenes therefore cause no jumps. With **Follow Changing Black Bars** it also crops again when bars return.
 
 With a widescreen film on a 16:9 screen, **Fit** keeps the whole picture. **Fill** can crop the sides. Subtitle protection can restore detected text at the edge of the screen. The player handles separate subtitle tracks.
+
+**Follow Changing Black Bars**
 
 ![Follow Changing Black Bars on a 21:9 screen: with Off, the picture stays small after an IMAX scene](images/changing-bars-719x275.webp)
 

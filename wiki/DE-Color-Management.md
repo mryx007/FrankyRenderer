@@ -34,21 +34,31 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 Unter **Strg+J** siehst du das Quellgamma und, soweit verfügbar, das Ausgabegamma.
 
+**Display-Farbraum**
+
 ![Auf einem P3-Bildschirm ohne eigenen sRGB-Modus: Mit BT.709 wirken die Farben zu kräftig, mit P3-D65 stimmen sie](images/display-gamut-719x219.webp)
 
 Auf einem P3-Bildschirm ohne eigenen sRGB-Modus: Mit **BT.709** wirken die Farben zu kräftig, mit **P3-D65** stimmen sie.
+
+**Farbräume im Vergleich**
 
 ![Die Farbräume im Vergleich](images/gamut-triangles-629x415.webp)
 
 Die Farbräume im Vergleich. Ein größeres Dreieck enthält mehr Farben.
 
+**Display-Gamma**
+
 ![Die Kurven für Display-Gamma in der dunklen Hälfte: Eine höhere Zahl macht dunkle Stellen dunkler](images/gamma-curves-719x310.webp)
 
 Die Kurven für **Display-Gamma** in der dunklen Hälfte: Eine höhere Zahl macht dunkle Stellen dunkler.
 
+**Anteil an BT.2020**
+
 ![So viel von BT.2020 decken die kleineren Farbräume ab](images/gamut-coverage-719x79.webp)
 
 So viel von BT.2020 decken die kleineren Farbräume ab.
+
+**BT.1886 und Bildschirmkontrast**
 
 ![Berechnete dunkle Töne mit BT.1886 bei drei Bildschirmkontrasten: Je kleiner der Kontrast, desto stärker werden dunkle Stellen aufgehellt, damit Details sichtbar bleiben](images/display-contrast-719x260.webp)
 

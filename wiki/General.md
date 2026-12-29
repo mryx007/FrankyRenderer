@@ -36,6 +36,8 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 Match the RGB output levels to the display input. A mismatch can wash out blacks or clip shadow and highlight detail.
 
+**RGB Output Levels**
+
 ![With the wrong RGB range, black looks gray (left) or dark and bright details disappear (right)](images/rgb-range-719x153.webp)
 
 With the wrong RGB range, black looks gray (left) or dark and bright details disappear (right).
@@ -53,6 +55,8 @@ With the wrong RGB range, black looks gray (left) or dark and bright details dis
 ### Which output format should I choose?
 
 **Start with Auto (Display).** The other choices are for special cases.
+
+**8 bit and 10 bit**
 
 ![A tiny part of a gradient: 10 bit has four small steps where 8 bit has one large step](images/bit-depth-719x240.webp)
 
@@ -87,9 +91,13 @@ The image analysis with an HDR sunset. Blue is before tone mapping, yellow after
 
 Use only modes your display supports over its current connection. Leaving fullscreen or stopping playback restores the previous mode.
 
+**Switch Display Mode in Fullscreen**
+
 ![Diagram: a movie with 24 frames per second](images/display-mode-719x163.webp)
 
 Diagram: a movie with 24 frames per second. At 60 Hz the frames stay for different times, which causes judder. At 24 Hz each one stays equally long.
+
+**Which refresh rate fits?**
 
 ![Which refresh rate fits which video](images/fps-hz-719x172.webp)
 
@@ -114,13 +122,19 @@ Which refresh rate fits which video. Green: every frame stays equally long. Red:
 
 ## Background & Transparency
 
+**Background Red / Green / Blue**
+
 ![Background Red / Green / Blue: the color of the uncovered borders](images/background-719x156.webp)
 
-**Background Red / Green / Blue**: the color of the uncovered borders.
+The color of the uncovered borders.
+
+**Corner Rounding**
 
 ![Corner Rounding with 0, 0.15 and 0.5](images/corner-rounding-719x156.webp)
 
 **Corner Rounding** with 0, 0.15 and 0.5.
+
+**Tile Size (pixels)**
 
 ![Tile Size with 16 and 96, behind a picture with transparent corners](images/checkerboard-719x225.webp)
 

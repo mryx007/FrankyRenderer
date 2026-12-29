@@ -46,6 +46,8 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 ## HDR Output
 
+**HDR with and without tone mapping**
+
 ![HDR shown without conversion looks pale and gray (left)](images/hdr-washed-out-719x224.webp)
 
 HDR shown without conversion looks pale and gray (left). With tone mapping it looks right (right).
@@ -76,17 +78,25 @@ HDR shown without conversion looks pale and gray (left). With tone mapping it lo
 
 **Start with Auto (Metadata).** For HDR on an SDR display, compare it with **BT.2390**, which is brighter. With HDR passthrough, the display handles tone mapping.
 
+**Clip and Spline**
+
 ![HDR sunset on an SDR screen](images/tone-mapping-719x224.webp)
 
 HDR sunset on an SDR screen. **Clip** burns out the clouds and the sun. **Spline** keeps the detail, but looks darker.
+
+**All functions: room**
 
 ![A room with a face, a lamp and a bright window](images/curves-room-722x649.webp)
 
 A room with a face, a lamp and a bright window. The small graphic shows the shape of each curve. **BT.2390**, **Reinhard** and **Mobius** keep the face brighter, **BT.2446A**, **Hable** and **Linear** make it darker. **Clip** burns out the window and the lamp, **Linear Light** makes almost everything too dark.
 
+**All functions: sunset**
+
 ![The same curves with a sunset](images/curves-sunset-722x649.webp)
 
 The same curves with a sunset. Compare the clouds and the reflections on the water.
+
+**The curves compared**
 
 ![How strongly each function darkens](images/curves-719x310.webp)
 
@@ -116,9 +126,13 @@ How strongly each function darkens. The higher the curve, the brighter the pictu
 
 **Start with Default (libplacebo)**, which uses Perceptual. Gamut mapping only matters when the source has more colors than the display, for example BT.2020 HDR on a normal monitor.
 
+**Clip and Perceptual**
+
 ![Very strong HDR colors on a normal screen](images/gamut-mapping-719x181.webp)
 
 Very strong HDR colors on a normal screen. With **Clip** the pattern fades in the bright areas, **Perceptual** keeps more of it.
+
+**Darken and Highlight Out-of-Gamut**
 
 ![Darken makes the whole picture darker](images/gamut-mapping-more-719x156.webp)
 
@@ -159,17 +173,25 @@ Peak detection measures how bright the current picture really is and uses that f
 
 Smoothing and scene thresholds control how fast the measured peak reacts. The defaults suit most films.
 
+**Enable Peak Detection**
+
 ![Enable Peak Detection: a dark scene from a file that states 4000 nits](images/peak-detection-719x210.webp)
 
-**Enable Peak Detection**: a dark scene from a file that states 4000 nits. With **Off** it becomes unnecessarily dark.
+A dark scene from a file that states 4000 nits. With **Off** it becomes unnecessarily dark.
+
+**Show Clipping**
 
 ![Show Clipping with the function Clip: with On, blue and violet mark the areas where detail is lost](images/show-clipping-719x210.webp)
 
 **Show Clipping** with the function **Clip**: with **On**, blue and violet mark the areas where detail is lost.
 
+**Smoothing Period**
+
 ![Example of the Smoothing Period without scene detection: with 0 the value jumps at once, with 20 and 60 it follows more and more slowly](images/peak-smoothing-719x250.webp)
 
 Example of the **Smoothing Period** without scene detection: with 0 the value jumps at once, with 20 and 60 it follows more and more slowly.
+
+**Percentile**
 
 ![Percentile 100, 99 and 95: lower ignores the brightest spots, so the rest gets brighter](images/peak-percentile-722x157.webp)
 
@@ -192,21 +214,29 @@ Example of the **Smoothing Period** without scene detection: with 0 the value ju
 
 The knee is where the curve changes shape. Spline and the adaptive ST 2094 curves can move it between scenes. If you lose bright detail, first [compare the curves](#choosing-a-tone-mapping-function).
 
+**Knee Adaptation**
+
 ![Knee Adaptation with Spline: here, higher makes the middle tones darker](images/curve-knee-adaptation-719x310.webp)
 
 **Knee Adaptation** with Spline: here, higher makes the middle tones darker.
+
+**Knee Minimum**
 
 ![Knee Minimum in a very dark scene with Spline: here, higher makes the middle tones brighter](images/curve-knee-minimum-719x310.webp)
 
 **Knee Minimum** in a very dark scene with Spline: here, higher makes the middle tones brighter.
 
+**Knee Default**
+
 ![Knee Default with Spline: it moves the point where the curve bends](images/curve-knee-default-719x310.webp)
 
 **Knee Default** with Spline: it moves the point where the curve bends.
 
+**BT.2390 Knee Offset**
+
 ![BT.2390 Knee Offset: higher starts the compression earlier, so the picture gets darker](images/curve-knee-offset-719x310.webp)
 
-**BT.2390 Knee Offset**: higher starts the compression earlier, so the picture gets darker.
+Higher starts the compression earlier, so the picture gets darker.
 
 | Setting | What it does |
 | --- | --- |
@@ -220,17 +250,23 @@ The knee is where the curve changes shape. Spline and the adaptive ST 2094 curve
 
 ## Tone Mapping Constants
 
+**Reinhard Contrast**
+
 ![Reinhard Contrast with 0.1, 0.5 and 0.9: higher is brighter](images/reinhard-contrast-719x147.webp)
 
 **Reinhard Contrast** with 0.1, 0.5 and 0.9: higher is brighter.
+
+**Linear Exposure**
 
 ![Linear Exposure with 0.5, 1 and 2: higher is brighter](images/linear-exposure-719x147.webp)
 
 **Linear Exposure** with 0.5, 1 and 2: higher is brighter.
 
+**Spline Contrast**
+
 ![Spline Contrast: higher makes the curve steeper in the middle and brighter in the highlights](images/curve-spline-contrast-719x310.webp)
 
-**Spline Contrast**: higher makes the curve steeper in the middle and brighter in the highlights.
+Higher makes the curve steeper in the middle and brighter in the highlights.
 
 | Setting | What it does |
 | --- | --- |
@@ -264,13 +300,19 @@ The knee is where the curve changes shape. Spline and the adaptive ST 2094 curve
 
 ## Gamut Mapping Constants
 
+**Perceptual Deadzone**
+
 ![Perceptual Deadzone 0 and 1: with 1 the colors stay stronger, but fine patterns are harder to see](images/perceptual-deadzone-719x224.webp)
 
 **Perceptual Deadzone** 0 and 1: with 1 the colors stay stronger, but fine patterns are harder to see.
 
+**Perceptual Strength**
+
 ![Perceptual Strength 0 and 1: with 1 the patterns stay visible, but the colors get weaker](images/perceptual-strength-719x224.webp)
 
 **Perceptual Strength** 0 and 1: with 1 the patterns stay visible, but the colors get weaker.
+
+**Colorimetric Gamma**
 
 ![Colorimetric Gamma 0.5 and 4: with 4 the colors are brighter, but patterns disappear](images/colorimetric-gamma-719x224.webp)
 
@@ -301,6 +343,8 @@ The knee is where the curve changes shape. Spline and the adaptive ST 2094 curve
 ## Mapping Visualization
 
 These overlays help you check the mapping. Switch them off for normal playback.
+
+**Visualize Mapping LUT**
 
 ![Visualize Mapping LUT draws this graphic over the video](images/mapping-graphic-720x405.webp)
 
@@ -353,9 +397,13 @@ These overlays help you check the mapping. Switch them off for normal playback.
 
 The [shadows](#hdr-color-mapping-shadows), [midtones](#hdr-color-mapping-midtones) and [highlights](#hdr-color-mapping-highlights) controls each affect a different part of the brightness range.
 
+**Shadows, Midtones and Highlights**
+
 ![Exposure changed in one range at a time: shadows change the hill and the water, midtones the sky, highlights the clouds and the sun](images/tone-controls-719x427.webp)
 
 Exposure changed in one range at a time. Shadows change the hill and the water, midtones the sky. Highlights change the clouds and the sun.
+
+**Which control for which brightness?**
 
 ![Which brightness belongs to which control](images/tone-ranges-719x250.webp)
 

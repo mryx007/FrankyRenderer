@@ -35,21 +35,35 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 Bei sichtbaren Stufen im Himmel hilft Debanding. [Dithering](#processing-dithering) hilft bei Stufen durch die Ausgabe.
 
+**Debanding**
+
 ![Dunkler Abendhimmel, hier aufgehellt, damit man die Stufen sieht](images/debanding-719x224.webp)
 
 Dunkler Abendhimmel, hier aufgehellt, damit man die Stufen sieht. Bei **On** (Ein) verschwinden sie.
 
-![Schwellenwert: Bei 1 bleiben Stufen, bei 12 sind sie weg](images/deband-threshold-719x194.webp)
+**Durchläufe**
 
-**Schwellenwert**: Bei 1 bleiben Stufen, bei 12 sind sie weg. Hier aufgehellt.
+![Bei 1 bleiben Stufen, bei 2 sind sie schwach, bei 4 sind sie weg](images/deband-iterations-719x144.webp)
 
-![Körnung: 0 ist glatt, 40 fügt sichtbares Rauschen hinzu](images/deband-grain-719x194.webp)
+Bei 1 bleiben Stufen, bei 2 sind sie schwach, bei 4 sind sie weg. Kontrast hier verstärkt.
 
-**Körnung**: 0 ist glatt, 40 fügt sichtbares Rauschen hinzu. Hier aufgehellt.
+**Schwellenwert**
 
-![Radius mit 2 und 32: Erst der große Radius entfernt diese breiten Stufen](images/deband-radius-719x194.webp)
+![Bei 1 bleiben Stufen, bei 6 sind sie weicher, bei 12 sind sie weg](images/deband-threshold-719x144.webp)
 
-**Radius** mit 2 und 32: Erst der große Radius entfernt diese breiten Stufen. Hier aufgehellt.
+Bei 1 bleiben Stufen, bei 6 sind sie weicher, bei 12 sind sie weg. Kontrast hier verstärkt.
+
+**Radius**
+
+![2 ändert kaum etwas, 16 macht diese breiten Stufen weicher, 32 entfernt sie](images/deband-radius-719x144.webp)
+
+2 ändert kaum etwas, 16 macht diese breiten Stufen weicher, 32 entfernt sie. Kontrast hier verstärkt.
+
+**Körnung**
+
+![0 ist glatt, 16 fügt feines Rauschen hinzu, 40 deutlich sichtbares](images/deband-grain-719x144.webp)
+
+0 ist glatt, 16 fügt feines Rauschen hinzu, 40 deutlich sichtbares. Hier vergrößert und aufgehellt.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -76,9 +90,13 @@ Nahaufnahme eines leicht weichen Bildes. **On** (Ein) hier mit Stärke 1.
 
 ## Deinterlacing
 
-![Ein Schild während eines Kameraschwenks](images/deinterlacing-719x214.webp)
+**Algorithmus**
 
-Ein Schild während eines Kameraschwenks. Bei **Off** (Aus) siehst du Kanten wie bei einem Kamm.
+![Schrift und feine Zweige während eines Kameraschwenks](images/deinterlacing-719x268.webp)
+
+Schrift und feine Zweige während eines Kameraschwenks. Bei **Off** (Aus) siehst du Kanten wie bei einem Kamm. **Bwdif** hält die feinen Zweige ganz, bei **Yadif** bekommen sie Lücken.
+
+**Halbbildreihenfolge**
 
 ![Schema: Ein Ball läuft nach rechts](images/field-order-719x163.webp)
 
@@ -110,9 +128,13 @@ Dunkler Nachthimmel, hier stark aufgehellt, damit man die Stufen sieht. Mit **Bl
 
 **Kurz gesagt:** Nimm **Blaues Rauschen**. Fehlerdiffusion ist Geschmackssache. Wenn du sie willst, nimm **Floyd-Steinberg**.
 
+**Ordered, Random und Blue Noise**
+
 ![Stark vergrößert und aufgehellt](images/dither-patterns-716x144.webp)
 
 Stark vergrößert und aufgehellt. **Ordered** (Geordnet) bildet ein Raster, **Random** (Zufällig) grobe Klumpen, **Blue Noise** (Blaues Rauschen) ist am feinsten.
+
+**Fehlerdiffusion**
 
 ![Ein Grauverlauf mit nur vier Stufen, damit man die Muster sieht](images/error-diffusion-725x174.webp)
 
