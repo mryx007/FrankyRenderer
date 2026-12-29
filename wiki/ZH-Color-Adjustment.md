@@ -31,6 +31,14 @@
 
 调整亮度和对比度时，请注意黑色和白色中的细节是否丢失。按亮度区域调整 HDR 请参见[色调控制](ZH-HDR-and-Color-Mapping.md#hdr-color-mapping-tone-controls)，显示器校准请参见[色彩管理](ZH-Color-Management.md)。
 
+![伽马 ：数值越低越暗，越高越亮](images/gamma-719x142.webp)
+
+**伽马** ：数值越低越暗，越高越亮。黑色和白色保持不变。
+
+![色温 (K) ：数值越低越暖，越高越冷](images/temperature-719x142.webp)
+
+**色温 (K)** ：数值越低越暖，越高越冷。6500 不改变画面。
+
 | 设置 | 作用 |
 | --- | --- |
 | <a id="color-adjustment-picture-controls-enable-color-adjustment"></a>**启用色彩调整** | **开启**时应用下方的画面控制。**关闭**时跳过这些亮度和颜色调整。 |

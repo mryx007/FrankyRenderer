@@ -35,6 +35,10 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 Bei sichtbaren Stufen im Himmel hilft Debanding. [Dithering](#processing-dithering) hilft bei Stufen durch die Ausgabe.
 
+![Dunkler Abendhimmel, hier aufgehellt, damit man die Stufen sieht](images/debanding-719x224.webp)
+
+Dunkler Abendhimmel, hier aufgehellt, damit man die Stufen sieht. Bei **On** (Ein) verschwinden sie.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="processing-debanding-debanding"></a>**Debanding** | Bei **Ein** glättet Debanding sichtbare Stufen in Verläufen, etwa im Himmel. Zu hohe Stärke kann Texturen verwischen. **Aus** überspringt diese Glättung. |
@@ -47,6 +51,10 @@ Bei sichtbaren Stufen im Himmel hilft Debanding. [Dithering](#processing-ditheri
 
 ## Adaptives Nachschärfen
 
+![Nahaufnahme eines leicht weichen Bildes](images/sharpening-719x308.webp)
+
+Nahaufnahme eines leicht weichen Bildes. **On** (Ein) hier mit Stärke 1.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**Kanten und Details verstärken** | Bei **Ein** werden Konturen und Details deutlicher. Zu hohe Stärke kann Rauschen und Säume betonen. **Aus** überspringt diesen Schärfungsschritt. |
@@ -55,6 +63,10 @@ Bei sichtbaren Stufen im Himmel hilft Debanding. [Dithering](#processing-ditheri
 <a id="processing-deinterlacing"></a>
 
 ## Deinterlacing
+
+![Ein Schild während eines Kameraschwenks](images/deinterlacing-719x214.webp)
+
+Ein Schild während eines Kameraschwenks. Bei **Off** (Aus) siehst du Kanten wie bei einem Kamm.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -66,6 +78,10 @@ Bei sichtbaren Stufen im Himmel hilft Debanding. [Dithering](#processing-ditheri
 ## Dithering
 
 Dithering versteckt die Rundungsstufen der Ausgabe mit feinem Rauschen. Es ändert nur die letzte Ausgabestufe (1/255 bei 8 Bit), der Effekt ist also klein. Sichtbar ist er vor allem in glatten, dunklen Verläufen wie einem Nachthimmel.
+
+![Dunkler Nachthimmel, hier stark aufgehellt, damit man die Stufen sieht](images/dithering-719x184.webp)
+
+Dunkler Nachthimmel, hier stark aufgehellt, damit man die Stufen sieht. Mit **Blue Noise** (Blaues Rauschen) verschwinden sie.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |

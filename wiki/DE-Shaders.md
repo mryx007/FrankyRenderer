@@ -109,6 +109,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Neuronale Hochskalierung für gezeichnete Inhalte.
 
+![Nahaufnahme eines Zeichentrickbildes in doppelter Größe](images/anime4k-721x358.webp)
+
+Nahaufnahme eines Zeichentrickbildes in doppelter Größe. Bei **On** (Ein) sind die Linien schärfer und sauberer.
+
 <a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
@@ -137,6 +141,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-artcnn-c4f16-enabled"></a>
 
 Neuronale Hochskalierung. Prüfe Linien, Farbkanten und GPU-Zeit.
+
+![Nahaufnahme von Schrift und Dachkante in doppelter Größe](images/artcnn-719x388.webp)
+
+Nahaufnahme von Schrift und Dachkante in doppelter Größe. Bei **On** (Ein) ist beides deutlich schärfer als mit ewa_lanczos allein.
 
 <a id="shaders-artcnn-c4f16-chain-position"></a>
 
@@ -373,6 +381,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-nlmeans-enabled"></a>
 
 Rauschminderung anhand ähnlicher Bildbereiche. Prüfe, ob Filmkorn und feine Texturen erhalten bleiben.
+
+![Nahaufnahme eines Bildes mit feinem Rauschen](images/nlmeans-719x204.webp)
+
+Nahaufnahme eines Bildes mit feinem Rauschen. Bei **On** (Ein) werden Himmel und Schild glatt, die Schrift bleibt scharf.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |

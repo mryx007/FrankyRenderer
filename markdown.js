@@ -1,5 +1,5 @@
 import MarkdownIt from './vendor/markdown-it-15.0.3.min.mjs';
-import { headingSlug, wikiUrl } from './search.js?v=9';
+import { headingSlug, wikiUrl } from './search.js?v=10';
 
 const markdown = new MarkdownIt({ html: true });
 const expectedTag = /<\/?(?:details|summary)>|<a id="([\p{L}\p{N}_-]+)">|<\/a>/gu;
@@ -25,6 +25,22 @@ markdown.renderer.rules.heading_open = (tokens, index, options, env, renderer) =
   const text = tokens[index + 1].children?.map(token => token.content || '').join('') ?? '';
   const slug = headingSlug(text, env.slugs);
   if (slug) tokens[index].attrSet('id', `doc-${slug}`);
+  return renderer.renderToken(tokens, index, options);
+};
+
+// Wiki pictures lie beside the pages. Their size is part of the file name, so links
+// to a section land in the right place before the pictures have loaded.
+markdown.renderer.rules.image = (tokens, index, options, env, renderer) => {
+  const token = tokens[index];
+  const source = token.attrGet('src') ?? '';
+  const size = source.match(/^images\/.*-(\d+)x(\d+)\.webp$/);
+  if (size) {
+    token.attrSet('src', `wiki/${source}`);
+    token.attrSet('width', size[1]);
+    token.attrSet('height', size[2]);
+    token.attrSet('loading', 'lazy');
+  }
+  token.attrSet('alt', renderer.renderInlineAsText(token.children ?? [], options, env));
   return renderer.renderToken(tokens, index, options);
 };
 

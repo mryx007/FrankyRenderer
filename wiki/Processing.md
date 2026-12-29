@@ -35,6 +35,10 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 Debanding helps with visible steps in skies. [Dithering](#processing-dithering) helps with steps introduced by the output.
 
+![Dark evening sky, brightened here so that you can see the steps](images/debanding-719x224.webp)
+
+Dark evening sky, brightened here so that you can see the steps. With **On** they disappear.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="processing-debanding-debanding"></a>**Debanding** | **On** smooths visible steps in gradients such as skies. Strong settings can soften texture. **Off** skips this smoothing. |
@@ -47,6 +51,10 @@ Debanding helps with visible steps in skies. [Dithering](#processing-dithering) 
 
 ## Adaptive Sharpen
 
+![Close-up of a slightly soft picture](images/sharpening-719x308.webp)
+
+Close-up of a slightly soft picture. **On** here with strength 1.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**Enhance Edges and Details** | **On** makes edges and details clearer. Too much strength can emphasize noise and halos. **Off** skips this sharpening step. |
@@ -55,6 +63,10 @@ Debanding helps with visible steps in skies. [Dithering](#processing-dithering) 
 <a id="processing-deinterlacing"></a>
 
 ## Deinterlacing
+
+![A sign during a camera pan](images/deinterlacing-719x214.webp)
+
+A sign during a camera pan. With **Off** you see comb-like edges.
 
 | Setting | What it does |
 | --- | --- |
@@ -66,6 +78,10 @@ Debanding helps with visible steps in skies. [Dithering](#processing-dithering) 
 ## Dithering
 
 Dithering hides the rounding steps of the output with fine noise. It only changes the last output level (1/255 at 8 bits), so the effect is small. It is mostly visible in smooth, dark gradients such as a night sky.
+
+![Dark night sky, brightened a lot here so that you can see the steps](images/dithering-719x184.webp)
+
+Dark night sky, brightened a lot here so that you can see the steps. With **Blue Noise** they disappear.
 
 | Setting | What it does |
 | --- | --- |

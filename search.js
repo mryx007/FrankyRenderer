@@ -53,7 +53,7 @@ export function indexPage(page, markdown) {
   add(section);
   for (const raw of markdown.split(/\r?\n/)) {
     const line = raw.trim();
-    if (!line || line === '---') continue;
+    if (!line || line === '---' || line.startsWith('![')) continue;
     const anchors = [...line.matchAll(anchorPattern)].map(match => match[1]);
     const bare = line.replace(anchorPattern, '').trim();
     const heading = bare.match(/^#{1,6}\s+(.+)/);

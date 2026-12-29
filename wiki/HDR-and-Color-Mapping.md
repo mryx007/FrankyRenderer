@@ -72,6 +72,10 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 **Start with Auto (Metadata).** For HDR on an SDR display, compare it with **BT.2446A**. With HDR passthrough, the display handles tone mapping.
 
+![HDR sunset on an SDR screen](images/tone-mapping-719x224.webp)
+
+HDR sunset on an SDR screen. **Clip** burns out the clouds and the sun. **Spline** keeps the detail, but looks darker.
+
 | Function | When to use it and what changes |
 | --- | --- |
 | **Auto (Metadata)** | First choice. Usually uses Spline and switches to ST 2094-40 when suitable HDR10+ metadata arrives. Check **Ctrl+J → Tone mapping** for the selected curve. |
@@ -95,6 +99,10 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 ### Which gamut mapping function should I choose?
 
 **Start with Default (libplacebo)**, which uses Perceptual. Gamut mapping only matters when the source has more colors than the display, for example BT.2020 HDR on a normal monitor.
+
+![Very strong HDR colors on a normal screen](images/gamut-mapping-719x181.webp)
+
+Very strong HDR colors on a normal screen. With **Clip** the pattern fades in the bright areas, **Perceptual** keeps more of it.
 
 | Function | When to use it and what changes |
 | --- | --- |

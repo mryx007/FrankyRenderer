@@ -35,6 +35,18 @@ Beispiele aus dem Alltag. Ändere jeweils nur eine Einstellung und vergleiche di
 
 ## Erkennung und Zoom
 
+![Schwarze Balken abschneiden auf einem breiten 21:9-Bildschirm, bei einem Film mit Balken im Bild](images/crop-black-bars-719x224.webp)
+
+**Schwarze Balken abschneiden** auf einem breiten 21:9-Bildschirm, bei einem Film mit Balken im Bild. Links aus, rechts ein.
+
+![Zoommodus bei einem Breitbildfilm auf einem 16:9-Bildschirm](images/zoom-mode-719x224.webp)
+
+**Zoommodus** bei einem Breitbildfilm auf einem 16:9-Bildschirm. **Fit** (Einpassen) zeigt alles, **Fill** (Ausfüllen) schneidet die Seiten ab.
+
+![Eingebrannte Untertitel schützen: Der Untertitel steht im schwarzen Balken des Videos](images/protect-subtitles-719x156.webp)
+
+**Eingebrannte Untertitel schützen**: Der Untertitel steht im schwarzen Balken des Videos. Bei **Off** (Aus) wird er mit dem Balken abgeschnitten, bei **On** (Ein) erscheint er im Bild.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>**Vertikale Bildposition** | Richtet das Bild oben oder unten aus. Mit „Eingebrannte Untertitel schützen“ bleiben Untertitel in den Balken sichtbar. |

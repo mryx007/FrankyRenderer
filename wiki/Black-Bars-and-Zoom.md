@@ -35,6 +35,18 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 
 ## Detection & Zoom
 
+![Crop Black Bars on a wide 21:9 screen, with a movie that has bars encoded in the picture](images/crop-black-bars-719x224.webp)
+
+**Crop Black Bars** on a wide 21:9 screen, with a movie that has bars encoded in the picture.
+
+![Zoom Mode with a widescreen movie on a 16:9 screen](images/zoom-mode-719x224.webp)
+
+**Zoom Mode** with a widescreen movie on a 16:9 screen. **Fit** shows everything, **Fill** cuts off the sides.
+
+![Protect Burned-in Subtitles: the subtitle is in the black bar of the video](images/protect-subtitles-719x156.webp)
+
+**Protect Burned-in Subtitles**: the subtitle is in the black bar of the video. With **Off** it is cut away together with the bar, with **On** it appears in the picture.
+
 | Setting | What it does |
 | --- | --- |
 | <a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>**Vertical Image Position** | Aligns the picture at the top or bottom. With **Protect Burned-in Subtitles** enabled, detected subtitles in the bars can stay visible. |

@@ -72,6 +72,10 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 
 **Kurz gesagt:** Lass **Automatisch (Metadaten)** eingestellt. Für HDR auf einem SDR-Bildschirm lohnt sich ein Vergleich mit **BT.2446A**. Bei HDR-Durchreichung übernimmt der Bildschirm das Tone Mapping.
 
+![HDR-Sonnenuntergang auf einem SDR-Bildschirm](images/tone-mapping-719x224.webp)
+
+HDR-Sonnenuntergang auf einem SDR-Bildschirm. Bei **Clip** brennen Wolken und Sonne aus. **Spline** behält die Zeichnung, wirkt aber dunkler.
+
 | Funktion | Wann sie hilft und was sich ändert |
 | --- | --- |
 | **Automatisch (Metadaten)** | Erste Wahl. Nutzt meist Spline und schaltet bei passenden HDR10+-Metadaten auf ST 2094-40. Unter **Strg+J → Tone mapping** siehst du die gewählte Kurve. |
@@ -95,6 +99,10 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 ### Welche Gamut-Mapping-Funktion soll ich wählen?
 
 **Kurz gesagt:** Lass **Standard (libplacebo)** eingestellt, das nutzt Wahrnehmungsorientiert. Gamut Mapping spielt nur eine Rolle, wenn die Quelle mehr Farben hat als der Bildschirm, etwa BT.2020-HDR auf einem normalen Monitor.
+
+![Sehr kräftige HDR-Farben auf einem normalen Bildschirm](images/gamut-mapping-719x181.webp)
+
+Sehr kräftige HDR-Farben auf einem normalen Bildschirm. Bei **Clip** (Abschneiden) verblasst das Muster an hellen Stellen, **Perceptual** (Wahrnehmungsorientiert) erhält mehr davon.
 
 | Funktion | Wann und was sich ändert |
 | --- | --- |

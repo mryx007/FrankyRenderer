@@ -109,6 +109,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 Neural upscaling for drawn or animated material.
 
+![Close-up of a cartoon at double size](images/anime4k-721x358.webp)
+
+Close-up of a cartoon at double size. With **On** the outlines are sharper and cleaner.
+
 <a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
 
 The [chain order](#shaders-chain-controls-automatic-order) sets where the enabled shader runs within its processing stage.
@@ -137,6 +141,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 <a id="shaders-artcnn-c4f16-enabled"></a>
 
 Neural upscaling. Check line art, color edges and GPU time.
+
+![Close-up of lettering and a roof edge at double size](images/artcnn-719x388.webp)
+
+Close-up of lettering and a roof edge at double size. With **On** both are much sharper than with ewa_lanczos alone.
 
 <a id="shaders-artcnn-c4f16-chain-position"></a>
 
@@ -373,6 +381,10 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 <a id="shaders-nlmeans-enabled"></a>
 
 Reduces noise using similar image areas. Check whether grain and fine textures survive.
+
+![Close-up of a picture with fine noise](images/nlmeans-719x204.webp)
+
+Close-up of a picture with fine noise. With **On** the sky and the sign become smooth, the lettering stays sharp.
 
 | Setting | What it does |
 | --- | --- |

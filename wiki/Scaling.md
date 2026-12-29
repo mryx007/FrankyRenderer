@@ -54,18 +54,22 @@ The settings below are in the same order as in the menu.
 
 **Setting:** Image Upscaler. It works when the picture gets **bigger**, for example a 1080p movie in fullscreen on a 4K TV.
 
-**Use ewa_lanczos.** On a weak graphics card use **bicubic**.
+**Use ewa_lanczos.** On a weaker graphics card use **lanczos**, on a very weak one **bilinear**.
+
+![Close-up of lettering and a roof edge](images/upscaling-719x335.webp)
+
+Close-up of lettering and a roof edge. **nearest** shows steps, **bicubic** is blurry, **ewa_lanczos** is sharp and smooth.
 
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
 | **ewa_lanczos** (recommended) | Single hairs and eyelashes are clear. A slanted roof edge or power line runs smoothly, without small steps | A 1080p Blu-ray or a Netflix series on a 4K TV | high |
 | **ewa_lanczossharp** | Beard hair, knitwear and skin pores stand out more than with ewa_lanczos. Film grain and compression blocks stand out more too | A clean 1080p Blu-ray that looks a bit too soft to you | high |
 | **ewa_lanczos4sharpest** | Small lettering and fine hair are as crisp as possible. Dark branches against a bright sky can get a thin bright outline | A very good 1080p source on a big 4K TV, when you sit close and have a fast graphics card | very high |
-| **lanczos** (this is **auto**) | Almost as clear as ewa_lanczos. Slanted lines look slightly rougher, and white lettering can get a faint shadow around it | A 1080p movie on a laptop or an older graphics card, when ewa_lanczos makes playback stutter | medium |
+| **lanczos** (this is **auto**) | About as clear as ewa_lanczos. Slanted lines look slightly rougher, and white lettering can get a faint shadow around it | A 1080p movie on a laptop or an older graphics card, when ewa_lanczos makes playback stutter | medium |
 | **spline36**, **spline64**, **lanczos4** | You need to pause and look closely to see a difference from lanczos, for example in hair or grass | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
 | **catmull_rom** | Faces and clothing look natural, fine hair a little less crisp than with lanczos | A 720p series, when lanczos looks too hard to you | medium |
-| **bicubic** | Skin and walls look calm, grain and blocks are less noticeable. Hair and lettering lose some crispness | An old TV recording, a DVD or a heavily compressed web video | low |
-| **bilinear** | Hair turns into a soft area, small lettering such as a street sign looks slightly out of focus | An old office laptop, when everything else stutters | very low |
+| **bicubic** | The softest filter of all. Hair and lettering are blurry, more than with **bilinear**. Grain and blocks are much less noticeable | An old, very noisy or blocky video, when the noise bothers you more than the blur | low |
+| **bilinear** | Hair and small lettering, such as a street sign, look a little soft | An old office laptop, when everything else stutters | very low |
 | **gaussian** | The whole picture looks as if seen through a light haze. Blocks almost disappear, but so do details | A very blocky old web video, when the blocks bother you more than the blur | low |
 | **nearest** | Every pixel becomes a visible square. Round shapes get steps like a staircase | A recording of a Game Boy or Super Nintendo game. Not for movies | very low |
 | **oversample** | Like nearest, but all squares look equally big, even if the picture does not fit the screen exactly | A retro game recording in fullscreen, when some pixels look wider than others with nearest | very low |
@@ -80,6 +84,10 @@ The settings below are in the same order as in the menu.
 
 **Use mitchell.** If you want it sharper, use **lanczos**.
 
+![Close-up of a blind and lettering](images/downscaling-719x364.webp)
+
+Close-up of a blind and lettering. **lanczos** has more contrast, but dark outlines around the letters. **mitchell** looks calmer.
+
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
 | **mitchell** (recommended) | A fence, a striped shirt or roof tiles stay calm when the camera moves. Faces look natural | A 4K movie on a 1080p or 1440p monitor | medium |
@@ -87,7 +95,7 @@ The settings below are in the same order as in the menu.
 | **catmull_rom** | Hair is crisper than with mitchell, and a fence stays calmer than with lanczos | A 4K movie, when mitchell looks too soft and lanczos too restless | medium |
 | **spline36**, **spline64**, **lanczos4** | You will hardly see a difference from lanczos without pausing | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
 | **hermite** (this is **auto**) | Very similar to mitchell: calm, with no bright outlines around lettering | A 4K movie on a laptop. You do not have to set anything, auto already uses it | low |
-| **bicubic**, **bilinear** | Fine hair and small lettering blur a little, but hardly anything shimmers | A 4K video in a small window while you work, or a weak laptop | low |
+| **bicubic**, **bilinear** | Fine hair and small lettering blur, but hardly anything shimmers. **bicubic** is the softer of the two | A 4K video in a small window while you work, or a weak laptop | low |
 | **box** | Thin lines can be thick in one place and thin in another, for example on railings | A picture that is exactly half as big, such as 4K on a 1080p monitor, on a very weak graphics card | very low |
 | **gaussian** | The whole picture looks slightly blurred | Hardly ever. mitchell is almost always better | low |
 | **ewa_lanczos** and other ewa filters | Crisp like lanczos. You will hardly notice the extra work in the picture | Trying it out on a fast graphics card. Otherwise use mitchell | high |
@@ -135,6 +143,10 @@ Reduces overshoot caused by reconstruction filters. Overshoot can look like a br
 
 **On** blends neighboring frames to reduce judder from a frame-rate mismatch. Moving edges can show double contours. **Off** presents unmixed frames.
 
+![Diagram: a movie with 24 frames per second on a 60 Hz screen, each box is one refresh](images/smooth-motion-719x235.webp)
+
+Diagram: a movie with 24 frames per second on a 60 Hz screen, each box is one refresh. With **Off**, frames stay for three or two refreshes in turn, which causes judder. With **On**, two frames are blended at the change, so each one stays equally long.
+
 <a id="scaling-filters-frame-mixer"></a>
 
 ## Frame Mixer (motion)
@@ -168,6 +180,10 @@ Avoids blending a second source picture when it contributes only a small share o
 
 **Off (default)** keeps anti-aliasing enabled when shrinking the picture. **On** skips it to save GPU time. Fine lines and patterns can then shimmer or show jagged edges.
 
+![Close-up of branches and a roof edge](images/skip-anti-aliasing-719x364.webp)
+
+Close-up of branches and a roof edge. With **On**, thin branches break up and the roof edge gets steps.
+
 <a id="scaling-filters-preserve-frame-mixer-cache"></a>
 
 ## Preserve Frame Mixer Cache
@@ -189,13 +205,13 @@ You do not need this for normal viewing.
 | Kernel | Character |
 | --- | --- |
 | **box, triangle** | Simple averaging. Soft, no ringing. Mainly for downscaling. |
-| **hermite, bicubic, mitchell, robidoux** | Smooth cubic curves. Little ringing, slightly soft. Good for downscaling. |
+| **hermite, mitchell, robidoux** | Smooth cubic curves. Little ringing, slightly soft. Good for downscaling. |
 | **catmull_rom, robidouxsharp, bcspline** | Sharper cubic curves. A crisp middle ground. |
 | **spline16, spline36, spline64** | Sharp with moderate ringing. A higher number uses more samples: sharper and slower. spline36 is a popular choice for upscaling. |
 | **sinc** | The base of Lanczos. Very sharp, but rings strongly without a window. Use it with a window. |
 | **jinc** | The round version of sinc and the base of ewa_lanczos. Use it with **Polar (EWA)** on and a window. |
 | **sphinx** | Another round kernel, similar to jinc. For experiments. |
-| **gaussian** | Very soft, no ringing. |
+| **gaussian, bicubic** | Very soft, no ringing. bicubic is the softest. |
 | **quadratic** | Soft and cheap, between box and gaussian. |
 | **cubic** | A general cubic curve whose shape comes from the kernel parameters. |
 | **oversample** | Keeps hard pixels and blends only at their borders. For pixel art. |

@@ -109,6 +109,10 @@
 
 面向手绘或动画内容的神经网络放大。
 
+![放大两倍的动画特写](images/anime4k-721x358.webp)
+
+放大两倍的动画特写。选择 **On** （开启）时，线条更锐利、更干净。
+
 <a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
 
 [链顺序](#shaders-chain-controls-automatic-order)决定已启用的着色器在其处理阶段中的位置。
@@ -137,6 +141,10 @@
 <a id="shaders-artcnn-c4f16-enabled"></a>
 
 神经网络放大。请检查线条、颜色边缘和 GPU 时间。
+
+![放大两倍的文字和屋檐特写](images/artcnn-719x388.webp)
+
+放大两倍的文字和屋檐特写。选择 **On** （开启）时，两者都比仅用 ewa_lanczos 锐利得多。
 
 <a id="shaders-artcnn-c4f16-chain-position"></a>
 
@@ -373,6 +381,10 @@
 <a id="shaders-nlmeans-enabled"></a>
 
 利用相似的图像区域降噪。请检查颗粒和细纹理是否保留。
+
+![带有细微噪点的画面特写](images/nlmeans-719x204.webp)
+
+带有细微噪点的画面特写。选择 **On** （开启）时，天空和路牌变得平滑，文字仍然锐利。
 
 | 设置 | 作用 |
 | --- | --- |

@@ -54,18 +54,22 @@ Bei **Ein** fordert FrankyRenderer beim Vergrößern KI-Skalierung vom NVIDIA-Tr
 
 **Im deutschen Menü:** Bild-Hochskalierer. Er arbeitet, wenn das Bild **größer** wird, zum Beispiel bei einem 1080p-Film im Vollbild auf einem 4K-Fernseher.
 
-**Nimm ewa_lanczos.** Bei schwacher Grafikkarte nimm **bicubic**.
+**Nimm ewa_lanczos.** Bei schwächerer Grafikkarte nimm **lanczos**, bei sehr schwacher **bilinear**.
+
+![Nahaufnahme von Schrift und Dachkante](images/upscaling-719x335.webp)
+
+Nahaufnahme von Schrift und Dachkante. **nearest** zeigt Treppen, **bicubic** ist verwaschen, **ewa_lanczos** ist scharf und glatt.
 
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |
 | **ewa_lanczos** (empfohlen) | Einzelne Haare und Wimpern sind klar. Eine schräge Dachkante oder Stromleitung läuft glatt, ohne kleine Treppen | Eine 1080p-Blu-ray oder eine Netflix-Serie auf einem 4K-Fernseher | hoch |
 | **ewa_lanczossharp** | Barthaare, Strickpullover und Hautporen treten stärker hervor als mit ewa_lanczos. Filmkorn und Blöcke aber auch | Eine saubere 1080p-Blu-ray, die dir etwas zu weich aussieht | hoch |
 | **ewa_lanczos4sharpest** | Kleine Schrift und feine Haare sind so scharf wie möglich. Dunkle Äste vor hellem Himmel können einen dünnen hellen Rand bekommen | Ein sehr gutes 1080p-Video auf einem großen 4K-Fernseher, wenn du nah dran sitzt und eine schnelle Grafikkarte hast | sehr hoch |
-| **lanczos** (das ist **auto**) | Fast so klar wie ewa_lanczos. Schräge Linien wirken etwas rauer, weiße Schrift kann einen leichten Schatten bekommen | Einen 1080p-Film auf einem Laptop oder einer älteren Grafikkarte, wenn es mit ewa_lanczos ruckelt | mittel |
+| **lanczos** (das ist **auto**) | Etwa so klar wie ewa_lanczos. Schräge Linien wirken etwas rauer, weiße Schrift kann einen leichten Schatten bekommen | Einen 1080p-Film auf einem Laptop oder einer älteren Grafikkarte, wenn es mit ewa_lanczos ruckelt | mittel |
 | **spline36**, **spline64**, **lanczos4** | Einen Unterschied zu lanczos siehst du nur, wenn du anhältst und genau hinschaust, etwa bei Haaren oder Gras | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
 | **catmull_rom** | Gesichter und Kleidung wirken natürlich, feine Haare etwas weniger scharf als mit lanczos | Eine 720p-Serie, wenn dir lanczos zu hart aussieht | mittel |
-| **bicubic** | Haut und Wände wirken ruhig, Körnung und Blöcke fallen weniger auf. Haare und Schrift verlieren etwas Schärfe | Eine alte TV-Aufnahme, eine DVD oder ein stark komprimiertes Internetvideo | gering |
-| **bilinear** | Haare verschwimmen zu einer weichen Fläche, kleine Schrift wie auf einem Straßenschild wirkt leicht unscharf | Einen alten Büro-Laptop, wenn alles andere ruckelt | sehr gering |
+| **bicubic** | Der weichste Filter von allen. Haare und Schrift sind verwaschen, mehr als mit **bilinear**. Körnung und Blöcke fallen viel weniger auf | Ein altes Video mit viel Rauschen oder Blöcken, wenn dich das mehr stört als die Unschärfe | gering |
+| **bilinear** | Haare und kleine Schrift, etwa auf einem Straßenschild, wirken etwas weich | Einen alten Büro-Laptop, wenn alles andere ruckelt | sehr gering |
 | **gaussian** | Das ganze Bild sieht aus wie durch leichten Nebel. Blöcke verschwinden fast, Details aber auch | Ein sehr altes Internetvideo voller Blöcke, wenn dich die Blöcke mehr stören als die Unschärfe | gering |
 | **nearest** | Jeder Bildpunkt wird ein sichtbares Quadrat. Runde Formen bekommen Stufen wie eine Treppe | Die Aufnahme eines Game-Boy- oder Super-Nintendo-Spiels. Nicht für Filme | sehr gering |
 | **oversample** | Wie nearest, aber alle Quadrate wirken gleich groß, auch wenn das Bild nicht genau auf den Bildschirm passt | Eine Retro-Spielaufnahme im Vollbild, wenn mit nearest manche Pixel breiter aussehen als andere | sehr gering |
@@ -80,6 +84,10 @@ Bei **Ein** fordert FrankyRenderer beim Vergrößern KI-Skalierung vom NVIDIA-Tr
 
 **Nimm mitchell.** Willst du es schärfer, nimm **lanczos**.
 
+![Nahaufnahme von Rollladen und Schrift](images/downscaling-719x364.webp)
+
+Nahaufnahme von Rollladen und Schrift. **lanczos** hat mehr Kontrast, aber dunkle Ränder um die Buchstaben. **mitchell** wirkt ruhiger.
+
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |
 | **mitchell** (empfohlen) | Ein Zaun, ein gestreiftes Hemd oder Dachziegel bleiben ruhig, wenn die Kamera schwenkt. Gesichter wirken natürlich | Einen 4K-Film auf einem 1080p- oder 1440p-Monitor | mittel |
@@ -87,7 +95,7 @@ Bei **Ein** fordert FrankyRenderer beim Vergrößern KI-Skalierung vom NVIDIA-Tr
 | **catmull_rom** | Haare sind schärfer als mit mitchell, und ein Zaun bleibt ruhiger als mit lanczos | Einen 4K-Film, wenn dir mitchell zu weich und lanczos zu unruhig ist | mittel |
 | **spline36**, **spline64**, **lanczos4** | Ohne anzuhalten siehst du kaum einen Unterschied zu lanczos | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
 | **hermite** (das ist **auto**) | Sehr ähnlich wie mitchell: ruhig und ohne helle Ränder um Schrift | Einen 4K-Film auf einem Laptop. Du musst nichts einstellen, auto nimmt ihn schon | gering |
-| **bicubic**, **bilinear** | Feine Haare und kleine Schrift verschwimmen etwas, dafür flimmert kaum etwas | Ein 4K-Video in einem kleinen Fenster neben der Arbeit oder einen schwachen Laptop | gering |
+| **bicubic**, **bilinear** | Feine Haare und kleine Schrift verschwimmen, dafür flimmert kaum etwas. **bicubic** ist der weichere von beiden | Ein 4K-Video in einem kleinen Fenster neben der Arbeit oder einen schwachen Laptop | gering |
 | **box** | Dünne Linien können mal dicker und mal dünner aussehen, zum Beispiel an einem Geländer | Ein Bild, das genau halb so groß wird, etwa 4K auf einem 1080p-Monitor, mit sehr schwacher Grafikkarte | sehr gering |
 | **gaussian** | Das ganze Bild wirkt leicht unscharf | Kaum etwas. mitchell ist fast immer besser | gering |
 | **ewa_lanczos** und andere ewa-Filter | Scharf wie lanczos. Den Mehraufwand siehst du im Bild kaum | Zum Ausprobieren mit einer schnellen Grafikkarte. Sonst nimm mitchell | hoch |
@@ -135,6 +143,10 @@ Unterdrückt helle und dunkle Säume an kontrastreichen Kanten, etwa um weiße S
 
 Bei **Ein** mischt der Renderer benachbarte Bilder. Das kann Ruckeln bei unpassender Bildrate verringern, aber Doppelkonturen erzeugen. Bei **Aus** bleiben die Bilder ungemischt.
 
+![Schema: ein Film mit 24 Bildern pro Sekunde auf einem 60-Hz-Bildschirm, jedes Kästchen ist eine Bildschirmaktualisierung](images/smooth-motion-719x235.webp)
+
+Schema: ein Film mit 24 Bildern pro Sekunde auf einem 60-Hz-Bildschirm, jedes Kästchen ist eine Bildschirmaktualisierung. Bei **Off** (Aus) bleiben die Bilder abwechselnd drei und zwei Takte stehen, das ruckelt. Bei **On** (Ein) werden beim Wechsel zwei Bilder gemischt, so steht jedes gleich lang.
+
 <a id="scaling-filters-frame-mixer"></a>
 
 ## Frame Mixer (Bewegung)
@@ -168,6 +180,10 @@ Zeigt ein ganzes Bild statt einer Mischung, wenn das andere weniger als diesen A
 
 Bei **Aus (Standard)** bleibt die Kantenglättung beim Verkleinern aktiv. Bei **Ein** wird sie übersprungen, um GPU-Zeit zu sparen. Feine Linien und Muster können dann flimmern oder Treppenkanten zeigen.
 
+![Nahaufnahme von Ästen und Dachkante](images/skip-anti-aliasing-719x364.webp)
+
+Nahaufnahme von Ästen und Dachkante. Bei **On** (Ein) zerfallen dünne Äste und die Dachkante bekommt Treppen.
+
 <a id="scaling-filters-preserve-frame-mixer-cache"></a>
 
 ## Preserve Frame Mixer Cache (Zwischenspeicher des Bildmischers beibehalten)
@@ -189,13 +205,13 @@ Für normales Schauen brauchst du das nicht.
 | Filterkern | Charakter |
 | --- | --- |
 | **box, triangle** | Einfaches Mitteln. Weich, kein Ringing. Vor allem zum Verkleinern. |
-| **hermite, bicubic, mitchell, robidoux** | Weiche kubische Kurven. Wenig Ringing, etwas weich. Gut zum Verkleinern. |
+| **hermite, mitchell, robidoux** | Weiche kubische Kurven. Wenig Ringing, etwas weich. Gut zum Verkleinern. |
 | **catmull_rom, robidouxsharp, bcspline** | Schärfere kubische Kurven. Ein knackiger Mittelweg. |
 | **spline16, spline36, spline64** | Scharf mit mäßigem Ringing. Eine höhere Zahl nutzt mehr Pixel: schärfer und langsamer. spline36 ist zum Vergrößern beliebt. |
 | **sinc** | Die Grundlage von Lanczos. Sehr scharf, aber ohne Fensterfunktion starkes Ringing. Mit einer Fensterfunktion verwenden. |
 | **jinc** | Die runde Form von sinc und die Grundlage von ewa_lanczos. Mit **Polar (EWA)** an und einer Fensterfunktion verwenden. |
 | **sphinx** | Ein weiterer runder Filterkern, ähnlich jinc. Für Experimente. |
-| **gaussian** | Sehr weich, kein Ringing. |
+| **gaussian, bicubic** | Sehr weich, kein Ringing. bicubic ist am weichsten. |
 | **quadratic** | Weich und günstig, zwischen box und gaussian. |
 | **cubic** | Eine allgemeine kubische Kurve; ihre Form kommt aus den Parametern des Filterkerns. |
 | **oversample** | Behält harte Pixel und mischt nur an ihren Rändern. Für Pixelgrafik. |
