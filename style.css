@@ -185,7 +185,7 @@ article th { background: var(--subtle); }
 article tr:last-child td { border-bottom: 0; }
 article td:first-child { min-width: 8rem; }
 article .picture-row td { padding-top: 0; }
-article .picture-row img { display: block; }
+article .picture-row img { display: block; width: 100%; }
 article tr:has(+ .picture-row) td { border: 0; }
 article .settings-table :is(th, td):first-child { width: 33%; }
 article .article-source { padding-top: 1.1rem; font-size: .85rem; margin-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); }
