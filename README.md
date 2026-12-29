@@ -29,7 +29,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ## Wiki
 
-<a href="https://mryx007.github.io/FrankyRenderer/?lang=en"><img src="docs/screenshots/wiki.webp" alt="FrankyRenderer Wiki: the settings explained in simple words, with pictures"></a>
+<a href="https://mryx007.github.io/FrankyRenderer/?lang=en"><img src="docs/screenshots/wiki.webp" alt="FrankyRenderer Wiki: the settings explained in simple words, with pictures, in English, German, Chinese and Russian"></a>
 
 ## Features
 
