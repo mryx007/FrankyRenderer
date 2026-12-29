@@ -128,17 +128,17 @@
 
 **先使用蓝噪声。** 误差扩散属于个人喜好。如果想用，请选择 **Floyd-Steinberg**。
 
-**Ordered、Random 与 Blue Noise**
+**Off、Blue Noise、Ordered 与 Random**
 
-![大幅放大并提亮](images/dither-patterns-716x144.webp)
+![仅用 4 位显示的傍晚天空，以便看清效果](images/dither-patterns-719x455.webp)
 
-大幅放大并提亮。 **Ordered** （有序）形成网格， **Random** （随机）形成粗糙团块， **Blue Noise** （蓝噪声）最细腻。
+仅用 4 位显示的傍晚天空，以便看清效果。选择 **Off** （关闭）时天空分裂成色块。 **Blue Noise** （蓝噪声）使其恢复平滑， **Ordered** （有序）显出细网格， **Random** （随机）有颗粒感。在 8 位或 10 位时差别要小得多。
 
 **误差扩散**
 
-![将灰色渐变减少到四级，以便看清图案](images/error-diffusion-725x174.webp)
+![同样以 4 位显示的天空，并附 Blue Noise （蓝噪声）作比较](images/error-diffusion-719x455.webp)
 
-将灰色渐变减少到四级，以便看清图案。 **Floyd-Steinberg** 较细腻， **Atkinson** 对比更强， **Simple** 会出现斜线。
+同样以 4 位显示的天空，并附 **Blue Noise** （蓝噪声）作比较。所有画面都很平滑，看起来非常相似。 **Atkinson** 在太阳周围显出淡淡的光环， **Simple** 有细斜线。其余算法与这些几乎没有差别，因此无需逐一尝试。
 
 | 算法 | 适用情况与效果 |
 | --- | --- |

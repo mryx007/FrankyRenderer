@@ -128,17 +128,17 @@ Dark night sky, brightened a lot here so that you can see the steps. With **Blue
 
 **Start with Blue Noise.** Error diffusion is a matter of taste. If you want it, choose **Floyd-Steinberg**.
 
-**Ordered, Random and Blue Noise**
+**Off, Blue Noise, Ordered and Random**
 
-![Strongly enlarged and brightened](images/dither-patterns-716x144.webp)
+![An evening sky with only 4 bits, so the effect is easy to see](images/dither-patterns-719x455.webp)
 
-Strongly enlarged and brightened. **Ordered** forms a grid, **Random** forms coarse clumps, **Blue Noise** is the finest.
+An evening sky with only 4 bits, so the effect is easy to see. With **Off** the sky breaks into patches. **Blue Noise** makes it smooth again, **Ordered** shows a fine grid, **Random** is grainy. With 8 or 10 bits the difference is much smaller.
 
 **Error diffusion**
 
-![A gray gradient reduced to four levels, so the patterns are visible](images/error-diffusion-725x174.webp)
+![The same sky with 4 bits, Blue Noise for comparison](images/error-diffusion-719x455.webp)
 
-A gray gradient reduced to four levels, so the patterns are visible. **Floyd-Steinberg** is fine, **Atkinson** has more contrast, **Simple** shows diagonal lines.
+The same sky with 4 bits, **Blue Noise** for comparison. All are smooth and look very similar. **Atkinson** shows a faint ring around the sun, **Simple** fine slanted lines. The other methods hardly differ from these, so you do not need to try them all.
 
 | Algorithm | When to use it and what changes |
 | --- | --- |

@@ -128,17 +128,17 @@ Dunkler Nachthimmel, hier stark aufgehellt, damit man die Stufen sieht. Mit **Bl
 
 **Kurz gesagt:** Nimm **Blaues Rauschen**. Fehlerdiffusion ist Geschmackssache. Wenn du sie willst, nimm **Floyd-Steinberg**.
 
-**Ordered, Random und Blue Noise**
+**Off, Blue Noise, Ordered und Random**
 
-![Stark vergrößert und aufgehellt](images/dither-patterns-716x144.webp)
+![Ein Abendhimmel mit nur 4 Bit, damit man die Wirkung gut sieht](images/dither-patterns-719x455.webp)
 
-Stark vergrößert und aufgehellt. **Ordered** (Geordnet) bildet ein Raster, **Random** (Zufällig) grobe Klumpen, **Blue Noise** (Blaues Rauschen) ist am feinsten.
+Ein Abendhimmel mit nur 4 Bit, damit man die Wirkung gut sieht. Bei **Off** (Aus) zerfällt der Himmel in Flecken. **Blue Noise** (Blaues Rauschen) macht ihn wieder glatt, **Ordered** (Geordnet) zeigt ein feines Raster, **Random** (Zufällig) ist körnig. Bei 8 oder 10 Bit ist der Unterschied viel kleiner.
 
 **Fehlerdiffusion**
 
-![Ein Grauverlauf mit nur vier Stufen, damit man die Muster sieht](images/error-diffusion-725x174.webp)
+![Derselbe Himmel mit 4 Bit, zum Vergleich Blue Noise (Blaues Rauschen)](images/error-diffusion-719x455.webp)
 
-Ein Grauverlauf mit nur vier Stufen, damit man die Muster sieht. **Floyd-Steinberg** ist fein, **Atkinson** kontrastreicher, **Simple** zeigt schräge Linien.
+Derselbe Himmel mit 4 Bit, zum Vergleich **Blue Noise** (Blaues Rauschen). Alle sind glatt und sehen sich sehr ähnlich. **Atkinson** zeigt einen schwachen Ring um die Sonne, **Simple** feine schräge Linien. Die übrigen Verfahren unterscheiden sich davon kaum, du musst also nicht alle ausprobieren.
 
 | Algorithmus | Wann und was sich ändert |
 | --- | --- |
