@@ -29,7 +29,7 @@ Click a preview to open the full-size image. The screenshots show example settin
 
 ## Wiki
 
-<a href="https://mryx007.github.io/FrankyRenderer/?lang=en"><img src="docs/screenshots/wiki-home.webp" width="100%" align="top" alt="FrankyRenderer Wiki: the settings explained in simple words, with pictures"></a><a href="https://mryx007.github.io/FrankyRenderer/?lang=en"><img src="docs/screenshots/wiki-en.webp" width="25%" align="top" alt="English"></a><a href="https://mryx007.github.io/FrankyRenderer/?lang=de"><img src="docs/screenshots/wiki-de.webp" width="25%" align="top" alt="Deutsch"></a><a href="https://mryx007.github.io/FrankyRenderer/?lang=zh"><img src="docs/screenshots/wiki-zh.webp" width="25%" align="top" alt="中文"></a><a href="https://mryx007.github.io/FrankyRenderer/?lang=ru"><img src="docs/screenshots/wiki-ru.webp" width="25%" align="top" alt="Русский"></a>
+<a href="https://mryx007.github.io/FrankyRenderer/?lang=en"><img src="docs/screenshots/wiki-overview.webp" width="100%" align="top" alt="FrankyRenderer Wiki: Which scaler? Which HDR curve? See the difference."></a><a href="https://mryx007.github.io/FrankyRenderer/?lang=en"><img src="docs/screenshots/wiki-en.webp" width="25%" align="top" alt="English"></a><a href="https://mryx007.github.io/FrankyRenderer/?lang=de"><img src="docs/screenshots/wiki-de.webp" width="25%" align="top" alt="Deutsch"></a><a href="https://mryx007.github.io/FrankyRenderer/?lang=zh"><img src="docs/screenshots/wiki-zh.webp" width="25%" align="top" alt="中文"></a><a href="https://mryx007.github.io/FrankyRenderer/?lang=ru"><img src="docs/screenshots/wiki-ru.webp" width="25%" align="top" alt="Русский"></a>
 
 ## Features
 
