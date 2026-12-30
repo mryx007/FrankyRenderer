@@ -41,6 +41,7 @@ int wmain()
         original.statisticsOverBottomBar = FALSE;
         original.statisticsOverTopBar = TRUE;
         original.linearDownscaling = FALSE;
+        original.ivtc = TRUE;
         original.clippingProtection = TRUE;
         auto legacy = SettingsIni::Parse(
             "[FrankyRenderer]\nFormatVersion=1\n[Renderer]\nhdrMode=0\nhdrPassthrough=1\nautoHdr=1\n");
@@ -92,6 +93,7 @@ int wmain()
         Require(restored.linearDownscaling == FALSE && !BackendSettings(restored).linearDownscaling &&
                     PlaceboSettings{}.linearDownscaling,
                 "Downscale in Linear Light was lost or is not on by default");
+        Require(restored.ivtc == TRUE && !PlaceboSettings{}.ivtc, "Film Detection was lost or is on by default");
         Require(restored.blackBars.dynamic == TRUE && !PlaceboSettings{}.blackBars.dynamic,
                 "Follow Changing Black Bars was lost or is on by default");
         Require(restored.useDolbyVision == FALSE && PlaceboSettings{}.useDolbyVision,

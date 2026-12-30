@@ -161,6 +161,13 @@ int wmain()
         Require(algorithm.Value() == 1 && algorithm.choices[1].label == L"Bwdif", "Bwdif index");
         algorithm.set(2);
         Require(s.deinterlacing == 2, "Yadif index");
+        auto& film = find(L"Processing", L"Deinterlacing", L"Film Detection (IVTC)");
+        Require(film.Value() == 0 && film.enabled(), "Film Detection is off by default");
+        film.set(1);
+        Require(s.ivtc == TRUE, "Film Detection switch");
+        film.reset();
+        algorithm.set(0);
+        Require(!film.enabled(), "Film Detection needs a deinterlacer");
         algorithm.reset();
         auto& temp = find(L"Color Adjustment", L"Picture Controls", L"Temperature (K)");
         Require(temp.maxVal == 6500, "temperature capped at neutral white");

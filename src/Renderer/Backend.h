@@ -2,6 +2,7 @@
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
+#include "Renderer/FilmCadence.h"
 #include <windows.h>
 #include <d3d11.h>
 #include <libplacebo/colorspace.h>
@@ -221,6 +222,14 @@ class PlaceboBackend
     // Measures two captured frames now (while the order is unknown), before
     // they are shown.
     void MeasureFieldOrder(uint64_t current, uint64_t next);
+    // Film stored as 60 fields: how a captured frame's fields fit the frame
+    // before it; false when there is nothing to compare.
+    bool MeasureFilm(uint64_t current, uint64_t previous, bool topFirst, FilmCadence::Measure& out);
+    // One picture from the first field of `current` and the second of `previous`.
+    HRESULT WeaveFilm(uint64_t current, uint64_t previous, bool topFirst, uint64_t& id);
+    // Keep more captured frames while film is looked for; shown in Ctrl+J.
+    // playing: 0 no, 1 film, 2 whole pictures.
+    void SetFilm(bool searching, int playing);
     // The statistics show a field order taken from the picture against the flags.
     void SetFieldOrderCorrected(int order);
     int FieldOrderCorrected() const;

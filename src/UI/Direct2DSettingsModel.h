@@ -495,6 +495,10 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                       L"Field Order",
                       &s.fieldOverride,
                       {{0, L"Auto (Source Flags)"}, {1, L"Top Field First"}, {2, L"Bottom Field First"}}));
+        auto film = D2DBool(
+            s, L"Film Detection (IVTC)", &s.ivtc, L"Shows films stored in interlaced video without deinterlacing.");
+        film.enabled = [&s] { return s.deinterlacing != 0; };
+        f.controls.push_back(std::move(film));
         auto& t = card(p, L"Dithering");
         t.controls.push_back(D2DChoice(
             s, L"Algorithm", &s.ditherMethod, D2DChoices(DitherChoices), L"Error diffusion costs more GPU time."));

@@ -792,6 +792,15 @@ msgstr "상위 필드 우선"
 msgid "Bottom Field First"
 msgstr "하위 필드 우선"
 
+#. Setting name (Processing > Deinterlacing)
+#. Setting name (Shortcuts > )
+msgid "Film Detection (IVTC)"
+msgstr "필름 감지 (IVTC)"
+
+#. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
+msgid "Shows films stored in interlaced video without deinterlacing."
+msgstr "인터레이스 영상에 담긴 영화를 인터레이스 제거 없이 표시합니다."
+
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"

@@ -743,6 +743,15 @@ msgstr "顶场优先"
 msgid "Bottom Field First"
 msgstr "底场优先"
 
+#. Setting name (Processing > Deinterlacing)
+#. Setting name (Shortcuts > )
+msgid "Film Detection (IVTC)"
+msgstr "电影检测 (IVTC)"
+
+#. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
+msgid "Shows films stored in interlaced video without deinterlacing."
+msgstr "对存储在隔行视频中的电影不进行去隔行处理，直接显示。"
+
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"

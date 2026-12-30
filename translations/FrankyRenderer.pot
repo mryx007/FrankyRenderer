@@ -684,6 +684,15 @@ msgstr ""
 msgid "Bottom Field First"
 msgstr ""
 
+#. Setting name (Processing > Deinterlacing)
+#. Setting name (Shortcuts > )
+msgid "Film Detection (IVTC)"
+msgstr ""
+
+#. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
+msgid "Shows films stored in interlaced video without deinterlacing."
+msgstr ""
+
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"

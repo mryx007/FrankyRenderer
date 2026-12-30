@@ -809,6 +809,15 @@ msgstr "Trame supérieure en premier"
 msgid "Bottom Field First"
 msgstr "Trame inférieure en premier"
 
+#. Setting name (Processing > Deinterlacing)
+#. Setting name (Shortcuts > )
+msgid "Film Detection (IVTC)"
+msgstr "Détection de film (IVTC)"
+
+#. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
+msgid "Shows films stored in interlaced video without deinterlacing."
+msgstr "Affiche les films stockés en vidéo entrelacée sans désentrelacement."
+
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"

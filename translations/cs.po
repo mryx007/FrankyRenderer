@@ -798,6 +798,15 @@ msgstr "Nejprve horní půlsnímek"
 msgid "Bottom Field First"
 msgstr "Nejprve dolní půlsnímek"
 
+#. Setting name (Processing > Deinterlacing)
+#. Setting name (Shortcuts > )
+msgid "Film Detection (IVTC)"
+msgstr "Detekce filmu (IVTC)"
+
+#. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
+msgid "Shows films stored in interlaced video without deinterlacing."
+msgstr "Zobrazí filmy uložené v prokládaném videu bez odstranění prokládání."
+
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"

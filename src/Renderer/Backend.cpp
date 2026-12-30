@@ -3,6 +3,7 @@
 #include "Renderer/Backend.h"
 #include "Renderer/BlackBarAnalysis.h"
 #include "Renderer/FieldOrderAnalysis.h"
+#include "Renderer/FilmPictures.h"
 #include "Renderer/ImagePosition.h"
 #include "Renderer/D3D11PipelineState.h"
 #include "Renderer/GpuPacked422.h"
@@ -547,6 +548,9 @@ struct PlaceboBackend::State
     // Field order measured from the picture; the frames SelectField chose.
     FieldOrderAnalysis fieldOrder;
     uint64_t fieldCurrent = 0, fieldNext = 0;
+    FilmPictures film;
+    std::atomic<bool> filmSearching = false;
+    std::atomic<int> filmPlaying = 0;
     // The field order the filter took from the picture against the
     // decoder's flags (FieldOrderAnalysis values; 0: none).
     std::atomic<int> fieldOrderCorrected = 0;
@@ -803,6 +807,7 @@ struct PlaceboBackend::State
     {
         blackBars.Reset();
         fieldOrder.Reset();
+        film.Reset();
         rtx.Reset();
         unpack422.Reset();
         renderGpu.Reset();
@@ -952,9 +957,11 @@ struct PlaceboBackend::State
         // Smooth Motion's GPU Queue holds this many pictures ahead of the shown
         // one; after the setting is lowered it holds more until it has shrunk.
         const int ahead = std::max(settings.gpuQueue, gpuQueued.load());
+        // Woven film pictures come on top of the captured frames.
+        const uint64_t kept = static_cast<uint64_t>(2 * std::ceil(settings.motionRadius) + 4 + ahead)
+                              << int(filmSearching);
         for (auto it = history.begin(); it != history.end();)
-            if (it->first + static_cast<uint64_t>(2 * std::ceil(settings.motionRadius) + 4 + ahead) < id &&
-                !DisplayReferences(*it->second))
+            if (it->first + kept < id && !DisplayReferences(*it->second))
                 it = history.erase(it);
             else
                 ++it;
@@ -1705,7 +1712,9 @@ struct PlaceboBackend::State
             filterValues(options->params.frame_mixer);
         {
             auto& value = row(L"Deinterlacing");
-            value << (statisticsField != PL_FIELD_NONE ? (settings.deinterlacing == 2 ? L"Yadif" : L"Bwdif")
+            value << (statisticsField == PL_FIELD_NONE && filmPlaying
+                          ? (filmPlaying == 2 ? L"off (whole pictures)" : L"Film (IVTC)")
+                      : statisticsField != PL_FIELD_NONE ? (settings.deinterlacing == 2 ? L"Yadif" : L"Bwdif")
                       : sourceInterlaced && !settings.deinterlacing ? L"off (settings)"
                                                                     : L"off (progressive / not active)");
             if (statisticsField != PL_FIELD_NONE && fieldOrderCorrected)
@@ -3661,7 +3670,7 @@ HRESULT PlaceboBackend::SelectMix(uint64_t current,
         return hr;
     s.mixFrames[0] = s.mixFrames[1] = s.image;
     s.mixCount = 2;
-    const bool same = field != PL_FIELD_NONE && following != first;
+    const bool same = field != PL_FIELD_NONE && following == pl_field_other(first);
     if (next && !same)
     {
         auto found = s.history.find(next);
@@ -3670,7 +3679,7 @@ HRESULT PlaceboBackend::SelectMix(uint64_t current,
         auto& n = *found->second;
         s.mixFrames[1] = n.image;
         s.mixFrames[1].field = following;
-        s.mixFrames[1].first_field = first;
+        s.mixFrames[1].first_field = first == PL_FIELD_NONE ? following : first;
         s.mixFrames[1].prev = &s.history.at(current)->image;
         auto later = s.history.find(afterNext);
         s.mixFrames[1].next = later != s.history.end() ? &later->second->image : &n.image;
@@ -4918,6 +4927,51 @@ void PlaceboBackend::MeasureFieldOrder(uint64_t current, uint64_t next)
         return;
     s.fieldOrder.MeasureNow(
         s.d3d, s.context.Get(), a->second->image, b->second->image, current, next, first.width, first.height);
+}
+
+bool PlaceboBackend::MeasureFilm(uint64_t current, uint64_t previous, bool topFirst, FilmCadence::Measure& out)
+{
+    auto& s = *state;
+    std::lock_guard guard(s.lock);
+    const auto found = s.history.find(current);
+    if (!s.d3d || found == s.history.end())
+        return false;
+    const auto& f = *found->second;
+    return s.film.Measure(
+        s.log, s.d3d->gpu, f.image, f.description.width, f.description.height, current, previous, topFirst, out);
+}
+
+HRESULT PlaceboBackend::WeaveFilm(uint64_t current, uint64_t previous, bool topFirst, uint64_t& id)
+try
+{
+    auto& s = *state;
+    std::lock_guard guard(s.lock);
+    const auto a = s.history.find(current), b = s.history.find(previous);
+    if (!s.d3d || a == s.history.end() || b == s.history.end())
+        return VFW_E_WRONG_STATE;
+    const auto& first = a->second->image;
+    const auto& second = b->second->image;
+    auto woven = std::make_unique<State::StoredFrame>();
+    woven->gpu = s.d3d->gpu;
+    woven->image = first;
+    woven->description = a->second->description;
+    if (!s.film.Weave(s.log, s.d3d->gpu, topFirst ? first : second, topFirst ? second : first, woven->planes))
+        return E_FAIL;
+    for (int i = 0; i < first.num_planes; i++)
+        woven->image.planes[i].texture = woven->planes[i];
+    id = s.nextFrame++;
+    s.history.emplace(id, std::move(woven));
+    return S_OK;
+}
+catch (const std::bad_alloc&)
+{
+    return E_OUTOFMEMORY;
+}
+
+void PlaceboBackend::SetFilm(bool searching, int playing)
+{
+    state->filmSearching = searching;
+    state->filmPlaying = playing;
 }
 
 int PlaceboBackend::DetectedFieldOrder() const

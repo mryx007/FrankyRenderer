@@ -301,6 +301,20 @@ class Renderer final : public CBaseVideoRenderer,
     void SetPreviewed(IMediaSample*);
     bool TakePreviewed(IMediaSample*);
     QueuedVideoFrame pending, previous;
+    // Film stored in interlaced video (Film Detection).
+    FilmCadence filmCadence;
+    uint64_t filmFrame = 0;                    // the captured frame before this one
+    std::array<REFERENCE_TIME, 5> filmTimes{}; // when the last five frames started
+    uint64_t filmCount = 0;
+    REFERENCE_TIME filmStart = 0; // start of the current five frames
+    double filmPeriod = 0;        // one frame of 60 fields
+    uint64_t filmQuiet = 0;       // frames since the last film picture
+    FilmDisplayRate filmDisplayRate;
+    std::atomic<bool> filmDisplay = false; // the display mode follows the film
+    std::atomic<bool> filmActive = false;
+    std::atomic<bool> filmWhole = false; // 25 or 30 pictures, none left out
+    HRESULT TakeFilm(QueuedVideoFrame& input, bool topFirst, bool& repeat);
+    void ForgetFilm();
     std::atomic<bool> deinterlacingActive = false;
     bool buffering = false, smoothBuffering = false;
     QueuedVideoFrame followingQueued;

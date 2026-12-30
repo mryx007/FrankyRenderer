@@ -27,6 +27,7 @@ CHECKS = [
     ("dovi_mapping", SRC),
     ("dv_status", SRC),
     ("field_order", SRC),
+    ("film_cadence", SRC),
     ("content_profiles", ROOT),
     ("stream_info", SRC),
     ("load_meter", SRC),

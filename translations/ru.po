@@ -804,6 +804,15 @@ msgstr "Сначала верхнее поле"
 msgid "Bottom Field First"
 msgstr "Сначала нижнее поле"
 
+#. Setting name (Processing > Deinterlacing)
+#. Setting name (Shortcuts > )
+msgid "Film Detection (IVTC)"
+msgstr "Распознавание фильма (IVTC)"
+
+#. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
+msgid "Shows films stored in interlaced video without deinterlacing."
+msgstr "Показывает фильмы в чересстрочном видео без деинтерлейсинга."
+
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"

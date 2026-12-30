@@ -2127,6 +2127,8 @@ void Renderer::ResetFields(bool preserveBlackBars, bool preserveVideo)
     buffering = false;
     smoothBuffering = false;
     deinterlacingActive = false;
+    filmCadence.Reset();
+    filmFrame = filmCount = 0;
     // A live mode change needs new temporal samples, but the last displayed
     // image must remain valid while buffering them (including an immediate pause).
     if (!preserveVideo)
@@ -2152,6 +2154,7 @@ HRESULT Renderer::BreakConnect()
     ClearFileMetadata();
     backend.SetSourceCodec({});
     ResetFields(false);
+    ForgetFilm();
     // Disconnect, unlike a temporary graph Stop, really retires this image
     // and releases native HDR output before another stream takes its place.
     const auto redraw = backend.TryPresent(true);
@@ -2164,6 +2167,17 @@ HRESULT Renderer::DeliverFields(const QueuedVideoFrame& frame, uint64_t past, ui
 {
     if (smoothEnabled)
         return DeliverMotion(frame, past, future);
+    if (frame.first == PL_FIELD_NONE)
+    {
+        ComPtr<IMediaSample> picture;
+        auto* film = new (std::nothrow)
+            FieldSample(frame, past, future, PL_FIELD_NONE, PL_FIELD_NONE, frame.start, frame.stop, 0, 1);
+        if (!film)
+            return E_OUTOFMEMORY;
+        film->motion = false;
+        picture.Attach(film);
+        return CBaseVideoRenderer::Receive(picture.Get());
+    }
     for (int parity = 0; parity < 2; parity++)
     {
         ComPtr<IMediaSample> field;
@@ -2193,12 +2207,18 @@ HRESULT Renderer::DeliverMotion(const QueuedVideoFrame& frame,
     }
     const bool fields = frame.first != PL_FIELD_NONE;
     const int count = fields ? 2 : 1;
+    // The next picture's first field: film and fields can follow each other.
+    auto nextFirst = frame.first;
+    if (temporal)
+        for (const auto& f : *temporal)
+            if (f.id == future)
+                nextFirst = f.first;
     for (int parity = 0; parity < count; parity++)
     {
         const auto middle = frame.start + (frame.stop - frame.start) / 2;
         auto start = parity ? middle : frame.start, stop = fields && !parity ? middle : frame.stop;
         const auto which = fields ? (parity ? pl_field_other(frame.first) : frame.first) : PL_FIELD_NONE;
-        const auto after = fields ? (parity ? frame.first : pl_field_other(frame.first)) : PL_FIELD_NONE;
+        const auto after = parity == count - 1 ? nextFirst : pl_field_other(frame.first);
         const double period = motionPeriod.load() * clockPlaybackRate.load();
         const bool scheduled =
             MotionCadenceSupported(frame.nominalDuration / count, period) && MotionIntervalValid(start, stop, period);
@@ -2315,11 +2335,9 @@ HRESULT Renderer::DrainFields()
     }
     HRESULT hr = S_OK;
     if (frame.id)
-        hr = smoothEnabled || frame.first == PL_FIELD_NONE ? DeliverMotion(frame, past, last.id)
-                                                           : DeliverFields(frame, past, last.id);
+        hr = DeliverFields(frame, past, last.id);
     if (SUCCEEDED(hr) && last.id)
-        hr = smoothEnabled || last.first == PL_FIELD_NONE ? DeliverMotion(last, frame.id, 0)
-                                                          : DeliverFields(last, frame.id, 0);
+        hr = DeliverFields(last, frame.id, 0);
     return hr;
 }
 
@@ -2535,12 +2553,14 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
     }
     MediaFormat current;
     int algorithm, fieldOverride;
+    bool ivtc = false;
     {
         CAutoLock state(&m_InterfaceLock);
         if (m_State == State_Stopped || m_pInputPin->IsFlushing())
             return VFW_E_WRONG_STATE;
         algorithm = settings.deinterlacing;
         fieldOverride = settings.fieldOverride;
+        ivtc = settings.ivtc;
         CAutoLock render(&m_RendererLock);
         current = format;
     }
@@ -2657,9 +2677,10 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
     {
         CAutoLock render(&m_RendererLock);
         const auto bufferedFirst = !motionQueue.empty() ? motionQueue.back().first : pending.first;
-        structureChanged = buffering && (bool(deinterlacingActive) != fields ||
-                                         (fields && (!motionQueue.empty() || pending.id) &&
-                                          bufferedFirst != (top ? PL_FIELD_TOP : PL_FIELD_BOTTOM)));
+        structureChanged =
+            buffering && (bool(deinterlacingActive) != fields ||
+                          (fields && (!motionQueue.empty() || pending.id) && bufferedFirst != PL_FIELD_NONE &&
+                           bufferedFirst != (top ? PL_FIELD_TOP : PL_FIELD_BOTTOM)));
     }
     // A gap forward in the timeline (screen recordings leave unchanged
     // pictures out, GitHub issue 54) also shows the buffered pictures first.
@@ -2712,7 +2733,8 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
             sample->IsDiscontinuity() == S_OK ||
             (buffered && !MotionTimelineContinuous(previousStart, expected, start, current.averageDuration));
         if (timelineReset || !buffering || bool(deinterlacingActive) != fields ||
-            (fields && (!motionQueue.empty() || pending.id) && bufferedFirst != (top ? PL_FIELD_TOP : PL_FIELD_BOTTOM)))
+            (fields && (!motionQueue.empty() || pending.id) && bufferedFirst != PL_FIELD_NONE &&
+             bufferedFirst != (top ? PL_FIELD_TOP : PL_FIELD_BOTTOM)))
             ResetFields(true, !timelineReset);
         input.frame = current.frame;
         ComPtr<IDvLayerSample> layered;
@@ -2795,6 +2817,18 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
         smoothBuffering = smooth;
         if (deinterlacingActive.exchange(fields) != fields)
             RequestModeCheck(); // deinterlaced video presents twice the frame rate
+        backend.SetFilm(fields && ivtc, !fields || !ivtc || !filmActive ? 0 : filmWhole ? 2 : 1);
+        if (fields && ivtc)
+        {
+            bool repeat = false;
+            hr = TakeFilm(input, input.first == PL_FIELD_TOP, repeat);
+            if (FAILED(hr))
+                return hr;
+            if (repeat)
+                return S_OK;
+        }
+        else if (!ivtc)
+            ForgetFilm();
         if (smooth)
         {
             try
@@ -2844,6 +2878,90 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
         return hr;
     }
     return output.id ? DeliverFields(output, past.id, future) : S_OK;
+}
+
+void Renderer::ForgetFilm()
+{
+    // Switched on again later, neither the pattern nor its times fit any more.
+    filmCadence.Reset();
+    filmFrame = filmCount = 0;
+    filmDisplayRate = {};
+    filmActive = filmWhole = false;
+    if (filmDisplay.exchange(false))
+        RequestModeCheck();
+}
+
+// Turns a captured frame of 60 fields into a film picture where the pattern
+// is certain; otherwise it stays as it is and is deinterlaced.
+HRESULT Renderer::TakeFilm(QueuedVideoFrame& input, bool topFirst, bool& repeat)
+{
+    const uint64_t before = std::exchange(filmFrame, input.id);
+    const auto fiveAgo = filmTimes[filmCount % filmTimes.size()];
+    filmTimes[filmCount++ % filmTimes.size()] = input.start;
+    FilmCadence::Measure measure;
+    if (!backend.MeasureFilm(input.id, before, topFirst, measure))
+    {
+        filmCadence.Reset();
+        return S_OK;
+    }
+    const bool locked = filmCadence.Locked();
+    auto decision = filmCadence.Next(measure);
+    if (locked != filmCadence.Locked())
+        Trace("Film pattern %s at %.3f s (comb %d/%d, change %.1f/%.1f)",
+              locked ? "ended" : "found",
+              input.start / 1e7,
+              measure.current,
+              measure.previous,
+              measure.first,
+              measure.second);
+    if (decision.kind == FilmCadence::Kind::Video || decision.whole)
+    {
+        // Film pictures are spread evenly and can reach into this frame.
+        auto* last = !motionQueue.empty() ? &motionQueue.back() : pending.id ? &pending : nullptr;
+        if (last && last->first == PL_FIELD_NONE && last->stop > input.start)
+            last->stop = std::max(last->start + 1, input.start);
+    }
+    const bool display = filmDisplayRate.Next(decision);
+    if (filmDisplay.exchange(display) != display)
+        RequestModeCheck();
+    if (decision.kind == FilmCadence::Kind::Video)
+    {
+        // Film pictures still waiting to be shown keep their statistics.
+        if (++filmQuiet > 300)
+            filmActive = false;
+        return S_OK;
+    }
+    filmQuiet = 0;
+    filmActive = true;
+    filmWhole = decision.whole;
+    if (decision.kind == FilmCadence::Kind::Repeat)
+    {
+        repeat = true;
+        return S_OK;
+    }
+    if (decision.index == 0 && !decision.whole)
+    {
+        filmStart = input.start;
+        filmPeriod = filmCount > filmTimes.size() ? double(input.start - fiveAgo) / 5 : double(input.nominalDuration);
+    }
+    if (decision.weavePrevious)
+    {
+        uint64_t woven = 0;
+        if (FAILED(backend.WeaveFilm(input.id, before, topFirst, woven)))
+        {
+            // Not possible with this format: deinterlaced as before.
+            filmCadence.Reset();
+            return S_OK;
+        }
+        input.id = woven;
+    }
+    input.first = PL_FIELD_NONE;
+    if (decision.whole)
+        return S_OK;
+    input.start = filmStart + std::llround(1.25 * filmPeriod * decision.index);
+    input.stop = filmStart + std::llround(1.25 * filmPeriod * (decision.index + 1));
+    input.nominalDuration = input.nominalDuration * 5 / 4;
+    return S_OK;
 }
 
 BOOL Renderer::ScheduleSample(IMediaSample* sample)
@@ -3512,7 +3630,9 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
     int dropped = 0;
     get_FramesDroppedInRenderer(&dropped);
     dropped = std::max(0, dropped - displaySkips); // skipped frames are counted apart
-    backend.SetStatisticsInput(format.averageDuration > 0 ? 1e7 / format.averageDuration : 0,
+    const bool film = field && field->field == PL_FIELD_NONE && deinterlacingActive;
+    backend.SetStatisticsInput((format.averageDuration > 0 ? 1e7 / format.averageDuration : 0) *
+                                   (film && !filmWhole ? 0.8 : 1),
                                playbackRate.load() * clockRate,
                                hardware,
                                dropped);
@@ -4683,7 +4803,7 @@ bool Renderer::CheckDisplayMode(ModePause* paused)
     const auto duration = PlayedDuration(contentDuration.load(), playbackRate.load() * clockPlaybackRate.load());
     double rate = duration > 0 ? 1e7 / double(duration) : 0;
     if (deinterlacingActive)
-        rate *= 2;
+        rate *= filmDisplay ? 0.8 : 2;
     if (!fullscreen)
         failedMode = {};
     int chosen = -1;

@@ -809,6 +809,15 @@ msgstr "Oberes Halbbild zuerst"
 msgid "Bottom Field First"
 msgstr "Unteres Halbbild zuerst"
 
+#. Setting name (Processing > Deinterlacing)
+#. Setting name (Shortcuts > )
+msgid "Film Detection (IVTC)"
+msgstr "Filmerkennung (IVTC)"
+
+#. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
+msgid "Shows films stored in interlaced video without deinterlacing."
+msgstr "Zeigt Filme in Halbbild-Videos ohne Deinterlacing."
+
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"

@@ -140,6 +140,7 @@ static PlaceboSettings Salvage(const PlaceboSettings& loaded)
         COPY_TEXT(downscaler),
         FIELD(deinterlacing),
         FIELD(fieldOverride),
+        FIELD(ivtc),
         FIELD(toneMapping),
         FIELD(hdrNits),
         FIELD(antiringing),
@@ -436,6 +437,11 @@ PlaceboSettings LoadSettings(const std::wstring& display)
         settings.fieldOverride = static_cast<int>(value);
     size = 4;
     value = 0;
+    if (key.Query(L"Ivtc", &type, reinterpret_cast<BYTE*>(&value), &size) == ERROR_SUCCESS && type == REG_DWORD &&
+        size == 4 && value <= 1)
+        settings.ivtc = static_cast<BOOL>(value);
+    size = 4;
+    value = 0;
     if (key.Query(L"ToneMapping", &type, reinterpret_cast<BYTE*>(&value), &size) == ERROR_SUCCESS &&
         type == REG_DWORD && size == 4 && value < std::size(ToneChoices))
         settings.toneMapping = static_cast<int>(value);
@@ -602,7 +608,7 @@ HRESULT ValidateSettings(const PlaceboSettings& s)
     if ((s.imageAnalysis != FALSE && s.imageAnalysis != TRUE) ||
         (s.statisticsOverTopBar != FALSE && s.statisticsOverTopBar != TRUE) ||
         (s.statisticsOverBottomBar != FALSE && s.statisticsOverBottomBar != TRUE) ||
-        (s.linearDownscaling != FALSE && s.linearDownscaling != TRUE))
+        (s.linearDownscaling != FALSE && s.linearDownscaling != TRUE) || (s.ivtc != FALSE && s.ivtc != TRUE))
         return E_INVALIDARG;
     if ((s.rtxSuperResolution != FALSE && s.rtxSuperResolution != TRUE) || (s.rtxHdr != FALSE && s.rtxHdr != TRUE))
         return E_INVALIDARG;
@@ -913,6 +919,7 @@ static HRESULT WriteSettings(const PlaceboSettings& s)
     save(L"HDRLUTEnabled", REG_DWORD, &s.hdrLutEnabled, 4);
     save(L"HDRLUTPath", REG_SZ, s.hdrLutPath, static_cast<DWORD>((wcslen(s.hdrLutPath) + 1) * 2));
     save(L"FieldOverride", REG_DWORD, &s.fieldOverride, 4);
+    save(L"Ivtc", REG_DWORD, &s.ivtc, 4);
     save(L"Deband", REG_DWORD, &s.deband, 4);
     save(L"HDRPassthrough", REG_DWORD, &s.hdrPassthrough, 4);
     save(L"AutoHDR", REG_DWORD, &s.autoHdr, 4);

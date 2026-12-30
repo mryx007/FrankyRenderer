@@ -33,6 +33,7 @@ template <class F> void Visit(PlaceboSettings& s, F field)
     INI_FIELD(downscaler);
     INI_FIELD(deinterlacing);
     INI_FIELD(fieldOverride);
+    INI_FIELD(ivtc);
     INI_FIELD(toneMapping);
     INI_FIELD(hdrNits);
     INI_FIELD(antiringing);
@@ -411,6 +412,7 @@ inline PlaceboSettings Parse(const std::string& text)
                       candidate.statisticsOverTopBar,
                       candidate.statisticsOverBottomBar,
                       candidate.linearDownscaling,
+                      candidate.ivtc,
                       candidate.anamorphic,
                       candidate.colorAdjustment,
                       candidate.allowDelayedPeak,

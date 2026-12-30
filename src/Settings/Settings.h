@@ -24,6 +24,7 @@ struct PlaceboSettings
     BOOL clippingProtection = FALSE; // no longer used; kept so saved settings and INI files still load
     wchar_t upscaler[64] = L"ewa_lanczos", downscaler[64] = L"mitchell";
     int deinterlacing = 1;
+    BOOL ivtc = FALSE;     // Film Detection: whole and film pictures in interlaced video skip the deinterlacer
     int fieldOverride = 0; // 0=sample flags, 1=force TFF, 2=force BFF
     int toneMapping = 0;
     float hdrNits = 0, antiringing = 0, upscalerBlur = 0, downscalerBlur = 0;
