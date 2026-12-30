@@ -18,7 +18,9 @@ using Microsoft::WRL::ComPtr;
 
 namespace
 {
-constexpr int PatchWidth = 16, Height = 32;
+// The scalers reach a few pixels over a patch's edge, the simple one drawn
+// while shaders compile does not. Only the middle of a wide patch is measured.
+constexpr int PatchWidth = 96, PatchMargin = 40, Height = 96;
 
 struct Patch
 {
@@ -236,7 +238,7 @@ Output Render(const Case& test, int outputFormat)
                 for (UINT row = d.Height / 4; row < d.Height * 3 / 4; ++row)
                 {
                     const auto* line = static_cast<const uint8_t*>(map.pData) + map.RowPitch * row;
-                    for (int x = p * PatchWidth + 4; x < (p + 1) * PatchWidth - 4; ++x)
+                    for (int x = p * PatchWidth + PatchMargin; x < (p + 1) * PatchWidth - PatchMargin; ++x)
                     {
                         double v[3] = {};
                         if (d.Format == DXGI_FORMAT_R16G16B16A16_FLOAT)

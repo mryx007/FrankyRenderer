@@ -31,6 +31,13 @@ TESTS = {
 # These tests exercise the live-preview session (Cancel restores the opening
 # state), which PLACEBO_RENDERER_TEST_DEFER_APPLY deliberately switches off.
 LIVE_APPLY = {'test_display_profiles', 'test_direct2d_page'}
+# These tests need Windows HDR on, or in both states. The runner switches it
+# and puts it back; --keep-hdr leaves the display alone.
+HDR_STATES = {
+    'test_light_levels': ('off', 'on'), 'test_output_consistency': ('off', 'on'),
+    'test_input_consistency': ('off', 'on'), 'test_fp16_present': ('off', 'on'),
+    'test_hdr_display_peak': ('on',),
+}
 FILTER_FLAGS = (
     'flush-race', 'gpu', 'nv12', 'p016', 'srv', 'interlaced', 'bff', 'weave',
     'eos', 'yadif', 'force-bff', 'motion', 'sharpen', 'measure', 'startup',
@@ -47,6 +54,54 @@ def remove_test_settings(path):
         winreg.DeleteKey(winreg.HKEY_CURRENT_USER, path)
     except FileNotFoundError:
         pass
+
+
+class HdrSwitch:
+    """Tests/hdr_switch.cpp: it restores the display even if this process is killed."""
+
+    def __init__(self):
+        program = ROOT / 'build' / 'bin' / 'hdr_switch.exe'
+        sources = [ROOT / 'Tests' / 'hdr_switch.cpp', ROOT / 'Renderer' / 'WindowsHdrSwitch.h']
+        if not program.is_file() or program.stat().st_mtime < max(s.stat().st_mtime for s in sources):
+            subprocess.run(['cmd', '/c', str(ROOT / 'Tests' / 'build_hdr_switch.cmd')], check=True,
+                           stdout=subprocess.DEVNULL)
+        # Its own group: Ctrl+C here must not stop it before it has restored.
+        self.process = subprocess.Popen([str(program)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+                                        creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
+        self.before = self.process.stdout.readline().strip()
+
+    def set(self, state):
+        self.process.stdin.write(state + '\n')
+        self.process.stdin.flush()
+        return self.process.stdout.readline().strip() == 'ok'
+
+    def restore(self):
+        self.process.stdin.close()
+        restored = self.process.wait(timeout=30) == 0
+        print(f'Windows HDR is {self.before} again.' if restored
+              else f'FAIL Windows HDR could not be set back to {self.before}.', flush=True)
+        return restored
+
+
+def in_hdr_states(test):
+    """Runs this command once per Windows HDR state the test needs, the current state first."""
+    switch = HdrSwitch()
+    if switch.before not in ('on', 'off'):
+        print('This display has no Windows HDR; its cases are skipped.', flush=True)
+        switch.process.stdin.close()
+        return subprocess.call([sys.executable, *sys.argv, '--keep-hdr'])
+    failed = 0
+    try:
+        for state in sorted(HDR_STATES[test], key=lambda s: s != switch.before):
+            if not switch.set(state):
+                print(f'FAIL Windows HDR could not be switched {state}.', flush=True)
+                failed = 1
+                continue
+            print(f'=== Windows HDR {state} ===', flush=True)
+            failed |= subprocess.call([sys.executable, *sys.argv, '--keep-hdr'])
+    finally:
+        failed |= not switch.restore()
+    return int(failed)
 
 
 def main():
@@ -103,11 +158,14 @@ def main():
     parser.add_argument('--slot', type=int, help=argparse.SUPPRESS)
     parser.add_argument('--sanitize', action='store_true',
                         help='use the AddressSanitizer builds in build/asan (Tools/run_sanitized_checks.py)')
+    parser.add_argument('--keep-hdr', action='store_true', help='never switch Windows HDR for a test')
     for flag in FILTER_FLAGS:
         parser.add_argument('--' + flag, action='store_true')
     options = parser.parse_args()
     if options.player_matrix:
         return player_matrix(options)
+    if options.test in HDR_STATES and not options.keep_hdr and not options.play and not options.sanitize:
+        return in_hdr_states(options.test)
     forwarded = ['--' + flag for flag in FILTER_FLAGS if getattr(options, flag.replace('-', '_'))]
     playing = []
     if options.play:
@@ -160,6 +218,10 @@ def main():
             print('  Settings from the report (display switches off):', replay_settings)
         print('  Steps:', folder / 'steps.txt', flush=True)
     if options.settings:
+        given = pathlib.Path(options.settings).read_text(encoding='utf-8-sig')
+        if 'DisplayProfilesVersion=' in given and '[Settings\\Displays\\' not in given:
+            # A display without its own section starts with the defaults.
+            parser.error('--settings: the [Settings\\Displays\\...] sections are missing; use the complete file.')
         folder = pathlib.Path(tempfile.mkdtemp(prefix='franky-settings-'))
         replay_settings = folder / 'Settings.ini'
         shutil.copyfile(options.settings, replay_settings)
