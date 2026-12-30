@@ -1071,6 +1071,12 @@ msgstr ""
 msgid "Image Upscaler"
 msgstr "Bild-Hochskalierer"
 
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "Standard (lanczos)"
+
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
@@ -1185,6 +1191,12 @@ msgstr ""
 msgid "Image Downscaler"
 msgstr "Verkleinerung des Bildes"
 
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "Standard (hermite)"
+
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
@@ -1243,8 +1255,8 @@ msgstr ""
 #. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
 #. Setting name (Shortcuts > )
-msgid "auto (as Upscaler)"
-msgstr "auto (wie Hochskalierer)"
+msgid "Default (as Upscaler)"
+msgstr "Standard (wie Hochskalierer)"
 
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1265,8 +1277,8 @@ msgstr ""
 #. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 #. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
 #. Setting name (Shortcuts > )
-msgid "auto (as Downscaler)"
-msgstr "auto (wie Verkleinerung)"
+msgid "Default (as Downscaler)"
+msgstr "Standard (wie Verkleinerung)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1295,6 +1307,12 @@ msgstr ""
 #. Setting name (Shortcuts > )
 msgid "Frame Mixer"
 msgstr "Bildmischer"
+
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "Standard (oversample)"
 
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
@@ -1480,6 +1498,12 @@ msgid "Reconstruction function. Auto inherits the starting filter's kernel."
 msgstr ""
 "Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des "
 "Ausgangsfilters."
+
+#. Choice (Scaling > Custom: Image Upscaler > Kernel)
+#. Choice (Scaling > Custom: Image Upscaler > Window)
+#. Choice (Scaling > Custom: Image Downscaler > Kernel)
+msgid "Default (Starting Filter)"
+msgstr "Standard (Ausgangsfilter)"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)

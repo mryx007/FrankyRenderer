@@ -987,6 +987,12 @@ msgstr "通过 NVIDIA 驱动请求 AI 升频。需在 NVIDIA 应用中启用超�
 msgid "Image Upscaler"
 msgstr "图像放大器"
 
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "默认 (lanczos)"
+
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
@@ -1093,6 +1099,12 @@ msgstr "极锐利版 EWA Lanczos，含抗振铃 (极慢)"
 msgid "Image Downscaler"
 msgstr "图像缩小器"
 
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "默认 (hermite)"
+
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
@@ -1145,8 +1157,8 @@ msgstr "在图像缩放前，重建子采样的色度或透明平面。"
 #. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
 #. Setting name (Shortcuts > )
-msgid "auto (as Upscaler)"
-msgstr "auto (与放大器相同)"
+msgid "Default (as Upscaler)"
+msgstr "默认 (与放大器相同)"
 
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1166,8 +1178,8 @@ msgstr "在降低色度或透明平面的分辨率时对其进行滤波。"
 #. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 #. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
 #. Setting name (Shortcuts > )
-msgid "auto (as Downscaler)"
-msgstr "auto (与缩小器相同)"
+msgid "Default (as Downscaler)"
+msgstr "默认 (与缩小器相同)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1194,6 +1206,12 @@ msgstr "混合视频帧以减少因视频与显示刷新率差异导致的抖动
 #. Setting name (Shortcuts > )
 msgid "Frame Mixer"
 msgstr "帧混合器"
+
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "默认 (oversample)"
 
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
@@ -1364,6 +1382,12 @@ msgstr "核函数"
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Kernel)
 msgid "Reconstruction function. Auto inherits the starting filter's kernel."
 msgstr "重建函数。自动继承起始滤镜的核函数。"
+
+#. Choice (Scaling > Custom: Image Upscaler > Kernel)
+#. Choice (Scaling > Custom: Image Upscaler > Window)
+#. Choice (Scaling > Custom: Image Downscaler > Kernel)
+msgid "Default (Starting Filter)"
+msgstr "默认 (起始滤镜)"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)

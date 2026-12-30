@@ -52,7 +52,7 @@ inline constexpr D2DScalerPreset D2DScalerPresets[] = {
     {"mitchell_clamp", L"Clamped Mitchell spline frame mixing", 4},
 };
 
-// What "auto" stands for; empty for the chroma planes, which follow the image filters.
+// The filter behind Default, saved as "auto"; empty for the chroma planes, which follow the image filters.
 inline std::string D2DAutoScaler(int role)
 {
     const auto& defaults = pl_render_default_params;
@@ -68,10 +68,10 @@ inline std::wstring D2DScalerLabel(int role, const char* name)
     if (strcmp(name, "auto"))
         return D2DWide(name);
     if (role == 2)
-        return L"auto (as Upscaler)";
+        return L"Default (as Upscaler)";
     if (role == 3)
-        return L"auto (as Downscaler)";
-    return D2DWide(("auto (" + D2DAutoScaler(role) + ")").c_str());
+        return L"Default (as Downscaler)";
+    return D2DWide(("Default (" + D2DAutoScaler(role) + ")").c_str());
 }
 
 inline std::wstring D2DScalerDescription(int role, const char* name)
@@ -636,7 +636,9 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                 n.enabled = enabled;
                 for (int j = 0; j < int(names.size()); j++)
                     n.choices.push_back({j,
-                                         kind == 0 ? D2DScalerLabel(role, names[j].c_str()) : D2DWide(names[j].c_str()),
+                                         kind == 0            ? D2DScalerLabel(role, names[j].c_str())
+                                         : names[j] == "auto" ? L"Default (Starting Filter)"
+                                                              : D2DWide(names[j].c_str()),
                                          kind == 0 ? D2DScalerDescription(role, names[j].c_str()) : L""});
                 n.get = [field, names]
                 {

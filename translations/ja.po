@@ -1046,6 +1046,12 @@ msgstr ""
 msgid "Image Upscaler"
 msgstr "画像アップスケーラー"
 
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "既定（lanczos）"
+
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
@@ -1154,6 +1160,12 @@ msgstr "非常にシャープなewa_lanczos（アンチリンギング付き・�
 msgid "Image Downscaler"
 msgstr "画像ダウンスケーラー"
 
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "既定（hermite）"
+
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
@@ -1212,8 +1224,8 @@ msgstr ""
 #. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
 #. Setting name (Shortcuts > )
-msgid "auto (as Upscaler)"
-msgstr "auto（アップスケーラーと同じ）"
+msgid "Default (as Upscaler)"
+msgstr "既定（アップスケーラーと同じ）"
 
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1233,8 +1245,8 @@ msgstr "解像度を縮小する際に色差またはアルファプレーンを
 #. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 #. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
 #. Setting name (Shortcuts > )
-msgid "auto (as Downscaler)"
-msgstr "auto（ダウンスケーラーと同じ）"
+msgid "Default (as Downscaler)"
+msgstr "既定（ダウンスケーラーと同じ）"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1263,6 +1275,12 @@ msgstr ""
 #. Setting name (Shortcuts > )
 msgid "Frame Mixer"
 msgstr "フレームミキサー"
+
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "既定（oversample）"
 
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
@@ -1442,6 +1460,12 @@ msgstr "カーネル"
 msgid "Reconstruction function. Auto inherits the starting filter's kernel."
 msgstr ""
 "再構成関数です。「自動」にするとベースフィルターのカーネルを継承します。"
+
+#. Choice (Scaling > Custom: Image Upscaler > Kernel)
+#. Choice (Scaling > Custom: Image Upscaler > Window)
+#. Choice (Scaling > Custom: Image Downscaler > Kernel)
+msgid "Default (Starting Filter)"
+msgstr "既定（ベースフィルター）"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)

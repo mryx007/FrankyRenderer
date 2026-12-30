@@ -1044,6 +1044,12 @@ msgstr ""
 msgid "Image Upscaler"
 msgstr "이미지 업스케일러"
 
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "기본값(lanczos)"
+
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
@@ -1152,6 +1158,12 @@ msgstr "링잉 방지 기능이 적용된 매우 선명한 ewa_lanczos 버전(�
 msgid "Image Downscaler"
 msgstr "이미지 다운스케일러"
 
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "기본값(hermite)"
+
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
@@ -1209,8 +1221,8 @@ msgstr ""
 #. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
 #. Setting name (Shortcuts > )
-msgid "auto (as Upscaler)"
-msgstr "auto(업스케일러와 동일)"
+msgid "Default (as Upscaler)"
+msgstr "기본값(업스케일러 동일)"
 
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1230,8 +1242,8 @@ msgstr "해상도를 낮출 때 채도 또는 알파 평면을 필터링합니�
 #. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 #. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
 #. Setting name (Shortcuts > )
-msgid "auto (as Downscaler)"
-msgstr "auto(다운스케일러와 동일)"
+msgid "Default (as Downscaler)"
+msgstr "기본값(다운스케일러 동일)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1260,6 +1272,12 @@ msgstr ""
 #. Setting name (Shortcuts > )
 msgid "Frame Mixer"
 msgstr "프레임 믹서"
+
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "기본값(oversample)"
 
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
@@ -1436,6 +1454,12 @@ msgstr "커널"
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Kernel)
 msgid "Reconstruction function. Auto inherits the starting filter's kernel."
 msgstr "재구성 함수. 시작 필터의 커널을 자동으로 상속받습니다."
+
+#. Choice (Scaling > Custom: Image Upscaler > Kernel)
+#. Choice (Scaling > Custom: Image Upscaler > Window)
+#. Choice (Scaling > Custom: Image Downscaler > Kernel)
+msgid "Default (Starting Filter)"
+msgstr "기본값(시작 필터)"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)

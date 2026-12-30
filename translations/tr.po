@@ -1059,6 +1059,12 @@ msgstr "NVIDIA sürücüsü üzerinden yapay zekâ destekli büyütme ister. NVI
 msgid "Image Upscaler"
 msgstr "Görüntü Büyütücü"
 
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "Varsayılan (lanczos)"
+
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
@@ -1167,6 +1173,12 @@ msgstr "ewa_lanczos'un hâle önlemeli çok keskin sürümü (çok yavaş)"
 msgid "Image Downscaler"
 msgstr "Görüntü Küçültücü"
 
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "Varsayılan (hermite)"
+
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
@@ -1225,8 +1237,8 @@ msgstr ""
 #. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
 #. Setting name (Shortcuts > )
-msgid "auto (as Upscaler)"
-msgstr "auto (Büyütücü ile aynı)"
+msgid "Default (as Upscaler)"
+msgstr "Varsayılan (Büyütücü gibi)"
 
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1246,8 +1258,8 @@ msgstr "Çözünürlüklerini düşürürken kroma veya alfa düzlemlerini filtr
 #. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 #. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
 #. Setting name (Shortcuts > )
-msgid "auto (as Downscaler)"
-msgstr "auto (Küçültücü ile aynı)"
+msgid "Default (as Downscaler)"
+msgstr "Varsayılan (Küçültücü gibi)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1276,6 +1288,12 @@ msgstr ""
 #. Setting name (Shortcuts > )
 msgid "Frame Mixer"
 msgstr "Kare Karıştırıcı"
+
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "Varsayılan (oversample)"
 
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
@@ -1456,6 +1474,12 @@ msgid "Reconstruction function. Auto inherits the starting filter's kernel."
 msgstr ""
 "Yeniden oluşturma işlevi. Otomatik seçeneği başlangıç filtresinin "
 "çekirdeğini devralır."
+
+#. Choice (Scaling > Custom: Image Upscaler > Kernel)
+#. Choice (Scaling > Custom: Image Upscaler > Window)
+#. Choice (Scaling > Custom: Image Downscaler > Kernel)
+msgid "Default (Starting Filter)"
+msgstr "Varsayılan (Başlangıç Filtresi)"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)

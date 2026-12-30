@@ -199,16 +199,17 @@ int wmain()
         }
         Require(documentedSupported, "documented filters supported by bundled runtime");
         {
-            // The names behind "auto" and "Default" must be what the runtime uses.
+            // The names behind Default must be what the runtime uses.
             auto options = pl_options_alloc(nullptr);
             Require(ApplyScaling(options, ScalingSettings{}), "default scaling applies");
             for (int role : {0, 1, 4})
                 Require(ScalingFilter(options, role)->name == D2DAutoScaler(role), "auto names the filter in use");
             Require(!options->params.plane_upscaler && !options->params.plane_downscaler,
                     "auto on the chroma planes follows the image filters");
-            Require(D2DScalerLabel(0, "auto") == L"auto (lanczos)" && D2DScalerLabel(1, "auto") == L"auto (hermite)" &&
-                        D2DScalerLabel(4, "auto") == L"auto (oversample)",
-                    "names of auto as documented in the wiki");
+            Require(D2DScalerLabel(0, "auto") == L"Default (lanczos)" &&
+                        D2DScalerLabel(1, "auto") == L"Default (hermite)" &&
+                        D2DScalerLabel(4, "auto") == L"Default (oversample)",
+                    "names of Default as documented in the wiki");
             Require(pl_color_map_default_params.gamut_mapping == &pl_gamut_map_perceptual,
                     "Default (Perceptual) is the gamut mapping in use");
             pl_options_free(&options);
