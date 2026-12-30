@@ -1071,6 +1071,11 @@ msgstr ""
 "vybraný filtr k úpravám."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Rekonstrukce filtrem Lanczos (3 tapy)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
 msgstr "Pouze základní vzorkování textury na GPU, bez filtru"
 
@@ -1134,12 +1139,6 @@ msgstr "Rekonstrukce splajnem (3 tapy)"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Rekonstrukce filtrem Lanczos (3 tapy)"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "Rekonstrukce splajnem (4 tapy)"
 
@@ -1190,6 +1189,11 @@ msgstr ""
 "k úpravám."
 
 #. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+msgid "Hermite-weighted averaging (fast)"
+msgstr "Vážené průměrování s Hermitovým jádrem (rychlé)"
+
+#. Choice description (Scaling > Filters > Image Downscaler)
 msgid "Use the same filter as specified for upscaler"
 msgstr "Použije stejný filtr jako při zvětšování obrazu"
 
@@ -1198,12 +1202,6 @@ msgstr "Použije stejný filtr jako při zvětšování obrazu"
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
 msgstr "Průměrování s obdélníkovým jádrem (velmi rychlé)"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Hermite-weighted averaging (fast)"
-msgstr "Vážené průměrování s Hermitovým jádrem (rychlé)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1308,17 +1306,17 @@ msgstr ""
 "detailů."
 
 #. Choice description (Scaling > Filters > Frame Mixer)
-msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr ""
-"Vypne míchání snímků a zobrazí snímek s časovým razítkem nejbližším cílovému "
-"PTS"
-
-#. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr ""
 "Nadvzorkování, míchá snímky pouze na přechodech mezi nimi a zachovává "
 "snímkovou frekvenci (FPS)"
+
+#. Choice description (Scaling > Filters > Frame Mixer)
+msgid "Disable frame mixing, show nearest frame to target PTS"
+msgstr ""
+"Vypne míchání snímků a zobrazí snímek s časovým razítkem nejbližším cílovému "
+"PTS"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)

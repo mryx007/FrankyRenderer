@@ -1079,6 +1079,11 @@ msgstr ""
 "копирует выбранный фильтр для редактирования."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Восстановление Ланцоша (3 отвода)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
 msgstr "Без фильтра, только базовая выборка текстуры ГП"
 
@@ -1139,12 +1144,6 @@ msgstr "Восстановление сплайном (3 отвода)"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Восстановление Ланцоша (3 отвода)"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "Восстановление сплайном (4 отвода)"
 
@@ -1193,6 +1192,11 @@ msgstr ""
 "выбранный фильтр для редактирования."
 
 #. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+msgid "Hermite-weighted averaging (fast)"
+msgstr "Усреднение с весами Эрмита (быстро)"
+
+#. Choice description (Scaling > Filters > Image Downscaler)
 msgid "Use the same filter as specified for upscaler"
 msgstr "Использовать тот же фильтр, что и для апскейлера"
 
@@ -1201,12 +1205,6 @@ msgstr "Использовать тот же фильтр, что и для ап
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
 msgstr "Усреднение по блоку (очень быстро)"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Hermite-weighted averaging (fast)"
-msgstr "Усреднение с весами Эрмита (быстро)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1309,13 +1307,13 @@ msgstr ""
 "не добавляет детали."
 
 #. Choice description (Scaling > Filters > Frame Mixer)
-msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr "Отключить смешивание кадров, показывать кадр, ближайший к целевому PTS"
-
-#. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr "Передискретизация: смешивает только граничные кадры, сохраняя FPS"
+
+#. Choice description (Scaling > Filters > Frame Mixer)
+msgid "Disable frame mixing, show nearest frame to target PTS"
+msgstr "Отключить смешивание кадров, показывать кадр, ближайший к целевому PTS"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)

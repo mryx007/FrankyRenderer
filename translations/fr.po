@@ -1085,6 +1085,11 @@ msgstr ""
 "« Personnalisé » copie le filtre sélectionné pour le modifier."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Reconstruction Lanczos (3 taps)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
 msgstr ""
 "Aucun filtre, utilise uniquement l'échantillonnage de texture GPU de base"
@@ -1148,12 +1153,6 @@ msgstr "Reconstruction par spline (3 taps)"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Reconstruction Lanczos (3 taps)"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "Reconstruction par spline (4 taps)"
 
@@ -1202,6 +1201,11 @@ msgstr ""
 "copie le filtre sélectionné pour le modifier."
 
 #. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+msgid "Hermite-weighted averaging (fast)"
+msgstr "Moyenne pondérée par Hermite (rapide)"
+
+#. Choice description (Scaling > Filters > Image Downscaler)
 msgid "Use the same filter as specified for upscaler"
 msgstr "Utiliser le même filtre que pour l'agrandissement"
 
@@ -1210,12 +1214,6 @@ msgstr "Utiliser le même filtre que pour l'agrandissement"
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
 msgstr "Moyenne par boîte (très rapide)"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Hermite-weighted averaging (fast)"
-msgstr "Moyenne pondérée par Hermite (rapide)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1319,16 +1317,16 @@ msgstr ""
 "d'ajouter des détails."
 
 #. Choice description (Scaling > Filters > Frame Mixer)
-msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr ""
-"Désactive le mélange d'images, affiche l'image la plus proche du PTS cible"
-
-#. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr ""
 "Suréchantillonnage, mélange uniquement les images de transition en "
 "conservant les FPS"
+
+#. Choice description (Scaling > Filters > Frame Mixer)
+msgid "Disable frame mixing, show nearest frame to target PTS"
+msgstr ""
+"Désactive le mélange d'images, affiche l'image la plus proche du PTS cible"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)

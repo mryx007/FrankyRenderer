@@ -51,7 +51,9 @@ msgstr "Çıktının Doku Biçimi"
 msgid ""
 "Precision of the final output texture. Auto: 8-bit when the display receives "
 "8 bits, otherwise 10-bit."
-msgstr "Son çıktı dokusunun hassasiyeti. Otomatik: Ekran 8 bit aldığında 8 bit, aksi takdirde 10 bit."
+msgstr ""
+"Son çıktı dokusunun hassasiyeti. Otomatik: Ekran 8 bit aldığında 8 bit, aksi "
+"takdirde 10 bit."
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
@@ -182,7 +184,9 @@ msgstr "Görüntü Analizi"
 msgid ""
 "Waveform, histogram, RGB parade, false color and gray ramp, before or after "
 "color mapping, without subtitles."
-msgstr "Dalga formu, histogram, RGB parade, sahte renk ve gri rampa; renk eşlemesinden önce veya sonra; altyazı hariç."
+msgstr ""
+"Dalga formu, histogram, RGB parade, sahte renk ve gri rampa; renk "
+"eşlemesinden önce veya sonra; altyazı hariç."
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
@@ -1009,7 +1013,9 @@ msgstr "Anamorfik Lens"
 
 #. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
 msgid "Squeezes the full-screen picture for the lens and crops black bars."
-msgstr "Tam ekran görüntüsünü lense uygun olarak yatayda sıkıştırır ve siyah şeritleri kırpar."
+msgstr ""
+"Tam ekran görüntüsünü lense uygun olarak yatayda sıkıştırır ve siyah "
+"şeritleri kırpar."
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -1051,7 +1057,9 @@ msgstr "RTX Video Super Resolution"
 msgid ""
 "Request AI upscaling through the NVIDIA driver. Requires Super Resolution "
 "enabled in the NVIDIA app."
-msgstr "NVIDIA sürücüsü üzerinden yapay zekâ destekli büyütme ister. NVIDIA uygulamasında Super Resolution özelliğinin etkinleştirilmesini gerektirir."
+msgstr ""
+"NVIDIA sürücüsü üzerinden yapay zekâ destekli büyütme ister. NVIDIA "
+"uygulamasında Super Resolution özelliğinin etkinleştirilmesini gerektirir."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1072,6 +1080,11 @@ msgid ""
 msgstr ""
 "Videoyu büyütürken görüntü ayrıntılarını yeniden oluşturur. Özel seçeneği, "
 "düzenleme için seçili filtreyi kopyalar."
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Lanczos yeniden oluşturma (3 kademe)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
@@ -1134,12 +1147,6 @@ msgstr "Spline yeniden oluşturma (3 kademe)"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Lanczos yeniden oluşturma (3 kademe)"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "Spline yeniden oluşturma (4 kademe)"
 
@@ -1188,6 +1195,11 @@ msgstr ""
 "için seçili filtreyi kopyalar."
 
 #. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+msgid "Hermite-weighted averaging (fast)"
+msgstr "Hermite ağırlıklı ortalama (hızlı)"
+
+#. Choice description (Scaling > Filters > Image Downscaler)
 msgid "Use the same filter as specified for upscaler"
 msgstr "Büyütücü için belirtilen filtreyle aynı filtreyi kullan"
 
@@ -1196,12 +1208,6 @@ msgstr "Büyütücü için belirtilen filtreyle aynı filtreyi kullan"
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
 msgstr "Kutu ortalaması (çok hızlı)"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Hermite-weighted averaging (fast)"
-msgstr "Hermite ağırlıklı ortalama (hızlı)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1304,14 +1310,14 @@ msgstr ""
 "eklemek yerine kareleri birleştirir."
 
 #. Choice description (Scaling > Filters > Frame Mixer)
-msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr ""
-"Kare karıştırmayı devre dışı bırak, hedef PTS'ye en yakın kareyi göster"
-
-#. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr "Aşırı örnekleme, FPS'yi koruyarak yalnızca kenar karelerini karıştır"
+
+#. Choice description (Scaling > Filters > Frame Mixer)
+msgid "Disable frame mixing, show nearest frame to target PTS"
+msgstr ""
+"Kare karıştırmayı devre dışı bırak, hedef PTS'ye en yakın kareyi göster"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
@@ -1459,7 +1465,9 @@ msgstr "Başlangıç Filtresi"
 msgid ""
 "Base preset for this custom filter. Its values are inherited until you "
 "change a parameter."
-msgstr "Bu özel filtre için temel ön ayar. Siz bir parametreyi değiştirene kadar değerleri devralınır."
+msgstr ""
+"Bu özel filtre için temel ön ayar. Siz bir parametreyi değiştirene kadar "
+"değerleri devralınır."
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
@@ -3592,7 +3600,9 @@ msgstr "EĞİM (GRAD)"
 msgid ""
 "Adjust GRAD for this shader. The default preserves the shader author's "
 "setting."
-msgstr "Bu tonlayıcı için EĞİM değerini ayarlar. Varsayılan, tonlayıcı yazarının ayarını korur."
+msgstr ""
+"Bu tonlayıcı için EĞİM değerini ayarlar. Varsayılan, tonlayıcı yazarının "
+"ayarını korur."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )

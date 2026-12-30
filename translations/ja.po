@@ -1061,6 +1061,11 @@ msgstr ""
 "選択中のフィルターが編集用にコピーされます。"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Lanczos再構成（3タップ）"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
 msgstr "フィルターを使わず、基本的なGPUテクスチャサンプリングのみを使用"
 
@@ -1121,12 +1126,6 @@ msgstr "スプライン再構成（3タップ）"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Lanczos再構成（3タップ）"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "スプライン再構成（4タップ）"
 
@@ -1175,6 +1174,11 @@ msgstr ""
 "中のフィルターが編集用にコピーされます。"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+msgid "Hermite-weighted averaging (fast)"
+msgstr "Hermite重み付け平均化（高速）"
+
+#. Choice description (Scaling > Filters > Image Downscaler)
 msgid "Use the same filter as specified for upscaler"
 msgstr "アップスケーラーと同じフィルターを使用"
 
@@ -1183,12 +1187,6 @@ msgstr "アップスケーラーと同じフィルターを使用"
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
 msgstr "ボックス平均化（超高速）"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Hermite-weighted averaging (fast)"
-msgstr "Hermite重み付け平均化（高速）"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1291,13 +1289,13 @@ msgstr ""
 "はなく、フレーム同士を合成します。"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
-msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr "フレーム合成を無効にし、目標PTSに最も近いフレームを表示"
-
-#. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr "オーバーサンプリング（fpsを維持しながら境界フレームのみを合成）"
+
+#. Choice description (Scaling > Filters > Frame Mixer)
+msgid "Disable frame mixing, show nearest frame to target PTS"
+msgstr "フレーム合成を無効にし、目標PTSに最も近いフレームを表示"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
