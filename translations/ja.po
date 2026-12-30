@@ -797,7 +797,8 @@ msgstr "フィルム検出 (IVTC)"
 
 #. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
 msgid "Shows films stored in interlaced video without deinterlacing."
-msgstr "インターレース映像に収録された映画を、インターレース解除なしで表示します。"
+msgstr ""
+"インターレース映像に収録された映画を、インターレース解除なしで表示します。"
 
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
