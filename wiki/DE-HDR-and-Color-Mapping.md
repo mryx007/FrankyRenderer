@@ -63,7 +63,7 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 | <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**Zielspitzenhelligkeit für HDR (0 = automatisch)** | Bis zu dieser Helligkeit bildet der Renderer HDR-Spitzlichter ab. 0 übernimmt die Angabe von Windows. Die Helligkeit des Panels ändert sich nicht. |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**Zielhelligkeit für SDR (Nits)** | Zielleuchtdichte für die Umrechnung von HDR in SDR und das Referenzweiß für SDR bei der Ausgabe von HDR. |
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Funktion für Tone Mapping** | Bestimmt, wie helle Bildteile in den verfügbaren Helligkeitsbereich passen. Die [Auswahlhilfe](#choosing-a-tone-mapping-function) zeigt, wann welche Kurve passt. |
-| <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Funktion für Gamut Mapping** | Bringt die Quellfarben in den Farbumfang des Bildschirms. Empfohlen ist **Standard (libplacebo)**. Siehe [Welche Gamut-Mapping-Funktion soll ich wählen?](#choosing-a-gamut-mapping-function) |
+| <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Funktion für Gamut Mapping** | Bringt die Quellfarben in den Farbumfang des Bildschirms. Empfohlen ist **Standard (Perzeptiv)**. Siehe [Welche Gamut-Mapping-Funktion soll ich wählen?](#choosing-a-gamut-mapping-function) |
 | <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | **Ein** fordert vom NVIDIA-Treiber die Umwandlung von SDR in HDR an. Windows HDR und RTX Video HDR in der NVIDIA-App müssen aktiv sein. **Aus** lässt sie weg. |
 | <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Dolby Vision verwenden** | **Ein** verarbeitet Dolby Vision. **Aus** spielt bei Profil 7 und 8 die kompatible HDR10- oder HLG-Basisschicht ab. Profil 5 nutzt immer Dolby Vision. Mit SVP nutzt jedes neue Bild die Werte des nächsten Originalbilds. Profil 7 läuft dann ohne Erweiterungsschicht (FEL/MEL). |
 | <a id="hdr-color-mapping-hdr-output-use-hdr10plus"></a>**HDR10+ verwenden** | **Ein** nutzt die dynamischen HDR10+-Szenenwerte der Datei. **Aus** spielt HDR10+ wie normales HDR10 ab, etwa bei fehlerhaften HDR10+-Daten. Die Spitzenhelligkeitserkennung läuft weiter. |
@@ -116,18 +116,18 @@ Die Bilder zeigen ein Zimmer und einen Sonnenuntergang. Links steht immer **Spli
 
 ### Welche Gamut-Mapping-Funktion soll ich wählen?
 
-**Kurz gesagt:** Lass **Standard (libplacebo)** eingestellt, das nutzt Wahrnehmungsorientiert. Gamut Mapping zählt nur, wenn die Quelle mehr Farben hat als der Bildschirm, etwa BT.2020-HDR auf einem normalen Monitor.
+**Kurz gesagt:** Lass **Standard (Perzeptiv)** eingestellt. Gamut Mapping zählt nur, wenn die Quelle mehr Farben hat als der Bildschirm, etwa BT.2020-HDR auf einem normalen Monitor.
 
-Die Bilder zeigen Leuchtschrift und Blumen mit sehr kräftigen Farben. Links steht immer **Perceptual** (Wahrnehmungsorientiert), rechts die jeweilige Funktion. Unter **Wahrnehmungsorientiert** steht links **Clip** (Abschneiden). Achte auf Schrift und Blumen. Gesicht und Wand haben normale Farben und sollten sich kaum ändern.
+Die Bilder zeigen Leuchtschrift und Blumen mit sehr kräftigen Farben. Links steht immer **Perceptual** (Perzeptiv), rechts die jeweilige Funktion. Unter **Perzeptiv** steht links **Clip** (Abschneiden). Achte auf Schrift und Blumen. Gesicht und Wand haben normale Farben und sollten sich kaum ändern.
 
 | Funktion | Wann und was sich ändert |
 | --- | --- |
-| **Standard (libplacebo)** | Erste Wahl. Nutzt Wahrnehmungsorientiert. |
-| **Wahrnehmungsorientiert** | Holt zu gesättigte Farben sanft in den Farbumfang und erhält ihren Eindruck. Farben innerhalb des Umfangs ändern sich kaum. |
-| ![Wahrnehmungsorientiert im Vergleich](images/gamut-perceptual-719x224.webp) | |
+| **Standard (Perzeptiv)** | Erste Wahl. Dasselbe wie Perzeptiv. |
+| **Perzeptiv** | Holt zu gesättigte Farben sanft in den Farbumfang und erhält ihren Eindruck. Farben innerhalb des Umfangs ändern sich kaum. |
+| ![Perzeptiv im Vergleich](images/gamut-perceptual-719x224.webp) | |
 | **Relativ farbmetrisch** | Lässt alle Farben im Farbumfang exakt und schneidet den Rest ab, mit gleichem Farbton. Genau, aber kräftige Farben können Abstufungen verlieren. |
 | ![Relativ farbmetrisch im Vergleich](images/gamut-relative-719x224.webp) | |
-| **Softclip** | Wie Wahrnehmungsorientiert, mit weichem Übergang am Rand des Farbumfangs. Einstellbar unter Konstanten für Gamut Mapping. |
+| **Softclip** | Wie Perzeptiv, mit weichem Übergang am Rand des Farbumfangs. Einstellbar unter Konstanten für Gamut Mapping. |
 | ![Softclip im Vergleich](images/gamut-softclip-719x224.webp) | |
 | **Sättigung** | Passt den ganzen Farbumfang der Quelle an den Bildschirm an. Dabei verschieben sich alle Farben, auch Gesichter, und wirken auf einem normalen Monitor blasser. Nicht farbgetreu. |
 | ![Sättigung im Vergleich](images/gamut-saturation-719x224.webp) | |

@@ -192,7 +192,7 @@ Die Bilder zeigen rote Schrift, rechts steht der jeweilige Filter. Die normalen 
 | ![lanczos im Vergleich](images/plane-lanczos-719x200.webp) | | | |
 | **bilinear** | Rote Schrift auf Schwarz wirkt am Rand leicht ausgewaschen. Gesichter sehen gleich aus. | Einen Laptop oder wenn die Wiedergabe ruckelt | sehr gering |
 | ![bilinear im Vergleich](images/plane-bilinear-719x200.webp) | | | |
-| **auto** | Was du beim Upscaling gewählt hast, gilt auch für die Farbe | Alle, die nur einen Filter einstellen wollen |  |
+| **auto (wie Hochskalierer)** | Was du beim Upscaling gewählt hast, gilt auch für die Farbe | Alle, die nur einen Filter einstellen wollen |  |
 
 Zeigt Strg+J bei **Chroma** **skipped (done by shader)**, übernimmt das ein Shader. Der Filter wirkt dann nicht.
 

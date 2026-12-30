@@ -192,7 +192,7 @@ The pictures show red lettering, with the described filter on the right. The nor
 | ![lanczos compared](images/plane-lanczos-719x200.webp) | | | |
 | **bilinear** | Red lettering on black looks slightly washed out at the edge. Faces look the same. | A laptop, or when playback stutters | very low |
 | ![bilinear compared](images/plane-bilinear-719x200.webp) | | | |
-| **auto** | Whatever you chose under Upscaling also applies to color | Everyone who only wants to set one filter |  |
+| **auto (as Upscaler)** | Whatever you chose under Upscaling also applies to color | Everyone who only wants to set one filter |  |
 
 If Ctrl+J shows **skipped (done by shader)** for **Chroma**, a shader does this job. The filter then has no effect.
 

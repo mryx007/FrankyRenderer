@@ -63,7 +63,7 @@
 | <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**HDR 目标峰值 (0 = 自动)** | HDR 色调映射所用的峰值亮度。0 表示使用 Windows 报告的数值。与显示器自身的亮度设置无关。 |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**SDR 目标亮度 (尼特)** | SDR 以及 HDR 转 SDR 所用的参考亮度。1 尼特等于每平方米 1 坎德拉。 |
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**色调映射函数** | 控制明亮区域如何适应目标范围。[下方的指南](#choosing-a-tone-mapping-function)说明何时选择哪种曲线。 |
-| <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**色域映射函数** | 使片源颜色适应显示器的范围。推荐**默认 (libplacebo)**。参见[该选哪种色域映射函数？](#choosing-a-gamut-mapping-function) |
+| <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**色域映射函数** | 使片源颜色适应显示器的范围。推荐 **默认 (感知)** 。参见[该选哪种色域映射函数？](#choosing-a-gamut-mapping-function) |
 | <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX 视频 HDR** | **开启**时请求 NVIDIA 驱动将 SDR 转换为 HDR，须启用 Windows HDR 以及 NVIDIA app 中的 RTX Video HDR。**关闭**时跳过。 |
 | <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**使用杜比视界** | **开启**时处理杜比视界。**关闭**时播放配置文件 7 和 8 中兼容的 HDR10 或 HLG 基础层。配置文件 5 始终使用杜比视界。使用 SVP 时，每个新画面采用最接近的原始画面的数值，配置文件 7 则不使用增强层 (FEL/MEL)。 |
 | <a id="hdr-color-mapping-hdr-output-use-hdr10plus"></a>**使用 HDR10+** | **开启**时使用文件中 HDR10+ 的动态场景数值。**关闭**时作为普通 HDR10 播放，例如 HDR10+ 数据有误时。峰值检测仍然有效。 |
@@ -116,13 +116,13 @@
 
 ### 该选哪种色域映射函数？
 
-**先使用“默认 (libplacebo)”**，它采用感知映射。只有当片源的颜色多于显示器时，色域映射才起作用，例如在普通显示器上播放 BT.2020 HDR。
+**先使用“默认 (感知)”。** 只有当片源的颜色多于显示器时，色域映射才起作用，例如在普通显示器上播放 BT.2020 HDR。
 
 图片展示颜色非常鲜艳的霓虹灯和花朵。左侧始终为 **Perceptual** （感知），右侧为对应的函数。 **感知** 的图片左侧为 **Clip** （削波）。请留意灯牌和花朵。人脸和墙壁是普通颜色，应当几乎不变。
 
 | 函数 | 适用情况与效果 |
 | --- | --- |
-| **默认 (libplacebo)** | 首选。使用感知映射。 |
+| **默认 (感知)** | 首选。与“感知”相同。 |
 | **感知** | 将过饱和的颜色柔和地收回到范围内，并保持其观感。范围内的颜色几乎不变。 |
 | ![感知 对比](images/gamut-perceptual-719x224.webp) | |
 | **相对色度** | 准确保留范围内的所有颜色，其余部分在保持色相的同时截断。准确，但浓烈的颜色可能失去层次。 |

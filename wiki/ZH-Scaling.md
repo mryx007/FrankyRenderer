@@ -192,7 +192,7 @@
 | ![lanczos 对比](images/plane-lanczos-719x200.webp) | | | |
 | **bilinear** | 黑底红字的边缘略显褪色，人脸看起来没有区别。 | 笔记本，或播放卡顿时 | 很低 |
 | ![bilinear 对比](images/plane-bilinear-719x200.webp) | | | |
-| **auto** | “放大”中选择的滤镜也用于颜色 | 只想设置一个滤镜的人 |  |
+| **auto (与放大器相同)** | “放大”中选择的滤镜也用于颜色 | 只想设置一个滤镜的人 |  |
 
 如果 Ctrl+J 的 **Chroma** 一行显示 **skipped (done by shader)** ，说明由着色器完成，该滤镜不起作用。
 

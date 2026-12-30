@@ -63,7 +63,7 @@ Examples from everyday viewing. Change one setting at a time and compare the sam
 | <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**HDR Target Peak (0 = Auto)** | Peak brightness for HDR tone mapping. 0 uses the value from Windows. The display’s own brightness setting is separate. |
 | <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**SDR Target Brightness (nits)** | Reference brightness for SDR and for converting HDR to SDR. One nit is one candela per square metre. |
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Tone Mapping Function** | Controls how bright areas fit into the target range. The [guide below](#choosing-a-tone-mapping-function) shows when to use each curve. |
-| <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Gamut Mapping Function** | Fits source colors into the range of the display. **Default (libplacebo)** is recommended. See [Which gamut mapping function should I choose?](#choosing-a-gamut-mapping-function) |
+| <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Gamut Mapping Function** | Fits source colors into the range of the display. **Default (Perceptual)** is recommended. See [Which gamut mapping function should I choose?](#choosing-a-gamut-mapping-function) |
 | <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | **On** requests SDR-to-HDR conversion from the NVIDIA driver. Windows HDR and RTX Video HDR in the NVIDIA app must be on. **Off** skips it. |
 | <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Use Dolby Vision** | **On** processes Dolby Vision. **Off** plays the compatible HDR10 or HLG base layer of Profiles 7 and 8. Profile 5 always uses Dolby Vision. With SVP, each new picture uses the values of the nearest original one. Profile 7 then plays without its enhancement layer (FEL/MEL). |
 | <a id="hdr-color-mapping-hdr-output-use-hdr10plus"></a>**Use HDR10+** | **On** uses the dynamic HDR10+ scene values from the file. **Off** plays HDR10+ as plain HDR10, for example when its HDR10+ data is faulty. Peak detection keeps working. |
@@ -116,13 +116,13 @@ The pictures show a room and a sunset. **Spline** is always on the left, the des
 
 ### Which gamut mapping function should I choose?
 
-**Start with Default (libplacebo)**, which uses Perceptual. Gamut mapping only matters when the source has more colors than the display, for example BT.2020 HDR on a normal monitor.
+**Start with Default (Perceptual).** Gamut mapping only matters when the source has more colors than the display, for example BT.2020 HDR on a normal monitor.
 
 The pictures show neon signs and flowers with very strong colors. **Perceptual** is always on the left, the described function on the right. Under **Perceptual** you see **Clip** on the left. Watch the signs and the flowers. Face and wall have normal colors and should barely change.
 
 | Function | When to use it and what changes |
 | --- | --- |
-| **Default (libplacebo)** | First choice. Uses Perceptual. |
+| **Default (Perceptual)** | First choice. Same as Perceptual. |
 | **Perceptual** | Gently pulls colors that are too saturated into range and keeps their look. Colors inside the range barely change. |
 | ![Perceptual compared](images/gamut-perceptual-719x224.webp) | |
 | **Relative Colorimetric** | Keeps all colors inside the range exactly and clips the rest, keeping the hue. Accurate, but strong colors can lose gradation. |
