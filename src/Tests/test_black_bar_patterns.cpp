@@ -37,6 +37,7 @@ struct Scene
     double bar; // height of each bar as a share of the picture height
     Picture picture = Picture::Bright;
     bool subtitle = false, logo = false;
+    int arc = 0; // 1: curved film gate, 2: old television, black beside it
 };
 
 struct Pattern
@@ -59,6 +60,17 @@ static unsigned Noise(unsigned x)
     return x ^ (x << 5);
 }
 
+// Rows a curved edge starts later in this column; -1: beside the picture.
+static int Curve(int arc, int x)
+{
+    const double off = std::abs(x - W / 2.) / (W / 2.);
+    if (arc == 1)
+        return int(7 * (1 - off * off) + .5);
+    if (arc == 2)
+        return off > .66 ? -1 : int(20 * std::pow(off / .66, 2) + .5);
+    return 0;
+}
+
 static void Draw(std::vector<uint8_t>& pixels, const Scene& scene, double at, unsigned frame)
 {
     std::fill(pixels.begin(), pixels.end(), uint8_t(0));
@@ -72,7 +84,8 @@ static void Draw(std::vector<uint8_t>& pixels, const Scene& scene, double at, un
             uint8_t* p = &pixels[(size_t(y) * W + x) * 4];
             p[3] = 255;
             int value = 0;
-            if (y >= top && y < bottom)
+            const int curve = Curve(scene.arc, x);
+            if (curve >= 0 && y >= top + curve && y < bottom - curve)
             {
                 const int line = y - top;
                 value = 70 + (x * 3 + line * 2 + int(frame) * 5) % 130;
@@ -119,7 +132,7 @@ static void Draw(std::vector<uint8_t>& pixels, const Scene& scene, double at, un
                     break;
                 }
                 // A compressed edge is soft.
-                if (top && value && (line == 0 || line == height - 1))
+                if (top && value && (line == curve || line == height - 1 - curve))
                     value /= 3;
             }
             // Noise of a compressed bar, below the threshold.
@@ -165,6 +178,15 @@ static std::vector<Pattern> Patterns()
     list.push_back({"dark scenes after a full picture",
                     {{60, Scope}, {60, 0}, {60, 0, P::NightSky}, {60, 0, P::Vignette}, {60, 0, P::Slot}, {30, Scope}}});
     list.push_back({"logo in a bar", {{60, Scope}, {30, Scope, P::Bright, false, true}, {60, Scope}}});
+    list.push_back(
+        {"curved edges", {{60, .116, P::Bright, false, false, 1}, {60, 0}, {60, .116, P::Bright, false, false, 1}}});
+    // The television starts a few rows further out than the film around it.
+    list.push_back({"curved film with an old television",
+                    {{60, .116, P::Bright, false, false, 1},
+                     {60, .105, P::Bright, false, false, 2},
+                     {60, .116, P::Bright, false, false, 1},
+                     {20, .105, P::Dim, false, false, 2},
+                     {60, .116, P::Bright, false, false, 1}}});
     return list;
 }
 
