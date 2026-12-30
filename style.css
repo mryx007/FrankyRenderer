@@ -159,7 +159,7 @@ a[id^="doc-"]:target, :is(h2, h3, h4)[id^="doc-"]:target { color: var(--accent-s
 main { min-width: 0; }
 /* Slightly stronger text. Firefox has no font weight between 400 and 600 here. */
 article { color: light-dark(#403f4c, #d3d1dc); -webkit-text-stroke: .25px; }
-article :where(h1, h2, h3, h4, summary, td:first-child) { color: var(--text); }
+article :where(h1, h2, h3, h4, summary) { color: var(--text); }
 /* Bold text keeps its own weight. */
 article :is(h1, h2, h3, h4, th, td:first-child, strong, summary, .card-title, .hero-actions a, .entry-use span) { -webkit-text-stroke: 0; }
 .breadcrumb { color: var(--muted); font-size: .83rem; margin-bottom: .55rem; }
@@ -199,11 +199,13 @@ article :is(th, td) {
 }
 article :is(th, td:first-child) { font-weight: 700; }
 article :is(th, td:first-child) strong { font-weight: inherit; }
-article td:not(:first-child) strong { font-weight: 650; }
+article td:not(:first-child) strong { font-weight: 650; color: light-dark(#494856, #c9c7d3); }
 article thead { background: light-dark(#d9d3e6, #302b3a); }
 article th { padding-block: .6rem; color: var(--accent-strong); border-bottom-color: light-dark(#c3bad5, #4a435d); }
 article tr:last-child td { border-bottom: 0; }
-article td:first-child { min-width: 8rem; }
+/* The first column names the row: tinted, with a line beside it. */
+article td:first-child { min-width: 8rem; background: light-dark(#e4dfed, #292532); color: light-dark(#3a3847, #dbd9e4); }
+article :is(th, td):first-child { border-inline-end: 1px solid light-dark(#c3bad5, #4a435d); }
 .entries { margin: .85rem 0 1.15rem; border: 1px solid light-dark(#c9c2d8, #3d394a); border-radius: .58rem; background: light-dark(#efedf4, #201e27); }
 .entry { padding: 1.15rem 1.2rem 1.35rem; }
 .entry + .entry { border-top: 1px solid light-dark(#d0cade, #38344a); }
