@@ -32,12 +32,14 @@ TESTS = {
 # state), which PLACEBO_RENDERER_TEST_DEFER_APPLY deliberately switches off.
 LIVE_APPLY = {'test_display_profiles', 'test_direct2d_page'}
 # These tests need Windows HDR on, or in both states. The runner switches it
-# and puts it back; --keep-hdr leaves the display alone.
+# and puts it back; --keep-switches leaves the computer alone.
 HDR_STATES = {
     'test_light_levels': ('off', 'on'), 'test_output_consistency': ('off', 'on'),
     'test_input_consistency': ('off', 'on'), 'test_fp16_present': ('off', 'on'),
     'test_hdr_display_peak': ('on',),
 }
+# The same for RTX Super Resolution in the NVIDIA app; test_filter with --rtx.
+RTX_TESTS = {'test_input_consistency', 'test_rtx_scaling', 'test_rtx_motion'}
 FILTER_FLAGS = (
     'flush-race', 'gpu', 'nv12', 'p016', 'srv', 'interlaced', 'bff', 'weave',
     'eos', 'yadif', 'force-bff', 'motion', 'sharpen', 'measure', 'startup',
@@ -56,51 +58,70 @@ def remove_test_settings(path):
         pass
 
 
-class HdrSwitch:
-    """Tests/hdr_switch.cpp: it restores the display even if this process is killed."""
+class Switches:
+    """Tests/switch_helper.cpp: it puts everything back even if this process is killed."""
 
     def __init__(self):
-        program = ROOT / 'build' / 'bin' / 'hdr_switch.exe'
-        sources = [ROOT / 'Tests' / 'hdr_switch.cpp', ROOT / 'Renderer' / 'WindowsHdrSwitch.h']
+        program = ROOT / 'build' / 'bin' / 'switch_helper.exe'
+        sources = [ROOT / 'Tests' / 'switch_helper.cpp', ROOT / 'Renderer' / 'WindowsHdrSwitch.h']
         if not program.is_file() or program.stat().st_mtime < max(s.stat().st_mtime for s in sources):
-            subprocess.run(['cmd', '/c', str(ROOT / 'Tests' / 'build_hdr_switch.cmd')], check=True,
+            subprocess.run(['cmd', '/c', str(ROOT / 'Tests' / 'build_switch_helper.cmd')], check=True,
                            stdout=subprocess.DEVNULL)
         # Its own group: Ctrl+C here must not stop it before it has restored.
         self.process = subprocess.Popen([str(program)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
                                         creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
-        self.before = self.process.stdout.readline().strip()
+        self.hdr = self.process.stdout.readline().strip()
+        self.restored = []
 
-    def set(self, state):
-        self.process.stdin.write(state + '\n')
+    def ask(self, wish):
+        self.process.stdin.write(wish + '\n')
         self.process.stdin.flush()
-        return self.process.stdout.readline().strip() == 'ok'
+        return self.process.stdout.readline().strip()
+
+    def rtx_on(self):
+        answer = self.ask('rtx on')
+        if answer == 'ok':
+            self.restored.append('RTX Super Resolution is off again.')
+        elif answer == 'failed':
+            print('FAIL RTX Super Resolution could not be switched on.', flush=True)
+        elif answer != 'already on':
+            print('RTX Super Resolution cannot be switched here (NVIDIA app); its cases may be skipped.', flush=True)
+        return answer != 'failed'
 
     def restore(self):
         self.process.stdin.close()
-        restored = self.process.wait(timeout=30) == 0
-        print(f'Windows HDR is {self.before} again.' if restored
-              else f'FAIL Windows HDR could not be set back to {self.before}.', flush=True)
-        return restored
+        code = self.process.wait(timeout=30)
+        for name, bit in (('RTX Super Resolution', 1), ('Windows HDR', 2)):
+            if code & bit:
+                print(f'FAIL {name} could not be put back.', flush=True)
+        if not code:
+            print(*self.restored, sep='\n', flush=True)
+        return code == 0
 
 
-def in_hdr_states(test):
-    """Runs this command once per Windows HDR state the test needs, the current state first."""
-    switch = HdrSwitch()
-    if switch.before not in ('on', 'off'):
-        print('This display has no Windows HDR; its cases are skipped.', flush=True)
-        switch.process.stdin.close()
-        return subprocess.call([sys.executable, *sys.argv, '--keep-hdr'])
+def with_switches(hdr_states, rtx):
+    """Runs this command with what the test needs, once per Windows HDR state, the current one first."""
+    command = [sys.executable, *sys.argv, '--keep-switches']
+    switches = Switches()
     failed = 0
     try:
-        for state in sorted(HDR_STATES[test], key=lambda s: s != switch.before):
-            if not switch.set(state):
+        if rtx:
+            failed |= not switches.rtx_on()
+        if hdr_states and switches.hdr not in ('on', 'off'):
+            print('This display has no Windows HDR; its cases are skipped.', flush=True)
+            hdr_states = ()
+        elif hdr_states:
+            switches.restored.append(f'Windows HDR is {switches.hdr} again.')
+        for state in sorted(hdr_states, key=lambda s: s != switches.hdr) or (None,):
+            if state and switches.ask('hdr ' + state) != 'ok':
                 print(f'FAIL Windows HDR could not be switched {state}.', flush=True)
                 failed = 1
                 continue
-            print(f'=== Windows HDR {state} ===', flush=True)
-            failed |= subprocess.call([sys.executable, *sys.argv, '--keep-hdr'])
+            if state:
+                print(f'=== Windows HDR {state} ===', flush=True)
+            failed |= subprocess.call(command)
     finally:
-        failed |= not switch.restore()
+        failed |= not switches.restore()
     return int(failed)
 
 
@@ -158,14 +179,18 @@ def main():
     parser.add_argument('--slot', type=int, help=argparse.SUPPRESS)
     parser.add_argument('--sanitize', action='store_true',
                         help='use the AddressSanitizer builds in build/asan (Tools/run_sanitized_checks.py)')
-    parser.add_argument('--keep-hdr', action='store_true', help='never switch Windows HDR for a test')
+    parser.add_argument('--keep-switches', action='store_true',
+                        help='never switch Windows HDR or RTX Super Resolution for a test')
     for flag in FILTER_FLAGS:
         parser.add_argument('--' + flag, action='store_true')
     options = parser.parse_args()
     if options.player_matrix:
         return player_matrix(options)
-    if options.test in HDR_STATES and not options.keep_hdr and not options.play and not options.sanitize:
-        return in_hdr_states(options.test)
+    if not options.keep_switches and not options.play and not options.sanitize:
+        hdr_states = ('on',) if options.rtx_hdr else HDR_STATES.get(options.test, ())
+        rtx = options.rtx or options.test in RTX_TESTS
+        if hdr_states or rtx:
+            return with_switches(hdr_states, rtx)
     forwarded = ['--' + flag for flag in FILTER_FLAGS if getattr(options, flag.replace('-', '_'))]
     playing = []
     if options.play:
