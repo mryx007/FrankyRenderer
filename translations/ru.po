@@ -1064,12 +1064,6 @@ msgstr ""
 msgid "Image Upscaler"
 msgstr "Апскейлер изображения"
 
-#. Choice (Scaling > Filters > Image Upscaler)
-#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (lanczos)"
-msgstr "Станд. (lanczos)"
-
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
@@ -1077,6 +1071,12 @@ msgid ""
 msgstr ""
 "Восстанавливает детали изображения при увеличении видео. «Пользовательский» "
 "копирует выбранный фильтр для редактирования."
+
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "Станд. (lanczos)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
@@ -1177,12 +1177,6 @@ msgstr "Очень резкая версия ewa_lanczos с подавление
 msgid "Image Downscaler"
 msgstr "Даунскейлер изображения"
 
-#. Choice (Scaling > Filters > Image Downscaler)
-#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (hermite)"
-msgstr "Станд. (hermite)"
-
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
@@ -1190,6 +1184,12 @@ msgid ""
 msgstr ""
 "Фильтрует изображение при уменьшении видео. «Пользовательский» копирует "
 "выбранный фильтр для редактирования."
+
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "Станд. (hermite)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1292,12 +1292,6 @@ msgstr ""
 msgid "Frame Mixer"
 msgstr "Смешивание кадров"
 
-#. Choice (Scaling > Filters > Frame Mixer)
-#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (oversample)"
-msgstr "Станд. (oversample)"
-
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
 "Temporal filter used by Smooth Motion. It combines frames rather than adding "
@@ -1305,6 +1299,12 @@ msgid ""
 msgstr ""
 "Временной фильтр, используемый «Плавным движением». Он объединяет кадры, а "
 "не добавляет детали."
+
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "Станд. (oversample)"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)

@@ -1067,12 +1067,6 @@ msgstr ""
 msgid "Image Upscaler"
 msgstr "Görüntü Büyütücü"
 
-#. Choice (Scaling > Filters > Image Upscaler)
-#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (lanczos)"
-msgstr "Varsayılan (lanczos)"
-
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
@@ -1080,6 +1074,12 @@ msgid ""
 msgstr ""
 "Videoyu büyütürken görüntü ayrıntılarını yeniden oluşturur. Özel seçeneği, "
 "düzenleme için seçili filtreyi kopyalar."
+
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "Varsayılan (lanczos)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
@@ -1180,12 +1180,6 @@ msgstr "ewa_lanczos'un hâle önlemeli çok keskin sürümü (çok yavaş)"
 msgid "Image Downscaler"
 msgstr "Görüntü Küçültücü"
 
-#. Choice (Scaling > Filters > Image Downscaler)
-#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (hermite)"
-msgstr "Varsayılan (hermite)"
-
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
@@ -1193,6 +1187,12 @@ msgid ""
 msgstr ""
 "Video boyutunu küçültürken görüntüyü filtreler. Özel seçeneği, düzenleme "
 "için seçili filtreyi kopyalar."
+
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "Varsayılan (hermite)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1295,12 +1295,6 @@ msgstr ""
 msgid "Frame Mixer"
 msgstr "Kare Karıştırıcı"
 
-#. Choice (Scaling > Filters > Frame Mixer)
-#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (oversample)"
-msgstr "Varsayılan (oversample)"
-
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
 "Temporal filter used by Smooth Motion. It combines frames rather than adding "
@@ -1308,6 +1302,12 @@ msgid ""
 msgstr ""
 "Akıcı Hareket tarafından kullanılan zamansal filtre. Görüntü ayrıntısı "
 "eklemek yerine kareleri birleştirir."
+
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "Varsayılan (oversample)"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)

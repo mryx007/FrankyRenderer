@@ -987,17 +987,17 @@ msgstr "通过 NVIDIA 驱动请求 AI 升频。需在 NVIDIA 应用中启用超�
 msgid "Image Upscaler"
 msgstr "图像放大器"
 
-#. Choice (Scaling > Filters > Image Upscaler)
-#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (lanczos)"
-msgstr "默认 (lanczos)"
-
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
 "filter for editing."
 msgstr "放大视频时重建图像细节。\"自定义\"将复制所选滤镜以供编辑。"
+
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "默认 (lanczos)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
@@ -1098,17 +1098,17 @@ msgstr "极锐利版 EWA Lanczos，含抗振铃 (极慢)"
 msgid "Image Downscaler"
 msgstr "图像缩小器"
 
-#. Choice (Scaling > Filters > Image Downscaler)
-#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (hermite)"
-msgstr "默认 (hermite)"
-
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
 "for editing."
 msgstr "缩小视频时对图像进行滤波。\"自定义\"将复制所选滤镜以供编辑。"
+
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "默认 (hermite)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1205,17 +1205,17 @@ msgstr "混合视频帧以减少因视频与显示刷新率差异导致的抖动
 msgid "Frame Mixer"
 msgstr "帧混合器"
 
-#. Choice (Scaling > Filters > Frame Mixer)
-#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (oversample)"
-msgstr "默认 (oversample)"
-
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
 "Temporal filter used by Smooth Motion. It combines frames rather than adding "
 "image detail."
 msgstr "平滑运动使用的时域滤波器。它通过融合帧来工作，而非添加图像细节。"
+
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "默认 (oversample)"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)

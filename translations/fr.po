@@ -1070,12 +1070,6 @@ msgstr ""
 msgid "Image Upscaler"
 msgstr "Agrandissement de l'image"
 
-#. Choice (Scaling > Filters > Image Upscaler)
-#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (lanczos)"
-msgstr "Par défaut (lanczos)"
-
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
@@ -1083,6 +1077,12 @@ msgid ""
 msgstr ""
 "Reconstruit les détails de l'image lors de l'agrandissement vidéo. "
 "« Personnalisé » copie le filtre sélectionné pour le modifier."
+
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "Par défaut (lanczos)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
@@ -1186,12 +1186,6 @@ msgstr "Version très nette d'ewa_lanczos, avec anti-ringing (très lent)"
 msgid "Image Downscaler"
 msgstr "Réduction de l'image"
 
-#. Choice (Scaling > Filters > Image Downscaler)
-#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (hermite)"
-msgstr "Par défaut (hermite)"
-
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
@@ -1199,6 +1193,12 @@ msgid ""
 msgstr ""
 "Filtre l'image lors de la réduction de la taille vidéo. « Personnalisé » "
 "copie le filtre sélectionné pour le modifier."
+
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "Par défaut (hermite)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1302,12 +1302,6 @@ msgstr ""
 msgid "Frame Mixer"
 msgstr "Mélangeur d'images"
 
-#. Choice (Scaling > Filters > Frame Mixer)
-#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (oversample)"
-msgstr "Par défaut (oversample)"
-
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
 "Temporal filter used by Smooth Motion. It combines frames rather than adding "
@@ -1315,6 +1309,12 @@ msgid ""
 msgstr ""
 "Filtre temporel utilisé par Mouvement fluide. Il combine des images au lieu "
 "d'ajouter des détails."
+
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "Par défaut (oversample)"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)

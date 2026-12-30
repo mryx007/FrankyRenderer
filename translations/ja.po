@@ -1046,12 +1046,6 @@ msgstr ""
 msgid "Image Upscaler"
 msgstr "画像アップスケーラー"
 
-#. Choice (Scaling > Filters > Image Upscaler)
-#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (lanczos)"
-msgstr "既定（lanczos）"
-
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
@@ -1059,6 +1053,12 @@ msgid ""
 msgstr ""
 "映像を拡大する際に画像のディテールを再構成します。「カスタム」を選択すると、"
 "選択中のフィルターが編集用にコピーされます。"
+
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "既定（lanczos）"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
@@ -1159,12 +1159,6 @@ msgstr "非常にシャープなewa_lanczos（アンチリンギング付き・�
 msgid "Image Downscaler"
 msgstr "画像ダウンスケーラー"
 
-#. Choice (Scaling > Filters > Image Downscaler)
-#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (hermite)"
-msgstr "既定（hermite）"
-
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
@@ -1172,6 +1166,12 @@ msgid ""
 msgstr ""
 "映像を縮小する際に画像をフィルタリングします。「カスタム」を選択すると、選択"
 "中のフィルターが編集用にコピーされます。"
+
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "既定（hermite）"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1274,12 +1274,6 @@ msgstr ""
 msgid "Frame Mixer"
 msgstr "フレームミキサー"
 
-#. Choice (Scaling > Filters > Frame Mixer)
-#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (oversample)"
-msgstr "既定（oversample）"
-
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
 "Temporal filter used by Smooth Motion. It combines frames rather than adding "
@@ -1287,6 +1281,12 @@ msgid ""
 msgstr ""
 "Smooth Motionで使用される時間軸フィルターです。画像のディテールを追加するので"
 "はなく、フレーム同士を合成します。"
+
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "既定（oversample）"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
