@@ -251,6 +251,9 @@ article .article-source { padding-top: 1.1rem; font-size: .85rem; margin-top: 1.
 .card:focus-within, .card:hover { border-color: var(--accent); background: light-dark(#d8d2e5, #2f2b3a); }
 .card .card-title { display: inline-flex; align-items: baseline; gap: .43rem; color: var(--text); font-size: 1.2rem; font-weight: 720; line-height: 1.35; text-decoration: none; }
 .card .card-title:hover { color: var(--accent-strong); text-decoration: underline; }
+/* The whole card opens its page; a link in the text keeps its own target. */
+.card .card-title::before { content: ""; position: absolute; inset: 0; }
+.card p a { position: relative; z-index: 1; }
 .card .card-title::after { content: " →" / ""; color: var(--muted); font-size: .77em; }
 .card p { color: var(--muted); font-size: 1rem; line-height: 1.5; margin: .48rem 0 0; }
 
