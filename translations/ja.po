@@ -1846,8 +1846,8 @@ msgstr "ディスプレイのコントラスト"
 
 #. Setting description (Color > Display > Display Contrast)
 msgid ""
-"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is "
-"tone mapped to SDR. 0 means infinite (OLED)."
+"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is tone "
+"mapped to SDR. 0 means infinite (OLED)."
 msgstr ""
 "ディスプレイの実測コントラスト比です（例: 1000:1の場合は1000）。HDRをSDRへ"
 "トーンマップする際に使用されます。0は無限大（OLED）を意味します。"

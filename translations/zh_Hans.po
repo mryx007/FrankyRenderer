@@ -1739,11 +1739,11 @@ msgstr "显示器对比度"
 
 #. Setting description (Color > Display > Display Contrast)
 msgid ""
-"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is "
-"tone mapped to SDR. 0 means infinite (OLED)."
+"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is tone "
+"mapped to SDR. 0 means infinite (OLED)."
 msgstr ""
-"显示器测得的对比度，例如 1000 表示 1000:1。在 HDR 色调映射到 SDR 时使用。0 "
-"表示无限 (OLED)。"
+"显示器测得的对比度，例如 1000 表示 1000:1。在 HDR 色调映射到 SDR 时使用。0 表"
+"示无限 (OLED)。"
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
