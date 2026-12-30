@@ -42,7 +42,3 @@ Achte bei Helligkeit und Kontrast auf Details in Schwarz und Weiß. Für getrenn
 | <a id="color-adjustment-picture-controls-hue-degrees"></a>**Farbton (Grad)** | Verschiebt Farben entlang des Farbkreises. Schon kleine Änderungen können Hauttöne sichtbar verfärben. |
 | <a id="color-adjustment-picture-controls-temperature-k"></a>**Farbtemperatur (K)** | Niedrigere Werte machen helle und neutrale Flächen wärmer. 6500 K lässt den Weißabgleich unverändert. |
 | ![Farbtemperatur (K): niedriger ist wärmer, höher ist kühler](images/temperature-719x142.webp) | Niedriger ist wärmer, höher ist kühler. 6500 ändert nichts. |
-
----
-
-[← Skalierung](DE-Scaling.md) · [Farbmanagement →](DE-Color-Management.md)

@@ -121,7 +121,3 @@ The pictures show an evening sky with only 4 bits, strongly enlarged, with **Off
 | ![Evening sky: Off and Sierra 3](images/dither-sierra-3-719x174.webp) | |
 
 **Quick test:** Pause on a dark sky or a fade to black. Move close to the screen and switch between Blue Noise and Floyd-Steinberg. From the normal viewing distance most people see no difference.
-
----
-
-[← General](General.md) · [Black Bars / Zoom →](Black-Bars-and-Zoom.md)

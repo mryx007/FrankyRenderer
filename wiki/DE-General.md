@@ -129,7 +129,3 @@ Das Schachbrett sieht man nur hinter durchsichtigen Stellen, zum Beispiel bei ru
 - **Sprache** Automatisch folgt der Windows-Anzeigesprache. Die verfügbaren Sprachen hängen vom Build ab.
 - **Letzte Seite merken** Mit **Ein** öffnet das Menü die letzte Seite, Registerkarte und Scrollposition. Mit **Aus** öffnet es die Startansicht.
 - **Sidebar anzeigen** Zeigt die Seitensymbole links. Bei **Aus** wählst du Seiten über das Seitenmenü im Titel.
-
----
-
-[← Startseite](DE-Home.md) · [Verarbeitung →](DE-Processing.md)

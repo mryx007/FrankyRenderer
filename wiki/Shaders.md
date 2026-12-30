@@ -591,7 +591,3 @@ Switch shaders on and off in the list. **All Off** helps you compare. **Reset Sh
 Place mpv-compatible **.glsl** or **.hook** files in **shaders\Custom** beside FrankyRenderer.ax. Unpack packs with an **input.conf** completely and keep their folder structure. The renderer shows the available parameters. The shader must support the current video and processing stage.
 
 Bundled shaders are in **shaders\PlayKit**. Delete a file there and it leaves the list. A package update can bring it back.
-
----
-
-[← HDR & Color Mapping](HDR-and-Color-Mapping.md) · [Profiles →](Profiles.md)

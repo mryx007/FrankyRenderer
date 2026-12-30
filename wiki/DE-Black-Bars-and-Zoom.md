@@ -73,7 +73,3 @@ So viel vom Bild fehlt, wenn es einen 16:9-Bildschirm ausfüllt. Bei 1,85:1 merk
 Die Erkennung misst die Balken im Video am Anfang und kann den Ausschnitt in den ersten 30 Sekunden noch korrigieren. Danach öffnet er sich nur noch, wenn mehr Bild erscheint. So lösen dunkle Szenen keine Sprünge aus. Mit **Wechselnden schwarzen Balken folgen** schneidet sie auch neu zu, wenn die Balken zurückkommen.
 
 Bei einem Breitbildfilm auf 16:9 behält **Einpassen** das ganze Bild. **Ausfüllen** kann links und rechts etwas abschneiden. Der Untertitelschutz kann erkannten Text am Bildschirmrand wieder einblenden. Separate Untertitelspuren laufen über den Player.
-
----
-
-[← Verarbeitung](DE-Processing.md) · [Skalierung →](DE-Scaling.md)

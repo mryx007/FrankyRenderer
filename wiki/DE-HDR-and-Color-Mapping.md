@@ -325,7 +325,3 @@ Belichtung jeweils nur in einem Bereich geändert. Tiefen (Shadows) ändern Hüg
 ![Welche Helligkeit zu welchem Regler gehört: Tiefen (Shadows), Mitteltöne (Midtones), Lichter (Highlights)](images/tone-ranges-719x250.webp)
 
 Welche Helligkeit zu welchem Regler gehört: Tiefen (Shadows), Mitteltöne (Midtones), Lichter (Highlights). Die Bereiche gehen ineinander über.
-
----
-
-[← Farbmanagement](DE-Color-Management.md) · [Shader →](DE-Shaders.md)

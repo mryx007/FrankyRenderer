@@ -325,7 +325,3 @@ Exposure changed in one range at a time. Shadows change the hill and the water, 
 ![Which brightness belongs to which control](images/tone-ranges-719x250.webp)
 
 Which brightness belongs to which control. The ranges blend into each other.
-
----
-
-[← Color Management](Color-Management.md) · [Shaders →](Shaders.md)

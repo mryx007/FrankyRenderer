@@ -358,7 +358,3 @@
 | <a id="scaling-custom-image-upscaler-window-parameter-1"></a><a id="scaling-custom-image-downscaler-window-parameter-1"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a><a id="scaling-custom-frame-mixer-window-parameter-1"></a>**窗函数参数 1** | 窗函数的第一个可调参数。含义取决于窗函数，例如外侧权重衰减的快慢。 |
 | <a id="scaling-custom-image-upscaler-window-parameter-2"></a><a id="scaling-custom-image-downscaler-window-parameter-2"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-2"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-2"></a><a id="scaling-custom-frame-mixer-window-parameter-2"></a>**窗函数参数 2** | 窗函数的第二个可调参数（如果有）。与两个核函数参数无关。 |
 | <a id="scaling-custom-image-upscaler-polar-ewa"></a><a id="scaling-custom-image-downscaler-polar-ewa"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a><a id="scaling-custom-frame-mixer-polar-ewa"></a>**极坐标 (EWA)** | **开启**时，同时在两个方向上对附近像素加权 (EWA)。**关闭**时，水平和垂直方向分别滤波。**继承起始滤镜**使用预设的方式。对**帧混合器**不可用，因为它在时间上混合帧。 |
-
----
-
-[← 黑边与缩放](ZH-Black-Bars-and-Zoom.md) · [色彩调整 →](ZH-Color-Adjustment.md)

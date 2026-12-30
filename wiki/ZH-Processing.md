@@ -121,7 +121,3 @@
 | ![傍晚天空：Off 与 Sierra 3](images/dither-sierra-3-719x174.webp) | |
 
 **快速测试：** 在暗色天空或淡出到黑的画面处暂停。靠近屏幕，在蓝噪声和 Floyd-Steinberg 之间切换。在正常观看距离下，大多数人看不出区别。
-
----
-
-[← 常规](ZH-General.md) · [黑边与缩放 →](ZH-Black-Bars-and-Zoom.md)

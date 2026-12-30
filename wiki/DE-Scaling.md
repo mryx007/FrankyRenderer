@@ -358,7 +358,3 @@ Oben auf der Menüseite wählst du bei **Anwendungsbereich des benutzerdefiniert
 | <a id="scaling-custom-image-upscaler-window-parameter-1"></a><a id="scaling-custom-image-downscaler-window-parameter-1"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a><a id="scaling-custom-frame-mixer-window-parameter-1"></a>**Fensterparameter 1** | Erster Parameter der Fensterfunktion, falls sie einen hat. |
 | <a id="scaling-custom-image-upscaler-window-parameter-2"></a><a id="scaling-custom-image-downscaler-window-parameter-2"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-2"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-2"></a><a id="scaling-custom-frame-mixer-window-parameter-2"></a>**Fensterparameter 2** | Zweiter Parameter der Fensterfunktion, falls sie einen hat. |
 | <a id="scaling-custom-image-upscaler-polar-ewa"></a><a id="scaling-custom-image-downscaler-polar-ewa"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a><a id="scaling-custom-frame-mixer-polar-ewa"></a>**Polar (EWA)** | **Ein** gewichtet Nachbarpixel in beiden Richtungen gemeinsam (EWA). **Aus** filtert waagerecht und senkrecht getrennt. **Ausgangsfilter übernehmen** folgt der Vorlage. Beim **Bildmischer** ausgegraut, denn er mischt Bilder über die Zeit. |
-
----
-
-[← Schwarze Balken / Zoom](DE-Black-Bars-and-Zoom.md) · [Farbanpassung →](DE-Color-Adjustment.md)

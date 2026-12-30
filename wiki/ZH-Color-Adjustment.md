@@ -42,7 +42,3 @@
 | <a id="color-adjustment-picture-controls-hue-degrees"></a>**色相 (度)** | 旋转颜色的色相。0 保留原始颜色。 |
 | <a id="color-adjustment-picture-controls-temperature-k"></a>**色温 (K)** | 调整白平衡。6500 K 保留原始画面，数值越低，画面越暖。 |
 | ![色温 (K) ：数值越低越暖，越高越冷](images/temperature-719x142.webp) | 数值越低越暖，越高越冷。6500 不改变画面。 |
-
----
-
-[← 图像缩放](ZH-Scaling.md) · [色彩管理 →](ZH-Color-Management.md)

@@ -129,7 +129,3 @@ The checkerboard shows only behind transparent parts, for example with rounded c
 - **Language** Auto follows Windows. Available languages depend on the build.
 - **Remember Last Page** With **On**, the menu reopens at the last page, tab and scroll position. With **Off**, it opens the start view.
 - **Show Sidebar** Shows the page icons on the left. With **Off**, choose pages from the page menu in the title.
-
----
-
-[← Home](Home.md) · [Processing →](Processing.md)

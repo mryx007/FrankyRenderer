@@ -83,7 +83,3 @@ Diese LUT gilt, wenn FrankyRenderer HDR ausgibt, zum Beispiel zum Kalibrieren ei
 | --- | --- |
 | <a id="color-management-hdr-3d-lut-hdr-lut-file"></a>**HDR-LUT-Datei** | Wählt eine 3D-LUT im Format .cube für die HDR-Ausgabe. Sie muss für ein PQ-BT.2020-Signal gemacht sein; eine LUT für SDR passt hier nicht. |
 | <a id="color-management-hdr-3d-lut-enable-hdr-3d-lut"></a>**HDR-3D-LUT aktivieren** | Für Windows-HDR-Ausgabe. **Ein** wendet die HDR-LUT auf das fertige PQ-BT.2020-Signal an. SDR-Ausgabe ändert sie nicht, dafür ist die [3D-LUT](#color-management-3d-lut) oben zuständig. |
-
----
-
-[← Farbanpassung](DE-Color-Adjustment.md) · [HDR und Farbzuordnung →](DE-HDR-and-Color-Mapping.md)

@@ -83,7 +83,3 @@ FrankyRenderer 输出 HDR 时使用此 LUT，例如用于校准 HDR 显示器。
 | --- | --- |
 | <a id="color-management-hdr-3d-lut-hdr-lut-file"></a>**HDR LUT 文件** | 为 HDR 输出选择 .cube 格式的 3D LUT。该 LUT 必须针对 PQ BT.2020 信号制作；用于 SDR 的 LUT 在这里不适用。 |
 | <a id="color-management-hdr-3d-lut-enable-hdr-3d-lut"></a>**启用 HDR 3D LUT** | 用于 Windows HDR 输出。**开启**时将 HDR LUT 应用于最终的 PQ BT.2020 信号。它不影响 SDR 输出，SDR 请使用上方的 [3D LUT](#color-management-3d-lut)。 |
-
----
-
-[← 色彩调整](ZH-Color-Adjustment.md) · [HDR 与色彩映射 →](ZH-HDR-and-Color-Mapping.md)

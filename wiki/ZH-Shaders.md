@@ -591,7 +591,3 @@
 将兼容 mpv 的 **.glsl** 或 **.hook** 文件放入 FrankyRenderer.ax 旁边的 **shaders\Custom** 文件夹。带有 **input.conf** 的着色器包请完整解压，并保留文件夹结构。渲染器会显示可用的参数。着色器必须支持当前视频和处理阶段。
 
 内置着色器位于 **shaders\PlayKit**。从中删除的文件也会从列表中消失。更新安装包可能会恢复它们。
-
----
-
-[← HDR 与色彩映射](ZH-HDR-and-Color-Mapping.md) · [配置文件 →](ZH-Profiles.md)

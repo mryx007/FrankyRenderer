@@ -591,7 +591,3 @@ Schalte Shader direkt in der Liste ein und aus. **Alle aus** hilft beim Vergleic
 Lege mpv-kompatible **.glsl**- oder **.hook**-Dateien in **shaders\Custom** neben FrankyRenderer.ax ab. Pakete mit einer **input.conf** können eigene Einträge je Modus mitbringen. Entpacke sie komplett und behalte den Verzeichnisaufbau bei. Der Renderer zeigt die erkannten Parameter. Der Shader muss zum Video und zur Verarbeitungsstufe passen.
 
 Die mitgelieferten PlayKit-Shader stehen in **shaders\PlayKit**. Löschst du dort einen, verschwindet er aus der Liste. Ein Update kann ihn zurückbringen.
-
----
-
-[← HDR und Farbzuordnung](DE-HDR-and-Color-Mapping.md) · [Profile →](DE-Profiles.md)

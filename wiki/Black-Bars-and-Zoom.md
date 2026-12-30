@@ -73,7 +73,3 @@ How much of the picture is cut off when it fills a 16:9 screen. At 1.85:1 you ha
 Detection measures the bars inside the video at the start and can correct the crop during the first 30 seconds. After that the crop only opens when more picture appears. Dark scenes therefore cause no jumps. With **Follow Changing Black Bars** it also crops again when bars return.
 
 With a widescreen film on a 16:9 screen, **Fit** keeps the whole picture. **Fill** can crop the sides. Subtitle protection can restore detected text at the edge of the screen. The player handles separate subtitle tracks.
-
----
-
-[← Processing](Processing.md) · [Scaling →](Scaling.md)

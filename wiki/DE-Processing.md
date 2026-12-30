@@ -121,7 +121,3 @@ Die Bilder zeigen einen Abendhimmel mit nur 4 Bit, stark vergrößert, links imm
 | ![Abendhimmel: Off und Sierra 3](images/dither-sierra-3-719x174.webp) | |
 
 **Schnelltest:** Halte bei einem dunklen Himmel oder einer Abblende an. Geh nah an den Bildschirm und wechsle zwischen blauem Rauschen und Floyd-Steinberg. Aus normalem Abstand sehen die meisten keinen Unterschied.
-
----
-
-[← Allgemein](DE-General.md) · [Schwarze Balken / Zoom →](DE-Black-Bars-and-Zoom.md)

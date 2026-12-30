@@ -42,7 +42,3 @@ Watch for lost detail in black and white when adjusting brightness and contrast.
 | <a id="color-adjustment-picture-controls-hue-degrees"></a>**Hue (degrees)** | Rotates the hue of all colors. 0 keeps the original colors. |
 | <a id="color-adjustment-picture-controls-temperature-k"></a>**Temperature (K)** | Shifts the white balance. 6500 K keeps the original picture, lower values look warmer. |
 | ![Temperature (K): lower is warmer, higher is cooler](images/temperature-719x142.webp) | Lower is warmer, higher is cooler. 6500 changes nothing. |
-
----
-
-[← Scaling](Scaling.md) · [Color Management →](Color-Management.md)

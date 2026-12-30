@@ -219,7 +219,17 @@ article :is(th, td):first-child { border-inline-end: 1px solid light-dark(#c3bad
 .entry .entry-caption { margin-top: .4rem; color: var(--muted); font-size: .94rem; }
 .entry img { display: block; width: 100%; margin-top: .8rem; border-radius: .3rem; }
 article .settings-table :is(th, td):first-child { width: 33%; }
-article .article-source { padding-top: 1.1rem; font-size: .85rem; margin-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); }
+/* Previous and next page: the whole field is the link. */
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 2.2rem; }
+.pager a { display: grid; align-content: start; gap: .12rem; padding: .8rem 1rem; border: 1px solid light-dark(#c9c2d8, #3d394a); border-radius: .58rem; background: light-dark(#efedf4, #201e27); color: var(--accent-strong); font-size: 1.05rem; font-weight: 690; line-height: 1.4; text-decoration: none; -webkit-text-stroke: 0; }
+.pager a:is(:hover, :focus-visible) { border-color: var(--accent); background: light-dark(#d8d2e5, #2f2b3a); }
+.pager small { color: var(--muted); font-size: .8rem; font-weight: 400; }
+.pager .next { grid-column: 2; text-align: end; }
+.pager .previous span::before { content: "← " / ""; }
+.pager .next span::after { content: " →" / ""; }
+article .article-source { margin-top: 1rem; font-size: .83rem; text-align: center; }
+.article-source a { color: var(--muted); text-decoration: none; }
+.article-source a:hover { color: var(--accent-strong); text-decoration: underline; }
 .loading { color: var(--muted); }
 
 .hero {

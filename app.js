@@ -10,7 +10,7 @@ const translations = {
     loading: 'Wiki wird geladen …', noMatches: 'Keine Treffer gefunden.',
     loadError: 'Das Wiki konnte nicht geladen werden.', pageError: 'Dieses Kapitel konnte nicht geladen werden.',
     missing: 'Dieses Kapitel gibt es nicht.', incomplete: 'Einige Wiki-Seiten konnten nicht geladen werden.',
-    retry: 'Erneut laden', more: 'Mehr Treffer anzeigen', source: 'Quellseite auf GitHub',
+    retry: 'Erneut laden', more: 'Mehr Treffer anzeigen', source: 'Quellseite auf GitHub', previous: 'Zurück', next: 'Weiter',
     intro: 'Die Anleitung für Bildqualität, HDR, Skalierung und Wiedergabe.',
     menuGuide: 'Menü bedienen', filterGuide: 'Filter auswählen',
     groupNames: ['Einstieg', 'Bild und Wiedergabe', 'Einrichtung und Hilfe'],
@@ -24,7 +24,7 @@ const translations = {
     loading: 'Loading the wiki…', noMatches: 'No results found.',
     loadError: 'Could not load the wiki.', pageError: 'Could not load this chapter.',
     missing: 'This chapter does not exist.', incomplete: 'Some wiki pages could not be loaded.',
-    retry: 'Try again', more: 'Show more results', source: 'Source page on GitHub',
+    retry: 'Try again', more: 'Show more results', source: 'Source page on GitHub', previous: 'Previous', next: 'Next',
     intro: 'The guide to picture quality, HDR, scaling and playback.',
     menuGuide: 'Using the menu', filterGuide: 'Choosing a filter',
     groupNames: ['Getting started', 'Picture and playback', 'Setup and help'],
@@ -38,7 +38,7 @@ const translations = {
     loading: '正在加载 Wiki…', noMatches: '没有找到结果。',
     loadError: '无法加载 Wiki。', pageError: '无法加载此章节。',
     missing: '此章节不存在。', incomplete: '部分 Wiki 页面无法加载。',
-    retry: '重试', more: '显示更多结果', source: 'GitHub 上的源页面',
+    retry: '重试', more: '显示更多结果', source: 'GitHub 上的源页面', previous: '上一页', next: '下一页',
     intro: '关于画质、HDR、缩放和播放的指南。',
     menuGuide: '使用菜单', filterGuide: '选择滤镜',
     groupNames: ['入门', '画面与播放', '设置与帮助'],
@@ -52,7 +52,7 @@ const translations = {
     loading: 'Вики загружается…', noMatches: 'Ничего не найдено.',
     loadError: 'Не удалось загрузить вики.', pageError: 'Не удалось загрузить этот раздел.',
     missing: 'Такого раздела нет.', incomplete: 'Некоторые страницы вики не загрузились.',
-    retry: 'Повторить', more: 'Показать ещё', source: 'Исходная страница на GitHub',
+    retry: 'Повторить', more: 'Показать ещё', source: 'Исходная страница на GitHub', previous: 'Назад', next: 'Далее',
     intro: 'Руководство по качеству изображения, HDR, масштабированию и воспроизведению.',
     menuGuide: 'Работа с меню', filterGuide: 'Выбор фильтра',
     groupNames: ['Начало работы', 'Изображение и воспроизведение', 'Настройка и помощь'],
@@ -257,6 +257,25 @@ function pictureList(table) {
   return list;
 }
 
+// The pages before and after this one, in the order of the chapter list.
+function buildPager(page) {
+  const locale = translations[page.language];
+  const order = groups.flat();
+  const at = order.indexOf(chapterId(page.id));
+  const pager = element('nav', '', 'pager');
+  pager.setAttribute('aria-label', locale.chapters);
+  if (at < 0) return pager;
+  for (const [step, name] of [[-1, 'previous'], [1, 'next']]) {
+    const target = pages.get(prefixes[page.language] + order[at + step]);
+    if (!target) continue;
+    const link = routeLink('', target.id);
+    link.className = name;
+    link.append(element('small', locale[name]), element('span', target.title));
+    pager.append(link);
+  }
+  return pager;
+}
+
 function renderChapter(page, source) {
   const doc = document.createElement('template');
   doc.innerHTML = renderMarkdown(source);
@@ -288,7 +307,7 @@ function renderChapter(page, source) {
   sourceLink.href = `https://github.com/mryx007/FrankyRenderer/blob/gh-pages/wiki/${page.id}.md`;
   const footer = element('p', '', 'article-source');
   footer.append(sourceLink);
-  article.replaceChildren(doc.content, footer);
+  article.replaceChildren(doc.content, ...home ? [] : [buildPager(page)], footer);
   layout.classList.toggle('home', home);
   breadcrumb.hidden = home;
   breadcrumb.replaceChildren(routeLink(translations[page.language].home, prefixes[page.language] + 'Home'), document.createTextNode(' / ' + page.title));

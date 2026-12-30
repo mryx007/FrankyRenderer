@@ -325,7 +325,3 @@
 ![各亮度分别属于哪个调节项：阴影（Shadows）、中间调（Midtones）、高光（Highlights）](images/tone-ranges-719x250.webp)
 
 各亮度分别属于哪个调节项：阴影（Shadows）、中间调（Midtones）、高光（Highlights）。各范围平滑过渡。
-
----
-
-[← 色彩管理](ZH-Color-Management.md) · [着色器 →](ZH-Shaders.md)
