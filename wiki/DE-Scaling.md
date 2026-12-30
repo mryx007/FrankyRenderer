@@ -115,7 +115,7 @@ Die Bilder zeigen Äste und Schrift in doppelter Größe, rechts steht der jewei
 
 **Nimm mitchell.** Willst du es schärfer, nimm **lanczos**.
 
-Die Bilder zeigen Äste und Schrift, verkleinert aus 4K. Rechts steht der jeweilige Filter.
+Die Bilder zeigen Äste und Schrift, verkleinert aus 4K. Rechts steht der jeweilige Filter. Ohne zusätzliches Anti-Ringing.
 
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |

@@ -115,7 +115,7 @@ The pictures show branches and lettering at double size, with the described filt
 
 **Use mitchell.** If you want it sharper, use **lanczos**.
 
-The pictures show branches and lettering, scaled down from 4K. The described filter is on the right.
+The pictures show branches and lettering, scaled down from 4K. The described filter is on the right. No Anti-Ringing was added.
 
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
