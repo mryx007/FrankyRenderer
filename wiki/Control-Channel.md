@@ -350,7 +350,7 @@ A change shows at once. It goes where the menu saves it too: into the video's pr
 Scaling.upscaler.filter="ewa_lanczos"
 label=Image Upscaler
 type=choice
-option="auto"<TAB>auto
+option="auto"<TAB>Default (lanczos)
 option="ewa_lanczos"<TAB>ewa_lanczos
 ```
 

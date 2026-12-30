@@ -84,7 +84,7 @@ The pictures show branches and lettering at double size, with the described filt
 | ![ewa_lanczossharp compared](images/up-ewa-lanczossharp-719x174.webp) | | | |
 | **ewa_lanczos4sharpest** | Small lettering and fine hair are as crisp as possible. Dark branches against a bright sky can get a thin bright outline. Has Anti-Ringing 0.8 built in. | A very good 1080p source on a big 4K TV, when you sit close and have a fast graphics card | very high |
 | ![ewa_lanczos4sharpest compared](images/up-ewa-lanczos4sharpest-719x174.webp) | | | |
-| **lanczos** (this is **auto**) | About as clear as ewa_lanczos. Slanted lines look slightly rougher, and white lettering can get a faint shadow around it. | A 1080p movie on a laptop or an older graphics card, when ewa_lanczos makes playback stutter | medium |
+| **lanczos** (this is **Default**) | About as clear as ewa_lanczos. Slanted lines look slightly rougher, and white lettering can get a faint shadow around it. | A 1080p movie on a laptop or an older graphics card, when ewa_lanczos makes playback stutter | medium |
 | ![lanczos compared](images/up-lanczos-719x174.webp) | | | |
 | **spline36** | You need to pause and look closely to see a difference from lanczos, for example in hair or grass. | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
 | ![spline36 compared](images/up-spline36-719x174.webp) | | | |
@@ -131,7 +131,7 @@ The pictures show branches and lettering, scaled down from 4K. The described fil
 | ![spline64 compared](images/down-spline64-719x174.webp) | | | |
 | **lanczos4** | You will hardly see a difference from lanczos without pausing. | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
 | ![lanczos4 compared](images/down-lanczos4-719x174.webp) | | | |
-| **hermite** (this is **auto**) | Very similar to mitchell: calm, with no bright outlines around lettering. | A 4K movie on a laptop. You do not have to set anything, auto already uses it | low |
+| **hermite** (this is **Default**) | Very similar to mitchell: calm, with no bright outlines around lettering. | A 4K movie on a laptop. You do not have to set anything, it is already the default | low |
 | ![hermite compared](images/down-hermite-719x174.webp) | | | |
 | **bicubic** | Fine hair and small lettering blur, but hardly anything shimmers. **bicubic** is the softer of the two. A bicubic with B = 1, C = 0. | A 4K video in a small window while you work, or a weak laptop | low |
 | ![bicubic compared](images/down-bicubic-719x174.webp) | | | |
@@ -192,7 +192,7 @@ The pictures show red lettering, with the described filter on the right. The nor
 | ![lanczos compared](images/plane-lanczos-719x200.webp) | | | |
 | **bilinear** | Red lettering on black looks slightly washed out at the edge. Faces look the same. | A laptop, or when playback stutters | very low |
 | ![bilinear compared](images/plane-bilinear-719x200.webp) | | | |
-| **auto (as Upscaler)** | Whatever you chose under Upscaling also applies to color | Everyone who only wants to set one filter |  |
+| **Default (as Upscaler)** | Whatever you chose under Upscaling also applies to color | Everyone who only wants to set one filter |  |
 
 If Ctrl+J shows **skipped (done by shader)** for **Chroma**, a shader does this job. The filter then has no effect.
 
@@ -202,7 +202,7 @@ If Ctrl+J shows **skipped (done by shader)** for **Chroma**, a shader does this 
 
 **Setting:** Plane Downscaler (Chroma / Alpha). It only works when color has to be made smaller.
 
-**Leave it on auto.** Ordinary movies almost never need it.
+**Leave it on Default (as Downscaler).** Ordinary movies almost never need it.
 
 <a id="scaling-filters-global-anti-ringing"></a>
 
@@ -248,7 +248,7 @@ A car drives to the right, each box is one refresh. **none** never blends, **ove
 
 | Filter | What you see | Take it, for example, for |
 | --- | --- | --- |
-| **oversample** (recommended, this is **auto**) | A slow pan runs more evenly, and faces stay sharp. Now and then a moving edge looks double for a moment | A 24 fps movie on a 60 Hz TV |
+| **oversample** (recommended, this is **Default**) | A slow pan runs more evenly, and faces stay sharp. Now and then a moving edge looks double for a moment | A 24 fps movie on a 60 Hz TV |
 | **hermite**, **linear** | The pan runs more smoothly, but a hand waving quickly can appear twice | A calm nature film with long pans |
 | **cubic**, **mitchell_clamp** | Motion looks very soft and flowing, and moving faces lose sharpness | Slow landscape shots. Not for action movies |
 | **none** | Every picture stays sharp, nothing looks double. Long pans judder slightly | An action movie or sports, when double edges bother you |
@@ -291,7 +291,7 @@ You do not need this for normal viewing.
 
 ### Kernel and window choices (custom filters)
 
-**Keep auto** unless you build your own filter. Auto keeps the kernel and window of the starting filter.
+**Keep Default (Starting Filter)** unless you build your own filter. It keeps the kernel and window of the starting filter.
 
 **Kernel**
 
@@ -344,7 +344,7 @@ At the top of the menu page, **Custom Filter Role** chooses what your filter is 
 | --- | --- |
 | <a id="scaling-custom-image-upscaler-enable-custom-settings"></a><a id="scaling-custom-image-downscaler-enable-custom-settings"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a><a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the starting filter. **Off** uses it unchanged. |
 | <a id="scaling-custom-image-upscaler-starting-filter"></a><a id="scaling-custom-image-downscaler-starting-filter"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a><a id="scaling-custom-frame-mixer-starting-filter"></a>**Starting Filter** | The preset your filter is based on. Its values apply until you change them. It is not an extra filter pass. For the **Frame Mixer** it is a preset for blending frames. |
-| <a id="scaling-custom-image-upscaler-kernel"></a><a id="scaling-custom-image-downscaler-kernel"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a><a id="scaling-custom-frame-mixer-kernel"></a>**Kernel** | The function that weights the samples. Auto uses the one from the starting filter. See [Kernel and window choices](#kernel-window-choices). |
+| <a id="scaling-custom-image-upscaler-kernel"></a><a id="scaling-custom-image-downscaler-kernel"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a><a id="scaling-custom-frame-mixer-kernel"></a>**Kernel** | The function that weights the samples. Default (Starting Filter) uses the one from the starting filter. See [Kernel and window choices](#kernel-window-choices). |
 | <a id="scaling-custom-image-upscaler-window"></a><a id="scaling-custom-image-downscaler-window"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a><a id="scaling-custom-frame-mixer-window"></a>**Window** | Fades out the outer samples of the kernel, which changes sharpness and ringing. See [Kernel and window choices](#kernel-window-choices). |
 | <a id="scaling-custom-image-upscaler-radius"></a><a id="scaling-custom-image-downscaler-radius"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a><a id="scaling-custom-frame-mixer-radius"></a>**Radius** | How far from the target position samples count, for resizable kernels. Larger can change the detail, costs more and can increase ringing. |
 | ![Radius 2, 3 and 8 with the kernel sinc: the larger it is, the more outlines appear around edges](images/custom-radius-719x174.webp) | **Radius** 2, 3 and 8 with the kernel sinc: the larger it is, the more outlines appear around edges. |

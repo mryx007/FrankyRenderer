@@ -350,7 +350,7 @@ Eine Änderung ist sofort sichtbar. Sie landet dort, wo auch das Menü sie speic
 Scaling.upscaler.filter="ewa_lanczos"
 label=Image Upscaler
 type=choice
-option="auto"<TAB>auto
+option="auto"<TAB>Default (lanczos)
 option="ewa_lanczos"<TAB>ewa_lanczos
 ```
 

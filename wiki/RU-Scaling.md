@@ -84,7 +84,7 @@
 | ![Сравнение: ewa_lanczossharp](images/up-ewa-lanczossharp-719x174.webp) | | | |
 | **ewa_lanczos4sharpest** | Мелкие надписи и тонкие волосы предельно чёткие. Тёмные ветки на фоне яркого неба могут получить тонкую светлую кайму. Подавление ореолов 0.8 уже встроено. | Очень хорошее видео 1080p на большом телевизоре 4K, если вы сидите близко и видеокарта мощная | очень высокая |
 | ![Сравнение: ewa_lanczos4sharpest](images/up-ewa-lanczos4sharpest-719x174.webp) | | | |
-| **lanczos** (это и есть **auto**) | Примерно так же чётко, как с ewa_lanczos. Наклонные линии чуть грубее, у белых букв возможна лёгкая тень. | Фильм 1080p на ноутбуке или старой видеокарте, если с ewa_lanczos видео дёргается | средняя |
+| **lanczos** (это и есть **Станд.**) | Примерно так же чётко, как с ewa_lanczos. Наклонные линии чуть грубее, у белых букв возможна лёгкая тень. | Фильм 1080p на ноутбуке или старой видеокарте, если с ewa_lanczos видео дёргается | средняя |
 | ![Сравнение: lanczos](images/up-lanczos-719x174.webp) | | | |
 | **spline36** | Отличие от lanczos видно, только если поставить паузу и присмотреться, например к волосам или траве. | Проба: вдруг понравится больше, чем lanczos. Иначе пропустите | средняя |
 | ![Сравнение: spline36](images/up-spline36-719x174.webp) | | | |
@@ -131,7 +131,7 @@
 | ![Сравнение: spline64](images/down-spline64-719x174.webp) | | | |
 | **lanczos4** | Без паузы отличие от lanczos почти не видно. | Проба: вдруг понравится больше, чем lanczos. Иначе пропустите | средняя |
 | ![Сравнение: lanczos4](images/down-lanczos4-719x174.webp) | | | |
-| **hermite** (это и есть **auto**) | Очень похоже на mitchell: спокойно, без светлой каймы вокруг букв. | Фильм 4K на ноутбуке. Ничего настраивать не нужно, auto уже использует его | низкая |
+| **hermite** (это и есть **Станд.**) | Очень похоже на mitchell: спокойно, без светлой каймы вокруг букв. | Фильм 4K на ноутбуке. Ничего настраивать не нужно, он уже стоит по умолчанию | низкая |
 | ![Сравнение: hermite](images/down-hermite-719x174.webp) | | | |
 | **bicubic** | Тонкие волосы и мелкие надписи размыты, зато почти ничего не мерцает. **bicubic** мягче из этих двух. Это бикубический фильтр с B = 1, C = 0. | Видео 4K в маленьком окне во время работы или слабый ноутбук | низкая |
 | ![Сравнение: bicubic](images/down-bicubic-719x174.webp) | | | |
@@ -192,7 +192,7 @@
 | ![Сравнение: lanczos](images/plane-lanczos-719x200.webp) | | | |
 | **bilinear** | Красные буквы на чёрном слегка размыты по краю. Лица выглядят так же. | Ноутбук или случаи, когда видео дёргается | очень низкая |
 | ![Сравнение: bilinear](images/plane-bilinear-719x200.webp) | | | |
-| **auto (как апскейлер)** | Фильтр, выбранный для увеличения, действует и для цвета | Те, кто хочет настроить только один фильтр |  |
+| **Станд. (как апскейлер)** | Фильтр, выбранный для увеличения, действует и для цвета | Те, кто хочет настроить только один фильтр |  |
 
 Если Ctrl+J в строке **Chroma** показывает **skipped (done by shader)**, эту работу делает шейдер. Фильтр тогда не действует.
 
@@ -202,7 +202,7 @@
 
 **Настройка:** Даунскейлер плоскостей (цветность / альфа). Работает, только когда цвет нужно уменьшить.
 
-**Оставьте auto.** Обычным фильмам он почти никогда не нужен.
+**Оставьте «Станд. (как даунскейлер)».** Обычным фильмам он почти никогда не нужен.
 
 <a id="scaling-filters-global-anti-ringing"></a>
 
@@ -248,7 +248,7 @@
 
 | Фильтр | Что вы увидите | Например, подходит для |
 | --- | --- | --- |
-| **oversample** (рекомендуется, это и есть **auto**) | Медленное движение камеры ровнее, лица остаются резкими. Иногда движущийся край на миг двоится | Фильм 24 кадр/с на телевизоре 60 Гц |
+| **oversample** (рекомендуется, это и есть **Станд.**) | Медленное движение камеры ровнее, лица остаются резкими. Иногда движущийся край на миг двоится | Фильм 24 кадр/с на телевизоре 60 Гц |
 | **hermite**, **linear** | Камера движется плавнее, но быстро машущая рука может двоиться | Спокойный фильм о природе с долгими панорамами |
 | **cubic**, **mitchell_clamp** | Движение очень мягкое и текучее, движущиеся лица теряют резкость | Медленные пейзажные съёмки. Не для боевиков |
 | **none** | Каждый кадр резкий, ничего не двоится. Долгие панорамы слегка дёргаются | Боевик или спорт, если мешают двойные края |
@@ -291,7 +291,7 @@
 
 ### Выбор ядра и окна (пользовательские фильтры)
 
-**Оставьте auto**, если не собираете свой фильтр. Auto сохраняет ядро и окно исходного фильтра.
+**Оставьте «Станд. (исходный фильтр)»**, если не собираете свой фильтр. Он сохраняет ядро и окно исходного фильтра.
 
 **Ядро**
 
@@ -344,7 +344,7 @@
 | --- | --- |
 | <a id="scaling-custom-image-upscaler-enable-custom-settings"></a><a id="scaling-custom-image-downscaler-enable-custom-settings"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a><a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Включить пользовательские настройки** | **Вкл.** позволяет изменить исходный фильтр. **Выкл.** использует его без изменений. |
 | <a id="scaling-custom-image-upscaler-starting-filter"></a><a id="scaling-custom-image-downscaler-starting-filter"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a><a id="scaling-custom-frame-mixer-starting-filter"></a>**Исходный фильтр** | Пресет, на котором основан ваш фильтр. Его значения действуют, пока вы их не измените. Это не дополнительный проход. Для пункта **Смешивание кадров** это пресет для смешивания кадров. |
-| <a id="scaling-custom-image-upscaler-kernel"></a><a id="scaling-custom-image-downscaler-kernel"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a><a id="scaling-custom-frame-mixer-kernel"></a>**Ядро** | Функция, которая распределяет веса выборок. Auto берёт её из исходного фильтра. См. [Выбор ядра и окна](#kernel-window-choices). |
+| <a id="scaling-custom-image-upscaler-kernel"></a><a id="scaling-custom-image-downscaler-kernel"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a><a id="scaling-custom-frame-mixer-kernel"></a>**Ядро** | Функция, которая распределяет веса выборок. «Станд. (исходный фильтр)» берёт её из исходного фильтра. См. [Выбор ядра и окна](#kernel-window-choices). |
 | <a id="scaling-custom-image-upscaler-window"></a><a id="scaling-custom-image-downscaler-window"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a><a id="scaling-custom-frame-mixer-window"></a>**Окно** | Ослабляет внешние выборки ядра и так меняет резкость и ореолы. См. [Выбор ядра и окна](#kernel-window-choices). |
 | <a id="scaling-custom-image-upscaler-radius"></a><a id="scaling-custom-image-downscaler-radius"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a><a id="scaling-custom-frame-mixer-radius"></a>**Радиус** | На каком расстоянии от целевой точки ещё учитываются выборки (для ядер с изменяемым радиусом). Больше: другие детали, выше нагрузка, возможны более сильные ореолы. |
 | ![Радиус 2, 3 и 8 с ядром sinc: чем больше, тем больше каймы вокруг краёв](images/custom-radius-719x174.webp) | **Радиус** 2, 3 и 8 с ядром sinc: чем больше, тем больше каймы вокруг краёв. |

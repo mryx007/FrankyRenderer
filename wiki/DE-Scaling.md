@@ -84,7 +84,7 @@ Die Bilder zeigen Äste und Schrift in doppelter Größe, rechts steht der jewei
 | ![ewa_lanczossharp im Vergleich](images/up-ewa-lanczossharp-719x174.webp) | | | |
 | **ewa_lanczos4sharpest** | Kleine Schrift und feine Haare sind so scharf wie möglich. Dunkle Äste vor hellem Himmel können einen dünnen hellen Rand bekommen. Hat Anti-Ringing 0.8 fest eingebaut. | Ein sehr gutes 1080p-Video auf einem großen 4K-Fernseher, wenn du nah dran sitzt und eine schnelle Grafikkarte hast | sehr hoch |
 | ![ewa_lanczos4sharpest im Vergleich](images/up-ewa-lanczos4sharpest-719x174.webp) | | | |
-| **lanczos** (das ist **auto**) | Etwa so klar wie ewa_lanczos. Schräge Linien wirken etwas rauer, weiße Schrift kann einen leichten Schatten bekommen. | Einen 1080p-Film auf einem Laptop oder einer älteren Grafikkarte, wenn es mit ewa_lanczos ruckelt | mittel |
+| **lanczos** (das ist **Standard**) | Etwa so klar wie ewa_lanczos. Schräge Linien wirken etwas rauer, weiße Schrift kann einen leichten Schatten bekommen. | Einen 1080p-Film auf einem Laptop oder einer älteren Grafikkarte, wenn es mit ewa_lanczos ruckelt | mittel |
 | ![lanczos im Vergleich](images/up-lanczos-719x174.webp) | | | |
 | **spline36** | Einen Unterschied zu lanczos siehst du nur, wenn du anhältst und genau hinschaust, etwa bei Haaren oder Gras. | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
 | ![spline36 im Vergleich](images/up-spline36-719x174.webp) | | | |
@@ -131,7 +131,7 @@ Die Bilder zeigen Äste und Schrift, verkleinert aus 4K. Rechts steht der jeweil
 | ![spline64 im Vergleich](images/down-spline64-719x174.webp) | | | |
 | **lanczos4** | Ohne anzuhalten siehst du kaum einen Unterschied zu lanczos. | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
 | ![lanczos4 im Vergleich](images/down-lanczos4-719x174.webp) | | | |
-| **hermite** (das ist **auto**) | Sehr ähnlich wie mitchell: ruhig und ohne helle Ränder um Schrift. | Einen 4K-Film auf einem Laptop. Du musst nichts einstellen, auto nimmt ihn schon | gering |
+| **hermite** (das ist **Standard**) | Sehr ähnlich wie mitchell: ruhig und ohne helle Ränder um Schrift. | Einen 4K-Film auf einem Laptop. Du musst nichts einstellen, er ist schon der Standard | gering |
 | ![hermite im Vergleich](images/down-hermite-719x174.webp) | | | |
 | **bicubic** | Feine Haare und kleine Schrift verschwimmen, dafür flimmert kaum etwas. **bicubic** ist der weichere von beiden. Ein Bicubic mit B = 1, C = 0. | Ein 4K-Video in einem kleinen Fenster neben der Arbeit oder einen schwachen Laptop | gering |
 | ![bicubic im Vergleich](images/down-bicubic-719x174.webp) | | | |
@@ -192,7 +192,7 @@ Die Bilder zeigen rote Schrift, rechts steht der jeweilige Filter. Die normalen 
 | ![lanczos im Vergleich](images/plane-lanczos-719x200.webp) | | | |
 | **bilinear** | Rote Schrift auf Schwarz wirkt am Rand leicht ausgewaschen. Gesichter sehen gleich aus. | Einen Laptop oder wenn die Wiedergabe ruckelt | sehr gering |
 | ![bilinear im Vergleich](images/plane-bilinear-719x200.webp) | | | |
-| **auto (wie Hochskalierer)** | Was du beim Upscaling gewählt hast, gilt auch für die Farbe | Alle, die nur einen Filter einstellen wollen |  |
+| **Standard (wie Hochskalierer)** | Was du beim Upscaling gewählt hast, gilt auch für die Farbe | Alle, die nur einen Filter einstellen wollen |  |
 
 Zeigt Strg+J bei **Chroma** **skipped (done by shader)**, übernimmt das ein Shader. Der Filter wirkt dann nicht.
 
@@ -202,7 +202,7 @@ Zeigt Strg+J bei **Chroma** **skipped (done by shader)**, übernimmt das ein Sha
 
 **Im deutschen Menü:** Verkleinerung der Ebenen (Chroma / Alpha). Arbeitet nur, wenn die Farbe kleiner gerechnet werden muss.
 
-**Lass sie auf auto.** Normale Filme brauchen sie fast nie.
+**Lass sie auf Standard (wie Verkleinerung).** Normale Filme brauchen sie fast nie.
 
 <a id="scaling-filters-global-anti-ringing"></a>
 
@@ -248,7 +248,7 @@ Ein Auto fährt nach rechts, jedes Kästchen ist eine Bildschirmaktualisierung. 
 
 | Filter | Das siehst du | Nimm ihn zum Beispiel für |
 | --- | --- | --- |
-| **oversample** (empfohlen, das ist **auto**) | Ein langsamer Schwenk läuft gleichmäßiger, Gesichter bleiben scharf. Ab und zu wirkt eine bewegte Kante kurz doppelt | Einen Film mit 24 Bildern pro Sekunde auf einem 60-Hz-Fernseher |
+| **oversample** (empfohlen, das ist **Standard**) | Ein langsamer Schwenk läuft gleichmäßiger, Gesichter bleiben scharf. Ab und zu wirkt eine bewegte Kante kurz doppelt | Einen Film mit 24 Bildern pro Sekunde auf einem 60-Hz-Fernseher |
 | **hermite**, **linear** | Der Schwenk läuft flüssiger, aber eine schnell winkende Hand kann doppelt erscheinen | Einen ruhigen Naturfilm mit langen Schwenks |
 | **cubic**, **mitchell_clamp** | Bewegung wirkt sehr weich und fließend, bewegte Gesichter verlieren Schärfe | Langsame Landschaftsaufnahmen. Nicht für Actionfilme |
 | **none** | Jedes Bild bleibt scharf, nichts wirkt doppelt. Lange Schwenks ruckeln leicht | Einen Actionfilm oder Sport, wenn dich Doppelkanten stören |
@@ -291,7 +291,7 @@ Für normales Schauen brauchst du das nicht.
 
 ### Filterkern und Fensterfunktion (eigene Filter)
 
-**Lass auto eingestellt**, außer du baust einen eigenen Filter. Auto übernimmt Filterkern und Fensterfunktion des Ausgangsfilters.
+**Lass Standard (Ausgangsfilter) eingestellt**, außer du baust einen eigenen Filter. Das übernimmt Filterkern und Fensterfunktion des Ausgangsfilters.
 
 **Filterkern**
 
@@ -344,7 +344,7 @@ Oben auf der Menüseite wählst du bei **Anwendungsbereich des benutzerdefiniert
 | --- | --- |
 | <a id="scaling-custom-image-upscaler-enable-custom-settings"></a><a id="scaling-custom-image-downscaler-enable-custom-settings"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a><a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | **Ein** lässt dich den Ausgangsfilter anpassen. **Aus** nutzt ihn unverändert. |
 | <a id="scaling-custom-image-upscaler-starting-filter"></a><a id="scaling-custom-image-downscaler-starting-filter"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a><a id="scaling-custom-frame-mixer-starting-filter"></a>**Ausgangsfilter** | Vorlage für deinen Filter. Ihre Werte gelten, bis du einen Parameter änderst. Beim **Bildmischer** ist es eine Vorlage zum Mischen von Bildern. |
-| <a id="scaling-custom-image-upscaler-kernel"></a><a id="scaling-custom-image-downscaler-kernel"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a><a id="scaling-custom-frame-mixer-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt die des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
+| <a id="scaling-custom-image-upscaler-kernel"></a><a id="scaling-custom-image-downscaler-kernel"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a><a id="scaling-custom-frame-mixer-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Standard (Ausgangsfilter) übernimmt die des Ausgangsfilters. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
 | <a id="scaling-custom-image-upscaler-window"></a><a id="scaling-custom-image-downscaler-window"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a><a id="scaling-custom-frame-mixer-window"></a>**Fensterfunktion** | Fensterfunktion für den Filterkern. Automatisch übernimmt sie, Keine entfernt sie. Siehe [Filterkern und Fensterfunktion](#kernel-window-choices). |
 | <a id="scaling-custom-image-upscaler-radius"></a><a id="scaling-custom-image-downscaler-radius"></a><a id="scaling-custom-plane-upscaler-chroma-alpha-radius"></a><a id="scaling-custom-plane-downscaler-chroma-alpha-radius"></a><a id="scaling-custom-frame-mixer-radius"></a>**Radius** | Reichweite des Filterkerns, nur bei Kernen mit veränderlicher Größe. Größer tastet mehr Pixel ab. |
 | ![Radius 2, 3 und 8 mit dem Filterkern sinc: Je größer, desto mehr Ränder entstehen an Kanten](images/custom-radius-719x174.webp) | **Radius** 2, 3 und 8 mit dem Filterkern sinc: Je größer, desto mehr Ränder entstehen an Kanten. |
