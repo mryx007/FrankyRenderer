@@ -1055,12 +1055,6 @@ msgstr ""
 "選択中のフィルターが編集用にコピーされます。"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Use the renderer's default filter."
-msgstr "レンダラーの既定フィルターを使用します。"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
 msgstr "フィルターを使わず、基本的なGPUテクスチャサンプリングのみを使用"
 
@@ -1215,6 +1209,12 @@ msgstr ""
 "画像スケーリングの前に、サブサンプリングされた色差またはアルファプレーンを再"
 "構成します。"
 
+#. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Upscaler)"
+msgstr "auto（アップスケーラーと同じ）"
+
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Use the corresponding image scaling filter."
@@ -1229,6 +1229,12 @@ msgstr "プレーンダウンスケーラー（色差 / アルファ）"
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "解像度を縮小する際に色差またはアルファプレーンをフィルタリングします。"
+
+#. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Downscaler)"
+msgstr "auto（ダウンスケーラーと同じ）"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -2200,8 +2206,8 @@ msgstr "ソースの色を出力ディスプレイが対応する色域内にマ
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-msgid "Default (libplacebo)"
-msgstr "既定（libplacebo）"
+msgid "Default (Perceptual)"
+msgstr "既定（知覚的）"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )

@@ -1080,12 +1080,6 @@ msgstr ""
 "übernimmt den ausgewählten Filter zur Bearbeitung."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Use the renderer's default filter."
-msgstr "Den Standardfilter des Renderers verwenden."
-
-#. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
 msgstr "Kein Filter, nur einfache Texturabtastung durch die GPU"
 
@@ -1246,6 +1240,12 @@ msgstr ""
 "Rekonstruiert unterabgetastete Ebenen für Chroma oder Alpha vor der "
 "Bildskalierung."
 
+#. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Upscaler)"
+msgstr "auto (wie Hochskalierer)"
+
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Use the corresponding image scaling filter."
@@ -1261,6 +1261,12 @@ msgstr "Verkleinerung der Ebenen (Chroma / Alpha)"
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr ""
 "Filtert die Ebenen für Chroma oder Alpha beim Verringern ihrer Auflösung."
+
+#. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Downscaler)"
+msgstr "auto (wie Verkleinerung)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1933,7 +1939,7 @@ msgstr "Relativ farbmetrisch"
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Perceptual"
-msgstr "Wahrnehmungsorientiert"
+msgstr "Perzeptiv"
 
 #. Section heading (Color)
 #. Setting name (Shortcuts > )
@@ -2247,8 +2253,8 @@ msgstr ""
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-msgid "Default (libplacebo)"
-msgstr "Standard (libplacebo)"
+msgid "Default (Perceptual)"
+msgstr "Standard (Perzeptiv)"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )

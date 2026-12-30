@@ -1068,12 +1068,6 @@ msgstr ""
 "düzenleme için seçili filtreyi kopyalar."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Use the renderer's default filter."
-msgstr "İşleyicinin varsayılan filtresini kullan."
-
-#. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
 msgstr "Filtre yok, yalnızca temel GPU doku örneklemesini kullan"
 
@@ -1228,6 +1222,12 @@ msgstr ""
 "Görüntü ölçeklemesinden önce alt örneklenmiş kroma veya alfa düzlemlerini "
 "yeniden oluştur."
 
+#. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Upscaler)"
+msgstr "auto (Büyütücü ile aynı)"
+
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Use the corresponding image scaling filter."
@@ -1242,6 +1242,12 @@ msgstr "Düzlem Küçültücü (Kroma / Alfa)"
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "Çözünürlüklerini düşürürken kroma veya alfa düzlemlerini filtrele."
+
+#. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Downscaler)"
+msgstr "auto (Küçültücü ile aynı)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -2210,8 +2216,8 @@ msgstr "Kaynak renklerini çıkış ekranının desteklediği renk uzayına eşl
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-msgid "Default (libplacebo)"
-msgstr "Varsayılan (libplacebo)"
+msgid "Default (Perceptual)"
+msgstr "Varsayılan (Algısal)"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )

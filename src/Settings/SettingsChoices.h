@@ -73,7 +73,7 @@ inline constexpr int DisplayDepths[] = {0, 4, 5, 6, 8, 10, 12, 16};
 inline constexpr const wchar_t* DepthChoices[] = {
     L"Auto (Output Texture)", L"4 Bit", L"5 Bit", L"6 Bit", L"8 Bit", L"10 Bit", L"12 Bit", L"16 Bit"};
 
-inline constexpr RendererChoice GamutChoices[] = {{"auto", L"Default (libplacebo)"},
+inline constexpr RendererChoice GamutChoices[] = {{"auto", L"Default (Perceptual)"},
                                                   {"perceptual", L"Perceptual"},
                                                   {"relative", L"Relative Colorimetric"},
                                                   {"softclip", L"Softclip"},

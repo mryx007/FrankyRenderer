@@ -1079,12 +1079,6 @@ msgstr ""
 "« Personnalisé » copie le filtre sélectionné pour le modifier."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Use the renderer's default filter."
-msgstr "Utiliser le filtre par défaut du moteur de rendu."
-
-#. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
 msgstr ""
 "Aucun filtre, utilise uniquement l'échantillonnage de texture GPU de base"
@@ -1242,6 +1236,12 @@ msgstr ""
 "Reconstruit les plans chroma ou alpha sous-échantillonnés avant la mise à "
 "l'échelle de l'image."
 
+#. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Upscaler)"
+msgstr "auto (idem agrandissement)"
+
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Use the corresponding image scaling filter."
@@ -1257,6 +1257,12 @@ msgstr "Réduction de plan (Chroma / Alpha)"
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr ""
 "Filtre les plans chroma ou alpha lors de la réduction de leur résolution."
+
+#. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Downscaler)"
+msgstr "auto (idem réduction)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -2233,8 +2239,8 @@ msgstr ""
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-msgid "Default (libplacebo)"
-msgstr "Par défaut (libplacebo)"
+msgid "Default (Perceptual)"
+msgstr "Par défaut (Perceptuelle)"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )

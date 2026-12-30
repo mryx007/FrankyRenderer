@@ -994,12 +994,6 @@ msgid ""
 msgstr "放大视频时重建图像细节。\"自定义\"将复制所选滤镜以供编辑。"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Use the renderer's default filter."
-msgstr "使用渲染器的默认滤镜"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
 msgstr "不使用滤镜，仅使用基础 GPU 纹理采样"
 
@@ -1148,6 +1142,12 @@ msgstr "平面放大器 (色度 / Alpha)"
 msgid "Reconstruct subsampled chroma or alpha planes before image scaling."
 msgstr "在图像缩放前，重建子采样的色度或透明平面。"
 
+#. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Upscaler)"
+msgstr "auto (与放大器相同)"
+
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Use the corresponding image scaling filter."
@@ -1162,6 +1162,12 @@ msgstr "平面缩小器 (色度 / Alpha)"
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "在降低色度或透明平面的分辨率时对其进行滤波。"
+
+#. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Downscaler)"
+msgstr "auto (与缩小器相同)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -2077,8 +2083,8 @@ msgstr "将源颜色映射到输出显示器支持的色域。"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-msgid "Default (libplacebo)"
-msgstr "默认 (libplacebo)"
+msgid "Default (Perceptual)"
+msgstr "默认 (感知)"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )

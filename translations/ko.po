@@ -1053,12 +1053,6 @@ msgstr ""
 "선택한 필터를 복사합니다."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Use the renderer's default filter."
-msgstr "렌더러의 기본 필터를 사용하세요."
-
-#. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
 msgstr "필터 없음, 기본적인 GPU 텍스처 샘플링만 사용"
 
@@ -1212,6 +1206,12 @@ msgid "Reconstruct subsampled chroma or alpha planes before image scaling."
 msgstr ""
 "이미지 크기 조정 전에 서브샘플링된 채도 또는 알파 평면을 다시 구성합니다."
 
+#. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Upscaler)"
+msgstr "auto(업스케일러와 동일)"
+
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Use the corresponding image scaling filter."
@@ -1226,6 +1226,12 @@ msgstr "평면 다운스케일러(채도/알파)"
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "해상도를 낮출 때 채도 또는 알파 평면을 필터링합니다."
+
+#. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Downscaler)"
+msgstr "auto(다운스케일러와 동일)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -2188,8 +2194,8 @@ msgstr "소스 색상을 출력 디스플레이가 지원하는 색 영역으로
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-msgid "Default (libplacebo)"
-msgstr "기본값(libplacebo)"
+msgid "Default (Perceptual)"
+msgstr "기본값(지각적)"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )

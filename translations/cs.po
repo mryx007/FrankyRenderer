@@ -1065,12 +1065,6 @@ msgstr ""
 "vybraný filtr k úpravám."
 
 #. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Use the renderer's default filter."
-msgstr "Použije výchozí filtr vykreslovače."
-
-#. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
 msgstr "Pouze základní vzorkování textury na GPU, bez filtru"
 
@@ -1230,6 +1224,12 @@ msgstr ""
 "Rekonstruuje podvzorkované roviny barvonosných složek nebo alfa kanálu před "
 "změnou měřítka obrazu."
 
+#. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Upscaler)"
+msgstr "auto (jako zvětšování)"
+
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Use the corresponding image scaling filter."
@@ -1246,6 +1246,12 @@ msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr ""
 "Filtruje roviny barvonosných složek nebo alfa kanálu při snižování jejich "
 "rozlišení."
+
+#. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "auto (as Downscaler)"
+msgstr "auto (jako zmenšování)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -2221,8 +2227,8 @@ msgstr "Mapuje barvy zdroje do gamutu, který výstupní displej podporuje."
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-msgid "Default (libplacebo)"
-msgstr "Výchozí (libplacebo)"
+msgid "Default (Perceptual)"
+msgstr "Výchozí (Perceptuální)"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )

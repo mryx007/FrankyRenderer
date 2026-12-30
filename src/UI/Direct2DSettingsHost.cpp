@@ -5202,10 +5202,13 @@ std::vector<std::pair<std::wstring, std::wstring>> Direct2DSettingsHost::Transla
     std::vector<std::pair<std::wstring, std::wstring>> out;
     auto add = [&](const std::wstring& text, const std::wstring& note)
     {
-        // Technical names (filter ids such as ewa_lanczos) and plain numbers stay as they are.
+        // Technical names (filter ids such as ewa_lanczos, "auto (lanczos)") and plain numbers stay as they are.
+        std::wstring_view name = text;
+        if (name.starts_with(L"auto (") && name.ends_with(L')'))
+            name = name.substr(6, name.size() - 7);
         const bool technical =
-            std::all_of(text.begin(),
-                        text.end(),
+            std::all_of(name.begin(),
+                        name.end(),
                         [](wchar_t c) { return iswlower(c) || iswdigit(c) || c == L'_' || c == L'.' || c == L'-'; });
         if (!text.empty() && !technical && std::any_of(text.begin(), text.end(), iswalpha))
             out.emplace_back(text, note);

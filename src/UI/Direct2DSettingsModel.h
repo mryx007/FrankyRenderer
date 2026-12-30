@@ -52,10 +52,33 @@ inline constexpr D2DScalerPreset D2DScalerPresets[] = {
     {"mitchell_clamp", L"Clamped Mitchell spline frame mixing", 4},
 };
 
+// What "auto" stands for; empty for the chroma planes, which follow the image filters.
+inline std::string D2DAutoScaler(int role)
+{
+    const auto& defaults = pl_render_default_params;
+    const auto* filter = role == 0   ? defaults.upscaler
+                         : role == 1 ? defaults.downscaler
+                         : role == 4 ? defaults.frame_mixer
+                                     : nullptr;
+    return filter ? filter->name : "";
+}
+
+inline std::wstring D2DScalerLabel(int role, const char* name)
+{
+    if (strcmp(name, "auto"))
+        return D2DWide(name);
+    if (role == 2)
+        return L"auto (as Upscaler)";
+    if (role == 3)
+        return L"auto (as Downscaler)";
+    return D2DWide(("auto (" + D2DAutoScaler(role) + ")").c_str());
+}
+
 inline std::wstring D2DScalerDescription(int role, const char* name)
 {
     if (!strcmp(name, "auto"))
-        return L"Use the renderer's default filter.";
+        return role == 2 || role == 3 ? L"Use the corresponding image scaling filter."
+                                      : D2DScalerDescription(role, D2DAutoScaler(role).c_str());
     if (!strcmp(name, "custom"))
         return L"Configure a custom filter using the controls below.";
     if (!strcmp(name, "none"))
@@ -502,8 +525,10 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             { return strcmp(f.filter, "custom") != 0 && (role != 0 || !s.rtxSuperResolution); };
             for (int i = 0; i < int(names.size()); i++)
                 // The switch in Custom Filters turns custom on and off.
-                n.choices.push_back(
-                    {i, D2DWide(names[i].c_str()), D2DScalerDescription(role, names[i].c_str()), names[i] != "custom"});
+                n.choices.push_back({i,
+                                     D2DScalerLabel(role, names[i].c_str()),
+                                     D2DScalerDescription(role, names[i].c_str()),
+                                     names[i] != "custom"});
             n.get = [&f, names]
             {
                 for (int i = 0; i < int(names.size()); i++)
@@ -610,8 +635,9 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                 n.kind = ControlKind::Choice;
                 n.enabled = enabled;
                 for (int j = 0; j < int(names.size()); j++)
-                    n.choices.push_back(
-                        {j, D2DWide(names[j].c_str()), kind == 0 ? D2DScalerDescription(role, names[j].c_str()) : L""});
+                    n.choices.push_back({j,
+                                         kind == 0 ? D2DScalerLabel(role, names[j].c_str()) : D2DWide(names[j].c_str()),
+                                         kind == 0 ? D2DScalerDescription(role, names[j].c_str()) : L""});
                 n.get = [field, names]
                 {
                     for (int j = 0; j < int(names.size()); j++)
