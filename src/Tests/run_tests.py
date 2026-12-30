@@ -19,7 +19,7 @@ import report_replay
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TESTS = {
     'image-analysis': 'test_image_analysis',
-    'sdr-present': 'test_sdr_present', 'gamma-present': 'test_gamma_present', 'media-format': 'test_media_format', 'shortcuts': 'test_shortcuts', 'sdr-target': 'test_sdr_target',
+    'sdr-present': 'test_sdr_present', 'gamma-present': 'test_gamma_present', 'media-format': 'test_media_format', 'shortcuts': 'test_shortcuts', 'sdr-target': 'test_sdr_target', 'light-levels': 'test_light_levels',
     'tonal': 'test_tonal', 'color-mapping': 'test_color_mapping', 'track-restart': 'test_track_restart',
     'motion-timing': 'test_motion_timing', 'monitor-change': 'test_monitor_change',
     'statistics': 'test_statistics_bitmap', 'native-hdr': 'test_native_hdr', 'custom-shaders': 'test_custom_shaders', 'diagnostic-report': 'test_diagnostic_report', 'dither-options': 'test_dither_options', 'windows-hdr': 'test_windows_hdr',

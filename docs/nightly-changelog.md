@@ -15,3 +15,5 @@
 - Switch Display Mode in Fullscreen: no stuttering when a listed mode is not available on the display
 - PixelClipper: colors no longer turn grey at the top and bottom when black bars are cropped
 - SDR video in BT.2020 or P3 keeps its strong colors when Windows HDR is on ([#127](https://github.com/mryx007/FrankyRenderer/issues/127))
+- HDR to SDR: shadows are no longer too dark, and Display Contrast works with every Display Gamma ([#129](https://github.com/mryx007/FrankyRenderer/issues/129))
+- HLG video with Passthrough HDR to Display has the right brightness

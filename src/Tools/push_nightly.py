@@ -29,6 +29,10 @@ PYTHON = sys.executable
 IN_ORDER = [
     ("build", ["cmd", "/c", str(ROOT / "build.cmd")]),
     ("filter tests", [PYTHON, "src/Tests/run_tests.py"]),
+    # Not in the GitHub checks: it needs a real GPU.
+    ("light levels", [PYTHON, "-c", "import subprocess as s, sys; sys.exit("
+                      "s.call(['cmd', '/c', r'src\\Tests\\build_light_levels_tests.cmd'])"
+                      " or s.call([sys.executable, 'src/Tests/run_tests.py', '--light-levels']))"]),
     ("CI checks", [PYTHON, "src/Tools/run_ci_checks.py"]),
 ]
 # Only read sources, so they run beside the build.

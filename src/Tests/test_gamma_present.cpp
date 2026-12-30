@@ -122,7 +122,8 @@ int main()
         {235, 235, v},                           // exact powers on both sides: pass-through
         {250, 200, std::pow(v, 2.0 / 2.5)},      // look like 2.0 on a 2.5 display
         {185, 255, std::pow(v, 2.55 / 1.85)},    // look like 2.55 on a 1.85 display
-        {0, 235, srgbEncode(std::pow(v, 2.35))}, // sRGB display
+        {0, 235, std::pow(v, 2.35 / 2.2)},       // automatic display: 2.2 (issue #129)
+        {2, 235, srgbEncode(std::pow(v, 2.35))}, // sRGB display
         {1, 225, std::pow(v, 2.25 / 2.4)},       // BT.1886 with infinite contrast is 2.4
     };
 
@@ -171,6 +172,7 @@ int main()
     // took the exact gamma for resizing the output and switched it off after
     // one picture: later changes and in-between display gammas did nothing.
     s.peakDetect = s.colorAdjustment = true;
+    s.ditherMethod = 0; // both sides of the comparison free of rounding
     upload(true);
     double settled = 0;
     for (int i = 0; i < 3; i++)
@@ -187,6 +189,7 @@ int main()
     printf("peak detection, display 2.35: %.5f expected %.5f\n", display235, std::pow(settled, 2.4 / 2.35));
     Check(std::abs(display235 - std::pow(settled, 2.4 / 2.35)) < 1.5 / 1023,
           "display gamma 2.35 keeps working with peak detection");
+    s.ditherMethod = 3;
     s.peakDetect = s.colorAdjustment = false;
 
     s.outputLevels = 2;

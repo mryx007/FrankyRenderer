@@ -29,6 +29,12 @@ inline bool ValidGammaCurve(int value)
     return value >= 180 && value <= 280 && value % 5 == 0;
 }
 
+// Display Gamma: 0=auto, 1=BT.1886, 2=sRGB, or a pure power.
+inline bool ValidDisplayGamma(int value)
+{
+    return (value >= 0 && value <= 2) || ValidGammaCurve(value);
+}
+
 struct VideoFrame
 {
     int width = 0, height = 0, stride = 0;
@@ -90,8 +96,8 @@ struct RenderSettings
     bool showClipping = false;
     int presentAhead = 0;
     int gpuQueue = 8;          // pictures Smooth Motion holds ahead, kept in the history
-    int displayGammaCurve = 0; // 0=auto (sRGB), 1=BT.1886, 180-280=pure power x100
-    int displayContrast = 0;   // BT.1886 display contrast, 0 = infinite
+    int displayGammaCurve = 0; // 0=auto, 1=BT.1886, 2=sRGB, 180-280=pure power x100
+    int displayContrast = 0;   // for HDR to SDR and BT.1886, 0 = infinite
     int displayPrimaries = 0;  // 0=auto (BT.709), 1=SMPTE C, 2=EBU/PAL, 3=BT.2020, 4=DCI-P3, 5=Display P3
     int sdrGammaCurve = 0;     // 0=off, 180-280=pure power x100
     int hdrSdrGammaCurve = 0;  // HDR tone mapped to SDR: 0=off, 1=like SDR, 180-280=pure power x100

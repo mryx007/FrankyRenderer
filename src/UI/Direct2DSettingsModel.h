@@ -970,6 +970,7 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
         };
         auto displayCurves = curves({{0, L"Auto"}});
         displayCurves.push_back({1, L"BT.1886"});
+        displayCurves.push_back({2, L"sRGB"});
         auto gamma = D2DChoice(s,
                                L"Display Gamma",
                                &s.displayGammaCurve,
@@ -984,9 +985,9 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                                   0,
                                   1000000,
                                   100,
-                                  L"For BT.1886: the display's measured contrast, e.g. 1000 for 1000:1. 0 means "
-                                  L"infinite (OLED), where BT.1886 equals 2.40.");
-        contrast.enabled = [&s] { return !s.iccEnabled && s.displayGammaCurve == 1; };
+                                  L"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is tone "
+                                  L"mapped to SDR. 0 means infinite (OLED).");
+        contrast.enabled = [&s] { return !s.iccEnabled; };
         g.controls.push_back(std::move(contrast));
         auto sdr = D2DChoice(s,
                              L"SDR Gamma Processing",

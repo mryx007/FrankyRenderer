@@ -483,7 +483,7 @@ PlaceboSettings LoadSettings(const std::wstring& display)
     size = 4;
     value = 0;
     if (key.Query(L"DisplayGammaCurve", &type, reinterpret_cast<BYTE*>(&value), &size) == ERROR_SUCCESS &&
-        type == REG_DWORD && size == 4 && (value <= 1 || ValidGammaCurve(static_cast<int>(value))))
+        type == REG_DWORD && size == 4 && ValidDisplayGamma(static_cast<int>(value)))
         settings.displayGammaCurve = static_cast<int>(value);
     else
     {
@@ -600,8 +600,7 @@ HRESULT ValidateSettings(const PlaceboSettings& s)
         return E_INVALIDARG;
     if (s.cpuQueue < 1 || s.cpuQueue > 32 || s.gpuQueue < 2 || s.gpuQueue > 16)
         return E_INVALIDARG;
-    if ((s.displayGammaCurve != 0 && s.displayGammaCurve != 1 && !ValidGammaCurve(s.displayGammaCurve)) ||
-        (s.sdrGammaCurve != 0 && !ValidGammaCurve(s.sdrGammaCurve)) ||
+    if (!ValidDisplayGamma(s.displayGammaCurve) || (s.sdrGammaCurve != 0 && !ValidGammaCurve(s.sdrGammaCurve)) ||
         (s.hdrSdrGammaCurve != 0 && s.hdrSdrGammaCurve != 1 && !ValidGammaCurve(s.hdrSdrGammaCurve)) ||
         s.displayContrast < 0 || s.displayContrast > 1000000 || s.displayPrimaries < 0 || s.displayPrimaries > 5)
         return E_INVALIDARG;

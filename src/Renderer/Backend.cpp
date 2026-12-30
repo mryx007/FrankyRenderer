@@ -3204,6 +3204,20 @@ struct PlaceboBackend::State
                 dynamicMap.tone_mapping_function = &pl_tone_map_st2094_40;
             params.color_map_params = &dynamicMap;
         }
+        // HDR to SDR keeps the film's light down to black. libplacebo would pull
+        // the shadows down to map the mastering display's black (often 0.005
+        // nits) to the display's (issue #129).
+        if (!hdrOutput && !pl_color_space_is_hdr(&target.color))
+        {
+            const auto ignoreFilmBlack = [](pl_frame& frame)
+            {
+                if (pl_color_space_is_hdr(&frame.color))
+                    frame.color.hdr.min_luma = 0;
+            };
+            ignoreFilmBlack(image);
+            for (int i = 0; i < mixCount; ++i)
+                ignoreFilmBlack(mixFrames[i]);
+        }
         if (hdrOutput && settings.hdrMode == 1)
         {
             // Preserve source luminance/gamut for the HDR display. Decoder DV
@@ -3211,6 +3225,9 @@ struct PlaceboBackend::State
             if (!nativeOutput)
                 target.color.primaries = image.color.primaries;
             target.color.hdr = image.color.hdr;
+            // HLG states no peak; without one it was shown for 10000 nits.
+            if (image.color.transfer == PL_COLOR_TRC_HLG && !(target.color.hdr.max_luma > 0))
+                target.color.hdr.max_luma = PL_COLOR_HLG_PEAK;
             dynamicMap.tone_mapping_function = &pl_tone_map_clip;
             dynamicMap.gamut_mapping = &pl_gamut_map_clip;
             dynamicMap.contrast_recovery = 0;
@@ -3783,8 +3800,7 @@ HRESULT PlaceboBackend::SetSettings(const RenderSettings& settings)
         return E_INVALIDARG;
     if (settings.gpuQueue < 2 || settings.gpuQueue > 16)
         return E_INVALIDARG;
-    if ((settings.displayGammaCurve != 0 && settings.displayGammaCurve != 1 &&
-         !ValidGammaCurve(settings.displayGammaCurve)) ||
+    if (!ValidDisplayGamma(settings.displayGammaCurve) ||
         (settings.sdrGammaCurve != 0 && !ValidGammaCurve(settings.sdrGammaCurve)) ||
         (settings.hdrSdrGammaCurve != 0 && settings.hdrSdrGammaCurve != 1 &&
          !ValidGammaCurve(settings.hdrSdrGammaCurve)) ||
@@ -4469,7 +4485,11 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
     const int display = s.settings.displayGammaCurve;
     if (sdrTarget && (hdrSource || s.settings.sdrGammaCurve > 0))
     {
-        if (display == 1)
+        // Auto: displays follow a pure 2.2, sRGB's straight part near black is
+        // too dark on them (issue #129). Windows HDR decodes SDR as sRGB.
+        if (display == 0 && !s.HdrActive())
+            target.color.transfer = PL_COLOR_TRC_GAMMA22;
+        else if (display == 1)
             target.color.transfer = PL_COLOR_TRC_BT_1886;
         else if (display >= 180)
         {
@@ -4478,9 +4498,10 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
             s.outputGamma = float(180 + 20 * nearest) / float(display);
         }
     }
-    // BT.1886 follows the display's black point. Without a contrast it is an
-    // infinite-contrast display (identical to 2.4), not libplacebo's 1000:1.
-    if (target.color.transfer == PL_COLOR_TRC_BT_1886)
+    // HDR to SDR and BT.1886 follow the display's black point. Without a
+    // contrast it is an infinite-contrast display, not libplacebo's 1000:1,
+    // which raises the shadows.
+    if (target.color.transfer == PL_COLOR_TRC_BT_1886 || (sdrTarget && hdrSource))
         target.color.hdr.min_luma = s.settings.displayContrast > 0
                                         ? target.color.hdr.max_luma / float(s.settings.displayContrast)
                                         : PL_COLOR_HDR_BLACK;
@@ -4604,9 +4625,17 @@ PlaceboBackend::RenderOffscreen(int width,
     target.repr.levels = PL_COLOR_LEVELS_FULL;
     target.repr.alpha = PL_ALPHA_INDEPENDENT;
     target.color.hdr.max_luma = s.SdrTargetNits();
+    // Shown by viewers as it is, like the window with Display Gamma Auto.
+    if (!hdrTarget && pl_color_space_is_hdr(&s.image.color) && !s.settings.iccEnabled)
+    {
+        target.color.transfer = PL_COLOR_TRC_GAMMA22;
+        target.color.hdr.min_luma = PL_COLOR_HDR_BLACK;
+    }
     if (hdrTarget)
     {
         target.color = pl_color_space_hdr10;
+        // As the window's swapchain, which takes over the film's black.
+        target.color.hdr.min_luma = s.image.color.hdr.min_luma;
         const float display = s.settings.hdrMode == 3 ? s.DisplayPeak() : 0;
         target.color.hdr.max_luma = s.settings.hdrNits > 0 ? s.settings.hdrNits : display > 0 ? display : 1000;
     }

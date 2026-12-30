@@ -1855,6 +1855,11 @@ msgstr "Otomatik"
 msgid "BT.1886"
 msgstr "BT.1886"
 
+#. Choice (Color > Display > Display Gamma)
+#. Setting name (Shortcuts > )
+msgid "sRGB"
+msgstr "sRGB"
+
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
 msgid "Display Contrast"
@@ -1862,11 +1867,11 @@ msgstr "Ekran Kontrastı"
 
 #. Setting description (Color > Display > Display Contrast)
 msgid ""
-"For BT.1886: the display's measured contrast, e.g. 1000 for 1000:1. 0 means "
-"infinite (OLED), where BT.1886 equals 2.40."
+"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is "
+"tone mapped to SDR. 0 means infinite (OLED)."
 msgstr ""
-"BT.1886 için: ekranın ölçülen kontrastı (ör. 1000:1 için 1000). 0 sonsuz "
-"(OLED) anlamına gelir ve BT.1886 burada 2.40'a eşittir."
+"Ekranın ölçülen kontrastı (ör. 1000:1 için 1000). HDR'den SDR'ye ton "
+"eşleme yapılırken kullanılır. 0 sonsuz (OLED) anlamına gelir."
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )

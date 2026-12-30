@@ -97,6 +97,13 @@ static void CheckGamma()
     Check(Text(PL_COLOR_TRC_PQ, toneMapped) == L"source PQ → output BT.1886 (1000:1)", "HDR to BT.1886 with contrast");
     toneMapped.displayContrast = 0;
     Check(Text(PL_COLOR_TRC_HLG, toneMapped) == L"source HLG → output BT.1886 (infinite contrast)", "HLG to BT.1886");
+    // Issue #129: Auto is 2.2, and Display Contrast counts for every gamma.
+    toneMapped.transfer = PL_COLOR_TRC_GAMMA22;
+    toneMapped.displayGamma = 0;
+    Check(Text(PL_COLOR_TRC_PQ, toneMapped) == L"source PQ → output 2.20", "HDR to an automatic display");
+    toneMapped.displayGamma = 235;
+    toneMapped.displayContrast = 3000;
+    Check(Text(PL_COLOR_TRC_PQ, toneMapped) == L"source PQ → output 2.35 (3000:1)", "contrast with a pure gamma");
     Output hdr;
     hdr.transfer = PL_COLOR_TRC_PQ;
     hdr.hdr = true;

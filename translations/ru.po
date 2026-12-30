@@ -1849,6 +1849,11 @@ msgstr "Авто"
 msgid "BT.1886"
 msgstr "BT.1886"
 
+#. Choice (Color > Display > Display Gamma)
+#. Setting name (Shortcuts > )
+msgid "sRGB"
+msgstr "sRGB"
+
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
 msgid "Display Contrast"
@@ -1856,11 +1861,11 @@ msgstr "Контраст дисплея"
 
 #. Setting description (Color > Display > Display Contrast)
 msgid ""
-"For BT.1886: the display's measured contrast, e.g. 1000 for 1000:1. 0 means "
-"infinite (OLED), where BT.1886 equals 2.40."
+"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is "
+"tone mapped to SDR. 0 means infinite (OLED)."
 msgstr ""
-"Для BT.1886: измеренный контраст дисплея, например 1000 для 1000:1. 0 "
-"означает бесконечный (OLED), тогда BT.1886 равна 2,40."
+"Измеренный контраст дисплея, например 1000 для 1000:1. Используется при "
+"тональном отображении HDR в SDR. 0 означает бесконечный (OLED)."
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
