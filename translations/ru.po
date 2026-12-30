@@ -1861,8 +1861,8 @@ msgstr "Контраст дисплея"
 
 #. Setting description (Color > Display > Display Contrast)
 msgid ""
-"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is "
-"tone mapped to SDR. 0 means infinite (OLED)."
+"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is tone "
+"mapped to SDR. 0 means infinite (OLED)."
 msgstr ""
 "Измеренный контраст дисплея, например 1000 для 1000:1. Используется при "
 "тональном отображении HDR в SDR. 0 означает бесконечный (OLED)."

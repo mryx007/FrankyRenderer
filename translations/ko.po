@@ -1836,11 +1836,11 @@ msgstr "디스플레이 명암"
 
 #. Setting description (Color > Display > Display Contrast)
 msgid ""
-"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is "
-"tone mapped to SDR. 0 means infinite (OLED)."
+"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is tone "
+"mapped to SDR. 0 means infinite (OLED)."
 msgstr ""
-"디스플레이의 측정된 명암비, 1000:1이라면 1000. HDR을 SDR로 톤 매핑할 때 사"
-"용됩니다. 0은 무한대(OLED)를 의미합니다."
+"디스플레이의 측정된 명암비, 1000:1이라면 1000. HDR을 SDR로 톤 매핑할 때 사용"
+"됩니다. 0은 무한대(OLED)를 의미합니다."
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
