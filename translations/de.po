@@ -1071,12 +1071,6 @@ msgstr ""
 msgid "Image Upscaler"
 msgstr "Bild-Hochskalierer"
 
-#. Choice (Scaling > Filters > Image Upscaler)
-#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (lanczos)"
-msgstr "Standard (lanczos)"
-
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
@@ -1084,6 +1078,17 @@ msgid ""
 msgstr ""
 "Rekonstruiert Bilddetails beim Vergrößern des Videos. 'Benutzerdefiniert' "
 "übernimmt den ausgewählten Filter zur Bearbeitung."
+
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "Standard (lanczos)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Rekonstruktion mit Lanczos (3 Taps)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
@@ -1150,12 +1155,6 @@ msgstr "Rekonstruktion mit Spline (3 Taps)"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Rekonstruktion mit Lanczos (3 Taps)"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "Rekonstruktion mit Spline (4 Taps)"
 
@@ -1191,12 +1190,6 @@ msgstr ""
 msgid "Image Downscaler"
 msgstr "Verkleinerung des Bildes"
 
-#. Choice (Scaling > Filters > Image Downscaler)
-#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (hermite)"
-msgstr "Standard (hermite)"
-
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
@@ -1204,6 +1197,17 @@ msgid ""
 msgstr ""
 "Filtert das Bild beim Verkleinern des Videos. Benutzerdefiniert übernimmt "
 "den ausgewählten Filter zur Bearbeitung."
+
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "Standard (hermite)"
+
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+msgid "Hermite-weighted averaging (fast)"
+msgstr "Nach Hermite gewichtete Mittelung (schnell)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 msgid "Use the same filter as specified for upscaler"
@@ -1214,12 +1218,6 @@ msgstr "Denselben Filter wie beim Hochskalieren verwenden"
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
 msgstr "Mittelung mit Box-Filter (sehr schnell)"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Hermite-weighted averaging (fast)"
-msgstr "Nach Hermite gewichtete Mittelung (schnell)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1308,12 +1306,6 @@ msgstr ""
 msgid "Frame Mixer"
 msgstr "Bildmischer"
 
-#. Choice (Scaling > Filters > Frame Mixer)
-#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (oversample)"
-msgstr "Standard (oversample)"
-
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
 "Temporal filter used by Smooth Motion. It combines frames rather than adding "
@@ -1322,16 +1314,22 @@ msgstr ""
 "Zeitlicher Filter für Smooth Motion. Kombiniert Bilder, statt Bilddetails "
 "hinzuzufügen."
 
-#. Choice description (Scaling > Filters > Frame Mixer)
-msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr ""
-"Bildmischung deaktivieren; das Bild mit dem nächstgelegenen Zielzeitstempel "
-"anzeigen"
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "Standard (oversample)"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr "Oversampling; nur Randbilder mischen und die Bildrate beibehalten"
+
+#. Choice description (Scaling > Filters > Frame Mixer)
+msgid "Disable frame mixing, show nearest frame to target PTS"
+msgstr ""
+"Bildmischung deaktivieren; das Bild mit dem nächstgelegenen Zielzeitstempel "
+"anzeigen"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)

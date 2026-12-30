@@ -987,17 +987,22 @@ msgstr "通过 NVIDIA 驱动请求 AI 升频。需在 NVIDIA 应用中启用超�
 msgid "Image Upscaler"
 msgstr "图像放大器"
 
+#. Setting description (Scaling > Filters > Image Upscaler)
+msgid ""
+"Reconstruct image detail when enlarging video. Custom copies the selected "
+"filter for editing."
+msgstr "放大视频时重建图像细节。\"自定义\"将复制所选滤镜以供编辑。"
+
 #. Choice (Scaling > Filters > Image Upscaler)
 #. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
 #. Setting name (Shortcuts > )
 msgid "Default (lanczos)"
 msgstr "默认 (lanczos)"
 
-#. Setting description (Scaling > Filters > Image Upscaler)
-msgid ""
-"Reconstruct image detail when enlarging video. Custom copies the selected "
-"filter for editing."
-msgstr "放大视频时重建图像细节。\"自定义\"将复制所选滤镜以供编辑。"
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Lanczos 重建 (3 抽头)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
@@ -1060,12 +1065,6 @@ msgstr "样条重建 (3 抽头)"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Lanczos 重建 (3 抽头)"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "样条重建 (4 抽头)"
 
@@ -1099,17 +1098,22 @@ msgstr "极锐利版 EWA Lanczos，含抗振铃 (极慢)"
 msgid "Image Downscaler"
 msgstr "图像缩小器"
 
+#. Setting description (Scaling > Filters > Image Downscaler)
+msgid ""
+"Filter the image when reducing video size. Custom copies the selected filter "
+"for editing."
+msgstr "缩小视频时对图像进行滤波。\"自定义\"将复制所选滤镜以供编辑。"
+
 #. Choice (Scaling > Filters > Image Downscaler)
 #. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
 #. Setting name (Shortcuts > )
 msgid "Default (hermite)"
 msgstr "默认 (hermite)"
 
-#. Setting description (Scaling > Filters > Image Downscaler)
-msgid ""
-"Filter the image when reducing video size. Custom copies the selected filter "
-"for editing."
-msgstr "缩小视频时对图像进行滤波。\"自定义\"将复制所选滤镜以供编辑。"
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+msgid "Hermite-weighted averaging (fast)"
+msgstr "Hermite 加权平均 (快速)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 msgid "Use the same filter as specified for upscaler"
@@ -1120,12 +1124,6 @@ msgstr "使用与放大器相同的滤镜"
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
 msgstr "盒式平均 (极快)"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Hermite-weighted averaging (fast)"
-msgstr "Hermite 加权平均 (快速)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1207,26 +1205,26 @@ msgstr "混合视频帧以减少因视频与显示刷新率差异导致的抖动
 msgid "Frame Mixer"
 msgstr "帧混合器"
 
-#. Choice (Scaling > Filters > Frame Mixer)
-#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (oversample)"
-msgstr "默认 (oversample)"
-
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
 "Temporal filter used by Smooth Motion. It combines frames rather than adding "
 "image detail."
 msgstr "平滑运动使用的时域滤波器。它通过融合帧来工作，而非添加图像细节。"
 
-#. Choice description (Scaling > Filters > Frame Mixer)
-msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr "禁用帧混合，显示距目标呈现时间戳最近的帧"
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "默认 (oversample)"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr "过采样：仅混合边缘帧，同时保持帧率不变"
+
+#. Choice description (Scaling > Filters > Frame Mixer)
+msgid "Disable frame mixing, show nearest frame to target PTS"
+msgstr "禁用帧混合，显示距目标呈现时间戳最近的帧"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)

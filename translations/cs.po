@@ -1056,12 +1056,6 @@ msgstr ""
 msgid "Image Upscaler"
 msgstr "Filtr pro zvětšování obrazu"
 
-#. Choice (Scaling > Filters > Image Upscaler)
-#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (lanczos)"
-msgstr "Výchozí (lanczos)"
-
 #. Setting description (Scaling > Filters > Image Upscaler)
 msgid ""
 "Reconstruct image detail when enlarging video. Custom copies the selected "
@@ -1069,6 +1063,17 @@ msgid ""
 msgstr ""
 "Rekonstruuje detaily obrazu při zvětšování videa. Volba „Vlastní“ zkopíruje "
 "vybraný filtr k úpravám."
+
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "Výchozí (lanczos)"
+
+#. Choice description (Scaling > Filters > Image Upscaler)
+#. Choice description (Scaling > Filters > Image Downscaler)
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Rekonstrukce filtrem Lanczos (3 tapy)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
@@ -1134,12 +1139,6 @@ msgstr "Rekonstrukce splajnem (3 tapy)"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Rekonstrukce filtrem Lanczos (3 tapy)"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "Rekonstrukce splajnem (4 tapy)"
 
@@ -1175,12 +1174,6 @@ msgstr ""
 msgid "Image Downscaler"
 msgstr "Filtr pro zmenšování obrazu"
 
-#. Choice (Scaling > Filters > Image Downscaler)
-#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (hermite)"
-msgstr "Výchozí (hermite)"
-
 #. Setting description (Scaling > Filters > Image Downscaler)
 msgid ""
 "Filter the image when reducing video size. Custom copies the selected filter "
@@ -1188,6 +1181,17 @@ msgid ""
 msgstr ""
 "Filtruje obraz při zmenšování videa. Volba „Vlastní“ zkopíruje vybraný filtr "
 "k úpravám."
+
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "Výchozí (hermite)"
+
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+msgid "Hermite-weighted averaging (fast)"
+msgstr "Vážené průměrování s Hermitovým jádrem (rychlé)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 msgid "Use the same filter as specified for upscaler"
@@ -1198,12 +1202,6 @@ msgstr "Použije stejný filtr jako při zvětšování obrazu"
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
 msgstr "Průměrování s obdélníkovým jádrem (velmi rychlé)"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Hermite-weighted averaging (fast)"
-msgstr "Vážené průměrování s Hermitovým jádrem (rychlé)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1293,12 +1291,6 @@ msgstr ""
 msgid "Frame Mixer"
 msgstr "Filtr pro míchání snímků"
 
-#. Choice (Scaling > Filters > Frame Mixer)
-#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
-#. Setting name (Shortcuts > )
-msgid "Default (oversample)"
-msgstr "Výchozí (oversample)"
-
 #. Setting description (Scaling > Filters > Frame Mixer)
 msgid ""
 "Temporal filter used by Smooth Motion. It combines frames rather than adding "
@@ -1307,11 +1299,11 @@ msgstr ""
 "Časový filtr funkce Plynulý pohyb. Míchá snímky bez přidávání obrazových "
 "detailů."
 
-#. Choice description (Scaling > Filters > Frame Mixer)
-msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr ""
-"Vypne míchání snímků a zobrazí snímek s časovým razítkem nejbližším cílovému "
-"PTS"
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "Výchozí (oversample)"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
@@ -1319,6 +1311,12 @@ msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr ""
 "Nadvzorkování, míchá snímky pouze na přechodech mezi nimi a zachovává "
 "snímkovou frekvenci (FPS)"
+
+#. Choice description (Scaling > Filters > Frame Mixer)
+msgid "Disable frame mixing, show nearest frame to target PTS"
+msgstr ""
+"Vypne míchání snímků a zobrazí snímek s časovým razítkem nejbližším cílovému "
+"PTS"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
