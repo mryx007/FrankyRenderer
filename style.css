@@ -193,7 +193,7 @@ article details[open] summary { color: var(--accent-strong); }
 article table { width: 100%; border-collapse: collapse; text-align: left; font-size: .925rem; }
 article :is(th, td) {
   padding: .72rem .95rem;
-  border-bottom: 1px solid light-dark(#b3a9c8, #574f6e);
+  border-bottom: 1px solid light-dark(#c6bfd6, #454056);
   vertical-align: top;
   font-weight: 400;
 }
