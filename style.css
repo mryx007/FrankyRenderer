@@ -113,7 +113,7 @@ a[id^="doc-"]:target, :is(h2, h3, h4)[id^="doc-"]:target { color: var(--accent-s
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(11.5rem, 15rem) minmax(0, 1fr) minmax(9rem, 12rem);
+  grid-template-columns: minmax(11.5rem, 15rem) minmax(0, 1fr) minmax(9rem, 13.5rem);
   gap: clamp(1.25rem, 3vw, 3.15rem);
   max-width: 99rem;
   margin-inline: auto;
@@ -148,7 +148,7 @@ a[id^="doc-"]:target, :is(h2, h3, h4)[id^="doc-"]:target { color: var(--accent-s
 .nav-group a:hover, .section-panel a:hover { background: var(--subtle); color: var(--text); }
 .nav-group a[aria-current] { color: var(--accent-strong); background: var(--accent-tint); font-weight: 750; }
 .section-panel { border-left: 1px solid var(--line); padding-left: .75rem; }
-.section-panel a { position: relative; font-size: .8rem; }
+.section-panel a { position: relative; color: light-dark(#403d4b, #cbc9d4); font-size: .9rem; }
 .section-panel a[aria-current] { color: var(--accent-strong); background: var(--accent-tint); }
 .section-panel > nav a[aria-current]::before { content: ""; position: absolute; inset-block: 0; left: -.75rem; width: 3px; background: var(--accent); }
 .section-panel li li a { padding-inline-start: 1.2rem; }
