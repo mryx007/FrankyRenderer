@@ -55,9 +55,9 @@ Welcher Filter arbeitet. Blau nach rechts: Das Bild wird größer. Orange nach l
 
 **Schärfe und Ränder**
 
-![Filter im Vergleich, gemessen an einer harten Kante ohne Anti-Ringing](images/filter-map-719x325.webp)
+![Filter im Vergleich, gemessen an einer harten Kante ohne zusätzliches Anti-Ringing](images/filter-map-719x325.webp)
 
-Filter im Vergleich, gemessen an einer harten Kante ohne Anti-Ringing. Weiter rechts ist schärfer, weiter oben heißt stärkere Ränder.
+Filter im Vergleich, gemessen an einer harten Kante ohne zusätzliches Anti-Ringing. Weiter rechts ist schärfer, weiter oben heißt stärkere Ränder. Nur **ewa_lanczos4sharpest** hat welches eingebaut (0.8).
 
 <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>
 <a id="scaling-rtx-video-super-resolution"></a>
@@ -74,7 +74,7 @@ Filter im Vergleich, gemessen an einer harten Kante ohne Anti-Ringing. Weiter re
 
 **Nimm ewa_lanczos.** Bei schwächerer Grafikkarte nimm **lanczos**, bei sehr schwacher **bilinear**.
 
-Die Bilder zeigen Äste und Schrift in doppelter Größe, rechts steht der jeweilige Filter. **nearest** und **oversample** zeigen Pixelgrafik.
+Die Bilder zeigen Äste und Schrift in doppelter Größe, rechts steht der jeweilige Filter. **nearest** und **oversample** zeigen Pixelgrafik. Auch hier ohne zusätzliches Anti-Ringing.
 
 | Filter | Das siehst du | Nimm ihn zum Beispiel für | GPU-Last |
 | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ Die Bilder zeigen Äste und Schrift in doppelter Größe, rechts steht der jewei
 | ![ewa_lanczos im Vergleich](images/up-ewa-lanczos-719x174.webp) | | | |
 | **ewa_lanczossharp** | Barthaare, Strickpullover und Hautporen treten stärker hervor als mit ewa_lanczos. Filmkorn und Blöcke aber auch. | Eine saubere 1080p-Blu-ray, die dir etwas zu weich aussieht | hoch |
 | ![ewa_lanczossharp im Vergleich](images/up-ewa-lanczossharp-719x174.webp) | | | |
-| **ewa_lanczos4sharpest** | Kleine Schrift und feine Haare sind so scharf wie möglich. Dunkle Äste vor hellem Himmel können einen dünnen hellen Rand bekommen. | Ein sehr gutes 1080p-Video auf einem großen 4K-Fernseher, wenn du nah dran sitzt und eine schnelle Grafikkarte hast | sehr hoch |
+| **ewa_lanczos4sharpest** | Kleine Schrift und feine Haare sind so scharf wie möglich. Dunkle Äste vor hellem Himmel können einen dünnen hellen Rand bekommen. Hat Anti-Ringing 0.8 fest eingebaut. | Ein sehr gutes 1080p-Video auf einem großen 4K-Fernseher, wenn du nah dran sitzt und eine schnelle Grafikkarte hast | sehr hoch |
 | ![ewa_lanczos4sharpest im Vergleich](images/up-ewa-lanczos4sharpest-719x174.webp) | | | |
 | **lanczos** (das ist **auto**) | Etwa so klar wie ewa_lanczos. Schräge Linien wirken etwas rauer, weiße Schrift kann einen leichten Schatten bekommen. | Einen 1080p-Film auf einem Laptop oder einer älteren Grafikkarte, wenn es mit ewa_lanczos ruckelt | mittel |
 | ![lanczos im Vergleich](images/up-lanczos-719x174.webp) | | | |
@@ -92,9 +92,9 @@ Die Bilder zeigen Äste und Schrift in doppelter Größe, rechts steht der jewei
 | ![spline64 im Vergleich](images/up-spline64-719x174.webp) | | | |
 | **lanczos4** | Einen Unterschied zu lanczos siehst du nur, wenn du anhältst und genau hinschaust, etwa bei Haaren oder Gras. | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
 | ![lanczos4 im Vergleich](images/up-lanczos4-719x174.webp) | | | |
-| **catmull_rom** | Gesichter und Kleidung wirken natürlich, feine Haare etwas weniger scharf als mit lanczos. | Eine 720p-Serie, wenn dir lanczos zu hart aussieht | mittel |
+| **catmull_rom** | Gesichter und Kleidung wirken natürlich, feine Haare etwas weniger scharf als mit lanczos. Ein Bicubic mit B = 0, C = 0.5. | Eine 720p-Serie, wenn dir lanczos zu hart aussieht | mittel |
 | ![catmull_rom im Vergleich](images/up-catmull-rom-719x174.webp) | | | |
-| **bicubic** | Der weichste Filter von allen. Haare und Schrift sind verwaschen, mehr als mit **bilinear**. Körnung und Blöcke fallen viel weniger auf. | Ein altes Video mit viel Rauschen oder Blöcken, wenn dich das mehr stört als die Unschärfe | gering |
+| **bicubic** | Der weichste Filter von allen. Haare und Schrift sind verwaschen, mehr als mit **bilinear**. Körnung und Blöcke fallen viel weniger auf. Ein Bicubic mit B = 1, C = 0. | Ein altes Video mit viel Rauschen oder Blöcken, wenn dich das mehr stört als die Unschärfe | gering |
 | ![bicubic im Vergleich](images/up-bicubic-719x174.webp) | | | |
 | **bilinear** | Haare und kleine Schrift, etwa auf einem Straßenschild, wirken etwas weich. | Einen alten Büro-Laptop, wenn alles andere ruckelt | sehr gering |
 | ![bilinear im Vergleich](images/up-bilinear-719x174.webp) | | | |
@@ -123,7 +123,7 @@ Die Bilder zeigen Äste und Schrift, verkleinert aus 4K. Rechts steht der jeweil
 | ![mitchell im Vergleich](images/down-mitchell-719x174.webp) | | | |
 | **lanczos** | Schrift und Haare sind schärfer als mit mitchell. Ein Zaun oder ein gestreiftes Hemd kann beim Schwenk flimmern. | Einen 4K-Film mit vielen Nahaufnahmen von Gesichtern oder eine Talkshow | mittel |
 | ![lanczos im Vergleich](images/down-lanczos-719x174.webp) | | | |
-| **catmull_rom** | Haare sind schärfer als mit mitchell, und ein Zaun bleibt ruhiger als mit lanczos. | Einen 4K-Film, wenn dir mitchell zu weich und lanczos zu unruhig ist | mittel |
+| **catmull_rom** | Haare sind schärfer als mit mitchell, und ein Zaun bleibt ruhiger als mit lanczos. Ein Bicubic mit B = 0, C = 0.5. | Einen 4K-Film, wenn dir mitchell zu weich und lanczos zu unruhig ist | mittel |
 | ![catmull_rom im Vergleich](images/down-catmull-rom-719x174.webp) | | | |
 | **spline36** | Ohne anzuhalten siehst du kaum einen Unterschied zu lanczos. | Zum Ausprobieren, ob er dir besser gefällt als lanczos. Sonst überspringen | mittel |
 | ![spline36 im Vergleich](images/down-spline36-719x174.webp) | | | |
@@ -133,7 +133,7 @@ Die Bilder zeigen Äste und Schrift, verkleinert aus 4K. Rechts steht der jeweil
 | ![lanczos4 im Vergleich](images/down-lanczos4-719x174.webp) | | | |
 | **hermite** (das ist **auto**) | Sehr ähnlich wie mitchell: ruhig und ohne helle Ränder um Schrift. | Einen 4K-Film auf einem Laptop. Du musst nichts einstellen, auto nimmt ihn schon | gering |
 | ![hermite im Vergleich](images/down-hermite-719x174.webp) | | | |
-| **bicubic** | Feine Haare und kleine Schrift verschwimmen, dafür flimmert kaum etwas. **bicubic** ist der weichere von beiden. | Ein 4K-Video in einem kleinen Fenster neben der Arbeit oder einen schwachen Laptop | gering |
+| **bicubic** | Feine Haare und kleine Schrift verschwimmen, dafür flimmert kaum etwas. **bicubic** ist der weichere von beiden. Ein Bicubic mit B = 1, C = 0. | Ein 4K-Video in einem kleinen Fenster neben der Arbeit oder einen schwachen Laptop | gering |
 | ![bicubic im Vergleich](images/down-bicubic-719x174.webp) | | | |
 | **bilinear** | Feine Haare und kleine Schrift verschwimmen, dafür flimmert kaum etwas. **bicubic** ist der weichere von beiden. | Ein 4K-Video in einem kleinen Fenster neben der Arbeit oder einen schwachen Laptop | gering |
 | ![bilinear im Vergleich](images/down-bilinear-719x174.webp) | | | |

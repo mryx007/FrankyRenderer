@@ -55,9 +55,9 @@
 
 **锐度与边缘光晕**
 
-![滤镜比较，在硬边缘上测量，未使用抗振铃](images/filter-map-719x325.webp)
+![滤镜比较，在硬边缘上测量，未额外使用抗振铃](images/filter-map-719x325.webp)
 
-滤镜比较，在硬边缘上测量，未使用抗振铃。越靠右越锐利，越靠上边缘光晕越强。
+滤镜比较，在硬边缘上测量，未额外使用抗振铃。越靠右越锐利，越靠上边缘光晕越强。只有 **ewa_lanczos4sharpest** 内置了抗振铃（0.8）。
 
 <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>
 <a id="scaling-rtx-video-super-resolution"></a>
@@ -74,7 +74,7 @@
 
 **使用 ewa_lanczos。** 显卡较弱时使用 **lanczos** ，很弱时使用 **bilinear** 。
 
-图片展示放大两倍的树枝和文字，右侧为对应的滤镜。 **nearest** 和 **oversample** 使用像素画。
+图片展示放大两倍的树枝和文字，右侧为对应的滤镜。 **nearest** 和 **oversample** 使用像素画。这里同样未额外使用抗振铃。
 
 | 滤镜 | 看到的效果 | 例如适合 | GPU 负载 |
 | --- | --- | --- | --- |
@@ -82,7 +82,7 @@
 | ![ewa_lanczos 对比](images/up-ewa-lanczos-719x174.webp) | | | |
 | **ewa_lanczossharp** | 胡须、针织衫和毛孔比 ewa_lanczos 更突出，但胶片颗粒和压缩色块也更明显。 | 觉得画面略软的干净 1080p 蓝光 | 高 |
 | ![ewa_lanczossharp 对比](images/up-ewa-lanczossharp-719x174.webp) | | | |
-| **ewa_lanczos4sharpest** | 小字和细发达到最清晰。明亮天空前的深色树枝可能出现细细的亮边。 | 在大尺寸 4K 电视上近距离看高质量 1080p 视频，且显卡性能强 | 很高 |
+| **ewa_lanczos4sharpest** | 小字和细发达到最清晰。明亮天空前的深色树枝可能出现细细的亮边。内置 0.8 的抗振铃。 | 在大尺寸 4K 电视上近距离看高质量 1080p 视频，且显卡性能强 | 很高 |
 | ![ewa_lanczos4sharpest 对比](images/up-ewa-lanczos4sharpest-719x174.webp) | | | |
 | **lanczos**（即 **auto** ） | 与 ewa_lanczos 差不多清晰。斜线略显粗糙，白色文字周围可能有淡淡的阴影。 | 用 ewa_lanczos 会卡顿时，在笔记本或较旧显卡上看 1080p 电影 | 中 |
 | ![lanczos 对比](images/up-lanczos-719x174.webp) | | | |
@@ -92,9 +92,9 @@
 | ![spline64 对比](images/up-spline64-719x174.webp) | | | |
 | **lanczos4** | 只有暂停并仔细看头发或草地等处，才能看出与 lanczos 的差别。 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
 | ![lanczos4 对比](images/up-lanczos4-719x174.webp) | | | |
-| **catmull_rom** | 人脸和衣物自然，细发比 lanczos 稍欠锐利。 | 觉得 lanczos 太硬时的 720p 剧集 | 中 |
+| **catmull_rom** | 人脸和衣物自然，细发比 lanczos 稍欠锐利。属于 Bicubic，B = 0，C = 0.5。 | 觉得 lanczos 太硬时的 720p 剧集 | 中 |
 | ![catmull_rom 对比](images/up-catmull-rom-719x174.webp) | | | |
-| **bicubic** | 所有滤镜中最软的。头发和文字比 **bilinear** 更模糊，颗粒和色块则明显减弱。 | 噪点或色块很多的老视频，且噪点比模糊更让人在意时 | 低 |
+| **bicubic** | 所有滤镜中最软的。头发和文字比 **bilinear** 更模糊，颗粒和色块则明显减弱。属于 Bicubic，B = 1，C = 0。 | 噪点或色块很多的老视频，且噪点比模糊更让人在意时 | 低 |
 | ![bicubic 对比](images/up-bicubic-719x174.webp) | | | |
 | **bilinear** | 头发和路牌等小字略显柔和。 | 其他滤镜都卡顿的旧办公笔记本 | 很低 |
 | ![bilinear 对比](images/up-bilinear-719x174.webp) | | | |
@@ -123,7 +123,7 @@
 | ![mitchell 对比](images/down-mitchell-719x174.webp) | | | |
 | **lanczos** | 文字和头发比 mitchell 更锐利，但镜头移动时栅栏或条纹衬衫可能闪烁。 | 人脸特写较多的 4K 电影或谈话节目 | 中 |
 | ![lanczos 对比](images/down-lanczos-719x174.webp) | | | |
-| **catmull_rom** | 头发比 mitchell 更锐利，栅栏比 lanczos 更稳定。 | 觉得 mitchell 太软、lanczos 太躁动时的 4K 电影 | 中 |
+| **catmull_rom** | 头发比 mitchell 更锐利，栅栏比 lanczos 更稳定。属于 Bicubic，B = 0，C = 0.5。 | 觉得 mitchell 太软、lanczos 太躁动时的 4K 电影 | 中 |
 | ![catmull_rom 对比](images/down-catmull-rom-719x174.webp) | | | |
 | **spline36** | 不暂停几乎看不出与 lanczos 的差别。 | 试试是否比 lanczos 更合意，否则可以跳过 | 中 |
 | ![spline36 对比](images/down-spline36-719x174.webp) | | | |
@@ -133,7 +133,7 @@
 | ![lanczos4 对比](images/down-lanczos4-719x174.webp) | | | |
 | **hermite**（即 **auto** ） | 与 mitchell 非常相似：稳定，文字周围没有亮边。 | 在笔记本上看 4K 电影。无需设置，auto 已经使用它 | 低 |
 | ![hermite 对比](images/down-hermite-719x174.webp) | | | |
-| **bicubic** | 细发和小字变得模糊，但几乎没有闪烁。两者中 **bicubic** 更软。 | 工作时在小窗口中播放 4K 视频，或较弱的笔记本 | 低 |
+| **bicubic** | 细发和小字变得模糊，但几乎没有闪烁。两者中 **bicubic** 更软。属于 Bicubic，B = 1，C = 0。 | 工作时在小窗口中播放 4K 视频，或较弱的笔记本 | 低 |
 | ![bicubic 对比](images/down-bicubic-719x174.webp) | | | |
 | **bilinear** | 细发和小字变得模糊，但几乎没有闪烁。两者中 **bicubic** 更软。 | 工作时在小窗口中播放 4K 视频，或较弱的笔记本 | 低 |
 | ![bilinear 对比](images/down-bilinear-719x174.webp) | | | |

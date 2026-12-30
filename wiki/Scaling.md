@@ -55,9 +55,9 @@ Which filter does the work. Blue to the right: the picture gets bigger. Orange t
 
 **Sharpness and outlines**
 
-![Filters compared, measured on a hard edge without Anti-Ringing](images/filter-map-719x325.webp)
+![Filters compared, measured on a hard edge without added Anti-Ringing](images/filter-map-719x325.webp)
 
-Filters compared, measured on a hard edge without Anti-Ringing. Further right is sharper, further up means stronger outlines.
+Filters compared, measured on a hard edge without added Anti-Ringing. Further right is sharper, further up means stronger outlines. Only **ewa_lanczos4sharpest** has some built in (0.8).
 
 <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>
 <a id="scaling-rtx-video-super-resolution"></a>
@@ -74,7 +74,7 @@ Filters compared, measured on a hard edge without Anti-Ringing. Further right is
 
 **Use ewa_lanczos.** On a weaker graphics card use **lanczos**, on a very weak one **bilinear**.
 
-The pictures show branches and lettering at double size, with the described filter on the right. **nearest** and **oversample** use pixel art.
+The pictures show branches and lettering at double size, with the described filter on the right. **nearest** and **oversample** use pixel art. No Anti-Ringing was added here either.
 
 | Filter | What you see | Take it, for example, for | GPU load |
 | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ The pictures show branches and lettering at double size, with the described filt
 | ![ewa_lanczos compared](images/up-ewa-lanczos-719x174.webp) | | | |
 | **ewa_lanczossharp** | Beard hair, knitwear and skin pores stand out more than with ewa_lanczos. Film grain and compression blocks stand out more too. | A clean 1080p Blu-ray that looks a bit too soft to you | high |
 | ![ewa_lanczossharp compared](images/up-ewa-lanczossharp-719x174.webp) | | | |
-| **ewa_lanczos4sharpest** | Small lettering and fine hair are as crisp as possible. Dark branches against a bright sky can get a thin bright outline. | A very good 1080p source on a big 4K TV, when you sit close and have a fast graphics card | very high |
+| **ewa_lanczos4sharpest** | Small lettering and fine hair are as crisp as possible. Dark branches against a bright sky can get a thin bright outline. Has Anti-Ringing 0.8 built in. | A very good 1080p source on a big 4K TV, when you sit close and have a fast graphics card | very high |
 | ![ewa_lanczos4sharpest compared](images/up-ewa-lanczos4sharpest-719x174.webp) | | | |
 | **lanczos** (this is **auto**) | About as clear as ewa_lanczos. Slanted lines look slightly rougher, and white lettering can get a faint shadow around it. | A 1080p movie on a laptop or an older graphics card, when ewa_lanczos makes playback stutter | medium |
 | ![lanczos compared](images/up-lanczos-719x174.webp) | | | |
@@ -92,9 +92,9 @@ The pictures show branches and lettering at double size, with the described filt
 | ![spline64 compared](images/up-spline64-719x174.webp) | | | |
 | **lanczos4** | You need to pause and look closely to see a difference from lanczos, for example in hair or grass. | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
 | ![lanczos4 compared](images/up-lanczos4-719x174.webp) | | | |
-| **catmull_rom** | Faces and clothing look natural, fine hair a little less crisp than with lanczos. | A 720p series, when lanczos looks too hard to you | medium |
+| **catmull_rom** | Faces and clothing look natural, fine hair a little less crisp than with lanczos. A bicubic with B = 0, C = 0.5. | A 720p series, when lanczos looks too hard to you | medium |
 | ![catmull_rom compared](images/up-catmull-rom-719x174.webp) | | | |
-| **bicubic** | The softest filter of all. Hair and lettering are blurry, more than with **bilinear**. Grain and blocks are much less noticeable. | An old, very noisy or blocky video, when the noise bothers you more than the blur | low |
+| **bicubic** | The softest filter of all. Hair and lettering are blurry, more than with **bilinear**. Grain and blocks are much less noticeable. A bicubic with B = 1, C = 0. | An old, very noisy or blocky video, when the noise bothers you more than the blur | low |
 | ![bicubic compared](images/up-bicubic-719x174.webp) | | | |
 | **bilinear** | Hair and small lettering, such as a street sign, look a little soft. | An old office laptop, when everything else stutters | very low |
 | ![bilinear compared](images/up-bilinear-719x174.webp) | | | |
@@ -123,7 +123,7 @@ The pictures show branches and lettering, scaled down from 4K. The described fil
 | ![mitchell compared](images/down-mitchell-719x174.webp) | | | |
 | **lanczos** | Lettering and hair are crisper than with mitchell. A fence or a striped shirt can shimmer when the camera moves. | A 4K movie with many close-ups of faces, or a talk show | medium |
 | ![lanczos compared](images/down-lanczos-719x174.webp) | | | |
-| **catmull_rom** | Hair is crisper than with mitchell, and a fence stays calmer than with lanczos. | A 4K movie, when mitchell looks too soft and lanczos too restless | medium |
+| **catmull_rom** | Hair is crisper than with mitchell, and a fence stays calmer than with lanczos. A bicubic with B = 0, C = 0.5. | A 4K movie, when mitchell looks too soft and lanczos too restless | medium |
 | ![catmull_rom compared](images/down-catmull-rom-719x174.webp) | | | |
 | **spline36** | You will hardly see a difference from lanczos without pausing. | Trying out whether you like it better than lanczos. Otherwise skip it | medium |
 | ![spline36 compared](images/down-spline36-719x174.webp) | | | |
@@ -133,7 +133,7 @@ The pictures show branches and lettering, scaled down from 4K. The described fil
 | ![lanczos4 compared](images/down-lanczos4-719x174.webp) | | | |
 | **hermite** (this is **auto**) | Very similar to mitchell: calm, with no bright outlines around lettering. | A 4K movie on a laptop. You do not have to set anything, auto already uses it | low |
 | ![hermite compared](images/down-hermite-719x174.webp) | | | |
-| **bicubic** | Fine hair and small lettering blur, but hardly anything shimmers. **bicubic** is the softer of the two. | A 4K video in a small window while you work, or a weak laptop | low |
+| **bicubic** | Fine hair and small lettering blur, but hardly anything shimmers. **bicubic** is the softer of the two. A bicubic with B = 1, C = 0. | A 4K video in a small window while you work, or a weak laptop | low |
 | ![bicubic compared](images/down-bicubic-719x174.webp) | | | |
 | **bilinear** | Fine hair and small lettering blur, but hardly anything shimmers. **bicubic** is the softer of the two. | A 4K video in a small window while you work, or a weak laptop | low |
 | ![bilinear compared](images/down-bilinear-719x174.webp) | | | |
