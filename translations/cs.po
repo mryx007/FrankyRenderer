@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FrankyRenderer\n"
-"PO-Revision-Date: 2026-12-12 10:51+0000\n"
+"PO-Revision-Date: 2026-12-30 23:07+0000\n"
 "Last-Translator: Michal Várady <majkl82@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/frankyrenderer/"
 "settings-menu/cs/>\n"
@@ -3730,92 +3730,82 @@ msgstr ""
 
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
-msgstr "Upravuje místní kontrast v tmavých a světlých oblastech."
+msgstr "Upravuje místní kontrast ve stínech a světlech."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "SHIFT (SHIFT)"
-msgstr "Násobitel rozestupu vzorků (SHIFT)"
+msgstr "SHIFT"
 
 #. Setting description (Shaders > Clarity > SHIFT (SHIFT))
 msgid ""
 "Adjust SHIFT for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
-"Nastaví, jak daleko od středu filtr odebírá vzorky při rozostření. Výchozí "
-"hodnota odpovídá nastavení autora shaderu."
+"Nastaví parametr SHIFT. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Shadow Strength (STRD)"
-msgstr "Síla účinku ve stínech (STRD)"
+msgstr "Síla ve stínech (STRD)"
 
 #. Setting description (Shaders > Clarity > Shadow Strength (STRD))
 msgid ""
 "Adjust Shadow Strength for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
-"Nastaví sílu úpravy místního kontrastu ve stínech. Výchozí hodnota odpovídá "
-"nastavení autora shaderu."
+"Nastaví sílu ve stínech. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Highlight Strength (STRL)"
-msgstr "Síla účinku ve světlech (STRL)"
+msgstr "Síla ve světlech (STRL)"
 
 #. Setting description (Shaders > Clarity > Highlight Strength (STRL))
 msgid ""
 "Adjust Highlight Strength for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
-"Nastaví sílu úpravy místního kontrastu ve světlech. Výchozí hodnota odpovídá "
-"nastavení autora shaderu."
+"Nastaví sílu ve světlech. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "BM (BM)"
-msgstr "Režim prolnutí (BM)"
+msgstr "BM"
 
 #. Setting description (Shaders > Clarity > BM (BM))
 msgid ""
 "Adjust BM for this shader. The default preserves the shader author's setting."
-msgstr ""
-"Určuje, jak se úprava kontrastu prolne s původním obrazem. Výchozí hodnota "
-"odpovídá nastavení autora shaderu."
+msgstr "Nastaví parametr BM. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "CD (CD)"
-msgstr "Práh zeslabení ve stínech (CD)"
+msgstr "CD"
 
 #. Setting description (Shaders > Clarity > CD (CD))
 msgid ""
 "Adjust CD for this shader. The default preserves the shader author's setting."
-msgstr ""
-"Nastaví prahovou hodnotu, kolem které se účinek postupně zeslabuje směrem k "
-"tmavším tónům. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr "Nastaví parametr CD. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "CL (CL)"
-msgstr "Práh zeslabení ve světlech (CL)"
+msgstr "CL"
 
 #. Setting description (Shaders > Clarity > CL (CL))
 msgid ""
 "Adjust CL for this shader. The default preserves the shader author's setting."
-msgstr ""
-"Nastaví prahovou hodnotu, kolem které se účinek postupně zeslabuje směrem ke "
-"světlejším tónům. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr "Nastaví parametr CL. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Section description (Shaders > FSRCNNX 2x)
 msgid "Neural 2x upscaling. Activates only when enlargement is sufficient."
 msgstr ""
-"Dvojnásobné zvětšení pomocí neuronové sítě. Aktivuje se pouze při "
-"dostatečném zvětšení."
+"Zvětšení 2× pomocí neuronové sítě. Aktivuje se jen při dostatečném zvětšení."
 
 #. Section description (Shaders > AiUpscale Photo 2x)
 msgid "Photo-oriented neural 2x upscaling."
-msgstr "Dvojnásobné zvětšení fotografií pomocí neuronové sítě."
+msgstr "Zvětšení 2× neuronovou sítí, zejména pro fotografie."
 
 #. Setting name (Shaders > AiUpscale Photo 2x)
 #. Setting name (Shortcuts > )
@@ -3826,9 +3816,7 @@ msgstr "Doostření (SHARP)"
 msgid ""
 "Adjust Sharpen for this shader. The default preserves the shader author's "
 "setting."
-msgstr ""
-"Přepíná mezi běžnou a ostřejší variantou zvětšení. Výchozí hodnota odpovídá "
-"nastavení autora shaderu."
+msgstr "Nastaví doostření. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Section description (Shaders > RAVU Zoom AR R2)
 msgid "Adaptive upscaling with anti-ringing. Radius 2, the fastest RAVU Zoom."
@@ -3839,18 +3827,17 @@ msgstr ""
 #. Section description (Shaders > RAVU Zoom R3)
 msgid "Adaptive upscaling with radius 3. More detail than R2, slower."
 msgstr ""
-"Adaptivní zvětšování s poloměrem 3. Zachovává více detailů než R2 a pracuje "
-"pomaleji."
+"Adaptivní zvětšování s poloměrem 3. Více detailů než u R2, nižší rychlost."
 
 #. Section description (Shaders > RAVU Zoom AR R3)
 msgid "Radius 3 with anti-ringing. Highest RAVU quality, slowest."
 msgstr ""
-"Poloměr 3 s potlačením zvlnění kolem hran. Nabízí nejvyšší kvalitu z variant "
-"RAVU a pracuje nejpomaleji."
+"Poloměr 3 s potlačením zvlnění kolem hran. Nejvyšší kvalita a nejnižší "
+"rychlost z variant RAVU."
 
 #. Section description (Shaders > Anime4K CNN 2x M)
 msgid "For 2D animation. Neural 2x upscaling."
-msgstr "Pro 2D animaci. Dvojnásobné zvětšení pomocí neuronové sítě."
+msgstr "Pro 2D animaci. Zvětšení 2× pomocí neuronové sítě."
 
 #. Section description (Shaders > ArtCNN C4F16)
 msgid "For 2D animation. Initial shader compilation can take several seconds."
@@ -3858,16 +3845,15 @@ msgstr "Pro 2D animaci. První kompilace shaderu může trvat několik sekund."
 
 #. Section description (Shaders > CuNNy 2x12 DS)
 msgid "For 2D animation. Neural 2x upscaling with denoising."
-msgstr ""
-"Pro 2D animaci. Dvojnásobné zvětšení pomocí neuronové sítě s potlačením šumu."
+msgstr "Pro 2D animaci. Zvětšení 2× pomocí neuronové sítě s potlačením šumu."
 
 #. Section description (Shaders > SSimDownscaler)
 msgid ""
 "Refine image downscaling. Requires a smaller output size; works best with "
 "Mitchell as downscaler."
 msgstr ""
-"Vylepšuje výsledek zmenšování obrazu. Vyžaduje menší rozměry výstupu a "
-"nejlépe funguje s filtrem Mitchell."
+"Vylepšuje zmenšování obrazu. Vyžaduje menší rozměry výstupu a nejlépe "
+"funguje s filtrem Mitchell."
 
 #. Setting name (Shaders > SSimDownscaler)
 #. Setting name (Shortcuts > )
@@ -3876,8 +3862,7 @@ msgstr "Dodatečné doostření (THR)"
 
 #. Setting description (Shaders > SSimDownscaler > Oversharp (THR))
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
-msgstr ""
-"Přidává doostření k úpravě pomocí SSIM. Výchozí hodnota podle autora je 0."
+msgstr "Přidává doostření k SSIM. Výchozí hodnota autora je 0."
 
 #. Setting name (Shaders > SSimDownscaler)
 #. Setting name (Shortcuts > )
@@ -3897,16 +3882,14 @@ msgstr "Zmenšuje obraz se zachováním detailů. Vyžaduje menší rozměry vý
 #. Setting name (Shaders > DPID)
 #. Setting name (Shortcuts > )
 msgid "LBD (LBD)"
-msgstr "Zvýraznění detailů (LBD)"
+msgstr "LBD"
 
 #. Setting description (Shaders > DPID > LBD (LBD))
 msgid ""
 "Adjust LBD for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
-"Nastaví, jak výrazně se při zmenšování upřednostní vzorky, které se více "
-"liší od místní referenční barvy. Výchozí hodnota odpovídá nastavení autora "
-"shaderu."
+"Nastaví parametr LBD. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Category
 #. Category heading
