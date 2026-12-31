@@ -218,6 +218,7 @@ article :is(th, td):first-child { border-inline-end: 1px solid light-dark(#c3bad
 .entry-use span { font-weight: 650; }
 .entry .entry-caption { margin-top: .4rem; color: var(--muted); font-size: .94rem; }
 .entry img { display: block; width: 100%; margin-top: .8rem; border-radius: .3rem; }
+.entry img:first-child { margin-top: 0; }
 article .settings-table :is(th, td):first-child { width: 33%; }
 /* Previous and next page: the whole field is the link. */
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 2.2rem; }

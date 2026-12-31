@@ -303,6 +303,8 @@ function renderChapter(page, source) {
     wrapper.append(table);
   }
 
+  if (!home) boxPictures(doc.content);
+
   const sourceLink = element('a', translations[page.language].source);
   sourceLink.href = `https://github.com/mryx007/FrankyRenderer/blob/gh-pages/wiki/${page.id}.md`;
   const footer = element('p', '', 'article-source');
@@ -312,6 +314,34 @@ function renderChapter(page, source) {
   breadcrumb.hidden = home;
   breadcrumb.replaceChildren(routeLink(translations[page.language].home, prefixes[page.language] + 'Home'), document.createTextNode(' / ' + page.title));
   buildSectionList(home);
+}
+
+// A picture with its explanation becomes a box like the settings. Pictures that
+// follow each other share one box. A list below, as for the menu, stays outside.
+function boxPictures(content) {
+  for (const picture of [...content.children]) {
+    if (picture.tagName !== 'P' || picture.children.length !== 1 || picture.textContent.trim()) continue;
+    const image = picture.querySelector('img');
+    const caption = picture.nextElementSibling;
+    if (!image || caption?.tagName !== 'P') continue;
+    const entry = element('section', '', 'entry');
+    const title = picture.previousElementSibling;
+    if (title?.classList.contains('picture-title')) {
+      const name = element('h4');
+      name.append(...title.childNodes);
+      entry.append(name);
+      title.remove();
+    }
+    caption.className = 'entry-caption';
+    let box = picture.previousElementSibling;
+    if (!box?.classList.contains('pictures')) {
+      box = element('div', '', 'entries pictures');
+      picture.before(box);
+    }
+    picture.remove();
+    entry.append(image, caption);
+    box.append(entry);
+  }
 }
 
 function buildSectionList(home) {
