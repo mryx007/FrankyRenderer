@@ -850,7 +850,7 @@ msgstr "Diffusion d'erreur : simple"
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: False Floyd-Steinberg"
-msgstr "Diffusion d'erreur : faux Floyd-Steinberg"
+msgstr "Diffusion d'erreur : False Floyd-Steinberg"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )

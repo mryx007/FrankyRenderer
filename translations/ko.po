@@ -833,7 +833,7 @@ msgstr "오류 확산 : 단순"
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: False Floyd-Steinberg"
-msgstr "오류 확산 : 변형 플로이드-스타인버그"
+msgstr "오류 확산 : False 플로이드-스타인버그"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
@@ -1022,7 +1022,7 @@ msgstr "스케일링"
 #. Category description
 msgid ""
 "Built-in scaling filters, RTX Video Super Resolution and custom filters."
-msgstr "내장 스케일링 필터, 초고해상도 영상 개선 및 커스텀 필터입니다."
+msgstr "내장 스케일링 필터, RTX Video Super Resolution 및 커스텀 필터입니다."
 
 #. Tab (Scaling)
 #. Section heading (Scaling)
@@ -1037,7 +1037,7 @@ msgstr "커스텀 필터"
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
 msgid "RTX Video Super Resolution"
-msgstr "초고해상도 영상 개선"
+msgstr "RTX Video Super Resolution"
 
 #. Setting description (Scaling > Filters > RTX Video Super Resolution)
 msgid ""
@@ -2261,7 +2261,7 @@ msgstr "색역 외 영역 강조 표시"
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )
 msgid "RTX Video HDR"
-msgstr "초고해상도 영상 HDR"
+msgstr "RTX Video HDR"
 
 #. Setting description (HDR > HDR Output > RTX Video HDR)
 msgid ""
@@ -2269,7 +2269,7 @@ msgid ""
 "GPU and RTX Video HDR in the NVIDIA app."
 msgstr ""
 "엔비디아 드라이버를 통한 AI 기반 SDR-HDR 변환입니다. 윈도 HDR, RTX GPU, 그리"
-"고 엔비디아 앱의 초고해상도 영상 HDR이 필요합니다."
+"고 엔비디아 앱의 RTX Video HDR이 필요합니다."
 
 #. Setting name (HDR > HDR Output)
 #. Setting name (Shortcuts > )

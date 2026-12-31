@@ -850,7 +850,7 @@ msgstr "Hata Yayılımı: Basit"
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: False Floyd-Steinberg"
-msgstr "Hata Yayılımı: Sahte Floyd-Steinberg"
+msgstr "Hata Yayılımı: False Floyd-Steinberg"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )

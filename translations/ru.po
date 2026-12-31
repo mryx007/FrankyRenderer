@@ -845,7 +845,7 @@ msgstr "Диффузия ошибки: простая"
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: False Floyd-Steinberg"
-msgstr "Диффузия ошибки: ложный Флойд–Стейнберг"
+msgstr "Диффузия ошибки: False Floyd-Steinberg"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
