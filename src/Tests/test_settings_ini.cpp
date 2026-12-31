@@ -1,5 +1,9 @@
 #include "Settings/SettingsIni.h"
+#include "Settings/SettingsStore.h"
 #include <cstdio>
+#include <filesystem>
+#include <fstream>
+#include <process.h>
 #include <sstream>
 
 static void Require(bool ok, const char* message)
@@ -22,10 +26,43 @@ static void Reject(const std::string& text)
     Require(rejected, "Invalid INI was accepted");
 }
 
-int wmain()
+// A change just before the process ends is written while it closes. The file
+// must stay readable then: raw blocks are lost when a later version grows them.
+static int ChangeAndExit(const wchar_t* path)
 {
+    SetEnvironmentVariableW(L"PLACEBO_RENDERER_TEST_ROOT", L"Software\\FrankyRendererLateChange");
+    SetEnvironmentVariableW(L"PLACEBO_RENDERER_TEST_INI", path);
+    PlaceboSettings settings;
+    strcpy_s(settings.scaling.filters[0].filter, "ewa_lanczos");
+    if (FAILED(SaveSettings(settings)))
+        return 1;
+    settings.brightness = .25f;
+    return FAILED(SaveSettings(settings)); // waits for the end of the process
+}
+
+static void CheckChangeAtExit(const wchar_t* program)
+{
+    const auto file = std::filesystem::temp_directory_path() / L"franky-late-change.ini";
+    std::filesystem::remove(file);
+    const auto quoted = [](const std::wstring& text) { return L"\"" + text + L"\""; };
+    Require(!_wspawnl(_P_WAIT, program, quoted(program).c_str(), L"late", quoted(file.wstring()).c_str(), nullptr),
+            "The late change was not saved");
+    std::stringstream text;
+    text << std::ifstream(file, std::ios::binary).rdbuf();
+    std::filesystem::remove(file);
+    Require(text.str().find("0.25") != std::string::npos, "The late change is missing");
+    Require(text.str().find("Scaling.upscaler.filter=\"ewa_lanczos\"") != std::string::npos &&
+                text.str().find("hex:") == std::string::npos,
+            "A change just before the end leaves raw blocks in the file");
+}
+
+int wmain(int argc, wchar_t** argv)
+{
+    if (argc == 3 && !wcscmp(argv[1], L"late"))
+        return ChangeAndExit(argv[2]);
     try
     {
+        CheckChangeAtExit(argv[0]);
         PlaceboSettings original;
         for (int depth : {4, 5})
         {
