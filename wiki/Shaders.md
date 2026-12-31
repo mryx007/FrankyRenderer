@@ -564,9 +564,9 @@ The [chain order](#shaders-chain-controls-automatic-order) sets when the shader 
 
 Uses local image detail when reducing size. Try Mitchell as a starting point. Oversharp (THR) adds sharpening.
 
-![Close-up of lettering, scaled down](images/shader-ssimdownscaler-719x192.webp)
+![Close-up of lettering, scaled down](images/shader-ssimdownscaler-718x185.webp)
 
-Close-up of lettering, scaled down. With **On** the contrast at the edges is higher.
+Close-up of lettering, scaled down from 4K. With **On** the letters are clearer, thin dark edges remain around them. With **Anti-Ringing (AR)** also on and [Global Anti-Ringing](Scaling.md#scaling-filters-global-anti-ringing) at 1, the dark edges are almost gone.
 
 | Setting | What it does |
 | --- | --- |

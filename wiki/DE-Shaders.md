@@ -564,9 +564,9 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der S
 
 Verfeinert das Verkleinern anhand lokaler Bildstruktur. Mitchell eignet sich als Ausgangspunkt. Überschärfung (THR) ergänzt die Schärfung.
 
-![Nahaufnahme von Schrift, verkleinert](images/shader-ssimdownscaler-719x192.webp)
+![Nahaufnahme von Schrift, verkleinert](images/shader-ssimdownscaler-718x185.webp)
 
-Nahaufnahme von Schrift, verkleinert. Bei **On** (Ein) ist der Kontrast an den Kanten höher.
+Nahaufnahme von Schrift, von 4K verkleinert. Bei **On** (Ein) sind die Buchstaben klarer, dünne dunkle Säume bleiben. Ist auch **Unterdrückung von Ringing (AR)** ein und steht [Globale Unterdrückung von Ringing](DE-Scaling.md#scaling-filters-global-anti-ringing) auf 1, sind die Säume fast weg.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |

@@ -564,9 +564,9 @@
 
 缩小画面时利用局部图像细节。可从 Mitchell 开始。“过度锐化 (THR)”会额外增加锐化。
 
-![缩小后的文字特写](images/shader-ssimdownscaler-719x192.webp)
+![缩小后的文字特写](images/shader-ssimdownscaler-718x185.webp)
 
-缩小后的文字特写。选择 **On** （开启）时边缘对比更强。
+从 4K 缩小后的文字特写。选择 **On** （开启）时字母更清晰，但边缘仍有细细的暗边。再开启**抗振铃 (AR)** 并将[全局抗振铃](ZH-Scaling.md#scaling-filters-global-anti-ringing)设为 1，暗边几乎消失。
 
 | 设置 | 作用 |
 | --- | --- |
