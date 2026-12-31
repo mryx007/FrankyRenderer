@@ -52,10 +52,33 @@ inline constexpr D2DScalerPreset D2DScalerPresets[] = {
     {"mitchell_clamp", L"Clamped Mitchell spline frame mixing", 4},
 };
 
+// The filter behind Default, saved as "auto"; empty for the chroma planes, which follow the image filters.
+inline std::string D2DAutoScaler(int role)
+{
+    const auto& defaults = pl_render_default_params;
+    const auto* filter = role == 0   ? defaults.upscaler
+                         : role == 1 ? defaults.downscaler
+                         : role == 4 ? defaults.frame_mixer
+                                     : nullptr;
+    return filter ? filter->name : "";
+}
+
+inline std::wstring D2DScalerLabel(int role, const char* name)
+{
+    if (strcmp(name, "auto"))
+        return D2DWide(name);
+    if (role == 2)
+        return L"Default (as Upscaler)";
+    if (role == 3)
+        return L"Default (as Downscaler)";
+    return D2DWide(("Default (" + D2DAutoScaler(role) + ")").c_str());
+}
+
 inline std::wstring D2DScalerDescription(int role, const char* name)
 {
     if (!strcmp(name, "auto"))
-        return L"Use the renderer's default filter.";
+        return role == 2 || role == 3 ? L"Use the corresponding image scaling filter."
+                                      : D2DScalerDescription(role, D2DAutoScaler(role).c_str());
     if (!strcmp(name, "custom"))
         return L"Configure a custom filter using the controls below.";
     if (!strcmp(name, "none"))
@@ -401,7 +424,7 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             offered = DisplayModes::Describe(monitor.szDevice, [](const wchar_t* text) { return Tr(text); });
         }
         list.desc = L"Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and 59 mean "
-                    L"23.976, 29.97 and 59.94 Hz.";
+                    L"23.976, 29.97 and 59.94 Hz. Most films need 23, not 24.";
         if (!offered.empty())
             list.desc += L"\n" + offered;
         mode.controls.push_back(std::move(list));
@@ -472,6 +495,10 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                       L"Field Order",
                       &s.fieldOverride,
                       {{0, L"Auto (Source Flags)"}, {1, L"Top Field First"}, {2, L"Bottom Field First"}}));
+        auto film = D2DBool(
+            s, L"Film Detection (IVTC)", &s.ivtc, L"Shows films stored in interlaced video without deinterlacing.");
+        film.enabled = [&s] { return s.deinterlacing != 0; };
+        f.controls.push_back(std::move(film));
         auto& t = card(p, L"Dithering");
         t.controls.push_back(D2DChoice(
             s, L"Algorithm", &s.ditherMethod, D2DChoices(DitherChoices), L"Error diffusion costs more GPU time."));
@@ -502,8 +529,10 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             { return strcmp(f.filter, "custom") != 0 && (role != 0 || !s.rtxSuperResolution); };
             for (int i = 0; i < int(names.size()); i++)
                 // The switch in Custom Filters turns custom on and off.
-                n.choices.push_back(
-                    {i, D2DWide(names[i].c_str()), D2DScalerDescription(role, names[i].c_str()), names[i] != "custom"});
+                n.choices.push_back({i,
+                                     D2DScalerLabel(role, names[i].c_str()),
+                                     D2DScalerDescription(role, names[i].c_str()),
+                                     names[i] != "custom"});
             n.get = [&f, names]
             {
                 for (int i = 0; i < int(names.size()); i++)
@@ -610,8 +639,11 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                 n.kind = ControlKind::Choice;
                 n.enabled = enabled;
                 for (int j = 0; j < int(names.size()); j++)
-                    n.choices.push_back(
-                        {j, D2DWide(names[j].c_str()), kind == 0 ? D2DScalerDescription(role, names[j].c_str()) : L""});
+                    n.choices.push_back({j,
+                                         kind == 0            ? D2DScalerLabel(role, names[j].c_str())
+                                         : names[j] == "auto" ? L"Default (Starting Filter)"
+                                                              : D2DWide(names[j].c_str()),
+                                         kind == 0 ? D2DScalerDescription(role, names[j].c_str()) : L""});
                 n.get = [field, names]
                 {
                     for (int j = 0; j < int(names.size()); j++)
@@ -708,9 +740,21 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                                      L"Protect Burned-in Subtitles",
                                      &s.blackBars.keepSubtitles,
                                      L"Temporarily restore bars if they contain visible content."));
-        c.controls.push_back(D2DChoice(
-            s, L"Zoom Mode", &s.blackBars.zoom, {{0, L"Fit (Keep All Content)"}, {1, L"Fill (May Crop Content)"}}));
+        c.controls.push_back(
+            D2DChoice(s,
+                      L"Zoom Mode",
+                      &s.blackBars.zoom,
+                      {{0, L"Fit (Keep All Content)"}, {1, L"Fill (May Crop Content)"}, {2, L"Fill Small Bars Only"}}));
         c.controls.push_back(D2DNumber(s, L"Black Threshold", &s.blackBars.threshold, 0, 10, .01f));
+        c.controls.push_back(D2DBool(s,
+                                     L"Anamorphic Lens",
+                                     &s.anamorphic,
+                                     L"Squeezes the full-screen picture for the lens and crops black bars."));
+        auto factor =
+            D2DNumber(s, L"Lens Factor", &s.anamorphicFactor, 1, 2, .001f, L"How much the lens widens the picture.");
+        factor.keyStep = .01f;
+        factor.enabled = [&s] { return s.anamorphic != FALSE; };
+        c.controls.push_back(std::move(factor));
     }
     {
         auto& p = page(L"Color Adjustment",
@@ -926,6 +970,7 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
         };
         auto displayCurves = curves({{0, L"Auto"}});
         displayCurves.push_back({1, L"BT.1886"});
+        displayCurves.push_back({2, L"sRGB"});
         auto gamma = D2DChoice(s,
                                L"Display Gamma",
                                &s.displayGammaCurve,
@@ -940,9 +985,9 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
                                   0,
                                   1000000,
                                   100,
-                                  L"For BT.1886: the display's measured contrast, e.g. 1000 for 1000:1. 0 means "
-                                  L"infinite (OLED), where BT.1886 equals 2.40.");
-        contrast.enabled = [&s] { return !s.iccEnabled && s.displayGammaCurve == 1; };
+                                  L"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is tone "
+                                  L"mapped to SDR. 0 means infinite (OLED).");
+        contrast.enabled = [&s] { return !s.iccEnabled; };
         g.controls.push_back(std::move(contrast));
         auto sdr = D2DChoice(s,
                              L"SDR Gamma Processing",

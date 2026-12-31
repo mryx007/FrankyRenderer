@@ -1,6 +1,7 @@
 #include <streams.h>
 #include <atomic>
 #include <mutex>
+#include <optional>
 #include "Processor.h"
 #include "Runtime.h"
 #include "Transport.h"
@@ -164,6 +165,7 @@ struct DvProcessor::State
     // pictures (SVP) delivers others, to which no enhancement layer belongs.
     int baseWidth = 0, baseHeight = 0;
     REFERENCE_TIME baseDuration = 0;
+    std::optional<LONGLONG> layerOrigin; // time zero of this file's enhancement layer
     bool changed = false;
 
     ~State()
@@ -189,6 +191,7 @@ struct DvProcessor::State
                 container = {};
                 baseWidth = baseHeight = 0;
                 baseDuration = 0;
+                layerOrigin.reset();
                 changed = false;
             }
             // A Blu-ray playlist plays its clips; inspect the first one.
@@ -314,13 +317,28 @@ struct DvProcessor::State
         }
     }
 
+    // The film goes on with its base layer when the enhancement layer cannot
+    // be read or fits none of its pictures; a lost device is another matter.
+    bool LeaveLayer(const char* reason, ID3D11Device* fallback)
+    {
+        auto* device = decoderDevice ? decoderDevice.Get() : fallback;
+        if (device && FAILED(device->GetDeviceRemovedReason()))
+            return false;
+        Trace("Dolby Vision Profile 7 enhancement layer off: %s", reason);
+        changed = true;
+        source.baseOnly = source.layerFailed = true;
+        layered = false;
+        Reset();
+        return true;
+    }
+
     void Open(ID3D11Device* fallback)
     {
         if (reader)
             return;
         check(layered && !filename.empty(), "local Profile 7 filename required");
         gpu = std::make_unique<DvGpu>(decoderDevice ? decoderDevice.Get() : fallback);
-        reader = std::make_unique<TitleEnhancementReader>(filename, gpu->d3d->device, &cancelled);
+        reader = std::make_unique<TitleEnhancementReader>(filename, gpu->d3d->device, &cancelled, layerOrigin);
         LogDv("opened enhancement only; existing base decoder retained");
     }
 
@@ -802,9 +820,31 @@ HRESULT DvProcessor::Prepare(IFilterGraph* graph,
         if (absolute < 0)
             return S_OK;
         auto deviceGuard = std::make_unique<DeviceMutexGuard>(decoderMutex);
-        s.Open(fallback);
-        std::unique_ptr<AVFrame, void (*)(AVFrame*)> el(reader->ForTime(absolute),
-                                                        [](AVFrame* f) { av_frame_free(&f); });
+        std::unique_ptr<AVFrame, void (*)(AVFrame*)> el(nullptr, [](AVFrame* f) { av_frame_free(&f); });
+        // A second try from scratch gets over a passing fault of drive or driver.
+        for (int attempt = 1; !el; ++attempt)
+        {
+            try
+            {
+                s.Open(fallback);
+                el.reset(reader->ForTime(absolute));
+            }
+            catch (const std::exception& error)
+            {
+                LogDv(error.what(), absolute, E_FAIL);
+                if (s.cancelled)
+                    throw;
+                if (attempt == 1)
+                {
+                    s.Reset();
+                    s.layerOrigin.reset();
+                }
+                else if (s.LeaveLayer(error.what(), fallback))
+                    return S_FALSE;
+                else
+                    throw;
+            }
+        }
         auto sd = av_frame_get_side_data(el.get(), AV_FRAME_DATA_DOVI_METADATA);
         check(sd != nullptr, "matched enhancement DV metadata");
         auto picture = std::make_shared<DvPicture>();

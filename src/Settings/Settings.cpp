@@ -109,6 +109,8 @@ static PlaceboSettings Salvage(const PlaceboSettings& loaded)
         FIELD(userShaders),
         FIELD(blackBars),
         FIELD(imagePosition),
+        FIELD(anamorphic),
+        FIELD(anamorphicFactor),
         FIELD(extras),
         // Dependent pairs first together, then individually.
         GROUP(d.kneeMinimum = s.kneeMinimum; d.kneeMaximum = s.kneeMaximum),
@@ -138,6 +140,7 @@ static PlaceboSettings Salvage(const PlaceboSettings& loaded)
         COPY_TEXT(downscaler),
         FIELD(deinterlacing),
         FIELD(fieldOverride),
+        FIELD(ivtc),
         FIELD(toneMapping),
         FIELD(hdrNits),
         FIELD(antiringing),
@@ -366,6 +369,8 @@ PlaceboSettings LoadSettings(const std::wstring& display)
     Bool(key, L"StatisticsOverTopBar", settings.statisticsOverTopBar);
     Bool(key, L"StatisticsOverBottomBar", settings.statisticsOverBottomBar);
     Bool(key, L"LinearDownscaling", settings.linearDownscaling);
+    Bool(key, L"Anamorphic", settings.anamorphic);
+    Float(key, L"AnamorphicFactor", settings.anamorphicFactor);
     Bool(key, L"DisplayModeSwitch", settings.displayModeSwitch);
     String(key, L"DisplayModes", settings.displayModes);
     Float(key, L"DisplayModeDelay", settings.displayModeDelay);
@@ -432,6 +437,11 @@ PlaceboSettings LoadSettings(const std::wstring& display)
         settings.fieldOverride = static_cast<int>(value);
     size = 4;
     value = 0;
+    if (key.Query(L"Ivtc", &type, reinterpret_cast<BYTE*>(&value), &size) == ERROR_SUCCESS && type == REG_DWORD &&
+        size == 4 && value <= 1)
+        settings.ivtc = static_cast<BOOL>(value);
+    size = 4;
+    value = 0;
     if (key.Query(L"ToneMapping", &type, reinterpret_cast<BYTE*>(&value), &size) == ERROR_SUCCESS &&
         type == REG_DWORD && size == 4 && value < std::size(ToneChoices))
         settings.toneMapping = static_cast<int>(value);
@@ -473,7 +483,7 @@ PlaceboSettings LoadSettings(const std::wstring& display)
     size = 4;
     value = 0;
     if (key.Query(L"DisplayGammaCurve", &type, reinterpret_cast<BYTE*>(&value), &size) == ERROR_SUCCESS &&
-        type == REG_DWORD && size == 4 && (value <= 1 || ValidGammaCurve(static_cast<int>(value))))
+        type == REG_DWORD && size == 4 && ValidDisplayGamma(static_cast<int>(value)))
         settings.displayGammaCurve = static_cast<int>(value);
     else
     {
@@ -576,6 +586,8 @@ HRESULT ValidateSettings(const PlaceboSettings& s)
         return E_INVALIDARG;
     if (!ValidBlackBars(s.blackBars) || s.imagePosition < 0 || s.imagePosition > 2)
         return E_INVALIDARG;
+    if ((s.anamorphic != FALSE && s.anamorphic != TRUE) || !(s.anamorphicFactor >= 1 && s.anamorphicFactor <= 2))
+        return E_INVALIDARG;
     if (!ValidExtras(s.extras))
         return E_INVALIDARG;
     if (!ValidCombinedMapping(s))
@@ -588,15 +600,14 @@ HRESULT ValidateSettings(const PlaceboSettings& s)
         return E_INVALIDARG;
     if (s.cpuQueue < 1 || s.cpuQueue > 32 || s.gpuQueue < 2 || s.gpuQueue > 16)
         return E_INVALIDARG;
-    if ((s.displayGammaCurve != 0 && s.displayGammaCurve != 1 && !ValidGammaCurve(s.displayGammaCurve)) ||
-        (s.sdrGammaCurve != 0 && !ValidGammaCurve(s.sdrGammaCurve)) ||
+    if (!ValidDisplayGamma(s.displayGammaCurve) || (s.sdrGammaCurve != 0 && !ValidGammaCurve(s.sdrGammaCurve)) ||
         (s.hdrSdrGammaCurve != 0 && s.hdrSdrGammaCurve != 1 && !ValidGammaCurve(s.hdrSdrGammaCurve)) ||
         s.displayContrast < 0 || s.displayContrast > 1000000 || s.displayPrimaries < 0 || s.displayPrimaries > 5)
         return E_INVALIDARG;
     if ((s.imageAnalysis != FALSE && s.imageAnalysis != TRUE) ||
         (s.statisticsOverTopBar != FALSE && s.statisticsOverTopBar != TRUE) ||
         (s.statisticsOverBottomBar != FALSE && s.statisticsOverBottomBar != TRUE) ||
-        (s.linearDownscaling != FALSE && s.linearDownscaling != TRUE))
+        (s.linearDownscaling != FALSE && s.linearDownscaling != TRUE) || (s.ivtc != FALSE && s.ivtc != TRUE))
         return E_INVALIDARG;
     if ((s.rtxSuperResolution != FALSE && s.rtxSuperResolution != TRUE) || (s.rtxHdr != FALSE && s.rtxHdr != TRUE))
         return E_INVALIDARG;
@@ -671,6 +682,7 @@ RenderSettings BackendSettings(const PlaceboSettings& s)
     out.userShaders = s.userShaders;
     out.blackBars = s.blackBars;
     out.imagePosition = s.imagePosition;
+    out.anamorphic = s.anamorphic ? s.anamorphicFactor : 1.f;
     out.extras = s.extras;
     out.colorMapping = s.colorMapping;
     out.hdrMode = s.hdrMode;
@@ -823,6 +835,8 @@ static HRESULT WriteSettings(const PlaceboSettings& s)
     save(L"UserShadersV4", REG_BINARY, &s.userShaders, sizeof(s.userShaders));
     save(L"BlackBarsV1", REG_BINARY, &s.blackBars, sizeof(s.blackBars));
     save(L"ImagePosition", REG_DWORD, &s.imagePosition, 4);
+    save(L"Anamorphic", REG_DWORD, &s.anamorphic, 4);
+    save(L"AnamorphicFactor", REG_BINARY, &s.anamorphicFactor, 4);
     save(L"RendererExtrasV1", REG_BINARY, &s.extras, sizeof(s.extras));
     save(L"ColorMappingV1", REG_BINARY, &s.colorMapping, sizeof(s.colorMapping));
     save(L"HDRMode", REG_DWORD, &s.hdrMode, 4);
@@ -904,6 +918,7 @@ static HRESULT WriteSettings(const PlaceboSettings& s)
     save(L"HDRLUTEnabled", REG_DWORD, &s.hdrLutEnabled, 4);
     save(L"HDRLUTPath", REG_SZ, s.hdrLutPath, static_cast<DWORD>((wcslen(s.hdrLutPath) + 1) * 2));
     save(L"FieldOverride", REG_DWORD, &s.fieldOverride, 4);
+    save(L"Ivtc", REG_DWORD, &s.ivtc, 4);
     save(L"Deband", REG_DWORD, &s.deband, 4);
     save(L"HDRPassthrough", REG_DWORD, &s.hdrPassthrough, 4);
     save(L"AutoHDR", REG_DWORD, &s.autoHdr, 4);

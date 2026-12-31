@@ -17,6 +17,7 @@ struct DolbyVisionSource
     // Profile 7 behind a filter that changes the pictures (SVP): base layer
     // with the RPU of the nearest original picture, no enhancement layer.
     bool baseOnly = false;
+    bool layerFailed = false; // baseOnly because the enhancement layer could not be used
 };
 
 // hdr10Plus: the base layer carries HDR10+ metadata.
@@ -46,7 +47,8 @@ inline void AppendDolbyVisionStatus(std::wostream& text,
         text << L" / " << base;
     text << L"\nDolby Vision: ";
     if (metadataActive && source.baseOnly)
-        text << L"metadata processing active; enhancement layer off (SVP)";
+        text << L"metadata processing active; enhancement layer "
+             << (source.layerFailed ? L"not usable" : L"off (SVP)");
     else if (metadataActive && layeredActive && source.layer == DolbyVisionSource::Layer::FEL)
         text << L"FEL processing active";
     else if (metadataActive && source.layer == DolbyVisionSource::Layer::FEL)

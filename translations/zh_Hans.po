@@ -227,10 +227,10 @@ msgstr "允许的显示模式"
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
-"59 mean 23.976, 29.97 and 59.94 Hz."
+"59 mean 23.976, 29.97 and 59.94 Hz. Most films need 23, not 24."
 msgstr ""
 "以逗号分隔，例如 2160p23，或仅输入 23 以保持原分辨率。其中 23、29 和 59 分别"
-"代表 23.976、29.97 和 59.94 Hz。"
+"代表 23.976、29.97 和 59.94 Hz。大多数电影需要 23，而不是 24。"
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"
@@ -743,6 +743,15 @@ msgstr "顶场优先"
 msgid "Bottom Field First"
 msgstr "底场优先"
 
+#. Setting name (Processing > Deinterlacing)
+#. Setting name (Shortcuts > )
+msgid "Film Detection (IVTC)"
+msgstr "电影检测 (IVTC)"
+
+#. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
+msgid "Shows films stored in interlaced video without deinterlacing."
+msgstr "对存储在隔行视频中的电影不进行去隔行处理，直接显示。"
+
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"
@@ -902,9 +911,10 @@ msgstr "缩放模式"
 #. Setting description (Processing > Detection & Zoom > Zoom Mode)
 msgid ""
 "Fit keeps all active content. Fill covers the output and can crop image "
-"content."
+"content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
-"适应模式保留所有有效内容。填充模式覆盖整个输出画面，但可能裁剪图像内容。"
+"适应模式保留所有有效内容。填充模式覆盖整个输出画面，但可能裁剪图像内容。“仅填"
+"充小黑边”仅在裁剪不超过 5% 时填满画面。"
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
@@ -916,6 +926,11 @@ msgstr "适应 (保留全部内容)"
 msgid "Fill (May Crop Content)"
 msgstr "填充 (可能裁剪内容)"
 
+#. Choice (Processing > Detection & Zoom > Zoom Mode)
+#. Setting name (Shortcuts > )
+msgid "Fill Small Bars Only"
+msgstr "仅填充小黑边"
+
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Black Threshold"
@@ -924,6 +939,24 @@ msgstr "黑色阈值"
 #. Setting description (Processing > Detection & Zoom > Black Threshold)
 msgid "Maximum detected bar brightness, as a percentage of decoded SDR white."
 msgstr "检测到的最大黑边亮度，以解码后 SDR 白色的百分比表示。"
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Anamorphic Lens"
+msgstr "变形镜头"
+
+#. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
+msgid "Squeezes the full-screen picture for the lens and crops black bars."
+msgstr "按镜头横向压缩全屏画面，并裁剪黑边。"
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Lens Factor"
+msgstr "镜头系数"
+
+#. Setting description (Processing > Detection & Zoom > Lens Factor)
+msgid "How much the lens widens the picture."
+msgstr "镜头将画面横向拉宽的倍数。"
 
 #. Category
 #. Category heading
@@ -969,11 +1002,16 @@ msgid ""
 "filter for editing."
 msgstr "放大视频时重建图像细节。\"自定义\"将复制所选滤镜以供编辑。"
 
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "默认 (lanczos)"
+
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Use the renderer's default filter."
-msgstr "使用渲染器的默认滤镜"
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Lanczos 重建 (3 抽头)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
@@ -1036,12 +1074,6 @@ msgstr "样条重建 (3 抽头)"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Lanczos 重建 (3 抽头)"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "样条重建 (4 抽头)"
 
@@ -1081,6 +1113,17 @@ msgid ""
 "for editing."
 msgstr "缩小视频时对图像进行滤波。\"自定义\"将复制所选滤镜以供编辑。"
 
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "默认 (hermite)"
+
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+msgid "Hermite-weighted averaging (fast)"
+msgstr "Hermite 加权平均 (快速)"
+
 #. Choice description (Scaling > Filters > Image Downscaler)
 msgid "Use the same filter as specified for upscaler"
 msgstr "使用与放大器相同的滤镜"
@@ -1090,12 +1133,6 @@ msgstr "使用与放大器相同的滤镜"
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
 msgstr "盒式平均 (极快)"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Hermite-weighted averaging (fast)"
-msgstr "Hermite 加权平均 (快速)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1124,6 +1161,12 @@ msgstr "平面放大器 (色度 / Alpha)"
 msgid "Reconstruct subsampled chroma or alpha planes before image scaling."
 msgstr "在图像缩放前，重建子采样的色度或透明平面。"
 
+#. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (as Upscaler)"
+msgstr "默认 (与放大器相同)"
+
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Use the corresponding image scaling filter."
@@ -1138,6 +1181,12 @@ msgstr "平面缩小器 (色度 / Alpha)"
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "在降低色度或透明平面的分辨率时对其进行滤波。"
+
+#. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (as Downscaler)"
+msgstr "默认 (与缩小器相同)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1171,14 +1220,20 @@ msgid ""
 "image detail."
 msgstr "平滑运动使用的时域滤波器。它通过融合帧来工作，而非添加图像细节。"
 
-#. Choice description (Scaling > Filters > Frame Mixer)
-msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr "禁用帧混合，显示距目标呈现时间戳最近的帧"
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "默认 (oversample)"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr "过采样：仅混合边缘帧，同时保持帧率不变"
+
+#. Choice description (Scaling > Filters > Frame Mixer)
+msgid "Disable frame mixing, show nearest frame to target PTS"
+msgstr "禁用帧混合，显示距目标呈现时间戳最近的帧"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
@@ -1334,6 +1389,12 @@ msgstr "核函数"
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Kernel)
 msgid "Reconstruction function. Auto inherits the starting filter's kernel."
 msgstr "重建函数。自动继承起始滤镜的核函数。"
+
+#. Choice (Scaling > Custom: Image Upscaler > Kernel)
+#. Choice (Scaling > Custom: Image Upscaler > Window)
+#. Choice (Scaling > Custom: Image Downscaler > Kernel)
+msgid "Default (Starting Filter)"
+msgstr "默认 (起始滤镜)"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
@@ -1666,6 +1727,11 @@ msgstr "自动"
 msgid "BT.1886"
 msgstr "BT.1886"
 
+#. Choice (Color > Display > Display Gamma)
+#. Setting name (Shortcuts > )
+msgid "sRGB"
+msgstr "sRGB"
+
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
 msgid "Display Contrast"
@@ -1673,11 +1739,11 @@ msgstr "显示器对比度"
 
 #. Setting description (Color > Display > Display Contrast)
 msgid ""
-"For BT.1886: the display's measured contrast, e.g. 1000 for 1000:1. 0 means "
-"infinite (OLED), where BT.1886 equals 2.40."
+"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is tone "
+"mapped to SDR. 0 means infinite (OLED)."
 msgstr ""
-"用于 BT.1886：显示器测得的对比度，例如 1000 表示 1000:1。0 表示无限 (OLED)，"
-"此时 BT.1886 等同于 2.40。"
+"显示器测得的对比度，例如 1000 表示 1000:1。在 HDR 色调映射到 SDR 时使用。0 表"
+"示无限 (OLED)。"
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
@@ -2053,8 +2119,8 @@ msgstr "将源颜色映射到输出显示器支持的色域。"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-msgid "Default (libplacebo)"
-msgstr "默认 (libplacebo)"
+msgid "Default (Perceptual)"
+msgstr "默认 (感知)"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )

@@ -3,6 +3,22 @@
 #include <windows.h>
 #include <algorithm>
 #include <cmath>
+#include <utility>
+
+// Whether the player shows this window in full screen: its top-level window
+// covers the whole display.
+inline bool CoversDisplay(HWND window)
+{
+    const HWND root = window ? GetAncestor(window, GA_ROOT) : nullptr;
+    MONITORINFO monitor = {sizeof(monitor)};
+    RECT bounds = {};
+    if (!root || !IsWindowVisible(window) || IsIconic(root) || !GetWindowRect(root, &bounds) ||
+        !GetMonitorInfoW(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), &monitor))
+        return false;
+    const RECT& display = monitor.rcMonitor;
+    return bounds.left <= display.left && bounds.top <= display.top && bounds.right >= display.right &&
+           bounds.bottom >= display.bottom;
+}
 
 // Map detected content inside the sampled source to its final destination.
 // Intersect in source space first so the same mapping covers player crops and auto crop.
@@ -41,6 +57,43 @@ MapVideoContent(const pl_rect2df& source, const pl_rect2df& target, const RECT& 
             std::lerp(target.y0, target.y1, bounds.y0),
             std::lerp(target.x0, target.x1, bounds.x1),
             std::lerp(target.y0, target.y1, bounds.y1)};
+}
+
+// The other way round: which point of the source a point of the output shows.
+inline std::pair<float, float>
+MapToSource(const pl_rect2df& source, const pl_rect2df& target, float x, float y, int rotation, bool flip)
+{
+    const float u = (x - target.x0) / (target.x1 - target.x0), v = (y - target.y0) / (target.y1 - target.y0);
+    std::pair<float, float> part = {u, v};
+    switch (rotation)
+    {
+    case 90:
+        part = {v, 1.f - u};
+        break;
+    case 180:
+        part = {1.f - u, 1.f - v};
+        break;
+    case 270:
+        part = {1.f - v, u};
+        break;
+    }
+    if (flip)
+        part.first = 1.f - part.first;
+    return {source.x0 + part.first * (source.x1 - source.x0), source.y0 + part.second * (source.y1 - source.y0)};
+}
+
+// Fill Small Bars Only: how much larger the fitted picture must be to cover the
+// output, or 1 when more than 5 % of it would be lost. edgeX and edgeY are the
+// shares of the picture that may still be bar, the detector's safety margin.
+inline float SmallBarsZoom(float width, float height, float outputWidth, float outputHeight, float edgeX, float edgeY)
+{
+    width *= 1.f - edgeX;
+    height *= 1.f - edgeY;
+    if (width <= 0 || height <= 0 || outputWidth <= 0 || outputHeight <= 0)
+        return 1.f;
+    const float zoom = std::max(outputWidth / width, outputHeight / height);
+    const float kept = (outputWidth * outputHeight) / (width * height * zoom * zoom);
+    return zoom > 1.f && kept >= .95f ? zoom : 1.f;
 }
 
 // Move the picture, preserving its scale and the player's horizontal geometry.

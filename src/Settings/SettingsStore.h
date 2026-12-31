@@ -1070,9 +1070,11 @@ class Batch
 
 inline struct FlushAtExit
 {
-    // Constructing the state first makes it outlive this object.
+    // Constructing these first makes them outlive this object. Without the
+    // codecs the last change would write every block as raw bytes.
     FlushAtExit()
     {
+        Codecs();
         Shared();
     }
 

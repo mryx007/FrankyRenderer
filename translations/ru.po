@@ -245,10 +245,11 @@ msgstr "Разрешённые режимы"
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
-"59 mean 23.976, 29.97 and 59.94 Hz."
+"59 mean 23.976, 29.97 and 59.94 Hz. Most films need 23, not 24."
 msgstr ""
 "Через запятую, например 2160p23, или просто 23, чтобы сохранить разрешение. "
-"23, 29 и 59 означают 23,976, 29,97 и 59,94 Гц."
+"23, 29 и 59 означают 23,976, 29,97 и 59,94 Гц. Для большинства фильмов нужно "
+"23, а не 24."
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"
@@ -803,6 +804,15 @@ msgstr "Сначала верхнее поле"
 msgid "Bottom Field First"
 msgstr "Сначала нижнее поле"
 
+#. Setting name (Processing > Deinterlacing)
+#. Setting name (Shortcuts > )
+msgid "Film Detection (IVTC)"
+msgstr "Распознавание фильма (IVTC)"
+
+#. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
+msgid "Shows films stored in interlaced video without deinterlacing."
+msgstr "Показывает фильмы в чересстрочном видео без деинтерлейсинга."
+
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"
@@ -835,7 +845,7 @@ msgstr "Диффузия ошибки: простая"
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: False Floyd-Steinberg"
-msgstr "Диффузия ошибки: ложный Флойд–Стейнберг"
+msgstr "Диффузия ошибки: False Floyd-Steinberg"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
@@ -970,10 +980,11 @@ msgstr "Режим масштабирования"
 #. Setting description (Processing > Detection & Zoom > Zoom Mode)
 msgid ""
 "Fit keeps all active content. Fill covers the output and can crop image "
-"content."
+"content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
 "«Вписать» сохраняет всё активное содержимое. «Заполнить» покрывает вывод и "
-"может обрезать содержимое изображения."
+"может обрезать содержимое изображения. «Заполнять только малые полосы» "
+"заполняет экран, если обрезается не более 5 %."
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
@@ -985,6 +996,11 @@ msgstr "Вписать (сохранить всё содержимое)"
 msgid "Fill (May Crop Content)"
 msgstr "Заполнить (может обрезать содержимое)"
 
+#. Choice (Processing > Detection & Zoom > Zoom Mode)
+#. Setting name (Shortcuts > )
+msgid "Fill Small Bars Only"
+msgstr "Заполнять только малые полосы"
+
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Black Threshold"
@@ -995,6 +1011,25 @@ msgid "Maximum detected bar brightness, as a percentage of decoded SDR white."
 msgstr ""
 "Максимальная яркость обнаруживаемой полосы в процентах от декодированного "
 "белого SDR."
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Anamorphic Lens"
+msgstr "Анаморфотный объектив"
+
+#. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
+msgid "Squeezes the full-screen picture for the lens and crops black bars."
+msgstr ""
+"Сжимает полноэкранное изображение под объектив и обрезает чёрные полосы."
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Lens Factor"
+msgstr "Коэффициент объектива"
+
+#. Setting description (Processing > Detection & Zoom > Lens Factor)
+msgid "How much the lens widens the picture."
+msgstr "Насколько объектив расширяет изображение."
 
 #. Category
 #. Category heading
@@ -1046,11 +1081,16 @@ msgstr ""
 "Восстанавливает детали изображения при увеличении видео. «Пользовательский» "
 "копирует выбранный фильтр для редактирования."
 
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "Станд. (lanczos)"
+
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Use the renderer's default filter."
-msgstr "Использовать фильтр рендерера по умолчанию."
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Восстановление Ланцоша (3 отвода)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
@@ -1113,12 +1153,6 @@ msgstr "Восстановление сплайном (3 отвода)"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Восстановление Ланцоша (3 отвода)"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "Восстановление сплайном (4 отвода)"
 
@@ -1160,6 +1194,17 @@ msgstr ""
 "Фильтрует изображение при уменьшении видео. «Пользовательский» копирует "
 "выбранный фильтр для редактирования."
 
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "Станд. (hermite)"
+
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+msgid "Hermite-weighted averaging (fast)"
+msgstr "Усреднение с весами Эрмита (быстро)"
+
 #. Choice description (Scaling > Filters > Image Downscaler)
 msgid "Use the same filter as specified for upscaler"
 msgstr "Использовать тот же фильтр, что и для апскейлера"
@@ -1169,12 +1214,6 @@ msgstr "Использовать тот же фильтр, что и для ап
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
 msgstr "Усреднение по блоку (очень быстро)"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Hermite-weighted averaging (fast)"
-msgstr "Усреднение с весами Эрмита (быстро)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1207,6 +1246,12 @@ msgstr ""
 "Восстанавливает субдискретизированные плоскости цветности или альфы перед "
 "масштабированием изображения."
 
+#. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (as Upscaler)"
+msgstr "Станд. (как апскейлер)"
+
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Use the corresponding image scaling filter."
@@ -1221,6 +1266,12 @@ msgstr "Даунскейлер плоскостей (цветность / аль
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "Фильтрует плоскости цветности или альфы при уменьшении их разрешения."
+
+#. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (as Downscaler)"
+msgstr "Станд. (как даунскейлер)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1258,14 +1309,20 @@ msgstr ""
 "Временной фильтр, используемый «Плавным движением». Он объединяет кадры, а "
 "не добавляет детали."
 
-#. Choice description (Scaling > Filters > Frame Mixer)
-msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr "Отключить смешивание кадров, показывать кадр, ближайший к целевому PTS"
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "Станд. (oversample)"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr "Передискретизация: смешивает только граничные кадры, сохраняя FPS"
+
+#. Choice description (Scaling > Filters > Frame Mixer)
+msgid "Disable frame mixing, show nearest frame to target PTS"
+msgstr "Отключить смешивание кадров, показывать кадр, ближайший к целевому PTS"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
@@ -1429,6 +1486,12 @@ msgstr "Ядро"
 #. Setting description (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Kernel)
 msgid "Reconstruction function. Auto inherits the starting filter's kernel."
 msgstr "Функция восстановления. «Авто» наследует ядро исходного фильтра."
+
+#. Choice (Scaling > Custom: Image Upscaler > Kernel)
+#. Choice (Scaling > Custom: Image Upscaler > Window)
+#. Choice (Scaling > Custom: Image Downscaler > Kernel)
+msgid "Default (Starting Filter)"
+msgstr "Станд. (исходный фильтр)"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
@@ -1786,6 +1849,11 @@ msgstr "Авто"
 msgid "BT.1886"
 msgstr "BT.1886"
 
+#. Choice (Color > Display > Display Gamma)
+#. Setting name (Shortcuts > )
+msgid "sRGB"
+msgstr "sRGB"
+
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
 msgid "Display Contrast"
@@ -1793,11 +1861,11 @@ msgstr "Контраст дисплея"
 
 #. Setting description (Color > Display > Display Contrast)
 msgid ""
-"For BT.1886: the display's measured contrast, e.g. 1000 for 1000:1. 0 means "
-"infinite (OLED), where BT.1886 equals 2.40."
+"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is tone "
+"mapped to SDR. 0 means infinite (OLED)."
 msgstr ""
-"Для BT.1886: измеренный контраст дисплея, например 1000 для 1000:1. 0 "
-"означает бесконечный (OLED), тогда BT.1886 равна 2,40."
+"Измеренный контраст дисплея, например 1000 для 1000:1. Используется при "
+"тональном отображении HDR в SDR. 0 означает бесконечный (OLED)."
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
@@ -2186,8 +2254,8 @@ msgstr "Переводит цвета источника в цветовой о�
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-msgid "Default (libplacebo)"
-msgstr "По умолчанию (libplacebo)"
+msgid "Default (Perceptual)"
+msgstr "Станд. (Перцепционная)"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )

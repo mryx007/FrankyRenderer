@@ -18,6 +18,7 @@ struct Sample
     uint64_t key = 0;
     float reference = 203;
     bool hdr = false;
+    bool hlg = false;
     bool mixed = false;
     float aspect = 16.f / 9;
 };
@@ -27,9 +28,100 @@ struct Image
     std::vector<uint8_t> rgba;
 };
 
-inline double Axis(double nits, double maximum)
+// The axis of every scope: evenly spaced in the video's own signal, labelled in
+// nits. Standard video has its white at 100 nits, HLG ends at 1000.
+struct Scale
 {
-    return std::clamp(std::log1p(std::max(0., nits)) / std::log1p(maximum), 0., 1.);
+    enum class Kind
+    {
+        Sdr,
+        Pq,
+        Hlg
+    } kind = Kind::Sdr;
+
+    double Maximum() const
+    {
+        return kind == Kind::Sdr ? 100 : kind == Kind::Hlg ? 1000 : 10000;
+    }
+
+    double White() const
+    {
+        return kind == Kind::Sdr ? 100 : 203;
+    }
+
+    const wchar_t* Name() const
+    {
+        return kind == Kind::Sdr   ? L"Luminance (nits, SDR scale)"
+               : kind == Kind::Hlg ? L"Luminance (nits, HLG scale)"
+                                   : L"Luminance (nits, PQ scale)";
+    }
+
+    std::vector<double> Levels() const
+    {
+        if (kind == Kind::Sdr)
+            return {0, 100, 50, 10};
+        if (kind == Kind::Hlg)
+            return {0, 203, 1000, 500, 50, 10};
+        return {0, 203, 10000, 1000, 5000, 50, 10};
+    }
+
+    double Axis(double nits) const
+    {
+        const double y = std::clamp(nits / Maximum(), 0., 1.);
+        if (kind == Kind::Sdr)
+            return std::pow(y, 1 / 2.4);
+        if (kind == Kind::Hlg)
+        {
+            const double scene = std::pow(y, 1 / 1.2); // system gamma of a 1000 nits display
+            return scene <= 1. / 12 ? std::sqrt(3 * scene) : std::min(1., HlgA * std::log(12 * scene - HlgB) + HlgC);
+        }
+        const double p = std::pow(y, PqM1);
+        return std::clamp(std::pow((PqC1 + PqC2 * p) / (1 + PqC3 * p), PqM2), 0., 1.);
+    }
+
+    double Nits(double axis) const
+    {
+        axis = std::clamp(axis, 0., 1.);
+        if (kind == Kind::Sdr)
+            return Maximum() * std::pow(axis, 2.4);
+        if (kind == Kind::Hlg)
+        {
+            const double scene = axis <= .5 ? axis * axis / 3 : (std::exp((axis - HlgC) / HlgA) + HlgB) / 12;
+            return Maximum() * std::pow(scene, 1.2);
+        }
+        const double p = std::pow(axis, 1 / PqM2);
+        return Maximum() * std::pow(std::max(0., p - PqC1) / (PqC2 - PqC3 * p), 1 / PqM1);
+    }
+
+  private:
+    static constexpr double PqM1 = 2610. / 16384, PqM2 = 2523. / 32, PqC1 = 3424. / 4096, PqC2 = 2413. / 128,
+                            PqC3 = 2392. / 128;
+    static constexpr double HlgA = .17883277, HlgB = .28466892, HlgC = .55991073;
+};
+
+// Both stages share the scale of the video. HDR output from standard video
+// needs the HDR scale, and so does HLG mapped to more than 1000 nits.
+inline Scale ChooseScale(const Sample& before, const Sample& after)
+{
+    if (!before.hdr && !after.hdr)
+        return {Scale::Kind::Sdr};
+    if (!before.hlg)
+        return {Scale::Kind::Pq};
+    for (const auto* sample : {&before, &after})
+        for (const auto& p : sample->pixels)
+            if (std::isfinite(p[3]) && p[3] > 1010)
+                return {Scale::Kind::Pq};
+    return {Scale::Kind::Hlg};
+}
+
+// The standard scale shows white as 100 nits, whatever the renderer calls it.
+inline Sample OnScale(Sample sample, const Scale& scale)
+{
+    if (scale.kind == Scale::Kind::Sdr && sample.reference > 0)
+        for (auto& p : sample.pixels)
+            for (auto& value : p)
+                value *= 100 / sample.reference;
+    return sample;
 }
 
 inline std::array<uint8_t, 3> FalseColor(float nits)
@@ -76,7 +168,7 @@ struct Distribution
     size_t invalid = 0;
 };
 
-inline Distribution Measure(const Sample& s, double maximum, int w, int h)
+inline Distribution Measure(const Sample& s, const Scale& scale, int w, int h)
 {
     Distribution d;
     d.waveform.resize(size_t(w) * h);
@@ -90,7 +182,7 @@ inline Distribution Measure(const Sample& s, double maximum, int w, int h)
             continue;
         }
         d.peak = std::max(d.peak, double(p[3]));
-        const double y = Axis(p[3], maximum);
+        const double y = scale.Axis(p[3]);
         ++d.histogram[std::min(255, int(y * 256))];
         const int row = h - 1 - int(y * (h - 1));
         const int x = int(i % SampleWidth) * w / SampleWidth;
@@ -102,7 +194,7 @@ inline Distribution Measure(const Sample& s, double maximum, int w, int h)
             if (!std::isfinite(p[c]))
                 continue;
             const int column = std::min(w - 1, (c * w + x) / 3);
-            const int r = h - 1 - int(Axis(p[c], maximum) * (h - 1));
+            const int r = h - 1 - int(scale.Axis(p[c]) * (h - 1));
             auto& channel = d.parade[size_t(r) * w + column];
             if (channel < UINT16_MAX)
                 ++channel;
@@ -113,8 +205,11 @@ inline Distribution Measure(const Sample& s, double maximum, int w, int h)
 
 // CPU plotting only; the renderer feeds bounded float samples from nonblocking
 // GPU readback. Density, not connected point curves, preserves image structure.
-inline Image Draw(const Sample& before, const Sample& after)
+inline Image Draw(const Sample& sampledBefore, const Sample& sampledAfter)
 {
+    const Scale scale = ChooseScale(sampledBefore, sampledAfter);
+    const Sample before = OnScale(sampledBefore, scale), after = OnScale(sampledAfter, scale);
+    const auto levels = scale.Levels();
     Image result;
     result.rgba.resize(Width * Height * 4);
     HDC dc = CreateCompatibleDC(nullptr);
@@ -173,34 +268,30 @@ inline Image Draw(const Sample& before, const Sample& after)
         p[1] = rgb[1];
         p[2] = rgb[0];
     };
-    const bool hdr = before.hdr || after.hdr;
-    const double maximum = hdr ? 10000 : std::max({203.f, before.reference, after.reference});
     constexpr int W = 286, H = 190;
-    const auto pre = Measure(before, maximum, W, H), post = Measure(after, maximum, W, H);
+    const auto pre = Measure(before, scale, W, H), post = Measure(after, scale, W, H);
     text(14, 8, L"IMAGE ANALYSIS  |  sampled image, not a display measurement");
     text(14, 31, L"Before color mapping", RGB(90, 210, 235));
     text(220, 31, L"After color mapping", RGB(245, 205, 90));
     text(14, 56, L"Waveform - image left to right");
     text(375, 56, L"Histogram - brightness distribution");
-    text(14, 305, L"RGB parade - R / G / B, linear nits");
+    text(14, 305, L"RGB parade - R / G / B, nits");
     text(375, 305, L"False color - before / after");
     GdiFlush();
     for (int panel = 0; panel < 3; ++panel)
     {
         const int left = panel == 1 ? 411 : 50, top = panel == 2 ? 331 : 83;
-        for (double level : {0., 1., 2., 5., 10., 20., 50., 100., 203., 400., 1000., 2000., 4000., 10000.})
+        for (double level : levels)
         {
-            if (level > maximum)
-                continue;
             if (panel == 1)
             {
-                const int x = left + int(Axis(level, maximum) * (W - 1));
+                const int x = left + int(scale.Axis(level) * (W - 1));
                 for (int y = 0; y < H; y += 3)
                     dot(x, top + y, {62, 64, 68});
             }
             else
             {
-                const int y = top + H - 1 - int(Axis(level, maximum) * (H - 1));
+                const int y = top + H - 1 - int(scale.Axis(level) * (H - 1));
                 for (int x = 0; x < W; x += 3)
                     dot(left + x, y, {62, 64, 68});
             }
@@ -264,10 +355,17 @@ inline Image Draw(const Sample& before, const Sample& after)
     }
     for (int x = 0; x < W; ++x)
     {
-        const float nits = float(std::expm1(double(x) / (W - 1) * std::log1p(maximum)));
+        const float nits = float(scale.Nits(double(x) / (W - 1)));
         for (int y = 0; y < 7; ++y)
             dot(411 + x, 526 + y, FalseColor(nits));
     }
+    // Diffuse white over the scopes, so that dense pictures do not hide it.
+    const int white = int(scale.Axis(scale.White()) * (W - 1)), whiteRow = int(scale.Axis(scale.White()) * (H - 1));
+    for (int x = 0; x < W; ++x)
+        for (int top : {83, 331})
+            dot(50 + x, top + H - 1 - whiteRow, {240, 240, 240});
+    for (int y = 0; y < H; ++y)
+        dot(411 + white, 83 + y, {240, 240, 240});
     // Axis labels use their actual text extents. Prioritize black, diffuse
     // white and the end point, then fill free space with intermediate values.
     auto axisFont = CreateFontW(-12,
@@ -293,24 +391,21 @@ inline Image Draw(const Sample& before, const Sample& after)
                 return false;
         return true;
     };
-    for (double level :
-         {0., 203., maximum, 100., 1000., 4000., 10., 50., 400., 2000., 20., 5., 1., 2., 25., 75., 125., 150., 175.})
+    for (double level : levels)
     {
-        if (level > maximum)
-            continue;
         wchar_t label[24];
         swprintf_s(label, L"%.0f", level);
         SIZE size = {};
         GetTextExtentPoint32W(dc, label, int(wcslen(label)), &size);
-        const int y = std::clamp(H - 1 - int(Axis(level, maximum) * (H - 1)), 0, H - int(size.cy));
+        const int y = std::max(-3, H - 1 - int(scale.Axis(level) * (H - 1)) - int(size.cy) / 2);
         if (fits(vertical, y, y + int(size.cy), 1))
         {
             vertical.emplace_back(y, y + int(size.cy));
-            text(4, 83 + y, label);
-            text(4, 331 + y, label);
+            text(46 - int(size.cx), 83 + y, label);
+            text(46 - int(size.cx), 331 + y, label);
         }
         const int x =
-            std::clamp(411 + int(Axis(level, maximum) * (W - 1)) - int(size.cx) / 2, 411, Width - int(size.cx) - 8);
+            std::clamp(411 + int(scale.Axis(level) * (W - 1)) - int(size.cx) / 2, 411, Width - int(size.cx) - 8);
         if (fits(horizontal, x, x + int(size.cx)))
         {
             horizontal.emplace_back(x, x + int(size.cx));
@@ -318,9 +413,11 @@ inline Image Draw(const Sample& before, const Sample& after)
             text(x, 536, label);
         }
     }
+    for (int top : {83, 331})
+        text(340, top + H - 1 - whiteRow - 8, L"White");
     SelectObject(dc, font);
     DeleteObject(axisFont);
-    text(50, 276, L"Luminance (nits, logarithmic scale)");
+    text(50, 276, scale.Name());
     text(50, 526, L"Before: gray   After: channel colors");
     wchar_t summary[160];
     swprintf_s(summary, L"Sampled peak: before %.1f nits / after %.1f nits | Gray ramp below", pre.peak, post.peak);

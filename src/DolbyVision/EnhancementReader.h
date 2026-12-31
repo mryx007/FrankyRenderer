@@ -1,7 +1,9 @@
 #pragma once
 #include "MetadataParser.h"
+#include "PacketAhead.h"
 #include <atomic>
 #include <cstring>
+#include <optional>
 #include <utility>
 
 // UHD Blu-ray carries Profile 7 as two HEVC streams and signals Dolby Vision in
@@ -37,13 +39,17 @@ class EnhancementReader
         check(!cancelled || !cancelled->load(), "enhancement read cancelled");
     }
 
+    PacketAhead ahead{nullptr};
     AVFormatContext *input = nullptr, *description = nullptr;
     AVPacket *packet = nullptr, *split = nullptr;
     Layer enhancement;
     int video = -1, lengthSize = 0;
     bool ended = false, needKeyframe = false, positioned = false;
     bool separateTrack = false;
-    LONGLONG origin = 0, lastRequested = -1;
+    LONGLONG origin = 0, layerStart = 0, lastRequested = -1;
+    std::vector<LONGLONG> origins; // possible ones, until the first picture decides
+    int64_t newest = INT64_MIN;
+    int trackLengths = 0;
     DoviMetadataParser metadataParser;
     enum class Mode
     {
@@ -96,6 +102,8 @@ class EnhancementReader
 
     void Push(AVPacket* value, int lengths)
     {
+        if (value->pts != AV_NOPTS_VALUE)
+            newest = (std::max)(newest, value->pts);
         if (mode != Mode::Residual)
         {
             auto rpu = Rpu(value->data, value->size, lengths);
@@ -137,17 +145,63 @@ class EnhancementReader
         data.insert(data.end(), bytes, bytes + size);
     }
 
+    LONGLONG Time(int64_t pts) const
+    {
+        return av_rescale_q(pts, enhancement.stream->time_base, AVRational{1, 10000000}) - origin;
+    }
+
     LONGLONG Time(AVFrame* frame) const
     {
         check(frame->best_effort_timestamp != AV_NOPTS_VALUE, "EL frame PTS required");
-        return av_rescale_q(frame->best_effort_timestamp, enhancement.stream->time_base, AVRational{1, 10000000}) -
-               origin;
+        return Time(frame->best_effort_timestamp);
+    }
+
+    // Any of them can be right, depending on the splitter and the container:
+    // take the one that puts a picture of the file closest to the request.
+    void ChooseOrigin(LONGLONG target)
+    {
+        std::vector<LONGLONG> best(origins.size(), LLONG_MAX);
+        const auto [first, last] = std::minmax_element(origins.begin(), origins.end());
+        const auto units = AVRational{1, 10000000}, base = enhancement.stream->time_base;
+        ahead.Stop();
+        avcheck(av_seek_frame(input,
+                              video,
+                              av_rescale_q((std::max)(layerStart, target - 1000000 + *first), units, base),
+                              AVSEEK_FLAG_BACKWARD),
+                "seek layer start");
+        for (int pictures = 0; pictures < 1000;)
+        {
+            CheckCancelled();
+            const int result = av_read_frame(input, packet);
+            if (result == AVERROR_EOF)
+                break;
+            avcheck(result, "read layer start");
+            const bool picture = packet->stream_index == video && packet->pts != AV_NOPTS_VALUE;
+            const LONGLONG time = picture ? av_rescale_q(packet->pts, base, units) : 0;
+            av_packet_unref(packet);
+            if (!picture)
+                continue;
+            ++pictures;
+            for (size_t i = 0; i < origins.size(); ++i)
+                best[i] = (std::min)(best[i], static_cast<LONGLONG>(llabs(time - origins[i] - target)));
+            if (time > target + *last + 5000000)
+                break;
+        }
+        const auto closest = std::min_element(best.begin(), best.end());
+        origin = origins[size_t(closest - best.begin())];
+        // None fits at this picture: ask again with the next one.
+        if (*closest <= 10000)
+            origins.clear();
+        positioned = false;
     }
 
     void Seek(LONGLONG target)
     {
-        auto pts = av_rescale_q(
-            (std::max)(0LL, target - 20000000LL) + origin, AVRational{1, 10000000}, input->streams[video]->time_base);
+        ahead.Stop();
+        newest = INT64_MIN;
+        auto pts = av_rescale_q((std::max)(layerStart, target - 20000000LL + origin),
+                                AVRational{1, 10000000},
+                                enhancement.stream->time_base);
         avcheck(av_seek_frame(input, video, pts, AVSEEK_FLAG_BACKWARD), "seek enhancement only");
         for (auto frame : enhancement.frames)
             av_frame_free(&frame);
@@ -170,7 +224,8 @@ class EnhancementReader
             advance = false;
             if (ended)
                 return false;
-            int result = av_read_frame(input, packet);
+            int result = ahead.Read(packet);
+            CheckCancelled();
             if (result == AVERROR_EOF)
             {
                 if (enhancement.decoder)
@@ -184,11 +239,7 @@ class EnhancementReader
                 needKeyframe = false;
                 if (separateTrack)
                 {
-                    auto parameters = enhancement.stream->codecpar;
-                    int lengths = parameters->extradata_size > 21 && parameters->extradata[0] == 1
-                                      ? (parameters->extradata[21] & 3) + 1
-                                      : 0;
-                    Push(packet, lengths);
+                    Push(packet, trackLengths);
                     av_packet_unref(packet);
                     continue;
                 }
@@ -228,36 +279,55 @@ class EnhancementReader
     }
 
   public:
-    // clipOrigin (100 ns) replaces the stream start as time zero, e.g. a
-    // Blu-ray playlist item's IN time. Negative keeps the stream start.
+    // clipOrigin: the IN time (100 ns) of a Blu-ray playlist's clip, negative
+    // for a file; known: the time zero an earlier reader of the same file found.
     EnhancementReader(const char* path,
                       ID3D11Device* decoderDevice,
                       const std::atomic<bool>* cancel = nullptr,
-                      LONGLONG clipOrigin = -1)
-        : cancelled(cancel), device(decoderDevice)
+                      LONGLONG clipOrigin = -1,
+                      std::optional<LONGLONG> known = {})
+        : cancelled(cancel), ahead(cancel), device(decoderDevice)
     {
-        const auto startOf = [clipOrigin](const AVStream* stream)
+        const auto startFrom = [&](const AVStream* picture, const AVStream* layer)
         {
-            if (clipOrigin >= 0)
-                return clipOrigin;
-            return stream->start_time == AV_NOPTS_VALUE
-                       ? 0LL
-                       : av_rescale_q(stream->start_time, stream->time_base, AVRational{1, 10000000});
+            layerStart = StartOf(layer);
+            if (known)
+                origin = *known;
+            else
+            {
+                origins = PossibleOrigins(input, picture, layer, clipOrigin);
+                origin = origins.front();
+            }
         };
         try
         {
             input = avformat_alloc_context();
             check(input != nullptr, "enhancement format context");
-            if (cancelled)
-                input->interrupt_callback = {[](void* p) -> int
-                                             { return static_cast<const std::atomic<bool>*>(p)->load(); },
-                                             const_cast<std::atomic<bool>*>(cancelled)};
-            avcheck(avformat_open_input(&input, path, nullptr, nullptr), "open local enhancement file");
+            input->interrupt_callback = ahead.Interrupt();
+            AVDictionary* options = nullptr;
+            const int opened = OpenLikeSplitter(&input, path, &options);
+            av_dict_free(&options);
+            avcheck(opened, "open local enhancement file");
             avcheck(avformat_find_stream_info(input, nullptr), "enhancement stream information");
             const auto bluray = BlurayLayers(input);
             video =
                 bluray.first >= 0 ? bluray.first : av_find_best_stream(input, AVMEDIA_TYPE_VIDEO, -1, -1, nullptr, 0);
             check(video >= 0, "video source required");
+            // The "best" track can be the enhancement layer; the picture is the other one.
+            const auto layerOnly = [&](unsigned i)
+            {
+                const auto* parameters = input->streams[i]->codecpar;
+                const auto* config = av_packet_side_data_get(
+                    parameters->coded_side_data, parameters->nb_coded_side_data, AV_PKT_DATA_DOVI_CONF);
+                const auto* record = config && config->size >= sizeof(AVDOVIDecoderConfigurationRecord)
+                                         ? reinterpret_cast<const AVDOVIDecoderConfigurationRecord*>(config->data)
+                                         : nullptr;
+                return parameters->codec_id == AV_CODEC_ID_HEVC && record && record->dv_profile == 7 &&
+                       record->el_present_flag && record->rpu_present_flag && !record->bl_present_flag;
+            };
+            for (unsigned i = 0; bluray.first < 0 && layerOnly(unsigned(video)) && i < input->nb_streams; ++i)
+                if (input->streams[i]->codecpar->codec_id == AV_CODEC_ID_HEVC && !layerOnly(i))
+                    video = int(i);
             auto source = input->streams[video];
             auto c = source->codecpar;
             // A separate EL track already carries its own presentation timestamps.
@@ -266,20 +336,23 @@ class EnhancementReader
             {
                 auto candidate = input->streams[i];
                 auto parameters = candidate->codecpar;
-                auto config = av_packet_side_data_get(
-                    parameters->coded_side_data, parameters->nb_coded_side_data, AV_PKT_DATA_DOVI_CONF);
-                const auto* record = config && config->size >= sizeof(AVDOVIDecoderConfigurationRecord)
-                                         ? reinterpret_cast<const AVDOVIDecoderConfigurationRecord*>(config->data)
-                                         : nullptr;
                 if (i == unsigned(video) || parameters->codec_id != AV_CODEC_ID_HEVC)
                     continue;
-                if (int(i) == bluray.second || (record && record->dv_profile == 7 && record->el_present_flag &&
-                                                record->rpu_present_flag && !record->bl_present_flag))
+                if (int(i) == bluray.second || layerOnly(i))
                 {
-                    origin = startOf(source);
+                    startFrom(source, candidate);
                     video = int(i);
                     separateTrack = true;
-                    enhancement.stream = candidate;
+                    // A copy: the file's own changes while it is read ahead.
+                    description = avformat_alloc_context();
+                    check(description != nullptr, "EL track description");
+                    enhancement.stream = avformat_new_stream(description, nullptr);
+                    check(enhancement.stream != nullptr, "EL track");
+                    enhancement.stream->time_base = candidate->time_base;
+                    avcheck(avcodec_parameters_copy(enhancement.stream->codecpar, parameters), "EL track parameters");
+                    if (parameters->extradata_size > 21 && parameters->extradata[0] == 1)
+                        trackLengths = (parameters->extradata[21] & 3) + 1;
+                    ahead.Open(input, video);
                     packet = av_packet_alloc();
                     split = av_packet_alloc();
                     check(packet && split, "EL packets");
@@ -294,7 +367,8 @@ class EnhancementReader
                   "Profile 7 layered file required");
             check(c->extradata_size > 21 && c->extradata[0] == 1, "HVCC source required");
             lengthSize = (c->extradata[21] & 3) + 1;
-            origin = startOf(source);
+            startFrom(source, source);
+            ahead.Open(input, video);
             description = avformat_alloc_context();
             check(description != nullptr, "EL stream description");
             auto stream = avformat_new_stream(description, nullptr);
@@ -322,6 +396,7 @@ class EnhancementReader
 
     ~EnhancementReader()
     {
+        ahead.Close();
         av_packet_free(&packet);
         av_packet_free(&split);
         avformat_close_input(&input);
@@ -332,6 +407,8 @@ class EnhancementReader
     {
         CheckCancelled();
         check(target >= 0, "nonnegative video time");
+        if (origins.size() > 1)
+            ChooseOrigin(target);
         if (!positioned || target < lastRequested || target - lastRequested > 1000000)
             Seek(target);
         lastRequested = target;
@@ -349,7 +426,7 @@ class EnhancementReader
             {
                 // RPU packets follow HEVC decode order. Read ahead until the
                 // requested presentation timestamp is available, without decoding EL.
-                if (MetadataOnly() && Read(true))
+                if (MetadataOnly() && (newest == INT64_MIN || Time(newest) < target + 5000000) && Read(true))
                     continue;
                 throw std::runtime_error("base/EL timestamp mismatch: base=" + std::to_string(target) +
                                          " enhancement=" + std::to_string(Time(frame)) + " (100ns)");
@@ -368,6 +445,12 @@ class EnhancementReader
             return result;
         }
         throw std::runtime_error("no enhancement frame for decoded base picture");
+    }
+
+    // Time zero of the pictures, once one of them has confirmed it.
+    std::optional<LONGLONG> Origin() const
+    {
+        return origins.size() > 1 ? std::nullopt : std::optional(origin);
     }
 
     bool MetadataOnly() const

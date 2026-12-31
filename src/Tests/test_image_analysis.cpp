@@ -30,12 +30,40 @@ int main()
             source.pixels[i] = {v, v * .7f, v * .3f, v};
             mapped.pixels[i] = {v / 20, v / 25, v / 30, v / 20};
         }
-    auto pre = Measure(source, 10000, 286, 142), post = Measure(mapped, 10000, 286, 142);
+    const Scale pq = {Scale::Kind::Pq}, hlg = {Scale::Kind::Hlg}, sdr = {Scale::Kind::Sdr};
+    auto pre = Measure(source, pq, 286, 142), post = Measure(mapped, pq, 286, 142);
     Check(std::accumulate(pre.histogram.begin(), pre.histogram.end(), uint64_t(0)) == source.pixels.size(),
           "histogram counts every valid sample");
     Check(std::abs(pre.peak - 4000) < 1 && std::abs(post.peak - 200) < 1, "before/after peak measurements");
-    Check(Axis(0, 10000) == 0 && Axis(10000, 10000) == 1 && Axis(100, 10000) < Axis(1000, 10000),
-          "shared monotonic nits axis");
+    for (const auto& scale : {sdr, pq, hlg})
+    {
+        double previous = -1;
+        for (double nits = 0; nits <= scale.Maximum(); nits += scale.Maximum() / 500)
+        {
+            const double axis = scale.Axis(nits);
+            Check(axis > previous && axis <= 1, "every scale rises");
+            Check(std::abs(scale.Nits(axis) - nits) < scale.Maximum() * 1e-4, "every scale can be read back");
+            previous = axis;
+        }
+        Check(scale.Axis(0) < 1e-3 && std::abs(scale.Axis(scale.Maximum()) - 1) < 1e-4, "every scale uses its height");
+    }
+    // The published signal levels of diffuse white.
+    Check(std::abs(pq.Axis(203) - .58) < .002 && std::abs(hlg.Axis(203) - .75) < .002 && sdr.Axis(100) == 1,
+          "white sits at 58% PQ, 75% HLG and 100% SDR");
+    Sample video, shown;
+    video.pixels = shown.pixels = {{203, 203, 203, 203}};
+    Check(ChooseScale(video, shown).kind == Scale::Kind::Sdr, "SDR scale");
+    Check(std::abs(OnScale(video, sdr).pixels[0][3] - 100) < .01f && OnScale(video, pq).pixels[0][3] == 203,
+          "SDR white is 100 nits only on the SDR scale");
+    shown.hdr = true;
+    Check(ChooseScale(video, shown).kind == Scale::Kind::Pq, "SDR shown as HDR uses the HDR scale");
+    video.hdr = true;
+    shown.hdr = false;
+    Check(ChooseScale(video, shown).kind == Scale::Kind::Pq, "HDR shown as SDR keeps the video's scale");
+    video.hlg = true;
+    Check(ChooseScale(video, shown).kind == Scale::Kind::Hlg, "HLG scale");
+    shown.pixels[0][3] = 1500;
+    Check(ChooseScale(video, shown).kind == Scale::Kind::Pq, "HLG mapped above 1000 nits is not cut off");
     Check(FalseColor(0) != FalseColor(203) && FalseColor(203) != FalseColor(4000), "distinct false-color ranges");
     Check(FalseColor(250) != FalseColor(800), "false colors retain detail inside former coarse brightness bands");
     const DWORD handles = GetGuiResources(GetCurrentProcess(), GR_GDIOBJECTS);
@@ -107,7 +135,8 @@ int main()
         }
         const auto a = analysis.SampleForTest(0), b = analysis.SampleForTest(1);
         Check(!a.pixels.empty() && !b.pixels.empty(), "nonblocking readback receives both stages");
-        const auto am = Measure(a, hdr ? 10000 : 203, 286, 142), bm = Measure(b, hdr ? 10000 : 203, 286, 142);
+        const auto& scale = hdr ? pq : sdr;
+        const auto am = Measure(a, scale, 286, 142), bm = Measure(b, scale, 286, 142);
         printf("GPU %s: before %.2f / after %.2f nominal nits\n", hdr ? "PQ" : "SDR", am.peak, bm.peak);
         Check(std::abs(am.peak - (hdr ? 4000 : 203)) < (hdr ? 15 : 2), "GPU EOTF gives known source nits");
         Check(std::abs(am.peak - bm.peak) < (hdr ? 15 : 2), "neutral pipeline preserves measured luminance");
@@ -138,8 +167,8 @@ int main()
                     break;
                 Sleep(5);
             }
-            const auto a = Measure(analysis.SampleForTest(0), 10000, 286, 142);
-            const auto b = Measure(analysis.SampleForTest(1), 10000, 286, 142);
+            const auto a = Measure(analysis.SampleForTest(0), pq, 286, 142);
+            const auto b = Measure(analysis.SampleForTest(1), pq, 286, 142);
             return std::pair(a.peak, b.peak);
         };
         analysis.Reset();

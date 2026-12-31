@@ -40,7 +40,10 @@ int main()
         source.baseOnly = true;
         Require(Status(source, true, false, false).find(L"enhancement layer off (SVP)") != std::wstring::npos,
                 "Profile 7 behind SVP");
-        source.baseOnly = false;
+        source.layerFailed = true;
+        Require(Status(source, true, false, false).find(L"enhancement layer not usable") != std::wstring::npos,
+                "enhancement layer that cannot be read");
+        source.baseOnly = source.layerFailed = false;
         for (int profile : {5, 8})
         {
             source = {true, profile == 8, profile, Layer::Unknown};

@@ -243,10 +243,11 @@ msgstr "Zulässige Modi"
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
-"59 mean 23.976, 29.97 and 59.94 Hz."
+"59 mean 23.976, 29.97 and 59.94 Hz. Most films need 23, not 24."
 msgstr ""
 "Durch Kommas getrennt, z. B. 2160p23. Nur 23 behält die Auflösung bei. 23, "
-"29 und 59 stehen für 23,976, 29,97 und 59,94 Hz."
+"29 und 59 stehen für 23,976, 29,97 und 59,94 Hz. Die meisten Filme brauchen "
+"23, nicht 24."
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"
@@ -808,6 +809,15 @@ msgstr "Oberes Halbbild zuerst"
 msgid "Bottom Field First"
 msgstr "Unteres Halbbild zuerst"
 
+#. Setting name (Processing > Deinterlacing)
+#. Setting name (Shortcuts > )
+msgid "Film Detection (IVTC)"
+msgstr "Filmerkennung (IVTC)"
+
+#. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
+msgid "Shows films stored in interlaced video without deinterlacing."
+msgstr "Zeigt Filme in Halbbild-Videos ohne Deinterlacing."
+
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"
@@ -977,10 +987,11 @@ msgstr "Zoommodus"
 #. Setting description (Processing > Detection & Zoom > Zoom Mode)
 msgid ""
 "Fit keeps all active content. Fill covers the output and can crop image "
-"content."
+"content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
 "Einpassen erhält den gesamten aktiven Inhalt. Ausfüllen bedeckt die "
-"Ausgabefläche und kann Bildinhalte abschneiden."
+"Ausgabefläche und kann Bildinhalte abschneiden. „Nur kleine Balken füllen“ "
+"füllt nur bei einem Verlust von höchstens 5 %."
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
@@ -992,6 +1003,11 @@ msgstr "Einpassen (gesamten Inhalt erhalten)"
 msgid "Fill (May Crop Content)"
 msgstr "Ausfüllen (kann Inhalt abschneiden)"
 
+#. Choice (Processing > Detection & Zoom > Zoom Mode)
+#. Setting name (Shortcuts > )
+msgid "Fill Small Bars Only"
+msgstr "Nur kleine Balken füllen"
+
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Black Threshold"
@@ -1002,6 +1018,25 @@ msgid "Maximum detected bar brightness, as a percentage of decoded SDR white."
 msgstr ""
 "Maximale Helligkeit erkannter Balken als Prozentsatz des decodierten "
 "Weißwerts in SDR."
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Anamorphic Lens"
+msgstr "Anamorphot-Linse"
+
+#. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
+msgid "Squeezes the full-screen picture for the lens and crops black bars."
+msgstr ""
+"Staucht das Vollbild passend zur Linse und schneidet schwarze Balken ab."
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Lens Factor"
+msgstr "Linsenfaktor"
+
+#. Setting description (Processing > Detection & Zoom > Lens Factor)
+msgid "How much the lens widens the picture."
+msgstr "Wie stark die Linse das Bild verbreitert."
 
 #. Category
 #. Category heading
@@ -1053,11 +1088,16 @@ msgstr ""
 "Rekonstruiert Bilddetails beim Vergrößern des Videos. 'Benutzerdefiniert' "
 "übernimmt den ausgewählten Filter zur Bearbeitung."
 
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "Standard (lanczos)"
+
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Use the renderer's default filter."
-msgstr "Den Standardfilter des Renderers verwenden."
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Rekonstruktion mit Lanczos (3 Taps)"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
@@ -1124,12 +1164,6 @@ msgstr "Rekonstruktion mit Spline (3 Taps)"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Rekonstruktion mit Lanczos (3 Taps)"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "Rekonstruktion mit Spline (4 Taps)"
 
@@ -1173,6 +1207,17 @@ msgstr ""
 "Filtert das Bild beim Verkleinern des Videos. Benutzerdefiniert übernimmt "
 "den ausgewählten Filter zur Bearbeitung."
 
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "Standard (hermite)"
+
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+msgid "Hermite-weighted averaging (fast)"
+msgstr "Nach Hermite gewichtete Mittelung (schnell)"
+
 #. Choice description (Scaling > Filters > Image Downscaler)
 msgid "Use the same filter as specified for upscaler"
 msgstr "Denselben Filter wie beim Hochskalieren verwenden"
@@ -1182,12 +1227,6 @@ msgstr "Denselben Filter wie beim Hochskalieren verwenden"
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
 msgstr "Mittelung mit Box-Filter (sehr schnell)"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Hermite-weighted averaging (fast)"
-msgstr "Nach Hermite gewichtete Mittelung (schnell)"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1220,6 +1259,12 @@ msgstr ""
 "Rekonstruiert unterabgetastete Ebenen für Chroma oder Alpha vor der "
 "Bildskalierung."
 
+#. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (as Upscaler)"
+msgstr "Standard (wie Hochskalierer)"
+
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Use the corresponding image scaling filter."
@@ -1235,6 +1280,12 @@ msgstr "Verkleinerung der Ebenen (Chroma / Alpha)"
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr ""
 "Filtert die Ebenen für Chroma oder Alpha beim Verringern ihrer Auflösung."
+
+#. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (as Downscaler)"
+msgstr "Standard (wie Verkleinerung)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1272,16 +1323,22 @@ msgstr ""
 "Zeitlicher Filter für Smooth Motion. Kombiniert Bilder, statt Bilddetails "
 "hinzuzufügen."
 
-#. Choice description (Scaling > Filters > Frame Mixer)
-msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr ""
-"Bildmischung deaktivieren; das Bild mit dem nächstgelegenen Zielzeitstempel "
-"anzeigen"
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "Standard (oversample)"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr "Oversampling; nur Randbilder mischen und die Bildrate beibehalten"
+
+#. Choice description (Scaling > Filters > Frame Mixer)
+msgid "Disable frame mixing, show nearest frame to target PTS"
+msgstr ""
+"Bildmischung deaktivieren; das Bild mit dem nächstgelegenen Zielzeitstempel "
+"anzeigen"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
@@ -1448,6 +1505,12 @@ msgid "Reconstruction function. Auto inherits the starting filter's kernel."
 msgstr ""
 "Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des "
 "Ausgangsfilters."
+
+#. Choice (Scaling > Custom: Image Upscaler > Kernel)
+#. Choice (Scaling > Custom: Image Upscaler > Window)
+#. Choice (Scaling > Custom: Image Downscaler > Kernel)
+msgid "Default (Starting Filter)"
+msgstr "Standard (Ausgangsfilter)"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
@@ -1812,6 +1875,11 @@ msgstr "Auto"
 msgid "BT.1886"
 msgstr "BT.1886"
 
+#. Choice (Color > Display > Display Gamma)
+#. Setting name (Shortcuts > )
+msgid "sRGB"
+msgstr "sRGB"
+
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
 msgid "Display Contrast"
@@ -1819,11 +1887,11 @@ msgstr "Display-Kontrast"
 
 #. Setting description (Color > Display > Display Contrast)
 msgid ""
-"For BT.1886: the display's measured contrast, e.g. 1000 for 1000:1. 0 means "
-"infinite (OLED), where BT.1886 equals 2.40."
+"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is tone "
+"mapped to SDR. 0 means infinite (OLED)."
 msgstr ""
-"Für BT.1886: der gemessene Kontrast des Bildschirms, z. B. 1000 für 1000:1. "
-"0 bedeutet unendlich (OLED), dann entspricht BT.1886 genau 2.40."
+"Der gemessene Kontrast des Bildschirms, z. B. 1000 für 1000:1. Wird genutzt, "
+"wenn HDR auf SDR umgerechnet wird. 0 bedeutet unendlich (OLED)."
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
@@ -1907,7 +1975,7 @@ msgstr "Relativ farbmetrisch"
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
 msgid "Perceptual"
-msgstr "Wahrnehmungsorientiert"
+msgstr "Perzeptiv"
 
 #. Section heading (Color)
 #. Setting name (Shortcuts > )
@@ -2221,8 +2289,8 @@ msgstr ""
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-msgid "Default (libplacebo)"
-msgstr "Standard (libplacebo)"
+msgid "Default (Perceptual)"
+msgstr "Standard (Perzeptiv)"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )

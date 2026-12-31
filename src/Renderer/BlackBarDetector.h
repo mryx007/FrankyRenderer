@@ -32,8 +32,9 @@ class BlackBarDetector
     RECT proof = {}, opening = {};
     uint64_t proofSince = 0, proofLast = 0;
     unsigned proofs = 0, cuts = 0, fineSeen = 0;
-    std::vector<RECT> known;
-    std::vector<uint8_t> scene; // coarse picture of the last sample
+    std::vector<RECT> known, arcs; // arcs: the known formats with curved edges
+    bool bowed = false;            // the last sample shows a curved edge
+    std::vector<uint8_t> scene;    // coarse picture of the last sample
 
     // Whether the picture differs from the last sample like after a cut.
     bool SceneCut(const uint8_t* pixels, int w, int h, size_t pitch)
@@ -52,6 +53,78 @@ class BlackBarDetector
             scene[i] = uint8_t(value);
         }
         return !first && change > sum * .35;
+    }
+
+    // A curved film gate: the first light of the columns follows one arc, the
+    // same left and right, above and below. Dark parts of the scene only start
+    // later, so the earliest of the four corners is the edge, and enough
+    // columns on both sides have to agree with it. A straight edge with a dark
+    // corner is none: an arc has several steps, also further in.
+    static bool Bowed(const uint8_t* pixels, int w, int h, size_t pitch, int limit, int top, int bottom)
+    {
+        if (std::min(top, bottom) <= std::max(3, h / 100))
+            return false;
+        constexpr int Parts = 32, Half = Parts / 2;
+        const int reach = h / 25;
+        int first[2][Parts];
+        bool sharp[2][Parts];
+        for (int side = 0; side < 2; ++side)
+            for (int i = 0; i < Parts; ++i)
+            {
+                int found[5], clear = 0;
+                for (int k = 0; k < 5; ++k)
+                {
+                    const int x = (i * 10 + k * 2 + 1) * w / (Parts * 10), from = side ? bottom : top;
+                    const auto value = [&](int y)
+                    {
+                        const int row = side ? std::max(0, h - 1 - from - y) : std::min(h - 1, from + y);
+                        const uint8_t* p = pixels + size_t(row) * pitch + size_t(x) * 4;
+                        return std::max({p[0], p[1], p[2]});
+                    };
+                    int y = 0;
+                    while (y <= reach && value(y) <= limit)
+                        ++y;
+                    found[k] = y;
+                    clear += value(y + 3) > limit + 12;
+                }
+                std::nth_element(found, found + 2, found + 5);
+                first[side][i] = found[2];
+                sharp[side][i] = clear >= 3;
+            }
+        int pairs = 0, agreed = 0, clear = 0, on[2] = {}, inward = 0, outward = 0, start = 0, before = -1, levels = 0,
+            inner = -1;
+        for (int i = 0; i < Half; ++i)
+        {
+            const int m = Parts - 1 - i;
+            const int depth = std::min({first[0][i], first[0][m], first[1][i], first[1][m]});
+            if (depth > reach)
+                continue; // black beside the picture
+            ++pairs;
+            int same = 0;
+            for (int side = 0; side < 2; ++side)
+                for (const int x : {i, m})
+                    if (first[side][x] <= depth + 1)
+                    {
+                        ++same;
+                        ++on[side];
+                        clear += sharp[side][x];
+                    }
+            agreed += same >= 2;
+            if (before < 0)
+                start = depth;
+            else
+            {
+                inward += std::max(0, depth - before);
+                outward += std::max(0, before - depth);
+            }
+            levels += depth != before;
+            if (pairs == 4)
+                inner = depth;
+            before = depth;
+        }
+        return pairs >= Half / 2 && agreed * 4 >= pairs * 3 && std::min(on[0], on[1]) >= 4 &&
+               on[0] + on[1] >= pairs * 1.6 && clear >= (on[0] + on[1]) * .35 && std::abs(before - start) >= 3 &&
+               std::abs(before - inner) >= 2 && levels >= 4 && std::min(inward, outward) <= 1;
     }
 
     struct Edges
@@ -88,6 +161,27 @@ class BlackBarDetector
                         std::abs(edgeTop - edgeBottom) <= slack && (cleanTop || cleanBottom) &&
                         (cleanTop || widest(rows, top, edgeTop - 3) < w * .45) &&
                         (cleanBottom || widest(rr, bottom, edgeBottom - 3) < w * .45);
+        // Curved edges are cropped at their outermost row.
+        bool arc = false;
+        if (solid && bowed && std::abs(top - bottom) <= slack && top < h * .35 && bottom < h * .35)
+        {
+            straight = true;
+            edgeTop = top;
+            edgeBottom = bottom;
+            arc = true;
+        }
+        // The middle of a known arc may look like a straight edge.
+        for (const auto& k : arcs)
+        {
+            const int t = int(k.top * h / sourceH) + 1, b = int((sourceH - k.bottom) * h / sourceH) + 1;
+            if (straight && !arc && edgeTop >= t - 1 && edgeTop <= t + h / 25 && edgeBottom >= b - 1 &&
+                edgeBottom <= b + h / 25 && top >= t - 2 && bottom >= b - 2)
+            {
+                edgeTop = t;
+                edgeBottom = b;
+                arc = true;
+            }
+        }
         // A dark scene in a format known from before: a sudden start of the
         // picture in the same rows is enough.
         for (const auto& k : known)
@@ -143,6 +237,10 @@ class BlackBarDetector
                 proven = proofs >= (needed == KnownBarsMs ? 3u : 10u) && now - proofSince >= needed;
                 if (proven && !seen && known.size() < 8)
                     known.push_back(proof);
+                if (proven && arc &&
+                    !std::any_of(arcs.begin(), arcs.end(), [&](const RECT& k) { return Near(k, proof, same); }) &&
+                    arcs.size() < 8)
+                    arcs.push_back(proof);
             }
         }
         // A dark edge row now and then: no jump for less than one percent.
@@ -157,7 +255,22 @@ class BlackBarDetector
         }
         // A few rows too much cut off: two formats that are almost the same.
         fineSeen = measured && beyond(crop, 0) == 2 ? fineSeen + 1 : 0;
-        const int more = !measured ? 0 : fineSeen >= FineSamples ? 2 : beyond(crop, slack);
+        int more = !measured ? 0 : fineSeen >= FineSamples ? 2 : beyond(crop, slack);
+        // An arc that starts a little outside the crop: opening loses nothing.
+        if (measured && !more && arc && edgeTop < int(crop.top * h / sourceH) &&
+            edgeBottom < int((sourceH - crop.bottom) * h / sourceH))
+            more = 1;
+        // Too dark to prove its arc, but the light starts above and below where a
+        // known arc does.
+        const RECT* reopened = nullptr;
+        if (measured && !more)
+            for (const auto& k : arcs)
+                if (k.top < crop.top && k.bottom > crop.bottom && std::abs(top - int(k.top * h / sourceH) - 1) <= 1 &&
+                    std::abs(bottom - int((sourceH - k.bottom) * h / sourceH) - 1) <= 1)
+                {
+                    more = 1;
+                    reopened = &k;
+                }
         if (!more)
         {
             growSeen = 0;
@@ -166,7 +279,9 @@ class BlackBarDetector
         // Open to the new edges, or without clear ones to a known format; end
         // credits always open completely.
         RECT wanted = {0, 0, sourceW, sourceH};
-        if (straight)
+        if (reopened)
+            wanted = *reopened;
+        else if (straight)
             wanted = rect(edgeTop, edgeBottom);
         else if (solid)
             for (const auto& k : known)
@@ -270,6 +385,7 @@ class BlackBarDetector
         samples = 0;
         proofs = cuts = fineSeen = 0;
         known.clear();
+        arcs.clear();
         scene.clear();
     }
 
@@ -292,6 +408,13 @@ class BlackBarDetector
     RECT ContentBounds(int w, int h) const
     {
         return measured ? crop : RECT{0, 0, w, h};
+    }
+
+    // Rows or columns of bar the crop can leave at a cropped edge: the safety
+    // margin and the partly lit probe pixel, plus the rounding.
+    static float SafetyMargin(int source, int probe)
+    {
+        return 2.f * source / std::max(1, std::min(source, probe)) + 1.f;
     }
 
     bool Observe(const uint8_t* pixels,
@@ -517,7 +640,10 @@ class BlackBarDetector
             }
         }
         if (settings.dynamic)
+        {
+            bowed = Bowed(pixels, w, h, pitch, limit, edge(rows), edge(rr));
             Follow(edges(true), w, sourceW, sourceH, now);
+        }
         else if (!Measure(next, tolerance, now))
         {
             lastGood = now;

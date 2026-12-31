@@ -50,7 +50,9 @@ inline const wchar_t* D2DSettingHelp(std::wstring_view name)
         {L"Vertical Image Position",
          L"Aligns the image to the top or bottom. With Protect Burned-in Subtitles, subtitles in the bars stay visible."},
         {L"Crop Black Bars", L"Remove detected bars from the active image before fitting or zooming it."},
-        {L"Zoom Mode", L"Fit keeps all active content. Fill covers the output and can crop image content."},
+        {L"Zoom Mode",
+         L"Fit keeps all active content. Fill covers the output and can crop image content. "
+         L"Fill Small Bars Only fills it if this crops at most 5%."},
         {L"Black Threshold", L"Maximum detected bar brightness, as a percentage of decoded SDR white."},
         {L"Enable Color Adjustment",
          L"Enable the picture controls in this section. Neutral values preserve the original image."},

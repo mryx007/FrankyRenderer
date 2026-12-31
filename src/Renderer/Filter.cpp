@@ -212,6 +212,18 @@ STDMETHODIMP DecoderPin::NonDelegatingQueryInterface(REFIID id, void** out)
     TraceInterface("input pin", id);
     if (id == __uuidof(ID3D11DecoderConfiguration))
     {
+        // PotPlayer's DVD decoder draws the menu highlight only into pictures
+        // in system memory. While connected, CompleteConnect has looked: the
+        // decoder's thread must not wait for a graph that is being stopped.
+        if (!IsConnected())
+            owner->dvd.Detect(owner->m_pGraph);
+        if (owner->dvd.Playing())
+        {
+            if (!(queried.fetch_or(4) & 4))
+                Trace("Decoder queried public D3D11 device interface: not for a DVD");
+            *out = nullptr;
+            return E_NOINTERFACE;
+        }
         if (!(queried.fetch_or(1) & 1))
             Trace("Decoder queried public D3D11 device interface: supported");
         return GetInterface(static_cast<ID3D11DecoderConfiguration*>(this), out);
@@ -1030,17 +1042,7 @@ HRESULT VideoControl::SetSourceRect(RECT* r)
     if (!r)
         return E_POINTER;
     // In the decoded picture's own pixels, not turned.
-    const RECT& picture = owner->format.source;
-    const int width = picture.right - picture.left;
-    const SIZE size = ReportedSize();
-    const RECT part = TurnRect(*r, size, (360 - owner->backend.Rotation()) % 360);
-    const int across = owner->backend.Rotation() % 180 ? size.cy : size.cx;
-    owner->source = part;
-    if (across != width && across > 0)
-    {
-        owner->source.left = MulDiv(part.left, width, across);
-        owner->source.right = MulDiv(part.right, width, across);
-    }
+    owner->source = TurnRect(*r, ReportedSize(), (360 - owner->backend.Rotation()) % 360);
     Trace("Host source %ld,%ld,%ld,%ld", r->left, r->top, r->right, r->bottom);
     owner->backend.SetGeometry(owner->source, owner->target);
     return S_OK;
@@ -1050,31 +1052,18 @@ HRESULT VideoControl::GetSourceRect(RECT* r)
 {
     if (!r)
         return E_POINTER;
-    *r = owner->source;
-    const RECT& picture = owner->format.source;
-    const int width = picture.right - picture.left;
     const SIZE size = ReportedSize();
     const int rotation = owner->backend.Rotation();
-    const SIZE upright = rotation % 180 ? SIZE{size.cy, size.cx} : size;
-    if (upright.cx != width && width > 0)
-    {
-        r->left = MulDiv(r->left, upright.cx, width);
-        r->right = MulDiv(r->right, upright.cx, width);
-    }
-    *r = TurnRect(*r, upright, rotation);
+    *r = TurnRect(owner->source, rotation % 180 ? SIZE{size.cy, size.cx} : size, rotation);
     return S_OK;
 }
 
-// The DVD Navigator finds the button under the mouse from this size and needs
-// it with square pixels, as VMR-9 reports it (issue 105). Turned by 90 or 270
-// degrees width and height swap: MPC-HC takes Normal Size from it (issue 113).
+// Turned by 90 or 270 degrees width and height swap: MPC-HC takes Normal Size
+// from it (issue 113).
 SIZE VideoControl::ReportedSize() const
 {
     const RECT& picture = owner->format.source;
     SIZE size = {picture.right - picture.left, picture.bottom - picture.top};
-    const auto& frame = owner->format.frame;
-    if (owner->dvd.Playing() && size.cy > 0 && frame.aspectX > 0 && frame.aspectY > 0)
-        size.cx = std::max(1, MulDiv(size.cy, frame.aspectX, frame.aspectY));
     if (owner->backend.Rotation() % 180)
         std::swap(size.cx, size.cy);
     return size;
@@ -1715,6 +1704,181 @@ CBasePin* Renderer::GetPin(int index)
     return m_pInputPin;
 }
 
+STDMETHODIMP DvdPicture::QueryInterface(REFIID id, void** out)
+{
+    if (!out)
+        return E_POINTER;
+    if (id == __uuidof(IMFVideoPositionMapper))
+        return GetInterface(static_cast<IMFVideoPositionMapper*>(this), out);
+    if (id == __uuidof(IMFVideoDisplayControl))
+        return GetInterface(static_cast<IMFVideoDisplayControl*>(this), out);
+    return owner->GetOwner()->QueryInterface(id, out);
+}
+
+STDMETHODIMP_(ULONG) DvdPicture::AddRef()
+{
+    return owner->GetOwner()->AddRef();
+}
+
+STDMETHODIMP_(ULONG) DvdPicture::Release()
+{
+    return owner->GetOwner()->Release();
+}
+
+// Both points as parts of 1: of the window, and of the decoded picture.
+STDMETHODIMP DvdPicture::MapOutputCoordinateToInputStream(float x, float y, DWORD, DWORD, float* inputX, float* inputY)
+{
+    if (!inputX || !inputY)
+        return E_POINTER;
+    CAutoLock guard(&owner->m_InterfaceLock);
+    const RECT& picture = owner->format.source;
+    const SIZE window = owner->backend.ShownWindow();
+    float across = 0, down = 0;
+    if (IsRectEmpty(&picture) || !owner->backend.PictureAt(x * window.cx, y * window.cy, across, down))
+        return MF_E_NOT_INITIALIZED;
+    across = (across - picture.left) / float(picture.right - picture.left);
+    down = (down - picture.top) / float(picture.bottom - picture.top);
+    if (across < 0 || across > 1 || down < 0 || down > 1)
+        return E_INVALIDARG;
+    *inputX = across;
+    *inputY = down;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::GetNativeVideoSize(SIZE* video, SIZE* aspect)
+{
+    if (!video && !aspect)
+        return E_POINTER;
+    SIZE size = {}, ratio = {};
+    HRESULT hr = owner->control->GetVideoSize(&size.cx, &size.cy);
+    if (SUCCEEDED(hr))
+        hr = owner->control->GetPreferredAspectRatio(&ratio.cx, &ratio.cy);
+    if (FAILED(hr))
+        return hr;
+    if (video)
+        *video = size;
+    if (aspect)
+        *aspect = ratio;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::GetIdealVideoSize(SIZE*, SIZE*)
+{
+    return E_NOTIMPL;
+}
+
+// MPC-HC passes its whole window here and the picture's rectangle through
+// IBasicVideo, which decides.
+STDMETHODIMP DvdPicture::SetVideoPosition(const MFVideoNormalizedRect* source, const LPRECT target)
+{
+    return source || target ? S_OK : E_POINTER;
+}
+
+// The window: the mapper above knows where the picture lies in it.
+STDMETHODIMP DvdPicture::GetVideoPosition(MFVideoNormalizedRect* source, LPRECT target)
+{
+    if (!source || !target)
+        return E_POINTER;
+    const SIZE window = owner->backend.ShownWindow();
+    if (window.cx <= 0 || window.cy <= 0)
+        return MF_E_NOT_INITIALIZED;
+    *source = {0, 0, 1, 1};
+    *target = {0, 0, window.cx, window.cy};
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::SetAspectRatioMode(DWORD mode)
+{
+    if (mode & ~DWORD(MFVideoARMode_Mask))
+        return E_INVALIDARG;
+    aspectMode = mode;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::GetAspectRatioMode(DWORD* mode)
+{
+    if (!mode)
+        return E_POINTER;
+    *mode = aspectMode;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::SetVideoWindow(HWND window)
+{
+    if (!IsWindow(window))
+        return E_INVALIDARG;
+    host = window;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::GetVideoWindow(HWND* window)
+{
+    if (!window)
+        return E_POINTER;
+    *window = host;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::RepaintVideo()
+{
+    owner->Repaint("player");
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::GetCurrentImage(BITMAPINFOHEADER* header, BYTE** pixels, DWORD* size, LONGLONG*)
+{
+    if (!header || !pixels || !size)
+        return E_POINTER;
+    *pixels = nullptr;
+    *size = 0;
+    long bytes = 0;
+    HRESULT hr = owner->control->GetCurrentImage(&bytes, nullptr);
+    if (FAILED(hr))
+        return hr;
+    std::vector<uint8_t> image(bytes);
+    hr = owner->control->GetCurrentImage(&bytes, reinterpret_cast<long*>(image.data()));
+    if (FAILED(hr))
+        return hr;
+    const DWORD length = DWORD(bytes) - DWORD(sizeof(*header));
+    *pixels = static_cast<BYTE*>(CoTaskMemAlloc(length));
+    if (!*pixels)
+        return E_OUTOFMEMORY;
+    memcpy(header, image.data(), sizeof(*header));
+    memcpy(*pixels, image.data() + sizeof(*header), length);
+    *size = length;
+    return S_OK;
+}
+
+STDMETHODIMP DvdPicture::SetBorderColor(COLORREF)
+{
+    return E_NOTIMPL;
+}
+
+STDMETHODIMP DvdPicture::GetBorderColor(COLORREF*)
+{
+    return E_NOTIMPL;
+}
+
+STDMETHODIMP DvdPicture::SetRenderingPrefs(DWORD)
+{
+    return E_NOTIMPL;
+}
+
+STDMETHODIMP DvdPicture::GetRenderingPrefs(DWORD*)
+{
+    return E_NOTIMPL;
+}
+
+STDMETHODIMP DvdPicture::SetFullscreen(BOOL)
+{
+    return E_NOTIMPL;
+}
+
+STDMETHODIMP DvdPicture::GetFullscreen(BOOL*)
+{
+    return E_NOTIMPL;
+}
+
 STDMETHODIMP Renderer::NonDelegatingQueryInterface(REFIID id, void** out)
 {
     TraceInterface("renderer", id);
@@ -1764,6 +1928,13 @@ STDMETHODIMP Renderer::GetService(REFGUID service, REFIID id, void** out)
     if (!out)
         return E_POINTER;
     *out = nullptr;
+    if (service == MR_VIDEO_RENDER_SERVICE && DvdMenu::Find(m_pGraph))
+    {
+        Trace("DVD picture position requested");
+        return id == __uuidof(IMFVideoPositionMapper) || id == __uuidof(IMFVideoDisplayControl)
+                   ? dvdPicture.QueryInterface(id, out)
+                   : E_NOINTERFACE;
+    }
     if (service != MR_VIDEO_MIXER_SERVICE)
         return MF_E_UNSUPPORTED_SERVICE;
     return id == __uuidof(IMFVideoProcessor) ? QueryInterface(id, out) : E_NOINTERFACE;
@@ -1956,6 +2127,8 @@ void Renderer::ResetFields(bool preserveBlackBars, bool preserveVideo)
     buffering = false;
     smoothBuffering = false;
     deinterlacingActive = false;
+    filmCadence.Reset();
+    filmFrame = filmCount = 0;
     // A live mode change needs new temporal samples, but the last displayed
     // image must remain valid while buffering them (including an immediate pause).
     if (!preserveVideo)
@@ -1981,6 +2154,7 @@ HRESULT Renderer::BreakConnect()
     ClearFileMetadata();
     backend.SetSourceCodec({});
     ResetFields(false);
+    ForgetFilm();
     // Disconnect, unlike a temporary graph Stop, really retires this image
     // and releases native HDR output before another stream takes its place.
     const auto redraw = backend.TryPresent(true);
@@ -1993,6 +2167,17 @@ HRESULT Renderer::DeliverFields(const QueuedVideoFrame& frame, uint64_t past, ui
 {
     if (smoothEnabled)
         return DeliverMotion(frame, past, future);
+    if (frame.first == PL_FIELD_NONE)
+    {
+        ComPtr<IMediaSample> picture;
+        auto* film = new (std::nothrow)
+            FieldSample(frame, past, future, PL_FIELD_NONE, PL_FIELD_NONE, frame.start, frame.stop, 0, 1);
+        if (!film)
+            return E_OUTOFMEMORY;
+        film->motion = false;
+        picture.Attach(film);
+        return CBaseVideoRenderer::Receive(picture.Get());
+    }
     for (int parity = 0; parity < 2; parity++)
     {
         ComPtr<IMediaSample> field;
@@ -2022,12 +2207,18 @@ HRESULT Renderer::DeliverMotion(const QueuedVideoFrame& frame,
     }
     const bool fields = frame.first != PL_FIELD_NONE;
     const int count = fields ? 2 : 1;
+    // The next picture's first field: film and fields can follow each other.
+    auto nextFirst = frame.first;
+    if (temporal)
+        for (const auto& f : *temporal)
+            if (f.id == future)
+                nextFirst = f.first;
     for (int parity = 0; parity < count; parity++)
     {
         const auto middle = frame.start + (frame.stop - frame.start) / 2;
         auto start = parity ? middle : frame.start, stop = fields && !parity ? middle : frame.stop;
         const auto which = fields ? (parity ? pl_field_other(frame.first) : frame.first) : PL_FIELD_NONE;
-        const auto after = fields ? (parity ? frame.first : pl_field_other(frame.first)) : PL_FIELD_NONE;
+        const auto after = parity == count - 1 ? nextFirst : pl_field_other(frame.first);
         const double period = motionPeriod.load() * clockPlaybackRate.load();
         const bool scheduled =
             MotionCadenceSupported(frame.nominalDuration / count, period) && MotionIntervalValid(start, stop, period);
@@ -2144,11 +2335,9 @@ HRESULT Renderer::DrainFields()
     }
     HRESULT hr = S_OK;
     if (frame.id)
-        hr = smoothEnabled || frame.first == PL_FIELD_NONE ? DeliverMotion(frame, past, last.id)
-                                                           : DeliverFields(frame, past, last.id);
+        hr = DeliverFields(frame, past, last.id);
     if (SUCCEEDED(hr) && last.id)
-        hr = smoothEnabled || last.first == PL_FIELD_NONE ? DeliverMotion(last, frame.id, 0)
-                                                          : DeliverFields(last, frame.id, 0);
+        hr = DeliverFields(last, frame.id, 0);
     return hr;
 }
 
@@ -2364,12 +2553,14 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
     }
     MediaFormat current;
     int algorithm, fieldOverride;
+    bool ivtc = false;
     {
         CAutoLock state(&m_InterfaceLock);
         if (m_State == State_Stopped || m_pInputPin->IsFlushing())
             return VFW_E_WRONG_STATE;
         algorithm = settings.deinterlacing;
         fieldOverride = settings.fieldOverride;
+        ivtc = settings.ivtc;
         CAutoLock render(&m_RendererLock);
         current = format;
     }
@@ -2486,9 +2677,10 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
     {
         CAutoLock render(&m_RendererLock);
         const auto bufferedFirst = !motionQueue.empty() ? motionQueue.back().first : pending.first;
-        structureChanged = buffering && (bool(deinterlacingActive) != fields ||
-                                         (fields && (!motionQueue.empty() || pending.id) &&
-                                          bufferedFirst != (top ? PL_FIELD_TOP : PL_FIELD_BOTTOM)));
+        structureChanged =
+            buffering && (bool(deinterlacingActive) != fields ||
+                          (fields && (!motionQueue.empty() || pending.id) && bufferedFirst != PL_FIELD_NONE &&
+                           bufferedFirst != (top ? PL_FIELD_TOP : PL_FIELD_BOTTOM)));
     }
     // A gap forward in the timeline (screen recordings leave unchanged
     // pictures out, GitHub issue 54) also shows the buffered pictures first.
@@ -2541,7 +2733,8 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
             sample->IsDiscontinuity() == S_OK ||
             (buffered && !MotionTimelineContinuous(previousStart, expected, start, current.averageDuration));
         if (timelineReset || !buffering || bool(deinterlacingActive) != fields ||
-            (fields && (!motionQueue.empty() || pending.id) && bufferedFirst != (top ? PL_FIELD_TOP : PL_FIELD_BOTTOM)))
+            (fields && (!motionQueue.empty() || pending.id) && bufferedFirst != PL_FIELD_NONE &&
+             bufferedFirst != (top ? PL_FIELD_TOP : PL_FIELD_BOTTOM)))
             ResetFields(true, !timelineReset);
         input.frame = current.frame;
         ComPtr<IDvLayerSample> layered;
@@ -2624,6 +2817,18 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
         smoothBuffering = smooth;
         if (deinterlacingActive.exchange(fields) != fields)
             RequestModeCheck(); // deinterlaced video presents twice the frame rate
+        backend.SetFilm(fields && ivtc, !fields || !ivtc || !filmActive ? 0 : filmWhole ? 2 : 1);
+        if (fields && ivtc)
+        {
+            bool repeat = false;
+            hr = TakeFilm(input, input.first == PL_FIELD_TOP, repeat);
+            if (FAILED(hr))
+                return hr;
+            if (repeat)
+                return S_OK;
+        }
+        else if (!ivtc)
+            ForgetFilm();
         if (smooth)
         {
             try
@@ -2673,6 +2878,90 @@ HRESULT Renderer::ReceivePicture(IMediaSample* sample)
         return hr;
     }
     return output.id ? DeliverFields(output, past.id, future) : S_OK;
+}
+
+void Renderer::ForgetFilm()
+{
+    // Switched on again later, neither the pattern nor its times fit any more.
+    filmCadence.Reset();
+    filmFrame = filmCount = 0;
+    filmDisplayRate = {};
+    filmActive = filmWhole = false;
+    if (filmDisplay.exchange(false))
+        RequestModeCheck();
+}
+
+// Turns a captured frame of 60 fields into a film picture where the pattern
+// is certain; otherwise it stays as it is and is deinterlaced.
+HRESULT Renderer::TakeFilm(QueuedVideoFrame& input, bool topFirst, bool& repeat)
+{
+    const uint64_t before = std::exchange(filmFrame, input.id);
+    const auto fiveAgo = filmTimes[filmCount % filmTimes.size()];
+    filmTimes[filmCount++ % filmTimes.size()] = input.start;
+    FilmCadence::Measure measure;
+    if (!backend.MeasureFilm(input.id, before, topFirst, measure))
+    {
+        filmCadence.Reset();
+        return S_OK;
+    }
+    const bool locked = filmCadence.Locked();
+    auto decision = filmCadence.Next(measure);
+    if (locked != filmCadence.Locked())
+        Trace("Film pattern %s at %.3f s (comb %d/%d, change %.1f/%.1f)",
+              locked ? "ended" : "found",
+              input.start / 1e7,
+              measure.current,
+              measure.previous,
+              measure.first,
+              measure.second);
+    if (decision.kind == FilmCadence::Kind::Video || decision.whole)
+    {
+        // Film pictures are spread evenly and can reach into this frame.
+        auto* last = !motionQueue.empty() ? &motionQueue.back() : pending.id ? &pending : nullptr;
+        if (last && last->first == PL_FIELD_NONE && last->stop > input.start)
+            last->stop = std::max(last->start + 1, input.start);
+    }
+    const bool display = filmDisplayRate.Next(decision);
+    if (filmDisplay.exchange(display) != display)
+        RequestModeCheck();
+    if (decision.kind == FilmCadence::Kind::Video)
+    {
+        // Film pictures still waiting to be shown keep their statistics.
+        if (++filmQuiet > 300)
+            filmActive = false;
+        return S_OK;
+    }
+    filmQuiet = 0;
+    filmActive = true;
+    filmWhole = decision.whole;
+    if (decision.kind == FilmCadence::Kind::Repeat)
+    {
+        repeat = true;
+        return S_OK;
+    }
+    if (decision.index == 0 && !decision.whole)
+    {
+        filmStart = input.start;
+        filmPeriod = filmCount > filmTimes.size() ? double(input.start - fiveAgo) / 5 : double(input.nominalDuration);
+    }
+    if (decision.weavePrevious)
+    {
+        uint64_t woven = 0;
+        if (FAILED(backend.WeaveFilm(input.id, before, topFirst, woven)))
+        {
+            // Not possible with this format: deinterlaced as before.
+            filmCadence.Reset();
+            return S_OK;
+        }
+        input.id = woven;
+    }
+    input.first = PL_FIELD_NONE;
+    if (decision.whole)
+        return S_OK;
+    input.start = filmStart + std::llround(1.25 * filmPeriod * decision.index);
+    input.stop = filmStart + std::llround(1.25 * filmPeriod * (decision.index + 1));
+    input.nominalDuration = input.nominalDuration * 5 / 4;
+    return S_OK;
 }
 
 BOOL Renderer::ScheduleSample(IMediaSample* sample)
@@ -3341,7 +3630,9 @@ HRESULT Renderer::DoRenderSample(IMediaSample* sample)
     int dropped = 0;
     get_FramesDroppedInRenderer(&dropped);
     dropped = std::max(0, dropped - displaySkips); // skipped frames are counted apart
-    backend.SetStatisticsInput(format.averageDuration > 0 ? 1e7 / format.averageDuration : 0,
+    const bool film = field && field->field == PL_FIELD_NONE && deinterlacingActive;
+    backend.SetStatisticsInput((format.averageDuration > 0 ? 1e7 / format.averageDuration : 0) *
+                                   (film && !filmWhole ? 0.8 : 1),
                                playbackRate.load() * clockRate,
                                hardware,
                                dropped);
@@ -4512,9 +4803,23 @@ bool Renderer::CheckDisplayMode(ModePause* paused)
     const auto duration = PlayedDuration(contentDuration.load(), playbackRate.load() * clockPlaybackRate.load());
     double rate = duration > 0 ? 1e7 / double(duration) : 0;
     if (deinterlacingActive)
-        rate *= 2;
-    const int chosen =
-        config.enabled && fullscreen && state != State_Stopped ? DisplayModes::Choose(config.modes, rate) : -1;
+        rate *= filmDisplay ? 0.8 : 2;
+    if (!fullscreen)
+        failedMode = {};
+    int chosen = -1;
+    if (config.enabled && fullscreen && state != State_Stopped)
+    {
+        // Pausing for a mode the display lacks or refuses would repeat: the
+        // resumed playback asks for the next check.
+        const int wanted = DisplayModes::Choose(config.modes, rate);
+        const auto name = wanted < 0 ? std::wstring() : DisplayModes::Name(config.modes[wanted]);
+        config.modes = DisplayModes::Offered(config.modes, monitor.szDevice);
+        if (failedMode.code)
+            std::erase(config.modes, failedMode);
+        chosen = DisplayModes::Choose(config.modes, rate);
+        if (wanted >= 0 && chosen < 0)
+            Trace("Display mode %ls not available on %ls", name.c_str(), monitor.szDevice);
+    }
     const auto delay = static_cast<DWORD>(config.delay * 1000 + .5f);
     const bool pauseFirst = config.enabled && fullscreen && state == State_Running && delay;
     if (chosen < 0)
@@ -4547,7 +4852,8 @@ bool Renderer::CheckDisplayMode(ModePause* paused)
     }
     if (!modeSwitcher.Switch(monitor.szDevice, mode))
     {
-        Trace("Display mode %ls not available on %ls", DisplayModes::Name(mode).c_str(), monitor.szDevice);
+        Trace("Display mode %ls refused by %ls", DisplayModes::Name(mode).c_str(), monitor.szDevice);
+        failedMode = mode;
         return false;
     }
     modeWindow = bounds;

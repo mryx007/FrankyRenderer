@@ -161,6 +161,13 @@ int wmain()
         Require(algorithm.Value() == 1 && algorithm.choices[1].label == L"Bwdif", "Bwdif index");
         algorithm.set(2);
         Require(s.deinterlacing == 2, "Yadif index");
+        auto& film = find(L"Processing", L"Deinterlacing", L"Film Detection (IVTC)");
+        Require(film.Value() == 0 && film.enabled(), "Film Detection is off by default");
+        film.set(1);
+        Require(s.ivtc == TRUE, "Film Detection switch");
+        film.reset();
+        algorithm.set(0);
+        Require(!film.enabled(), "Film Detection needs a deinterlacer");
         algorithm.reset();
         auto& temp = find(L"Color Adjustment", L"Picture Controls", L"Temperature (K)");
         Require(temp.maxVal == 6500, "temperature capped at neutral white");
@@ -198,6 +205,22 @@ int wmain()
             }
         }
         Require(documentedSupported, "documented filters supported by bundled runtime");
+        {
+            // The names behind Default must be what the runtime uses.
+            auto options = pl_options_alloc(nullptr);
+            Require(ApplyScaling(options, ScalingSettings{}), "default scaling applies");
+            for (int role : {0, 1, 4})
+                Require(ScalingFilter(options, role)->name == D2DAutoScaler(role), "auto names the filter in use");
+            Require(!options->params.plane_upscaler && !options->params.plane_downscaler,
+                    "auto on the chroma planes follows the image filters");
+            Require(D2DScalerLabel(0, "auto") == L"Default (lanczos)" &&
+                        D2DScalerLabel(1, "auto") == L"Default (hermite)" &&
+                        D2DScalerLabel(4, "auto") == L"Default (oversample)",
+                    "names of Default as documented in the wiki");
+            Require(pl_color_map_default_params.gamut_mapping == &pl_gamut_map_perceptual,
+                    "Default (Perceptual) is the gamut mapping in use");
+            pl_options_free(&options);
+        }
         for (int role : {1, 3})
         {
             ScalingSettings test;

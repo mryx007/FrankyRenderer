@@ -3,6 +3,7 @@
 // Smooth Motion, deinterlacing, RTX Super Resolution and, with Windows HDR,
 // HDR10 passthrough. Run via Tests/run_tests.py --input-consistency.
 #include "Renderer/Backend.h"
+#include "Renderer/BackgroundCompile.h"
 #include "Renderer/PixelLayout.h"
 #include <DirectXPackedVector.h>
 #include <dxgi1_6.h>
@@ -567,6 +568,8 @@ bool RenderFields(const Source& s, const RenderSettings& settings, int algorithm
 int main()
 {
     setvbuf(stdout, nullptr, _IONBF, 0);
+    // Measure the finished picture, not the simple one shown while shaders compile.
+    const BackgroundCompile::InPlace complete;
     WNDCLASSW wc = {};
     wc.lpfnWndProc = DefWindowProcW;
     wc.hInstance = GetModuleHandleW(nullptr);

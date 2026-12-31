@@ -72,6 +72,7 @@ class TitleEnhancementReader
     const std::atomic<bool>* cancelled;
     std::unique_ptr<EnhancementReader> reader;
     size_t current = SIZE_MAX;
+    std::optional<LONGLONG>& fileOrigin; // kept by the owner: every seek opens a new reader
 
     static std::string Utf8(const std::wstring& text)
     {
@@ -82,14 +83,16 @@ class TitleEnhancementReader
     }
 
   public:
-    TitleEnhancementReader(const std::wstring& path, ID3D11Device* decoderDevice, const std::atomic<bool>* cancel)
-        : device(decoderDevice), cancelled(cancel)
+    TitleEnhancementReader(const std::wstring& path,
+                           ID3D11Device* decoderDevice,
+                           const std::atomic<bool>* cancel,
+                           std::optional<LONGLONG>& origin)
+        : device(decoderDevice), cancelled(cancel), fileOrigin(origin)
     {
         clips = ReadBlurayPlaylist(path);
         if (clips.empty())
         {
-            // One file: its own stream start is time zero.
-            reader = std::make_unique<EnhancementReader>(Utf8(path).c_str(), device, cancelled);
+            reader = std::make_unique<EnhancementReader>(Utf8(path).c_str(), device, cancelled, -1, fileOrigin);
             current = 0;
         }
     }
@@ -97,7 +100,11 @@ class TitleEnhancementReader
     AVFrame* ForTime(LONGLONG target)
     {
         if (clips.empty())
-            return reader->ForTime(target);
+        {
+            AVFrame* found = reader->ForTime(target);
+            fileOrigin = reader->Origin();
+            return found;
+        }
         size_t index = 0;
         while (index + 1 < clips.size() && target >= clips[index + 1].start)
             ++index;

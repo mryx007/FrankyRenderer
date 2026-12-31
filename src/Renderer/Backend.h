@@ -2,6 +2,7 @@
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
+#include "Renderer/FilmCadence.h"
 #include <windows.h>
 #include <d3d11.h>
 #include <libplacebo/colorspace.h>
@@ -26,6 +27,12 @@
 inline bool ValidGammaCurve(int value)
 {
     return value >= 180 && value <= 280 && value % 5 == 0;
+}
+
+// Display Gamma: 0=auto, 1=BT.1886, 2=sRGB, or a pure power.
+inline bool ValidDisplayGamma(int value)
+{
+    return (value >= 0 && value <= 2) || ValidGammaCurve(value);
 }
 
 struct VideoFrame
@@ -58,6 +65,7 @@ struct RenderSettings
     UserShaderSettings userShaders;
     BlackBarSettings blackBars;
     int imagePosition = 0; // 0=center, 1=bottom, 2=top
+    float anamorphic = 1;  // how much a projector lens widens the picture; 1=no lens
     RendererExtras extras;
     ColorMappingSettings colorMapping;
     float saturation = 1.f, contrast = 1.f, brightness = 0.f, gamma = 1.f;
@@ -88,8 +96,8 @@ struct RenderSettings
     bool showClipping = false;
     int presentAhead = 0;
     int gpuQueue = 8;          // pictures Smooth Motion holds ahead, kept in the history
-    int displayGammaCurve = 0; // 0=auto (sRGB), 1=BT.1886, 180-280=pure power x100
-    int displayContrast = 0;   // BT.1886 display contrast, 0 = infinite
+    int displayGammaCurve = 0; // 0=auto, 1=BT.1886, 2=sRGB, 180-280=pure power x100
+    int displayContrast = 0;   // for HDR to SDR and BT.1886, 0 = infinite
     int displayPrimaries = 0;  // 0=auto (BT.709), 1=SMPTE C, 2=EBU/PAL, 3=BT.2020, 4=DCI-P3, 5=Display P3
     int sdrGammaCurve = 0;     // 0=off, 180-280=pure power x100
     int hdrSdrGammaCurve = 0;  // HDR tone mapped to SDR: 0=off, 1=like SDR, 180-280=pure power x100
@@ -187,13 +195,18 @@ class PlaceboBackend
     HRESULT SetRotation(int degrees);
     int Rotation() const;
     void SetFlip(bool mirror);
+    // The window size of the last picture, and the point of the decoded
+    // picture that it shows at a place in the window; false without a picture.
+    SIZE ShownWindow() const;
+    bool PictureAt(float x, float y, float& pictureX, float& pictureY) const;
     bool Flip() const;
     HRESULT RenderOffscreen(int width,
                             int height,
                             std::vector<uint8_t>& rgba,
                             bool hdrTarget = false,
                             int textureDepth = 8,
-                            bool windowGeometry = false);
+                            bool windowGeometry = false,
+                            float lens = 1.f);
     void Flush(bool preserveBlackBars = true);
     ID3D11Device* Device() const;
     // Creates the render device when no frame has done so yet.
@@ -215,6 +228,14 @@ class PlaceboBackend
     // Measures two captured frames now (while the order is unknown), before
     // they are shown.
     void MeasureFieldOrder(uint64_t current, uint64_t next);
+    // Film stored as 60 fields: how a captured frame's fields fit the frame
+    // before it; false when there is nothing to compare.
+    bool MeasureFilm(uint64_t current, uint64_t previous, bool topFirst, FilmCadence::Measure& out);
+    // One picture from the first field of `current` and the second of `previous`.
+    HRESULT WeaveFilm(uint64_t current, uint64_t previous, bool topFirst, uint64_t& id);
+    // Keep more captured frames while film is looked for; shown in Ctrl+J.
+    // playing: 0 no, 1 film, 2 whole pictures.
+    void SetFilm(bool searching, int playing);
     // The statistics show a field order taken from the picture against the flags.
     void SetFieldOrderCorrected(int order);
     int FieldOrderCorrected() const;

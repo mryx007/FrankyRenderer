@@ -1647,19 +1647,67 @@ int wmain(int argc, wchar_t** argv)
     }
     if (dvdTest)
     {
-        // The Navigator finds buttons with the size in square pixels.
+        // PotPlayer's decoder draws the menu highlight only into pictures in
+        // system memory: a DVD is not offered the direct way.
+        ComPtr<ID3D11DecoderConfiguration> direct;
+        const bool memory = input.As(&direct) == E_NOINTERFACE && renderer.As(&direct) == E_NOINTERFACE;
+        printf("%s DVD pictures come through system memory\n", memory ? "PASS" : "FAIL");
+        // The Navigator takes the decoded size, and the place of the picture
+        // from the two interfaces.
         ComPtr<IBasicVideo> video;
         Check(renderer.As(&video), "DVD video size");
         long width = 0, height = 0, left = 0, top = 0, sourceWidth = 0, sourceHeight = 0;
         Check(video->GetVideoSize(&width, &height), "DVD video size");
         Check(video->GetSourcePosition(&left, &top, &sourceWidth, &sourceHeight), "DVD source");
-        const bool size = width == 114 && height == 64 && sourceWidth == 114 && sourceHeight == 64;
-        Check(video->SetSourcePosition(0, 0, 57, 64), "DVD half source");
+        const bool size = width == 64 && height == 64 && sourceWidth == 64 && sourceHeight == 64;
+        Check(video->SetSourcePosition(0, 0, 32, 64), "DVD half source");
         Check(video->GetSourcePosition(&left, &top, &sourceWidth, &sourceHeight), "DVD half source");
-        const bool half = left == 0 && sourceWidth == 57 && sourceHeight == 64;
+        const bool half = left == 0 && sourceWidth == 32 && sourceHeight == 64;
         Check(video->SetDefaultSourcePosition(), "DVD whole source");
         printf(
             "%s DVD size %ldx%ld, half the source %ld\n", size && half ? "PASS" : "FAIL", width, height, sourceWidth);
+        ComPtr<IMFGetService> service;
+        ComPtr<IMFVideoPositionMapper> mapper;
+        ComPtr<IMFVideoDisplayControl> display;
+        Check(renderer.As(&service), "DVD picture service");
+        Check(service->GetService(MR_VIDEO_RENDER_SERVICE, IID_PPV_ARGS(&mapper)), "DVD position mapper");
+        Check(service->GetService(MR_VIDEO_RENDER_SERVICE, IID_PPV_ARGS(&display)), "DVD display control");
+        // The middle half of the 128x128 window; the display control's own
+        // rectangle, which MPC-HC sets to the window, must not move it.
+        Check(video->SetDestinationPosition(32, 0, 64, 128), "DVD picture rectangle");
+        RECT whole = {0, 0, 128, 128}, shown = {};
+        Check(display->SetVideoPosition(nullptr, &whole), "DVD window rectangle");
+        float x = -1, y = -1, right = -1, bottom = -1, middleX = -1, middleY = -1;
+        bool place = false;
+        for (int i = 0; i < 100 && !place; ++i)
+        {
+            MSG message;
+            while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE))
+                DispatchMessageW(&message);
+            Sleep(20);
+            MFVideoNormalizedRect part = {};
+            place = display->GetVideoPosition(&part, &shown) == S_OK && EqualRect(&shown, &whole) && part.right == 1 &&
+                    mapper->MapOutputCoordinateToInputStream(.25f, 0, 0, 0, &x, &y) == S_OK &&
+                    mapper->MapOutputCoordinateToInputStream(.75f, 1, 0, 0, &right, &bottom) == S_OK &&
+                    mapper->MapOutputCoordinateToInputStream(.375f, .5f, 0, 0, &middleX, &middleY) == S_OK &&
+                    std::abs(x) < .01f && std::abs(y) < .01f && std::abs(right - 1) < .01f &&
+                    std::abs(bottom - 1) < .01f && std::abs(middleX - .25f) < .01f && std::abs(middleY - .5f) < .01f &&
+                    FAILED(mapper->MapOutputCoordinateToInputStream(.1f, .5f, 0, 0, &middleX, &middleY));
+        }
+        SIZE native = {}, shape = {};
+        const bool same = SUCCEEDED(display->GetNativeVideoSize(&native, &shape)) && native.cx == width &&
+                          native.cy == height && shape.cx * 9 == shape.cy * 16;
+        Check(video->SetDefaultDestinationPosition(), "DVD whole window");
+        printf("%s DVD mouse position: %.2f,%.2f to %.2f,%.2f, size %ldx%ld shape %ld:%ld\n",
+               place && same ? "PASS" : "FAIL",
+               x,
+               y,
+               right,
+               bottom,
+               native.cx,
+               native.cy,
+               shape.cx,
+               shape.cy);
         // How far the source is ahead of the clock: the queues' length.
         const auto lead = [&](DVD_DOMAIN domain)
         {
@@ -1686,7 +1734,7 @@ int wmain(int argc, wchar_t** argv)
                menu,
                after);
         control->Stop();
-        return size && half && queues ? 0 : 71;
+        return memory && size && half && place && same && queues ? 0 : 71;
     }
     if (profileKeyTest)
     {
@@ -2625,6 +2673,10 @@ int wmain(int argc, wchar_t** argv)
         ComPtr<IMFVideoProcessor> mixer;
         Check(renderer.As(&service), "mixer service");
         Check(service->GetService(MR_VIDEO_MIXER_SERVICE, IID_PPV_ARGS(&mixer)), "video processor");
+        // Only a DVD gets these: players use them for every video otherwise.
+        ComPtr<IMFVideoDisplayControl> display;
+        if (SUCCEEDED(service->GetService(MR_VIDEO_RENDER_SERVICE, IID_PPV_ARGS(&display))))
+            return puts("FAIL display control without a DVD"), 72;
         for (const auto& [flag, field] : {std::pair{DXVA2_ProcAmp_Brightness, &DXVA2_ProcAmpValues::Brightness},
                                           std::pair{DXVA2_ProcAmp_Contrast, &DXVA2_ProcAmpValues::Contrast},
                                           std::pair{DXVA2_ProcAmp_Hue, &DXVA2_ProcAmpValues::Hue},

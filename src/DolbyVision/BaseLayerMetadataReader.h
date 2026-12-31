@@ -34,6 +34,10 @@ class BaseLayerMetadataReader
     AVFormatContext* input = nullptr;
     AVPacket* packet = nullptr;
     int video = -1, lengthSize = 0, scanned = 0;
+    PacketAhead ahead;
+    AVStream* stream = nullptr;
+    std::vector<LONGLONG> origins; // possible ones, until a picture with metadata decides
+    int undecided = 0;
     LONGLONG origin = 0, lastRequested = -1, newest = LLONG_MIN;
     bool ended = false, positioned = false, seen = false, absent = false;
     std::deque<Entry> queue;
@@ -214,7 +218,7 @@ class BaseLayerMetadataReader
 
     void Seek(LONGLONG target)
     {
-        const auto stream = input->streams[video];
+        ahead.Stop();
         const auto pts =
             av_rescale_q((std::max)(0LL, target - 20000000LL) + origin, AVRational{1, 10000000}, stream->time_base);
         avcheck(av_seek_frame(input, video, pts, AVSEEK_FLAG_BACKWARD), "seek base-layer metadata");
@@ -234,7 +238,7 @@ class BaseLayerMetadataReader
             check(!cancelled || !cancelled->load(), "metadata read cancelled");
             if (ended)
                 return false;
-            const int result = av_read_frame(input, packet);
+            const int result = ahead.Read(packet);
             if (result == AVERROR_EOF)
             {
                 ended = true;
@@ -244,15 +248,18 @@ class BaseLayerMetadataReader
             const bool picture = packet->stream_index == video && packet->pts != AV_NOPTS_VALUE;
             if (picture)
             {
-                const auto time =
-                    av_rescale_q(packet->pts, input->streams[video]->time_base, AVRational{1, 10000000}) - origin;
+                const auto time = av_rescale_q(packet->pts, stream->time_base, AVRational{1, 10000000}) - origin;
                 newest = (std::max)(newest, time);
                 const auto found = Extract(packet->data, size_t(packet->size));
                 const bool any = found.dovi || found.hdr10Plus;
                 seen |= any;
                 // Most HDR10 files carry neither; stop reading them after a short scan.
                 if (!seen && ++scanned >= 48)
+                {
                     absent = true;
+                    ahead.Stop();
+                    ended = true;
+                }
                 if (any)
                 {
                     // Metadata arrives in decode order; keep it sorted by presentation time.
@@ -275,7 +282,7 @@ class BaseLayerMetadataReader
     }
 
   public:
-    BaseLayerMetadataReader(const char* path, const std::atomic<bool>* cancel) : cancelled(cancel)
+    BaseLayerMetadataReader(const char* path, const std::atomic<bool>* cancel) : cancelled(cancel), ahead(cancel)
     {
         try
         {
@@ -286,11 +293,8 @@ class BaseLayerMetadataReader
                     "metadata reader options");
             input = avformat_alloc_context();
             check(input != nullptr, "metadata reader format context");
-            if (cancelled)
-                input->interrupt_callback = {[](void* p) -> int
-                                             { return static_cast<const std::atomic<bool>*>(p)->load(); },
-                                             const_cast<std::atomic<bool>*>(cancelled)};
-            const int opened = avformat_open_input(&input, path, nullptr, &options);
+            input->interrupt_callback = ahead.Interrupt();
+            const int opened = OpenLikeSplitter(&input, path, &options);
             av_dict_free(&options);
             avcheck(opened, "open local base-layer file");
             if (strstr(input->iformat->name, "mpegts"))
@@ -299,9 +303,9 @@ class BaseLayerMetadataReader
             int firstHevc = -1;
             for (unsigned i = 0; i < input->nb_streams; ++i)
             {
-                const auto stream = input->streams[i];
-                const auto parameters = stream->codecpar;
-                if (parameters->codec_id != AV_CODEC_ID_HEVC || (stream->disposition & AV_DISPOSITION_ATTACHED_PIC))
+                const auto candidate = input->streams[i];
+                const auto parameters = candidate->codecpar;
+                if (parameters->codec_id != AV_CODEC_ID_HEVC || (candidate->disposition & AV_DISPOSITION_ATTACHED_PIC))
                     continue;
                 if (firstHevc < 0)
                     firstHevc = int(i);
@@ -320,14 +324,14 @@ class BaseLayerMetadataReader
                 if (int(i) != video)
                     input->streams[i]->discard = AVDISCARD_ALL;
             check(video >= 0, "HEVC stream required");
-            const auto stream = input->streams[video];
+            stream = input->streams[video];
             const auto parameters = stream->codecpar;
             // HVCC (MKV/MP4) uses length-prefixed NAL units; transport streams use start codes.
             if (parameters->extradata_size > 21 && parameters->extradata[0] == 1)
                 lengthSize = (parameters->extradata[21] & 3) + 1;
-            origin = stream->start_time == AV_NOPTS_VALUE
-                         ? 0
-                         : av_rescale_q(stream->start_time, stream->time_base, AVRational{1, 10000000});
+            origins = PossibleOrigins(input, stream, stream);
+            origin = origins.front();
+            ahead.Open(input, video);
             packet = av_packet_alloc();
             check(packet != nullptr, "metadata reader packet");
         }
@@ -341,6 +345,7 @@ class BaseLayerMetadataReader
 
     ~BaseLayerMetadataReader()
     {
+        ahead.Close();
         Clear();
         av_packet_free(&packet);
         avformat_close_input(&input);
@@ -369,6 +374,32 @@ class BaseLayerMetadataReader
     // hold: the latest picture at or before target, for pictures a filter
     // added between the file's own (SVP); its metadata holds until the next.
     Picture ForTime(LONGLONG target, bool hold = false)
+    {
+        auto found = At(target, hold);
+        // Until one time zero fits, a picture without metadata may just be
+        // counted from another one.
+        for (size_t i = 1; i < origins.size() && !absent && !found.dovi && !found.hdr10Plus; ++i)
+        {
+            origin = origins[i];
+            positioned = false;
+            found = At(target, hold);
+        }
+        if (origins.size() > 1 && !absent)
+        {
+            if (!found.dovi && !found.hdr10Plus)
+            {
+                origin = origins.front();
+                positioned = false;
+            }
+            // Every try seeks: a file whose pictures never fit is left alone.
+            if (found.dovi || found.hdr10Plus || ++undecided >= 24)
+                origins.clear();
+        }
+        return found;
+    }
+
+  private:
+    Picture At(LONGLONG target, bool hold)
     {
         check(target >= 0, "nonnegative video time");
         if (absent)

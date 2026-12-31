@@ -97,6 +97,13 @@ static void CheckGamma()
     Check(Text(PL_COLOR_TRC_PQ, toneMapped) == L"source PQ → output BT.1886 (1000:1)", "HDR to BT.1886 with contrast");
     toneMapped.displayContrast = 0;
     Check(Text(PL_COLOR_TRC_HLG, toneMapped) == L"source HLG → output BT.1886 (infinite contrast)", "HLG to BT.1886");
+    // Issue #129: Auto is 2.2, and Display Contrast counts for every gamma.
+    toneMapped.transfer = PL_COLOR_TRC_GAMMA22;
+    toneMapped.displayGamma = 0;
+    Check(Text(PL_COLOR_TRC_PQ, toneMapped) == L"source PQ → output 2.20", "HDR to an automatic display");
+    toneMapped.displayGamma = 235;
+    toneMapped.displayContrast = 3000;
+    Check(Text(PL_COLOR_TRC_PQ, toneMapped) == L"source PQ → output 2.35 (3000:1)", "contrast with a pure gamma");
     Output hdr;
     hdr.transfer = PL_COLOR_TRC_PQ;
     hdr.hdr = true;
@@ -257,6 +264,17 @@ int main()
         Check(std::abs(rotated.x0 - 30) < .01f && std::abs(rotated.x1 - 80) < .01f &&
                   std::abs(rotated.y0 - 40) < .01f && std::abs(rotated.y1 - 90) < .01f,
               "the overlay follows the same clockwise rotation and source mirroring as the video");
+        bool back = true;
+        for (int degrees : {0, 90, 180, 270})
+            for (bool mirrored : {false, true})
+            {
+                const pl_rect2df part = {10, 20, 90, 80}, place = {5, 7, 205, 127};
+                const auto spot = MapVideoContent(part, place, {30, 40, 32, 42}, degrees, mirrored);
+                const auto point =
+                    MapToSource(part, place, (spot.x0 + spot.x1) / 2, (spot.y0 + spot.y1) / 2, degrees, mirrored);
+                back = back && std::abs(point.first - 31) < .01f && std::abs(point.second - 41) < .01f;
+            }
+        Check(back, "a point in the window leads back to its point in the picture, turned and mirrored");
 
         StatisticsRasterizer fitted{true};
         std::wstring lines = L"\x01"

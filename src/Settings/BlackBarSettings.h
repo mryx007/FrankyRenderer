@@ -6,7 +6,7 @@
 struct BlackBarSettings
 {
     BOOL enabled = FALSE, crop = TRUE, keepSubtitles = TRUE;
-    int zoom = 0;            // 0=fit all active content, 1=fill output (may crop content)
+    int zoom = 0;            // 0=fit all active content, 1=fill output (may crop content), 2=fill small bars only
     float threshold = 2.f;   // percent of decoded SDR white
     float delay = 2.f;       // no longer used; kept so saved settings and INI files still load
     BOOL stableZoom = FALSE; // no longer used; kept so saved settings and INI files still load
@@ -24,7 +24,7 @@ inline bool ValidBlackBars(const BlackBarSettings& s)
 {
     return (s.enabled == FALSE || s.enabled == TRUE) && (s.crop == FALSE || s.crop == TRUE) &&
            (s.keepSubtitles == FALSE || s.keepSubtitles == TRUE) && (s.dynamic == FALSE || s.dynamic == TRUE) &&
-           (s.stableZoom == FALSE || s.stableZoom == TRUE) && s.zoom >= 0 && s.zoom <= 1 &&
+           (s.stableZoom == FALSE || s.stableZoom == TRUE) && s.zoom >= 0 && s.zoom <= 2 &&
            std::isfinite(s.threshold) && s.threshold >= 0 && s.threshold <= 10 && std::isfinite(s.delay) &&
            s.delay >= 0 && s.delay <= 10;
 }

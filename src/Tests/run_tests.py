@@ -18,18 +18,28 @@ import report_replay
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TESTS = {
-    'sdr-present': 'test_sdr_present', 'gamma-present': 'test_gamma_present', 'media-format': 'test_media_format', 'shortcuts': 'test_shortcuts', 'sdr-target': 'test_sdr_target',
+    'image-analysis': 'test_image_analysis',
+    'sdr-present': 'test_sdr_present', 'gamma-present': 'test_gamma_present', 'media-format': 'test_media_format', 'shortcuts': 'test_shortcuts', 'sdr-target': 'test_sdr_target', 'light-levels': 'test_light_levels',
     'tonal': 'test_tonal', 'color-mapping': 'test_color_mapping', 'track-restart': 'test_track_restart',
     'motion-timing': 'test_motion_timing', 'monitor-change': 'test_monitor_change',
     'statistics': 'test_statistics_bitmap', 'native-hdr': 'test_native_hdr', 'custom-shaders': 'test_custom_shaders', 'diagnostic-report': 'test_diagnostic_report', 'dither-options': 'test_dither_options', 'windows-hdr': 'test_windows_hdr',
     'display-profiles': 'test_display_profiles', 'direct2d-model': 'test_direct2d_model',
-    'direct2d-page': 'test_direct2d_page', 'choice-popup': 'test_choice_popup',
+    'direct2d-page': 'test_direct2d_page', 'choice-popup': 'test_choice_popup', 'menu-keys': 'test_menu_keys',
     'settings-ini': 'test_settings_ini', 'content-profiles': 'test_content_profiles','rtx-scaling': 'test_rtx_scaling',
     'registration': 'test_registration', 'display-modes': 'test_display_modes', 'fp16-present': 'test_fp16_present', 'output-consistency': 'test_output_consistency', 'input-consistency': 'test_input_consistency', 'hdr-rolloff': 'test_hdr_rolloff', 'hdr-display-peak': 'test_hdr_display_peak', 'translation': 'test_translation', 'quality-presets': 'test_quality_presets', 'user-shaders': 'test_user_shaders', 'quality-benchmark': 'test_quality_benchmark', 'rtx-motion': 'test_rtx_motion', 'resize-shaders': 'test_resize_shaders', 'topdown-request': 'test_topdown_request',
 }
 # These tests exercise the live-preview session (Cancel restores the opening
 # state), which PLACEBO_RENDERER_TEST_DEFER_APPLY deliberately switches off.
 LIVE_APPLY = {'test_display_profiles', 'test_direct2d_page'}
+# These tests need Windows HDR on, or in both states. The runner switches it
+# and puts it back; --keep-switches leaves the computer alone.
+HDR_STATES = {
+    'test_light_levels': ('off', 'on'), 'test_output_consistency': ('off', 'on'),
+    'test_input_consistency': ('off', 'on'), 'test_fp16_present': ('off', 'on'),
+    'test_hdr_display_peak': ('on',),
+}
+# The same for RTX Super Resolution in the NVIDIA app; test_filter with --rtx.
+RTX_TESTS = {'test_input_consistency', 'test_rtx_scaling', 'test_rtx_motion'}
 FILTER_FLAGS = (
     'flush-race', 'gpu', 'nv12', 'p016', 'srv', 'interlaced', 'bff', 'weave',
     'eos', 'yadif', 'force-bff', 'motion', 'sharpen', 'measure', 'startup',
@@ -46,6 +56,73 @@ def remove_test_settings(path):
         winreg.DeleteKey(winreg.HKEY_CURRENT_USER, path)
     except FileNotFoundError:
         pass
+
+
+class Switches:
+    """Tests/switch_helper.cpp: it puts everything back even if this process is killed."""
+
+    def __init__(self):
+        program = ROOT / 'build' / 'bin' / 'switch_helper.exe'
+        sources = [ROOT / 'Tests' / 'switch_helper.cpp', ROOT / 'Renderer' / 'WindowsHdrSwitch.h']
+        if not program.is_file() or program.stat().st_mtime < max(s.stat().st_mtime for s in sources):
+            subprocess.run(['cmd', '/c', str(ROOT / 'Tests' / 'build_switch_helper.cmd')], check=True,
+                           stdout=subprocess.DEVNULL)
+        # Its own group: Ctrl+C here must not stop it before it has restored.
+        self.process = subprocess.Popen([str(program)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+                                        creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
+        self.hdr = self.process.stdout.readline().strip()
+        self.restored = []
+
+    def ask(self, wish):
+        self.process.stdin.write(wish + '\n')
+        self.process.stdin.flush()
+        return self.process.stdout.readline().strip()
+
+    def rtx_on(self):
+        answer = self.ask('rtx on')
+        if answer == 'ok':
+            self.restored.append('RTX Super Resolution is off again.')
+        elif answer == 'failed':
+            print('FAIL RTX Super Resolution could not be switched on.', flush=True)
+        elif answer != 'already on':
+            print('RTX Super Resolution cannot be switched here (NVIDIA app); its cases may be skipped.', flush=True)
+        return answer != 'failed'
+
+    def restore(self):
+        self.process.stdin.close()
+        code = self.process.wait(timeout=30)
+        for name, bit in (('RTX Super Resolution', 1), ('Windows HDR', 2)):
+            if code & bit:
+                print(f'FAIL {name} could not be put back.', flush=True)
+        if not code:
+            print(*self.restored, sep='\n', flush=True)
+        return code == 0
+
+
+def with_switches(hdr_states, rtx):
+    """Runs this command with what the test needs, once per Windows HDR state, the current one first."""
+    command = [sys.executable, *sys.argv, '--keep-switches']
+    switches = Switches()
+    failed = 0
+    try:
+        if rtx:
+            failed |= not switches.rtx_on()
+        if hdr_states and switches.hdr not in ('on', 'off'):
+            print('This display has no Windows HDR; its cases are skipped.', flush=True)
+            hdr_states = ()
+        elif hdr_states:
+            switches.restored.append(f'Windows HDR is {switches.hdr} again.')
+        for state in sorted(hdr_states, key=lambda s: s != switches.hdr) or (None,):
+            if state and switches.ask('hdr ' + state) != 'ok':
+                print(f'FAIL Windows HDR could not be switched {state}.', flush=True)
+                failed = 1
+                continue
+            if state:
+                print(f'=== Windows HDR {state} ===', flush=True)
+            failed |= subprocess.call(command)
+    finally:
+        failed |= not switches.restore()
+    return int(failed)
 
 
 def main():
@@ -102,11 +179,18 @@ def main():
     parser.add_argument('--slot', type=int, help=argparse.SUPPRESS)
     parser.add_argument('--sanitize', action='store_true',
                         help='use the AddressSanitizer builds in build/asan (Tools/run_sanitized_checks.py)')
+    parser.add_argument('--keep-switches', action='store_true',
+                        help='never switch Windows HDR or RTX Super Resolution for a test')
     for flag in FILTER_FLAGS:
         parser.add_argument('--' + flag, action='store_true')
     options = parser.parse_args()
     if options.player_matrix:
         return player_matrix(options)
+    if not options.keep_switches and not options.play and not options.sanitize:
+        hdr_states = ('on',) if options.rtx_hdr else HDR_STATES.get(options.test, ())
+        rtx = options.rtx or options.test in RTX_TESTS
+        if hdr_states or rtx:
+            return with_switches(hdr_states, rtx)
     forwarded = ['--' + flag for flag in FILTER_FLAGS if getattr(options, flag.replace('-', '_'))]
     playing = []
     if options.play:
@@ -159,6 +243,10 @@ def main():
             print('  Settings from the report (display switches off):', replay_settings)
         print('  Steps:', folder / 'steps.txt', flush=True)
     if options.settings:
+        given = pathlib.Path(options.settings).read_text(encoding='utf-8-sig')
+        if 'DisplayProfilesVersion=' in given and '[Settings\\Displays\\' not in given:
+            # A display without its own section starts with the defaults.
+            parser.error('--settings: the [Settings\\Displays\\...] sections are missing; use the complete file.')
         folder = pathlib.Path(tempfile.mkdtemp(prefix='franky-settings-'))
         replay_settings = folder / 'Settings.ini'
         shutil.copyfile(options.settings, replay_settings)
@@ -232,7 +320,7 @@ def main():
         print('Native test PID', process.pid, flush=True)
         timed_out = False
         try:
-            timeout = 6 if options.flush_race else 90 if options.test == 'test_quality_benchmark' else 60 if options.hiccup else 35
+            timeout = 6 if options.flush_race else 90 if options.test == 'test_quality_benchmark' else 60 if options.hiccup or options.test == 'test_output_consistency' else 35
             if options.test == 'test_resize_shaders':
                 # Cold shader compiles (ArtCNN) on the worker, twice.
                 timeout = 240

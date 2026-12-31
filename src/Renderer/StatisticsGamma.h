@@ -65,8 +65,8 @@ struct Output
     bool icc = false;                                  // an ICC profile describes the display
     int sdrGamma = 0;                                  // SDR Gamma Processing in use (hundredths)
     bool unchanged = false;                            // SDR signal passed to the display as it is
-    int displayGamma = 0;                              // Display Gamma: 0 auto, 1 BT.1886, else hundredths
-    int displayContrast = 0;                           // for BT.1886; 0 = infinite
+    int displayGamma = 0;                              // Display Gamma: 0 auto, 1 BT.1886, 2 sRGB, else hundredths
+    int displayContrast = 0;                           // for HDR to SDR and BT.1886; 0 = infinite
 };
 
 // e.g. "source BT.1886 → output unchanged", "source PQ → output BT.1886 (1000:1)",
@@ -80,9 +80,10 @@ inline std::wstring Text(pl_color_transfer source, const Output& out)
                    (out.displayContrast > 0 ? std::to_wstring(out.displayContrast) + L":1"
                                             : std::wstring(L"infinite contrast")) +
                    L")";
-        if (out.displayGamma >= 100)
-            return Curve(out.displayGamma);
-        return Name(out.transfer);
+        const auto name = out.displayGamma >= 100 ? Curve(out.displayGamma) : Name(out.transfer);
+        if (pl_color_transfer_is_hdr(source) && out.displayContrast > 0)
+            return name + L" (" + std::to_wstring(out.displayContrast) + L":1)";
+        return name;
     };
     std::wstring shown;
     if (out.icc)
@@ -101,6 +102,8 @@ inline std::wstring Text(pl_color_transfer source, const Output& out)
         shown = L"unchanged";
         if (out.displayGamma == 1)
             shown += L" (Display Gamma BT.1886 not used)";
+        else if (out.displayGamma == 2)
+            shown += L" (Display Gamma sRGB not used)";
         else if (out.displayGamma >= 100)
             shown += L" (Display Gamma " + Curve(out.displayGamma) + L" not used)";
     }

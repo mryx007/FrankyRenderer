@@ -3,6 +3,7 @@
 #include "Renderer/Backend.h"
 #include "Renderer/BlackBarAnalysis.h"
 #include "Renderer/FieldOrderAnalysis.h"
+#include "Renderer/FilmPictures.h"
 #include "Renderer/ImagePosition.h"
 #include "Renderer/D3D11PipelineState.h"
 #include "Renderer/GpuPacked422.h"
@@ -38,6 +39,7 @@
 #include "Renderer/OutputGammaHook.h"
 #include "Renderer/SdrWhiteLevel.h"
 #include "Renderer/DisplayBitDepth.h"
+#include "Renderer/HdrToneCurve.h"
 #include <libplacebo/shaders/custom.h>
 #include <libplacebo/shaders/sampling.h>
 #include <libplacebo/shaders/dithering.h>
@@ -546,12 +548,27 @@ struct PlaceboBackend::State
     // Field order measured from the picture; the frames SelectField chose.
     FieldOrderAnalysis fieldOrder;
     uint64_t fieldCurrent = 0, fieldNext = 0;
+    FilmPictures film;
+    std::atomic<bool> filmSearching = false;
+    std::atomic<int> filmPlaying = 0;
     // The field order the filter took from the picture against the
     // decoder's flags (FieldOrderAnalysis values; 0: none).
     std::atomic<int> fieldOrderCorrected = 0;
     // Crop Black Bars is on, but the player chose another video frame than
     // touch window from inside (statistics).
     bool cropSuspended = false;
+    float lensShown = 1; // anamorphic factor of the last window picture
+
+    // Which part of the decoded picture the window shows, and where.
+    struct Shown
+    {
+        pl_rect2df source = {}, target = {};
+        int width = 0, height = 0, rotation = 0;
+        bool flip = false;
+    };
+
+    std::mutex shownLock;
+    Shown shown;
     // The player sends its rectangle, then the window size; the swapchain
     // follows with the next present. Between them the rectangle does not
     // match the drawing area, so the video frame decision is kept.
@@ -790,6 +807,7 @@ struct PlaceboBackend::State
     {
         blackBars.Reset();
         fieldOrder.Reset();
+        film.Reset();
         rtx.Reset();
         unpack422.Reset();
         renderGpu.Reset();
@@ -939,9 +957,11 @@ struct PlaceboBackend::State
         // Smooth Motion's GPU Queue holds this many pictures ahead of the shown
         // one; after the setting is lowered it holds more until it has shrunk.
         const int ahead = std::max(settings.gpuQueue, gpuQueued.load());
+        // Woven film pictures come on top of the captured frames.
+        const uint64_t kept = static_cast<uint64_t>(2 * std::ceil(settings.motionRadius) + 4 + ahead)
+                              << int(filmSearching);
         for (auto it = history.begin(); it != history.end();)
-            if (it->first + static_cast<uint64_t>(2 * std::ceil(settings.motionRadius) + 4 + ahead) < id &&
-                !DisplayReferences(*it->second))
+            if (it->first + kept < id && !DisplayReferences(*it->second))
                 it = history.erase(it);
             else
                 ++it;
@@ -1692,7 +1712,9 @@ struct PlaceboBackend::State
             filterValues(options->params.frame_mixer);
         {
             auto& value = row(L"Deinterlacing");
-            value << (statisticsField != PL_FIELD_NONE ? (settings.deinterlacing == 2 ? L"Yadif" : L"Bwdif")
+            value << (statisticsField == PL_FIELD_NONE && filmPlaying
+                          ? (filmPlaying == 2 ? L"off (whole pictures)" : L"Film (IVTC)")
+                      : statisticsField != PL_FIELD_NONE ? (settings.deinterlacing == 2 ? L"Yadif" : L"Bwdif")
                       : sourceInterlaced && !settings.deinterlacing ? L"off (settings)"
                                                                     : L"off (progressive / not active)");
             if (statisticsField != PL_FIELD_NONE && fieldOrderCorrected)
@@ -1713,7 +1735,10 @@ struct PlaceboBackend::State
                     value << dot << rtx.Evaluations() << L" frames";
             }
         }
-        if (settings.blackBars.enabled || settings.imagePosition)
+        if (settings.anamorphic > 1)
+            row(L"Anamorphic") << std::setprecision(3) << settings.anamorphic << L"×" << dot
+                               << (lensShown > 1 ? L"on" : L"off (not full screen)");
+        if (settings.blackBars.enabled || settings.imagePosition || settings.anamorphic > 1)
         {
             const RECT r = blackBars.detector.Bounds(description.width, description.height);
             auto& value = row(L"Black bars");
@@ -1724,9 +1749,9 @@ struct PlaceboBackend::State
             else
                 value << L"L " << r.left << L", T " << r.top << L", R " << description.width - r.right << L", B "
                       << description.height - r.bottom << L" px" << dot
-                      << (!settings.blackBars.crop ? L"detect only"
-                          : cropSuspended          ? L"crop off (video frame)"
-                                                   : L"crop on");
+                      << (cropSuspended ? L"crop off (video frame)"
+                          : lensShown > 1 || (settings.blackBars.enabled && settings.blackBars.crop) ? L"crop on"
+                                                                                                     : L"detect only");
         }
         row(L"Profile") << (contentProfile.empty() ? L"Main" : contentProfile);
         // The 3D LUT that applies to this output: the SDR one (configured or
@@ -2029,17 +2054,48 @@ struct PlaceboBackend::State
     // integer signal, as sRGB times gain (Windows' SDR white / 80); HDR10 as PQ
     // BT.2020 to linear BT.709 nits / 80, colours outside BT.709 kept as
     // negative values.
-    bool ConvertFloatStage(pl_tex output, bool hdr10, float gain, int ditherBits)
+    // wide: the stage holds SDR in BT.2020 primaries instead of BT.709. An
+    // integer output is then PQ BT.2020, dithered to ditherBits as stored.
+    bool ConvertFloatStage(pl_tex output, bool hdr10, bool wide, float gain, int ditherBits)
     {
         if (!floatDispatch)
             floatDispatch = pl_dispatch_create(log, d3d->gpu);
         if (!floatDispatch)
             return false;
-        if (hdr10)
+        const pl_matrix3x3 m = pl_get_color_mapping_matrix(pl_raw_primaries_get(PL_COLOR_PRIM_BT_2020),
+                                                           pl_raw_primaries_get(PL_COLOR_PRIM_BT_709),
+                                                           PL_INTENT_RELATIVE_COLORIMETRIC);
+        const bool pq = wide && output->params.format->type != PL_FMT_FLOAT;
+        if (pq)
         {
-            const pl_matrix3x3 m = pl_get_color_mapping_matrix(pl_raw_primaries_get(PL_COLOR_PRIM_BT_2020),
-                                                               pl_raw_primaries_get(PL_COLOR_PRIM_BT_709),
-                                                               PL_INTENT_RELATIVE_COLORIMETRIC);
+            const bool limited = settings.outputLevels == 2;
+            sprintf_s(floatBody,
+                      "{ const float m1 = 2610.0 / 16384.0, m2 = 2523.0 / 32.0, c1 = 3424.0 / 4096.0,"
+                      " c2 = 2413.0 / 128.0, c3 = 2392.0 / 128.0;"
+                      " vec3 c = clamp(color.rgb, vec3(0.0), vec3(1.0));"
+                      " c = mix(c / 12.92, pow((c + vec3(0.055)) / 1.055, vec3(2.4)), step(vec3(0.04045), c));"
+                      " vec3 y = pow(c * %.9f, vec3(m1));"
+                      " color.rgb = pow((vec3(c1) + c2 * y) / (vec3(1.0) + c3 * y), vec3(m2)) * %.9f + vec3(%.9f); }",
+                      double(gain) * 80 / 10000,
+                      limited ? 876. / 1023 : 1.,
+                      limited ? 64. / 1023 : 0.);
+        }
+        else if (wide)
+            sprintf_s(floatBody,
+                      "{ vec3 c = clamp(color.rgb, vec3(0.0), vec3(1.0));"
+                      " c = mix(c / 12.92, pow((c + vec3(0.055)) / 1.055, vec3(2.4)), step(vec3(0.04045), c));"
+                      " color.rgb = mat3(%.9f, %.9f, %.9f, %.9f, %.9f, %.9f, %.9f, %.9f, %.9f) * c * %.9f; }",
+                      m.m[0][0],
+                      m.m[1][0],
+                      m.m[2][0],
+                      m.m[0][1],
+                      m.m[1][1],
+                      m.m[2][1],
+                      m.m[0][2],
+                      m.m[1][2],
+                      m.m[2][2],
+                      double(gain));
+        else if (hdr10)
             sprintf_s(floatBody,
                       "{ const float m1 = 2610.0 / 16384.0, m2 = 2523.0 / 32.0, c1 = 3424.0 / 4096.0,"
                       " c2 = 2413.0 / 128.0, c3 = 2392.0 / 128.0;"
@@ -2055,7 +2111,6 @@ struct PlaceboBackend::State
                       m.m[0][2],
                       m.m[1][2],
                       m.m[2][2]);
-        }
         else
             sprintf_s(floatBody,
                       "{ vec3 c = clamp(color.rgb, vec3(0.0), vec3(1.0));"
@@ -2072,8 +2127,13 @@ struct PlaceboBackend::State
         }
         // Dither the integer-like signal to the depth the display receives,
         // with the chosen method (error diffusion falls back to blue noise).
-        if (ditherBits && options && options->params.dither_params)
-            pl_shader_dither(sh, ditherBits, &floatDither, options->params.dither_params);
+        const auto dither = [&]
+        {
+            if (ditherBits && options && options->params.dither_params)
+                pl_shader_dither(sh, ditherBits, &floatDither, options->params.dither_params);
+        };
+        if (!pq)
+            dither();
         pl_custom_shader custom = {};
         custom.description = "16-bit float output";
         custom.input = custom.output = PL_SHADER_SIG_COLOR;
@@ -2083,6 +2143,8 @@ struct PlaceboBackend::State
             pl_dispatch_abort(floatDispatch, &sh);
             return false;
         }
+        if (pq)
+            dither();
         pl_dispatch_params params = {};
         params.shader = &sh;
         params.target = output;
@@ -2148,7 +2210,8 @@ struct PlaceboBackend::State
         QueryPerformanceFrequency(&frequency);
         renderGpu.Begin(d3d->device, context.Get());
         QueryPerformanceCounter(&begin);
-        const bool rendered = Render(target, true, true);
+        lensShown = WindowLens();
+        const bool rendered = Render(target, true, true, true, lensShown);
         QueryPerformanceCounter(&end);
         renderGpu.End(context.Get());
         if (!rendered)
@@ -2254,7 +2317,19 @@ struct PlaceboBackend::State
         return pl_render_image(simpleRenderer, &image, &target, &simple);
     }
 
-    bool Render(pl_frame& target, bool hdrOutput = false, bool nativeOutput = false, bool windowGeometry = true)
+    // The anamorphic lens only counts in full screen; a window looks normal.
+    float WindowLens() const
+    {
+        return settings.anamorphic > 1 && CoversDisplay(window) ? settings.anamorphic : 1.f;
+    }
+
+    // lens: the picture and everything over it is laid out for an output this
+    // much wider and squeezed into the real one. The lens widens it again.
+    bool Render(pl_frame& target,
+                bool hdrOutput = false,
+                bool nativeOutput = false,
+                bool windowGeometry = true,
+                float lens = 1.f)
     {
         // With the diagnostic log on, note the display once a second if it
         // changed (Windows HDR, bit depth, peak); nothing when it is off.
@@ -2300,8 +2375,13 @@ struct PlaceboBackend::State
         }
         const bool statistics = showStatistics.load();
         RenderProbe::Scope probe(renderProbe, statistics);
-        auto analysisSettings = settings.blackBars;
-        const bool geometryUsesBars = analysisSettings.enabled || settings.imagePosition != 0;
+        // Without cropping a lens is of no use: scope films would stay small.
+        // Analysed in a window too, so full screen starts with known bars.
+        auto bars = settings.blackBars;
+        if (lens > 1)
+            bars.enabled = bars.crop = TRUE;
+        auto analysisSettings = bars;
+        const bool geometryUsesBars = bars.enabled || settings.imagePosition != 0 || settings.anamorphic > 1;
         analysisSettings.enabled = geometryUsesBars || statistics || GetTickCount64() < pictureWantedUntil.load();
         if (!geometryUsesBars)
             analysisSettings.keepSubtitles = FALSE;
@@ -2340,12 +2420,11 @@ struct PlaceboBackend::State
             }
             lastPlayerFrame = playerFrame;
         }
-        const bool cropWanted = settings.blackBars.enabled && settings.blackBars.crop && !playerFrame;
+        const bool cropWanted = bars.enabled && bars.crop && !playerFrame;
         if (windowGeometry)
-            cropSuspended = settings.blackBars.enabled && settings.blackBars.crop && playerFrame;
+            cropSuspended = bars.enabled && bars.crop && playerFrame;
         // Keep the movie geometry stable while the original subtitle bar is composited.
-        const bool relocateSubtitles =
-            (settings.imagePosition || cropWanted) && settings.blackBars.keepSubtitles && rotation == 0;
+        const bool relocateSubtitles = (settings.imagePosition || cropWanted) && bars.keepSubtitles && rotation == 0;
         pl_frame originalImage = image;
         // The host's source rectangle may trim blank rows from the decoded
         // frame. The caption bar still needs the original bottom padding.
@@ -2365,8 +2444,7 @@ struct PlaceboBackend::State
         const bool autoZoom = cropWanted && !blackBars.failed;
         // Text in a bar is shown over the cropped picture. Without that (a
         // rotated picture) protected subtitles keep the bars.
-        bool cropBars =
-            autoZoom && blackBars.detector.measured && (relocateSubtitles || !settings.blackBars.keepSubtitles);
+        bool cropBars = autoZoom && blackBars.detector.measured && (relocateSubtitles || !bars.keepSubtitles);
 
         // Apply only temporary crops: stored frames and decoder references keep
         // their original geometry. Every temporal sample uses identical bounds.
@@ -2424,6 +2502,11 @@ struct PlaceboBackend::State
         // A float output has no levels; the driver applies its own range.
         if (settings.outputLevels && target.planes[0].texture->params.format->type != PL_FMT_FLOAT)
             target.repr.levels = settings.outputLevels == 1 ? PL_COLOR_LEVELS_FULL : PL_COLOR_LEVELS_LIMITED;
+        // With the default premultiplied alpha libplacebo adds the black offset
+        // of 16 to transparent parts of the subtitle layer too, which raised
+        // the whole picture (issue 121).
+        if (target.repr.levels == PL_COLOR_LEVELS_LIMITED)
+            target.repr.alpha = PL_ALPHA_INDEPENDENT;
         if (settings.displayDepth)
         {
             const auto fmt = target.planes[0].texture->params.format;
@@ -2480,13 +2563,14 @@ struct PlaceboBackend::State
         }
         if (rotation % 180)
             aspect = 1.f / aspect;
+        aspect /= lens;
         // With automatic crop, fit the active image into the complete output;
         // the player's old destination can still include encoded letterboxing.
         if (autoZoom)
             target.crop = {0, 0, float(target.planes[0].texture->params.w), float(target.planes[0].texture->params.h)};
         float width = target.crop.x1 - target.crop.x0, height = target.crop.y1 - target.crop.y0;
-        const bool fill =
-            autoZoom && settings.blackBars.zoom == 1 && (relocateSubtitles || !blackBars.detector.subtitleProtection);
+        const bool mayFill = autoZoom && (relocateSubtitles || !blackBars.detector.subtitleProtection);
+        const bool fill = mayFill && bars.zoom == 1;
         // MPC-HC and MPC-BE compute the video rectangle themselves, with the
         // aspect ratio, an override, stretching and zoom, like for MPC Video
         // Renderer, also for a turned picture (issue 113); draw exactly into
@@ -2496,6 +2580,9 @@ struct PlaceboBackend::State
         const bool playerRectangle = windowGeometry && !IsRectEmpty(&targetRect) && !autoZoom;
         if (playerRectangle)
         {
+            const float centre = float(target.planes[0].texture->params.w) * .5f;
+            target.crop.x0 = centre + (target.crop.x0 - centre) / lens;
+            target.crop.x1 = centre + (target.crop.x1 - centre) / lens;
         }
         else if ((width / height > aspect) != fill)
         {
@@ -2509,13 +2596,34 @@ struct PlaceboBackend::State
             target.crop.y0 += pad;
             target.crop.y1 -= pad;
         }
+        if (mayFill && bars.zoom == 2)
+        {
+            const auto edge = [&](bool cropped, int size, int probe, float shown)
+            { return cropBars && cropped ? 2.f * BlackBarDetector::SafetyMargin(size, probe) / shown : 0.f; };
+            float edgeX = edge(contentBounds.left > 0 || contentBounds.right < description.width,
+                               description.width,
+                               BlackBarAnalysis::MaxWidth,
+                               image.crop.x1 - image.crop.x0);
+            float edgeY = edge(contentBounds.top > 0 || contentBounds.bottom < description.height,
+                               description.height,
+                               BlackBarAnalysis::MaxHeight,
+                               image.crop.y1 - image.crop.y0);
+            if (rotation % 180)
+                std::swap(edgeX, edgeY);
+            const float w = target.crop.x1 - target.crop.x0, h = target.crop.y1 - target.crop.y0;
+            const float grow = (SmallBarsZoom(w, h, width, height, edgeX, edgeY) - 1.f) * .5f;
+            target.crop.x0 -= w * grow;
+            target.crop.x1 += w * grow;
+            target.crop.y0 -= h * grow;
+            target.crop.y1 += h * grow;
+        }
         if (windowGeometry && TraceEnabled())
         {
             char line[320];
             snprintf(line,
                      sizeof(line),
                      "Geometry output %dx%d player %ld,%ld,%ld,%ld crop=%d playerFrame=%d content %.0f,%.0f,%.0f,%.0f "
-                     "-> %.0f,%.0f,%.0f,%.0f",
+                     "-> %.0f,%.0f,%.0f,%.0f lens %.3f",
                      target.planes[0].texture->params.w,
                      target.planes[0].texture->params.h,
                      targetRect.left,
@@ -2531,7 +2639,8 @@ struct PlaceboBackend::State
                      target.crop.x0,
                      target.crop.y0,
                      target.crop.x1,
-                     target.crop.y1);
+                     target.crop.y1,
+                     lens);
             if (tracedGeometry != line)
             {
                 tracedGeometry = line;
@@ -2546,6 +2655,12 @@ struct PlaceboBackend::State
                                  rotation,
                                  settings.imagePosition,
                                  float(target.planes[0].texture->params.h));
+        if (windowGeometry)
+        {
+            const auto& output = target.planes[0].texture->params;
+            std::lock_guard guard(shownLock);
+            shown = {image.crop, target.crop, output.w, output.h, rotation, flip};
+        }
         pl_rect2df sourceBars[2] = {}, destinationBars[2] = {};
         int subtitleBarCount = 0;
         if (relocateSubtitles && blackBars.detector.subtitleProtection)
@@ -3085,9 +3200,23 @@ struct PlaceboBackend::State
         {
             // Prefer authored scene metadata to libplacebo's measured peak.
             dynamicMap.metadata = PL_HDR_METADATA_HDR10PLUS;
-            if (settings.toneMapping == "auto" && image.color.hdr.ootf.target_luma > 0)
+            if (settings.toneMapping == "auto" && HasStudioToneCurve(image.color.hdr))
                 dynamicMap.tone_mapping_function = &pl_tone_map_st2094_40;
             params.color_map_params = &dynamicMap;
+        }
+        // HDR to SDR keeps the film's light down to black. libplacebo would pull
+        // the shadows down to map the mastering display's black (often 0.005
+        // nits) to the display's (issue #129).
+        if (!hdrOutput && !pl_color_space_is_hdr(&target.color))
+        {
+            const auto ignoreFilmBlack = [](pl_frame& frame)
+            {
+                if (pl_color_space_is_hdr(&frame.color))
+                    frame.color.hdr.min_luma = 0;
+            };
+            ignoreFilmBlack(image);
+            for (int i = 0; i < mixCount; ++i)
+                ignoreFilmBlack(mixFrames[i]);
         }
         if (hdrOutput && settings.hdrMode == 1)
         {
@@ -3096,6 +3225,9 @@ struct PlaceboBackend::State
             if (!nativeOutput)
                 target.color.primaries = image.color.primaries;
             target.color.hdr = image.color.hdr;
+            // HLG states no peak; without one it was shown for 10000 nits.
+            if (image.color.transfer == PL_COLOR_TRC_HLG && !(target.color.hdr.max_luma > 0))
+                target.color.hdr.max_luma = PL_COLOR_HLG_PEAK;
             dynamicMap.tone_mapping_function = &pl_tone_map_clip;
             dynamicMap.gamut_mapping = &pl_gamut_map_clip;
             dynamicMap.contrast_recovery = 0;
@@ -3111,15 +3243,25 @@ struct PlaceboBackend::State
         auto& overlayInfo = overlays[0];
         auto& part = parts[0];
 
+        // Subtitles, statistics and messages are laid out on the wider view and
+        // squeezed like the picture, so the lens shows them undistorted.
+        const float viewW = std::round(float(target.planes[0].texture->params.w) * lens),
+                    viewH = float(target.planes[0].texture->params.h);
+        const float squeezed = float(target.planes[0].texture->params.w) / viewW;
+        const auto squeeze = [squeezed](pl_overlay_part& drawn)
+        {
+            drawn.dst.x0 *= squeezed;
+            drawn.dst.x1 *= squeezed;
+        };
         probe.Next(RenderProbe::PlayerOverlay);
         if (painter)
         {
-            const int w = target.planes[0].texture->params.w, h = target.planes[0].texture->params.h;
-            RECT video = {static_cast<LONG>(target.crop.x0),
+            const int w = int(viewW), h = int(viewH);
+            RECT video = {static_cast<LONG>(target.crop.x0 * lens),
                           static_cast<LONG>(target.crop.y0),
-                          static_cast<LONG>(target.crop.x1),
+                          static_cast<LONG>(target.crop.x1 * lens),
                           static_cast<LONG>(target.crop.y1)};
-            if (autoZoom || settings.imagePosition)
+            if (autoZoom || settings.imagePosition || lens > 1)
             {
                 video.left = std::max<LONG>(0, video.left);
                 video.top = std::max<LONG>(0, video.top);
@@ -3129,6 +3271,7 @@ struct PlaceboBackend::State
             if (FAILED(PaintOverlay(w, h, video)))
                 return false;
             part.src = part.dst = {0.f, 0.f, static_cast<float>(w), static_cast<float>(h)};
+            squeeze(part);
             overlayInfo.tex = overlay;
             overlayInfo.mode = PL_OVERLAY_NORMAL;
             overlayInfo.coords = PL_OVERLAY_COORDS_DST_FRAME;
@@ -3141,13 +3284,11 @@ struct PlaceboBackend::State
             target.overlays = &overlayInfo;
             target.num_overlays = 1;
         }
-        const float viewW = float(target.planes[0].texture->params.w),
-                    viewH = float(target.planes[0].texture->params.h);
-        const auto clipToView = [viewW, viewH](const pl_rect2df& rect)
+        const auto clipToView = [viewW, viewH, lens](const pl_rect2df& rect)
         {
-            return pl_rect2df{std::clamp(std::min(rect.x0, rect.x1), 0.f, viewW),
+            return pl_rect2df{std::clamp(std::min(rect.x0, rect.x1) * lens, 0.f, viewW),
                               std::clamp(std::min(rect.y0, rect.y1), 0.f, viewH),
-                              std::clamp(std::max(rect.x0, rect.x1), 0.f, viewW),
+                              std::clamp(std::max(rect.x0, rect.x1) * lens, 0.f, viewW),
                               std::clamp(std::max(rect.y0, rect.y1), 0.f, viewH)};
         };
         const auto picture = clipToView(target.crop);
@@ -3189,6 +3330,7 @@ struct PlaceboBackend::State
                 const int index = target.num_overlays;
                 statsArea.x0 = std::max(0.f, content.x0 - statisticsBitmap.ShownWidth());
                 statisticsBitmap.Describe(overlays[index], parts[index], &statsArea);
+                squeeze(parts[index]);
                 target.overlays = overlays;
                 target.num_overlays = index + 1;
             }
@@ -3218,6 +3360,7 @@ struct PlaceboBackend::State
                                          parts[index],
                                          std::max(0.f, (left + right - float(messageBitmap.Width())) / 2),
                                          top);
+                squeeze(parts[index]);
                 target.overlays = overlays;
                 target.num_overlays = index + 1;
             }
@@ -3226,12 +3369,9 @@ struct PlaceboBackend::State
         if (settings.imageAnalysis)
         {
             const int index = target.num_overlays;
-            if (imageAnalysis.Describe(overlays[index],
-                                       parts[index],
-                                       target.planes[0].texture->params.w,
-                                       target.planes[0].texture->params.h,
-                                       placement))
+            if (imageAnalysis.Describe(overlays[index], parts[index], int(viewW), int(viewH), placement))
             {
+                squeeze(parts[index]);
                 target.overlays = overlays;
                 target.num_overlays = index + 1;
             }
@@ -3309,6 +3449,7 @@ struct PlaceboBackend::State
                 signatures[i] =
                     mixSignatures[i] ^ (geometryGeneration * 0x9e3779b97f4a7c15ULL) ^
                     (uint64_t(rotation + int(flip)) * 0xd6e8feb86659fd93ULL) ^
+                    (uint64_t(lens * 1e4f) * 0x9fb21c651e98df25ULL) ^
                     (uint64_t(sdrGammaCurve + (sdrUnchanged ? 1000 : 0)) * 0xbf58476d1ce4e5b9ULL) ^
                     (uint64_t(outputGamma * 1e6f) * 0x2545f4914f6cdd1dULL) ^
                     (processed.active
@@ -3546,7 +3687,7 @@ HRESULT PlaceboBackend::SelectMix(uint64_t current,
         return hr;
     s.mixFrames[0] = s.mixFrames[1] = s.image;
     s.mixCount = 2;
-    const bool same = field != PL_FIELD_NONE && following != first;
+    const bool same = field != PL_FIELD_NONE && following == pl_field_other(first);
     if (next && !same)
     {
         auto found = s.history.find(next);
@@ -3555,7 +3696,7 @@ HRESULT PlaceboBackend::SelectMix(uint64_t current,
         auto& n = *found->second;
         s.mixFrames[1] = n.image;
         s.mixFrames[1].field = following;
-        s.mixFrames[1].first_field = first;
+        s.mixFrames[1].first_field = first == PL_FIELD_NONE ? following : first;
         s.mixFrames[1].prev = &s.history.at(current)->image;
         auto later = s.history.find(afterNext);
         s.mixFrames[1].next = later != s.history.end() ? &later->second->image : &n.image;
@@ -3659,8 +3800,7 @@ HRESULT PlaceboBackend::SetSettings(const RenderSettings& settings)
         return E_INVALIDARG;
     if (settings.gpuQueue < 2 || settings.gpuQueue > 16)
         return E_INVALIDARG;
-    if ((settings.displayGammaCurve != 0 && settings.displayGammaCurve != 1 &&
-         !ValidGammaCurve(settings.displayGammaCurve)) ||
+    if (!ValidDisplayGamma(settings.displayGammaCurve) ||
         (settings.sdrGammaCurve != 0 && !ValidGammaCurve(settings.sdrGammaCurve)) ||
         (settings.hdrSdrGammaCurve != 0 && settings.hdrSdrGammaCurve != 1 &&
          !ValidGammaCurve(settings.hdrSdrGammaCurve)) ||
@@ -3685,7 +3825,8 @@ HRESULT PlaceboBackend::SetSettings(const RenderSettings& settings)
         !range(settings.brightness, -1, 1) || !range(settings.gamma, 0, 100) ||
         !range(settings.hue, -3.141593f, 3.141593f) || !range(settings.temperature, -1.143f, 5.286f))
         return E_INVALIDARG;
-    if (!ValidBlackBars(settings.blackBars) || settings.imagePosition < 0 || settings.imagePosition > 2)
+    if (!ValidBlackBars(settings.blackBars) || settings.imagePosition < 0 || settings.imagePosition > 2 ||
+        !range(settings.anamorphic, 1, 2))
         return E_INVALIDARG;
     if (!range(settings.sharpenStrength, 0, 2))
         return E_INVALIDARG;
@@ -4206,6 +4347,12 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
                         !pl_color_space_is_hdr(&s.image.color) && s.rtx.HdrUsable() && s.image.num_planes;
     const bool hdr = rtxHdr || (s.settings.hdrMode != 2 && s.settings.hdrPassthrough && s.HdrActive() &&
                                 pl_color_space_is_hdr(&s.image.color));
+    // SDR with colours beyond BT.709 keeps them on a Windows HDR output, which
+    // carries BT.2020, at the brightness Windows gives SDR (issue #127). An ICC
+    // profile or a 3D LUT describes the normal SDR output and leaves it as is.
+    bool wideSdr = !hdr && s.HdrActive() && !pl_color_space_is_hdr(&s.image.color) &&
+                   pl_color_primaries_is_wide_gamut(s.image.color.primaries) && !s.settings.iccEnabled &&
+                   !(s.colors && s.colors->lut);
     // SDR mapped to a BT.2020 display gamut (see the render target below).
     s.nativeHdr.SignalBt2020(monitor,
                              !hdr && !s.HdrActive() && s.settings.displayPrimaries == 3 && !s.settings.iccEnabled);
@@ -4220,7 +4367,13 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
         const float peak = s.DisplayPeak();
         hint.hdr.max_luma = peak > 0 ? peak : 1000;
     }
-    if (!hdr)
+    const float sdrWhite = s.SdrWhite() > 0 ? s.SdrWhite() : PL_COLOR_SDR_WHITE;
+    if (wideSdr && s.settings.outputFormat != 3)
+    {
+        hint = pl_color_space_hdr10;
+        hint.hdr.max_luma = sdrWhite;
+    }
+    else if (!hdr)
         hint.hdr.max_luma = PL_COLOR_SDR_WHITE;
     if (hdr && s.settings.hdrMode == 3)
     {
@@ -4245,10 +4398,12 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
     // subtitles and statistics. The last pass converts that picture as Windows
     // converts the 10-bit output: SDR as sRGB at Windows' SDR content
     // brightness (with Windows HDR off: white 1.0), HDR10 as PQ BT.2020.
+    // Wide SDR takes the same way, also into a 10-bit HDR10 output.
     pl_tex swapTexture = nullptr;
     float floatGain = 1;
     int floatDitherBits = 0;
-    if (target.color.transfer == PL_COLOR_TRC_SCRGB)
+    const bool scRgb = target.color.transfer == PL_COLOR_TRC_SCRGB;
+    if (scRgb || (wideSdr && target.color.transfer == PL_COLOR_TRC_PQ))
     {
         const auto& planeTex = target.planes[0].texture->params;
         if (!s.floatStage || s.floatStage->params.w != planeTex.w || s.floatStage->params.h != planeTex.h)
@@ -4257,7 +4412,7 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
             pl_tex_params stage = {};
             stage.w = planeTex.w;
             stage.h = planeTex.h;
-            stage.format = planeTex.format;
+            stage.format = scRgb ? planeTex.format : pl_find_named_fmt(s.d3d->gpu, "rgba16f");
             stage.renderable = stage.sampleable = true;
             // libplacebo clears the black bars with a texture clear; without it
             // host subtitles there stay from frame to frame (issue #47).
@@ -4278,7 +4433,7 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
                 target.color.hdr.prim = {};
             }
             if (!hdr && s.HdrActive())
-                floatGain = (s.SdrWhite() > 0 ? s.SdrWhite() : PL_COLOR_SDR_WHITE) / 80.f;
+                floatGain = sdrWhite / 80.f;
             // Windows rounds the float picture to what the display receives,
             // without dithering: the conversion pass dithers to that depth
             // (Dither Target Bit Depth Auto, else its setting), in the signal
@@ -4286,6 +4441,12 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
             floatDitherBits = s.settings.displayDepth ? s.settings.displayDepth : s.displayBits;
             if (floatDitherBits < 4 || floatDitherBits >= 16)
                 floatDitherBits = 0;
+            if (!scRgb)
+            {
+                const int depth = planeTex.format->component_depth[0];
+                floatDitherBits = s.settings.displayDepth ? std::min(s.settings.displayDepth, depth) : depth;
+                target.repr.bits = {};
+            }
         }
     }
     if (!hdr)
@@ -4309,6 +4470,10 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
                                                               PL_COLOR_PRIM_DISPLAY_P3};
     if (sdrTarget && s.settings.displayPrimaries > 0)
         target.color.primaries = DisplayPrimaries[s.settings.displayPrimaries];
+    // Without a stage (no memory) the picture stays as before.
+    wideSdr = wideSdr && swapTexture;
+    if (wideSdr)
+        target.color.primaries = PL_COLOR_PRIM_BT_2020;
     // A pure-power display gamma is encoded with the nearest of libplacebo's
     // curves (1.8 to 2.8 in steps of 0.2), then raised to the exact gamma.
     static constexpr pl_color_transfer PowerCurves[] = {PL_COLOR_TRC_GAMMA18,
@@ -4320,7 +4485,11 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
     const int display = s.settings.displayGammaCurve;
     if (sdrTarget && (hdrSource || s.settings.sdrGammaCurve > 0))
     {
-        if (display == 1)
+        // Auto: displays follow a pure 2.2, sRGB's straight part near black is
+        // too dark on them (issue #129). Windows HDR decodes SDR as sRGB.
+        if (display == 0 && !s.HdrActive())
+            target.color.transfer = PL_COLOR_TRC_GAMMA22;
+        else if (display == 1)
             target.color.transfer = PL_COLOR_TRC_BT_1886;
         else if (display >= 180)
         {
@@ -4329,9 +4498,10 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
             s.outputGamma = float(180 + 20 * nearest) / float(display);
         }
     }
-    // BT.1886 follows the display's black point. Without a contrast it is an
-    // infinite-contrast display (identical to 2.4), not libplacebo's 1000:1.
-    if (target.color.transfer == PL_COLOR_TRC_BT_1886)
+    // HDR to SDR and BT.1886 follow the display's black point. Without a
+    // contrast it is an infinite-contrast display, not libplacebo's 1000:1,
+    // which raises the shadows.
+    if (target.color.transfer == PL_COLOR_TRC_BT_1886 || (sdrTarget && hdrSource))
         target.color.hdr.min_luma = s.settings.displayContrast > 0
                                         ? target.color.hdr.max_luma / float(s.settings.displayContrast)
                                         : PL_COLOR_HDR_BLACK;
@@ -4352,16 +4522,19 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
     if (s.presentColorProbe)
         s.presentColorProbe(target.color);
 #endif
-    const auto format = target.planes[0].texture->params.format;
+    const auto format = (swapTexture ? swapTexture : target.planes[0].texture)->params.format;
     const int textureFormat = format->component_depth[0] * (format->type == PL_FMT_FLOAT ? -1 : 1);
     LARGE_INTEGER begin = {}, end = {}, frequency = {};
     QueryPerformanceFrequency(&frequency);
     s.renderGpu.Begin(s.d3d->device, s.context.Get());
     QueryPerformanceCounter(&begin);
-    bool rendered = s.Render(target, hdr);
+    s.lensShown = s.WindowLens();
+    bool rendered = s.Render(target, hdr, false, true, s.lensShown);
     if (rendered && swapTexture)
     {
-        rendered = s.ConvertFloatStage(swapTexture, hdr, floatGain, floatDitherBits);
+        rendered = s.ConvertFloatStage(swapTexture, hdr, wideSdr, floatGain, floatDitherBits);
+        if (wideSdr && !scRgb)
+            s.outputLevels = s.settings.outputLevels == 2 ? 2 : 1;
         // Ctrl+J: the depth the conversion dithered to.
         if (floatDitherBits && s.options && s.options->params.dither_params)
             s.outputDitherDepth = floatDitherBits;
@@ -4408,8 +4581,13 @@ HRESULT PlaceboBackend::Swap()
 }
 
 HRESULT
-PlaceboBackend::RenderOffscreen(
-    int width, int height, std::vector<uint8_t>& rgba, bool hdrTarget, int textureDepth, bool windowGeometry)
+PlaceboBackend::RenderOffscreen(int width,
+                                int height,
+                                std::vector<uint8_t>& rgba,
+                                bool hdrTarget,
+                                int textureDepth,
+                                bool windowGeometry,
+                                float lens)
 {
     auto& s = *state;
     std::lock_guard guard(s.lock);
@@ -4447,16 +4625,34 @@ PlaceboBackend::RenderOffscreen(
     target.repr.levels = PL_COLOR_LEVELS_FULL;
     target.repr.alpha = PL_ALPHA_INDEPENDENT;
     target.color.hdr.max_luma = s.SdrTargetNits();
+    // Shown by viewers as it is, like the window with Display Gamma Auto.
+    if (!hdrTarget && pl_color_space_is_hdr(&s.image.color) && !s.settings.iccEnabled)
+    {
+        target.color.transfer = PL_COLOR_TRC_GAMMA22;
+        target.color.hdr.min_luma = PL_COLOR_HDR_BLACK;
+    }
     if (hdrTarget)
     {
         target.color = pl_color_space_hdr10;
+        // As the window's swapchain, which takes over the film's black.
+        target.color.hdr.min_luma = s.image.color.hdr.min_luma;
         const float display = s.settings.hdrMode == 3 ? s.DisplayPeak() : 0;
         target.color.hdr.max_luma = s.settings.hdrNits > 0 ? s.settings.hdrNits : display > 0 ? display : 1000;
     }
     bool ok;
     {
         BackgroundCompile::InPlace complete; // a saved image waits for its shaders
-        ok = s.Render(target, hdrTarget, false, windowGeometry);
+        // A saved image does not change what the window shows.
+        const auto window = [&]
+        {
+            std::lock_guard guard(s.shownLock);
+            return s.shown;
+        }();
+        ok = s.Render(target, hdrTarget, false, windowGeometry, lens);
+        {
+            std::lock_guard guard(s.shownLock);
+            s.shown = window;
+        }
     }
     rgba.resize(static_cast<size_t>(width) * height * format->texel_size);
     pl_tex_transfer_params transfer = {};
@@ -4614,6 +4810,24 @@ void PlaceboBackend::SetGeometry(const RECT& source, const RECT& target)
     }
 }
 
+SIZE PlaceboBackend::ShownWindow() const
+{
+    std::lock_guard guard(state->shownLock);
+    return {state->shown.width, state->shown.height};
+}
+
+bool PlaceboBackend::PictureAt(float x, float y, float& pictureX, float& pictureY) const
+{
+    std::lock_guard guard(state->shownLock);
+    const auto& [source, target, width, height, rotation, flip] = state->shown;
+    if (target.x1 <= target.x0 || target.y1 <= target.y0)
+        return false;
+    const auto point = MapToSource(source, target, x, y, rotation, flip);
+    pictureX = point.first;
+    pictureY = point.second;
+    return true;
+}
+
 HRESULT PlaceboBackend::SetRotation(int degrees)
 {
     if (degrees < 0 || degrees >= 360 || degrees % 90)
@@ -4742,6 +4956,51 @@ void PlaceboBackend::MeasureFieldOrder(uint64_t current, uint64_t next)
         return;
     s.fieldOrder.MeasureNow(
         s.d3d, s.context.Get(), a->second->image, b->second->image, current, next, first.width, first.height);
+}
+
+bool PlaceboBackend::MeasureFilm(uint64_t current, uint64_t previous, bool topFirst, FilmCadence::Measure& out)
+{
+    auto& s = *state;
+    std::lock_guard guard(s.lock);
+    const auto found = s.history.find(current);
+    if (!s.d3d || found == s.history.end())
+        return false;
+    const auto& f = *found->second;
+    return s.film.Measure(
+        s.log, s.d3d->gpu, f.image, f.description.width, f.description.height, current, previous, topFirst, out);
+}
+
+HRESULT PlaceboBackend::WeaveFilm(uint64_t current, uint64_t previous, bool topFirst, uint64_t& id)
+try
+{
+    auto& s = *state;
+    std::lock_guard guard(s.lock);
+    const auto a = s.history.find(current), b = s.history.find(previous);
+    if (!s.d3d || a == s.history.end() || b == s.history.end())
+        return VFW_E_WRONG_STATE;
+    const auto& first = a->second->image;
+    const auto& second = b->second->image;
+    auto woven = std::make_unique<State::StoredFrame>();
+    woven->gpu = s.d3d->gpu;
+    woven->image = first;
+    woven->description = a->second->description;
+    if (!s.film.Weave(s.log, s.d3d->gpu, topFirst ? first : second, topFirst ? second : first, woven->planes))
+        return E_FAIL;
+    for (int i = 0; i < first.num_planes; i++)
+        woven->image.planes[i].texture = woven->planes[i];
+    id = s.nextFrame++;
+    s.history.emplace(id, std::move(woven));
+    return S_OK;
+}
+catch (const std::bad_alloc&)
+{
+    return E_OUTOFMEMORY;
+}
+
+void PlaceboBackend::SetFilm(bool searching, int playing)
+{
+    state->filmSearching = searching;
+    state->filmPlaying = playing;
 }
 
 int PlaceboBackend::DetectedFieldOrder() const

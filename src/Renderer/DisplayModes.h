@@ -138,6 +138,28 @@ inline std::vector<Mode> Available(const wchar_t* device)
     return modes;
 }
 
+// The list entries the display has; an entry without a height means the
+// current one. Checked before playback is paused for a switch.
+inline std::vector<Mode> Offered(const std::vector<Mode>& list, const std::vector<Mode>& available, int currentHeight)
+{
+    std::vector<Mode> offered;
+    for (const auto& mode : list)
+        if (std::find(available.begin(),
+                      available.end(),
+                      Mode{mode.height ? mode.height : currentHeight, mode.code, mode.hz}) != available.end())
+            offered.push_back(mode);
+    return offered;
+}
+
+inline std::vector<Mode> Offered(const std::vector<Mode>& list, const wchar_t* device)
+{
+    DEVMODEW current = {};
+    current.dmSize = sizeof(current);
+    if (!EnumDisplaySettingsW(device, ENUM_CURRENT_SETTINGS, &current))
+        return {};
+    return Offered(list, Available(device), int(current.dmPelsHeight));
+}
+
 // Replaces each %s in order; the menu translates the sentences first.
 inline std::wstring FillText(std::wstring text, std::initializer_list<std::wstring> values)
 {

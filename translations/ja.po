@@ -240,10 +240,11 @@ msgstr "許可するモード"
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
-"59 mean 23.976, 29.97 and 59.94 Hz."
+"59 mean 23.976, 29.97 and 59.94 Hz. Most films need 23, not 24."
 msgstr ""
 "カンマ区切りで入力します（例: 2160p23）。解像度を維持する場合は23のように数値"
-"のみを指定します。23、29、59はそれぞれ23.976、29.97、59.94 Hzを意味します。"
+"のみを指定します。23、29、59はそれぞれ23.976、29.97、59.94 Hzを意味します。ほ"
+"とんどの映画では24ではなく23が必要です。"
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"
@@ -789,6 +790,16 @@ msgstr "トップフィールドファースト"
 msgid "Bottom Field First"
 msgstr "ボトムフィールドファースト"
 
+#. Setting name (Processing > Deinterlacing)
+#. Setting name (Shortcuts > )
+msgid "Film Detection (IVTC)"
+msgstr "フィルム検出 (IVTC)"
+
+#. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
+msgid "Shows films stored in interlaced video without deinterlacing."
+msgstr ""
+"インターレース映像に収録された映画を、インターレース解除なしで表示します。"
+
 #. Section heading (Processing)
 #. Setting name (Shortcuts > )
 msgid "Dithering"
@@ -953,10 +964,11 @@ msgstr "ズームモード"
 #. Setting description (Processing > Detection & Zoom > Zoom Mode)
 msgid ""
 "Fit keeps all active content. Fill covers the output and can crop image "
-"content."
+"content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
 "「フィット」は有効な映像をすべて維持します。「フィル」は出力領域全体を埋める"
-"ため、映像の一部が切り抜かれることがあります。"
+"ため、映像の一部が切り抜かれることがあります。「小さな黒帯のみ埋める」は、切"
+"り抜きが5%以下の場合だけ画面を埋めます。"
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
@@ -968,6 +980,11 @@ msgstr "フィット（全映像を維持）"
 msgid "Fill (May Crop Content)"
 msgstr "フィル（切り抜かれる場合あり）"
 
+#. Choice (Processing > Detection & Zoom > Zoom Mode)
+#. Setting name (Shortcuts > )
+msgid "Fill Small Bars Only"
+msgstr "小さな黒帯のみ埋める"
+
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
 msgid "Black Threshold"
@@ -978,6 +995,24 @@ msgid "Maximum detected bar brightness, as a percentage of decoded SDR white."
 msgstr ""
 "黒帯として検出する明るさの上限を、デコード済みSDRの白に対する割合（%）で指定"
 "します。"
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Anamorphic Lens"
+msgstr "アナモルフィックレンズ"
+
+#. Setting description (Processing > Detection & Zoom > Anamorphic Lens)
+msgid "Squeezes the full-screen picture for the lens and crops black bars."
+msgstr "全画面の映像をレンズに合わせて横方向に圧縮し、黒帯を切り抜きます。"
+
+#. Setting name (Processing > Detection & Zoom)
+#. Setting name (Shortcuts > )
+msgid "Lens Factor"
+msgstr "レンズの倍率"
+
+#. Setting description (Processing > Detection & Zoom > Lens Factor)
+msgid "How much the lens widens the picture."
+msgstr "レンズが映像を横に広げる倍率です。"
 
 #. Category
 #. Category heading
@@ -1029,11 +1064,16 @@ msgstr ""
 "映像を拡大する際に画像のディテールを再構成します。「カスタム」を選択すると、"
 "選択中のフィルターが編集用にコピーされます。"
 
+#. Choice (Scaling > Filters > Image Upscaler)
+#. Choice (Scaling > Custom: Image Upscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (lanczos)"
+msgstr "既定（lanczos）"
+
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Use the renderer's default filter."
-msgstr "レンダラーの既定フィルターを使用します。"
+msgid "Lanczos reconstruction (3 taps)"
+msgstr "Lanczos再構成（3タップ）"
 
 #. Choice description (Scaling > Filters > Image Upscaler)
 msgid "No filter, only use basic GPU texture sampling"
@@ -1096,12 +1136,6 @@ msgstr "スプライン再構成（3タップ）"
 #. Choice description (Scaling > Filters > Image Upscaler)
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
-msgid "Lanczos reconstruction (3 taps)"
-msgstr "Lanczos再構成（3タップ）"
-
-#. Choice description (Scaling > Filters > Image Upscaler)
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 msgid "Spline reconstruction (4 taps)"
 msgstr "スプライン再構成（4タップ）"
 
@@ -1143,6 +1177,17 @@ msgstr ""
 "映像を縮小する際に画像をフィルタリングします。「カスタム」を選択すると、選択"
 "中のフィルターが編集用にコピーされます。"
 
+#. Choice (Scaling > Filters > Image Downscaler)
+#. Choice (Scaling > Custom: Image Downscaler > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (hermite)"
+msgstr "既定（hermite）"
+
+#. Choice description (Scaling > Filters > Image Downscaler)
+#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+msgid "Hermite-weighted averaging (fast)"
+msgstr "Hermite重み付け平均化（高速）"
+
 #. Choice description (Scaling > Filters > Image Downscaler)
 msgid "Use the same filter as specified for upscaler"
 msgstr "アップスケーラーと同じフィルターを使用"
@@ -1152,12 +1197,6 @@ msgstr "アップスケーラーと同じフィルターを使用"
 #. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
 msgid "Box averaging (very fast)"
 msgstr "ボックス平均化（超高速）"
-
-#. Choice description (Scaling > Filters > Image Downscaler)
-#. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
-#. Choice description (Scaling > Custom: Image Downscaler > Starting Filter)
-msgid "Hermite-weighted averaging (fast)"
-msgstr "Hermite重み付け平均化（高速）"
 
 #. Choice description (Scaling > Filters > Image Downscaler)
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1190,6 +1229,12 @@ msgstr ""
 "画像スケーリングの前に、サブサンプリングされた色差またはアルファプレーンを再"
 "構成します。"
 
+#. Choice (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (as Upscaler)"
+msgstr "既定（アップスケーラーと同じ）"
+
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Use the corresponding image scaling filter."
@@ -1204,6 +1249,12 @@ msgstr "プレーンダウンスケーラー（色差 / アルファ）"
 #. Setting description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
 msgid "Filter chroma or alpha planes when reducing their resolution."
 msgstr "解像度を縮小する際に色差またはアルファプレーンをフィルタリングします。"
+
+#. Choice (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
+#. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (as Downscaler)"
+msgstr "既定（ダウンスケーラーと同じ）"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1241,14 +1292,20 @@ msgstr ""
 "Smooth Motionで使用される時間軸フィルターです。画像のディテールを追加するので"
 "はなく、フレーム同士を合成します。"
 
-#. Choice description (Scaling > Filters > Frame Mixer)
-msgid "Disable frame mixing, show nearest frame to target PTS"
-msgstr "フレーム合成を無効にし、目標PTSに最も近いフレームを表示"
+#. Choice (Scaling > Filters > Frame Mixer)
+#. Choice (Scaling > Custom: Frame Mixer > Starting Filter)
+#. Setting name (Shortcuts > )
+msgid "Default (oversample)"
+msgstr "既定（oversample）"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
 msgstr "オーバーサンプリング（fpsを維持しながら境界フレームのみを合成）"
+
+#. Choice description (Scaling > Filters > Frame Mixer)
+msgid "Disable frame mixing, show nearest frame to target PTS"
+msgstr "フレーム合成を無効にし、目標PTSに最も近いフレームを表示"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
@@ -1411,6 +1468,12 @@ msgstr "カーネル"
 msgid "Reconstruction function. Auto inherits the starting filter's kernel."
 msgstr ""
 "再構成関数です。「自動」にするとベースフィルターのカーネルを継承します。"
+
+#. Choice (Scaling > Custom: Image Upscaler > Kernel)
+#. Choice (Scaling > Custom: Image Upscaler > Window)
+#. Choice (Scaling > Custom: Image Downscaler > Kernel)
+msgid "Default (Starting Filter)"
+msgstr "既定（ベースフィルター）"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
@@ -1771,6 +1834,11 @@ msgstr "自動"
 msgid "BT.1886"
 msgstr "BT.1886"
 
+#. Choice (Color > Display > Display Gamma)
+#. Setting name (Shortcuts > )
+msgid "sRGB"
+msgstr "sRGB"
+
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
 msgid "Display Contrast"
@@ -1778,12 +1846,11 @@ msgstr "ディスプレイのコントラスト"
 
 #. Setting description (Color > Display > Display Contrast)
 msgid ""
-"For BT.1886: the display's measured contrast, e.g. 1000 for 1000:1. 0 means "
-"infinite (OLED), where BT.1886 equals 2.40."
+"The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is tone "
+"mapped to SDR. 0 means infinite (OLED)."
 msgstr ""
-"BT.1886用の設定です。ディスプレイの実測コントラスト比を指定します（例: 1000:1"
-"の場合は1000）。0は無限大（OLED）を意味し、その場合BT.1886は2.40と同等になり"
-"ます。"
+"ディスプレイの実測コントラスト比です（例: 1000:1の場合は1000）。HDRをSDRへ"
+"トーンマップする際に使用されます。0は無限大（OLED）を意味します。"
 
 #. Setting name (Color > Display)
 #. Setting name (Shortcuts > )
@@ -2175,8 +2242,8 @@ msgstr "ソースの色を出力ディスプレイが対応する色域内にマ
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
-msgid "Default (libplacebo)"
-msgstr "既定（libplacebo）"
+msgid "Default (Perceptual)"
+msgstr "既定（知覚的）"
 
 #. Choice (HDR > HDR Output > Gamut Mapping Function)
 #. Setting name (Shortcuts > )
