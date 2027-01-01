@@ -125,7 +125,11 @@ Das Schachbrett sieht man nur hinter durchsichtigen Stellen, zum Beispiel bei ru
 
 - **Design** Nachtrose (Standard), Indigo, Graphit, Mitternacht, Ozean oder Hell.
 - **Akzentfarbe** Wähle eine Farbe, mit **Windows** den Systemakzent oder **Theme-Akzent**.
-- **Fensterhintergrund**, **Menüschrift**, **Hervorhebungen** Eigene Farben für das Menü. **Theme-Farben verwenden** stellt die Farben des Designs wieder her.
+- **Fensterhintergrund** Eigene Farbe für den Hintergrund. Mit Verlauf ist das die Farbe oben.
+- **Hintergrundverlauf** Der Hintergrund ändert seine Farbe langsam von oben nach unten. **Ein** ist Standard und empfohlen. Bei **Aus** hat das ganze Fenster eine Farbe.
+- **Hintergrund unten** Farbe am unteren Ende des Verlaufs. Wähle zwei ähnliche Farben, dann bleibt die Schrift überall gut lesbar.
+- **Menüschrift**, **Hervorhebungen** Eigene Farben für Schrift und Hervorhebungen.
+- **Eigene Farben** Mit **Theme-Farben verwenden** kommen die Farben des Designs zurück.
 - **Sprache** Automatisch folgt der Windows-Anzeigesprache. Die verfügbaren Sprachen hängen vom Build ab.
 - **Letzte Seite merken** Mit **Ein** öffnet das Menü die letzte Seite, Registerkarte und Scrollposition. Mit **Aus** öffnet es die Startansicht.
 - **Sidebar anzeigen** Zeigt die Seitensymbole links. Bei **Aus** wählst du Seiten über das Seitenmenü im Titel.

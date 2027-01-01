@@ -125,7 +125,11 @@ The checkerboard shows only behind transparent parts, for example with rounded c
 
 - **Theme** Choose Night Rose (default), Indigo, Graphite, Midnight, Ocean or Light.
 - **Accent Color** Choose a color, the Windows system accent or **Theme Accent**.
-- **Window Background**, **Menu Text**, **Menu Highlights** Pick your own colors for the menu. **Use Theme Colors** returns to the theme's colors.
+- **Window Background** Pick your own background color. With the gradient, it is the color at the top.
+- **Background Gradient** The background slowly changes its color from top to bottom. **On** is the default and recommended. With **Off**, the whole window has one color.
+- **Background Bottom** Color at the bottom of the gradient. Choose two similar colors, so that text stays easy to read everywhere.
+- **Menu Text**, **Menu Highlights** Pick your own colors for text and highlights.
+- **Custom Colors** With **Use Theme Colors**, the colors of the theme come back.
 - **Language** Auto follows Windows. Available languages depend on the build.
 - **Remember Last Page** With **On**, the menu reopens at the last page, tab and scroll position. With **Off**, it opens the start view.
 - **Show Sidebar** Shows the page icons on the left. With **Off**, choose pages from the page menu in the title.
